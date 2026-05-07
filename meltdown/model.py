@@ -2132,6 +2132,8 @@ class Model:
 
                 if not has_memory:
                     tools_list.append(self.memory_tool_def)
+        elif self.model_is_kimi(model):
+            del gen_config["temperature"]
 
         return gen_config
 
