@@ -19,6 +19,7 @@ It's written 100% in `python` and uses `tkinter` for the GUI.
 1. [ChatGPT](#chatgpt)
 1. [Gemini](#gemini)
 1. [Claude](#claude)
+1. [Kimi](#kimi)
 1. [Paths](#paths)
 1. [Profiles](#profiles)
 1. [Input](#input)
@@ -245,6 +246,20 @@ You must first set the API key for it to work.
 This can be done using the model menu.
 
 Or using the `anthropickey` command.
+
+Then pick a model using the model menu or writing the name directly.
+
+---
+
+## Kimi <a name="kimi"></a>
+
+Kimi from Moonshot is supported.
+
+You must first set the API key for it to work.
+
+This can be done using the model menu.
+
+Or using the `moonshotkey` command.
 
 Then pick a model using the model menu or writing the name directly.
 
