@@ -77,6 +77,7 @@ class Model:
         self.openai_key_error = f"Error: OpenAI API key not found. {kerr}"
         self.google_key_error = f"Error: Google API key not found. {kerr}"
         self.anthropic_key_error = f"Error: Anthropic API key not found. {kerr}"
+        self.moonshot_key_error = f"Error: Kimi API key not found. {kerr}"
 
         self.gpts: list[tuple[str, str]] = [
             ("gpt-4o", "GPT 4o"),
@@ -95,9 +96,18 @@ class Model:
             ("claude-3-7-sonnet", "Claude 3.7 Sonnet"),
         ]
 
+        self.kimis: list[tuple[str, str]] = [
+            ("kimi-k2.6", "Kimi K2.6"),
+            ("kimi-k2.5", "Kimi K2.5"),
+            ("moonshot-v1-8k", "Moonshot 8K"),
+            ("moonshot-v1-32k", "Moonshot 32K"),
+            ("moonshot-v1-128k", "Moonshot 128K"),
+        ]
+
         self.openai_key = ""
         self.google_key = ""
         self.anthropic_key = ""
+        self.moonshot_key = ""
 
         self.memory_tool_def = {
             "name": "memory_20250818",
@@ -196,6 +206,9 @@ class Model:
     def model_is_claude(self, name: str) -> bool:
         return name.startswith("claude-")
 
+    def model_is_kimi(self, name: str) -> bool:
+        return name.startswith("kimi-") or name.startswith("moonshot-")
+
     def load(self, prompt: PromptArg | None = None, tab_id: str | None = None) -> None:
         if not tab_id:
             tab_id = display.current_tab
@@ -232,6 +245,11 @@ class Model:
         if self.model_is_claude(self.get_model()):
             self.unload()
             self.load_anthropic(tab_id, prompt)
+            return
+
+        if self.model_is_kimi(self.get_model()):
+            self.unload()
+            self.load_moonshot(tab_id, prompt)
             return
 
         model_path = Path(self.get_model())
@@ -286,6 +304,14 @@ class Model:
             self.anthropic_key = files.read(paths.anthropic_key)
         except BaseException:
             self.anthropic_key = ""
+
+    def read_moonshot_key(self) -> None:
+        from .paths import paths
+
+        try:
+            self.moonshot_key = files.read(paths.moonshot_key)
+        except BaseException:
+            self.moonshot_key = ""
 
     def load_openai(
         self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
@@ -370,6 +396,35 @@ class Model:
         except BaseException as e:
             utils.error(e)
             display.print("Error: Anthropic failed to load.")
+            self.clear_model()
+
+        return True
+
+    def load_moonshot(
+        self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
+    ) -> bool:
+        self.read_moonshot_key()
+
+        if not self.moonshot_key:
+            display.print(self.moonshot_key_error)
+            self.clear_model()
+            return False
+
+        try:
+            now = utils.now()
+            os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
+            self.model_loading = False
+            self.loaded_model = self.get_model()
+            self.loaded_format = "moonshot"
+            self.loaded_provider = "moonshot"
+            self.loaded_type = "remote"
+            self.after_load(now, quiet=quiet)
+
+            if prompt:
+                self.stream(prompt, tab_id)
+        except BaseException as e:
+            utils.error(e)
+            display.print("Error: Moonshot failed to load.")
             self.clear_model()
 
         return True
@@ -1317,6 +1372,7 @@ class Model:
             self.model_is_gpt(self.loaded_model)
             or self.model_is_gemini(self.loaded_model)
             or self.model_is_claude(self.loaded_model)
+            or self.model_is_kimi(self.loaded_model)
         ):
             if args.emojis:
                 text = utils.get_emoji("remote")
@@ -1402,6 +1458,29 @@ class Model:
             lambda text: action(text),
             mode="password",
             value=self.anthropic_key,
+        )
+
+    def set_moonshot_key(self) -> None:
+        from .dialogs import Dialog
+        from .paths import paths
+
+        def action(key: str) -> None:
+            path = Path(paths.moonshot_key)
+
+            if (not path.exists()) or not (path.is_file()):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                Path.touch(paths.moonshot_key, exist_ok=True)
+
+            files.write(path, key)
+            self.read_moonshot_key()
+
+        self.read_moonshot_key()
+
+        Dialog.show_input(
+            "Moonshot API Key",
+            lambda text: action(text),
+            mode="password",
+            value=self.moonshot_key,
         )
 
     def check_dot(self, text: str) -> str:
@@ -2004,6 +2083,7 @@ class Model:
             self.model_is_gpt(self.get_model())
             or self.model_is_gemini(self.get_model())
             or self.model_is_claude(self.get_model())
+            or self.model_is_kimi(self.get_model())
         )
 
     def get_gen_config(self, messages: list[dict[str, Any]]) -> dict[str, Any]:

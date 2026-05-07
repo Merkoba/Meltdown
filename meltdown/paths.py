@@ -27,6 +27,7 @@ class Paths:
         self.openai_key: Path
         self.google_key: Path
         self.anthropic_key: Path
+        self.moonshot_key: Path
         self.errors: Path
         self.nouns: Path
         self.memories: Path
@@ -87,6 +88,7 @@ class Paths:
         self.openai_key = Path(self.data_dir, "openai_key.txt")
         self.google_key = Path(self.data_dir, "google_key.txt")
         self.anthropic_key = Path(self.data_dir, "anthropic_key.txt")
+        self.moonshot_key = Path(self.data_dir, "moonshot_key.txt")
         self.errors = Path(self.data_dir, "errors")
 
         # Assets

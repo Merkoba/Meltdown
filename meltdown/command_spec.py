@@ -795,6 +795,12 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "moonshot",
+            "Show the Moonshot menu",
+            lambda a=None: menumanager.moonshot_menu.show(),
+        )
+
+        self.add_cmd(
             "openaikey",
             "Set the OpenAI API key",
             lambda a=None: model.set_openai_key(),
@@ -810,6 +816,12 @@ class CommandSpec:
             "anthropickey",
             "Set the Anthropic API key",
             lambda a=None: model.set_anthropic_key(),
+        )
+
+        self.add_cmd(
+            "moonshotkey",
+            "Set the Moonshot API key",
+            lambda a=None: model.set_moonshot_key(),
         )
 
         self.add_cmd(

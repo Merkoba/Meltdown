@@ -18,6 +18,7 @@ class MenuManager:
         self.openai_menu: Any = None
         self.google_menu: Any = None
         self.anthropic_menu: Any = None
+        self.moonshot_menu: Any = None
         self.more_menu: Any = None
         self.tab_menu: Any = None
         self.font_menu: Any = None
@@ -126,6 +127,7 @@ class ModelMenu:
         self.menu.add("OpenAI", lambda e: self.parent.openai_menu.show())
         self.menu.add("Google", lambda e: self.parent.google_menu.show())
         self.menu.add("Anthropic", lambda e: self.parent.anthropic_menu.show())
+        self.menu.add("Moonshot", lambda e: self.parent.moonshot_menu.show())
 
     def show(self, event: Any = None) -> None:
         self.make()
@@ -197,6 +199,30 @@ class AnthropicMenu:
         for claude in model.claudes:
             self.menu.add(
                 claude[1], lambda e, claude=claude: widgets.use_claude(claude[0])
+            )
+
+    def show(self, event: Any = None) -> None:
+        if event:
+            self.menu.show(event)
+        else:
+            widget = MenuManager.get_model_button()
+            self.menu.show(widget=widget)
+
+
+class MoonshotMenu:
+    def __init__(self, parent: MenuManager) -> None:
+        from .model import model
+        from .widgets import widgets
+
+        self.parent = parent
+        self.menu = Menu()
+
+        self.menu.add("API Key", lambda e: model.set_moonshot_key())
+        self.menu.separator()
+
+        for kimi in model.kimis:
+            self.menu.add(
+                kimi[1], lambda e, kimi=kimi: widgets.use_kimi(kimi[0])
             )
 
     def show(self, event: Any = None) -> None:
@@ -601,6 +627,7 @@ menumanager.model_menu = ModelMenu(menumanager)
 menumanager.openai_menu = OpenAIMenu(menumanager)
 menumanager.google_menu = GoogleMenu(menumanager)
 menumanager.anthropic_menu = AnthropicMenu(menumanager)
+menumanager.moonshot_menu = MoonshotMenu(menumanager)
 menumanager.more_menu = MoreMenu(menumanager)
 menumanager.tab_menu = TabMenu(menumanager)
 menumanager.font_menu = FontMenu(menumanager)
