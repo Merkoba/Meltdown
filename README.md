@@ -1,4 +1,4 @@
-## An interface for llama.cpp, ChatGPT, Gemini, and Claude
+## An interface for llama.cpp, ChatGPT, Gemini, Claude, and Kimi
 
 <img src="meltdown/image.jpg" width="380">
 
