@@ -221,9 +221,7 @@ class MoonshotMenu:
         self.menu.separator()
 
         for kimi in model.kimis:
-            self.menu.add(
-                kimi[1], lambda e, kimi=kimi: widgets.use_kimi(kimi[0])
-            )
+            self.menu.add(kimi[1], lambda e, kimi=kimi: widgets.use_kimi(kimi[0]))
 
     def show(self, event: Any = None) -> None:
         if event:

@@ -207,7 +207,7 @@ class Model:
         return name.startswith("claude-")
 
     def model_is_kimi(self, name: str) -> bool:
-        return name.startswith("kimi-") or name.startswith("moonshot-")
+        return name.startswith(("kimi-", "moonshot-"))
 
     def load(self, prompt: PromptArg | None = None, tab_id: str | None = None) -> None:
         if not tab_id:
