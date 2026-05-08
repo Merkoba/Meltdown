@@ -3153,3 +3153,19 @@ Type: str
 Don't show the number of items on the tab tooltips
 
 Action: store_false
+
+---
+
+### no-show-thinking
+
+Don't show the thinking text when streaming
+
+Action: store_false
+
+---
+
+### no-strip-thoughts
+
+Include the thoughts as part of the conversation history
+
+Action: store_false

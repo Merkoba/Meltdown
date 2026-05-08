@@ -758,6 +758,12 @@ Show the Anthropic menu
 
 ---
 
+### moonshot
+
+Show the Moonshot menu
+
+---
+
 ### openaikey
 
 Set the OpenAI API key
@@ -773,6 +779,12 @@ Set the Google API key
 ### anthropickey
 
 Set the Anthropic API key
+
+---
+
+### moonshotkey
+
+Set the Moonshot API key
 
 ---
 
