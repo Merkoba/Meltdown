@@ -323,8 +323,6 @@ class Logs:
         if not conversation.items:
             return ""
 
-        self.check_items(conversation.items)
-
         # Determine model/reference behavior up-front
         models = self.get_models(conversation)
         multi_models = len(models) > 1
@@ -372,7 +370,6 @@ class Logs:
         if not conversation.items:
             return ""
 
-        self.check_items(conversation.items)
         return formats.get_json(conversation, name_mode="log")
 
     def get_markdown(self, conversation: Conversation) -> str:
@@ -381,8 +378,6 @@ class Logs:
 
         if not conversation.items:
             return ""
-
-        self.check_items(conversation.items)
 
         # Determine model/reference behavior up-front
         models = self.get_models(conversation)
@@ -443,11 +438,6 @@ class Logs:
     def open_directory(self) -> None:
         paths.logs.mkdir(parents=True, exist_ok=True)
         app.open_generic(str(paths.logs))
-
-    def check_items(self, items) -> None:
-        if args.strip_thoughts_log:
-            for item in items:
-                item.ai = utils.strip_thoughts(item.ai)
 
 
 logs = Logs()

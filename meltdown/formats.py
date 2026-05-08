@@ -190,7 +190,13 @@ class Formats:
                     prompt += f" ({item.model})\n\n"
 
                 log += prompt
-                log += getattr(item, key) + "\n\n"
+                content = getattr(item, key)
+
+                if key == "ai":
+                    if (name_mode == "log") and args.strip_thoughts_logs:
+                        content = utils.strip_thoughts(content)
+
+                log += content + "\n\n"
 
                 if files and (key == "user"):
                     file = item.file
