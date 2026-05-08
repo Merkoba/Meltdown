@@ -347,6 +347,7 @@ class Args:
         self.tooltip_count = True
         self.upload_title = ""
         self.auto_scroll = True
+        self.strip_thoughts = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -443,6 +444,7 @@ class Args:
             ("no_log_references", "log_references"),
             ("no_tooltip_count", "tooltip_count"),
             ("no_auto_scroll", "auto_scroll"),
+            ("no_strip_thoughts", "strip_thoughts"),
         ]
 
         for r_item in other_name:

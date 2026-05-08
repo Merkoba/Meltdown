@@ -839,6 +839,10 @@ class Model:
             return
 
         res = ans.strip()
+
+        if args.strip_thoughts:
+            res = utils.strip_thoughts(res)
+
         now_2 = utils.now()
 
         if res:

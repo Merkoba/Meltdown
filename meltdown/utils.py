@@ -741,5 +741,8 @@ class Utils:
     def clean_lines(self, s: str) -> str:
         return re.sub(r"\n[\s\n]*\n", "\n\n", s)
 
+    def strip_thoughts(self, text: str) -> str:
+        return re.sub(r"^\s*<think>.*?</think>\s*", "", text, flags=re.DOTALL)
+
 
 utils = Utils()
