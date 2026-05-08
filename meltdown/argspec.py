@@ -2059,5 +2059,17 @@ class ArgSpec:
             info="Don't show the number of items on the tab tooltips",
         )
 
+        self.add_argument(
+            "no_show_thinking",
+            action="store_false",
+            info="Don't show the thinking text when streaming",
+        )
+
+        self.add_argument(
+            "no_strip_thoughts",
+            action="store_false",
+            info="Include the thoughts as part of the conversation history",
+        )
+
 
 argspec = ArgSpec()

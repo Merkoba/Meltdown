@@ -876,13 +876,14 @@ class Model:
         self.stream_date = now_2
         self.release_lock()
 
-    def process_stream(
+def process_stream(
         self,
         output: ModelResponse | CustomStreamWrapper,
         tab_id: str,
     ) -> tuple[str, float]:
         broken = False
         in_thinking_block = False
+        in_literal_thinking_block = False
         first_content = False
         first_token_time = 0.0
         token_printed = False
@@ -972,18 +973,42 @@ class Model:
                                     ] += tool_call.function.arguments
 
                     if hasattr(delta, "reasoning_content") and delta.reasoning_content:
-                        if not in_thinking_block:
-                            in_thinking_block = True
-                            tokens_to_process.append("<think>\n")
+                        if args.show_thinking:
+                            if not in_thinking_block:
+                                in_thinking_block = True
+                                tokens_to_process.append("<think>\n")
 
-                        tokens_to_process.append(delta.reasoning_content)
+                            tokens_to_process.append(delta.reasoning_content)
+                        else:
+                            in_thinking_block = True
 
                     if hasattr(delta, "content") and delta.content:
                         if in_thinking_block:
                             in_thinking_block = False
-                            tokens_to_process.append("\n</think>\n")
 
-                        tokens_to_process.append(delta.content)
+                            if args.show_thinking:
+                                tokens_to_process.append("\n</think>\n")
+
+                        content = delta.content
+
+                        if not args.show_thinking:
+                            if "<think>" in content and "</think>" in content:
+                                parts = content.split("<think>")
+                                pre = parts[0]
+                                post = parts[1].split("</think>")[-1]
+                                content = pre + post
+                                in_literal_thinking_block = False
+                            elif "<think>" in content:
+                                in_literal_thinking_block = True
+                                content = content.split("<think>")[0]
+                            elif "</think>" in content and in_literal_thinking_block:
+                                in_literal_thinking_block = False
+                                content = content.split("</think>")[-1]
+                            elif in_literal_thinking_block:
+                                content = ""
+
+                        if content:
+                            tokens_to_process.append(content)
                 else:
                     continue
 
@@ -1046,7 +1071,7 @@ class Model:
                     elif not first_content:
                         display.remove_last_ai(tab_id)
 
-            if in_thinking_block:
+            if in_thinking_block and args.show_thinking:
                 closing_tag = "\n</think>"
                 add_token(closing_tag)
                 buffer.append(closing_tag)
