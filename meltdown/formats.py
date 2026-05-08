@@ -197,7 +197,7 @@ class Formats:
                 content = getattr(item, key)
 
                 if key == "ai":
-                    self.check_content(content, name_mode)
+                    content = self.check_content(content, name_mode)
 
                 log += content + "\n\n"
 
@@ -260,7 +260,7 @@ class Formats:
 
                 log += prompt
                 value = getattr(item, key).strip()
-                self.check_content(value, name_mode)
+                value = self.check_content(value, name_mode)
 
                 if "```" in value and (not extra_info):
                     log += "\n\n"
@@ -287,7 +287,7 @@ class Formats:
         for item in items:
             text += f"{item.user}\n\n"
             ai_content = item.ai
-            self.check_content(ai_content, name_mode)
+            ai_content = self.check_content(ai_content, name_mode)
             text += f"{ai_content}\n\n"
 
         return text.strip()
@@ -508,9 +508,10 @@ class Formats:
         files.write(path, text)
         return path
 
-    def check_content(self, content: str, name_mode: str) -> None:
-        if ((name_mode == "log") and args.strip_thoughts_logs) \
-        or ((name_mode == "upload") and args.strip_thoughts_uploads):
+    def check_content(self, content: str, name_mode: str) -> str:
+        if ((name_mode == "log") and args.strip_thoughts_logs) or (
+            (name_mode == "upload") and args.strip_thoughts_uploads
+        ):
             content = utils.strip_thoughts(content)
 
         return content
