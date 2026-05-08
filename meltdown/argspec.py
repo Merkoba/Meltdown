@@ -2071,5 +2071,11 @@ class ArgSpec:
             info="Include the thoughts as part of the conversation history",
         )
 
+        self.add_argument(
+            "no_strip_thoughts_logs",
+            action="store_false",
+            info="Include the thoughts as part of the logs",
+        )
+
 
 argspec = ArgSpec()

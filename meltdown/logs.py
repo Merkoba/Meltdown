@@ -199,15 +199,6 @@ class Logs:
     ) -> None:
         self.save("markdown", save_all, name, tab_id=tab_id)
 
-    def get_json(self, conversation: Conversation) -> str:
-        if not conversation:
-            return ""
-
-        if not conversation.items:
-            return ""
-
-        return formats.get_json(conversation, name_mode="log")
-
     def get_models(self, conversation: Conversation) -> list[str]:
         """Return unique model names used in the conversation, preserving order."""
         models: list[str] = []
@@ -332,6 +323,8 @@ class Logs:
         if not conversation.items:
             return ""
 
+        self.check_items(conversation.items)
+
         # Determine model/reference behavior up-front
         models = self.get_models(conversation)
         multi_models = len(models) > 1
@@ -345,6 +338,7 @@ class Logs:
         else:
             # Build base content using existing formatter
             text = formats.get_text(conversation, name_mode="log")
+
             if not text:
                 return ""
 
@@ -371,12 +365,24 @@ class Logs:
 
         return full_text
 
+    def get_json(self, conversation: Conversation) -> str:
+        if not conversation:
+            return ""
+
+        if not conversation.items:
+            return ""
+
+        self.check_items(conversation.items)
+        return formats.get_json(conversation, name_mode="log")
+
     def get_markdown(self, conversation: Conversation) -> str:
         if not conversation:
             return ""
 
         if not conversation.items:
             return ""
+
+        self.check_items(conversation.items)
 
         # Determine model/reference behavior up-front
         models = self.get_models(conversation)
@@ -437,6 +443,11 @@ class Logs:
     def open_directory(self) -> None:
         paths.logs.mkdir(parents=True, exist_ok=True)
         app.open_generic(str(paths.logs))
+
+    def check_items(self, items) -> None:
+        if args.strip_thoughts_log:
+            for item in items:
+                item.ai = utils.strip_thoughts(item.ai)
 
 
 logs = Logs()
