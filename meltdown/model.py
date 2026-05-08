@@ -878,6 +878,7 @@ class Model:
         tab_id: str,
     ) -> tuple[str, float]:
         broken = False
+        in_thinking_block = False
         first_content = False
         first_token_time = 0.0
         token_printed = False
@@ -923,7 +924,7 @@ class Model:
                 if not chunk:
                     continue
 
-                token = None
+                tokens_to_process: list[str] = []
                 choices = getattr(chunk, "choices", None)
 
                 if choices:
@@ -965,68 +966,87 @@ class Model:
                                     tool_calls_buffer[str_index]["function"][
                                         "arguments"
                                     ] += tool_call.function.arguments
-                    elif hasattr(delta, "content") and delta.content:
-                        token = delta.content
+
+                    if hasattr(delta, "reasoning_content") and delta.reasoning_content:
+                        if not in_thinking_block:
+                            in_thinking_block = True
+                            tokens_to_process.append("<think>\n")
+
+                        tokens_to_process.append(delta.reasoning_content)
+
+                    if hasattr(delta, "content") and delta.content:
+                        if in_thinking_block:
+                            in_thinking_block = False
+                            tokens_to_process.append("\n</think>\n")
+
+                        tokens_to_process.append(delta.content)
                 else:
                     continue
 
-                if token:
-                    if not first_content:
-                        display.remove_last_ai(tab_id)
-                        display.prompt("ai", tab_id=tab_id)
-                        first_content = True
-                        first_token_time = utils.now()
+                for token in tokens_to_process:
+                    if token:
+                        if not first_content:
+                            display.remove_last_ai(tab_id)
+                            display.prompt("ai", tab_id=tab_id)
+                            first_content = True
+                            first_token_time = utils.now()
 
-                    if token == "\n":
+                        if token == "\n":
+                            if not token_printed:
+                                continue
+                        elif token == " ":
+                            if last_token == " ":
+                                continue
+
+                        last_token = token
+
                         if not token_printed:
-                            continue
-                    elif token == " ":
-                        if last_token == " ":
-                            continue
+                            token = token.lstrip()
+                            token_printed = True
 
-                    last_token = token
+                        add_token(token)
+                        buffer.append(token)
+                        now = utils.now()
 
-                    if not token_printed:
-                        token = token.lstrip()
-                        token_printed = True
+                        if (now - buffer_date) >= args.delay:
+                            print_buffer()
+                            buffer_date = now
 
-                    add_token(token)
-                    buffer.append(token)
-                    now = utils.now()
-
-                    if (now - buffer_date) >= args.delay:
+                if tool_calls_buffer and has_tool_calls:
+                    if not broken:
                         print_buffer()
-                        buffer_date = now
 
-            if tool_calls_buffer and has_tool_calls:
-                if not broken:
-                    print_buffer()
-
-                if not first_content:
-                    desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
-
-                    if not desc:
-                        desc = "Using tools..."
-
-                    display.remove_last_ai(tab_id)
-                    display.prompt("ai", text=desc, tab_id=tab_id)
-
-                tool_response = self.handle_tool_calls(tool_calls_buffer, tab_id)
-
-                if tool_response:
                     if not first_content:
+                        desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
+
+                        if not desc:
+                            desc = "Using tools..."
+
                         display.remove_last_ai(tab_id)
-                        display.prompt("ai", tab_id=tab_id)
+                        display.prompt("ai", text=desc, tab_id=tab_id)
 
-                    tokens.append(tool_response)
+                    tool_response = self.handle_tool_calls(tool_calls_buffer, tab_id)
 
-                    display.insert(
-                        tool_response,
-                        tab_id=tab_id,
-                        to_bottom=args.auto_scroll,
-                    )
-                elif not first_content:
-                    display.remove_last_ai(tab_id)
+                    if tool_response:
+                        if not first_content:
+                            display.remove_last_ai(tab_id)
+                            display.prompt("ai", tab_id=tab_id)
+
+                        tokens.append(tool_response)
+
+                        display.insert(
+                            tool_response,
+                            tab_id=tab_id,
+                            to_bottom=args.auto_scroll,
+                        )
+                    elif not first_content:
+                        display.remove_last_ai(tab_id)
+
+            if in_thinking_block:
+                closing_tag = "\n</think>"
+                add_token(closing_tag)
+                buffer.append(closing_tag)
+
         except InternalServerError as e:
             utils.error(e)
 
@@ -1072,6 +1092,7 @@ class Model:
             )
 
             broken = True
+
         if not broken:
             print_buffer()
 
