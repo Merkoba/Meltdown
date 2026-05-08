@@ -876,7 +876,7 @@ class Model:
         self.stream_date = now_2
         self.release_lock()
 
-def process_stream(
+    def process_stream(
         self,
         output: ModelResponse | CustomStreamWrapper,
         tab_id: str,
@@ -1028,13 +1028,14 @@ def process_stream(
                                 continue
 
                         last_token = token
+                        c_token = token
 
                         if not token_printed:
-                            token = token.lstrip()
+                            c_token = token.lstrip()
                             token_printed = True
 
-                        add_token(token)
-                        buffer.append(token)
+                        add_token(c_token)
+                        buffer.append(c_token)
                         now = utils.now()
 
                         if (now - buffer_date) >= args.delay:
