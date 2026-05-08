@@ -116,6 +116,10 @@ class Formats:
         obj = conversation.to_dict()
         items = self.get_items(conversation, mode)
         obj["items"] = [item.to_dict() for item in items]
+
+        for o in obj["items"]:
+            o["ai"] = self.check_content(o["ai"], name_mode)
+
         name_user, name_ai = self.get_names(name_mode)
 
         if config.name_user:
@@ -193,8 +197,7 @@ class Formats:
                 content = getattr(item, key)
 
                 if key == "ai":
-                    if (name_mode == "log") and args.strip_thoughts_logs:
-                        content = utils.strip_thoughts(content)
+                    self.check_content(content, name_mode)
 
                 log += content + "\n\n"
 
@@ -257,6 +260,7 @@ class Formats:
 
                 log += prompt
                 value = getattr(item, key).strip()
+                self.check_content(value, name_mode)
 
                 if "```" in value and (not extra_info):
                     log += "\n\n"
@@ -282,7 +286,9 @@ class Formats:
 
         for item in items:
             text += f"{item.user}\n\n"
-            text += f"{item.ai}\n\n"
+            ai_content = item.ai
+            self.check_content(ai_content, name_mode)
+            text += f"{ai_content}\n\n"
 
         return text.strip()
 
@@ -501,6 +507,13 @@ class Formats:
         path = Path(tmpdir, name)
         files.write(path, text)
         return path
+
+    def check_content(self, content: str, name_mode: str) -> None:
+        if ((name_mode == "log") and args.strip_thoughts_logs) \
+        or ((name_mode == "upload") and args.strip_thoughts_uploads):
+            content = utils.strip_thoughts(content)
+
+        return content
 
 
 formats = Formats()

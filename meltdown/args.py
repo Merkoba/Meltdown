@@ -350,6 +350,7 @@ class Args:
         self.show_thinking = True
         self.strip_thoughts = True
         self.strip_thoughts_logs = True
+        self.strip_thoughts_uploads = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -449,6 +450,7 @@ class Args:
             ("no_show_thinking", "show_thinking"),
             ("no_strip_thoughts", "strip_thoughts"),
             ("no_strip_thoughts_logs", "strip_thoughts_logs"),
+            ("no_strip_thoughts_uploads", "strip_thoughts_uploads"),
         ]
 
         for r_item in other_name:

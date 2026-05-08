@@ -2077,5 +2077,11 @@ class ArgSpec:
             info="Include the thoughts as part of the logs",
         )
 
+        self.add_argument(
+            "no_strip_thoughts_uploads",
+            action="store_false",
+            info="Include the thoughts as part of the uploads",
+        )
+
 
 argspec = ArgSpec()
