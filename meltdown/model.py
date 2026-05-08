@@ -679,6 +679,9 @@ class Model:
                 user_value = getattr(item, "user", "")
                 ai_value = getattr(item, "ai", "")
 
+                if args.strip_thoughts:
+                    ai_value = utils.strip_thoughts(ai_value)
+
                 if (not user_value) or (not ai_value):
                     continue
 
@@ -839,10 +842,6 @@ class Model:
             return
 
         res = ans.strip()
-
-        if args.strip_thoughts:
-            res = utils.strip_thoughts(res)
-
         now_2 = utils.now()
 
         if res:
