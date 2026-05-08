@@ -3169,3 +3169,19 @@ Action: store_false
 Include the thoughts as part of the conversation history
 
 Action: store_false
+
+---
+
+### no-strip-thoughts-logs
+
+Include the thoughts as part of the logs
+
+Action: store_false
+
+---
+
+### no-strip-thoughts-uploads
+
+Include the thoughts as part of the uploads
+
+Action: store_false
