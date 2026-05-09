@@ -207,7 +207,7 @@ class Bottom(tk.Frame):
 
         display.scroll_item_down()
 
-    def bind_wheel(self, button) -> None:
+    def bind_wheel(self, button: ButtonBox) -> None:
         button.set_bind("<Button-4>", lambda e: self.scroll_up())
         button.set_bind("<Button-5>", lambda e: self.scroll_down())
         button.set_bind("<Button-2>", lambda e: self.autoscroll_down())
