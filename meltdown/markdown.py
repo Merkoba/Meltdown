@@ -1020,10 +1020,12 @@ class Markdown:
                     content = True
 
                 if started and ended and (not marked):
-                    line = f"{Output.marker_response}{line}"
+                    full_line = f"{Output.marker_response}{line}"
                     marked = True
+                else:
+                    full_line = line
 
-                new_lines.append(line)
+                new_lines.append(full_line)
 
         if (not started) or (not ended):
             return False
