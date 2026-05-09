@@ -676,9 +676,9 @@ class Output(tk.Text):
         self.update_idletasks()
 
         if to_response:
-            self.to_response()
+            self.after(500, self.to_response)
         elif to_bottom:
-            self.to_bottom(True)
+            self.after(500, lambda: self.to_bottom(True))
 
     def update_font(self) -> None:
         self.set_font()
@@ -1414,3 +1414,4 @@ class Output(tk.Text):
         self.auto_bottom = False
         self.mark_set("insert", f"{target_line}.0")
         self.see(f"{target_line}.0")
+        self.scroll_action()
