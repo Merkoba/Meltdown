@@ -29,7 +29,7 @@ class Formats:
         name_user = ""
         name_ai = ""
 
-        if mode == "log":
+        if mode in ("log", "view"):
             if args.log_name_user:
                 name_user = args.log_name_user
 
@@ -53,7 +53,7 @@ class Formats:
         return name_user, name_ai
 
     def get_avatars(self, mode: str) -> bool:
-        if mode == "log":
+        if mode in ("log", "view"):
             return args.avatars_logs
 
         if mode == "upload":
@@ -62,7 +62,7 @@ class Formats:
         return True
 
     def get_separate(self, mode: str) -> bool:
-        if mode == "log":
+        if mode in ("log", "view"):
             return args.separate_logs
 
         if mode == "upload":
@@ -71,7 +71,7 @@ class Formats:
         return True
 
     def get_files(self, mode: str) -> bool:
-        if mode == "log":
+        if mode in ("log", "view"):
             return args.files_logs
 
         if mode == "upload":
@@ -80,7 +80,7 @@ class Formats:
         return True
 
     def get_generic(self, mode: str) -> bool:
-        if mode == "log":
+        if mode in ("log", "view"):
             return args.generic_names_logs
 
         if mode == "upload":
@@ -98,7 +98,7 @@ class Formats:
         )
 
     def get_extra_info(self, name_mode: str) -> bool:
-        if name_mode == "log":
+        if name_mode in ("log", "view"):
             return args.extra_info_logs
 
         if name_mode == "upload":
@@ -342,7 +342,7 @@ class Formats:
         if not tabconvo:
             return
 
-        text = self.get_text(tabconvo.convo, name_mode="log")
+        text = self.get_text(tabconvo.convo, name_mode="view")
         name = display.get_tab_name(tabconvo.tab.tab_id)
 
         if text:
@@ -360,7 +360,7 @@ class Formats:
         if not tabconvo:
             return
 
-        text = self.get_json(tabconvo.convo, name_mode="log")
+        text = self.get_json(tabconvo.convo, name_mode="view")
         name = display.get_tab_name(tabconvo.tab.tab_id)
 
         if text:
@@ -378,7 +378,7 @@ class Formats:
         if not tabconvo:
             return
 
-        text = self.get_markdown(tabconvo.convo, name_mode="log")
+        text = self.get_markdown(tabconvo.convo, name_mode="view")
         name = display.get_tab_name(tabconvo.tab.tab_id)
 
         if text:
@@ -509,8 +509,10 @@ class Formats:
         return path
 
     def check_content(self, content: str, name_mode: str) -> str:
-        if ((name_mode == "log") and args.strip_thoughts_logs) or (
-            (name_mode == "upload") and args.strip_thoughts_uploads
+        if (
+            ((name_mode == "view") and args.strip_thoughts_views)
+            or ((name_mode == "log") and args.strip_thoughts_logs)
+            or ((name_mode == "upload") and args.strip_thoughts_uploads)
         ):
             content = utils.strip_thoughts(content)
 

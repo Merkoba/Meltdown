@@ -2083,5 +2083,11 @@ class ArgSpec:
             info="Include the thoughts as part of the uploads",
         )
 
+        self.add_argument(
+            "strip_thoughts_views",
+            action="store_true",
+            info="Don't include the thoughts as part of the views",
+        )
+
 
 argspec = ArgSpec()

@@ -351,6 +351,7 @@ class Args:
         self.strip_thoughts = True
         self.strip_thoughts_logs = True
         self.strip_thoughts_uploads = True
+        self.strip_thoughts_views = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -693,6 +694,7 @@ class Args:
             "case_insensitive_highlights",
             "bound_highlights",
             "input_placeholder",
+            "strip_thoughts_views",
         ]
 
         for n_item in normals:

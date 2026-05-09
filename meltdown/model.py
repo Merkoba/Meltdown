@@ -841,7 +841,7 @@ class Model:
             self.release_lock()
             return
 
-        res = ans.strip()
+        res = self.clean_response(ans)
         now_2 = utils.now()
 
         if res:
@@ -2195,6 +2195,23 @@ class Model:
             return None
 
         return [1.0] * config.num_gpus
+
+    def clean_response(self, res: str) -> str:
+        res = res.strip()
+        tag = "</think>"
+        idx = res.find(tag)
+
+        if idx == -1:
+            return res
+
+        end = idx + len(tag)
+        before = res[:end]
+        after = res[end:].strip()
+
+        if after:
+            return f"{before}\n{after}"
+
+        return before
 
 
 model = Model()
