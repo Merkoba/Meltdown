@@ -26,17 +26,16 @@ class Bottom(tk.Frame):
         ToolTip(self.bottom_button, tips["bottom_button"])
 
         self.bottom_button.grid(row=0, column=0, sticky="nsew")
-        self.bottom_button.set_bind("<Button-4>", lambda e: self.scroll_up())
-        self.bottom_button.set_bind("<Button-5>", lambda e: self.scroll_down())
-        self.bottom_button.set_bind("<Button-2>", lambda e: self.autoscroll_down())
-        self.bottom_button.set_bind("<Button-3>", lambda e: self.to_top())
+        self.bind_wheel(self.bottom_button)
 
         self.up_button = ButtonBox(self, text="Up", command=self.on_up)
         self.up_button.grid(row=0, column=1, sticky="nsew")
+        self.bind_wheel(self.up_button)
         ToolTip(self.up_button, tips["bottom_button_up"])
 
         self.down_button = ButtonBox(self, text="Down", command=self.on_down)
         self.down_button.grid(row=0, column=2, sticky="nsew")
+        self.bind_wheel(self.down_button)
         ToolTip(self.down_button, tips["bottom_button_down"])
 
         self.autoscroll_slower_button = ButtonBox(
@@ -207,3 +206,9 @@ class Bottom(tk.Frame):
         from .display import display
 
         display.scroll_item_down()
+
+    def bind_wheel(self, button) -> None:
+        button.set_bind("<Button-4>", lambda e: self.scroll_up())
+        button.set_bind("<Button-5>", lambda e: self.scroll_down())
+        button.set_bind("<Button-2>", lambda e: self.autoscroll_down())
+        button.set_bind("<Button-3>", lambda e: self.to_top())
