@@ -1018,7 +1018,8 @@ class Markdown:
                 if started and (not ended) and line.strip():
                     content = True
 
-                new_lines.append(line)
+                full_line = f"{Output.marker_response}{line}"
+                new_lines.append(full_line)
 
         if (not started) or (not ended):
             return False
