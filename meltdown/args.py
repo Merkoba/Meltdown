@@ -347,6 +347,7 @@ class Args:
         self.tooltip_count = True
         self.upload_title = ""
         self.auto_scroll = True
+        self.auto_scroll_response = True
         self.show_thinking = True
         self.strip_thoughts = True
         self.strip_thoughts_logs = True
@@ -448,6 +449,7 @@ class Args:
             ("no_log_references", "log_references"),
             ("no_tooltip_count", "tooltip_count"),
             ("no_auto_scroll", "auto_scroll"),
+            ("no_auto_scroll_response", "auto_scroll_response"),
             ("no_show_thinking", "show_thinking"),
             ("no_strip_thoughts", "strip_thoughts"),
             ("no_strip_thoughts_logs", "strip_thoughts_logs"),

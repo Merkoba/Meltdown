@@ -454,6 +454,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_auto_scroll_response",
+            action="store_false",
+            info="Don't scroll to the response point when thinking is done",
+        )
+
+        self.add_argument(
             "no_fill_prompt",
             action="store_false",
             info="Don't fill the text input prompt in some cases when empty",

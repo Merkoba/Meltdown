@@ -1043,7 +1043,9 @@ class Display:
         self.clear_tab_streaming()
 
         self.format_text(
-            self.tab_streaming, to_bottom=args.auto_scroll, to_response=True
+            self.tab_streaming,
+            to_bottom=args.auto_scroll,
+            to_response=args.auto_scroll_response,
         )
 
         self.update_tooltip(self.tab_streaming)
