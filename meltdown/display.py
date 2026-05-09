@@ -964,7 +964,7 @@ class Display:
         if not tab:
             return
 
-        tab.get_output().to_response()
+        tab.get_output().scroll_item("last")
 
     def format_text(
         self,

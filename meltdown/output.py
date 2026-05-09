@@ -676,7 +676,7 @@ class Output(tk.Text):
         self.update_idletasks()
 
         if to_response:
-            self.to_response(True)
+            self.scroll_item("last")
         elif to_bottom:
             self.to_bottom(True)
 
@@ -1392,36 +1392,6 @@ class Output(tk.Text):
     def highlight_text(self, words: str) -> None:
         self.markdown.highlight_text(words)
 
-    def to_response(self, last: bool = False) -> None:
-        lines = self.get_text().split("\n")
-        marker_lines = []
-
-        for i, line in enumerate(lines):
-            if line.startswith(Output.marker_response):
-                marker_lines.append(i + 1)
-
-        if not marker_lines:
-            return
-
-        if last:
-            target_line = marker_lines[-1]
-        else:
-            try:
-                current_line = int(self.index("response_mark").split(".")[0])
-            except tk.TclError:
-                current_line = int(self.index("insert").split(".")[0])
-
-            target_line = marker_lines[0]
-
-            for line_num in marker_lines:
-                if line_num > current_line:
-                    target_line = line_num
-                    break
-
-        self.auto_bottom = False
-        self.mark_set("response_marker", f"{target_line}.0")
-        self.yview(f"{target_line}.0")
-
     def scroll_item(self, direction: str = "down") -> None:
         lines = self.get_text().split("\n")
         marker_lines = []
@@ -1438,7 +1408,9 @@ class Output(tk.Text):
         except tk.TclError:
             current_line = int(self.index("insert").split(".")[0])
 
-        if direction == "down":
+        if direction == "last":
+            target_line = marker_lines[-1]
+        elif direction == "down":
             target_line = marker_lines[0]
 
             for line_num in marker_lines:

@@ -1430,12 +1430,6 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "response",
-            "Scroll to the next response",
-            lambda a=None: display.to_response(),
-        )
-
-        self.add_cmd(
             "up",
             "Scroll to the next prompt/response above",
             lambda a=None: display.scroll_item_up(),

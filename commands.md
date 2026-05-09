@@ -1346,6 +1346,12 @@ Save a prompt for later
 
 ---
 
-### response
+### up
 
-Scroll to the next response
+Scroll to the next prompt/response above
+
+---
+
+### down
+
+Scroll to the next prompt/response below
