@@ -526,6 +526,14 @@ Action: store_false
 
 ---
 
+### no-auto-scroll-response
+
+Don't scroll to the response point when thinking is done
+
+Action: store_false
+
+---
+
 ### no-fill-prompt
 
 Don't fill the text input prompt in some cases when empty
@@ -3185,3 +3193,13 @@ Action: store_false
 Include the thoughts as part of the uploads
 
 Action: store_false
+
+---
+
+### strip-thoughts-views
+
+Don't include the thoughts as part of the views
+
+Default: False
+
+Action: store_true
