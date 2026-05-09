@@ -30,23 +30,17 @@ class Bottom(tk.Frame):
         self.bottom_button.set_bind("<Button-2>", lambda e: self.autoscroll_down())
         self.bottom_button.set_bind("<Button-3>", lambda e: self.to_top())
 
-        self.res_button = ButtonBox(
-            self, text="Res", command=self.on_res
-        )
-
-        self.res_button.grid(row=0, column=1, sticky="nsew")
-
         self.up_button = ButtonBox(
             self, text="Up", command=self.on_up
         )
 
-        self.up_button.grid(row=0, column=2, sticky="nsew")
+        self.up_button.grid(row=0, column=1, sticky="nsew")
 
         self.down_button = ButtonBox(
             self, text="Down", command=self.on_down
         )
 
-        self.down_button.grid(row=0, column=3, sticky="nsew")
+        self.down_button.grid(row=0, column=2, sticky="nsew")
 
 
         self.autoscroll_slower_button = ButtonBox(
@@ -221,8 +215,3 @@ class Bottom(tk.Frame):
         from .display import display
 
         display.scroll_item_down()
-
-    def on_res(self) -> None:
-        from .display import display
-
-        display.to_response()
