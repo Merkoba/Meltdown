@@ -497,6 +497,16 @@ class Output(tk.Text):
             autoscroll.stop(check=True)
             return "break"
 
+        def scroll_item_up() -> str:
+            self.scroll_item("up")
+            autoscroll.stop(check=True)
+            return "break"
+
+        def scroll_item_down() -> str:
+            self.scroll_item("down")
+            autoscroll.stop(check=True)
+            return "break"
+
         def home() -> str:
             self.to_top()
             autoscroll.stop()
@@ -528,11 +538,11 @@ class Output(tk.Text):
         self.bind("<Control-Shift-Button-5>", lambda e: self.move_right())
         self.bind("<Prior>", lambda e: scroll_up())
         self.bind("<Control-Prior>", lambda e: scroll_up(True))
-        self.bind("<Shift-Prior>", lambda e: scroll_up(True))
+        self.bind("<Shift-Prior>", lambda e: scroll_item_up())
         self.bind("<Control-KeyRelease-a>", lambda e: self.select_all())
         self.bind("<Next>", lambda e: scroll_down())
         self.bind("<Control-Next>", lambda e: scroll_down(True))
-        self.bind("<Shift-Next>", lambda e: scroll_down(True))
+        self.bind("<Shift-Next>", lambda e: scroll_item_down())
         self.bind("<KeyPress-Home>", lambda e: home())
         self.bind("<KeyPress-End>", lambda e: end())
         self.bind("<Configure>", lambda e: self.update_size())
