@@ -373,8 +373,8 @@ class Keyboard:
             help="Scroll up",
             on_ctrl=lambda: run_command("scrollupmore"),
             ctrl_help="Scroll up more",
-            on_shift=lambda: run_command("scrollupmore"),
-            shift_help="Scroll up more",
+            on_shift=lambda: run_command("itemup"),
+            shift_help="Go to the item above",
         )
 
         self.register(
@@ -383,8 +383,8 @@ class Keyboard:
             help="Scroll down",
             on_ctrl=lambda: run_command("scrolldownmore"),
             ctrl_help="Scroll down more",
-            on_shift=lambda: run_command("scrolldownmore"),
-            shift_help="Scroll down more",
+            on_shift=lambda: run_command("itemdown"),
+            shift_help="Go to the item below",
         )
 
         self.register(
