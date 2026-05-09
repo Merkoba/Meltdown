@@ -955,6 +955,17 @@ class Display:
 
         return not bool(tabconvo.convo.items)
 
+    def scroll_to_response(self, tab_id: str | None = None):
+        if not tab_id:
+            tab_id = self.current_tab
+
+        tab = self.get_tab(tab_id)
+
+        if not tab:
+            return
+
+        tab.get_output().scroll_to_response()
+
     def format_text(
         self,
         tab_id: str | None = None,
@@ -1028,6 +1039,7 @@ class Display:
         self.book.remove_highlights()
         self.clear_tab_streaming()
         self.format_text(self.tab_streaming, to_bottom=args.auto_scroll)
+        self.scroll_to_response(self.tab_streaming)
         self.update_tooltip(self.tab_streaming)
 
         if args.auto_program:

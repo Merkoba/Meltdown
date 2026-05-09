@@ -1385,3 +1385,26 @@ class Output(tk.Text):
 
     def highlight_text(self, words: str) -> None:
         self.markdown.highlight_text(words)
+
+    def scroll_to_response(self) -> None:
+        lines = self.get_text().split("\n")
+        marker_lines = []
+
+        for i, line in enumerate(lines):
+            if line.startswith(Output.marker_response):
+                marker_lines.append(i + 1)
+
+        if not marker_lines:
+            return
+
+        current_line = int(self.index("insert").split(".")[0])
+        target_line = marker_lines[0]
+
+        for line_num in marker_lines:
+            if line_num > current_line:
+                target_line = line_num
+                break
+
+        self.auto_bottom = False
+        self.mark_set("insert", f"{target_line}.0")
+        self.see(f"{target_line}.0")
