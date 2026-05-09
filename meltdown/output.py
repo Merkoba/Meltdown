@@ -628,6 +628,10 @@ class Output(tk.Text):
 
     def scroll_up(self, check: bool = False, more: bool = False) -> None:
         amount = 0 - args.scroll_pixels
+
+        if more:
+            amount -= args.scroll_pixels
+
         self.yview_scroll(amount, "pixels")
 
         if check:
@@ -635,6 +639,10 @@ class Output(tk.Text):
 
     def scroll_down(self, check: bool = False, more: bool = False) -> None:
         amount = args.scroll_pixels
+
+        if more:
+            amount += args.scroll_pixels
+
         self.yview_scroll(amount, "pixels")
 
         if check:
