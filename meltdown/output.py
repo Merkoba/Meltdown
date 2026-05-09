@@ -1416,7 +1416,4 @@ class Output(tk.Text):
 
         self.auto_bottom = False
         self.mark_set("insert", f"{target_line}.0")
-
-        # Places the target line at the top of the view
-        # and natively triggers your configured yscrollcommand
         self.yview(f"{target_line}.0")
