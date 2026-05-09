@@ -676,9 +676,9 @@ class Output(tk.Text):
         self.update_idletasks()
 
         if to_response:
-            self.after(500, lambda: self.to_response(True))
+            self.to_response(True)
         elif to_bottom:
-            self.after(500, lambda: self.to_bottom(True))
+            self.to_bottom(True)
 
     def update_font(self) -> None:
         self.set_font()
@@ -1416,5 +1416,7 @@ class Output(tk.Text):
 
         self.auto_bottom = False
         self.mark_set("insert", f"{target_line}.0")
-        self.see(f"{target_line}.0")
-        self.display.check_scroll_buttons(tab_id=self.tab_id)
+
+        # Places the target line at the top of the view
+        # and natively triggers your configured yscrollcommand
+        self.yview(f"{target_line}.0")
