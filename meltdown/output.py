@@ -676,7 +676,7 @@ class Output(tk.Text):
         self.update_idletasks()
 
         if to_response:
-            self.after(500, self.to_response)
+            self.after(500, lambda: self.to_response(True))
         elif to_bottom:
             self.after(500, lambda: self.to_bottom(True))
 
@@ -1392,7 +1392,7 @@ class Output(tk.Text):
     def highlight_text(self, words: str) -> None:
         self.markdown.highlight_text(words)
 
-    def to_response(self) -> None:
+    def to_response(self, last: bool = False) -> None:
         lines = self.get_text().split("\n")
         marker_lines = []
 
@@ -1403,13 +1403,16 @@ class Output(tk.Text):
         if not marker_lines:
             return
 
-        current_line = int(self.index("insert").split(".")[0])
-        target_line = marker_lines[0]
+        if last:
+            target_line = marker_lines[-1]
+        else:
+            current_line = int(self.index("insert").split(".")[0])
+            target_line = marker_lines[0]
 
-        for line_num in marker_lines:
-            if line_num > current_line:
-                target_line = line_num
-                break
+            for line_num in marker_lines:
+                if line_num > current_line:
+                    target_line = line_num
+                    break
 
         self.auto_bottom = False
         self.mark_set("insert", f"{target_line}.0")
