@@ -24,24 +24,18 @@ class Bottom(tk.Frame):
         )
 
         ToolTip(self.bottom_button, tips["bottom_button"])
+
         self.bottom_button.grid(row=0, column=0, sticky="nsew")
         self.bottom_button.set_bind("<Button-4>", lambda e: self.scroll_up())
         self.bottom_button.set_bind("<Button-5>", lambda e: self.scroll_down())
         self.bottom_button.set_bind("<Button-2>", lambda e: self.autoscroll_down())
         self.bottom_button.set_bind("<Button-3>", lambda e: self.to_top())
 
-        self.up_button = ButtonBox(
-            self, text="Up", command=self.on_up
-        )
-
+        self.up_button = ButtonBox(self, text="Up", command=self.on_up)
         self.up_button.grid(row=0, column=1, sticky="nsew")
 
-        self.down_button = ButtonBox(
-            self, text="Down", command=self.on_down
-        )
-
+        self.down_button = ButtonBox(self, text="Down", command=self.on_down)
         self.down_button.grid(row=0, column=2, sticky="nsew")
-
 
         self.autoscroll_slower_button = ButtonBox(
             self, text="-", command=autoscroll.slower, style="alt"
@@ -118,8 +112,6 @@ class Bottom(tk.Frame):
             self.up_button.set_text("Up")
             self.down_button.set_style("normal")
             self.down_button.set_text("Down")
-            self.res_button.set_style("normal")
-            self.res_button.set_text("Res")
             self.autoscroll_button.set_text(autoscroll.get_text())
             self.check_autoscroll()
             self.buttons_enabled = True
@@ -140,8 +132,6 @@ class Bottom(tk.Frame):
             self.up_button.set_text("")
             self.down_button.set_style("disabled")
             self.down_button.set_text("")
-            self.res_button.set_style("disabled")
-            self.res_button.set_text("")
             self.autoscroll_button.set_style("disabled")
             self.autoscroll_button.set_text("")
             self.buttons_enabled = False

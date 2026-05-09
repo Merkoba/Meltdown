@@ -1555,7 +1555,6 @@ class Display:
 
         output.scroll_item("up")
 
-
     def scroll_item_down(self, tab_id: str | None = None) -> None:
         if not tab_id:
             tab_id = self.current_tab

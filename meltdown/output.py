@@ -1405,7 +1405,9 @@ class Output(tk.Text):
         marker_lines = []
 
         for i, line in enumerate(lines):
-            if line.startswith((Output.marker_user, Output.marker_ai, Output.marker_response)):
+            if line.startswith(
+                (Output.marker_user, Output.marker_ai, Output.marker_response)
+            ):
                 marker_lines.append(i + 1)
 
         if not marker_lines:
