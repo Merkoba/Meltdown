@@ -2209,7 +2209,7 @@ class Model:
         after = res[end:].strip()
 
         if after:
-            return f"{before}\n{after}"
+            return f"{before}\n\n{after}"
 
         return before
 

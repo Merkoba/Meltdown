@@ -1006,7 +1006,12 @@ class Markdown:
                 if started and (not content):
                     no_think = True
 
-                new_lines.append(f"\n{end}")
+                token = f"\n{end}"
+
+                if ((i + 1) < len(lines)) and lines[i + 1].strip():
+                    token += "\n"
+
+                new_lines.append(token)
                 end_index = i
                 ended = True
             else:
