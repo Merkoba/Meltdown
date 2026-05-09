@@ -1417,4 +1417,4 @@ class Output(tk.Text):
         self.auto_bottom = False
         self.mark_set("insert", f"{target_line}.0")
         self.see(f"{target_line}.0")
-        self.scroll_action()
+        self.display.check_scroll_buttons(tab_id=self.tab_id)
