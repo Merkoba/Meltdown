@@ -1544,5 +1544,28 @@ class Display:
 
         model.prompt(args.dislike_prompt, tab_id=tab_id)
 
+    def scroll_item_up(self, tab_id: str | None = None) -> None:
+        if not tab_id:
+            tab_id = self.current_tab
+
+        output = self.get_output(tab_id)
+
+        if not output:
+            return
+
+        output.scroll_item("up")
+
+
+    def scroll_item_down(self, tab_id: str | None = None) -> None:
+        if not tab_id:
+            tab_id = self.current_tab
+
+        output = self.get_output(tab_id)
+
+        if not output:
+            return
+
+        output.scroll_item("down")
+
 
 display = Display()

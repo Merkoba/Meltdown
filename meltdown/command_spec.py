@@ -1435,5 +1435,17 @@ class CommandSpec:
             lambda a=None: display.to_response(),
         )
 
+        self.add_cmd(
+            "up",
+            "Scroll to the next prompt/response above",
+            lambda a=None: display.scroll_item_up(),
+        )
+
+        self.add_cmd(
+            "down",
+            "Scroll to the next prompt/response below",
+            lambda a=None: display.scroll_item_down(),
+        )
+
 
 command_spec = CommandSpec()

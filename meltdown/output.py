@@ -1406,7 +1406,11 @@ class Output(tk.Text):
         if last:
             target_line = marker_lines[-1]
         else:
-            current_line = int(self.index("insert").split(".")[0])
+            try:
+                current_line = int(self.index("response_mark").split(".")[0])
+            except tk.TclError:
+                current_line = int(self.index("insert").split(".")[0])
+
             target_line = marker_lines[0]
 
             for line_num in marker_lines:
@@ -1415,5 +1419,40 @@ class Output(tk.Text):
                     break
 
         self.auto_bottom = False
-        self.mark_set("insert", f"{target_line}.0")
+        self.mark_set("response_marker", f"{target_line}.0")
+        self.yview(f"{target_line}.0")
+
+    def scroll_item(self, direction: str = "down") -> None:
+        lines = self.get_text().split("\n")
+        marker_lines = []
+
+        for i, line in enumerate(lines):
+            if line.startswith((Output.marker_user, Output.marker_ai)):
+                marker_lines.append(i + 1)
+
+        if not marker_lines:
+            return
+
+        try:
+            current_line = int(self.index("scroll_item_mark").split(".")[0])
+        except tk.TclError:
+            current_line = int(self.index("insert").split(".")[0])
+
+        if direction == "down":
+            target_line = marker_lines[0]
+
+            for line_num in marker_lines:
+                if line_num > current_line:
+                    target_line = line_num
+                    break
+        else:
+            target_line = marker_lines[-1]
+
+            for line_num in reversed(marker_lines):
+                if line_num < current_line:
+                    target_line = line_num
+                    break
+
+        self.auto_bottom = False
+        self.mark_set("scroll_item_mark", f"{target_line}.0")
         self.yview(f"{target_line}.0")

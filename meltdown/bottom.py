@@ -30,6 +30,25 @@ class Bottom(tk.Frame):
         self.bottom_button.set_bind("<Button-2>", lambda e: self.autoscroll_down())
         self.bottom_button.set_bind("<Button-3>", lambda e: self.to_top())
 
+        self.res_button = ButtonBox(
+            self, text="Res", command=self.on_res
+        )
+
+        self.res_button.grid(row=0, column=1, sticky="nsew")
+
+        self.up_button = ButtonBox(
+            self, text="Up", command=self.on_up
+        )
+
+        self.up_button.grid(row=0, column=2, sticky="nsew")
+
+        self.down_button = ButtonBox(
+            self, text="Down", command=self.on_down
+        )
+
+        self.down_button.grid(row=0, column=3, sticky="nsew")
+
+
         self.autoscroll_slower_button = ButtonBox(
             self, text="-", command=autoscroll.slower, style="alt"
         )
@@ -55,9 +74,9 @@ class Bottom(tk.Frame):
         ToolTip(self.autoscroll_faster_button, tips["autoscroll_faster"])
 
         if args.show_autoscroll:
-            self.autoscroll_slower_button.grid(row=0, column=1, sticky="nsew")
-            self.autoscroll_button.grid(row=0, column=2, sticky="nsew")
-            self.autoscroll_faster_button.grid(row=0, column=3, sticky="nsew")
+            self.autoscroll_slower_button.grid(row=0, column=4, sticky="nsew")
+            self.autoscroll_button.grid(row=0, column=5, sticky="nsew")
+            self.autoscroll_faster_button.grid(row=0, column=6, sticky="nsew")
 
         self.autoscroll_button.set_bind("<Button-2>", lambda e: autoscroll.reset())
         self.autoscroll_button.set_bind("<Button-3>", lambda e: self.autoscroll_up())
@@ -101,6 +120,12 @@ class Bottom(tk.Frame):
         if not args.bottom_autohide:
             self.bottom_button.set_style("normal")
             self.bottom_button.set_text(self.bottom_text)
+            self.up_button.set_style("normal")
+            self.up_button.set_text("Up")
+            self.down_button.set_style("normal")
+            self.down_button.set_text("Down")
+            self.res_button.set_style("normal")
+            self.res_button.set_text("Res")
             self.autoscroll_button.set_text(autoscroll.get_text())
             self.check_autoscroll()
             self.buttons_enabled = True
@@ -117,6 +142,12 @@ class Bottom(tk.Frame):
         if not args.bottom_autohide:
             self.bottom_button.set_style("disabled")
             self.bottom_button.set_text("")
+            self.up_button.set_style("disabled")
+            self.up_button.set_text("")
+            self.down_button.set_style("disabled")
+            self.down_button.set_text("")
+            self.res_button.set_style("disabled")
+            self.res_button.set_text("")
             self.autoscroll_button.set_style("disabled")
             self.autoscroll_button.set_text("")
             self.buttons_enabled = False
@@ -180,3 +211,18 @@ class Bottom(tk.Frame):
             self.autoscroll_button.set_style("active")
         else:
             self.autoscroll_button.set_style("alt")
+
+    def on_up(self) -> None:
+        from .display import display
+
+        display.scroll_item_up()
+
+    def on_down(self) -> None:
+        from .display import display
+
+        display.scroll_item_down()
+
+    def on_res(self) -> None:
+        from .display import display
+
+        display.to_response()
