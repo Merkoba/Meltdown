@@ -1346,12 +1346,12 @@ Save a prompt for later
 
 ---
 
-### up
+### itemup
 
 Scroll to the next prompt/response above
 
 ---
 
-### down
+### itemdown
 
 Scroll to the next prompt/response below

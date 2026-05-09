@@ -34,7 +34,7 @@ Scroll up
 
 Ctrl: Scroll up more
 
-Shift: Scroll up more
+Shift: Go to the item above
 
 ---
 
@@ -44,7 +44,7 @@ Scroll down
 
 Ctrl: Scroll down more
 
-Shift: Scroll down more
+Shift: Go to the item below
 
 ---
 
