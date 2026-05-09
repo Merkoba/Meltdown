@@ -33,9 +33,11 @@ class Bottom(tk.Frame):
 
         self.up_button = ButtonBox(self, text="Up", command=self.on_up)
         self.up_button.grid(row=0, column=1, sticky="nsew")
+        ToolTip(self.up_button, tips["bottom_button_up"])
 
         self.down_button = ButtonBox(self, text="Down", command=self.on_down)
         self.down_button.grid(row=0, column=2, sticky="nsew")
+        ToolTip(self.down_button, tips["bottom_button_down"])
 
         self.autoscroll_slower_button = ButtonBox(
             self, text="-", command=autoscroll.slower, style="alt"

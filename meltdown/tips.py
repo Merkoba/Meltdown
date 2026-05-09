@@ -14,6 +14,8 @@ tips = {
     "close_button": "Close tabs. Middle click to close all. Shift click to close empty. Ctrl click to close old",
     "top_button": f"Scroll to the top. {scroll}",
     "bottom_button": f"Scroll to the bottom. {scroll}. Right click to go to the top",
+    "bottom_button_up": f"Go to the next prompt or response above",
+    "bottom_button_down": f"Go to the next prompt or response below",
     "clear_input_button": "Clear the input",
     "prev_button": "Previous item in the input history",
     "next_button": "Next item in the input history",

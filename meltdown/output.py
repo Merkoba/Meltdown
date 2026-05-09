@@ -1413,27 +1413,42 @@ class Output(tk.Text):
         if not marker_lines:
             return
 
+        top_line = int(self.index("@0,0").split(".")[0])
+        bottom_line = int(self.index(f"@0,{self.winfo_height()}").split(".")[0])
+
         try:
             current_line = int(self.index("scroll_item_mark").split(".")[0])
         except tk.TclError:
-            current_line = int(self.index("insert").split(".")[0])
+            current_line = top_line
+
+        if not (top_line <= current_line <= bottom_line):
+            current_line = top_line
+
+        target_line = None
 
         if direction == "last":
             target_line = marker_lines[-1]
         elif direction == "down":
-            target_line = marker_lines[0]
-
             for line_num in marker_lines:
                 if line_num > current_line:
                     target_line = line_num
                     break
         else:
-            target_line = marker_lines[-1]
-
             for line_num in reversed(marker_lines):
                 if line_num < current_line:
                     target_line = line_num
                     break
+
+        if target_line is None:
+            return
+
+        # Strict visual direction checks to prevent unnatural jumps
+        if direction == "down":
+            if target_line <= top_line:
+                return
+        elif direction != "last":
+            if target_line >= top_line:
+                return
 
         self.auto_bottom = False
         self.mark_set("scroll_item_mark", f"{target_line}.0")
