@@ -644,7 +644,11 @@ class Output(tk.Text):
         return self.display.get_tab(self.tab_id)
 
     def format_text(
-        self, mode: str = "normal", force: bool = False, to_bottom: bool = True
+        self,
+        mode: str = "normal",
+        force: bool = False,
+        to_bottom: bool = True,
+        to_response: bool = False,
     ) -> None:
         tab = self.get_tab()
 
@@ -671,7 +675,9 @@ class Output(tk.Text):
         self.disable()
         self.update_idletasks()
 
-        if to_bottom:
+        if to_response:
+            self.to_response()
+        elif to_bottom:
             self.to_bottom(True)
 
     def update_font(self) -> None:
@@ -1386,7 +1392,7 @@ class Output(tk.Text):
     def highlight_text(self, words: str) -> None:
         self.markdown.highlight_text(words)
 
-    def scroll_to_response(self) -> None:
+    def to_response(self) -> None:
         lines = self.get_text().split("\n")
         marker_lines = []
 

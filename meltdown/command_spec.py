@@ -1432,7 +1432,7 @@ class CommandSpec:
         self.add_cmd(
             "response",
             "Scroll to the next response",
-            lambda a=None: display.scroll_to_response()
+            lambda a=None: display.to_response(),
         )
 
 

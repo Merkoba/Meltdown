@@ -955,7 +955,7 @@ class Display:
 
         return not bool(tabconvo.convo.items)
 
-    def scroll_to_response(self, tab_id: str | None = None):
+    def to_response(self, tab_id: str | None = None):
         if not tab_id:
             tab_id = self.current_tab
 
@@ -964,7 +964,7 @@ class Display:
         if not tab:
             return
 
-        tab.get_output().scroll_to_response()
+        tab.get_output().to_response()
 
     def format_text(
         self,
@@ -972,6 +972,7 @@ class Display:
         mode: str = "normal",
         force: bool = False,
         to_bottom: bool = True,
+        to_response: bool = False,
     ) -> None:
         if not tab_id:
             tab_id = self.current_tab
@@ -981,7 +982,9 @@ class Display:
         if not tab:
             return
 
-        tab.get_output().format_text(mode=mode, force=force, to_bottom=to_bottom)
+        tab.get_output().format_text(
+            mode=mode, force=force, to_bottom=to_bottom, to_response=to_response
+        )
 
     def select_first_tab(self) -> None:
         self.book.select_first()
@@ -1038,8 +1041,11 @@ class Display:
         app.border_effect_off()
         self.book.remove_highlights()
         self.clear_tab_streaming()
-        self.format_text(self.tab_streaming, to_bottom=args.auto_scroll)
-        self.scroll_to_response(self.tab_streaming)
+
+        self.format_text(
+            self.tab_streaming, to_bottom=args.auto_scroll, to_response=True
+        )
+
         self.update_tooltip(self.tab_streaming)
 
         if args.auto_program:
