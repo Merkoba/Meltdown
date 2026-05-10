@@ -64,6 +64,7 @@ It's written 100% in `python` and uses `tkinter` for the GUI.
 1. [Browser](#browser)
 1. [Up/Down](#updown)
 1. [Thinking](#thinking)
+1. [ToolCalling](#toolcalling)
 
 ### Docs
 
@@ -1202,3 +1203,11 @@ The thought process is exposed, or hidden, it can be configured through argument
 It supports thoughts by models like `Deepseek` that add it to the response itself, and thoughts like `Kimi` that expose it through `reasoning_content`.
 
 The logs and uploads can also be configured to include the thought process or not.
+
+## Thinking <a name="thinking"></a>
+
+There is support for tool calling if the models support it.
+
+Right now there's a tool to allow the models to search the internet.
+
+This can be enabled or disabled on the interface.
