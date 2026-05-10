@@ -62,6 +62,8 @@ It's written 100% in `python` and uses `tkinter` for the GUI.
 1. [Memory](#memory)
 1. [Next](#next)
 1. [Browser](#browser)
+1. [Up/Down](#updown)
+1. [Thinking](#thinking)
 
 ### Docs
 
@@ -1182,3 +1184,21 @@ There's a custom-made file picker to browse and pick files and dirs.
 It allows keyboard shortcuts like Backspace, Arrows, typeahead, Enter.
 
 ![](img/browser.png)
+
+## Up & Down <a name="updown"></a>
+
+On the bottom there are `Up` and `Down` buttons.
+
+These scroll to steps in the conversation, above or below.
+
+The steps are the user prompts, the ai responses, and the points after `thinking`.
+
+For instance pressing `Down` multiple times would go to the next user prompt, then the next ai answer, and then the point where the ai had all its thoughts laid out and gave the real answer.
+
+## Thinking <a name="thinking"></a>
+
+The thought process is exposed, or hidden, it can be configured through arguments.
+
+It supports thoughts by models like `Deepseek` that add it the response itself, and thoughts like `Kimi` that expose it through `reasoning_content`.
+
+The logs and uploads can also be configured to include the thought process or not.
