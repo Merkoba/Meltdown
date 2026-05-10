@@ -257,12 +257,11 @@ class FilePicker:
             else:
                 self.search_string = char
                 self.current_match_index = -1
+        elif self.search_string == char:
+            pass
         else:
-            if self.search_string == char:
-                pass
-            else:
-                self.search_string += char
-                self.current_match_index = -1
+            self.search_string += char
+            self.current_match_index = -1
 
         self.last_key_time = current_time
 
@@ -286,7 +285,9 @@ class FilePicker:
         if self.current_match_index == -1 or len(self.search_string) > 1:
             self.current_match_index = 0
         else:
-            self.current_match_index = (self.current_match_index + 1) % len(matching_items)
+            self.current_match_index = (self.current_match_index + 1) % len(
+                matching_items
+            )
 
         selected_item = matching_items[self.current_match_index]
         self.tree.selection_set(selected_item)
