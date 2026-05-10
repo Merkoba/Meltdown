@@ -1204,7 +1204,7 @@ It supports thoughts by models like `Deepseek` that add it to the response itsel
 
 The logs and uploads can also be configured to include the thought process or not.
 
-## Thinking <a name="thinking"></a>
+## Tool Calling <a name="toolcalling"></a>
 
 There is support for tool calling if the models support it.
 
