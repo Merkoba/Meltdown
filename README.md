@@ -1199,6 +1199,6 @@ For instance pressing `Down` multiple times would go to the next user prompt, th
 
 The thought process is exposed, or hidden, it can be configured through arguments.
 
-It supports thoughts by models like `Deepseek` that add it the response itself, and thoughts like `Kimi` that expose it through `reasoning_content`.
+It supports thoughts by models like `Deepseek` that add it to the response itself, and thoughts like `Kimi` that expose it through `reasoning_content`.
 
 The logs and uploads can also be configured to include the thought process or not.
