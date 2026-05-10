@@ -21,7 +21,7 @@ class Config:
         self.max_file_list = 100
         self.save_delay = 500
         self.save_after = ""
-        self.token_limit = 0.88
+        self.token_limit = 0.9
         self.max_name_length = 50
         self.max_file_name_length = 50
         self.similar_threshold = 0.7

@@ -59,9 +59,9 @@ class FilePicker:
         self.dialog.geometry(f"{self.width}x{self.height}+{x}+{y}")
 
         # Track last key pressed for cycling
-        self.last_key = None
         self.last_key_time = 0.0
         self.current_match_index = -1
+        self.search_string = ""
 
         self.setup_ui()
         self.populate_tree(self.selected_path)
@@ -101,6 +101,7 @@ class FilePicker:
         self.tree.bind("<KeyPress>", self.on_key_press)
         self.tree.bind("<Return>", self.on_double_click)
         self.tree.bind("<BackSpace>", self.on_backspace)
+        self.dialog.bind("<Escape>", self.cancel_clicked)
 
         # Buttons
         button_frame = ttk.Frame(self.dialog)
@@ -119,7 +120,7 @@ class FilePicker:
         for citem in self.tree.get_children():
             self.tree.delete(citem)
 
-        self.last_key = None
+        self.search_string = ""
         self.current_match_index = -1
 
         ppath = Path(path)
@@ -217,7 +218,7 @@ class FilePicker:
         self.result = self.selected_path
         self.dialog.destroy()
 
-    def cancel_clicked(self) -> None:
+    def cancel_clicked(self, event: Any = None) -> None:
         self.result = None
         self.dialog.destroy()
 
@@ -227,10 +228,14 @@ class FilePicker:
 
     def on_path_entry_change(self, event: Any) -> None:
         new_path = self.path_var.get()
+        p = Path(new_path)
 
-        if Path(new_path).is_dir():
+        if p.is_dir():
             self.selected_path = new_path
             self.populate_tree(new_path)
+        elif p.is_file() and p.suffix:
+            self.result = new_path
+            self.dialog.destroy()
         else:
             # Maybe show an error or just revert to the last valid path
             self.path_var.set(self.selected_path)
@@ -244,11 +249,20 @@ class FilePicker:
             return
 
         current_time = time.time()
+        time_diff = current_time - self.last_key_time
 
-        # Reset cycling if different key or timeout (1 second)
-        if char != self.last_key or (current_time - self.last_key_time) > 1.0:
-            self.last_key = char
-            self.current_match_index = -1
+        if time_diff > 0.35:
+            if self.search_string == char:
+                pass
+            else:
+                self.search_string = char
+                self.current_match_index = -1
+        else:
+            if self.search_string == char:
+                pass
+            else:
+                self.search_string += char
+                self.current_match_index = -1
 
         self.last_key_time = current_time
 
@@ -262,14 +276,18 @@ class FilePicker:
             if " " in item_text:
                 name = item_text.split(" ", 1)[1]
 
-                if name.lower().startswith(char):
+                if name.lower().startswith(self.search_string):
                     matching_items.append(item_id)
 
         if not matching_items:
             return
 
         # Cycle through matches
-        self.current_match_index = (self.current_match_index + 1) % len(matching_items)
+        if self.current_match_index == -1 or len(self.search_string) > 1:
+            self.current_match_index = 0
+        else:
+            self.current_match_index = (self.current_match_index + 1) % len(matching_items)
+
         selected_item = matching_items[self.current_match_index]
         self.tree.selection_set(selected_item)
         self.tree.focus(selected_item)
