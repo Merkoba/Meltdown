@@ -53,8 +53,8 @@ class ButtonBox(tk.Frame):
         self.label.grid(sticky="nsew")
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
-        self.label.bind("<Enter>", lambda e: self.on_enter())
-        self.label.bind("<Leave>", lambda e: self.on_leave())
+        self.label.bind("<Enter>", lambda e: self.on_enter(), add="+")
+        self.label.bind("<Leave>", lambda e: self.on_leave(), add="+")
 
     def on_enter(self) -> None:
         if self.style == "normal":
@@ -108,8 +108,8 @@ class ButtonBox(tk.Frame):
             else:
                 command()
 
-        self.bind(when, lambda e: cmd(e))
-        self.label.bind(when, lambda e: cmd(e))
+        self.bind(when, lambda e: cmd(e), add="+")
+        self.label.bind(when, lambda e: cmd(e), add="+")
 
     def set_style(self, style: str) -> None:
         self.label.configure(foreground=app.theme.button_foreground)

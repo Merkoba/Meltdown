@@ -44,14 +44,15 @@ class ToolTip:
         self.text = clean_string(text)
         self.tooltip: tk.Frame | None = None
         self.current_event: Any = None
+        self.clicked: bool = False
 
         if bind:
-            self.widget.bind("<Enter>", lambda e: self.schedule())
-            self.widget.bind("<Leave>", lambda e: self.hide())
-            self.widget.bind("<Button>", lambda e: self.hide())
+            self.widget.bind("<Enter>", lambda e: self.schedule(), add="+")
+            self.widget.bind("<Leave>", lambda e: self.on_leave(), add="+")
 
             def bind_scroll_events(widget: tk.Misc) -> None:
-                widget.bind("<Motion>", lambda e: self.update_event(e))
+                widget.bind("<Motion>", lambda e: self.update_event(e), add="+")
+                widget.bind("<Button-1>", lambda e: self.on_click(), add="+")
 
                 for child in widget.winfo_children():
                     bind_scroll_events(child)
@@ -72,7 +73,7 @@ class ToolTip:
         self.current_event = event
 
     def schedule(self) -> None:
-        if not args.tooltips:
+        if not args.tooltips or self.clicked:
             return
 
         ToolTip.hide_all()
@@ -146,3 +147,11 @@ class ToolTip:
 
     def append_text(self, text: str) -> None:
         self.text += f" {clean_string(text)}"
+
+    def on_leave(self) -> None:
+        self.clicked = False
+        self.hide()
+
+    def on_click(self) -> None:
+        self.clicked = True
+        self.hide()
