@@ -116,6 +116,12 @@ pipx install git+https://github.com/Merkoba/Meltdown#egg=meltdown[llama]
 
 The difference is `#egg=meltdown[llama]` added at the end.
 
+If that doesn't work try this:
+
+```sh
+pipx install "meltdown[llama] @ git+https://github.com/Merkoba/Meltdown"
+```
+
 For `amd` you might need to install some `vulkan` system packages.
 
 ---
