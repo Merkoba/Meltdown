@@ -100,6 +100,7 @@ class Logs:
         save_all: bool,
         name: str | None = None,
         tab_id: str | None = None,
+        toggle_thoughts: bool = False,
     ) -> None:
         num = 0
         last_log = ""
@@ -145,7 +146,7 @@ class Logs:
                 if not conversation.items:
                     continue
 
-                contents.append(self.get_content(mode, conversation))
+                contents.append(self.get_content(mode, conversation, toggle_thoughts))
 
             if mode == "text":
                 content = f"\n\n{self.separator}\n\n".join(contents)
@@ -167,7 +168,7 @@ class Logs:
                 if not conversation.items:
                     continue
 
-                content = self.get_content(mode, conversation)
+                content = self.get_content(mode, conversation, toggle_thoughts)
                 name_ = name or conversation.name
                 save(content, name_)
 
@@ -183,21 +184,38 @@ class Logs:
         if last_log:
             memory.set_value("last_log", last_log)
 
+    def to_text(
+        self,
+        save_all: bool = False,
+        name: str | None = None,
+        tab_id: str | None = None,
+        toggle_thoughts: bool = False,
+    ) -> None:
+        self.save(
+            "text", save_all, name, tab_id=tab_id, toggle_thoughts=toggle_thoughts
+        )
+
     def to_json(
         self,
         save_all: bool = False,
         name: str | None = None,
         tab_id: str | None = None,
+        toggle_thoughts: bool = False,
     ) -> None:
-        self.save("json", save_all, name, tab_id=tab_id)
+        self.save(
+            "json", save_all, name, tab_id=tab_id, toggle_thoughts=toggle_thoughts
+        )
 
     def to_markdown(
         self,
         save_all: bool = False,
         name: str | None = None,
         tab_id: str | None = None,
+        toggle_thoughts: bool = False,
     ) -> None:
-        self.save("markdown", save_all, name, tab_id=tab_id)
+        self.save(
+            "markdown", save_all, name, tab_id=tab_id, toggle_thoughts=toggle_thoughts
+        )
 
     def get_models(self, conversation: Conversation) -> list[str]:
         """Return unique model names used in the conversation, preserving order."""
@@ -308,15 +326,9 @@ class Logs:
         # Join items with the separator
         return f"\n\n{self.separator}\n\n".join(blocks)
 
-    def to_text(
-        self,
-        save_all: bool = False,
-        name: str | None = None,
-        tab_id: str | None = None,
-    ) -> None:
-        self.save("text", save_all, name, tab_id=tab_id)
-
-    def get_text(self, conversation: Conversation) -> str:
+    def get_text(
+        self, conversation: Conversation, toggle_thoughts: bool = False
+    ) -> str:
         if not conversation:
             return ""
 
@@ -335,7 +347,9 @@ class Logs:
             text = self.build_body_with_refs(conversation, ref_map=ref_map)
         else:
             # Build base content using existing formatter
-            text = formats.get_text(conversation, name_mode="log")
+            text = formats.get_text(
+                conversation, name_mode="log", toggle_thoughts=toggle_thoughts
+            )
 
             if not text:
                 return ""
@@ -363,16 +377,22 @@ class Logs:
 
         return full_text
 
-    def get_json(self, conversation: Conversation) -> str:
+    def get_json(
+        self, conversation: Conversation, toggle_thoughts: bool = False
+    ) -> str:
         if not conversation:
             return ""
 
         if not conversation.items:
             return ""
 
-        return formats.get_json(conversation, name_mode="log")
+        return formats.get_json(
+            conversation, name_mode="log", toggle_thoughts=toggle_thoughts
+        )
 
-    def get_markdown(self, conversation: Conversation) -> str:
+    def get_markdown(
+        self, conversation: Conversation, toggle_thoughts: bool = False
+    ) -> str:
         if not conversation:
             return ""
 
@@ -390,7 +410,9 @@ class Logs:
             text = self.build_body_with_refs(conversation, ref_map=ref_map)
         else:
             # Build base content using existing formatter
-            text = formats.get_markdown(conversation, name_mode="log")
+            text = formats.get_markdown(
+                conversation, name_mode="log", toggle_thoughts=toggle_thoughts
+            )
 
             if not text:
                 return ""
@@ -423,13 +445,15 @@ class Logs:
 
         app.open_generic(memory.last_log)
 
-    def get_content(self, mode: str, conversation: Conversation) -> str:
+    def get_content(
+        self, mode: str, conversation: Conversation, toggle_thoughts: bool = False
+    ) -> str:
         if mode == "text":
-            text = self.get_text(conversation)
+            text = self.get_text(conversation, toggle_thoughts)
         elif mode == "json":
-            text = self.get_json(conversation)
+            text = self.get_json(conversation, toggle_thoughts)
         elif mode == "markdown":
-            text = self.get_markdown(conversation)
+            text = self.get_markdown(conversation, toggle_thoughts)
         else:
             text = ""
 
