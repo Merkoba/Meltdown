@@ -64,9 +64,21 @@ Save conversation to a text file
 
 ---
 
+### logtext2
+
+Save conversation to a text file with thoughts toggled
+
+---
+
 ### logjson
 
 Save conversation to a JSON file
+
+---
+
+### logjson2
+
+Save conversation to a json file with thoughts toggled
 
 ---
 
@@ -76,9 +88,21 @@ Save conversation to a markdown file
 
 ---
 
+### logmarkdown2
+
+Save conversation to a markdown file with thoughts toggled
+
+---
+
 ### logtextall
 
 Save all conversations to text files
+
+---
+
+### logtextall2
+
+Save all conversations to text files with thoughts toggled
 
 ---
 
@@ -88,9 +112,21 @@ Save all conversations to JSON files
 
 ---
 
+### logjsonall2
+
+Save all conversations to json files with thoughts toggled
+
+---
+
 ### logmarkdownall
 
 Save all conversations to markdown files
+
+---
+
+### logmarkdownall2
+
+Save all conversations to markdown files with thoughts toggled
 
 ---
 
