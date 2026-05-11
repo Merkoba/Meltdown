@@ -133,11 +133,19 @@ class Upload:
         def action(include: bool) -> None:
             if self.service == "harambe":
                 self.privacy_picker(
-                    tab_id=tab_id, mode=mode, format_=format_, title=title, include_thoughts=include
+                    tab_id=tab_id,
+                    mode=mode,
+                    format_=format_,
+                    title=title,
+                    include_thoughts=include,
                 )
             else:
                 self.do_upload(
-                    tab_id=tab_id, mode=mode, format_=format_, title=title, include_thoughts=include
+                    tab_id=tab_id,
+                    mode=mode,
+                    format_=format_,
+                    title=title,
+                    include_thoughts=include,
                 )
 
         if not self.full:
@@ -170,7 +178,12 @@ class Upload:
 
         def action(priv: bool) -> None:
             self.do_upload(
-                tab_id=tab_id, mode=mode, format_=format_, public=priv, title=title, include_thoughts=include_thoughts
+                tab_id=tab_id,
+                mode=mode,
+                format_=format_,
+                public=priv,
+                title=title,
+                include_thoughts=include_thoughts,
             )
 
         if not self.full:
@@ -299,19 +312,31 @@ class Upload:
         if not text:
             if format_ == "markdown":
                 text = formats.get_markdown(
-                    tabconvo.convo, mode=mode, name_mode="upload", include_thoughts=include_thoughts
+                    tabconvo.convo,
+                    mode=mode,
+                    name_mode="upload",
+                    include_thoughts=include_thoughts,
                 )
             elif format_ == "json":
                 text = formats.get_json(
-                    tabconvo.convo, mode=mode, name_mode="upload", include_thoughts=include_thoughts
+                    tabconvo.convo,
+                    mode=mode,
+                    name_mode="upload",
+                    include_thoughts=include_thoughts,
                 )
             elif format_ == "raw":
                 text = formats.get_raw(
-                    tabconvo.convo, mode=mode, name_mode="upload", include_thoughts=include_thoughts
+                    tabconvo.convo,
+                    mode=mode,
+                    name_mode="upload",
+                    include_thoughts=include_thoughts,
                 )
             else:
                 text = formats.get_text(
-                    tabconvo.convo, mode=mode, name_mode="upload", include_thoughts=include_thoughts
+                    tabconvo.convo,
+                    mode=mode,
+                    name_mode="upload",
+                    include_thoughts=include_thoughts,
                 )
 
         if self.service == "harambe":

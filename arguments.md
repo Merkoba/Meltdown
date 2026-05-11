@@ -3034,6 +3034,16 @@ Type: str
 
 ---
 
+### upload-thoughts
+
+Default upload thoughts to use directly (yes or no)
+
+Default: [Empty string]
+
+Type: str
+
+---
+
 ### say-user-message
 
 Default message to use when saying something as the user
