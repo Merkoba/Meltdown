@@ -1979,6 +1979,13 @@ class ArgSpec:
             info="Default upload privacy to use directly (public or private)",
         )
 
+
+        self.add_argument(
+            "upload_thoughts",
+            type=str,
+            info="Default upload thoughts to use directly (yes or no)",
+        )
+
         self.add_argument(
             "say_user_message",
             type=str,

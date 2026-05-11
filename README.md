@@ -545,6 +545,10 @@ By default the logs are saved in the `data` directory but it can be configured.
 
 After saving a log, feedback is shown to easily open the file.
 
+There are variations to the commands to toggle thoughts.
+
+For instance `/logtext2`. This will either include or ignore the thought process, depending on what the default setting is.
+
 ---
 
 ## Upload  <a name="upload"></a>

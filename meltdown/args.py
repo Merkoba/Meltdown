@@ -331,6 +331,7 @@ class Args:
         self.upload_service = ""
         self.upload_format = ""
         self.upload_privacy = ""
+        self.upload_thoughts = ""
         self.say_user_message = "Say this"
         self.script_format = "text"
         self.task_debounce = True
@@ -690,6 +691,7 @@ class Args:
             "upload_format",
             "upload_title",
             "upload_privacy",
+            "upload_thoughts",
             "say_user_message",
             "script_format",
             "task_debounce_delay",

@@ -53,38 +53,6 @@ class Upload:
         cmds.add("Rentry", lambda a: action("rentry"))
         Dialog.show_dialog("Pick upload service", commands=cmds)
 
-    def privacy_picker(
-        self,
-        tab_id: str | None = None,
-        mode: str = "",
-        format_: str = "text",
-        title: str = "",
-    ) -> None:
-        messages = display.has_messages()
-        ignored = display.is_ignored()
-
-        if (not messages) or ignored:
-            return
-
-        def action(priv: bool) -> None:
-            self.do_upload(
-                tab_id=tab_id, mode=mode, format_=format_, public=priv, title=title
-            )
-
-        if not self.full:
-            if args.upload_privacy == "public":
-                action(True)
-                return
-
-            if args.upload_privacy == "private":
-                action(False)
-                return
-
-        cmds = Commands()
-        cmds.add("Public", lambda a: action(True))
-        cmds.add("Private", lambda a: action(False))
-        Dialog.show_dialog("Pick privacy", commands=cmds)
-
     def upload_picker(self, tab_id: str | None = None, mode: str = "") -> None:
         messages = display.has_messages()
         ignored = display.is_ignored()
@@ -149,6 +117,76 @@ class Upload:
             lambda text: action(text),
         )
 
+    def thoughts_picker(
+        self,
+        tab_id: str | None = None,
+        mode: str = "",
+        format_: str = "markdown",
+        title: str = "",
+    ) -> None:
+        messages = display.has_messages()
+        ignored = display.is_ignored()
+
+        if (not messages) or ignored:
+            return
+
+        def action(include: bool) -> None:
+            if self.service == "harambe":
+                self.privacy_picker(
+                    tab_id=tab_id, mode=mode, format_=format_, title=title, include_thoughts=include
+                )
+            else:
+                self.do_upload(
+                    tab_id=tab_id, mode=mode, format_=format_, title=title, include_thoughts=include
+                )
+
+        if not self.full:
+            if args.upload_thoughts == "yes":
+                action(True)
+                return
+
+            if args.upload_thoughts == "no":
+                action(False)
+                return
+
+        cmds = Commands()
+        cmds.add("Yes", lambda a: action(True))
+        cmds.add("No", lambda a: action(False))
+        Dialog.show_dialog("Include Thoughts", commands=cmds)
+
+    def privacy_picker(
+        self,
+        tab_id: str | None = None,
+        mode: str = "",
+        format_: str = "text",
+        title: str = "",
+        include_thoughts: bool = False,
+    ) -> None:
+        messages = display.has_messages()
+        ignored = display.is_ignored()
+
+        if (not messages) or ignored:
+            return
+
+        def action(priv: bool) -> None:
+            self.do_upload(
+                tab_id=tab_id, mode=mode, format_=format_, public=priv, title=title, include_thoughts=include_thoughts
+            )
+
+        if not self.full:
+            if args.upload_privacy == "public":
+                action(True)
+                return
+
+            if args.upload_privacy == "private":
+                action(False)
+                return
+
+        cmds = Commands()
+        cmds.add("Public", lambda a: action(True))
+        cmds.add("Private", lambda a: action(False))
+        Dialog.show_dialog("Pick privacy", commands=cmds)
+
     def upload(
         self,
         tab_id: str | None = None,
@@ -164,11 +202,7 @@ class Upload:
 
         def procedure(fmt: str = "") -> None:
             fmt = fmt or format_
-
-            if self.service == "harambe":
-                self.privacy_picker(tab_id, mode, fmt, title)
-            else:
-                self.do_upload(tab_id, mode, format_=fmt, title=title)
+            self.thoughts_picker(tab_id=tab_id, mode=mode, format_=fmt, title=title)
 
         if mode in ["last", "all"]:
             procedure()
@@ -247,6 +281,7 @@ class Upload:
         format_: str = "markdown",
         public: bool = False,
         title: str = "",
+        include_thoughts: bool = False,
     ) -> None:
         if not tab_id:
             tab_id = display.current_tab
@@ -264,14 +299,20 @@ class Upload:
         if not text:
             if format_ == "markdown":
                 text = formats.get_markdown(
-                    tabconvo.convo, mode=mode, name_mode="upload"
+                    tabconvo.convo, mode=mode, name_mode="upload", include_thoughts=include_thoughts
                 )
             elif format_ == "json":
-                text = formats.get_json(tabconvo.convo, mode=mode, name_mode="upload")
+                text = formats.get_json(
+                    tabconvo.convo, mode=mode, name_mode="upload", include_thoughts=include_thoughts
+                )
             elif format_ == "raw":
-                text = formats.get_raw(tabconvo.convo, mode=mode, name_mode="upload")
+                text = formats.get_raw(
+                    tabconvo.convo, mode=mode, name_mode="upload", include_thoughts=include_thoughts
+                )
             else:
-                text = formats.get_text(tabconvo.convo, mode=mode, name_mode="upload")
+                text = formats.get_text(
+                    tabconvo.convo, mode=mode, name_mode="upload", include_thoughts=include_thoughts
+                )
 
         if self.service == "harambe":
             try:

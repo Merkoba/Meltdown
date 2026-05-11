@@ -102,7 +102,7 @@ class Formats:
         conversation: Conversation,
         mode: str = "all",
         name_mode: str = "normal",
-        toggle_thoughts: bool = False,
+        include_thoughts: bool = False,
     ) -> str:
         ensure_ascii = args.ascii_logs
 
@@ -111,7 +111,7 @@ class Formats:
             ensure_ascii=ensure_ascii,
             mode=mode,
             name_mode=name_mode,
-            toggle_thoughts=toggle_thoughts,
+            include_thoughts=include_thoughts,
         )
 
     def to_json(
@@ -120,14 +120,14 @@ class Formats:
         ensure_ascii: bool = True,
         mode: str = "all",
         name_mode: str = "normal",
-        toggle_thoughts: bool = False,
+        include_thoughts: bool = False,
     ) -> str:
         obj = conversation.to_dict()
         items = self.get_items(conversation, mode)
         obj["items"] = [item.to_dict() for item in items]
 
         for o in obj["items"]:
-            o["ai"] = self.check_content(o["ai"], name_mode, toggle_thoughts)
+            o["ai"] = self.check_content(o["ai"], name_mode, include_thoughts)
 
         name_user, name_ai = self.get_names(name_mode)
 
@@ -150,7 +150,7 @@ class Formats:
         conversation: Conversation,
         mode: str = "all",
         name_mode: str = "normal",
-        toggle_thoughts: bool = False,
+        include_thoughts: bool = False,
     ) -> str:
         if mode == "minimal":
             avatars = False
@@ -171,7 +171,7 @@ class Formats:
             files=files,
             mode=mode,
             name_mode=name_mode,
-            toggle_thoughts=toggle_thoughts,
+            include_thoughts=include_thoughts,
         )
 
     def to_text(
@@ -183,7 +183,7 @@ class Formats:
         files: bool = True,
         mode: str = "all",
         name_mode: str = "normal",
-        toggle_thoughts: bool = False,
+        include_thoughts: bool = False,
     ) -> str:
         log = ""
         name_user, name_ai = self.get_names(name_mode)
@@ -212,7 +212,7 @@ class Formats:
                 content = getattr(item, key)
 
                 if key == "ai":
-                    content = self.check_content(content, name_mode, toggle_thoughts)
+                    content = self.check_content(content, name_mode, include_thoughts)
 
                 log += content + "\n\n"
 
@@ -232,7 +232,7 @@ class Formats:
         conversation: Conversation,
         mode: str = "all",
         name_mode: str = "normal",
-        toggle_thoughts: bool = False,
+        include_thoughts: bool = False,
     ) -> str:
         avatars = self.get_avatars(name_mode)
         separate = self.get_separate(name_mode)
@@ -247,7 +247,7 @@ class Formats:
             files=files,
             mode=mode,
             name_mode=name_mode,
-            toggle_thoughts=toggle_thoughts,
+            include_thoughts=include_thoughts,
         )
 
     def to_markdown(
@@ -259,7 +259,7 @@ class Formats:
         files: bool = True,
         mode: str = "all",
         name_mode: str = "normal",
-        toggle_thoughts: bool = False,
+        include_thoughts: bool = False,
     ) -> str:
         log = ""
         items = self.get_items(conversation, mode)
@@ -281,7 +281,7 @@ class Formats:
 
                 log += prompt
                 value = getattr(item, key).strip()
-                value = self.check_content(value, name_mode, toggle_thoughts)
+                value = self.check_content(value, name_mode, include_thoughts)
 
                 if "```" in value and (not extra_info):
                     log += "\n\n"
@@ -304,7 +304,7 @@ class Formats:
         conversation: Conversation,
         mode: str = "all",
         name_mode: str = "normal",
-        toggle_thoughts: bool = False,
+        include_thoughts: bool = False,
     ) -> str:
         items = self.get_items(conversation, "all")
         text = ""
@@ -312,7 +312,7 @@ class Formats:
         for item in items:
             text += f"{item.user}\n\n"
             ai_content = item.ai
-            ai_content = self.check_content(ai_content, name_mode, toggle_thoughts)
+            ai_content = self.check_content(ai_content, name_mode, include_thoughts)
             text += f"{ai_content}\n\n"
 
         return text.strip()
@@ -534,21 +534,9 @@ class Formats:
         return path
 
     def check_content(
-        self, content: str, name_mode: str, toggle_thoughts: bool = False
+        self, content: str, name_mode: str, include_thoughts: bool
     ) -> str:
-        if (
-            ((name_mode == "view") and args.strip_thoughts_views)
-            or ((name_mode == "log") and args.strip_thoughts_logs)
-            or ((name_mode == "upload") and args.strip_thoughts_uploads)
-        ):
-            strip_thoughts = True
-        else:
-            strip_thoughts = False
-
-        if toggle_thoughts:
-            strip_thoughts = not strip_thoughts
-
-        if strip_thoughts:
+        if not include_thoughts:
             content = utils.strip_thoughts(content)
 
         return content
