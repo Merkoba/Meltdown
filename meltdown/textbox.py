@@ -139,8 +139,18 @@ class TextBox(tk.Text):
         self.on_right_click(event, self)
 
     def show_spellcheck_menu(self, event: Any, index: str) -> None:
-        range_start = self.tag_prevrange("misspelled", f"{index}+1c")[0]
-        range_end = self.tag_nextrange("misspelled", range_start)[1]
+        range_start_item = self.tag_prevrange("misspelled", f"{index}+1c")
+
+        if not range_start_item:
+            return
+
+        range_start = range_start_item[0]
+        range_end_item = self.tag_nextrange("misspelled", range_start)
+
+        if not range_end_item:
+            return
+
+        range_end = range_end_item[1]
         word = self.get(range_start, range_end)
         suggestions = self.spell.candidates(word)
         menu = Menu()
@@ -149,7 +159,9 @@ class TextBox(tk.Text):
             for suggestion in list(suggestions)[:5]:
                 menu.add(
                     suggestion,
-                    command=lambda e, start=range_start, end=range_end, s=suggestion: self.replace_word(start, end, s)
+                    command=lambda e, start=range_start, end=range_end, s=suggestion: (
+                        self.replace_word(start, end, s)
+                    ),
                 )
         else:
             menu.add("No suggestions", disabled=True)
