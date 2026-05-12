@@ -148,12 +148,12 @@ class FileControl:
     def reset_history_index(self) -> None:
         self.history_index = -1
 
-    def pick_tab(self, event) -> None:
+    def pick_tab(self, event: Any) -> None:
         from .display import display
 
         display.show_tab_list(event, "file")
 
-    def tab_picked(self, tab_id) -> None:
+    def tab_picked(self, tab_id: str) -> None:
         self.file.set_text(f"Tab: {tab_id}")
 
 
