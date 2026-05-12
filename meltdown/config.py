@@ -74,6 +74,7 @@ class Config:
         self.default_ubatch_size = 512
         self.default_num_gpus = 0
         self.default_main_gpu = 0
+        self.default_spellcheck_min_length = 5
 
         self.model = self.default_model
         self.name_user = self.default_name_user
@@ -108,6 +109,7 @@ class Config:
         self.ubatch_size = self.default_ubatch_size
         self.num_gpus = self.default_num_gpus
         self.main_gpu = self.default_main_gpu
+        self.spellcheck_min_length = self.default_spellcheck_min_length
 
         self.locals = [
             "theme",

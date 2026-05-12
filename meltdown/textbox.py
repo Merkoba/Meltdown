@@ -11,6 +11,7 @@ from collections.abc import Callable
 from spellchecker import SpellChecker
 from .app import app
 from .args import args
+from .config import config
 from .utils import utils
 from .dialogs import Dialog
 from .keyboard import keyboard
@@ -98,10 +99,10 @@ class TextBox(tk.Text):
         for line_num in range(1, lines):
             line_text = self.get(f"{line_num}.0", f"{line_num}.end")
 
-            for match in re.finditer(r'\b[A-Za-z]+\b', line_text):
+            for match in re.finditer(r"\b[A-Za-z]+(?:'[A-Za-z]+)?\b", line_text):
                 word = match.group()
 
-                if word:
+                if word and len(word) >= config.spellcheck_min_length:
                     if not self.spell.known([word]):
                         start_idx = f"{line_num}.{match.start()}"
                         end_idx = f"{line_num}.{match.end()}"
