@@ -210,6 +210,7 @@ class InputControl:
         if not file:
             file = widgets.file.get().strip()
 
+        file = utils.expand_home(file)
         text = self.replace_trigger(text)
         text = variables.replace_variables(text)
         text = utils.replace_keywords(text)

@@ -622,6 +622,9 @@ class Utils:
 
         return spath
 
+    def expand_home(self, path: str) -> str:
+        return str(Path(path).expanduser())
+
     def saved_path(self, path: Path) -> None:
         from .display import display
 

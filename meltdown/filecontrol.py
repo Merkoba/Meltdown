@@ -11,6 +11,7 @@ from .widgetutils import widgetutils
 from .tips import tips
 from .files import files
 from .filepicker import FilePicker
+from .utils import utils
 
 
 class FileControl:
@@ -88,6 +89,7 @@ class FileControl:
 
     def open_file(self) -> None:
         file = self.file.get()
+        file = utils.expand_home(file)
 
         if not file:
             files.open_last_file()
