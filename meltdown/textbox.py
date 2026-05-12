@@ -8,7 +8,6 @@ from typing import Any
 from collections.abc import Callable
 
 # Modules
-from spellchecker import SpellChecker
 from .app import app
 from .args import args
 from .config import config
@@ -16,6 +15,7 @@ from .utils import utils
 from .dialogs import Dialog
 from .keyboard import keyboard
 from .menus import Menu
+from spellchecker import SpellChecker
 
 
 class TextBox(tk.Text):
