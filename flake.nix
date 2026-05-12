@@ -43,7 +43,8 @@
           gitpython
           beautifulsoup4
           litellm
-          tkinter # Added Tkinter support here
+          tkinter
+          pyspellchecker
         ]);
 
         # Standard CPU llama dependency mapped from llama_reqs.txt

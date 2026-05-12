@@ -1,17 +1,20 @@
 from __future__ import annotations
 
 # Standard
+import re
 import tkinter as tk
 from tkinter import ttk
 from typing import Any
 from collections.abc import Callable
 
 # Modules
+from spellchecker import SpellChecker
 from .app import app
 from .args import args
 from .utils import utils
 from .dialogs import Dialog
 from .keyboard import keyboard
+from .menus import Menu
 
 
 class TextBox(tk.Text):
@@ -26,6 +29,7 @@ class TextBox(tk.Text):
         from .changes import Changes
 
         super().__init__(dialog.top_frame, undo=False)
+        self.spell = SpellChecker()
         self.configure(font=app.theme.font("textbox"))
         self.configure(width=app.theme.textbox_width, height=app.theme.textbox_height)
         self.configure(background=app.theme.textbox_background)
@@ -82,6 +86,24 @@ class TextBox(tk.Text):
         self.bind("<Right>", lambda e: self.on_right())
         self.bind("<Prior>", lambda e: self.on_page_up())  # PageUp
         self.bind("<Next>", lambda e: self.on_page_down())  # PageDown
+        self.bind("<KeyRelease>", lambda e: self.check_spelling())
+
+    def check_spelling(self) -> None:
+        self.tag_remove("misspelled", "1.0", tk.END)
+        self.tag_configure("misspelled", underline=True, foreground="red")
+        lines = int(self.index(tk.END).split(".")[0])
+
+        for line_num in range(1, lines):
+            line_text = self.get(f"{line_num}.0", f"{line_num}.end")
+
+            for match in re.finditer(r'\b[A-Za-z]+\b', line_text):
+                word = match.group()
+
+                if word:
+                    if not self.spell.known([word]):
+                        start_idx = f"{line_num}.{match.start()}"
+                        end_idx = f"{line_num}.{match.end()}"
+                        self.tag_add("misspelled", start_idx, end_idx)
 
     def get_selected_text(self, widget: tk.Text | None = None) -> str:
         if not widget:
@@ -101,10 +123,41 @@ class TextBox(tk.Text):
         return "break"
 
     def right_click(self, event: Any) -> None:
+        click_index = self.index(f"@{event.x},{event.y}")
+        tags = self.tag_names(click_index)
+
+        if "misspelled" in tags:
+            self.show_spellcheck_menu(event, click_index)
+            return
+
         if not self.on_right_click:
             return
 
         self.on_right_click(event, self)
+
+    def show_spellcheck_menu(self, event: Any, index: str) -> None:
+        range_start = self.tag_prevrange("misspelled", f"{index}+1c")[0]
+        range_end = self.tag_nextrange("misspelled", range_start)[1]
+        word = self.get(range_start, range_end)
+        suggestions = self.spell.candidates(word)
+        menu = Menu()
+
+        if suggestions:
+            for suggestion in list(suggestions)[:5]:
+                menu.add(
+                    suggestion,
+                    command=lambda e, start=range_start, end=range_end, s=suggestion: self.replace_word(start, end, s)
+                )
+        else:
+            menu.add("No suggestions", disabled=True)
+
+        menu.show(event)
+
+    def replace_word(self, start: str, end: str, new_word: str) -> None:
+        self.delete(start, end)
+        self.insert(start, new_word)
+        self.check_spelling()
+        self.changes.on_change()
 
     def get_ans(self) -> dict[str, Any]:
         return {"text": self.get_text(), "maxed": self.maxed}
@@ -211,8 +264,6 @@ class TextBox(tk.Text):
         self.changes.on_change()
 
     def on_left(self) -> str:
-        from .keyboard import keyboard
-
         if keyboard.ctrl or keyboard.shift:
             return ""
 
@@ -236,8 +287,6 @@ class TextBox(tk.Text):
         return "break"
 
     def on_right(self) -> str:
-        from .keyboard import keyboard
-
         if keyboard.ctrl or keyboard.shift:
             return ""
 
