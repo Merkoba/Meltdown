@@ -88,3 +88,5 @@ class ContrastTheme(Theme):
         self.textbox_border_focus_color = "#1ae6e6"
 
         self.effect_color = "#1d99ff"
+
+        self.spellcheck_error = "#ff5050"

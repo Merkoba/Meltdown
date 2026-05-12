@@ -172,6 +172,8 @@ class Theme:
         self.msgbox_width = 34
         self.msgbox_height = 10
 
+        self.spellcheck_error = "red"
+
     def get_monospace_family(self) -> str:
         if sys.platform == "darwin":
             return "Menlo"

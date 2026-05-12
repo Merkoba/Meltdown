@@ -93,7 +93,11 @@ class TextBox(tk.Text):
 
     def check_spelling(self) -> None:
         self.tag_remove("misspelled", "1.0", tk.END)
-        self.tag_configure("misspelled", underline=True, foreground="red")
+
+        self.tag_configure(
+            "misspelled", underline=True, foreground=app.theme.spellcheck_error
+        )
+
         lines = int(self.index(tk.END).split(".")[0])
 
         for line_num in range(1, lines):
