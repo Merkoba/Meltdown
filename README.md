@@ -12,6 +12,8 @@ It's written 100% in `python` and uses `tkinter` for the GUI.
 
 This is not focused on coding, it's more of a conversational tool.
 
+This doesn't aim to do everything AI-related, just some things, but doing them well.
+
 ---
 
 ## Index
