@@ -902,6 +902,8 @@ When the file is used it is removed from the input, and not used for the next pr
 
 The used file paths are remembered in the session file, but not their content.
 
+The file panel also has a `Tab` button to pick a tab from the list, the selected tab is used as the context. So you can do prompts like "any more thoughts on this?" when referencing a previous conversation.
+
 ---
 
 ## Images <a name="images"></a>
