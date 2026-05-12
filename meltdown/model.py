@@ -608,7 +608,7 @@ class Model:
             if ref_tabconvo and ref_tabconvo.convo:
                 ref_convo_items = ref_tabconvo.convo.items
             else:
-                display.print(f"Error: Could not load conversation {convo_id}")
+                display.print(f"Error: Could not load tab {ref_tab_id}")
                 return None
 
             original_file = prompt_file

@@ -30,11 +30,7 @@ class FileControl:
         self.file.bind_mousewheel()
         ToolTip(self.file_label, tips["file"])
         ToolTip(self.file, tips["file"])
-
-        self.tab_button = widgetutils.make_button(
-            frame_data, "Tab", self.pick_tab
-        )
-
+        self.tab_button = widgetutils.make_button(frame_data, "Tab", self.pick_tab)
         ToolTip(self.tab_button, tips["tab_file_button"])
 
         self.recent_files_button = widgetutils.make_button(
@@ -159,5 +155,6 @@ class FileControl:
 
     def tab_picked(self, tab_id) -> None:
         self.file.set_text(f"Tab: {tab_id}")
+
 
 filecontrol = FileControl()
