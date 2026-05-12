@@ -159,6 +159,7 @@ class Output(tk.Text):
     def use_url() -> None:
         url = Output.get_url()
         filecontrol.set(url)
+        app.show_frame("file")
 
     @staticmethod
     def use_words() -> None:

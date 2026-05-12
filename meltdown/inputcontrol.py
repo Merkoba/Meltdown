@@ -54,17 +54,17 @@ class InputControl:
 
         ToolTip(next_button, tips["next_button"])
 
-        next_button = widgetutils.make_button(
+        recent_button = widgetutils.make_button(
             frame_data, "R", lambda e: self.show_menu(e, only_items=True)
         )
 
-        ToolTip(next_button, tips["recent_input_button"])
+        ToolTip(recent_button, tips["recent_input_button"])
 
-        next_button = widgetutils.make_button(
+        file_button = widgetutils.make_button(
             frame_data, "F", lambda e: app.toggle_frame("file")
         )
 
-        ToolTip(next_button, tips["toggle_file_button"])
+        ToolTip(file_button, tips["toggle_file_button"])
 
         self.write_button = widgetutils.make_button(
             frame_data, "W", lambda e: self.write()
