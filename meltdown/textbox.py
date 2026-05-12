@@ -87,6 +87,8 @@ class TextBox(tk.Text):
         self.bind("<Prior>", lambda e: self.on_page_up())  # PageUp
         self.bind("<Next>", lambda e: self.on_page_down())  # PageDown
         self.bind("<KeyRelease>", lambda e: self.check_spelling())
+        self.bind("<FocusIn>", lambda e: self.check_spelling())
+        self.bind("<Map>", lambda e: self.check_spelling())
 
     def check_spelling(self) -> None:
         self.tag_remove("misspelled", "1.0", tk.END)
