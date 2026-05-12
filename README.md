@@ -275,7 +275,7 @@ Then pick a model using the model menu or writing the name directly.
 
 ---
 
-## Paths <a name="files"></a>
+## Paths <a name="paths"></a>
 
 Most files are saved in the system's data directory.
 
