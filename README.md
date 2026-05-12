@@ -65,6 +65,7 @@ It's written 100% in `python` and uses `tkinter` for the GUI.
 1. [Up/Down](#updown)
 1. [Thinking](#thinking)
 1. [ToolCalling](#toolcalling)
+1. [Spellcheck](#spellcheck)
 
 ### Docs
 
@@ -1221,3 +1222,13 @@ There is support for tool calling if the models support it.
 Right now there's a tool to allow the models to search the internet.
 
 This can be enabled or disabled on the interface.
+
+## Spellcheck <a name="spellcheck"></a>
+
+There is simple spellchecking for textboxes.
+
+It works on words that are >= `config.spellcheck_min_length` in length (5).
+
+Right clicking the highlighted words shows suggestions.
+
+![](img/spellcheck.png)
