@@ -10,6 +10,8 @@ It has hundreds of arguments and commands and many power user features.
 
 It's written 100% in `python` and uses `tkinter` for the GUI.
 
+This is not focused on coding, it's more of a conversational tool.
+
 ---
 
 ## Index
