@@ -18,6 +18,8 @@ from .args import args
 from .utils import utils
 from .autoscroll import autoscroll
 from .itemops import itemops
+from .filecontrol import filecontrol
+
 
 if TYPE_CHECKING:
     from .session import Conversation
@@ -437,14 +439,17 @@ class Display:
         self.tab_list_menu.clear()
 
         def add_item(page: Page, num: int) -> None:
+            tab = self.get_tab(page.id_)
+
             def command() -> None:
+                if mode == "file":
+                    return filecontrol.tab_picked(page.id_)
+
                 return self.select_tab(page.id_)
 
             def alt_cmd() -> None:
                 close.close(tab_id=page.id_, force=True)
                 self.show_tab_list(event)
-
-            tab = self.get_tab(page.id_)
 
             if not tab:
                 return

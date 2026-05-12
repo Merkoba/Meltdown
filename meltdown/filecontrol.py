@@ -5,13 +5,13 @@ from typing import Any
 
 # Modules
 from .app import app
+from .utils import utils
 from .tooltips import ToolTip
 from .entrybox import EntryBox
 from .widgetutils import widgetutils
 from .tips import tips
 from .files import files
 from .filepicker import FilePicker
-from .utils import utils
 
 
 class FileControl:
@@ -30,6 +30,12 @@ class FileControl:
         self.file.bind_mousewheel()
         ToolTip(self.file_label, tips["file"])
         ToolTip(self.file, tips["file"])
+
+        self.tab_button = widgetutils.make_button(
+            frame_data, "Tab", self.pick_tab
+        )
+
+        ToolTip(self.tab_button, tips["tab_file_button"])
 
         self.recent_files_button = widgetutils.make_button(
             frame_data, "Recent", lambda: self.show_recent()
@@ -146,5 +152,12 @@ class FileControl:
     def reset_history_index(self) -> None:
         self.history_index = -1
 
+    def pick_tab(self, event) -> None:
+        from .display import display
+
+        display.show_tab_list(event, "file")
+
+    def tab_picked(self, tab_id) -> None:
+        self.file.set_text(f"Tab: {tab_id}")
 
 filecontrol = FileControl()

@@ -599,6 +599,22 @@ class Model:
         no_history = prompt.get("no_history", False)
         history_cutoff = prompt.get("history_cutoff", -1)
         internal = prompt.get("internal", None)
+        ref_convo_items = None
+
+        if prompt_file.lower().startswith("tab:"):
+            ref_tab_id = prompt_file.split(":", 1)[1].strip()
+            ref_tabconvo = display.get_tab_convo(ref_tab_id)
+
+            if ref_tabconvo and ref_tabconvo.convo:
+                ref_convo_items = ref_tabconvo.convo.items
+            else:
+                display.print(f"Error: Could not load conversation {convo_id}")
+                return None
+
+            original_file = prompt_file
+            prompt_file = ""
+        else:
+            original_file = prompt_file
 
         if prompt_file:
             prompt_file = files.clean_path(prompt_file)
@@ -609,9 +625,8 @@ class Model:
 
         prompt_text = self.limit_tokens(prompt_text)
         original_text = prompt_text
-        original_file = prompt_file
 
-        if (not prompt_text) and (not prompt_file):
+        if (not prompt_text) and (not prompt_file) and (ref_convo_items is None):
             return None
 
         if not self.loaded_model:
@@ -669,9 +684,14 @@ class Model:
             except Exception:
                 pass
 
-        if tabconvo.convo.items and config.history and (not no_history):
+        history_items = []
+
+        if ref_convo_items is not None:
+            history_items = ref_convo_items
+        elif tabconvo.convo.items and config.history and (not no_history):
             history_items = tabconvo.convo.items
 
+        if history_items:
             if history_cutoff >= 0:
                 history_items = history_items[:history_cutoff]
 
@@ -708,7 +728,7 @@ class Model:
 
         prompt_text = utils.replace_keywords(prompt_text)
 
-        if (not prompt_text) and (not prompt_file):
+        if (not prompt_text) and (not prompt_file) and (ref_convo_items is None):
             return None
 
         file_text = ""

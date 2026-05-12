@@ -23,6 +23,7 @@ tips = {
     "submit_button": "Submit the input. Middle click to avoid using history",
     "browse_file_button": "Browse for a file to use",
     "open_file_button": "Open the current file",
+    "tab_file_button": "Select a conversation from a tab for context",
     "recent_files_button": "Show a list of files used recently",
     "user": "Personalize yourself",
     "ai": "Personalize the AI",
