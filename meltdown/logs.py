@@ -3,6 +3,7 @@ from __future__ import annotations
 # Standard
 import json
 from pathlib import Path
+from typing import Any
 
 # Modules
 from .app import app
@@ -37,17 +38,51 @@ class Logs:
         if full:
             cmds.add("Save All", lambda a: self.save_all())
 
-        cmds.add("Markdown", lambda a: self.thoughts_menu(lambda t: self.to_markdown(tab_id=tab_id, thoughts=t)))
-        cmds.add("JSON", lambda a: self.thoughts_menu(lambda t: self.to_json(tab_id=tab_id, thoughts=t)))
-        cmds.add("Text", lambda a: self.thoughts_menu(lambda t: self.to_text(tab_id=tab_id, thoughts=t)))
+        cmds.add(
+            "Markdown",
+            lambda a: self.thoughts_menu(
+                lambda t: self.to_markdown(tab_id=tab_id, thoughts=t)
+            ),
+        )
+
+        cmds.add(
+            "JSON",
+            lambda a: self.thoughts_menu(
+                lambda t: self.to_json(tab_id=tab_id, thoughts=t)
+            ),
+        )
+
+        cmds.add(
+            "Text",
+            lambda a: self.thoughts_menu(
+                lambda t: self.to_text(tab_id=tab_id, thoughts=t)
+            ),
+        )
 
         Dialog.show_dialog("Save conversation to a file?", cmds)
 
     def save_all(self) -> None:
         cmds = Commands()
-        cmds.add("Markdown", lambda a: self.thoughts_menu(lambda t: self.to_markdown(save_all=True, thoughts=t)))
-        cmds.add("JSON", lambda a: self.thoughts_menu(lambda t: self.to_json(save_all=True, thoughts=t)))
-        cmds.add("Text", lambda a: self.thoughts_menu(lambda t: self.to_text(save_all=True, thoughts=t)))
+        cmds.add(
+            "Markdown",
+            lambda a: self.thoughts_menu(
+                lambda t: self.to_markdown(save_all=True, thoughts=t)
+            ),
+        )
+
+        cmds.add(
+            "JSON",
+            lambda a: self.thoughts_menu(
+                lambda t: self.to_json(save_all=True, thoughts=t)
+            ),
+        )
+
+        cmds.add(
+            "Text",
+            lambda a: self.thoughts_menu(
+                lambda t: self.to_text(save_all=True, thoughts=t)
+            ),
+        )
 
         Dialog.show_dialog("Save all conversations?", cmds)
 
@@ -481,7 +516,7 @@ class Logs:
 
         return include_thoughts
 
-    def thoughts_menu(self, callback) -> None:
+    def thoughts_menu(self, callback: Any) -> None:
         cmds = Commands()
         cmds.add("Yes", lambda a: callback("on"))
         cmds.add("No", lambda a: callback("off"))
