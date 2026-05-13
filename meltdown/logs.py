@@ -37,17 +37,17 @@ class Logs:
         if full:
             cmds.add("Save All", lambda a: self.save_all())
 
-        cmds.add("Markdown", lambda a: self.to_markdown(tab_id=tab_id))
-        cmds.add("JSON", lambda a: self.to_json(tab_id=tab_id))
-        cmds.add("Text", lambda a: self.to_text(tab_id=tab_id))
+        cmds.add("Markdown", lambda a: self.thoughts_menu(lambda t: self.to_markdown(tab_id=tab_id, thoughts=t)))
+        cmds.add("JSON", lambda a: self.thoughts_menu(lambda t: self.to_json(tab_id=tab_id, thoughts=t)))
+        cmds.add("Text", lambda a: self.thoughts_menu(lambda t: self.to_text(tab_id=tab_id, thoughts=t)))
 
         Dialog.show_dialog("Save conversation to a file?", cmds)
 
     def save_all(self) -> None:
         cmds = Commands()
-        cmds.add("Markdown", lambda a: self.to_markdown(True))
-        cmds.add("JSON", lambda a: self.to_json(True))
-        cmds.add("Text", lambda a: self.to_text(True))
+        cmds.add("Markdown", lambda a: self.thoughts_menu(lambda t: self.to_markdown(save_all=True, thoughts=t)))
+        cmds.add("JSON", lambda a: self.thoughts_menu(lambda t: self.to_json(save_all=True, thoughts=t)))
+        cmds.add("Text", lambda a: self.thoughts_menu(lambda t: self.to_text(save_all=True, thoughts=t)))
 
         Dialog.show_dialog("Save all conversations?", cmds)
 
@@ -480,6 +480,14 @@ class Logs:
             include_thoughts = True
 
         return include_thoughts
+
+    def thoughts_menu(self, callback) -> None:
+        cmds = Commands()
+        cmds.add("Yes", lambda a: callback("on"))
+        cmds.add("No", lambda a: callback("off"))
+        cmds.add("Auto", lambda a: callback("auto"))
+
+        Dialog.show_dialog("Include thoughts?", cmds)
 
 
 logs = Logs()
