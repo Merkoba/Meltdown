@@ -585,12 +585,9 @@ class App:
         if what == ".":
             keyboard.reset()
 
-    def prepare(self) -> None:
+    def set_title(self, extra: str = "") -> None:
         from .args import args
-        from .paths import paths
-
-        self.build_intro()
-        self.root = tk.Tk(className=self.manifest["program"])
+        from .tasks import Tasks
 
         title = args.title
 
@@ -600,6 +597,21 @@ class App:
             if args.profile:
                 title += f" ({args.profile})"
 
+        if Tasks.enabled.is_set():
+            title += " - Tasks Running"
+
+        if extra:
+            title += f" - {extra}"
+
+        self.root.title(title)
+
+    def prepare(self) -> None:
+        from .args import args
+        from .paths import paths
+
+        self.build_intro()
+        self.root = tk.Tk(className=self.manifest["program"])
+
         if not args.quiet:
             m_title = self.manifest["title"]
             m_version = self.manifest["version"]
@@ -607,7 +619,7 @@ class App:
             utils.msg(f"Config: {paths.config_dir}")
             utils.msg(f"Data: {paths.data_dir}")
 
-        self.root.title(title)
+        self.set_title()
         self.main_frame = tk.Frame(self.root)
         self.root.grid_columnconfigure(0, weight=1)
         self.root.grid_rowconfigure(0, weight=1)

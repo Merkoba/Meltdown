@@ -3,6 +3,7 @@ import re
 import threading
 
 # Modules
+from .app import app
 from .args import args
 from .commands import commands
 from .utils import utils
@@ -76,6 +77,7 @@ class Tasks:
             display.print("On: Automatic tasks resumed.")
 
         Tasks.enabled.set()
+        app.set_title()
 
     @staticmethod
     def disable(feedback: bool = True) -> None:
@@ -86,6 +88,7 @@ class Tasks:
             display.print("Off: Automatic tasks paused.")
 
         Tasks.enabled.clear()
+        app.set_title()
 
     def start_all(self) -> None:
         if not args.start_tasks:
@@ -126,6 +129,8 @@ class Tasks:
                 continue
 
             Task(int(time), cmds, now)
+
+        app.set_title()
 
 
 tasks = Tasks()
