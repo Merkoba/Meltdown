@@ -266,6 +266,11 @@ class Formats:
         name_user, name_ai = self.get_names(name_mode)
         extra_info = self.get_extra_info(name_mode)
 
+        if args.emojis:
+            thinking = "🧠 Thinking..."
+        else:
+            thinking = "Thinking..."
+
         for i, item in enumerate(items):
             for key in ["user", "ai"]:
                 prompt = display.get_prompt(
@@ -282,6 +287,10 @@ class Formats:
                 log += prompt
                 value = getattr(item, key).strip()
                 value = self.check_content(value, name_mode, include_thoughts)
+
+                if key == "ai":
+                    value = value.replace("<think>", f"{thinking}\n")
+                    value = value.replace("</think>", "\n---")
 
                 if "```" in value and (not extra_info):
                     log += "\n\n"
