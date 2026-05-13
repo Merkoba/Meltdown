@@ -189,9 +189,9 @@ class Logs:
         save_all: bool = False,
         name: str | None = None,
         tab_id: str | None = None,
-        toggle_thoughts: bool = False,
+        thoughts: str = "auto",
     ) -> None:
-        include_thoughts = self.include_thoughts(toggle_thoughts)
+        include_thoughts = self.include_thoughts(thoughts)
 
         self.save(
             "text", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts
@@ -202,9 +202,9 @@ class Logs:
         save_all: bool = False,
         name: str | None = None,
         tab_id: str | None = None,
-        toggle_thoughts: bool = False,
+        thoughts: str = "auto",
     ) -> None:
-        include_thoughts = self.include_thoughts(toggle_thoughts)
+        include_thoughts = self.include_thoughts(thoughts)
 
         self.save(
             "json", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts
@@ -215,9 +215,9 @@ class Logs:
         save_all: bool = False,
         name: str | None = None,
         tab_id: str | None = None,
-        toggle_thoughts: bool = False,
+        thoughts: str = "auto",
     ) -> None:
-        include_thoughts = self.include_thoughts(toggle_thoughts)
+        include_thoughts = self.include_thoughts(thoughts)
 
         self.save(
             "markdown", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts
@@ -469,11 +469,15 @@ class Logs:
         paths.logs.mkdir(parents=True, exist_ok=True)
         app.open_generic(str(paths.logs))
 
-    def include_thoughts(self, toggle_thoughts: bool) -> bool:
+    def include_thoughts(self, thoughts: str) -> bool:
         include_thoughts = not args.strip_thoughts_logs
 
-        if toggle_thoughts:
+        if thoughts == "toggle":
             include_thoughts = not include_thoughts
+        elif thoughts == "off":
+            include_thoughts = False
+        elif thoughts == "on":
+            include_thoughts = True
 
         return include_thoughts
 

@@ -148,7 +148,7 @@ class CommandSpec:
         self.add_cmd(
             "logtext2",
             "Save conversation to a text file with thoughts toggled",
-            lambda a=None: logs.to_text(name=a, toggle_thoughts=True),
+            lambda a=None: logs.to_text(name=a, thoughts="auto"),
             type=str,
         )
 
@@ -162,7 +162,7 @@ class CommandSpec:
         self.add_cmd(
             "logjson2",
             "Save conversation to a json file with thoughts toggled",
-            lambda a=None: logs.to_json(name=a, toggle_thoughts=True),
+            lambda a=None: logs.to_json(name=a, thoughts="auto"),
             type=str,
         )
 
@@ -176,7 +176,7 @@ class CommandSpec:
         self.add_cmd(
             "logmarkdown2",
             "Save conversation to a markdown file with thoughts toggled",
-            lambda a=None: logs.to_markdown(name=a, toggle_thoughts=True),
+            lambda a=None: logs.to_markdown(name=a, thoughts="auto"),
             type=str,
         )
 
@@ -189,7 +189,7 @@ class CommandSpec:
         self.add_cmd(
             "logtextall2",
             "Save all conversations to text files with thoughts toggled",
-            lambda a=None: logs.to_text(True, toggle_thoughts=True),
+            lambda a=None: logs.to_text(True, thoughts="auto"),
         )
 
         self.add_cmd(
@@ -201,7 +201,7 @@ class CommandSpec:
         self.add_cmd(
             "logjsonall2",
             "Save all conversations to json files with thoughts toggled",
-            lambda a=None: logs.to_json(True, toggle_thoughts=True),
+            lambda a=None: logs.to_json(True, thoughts="auto"),
         )
 
         self.add_cmd(
@@ -213,7 +213,7 @@ class CommandSpec:
         self.add_cmd(
             "logmarkdownall2",
             "Save all conversations to markdown files with thoughts toggled",
-            lambda a=None: logs.to_markdown(True, toggle_thoughts=True),
+            lambda a=None: logs.to_markdown(True, thoughts="auto"),
         )
 
         self.add_cmd(
