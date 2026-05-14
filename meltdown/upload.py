@@ -2,13 +2,14 @@ from __future__ import annotations
 
 # Modules
 from .app import app
+from .args import args
 from .utils import utils
 from .display import display
 from .harambe import Harambe
 from .rentry import Rentry
 from .dialogs import Dialog, Commands
-from .args import args
 from .formats import formats
+from .logs import logs
 
 
 class Upload:
@@ -310,13 +311,22 @@ class Upload:
         text = display.get_selected_text()
 
         if not text:
-            if format_ == "markdown":
-                text = formats.get_markdown(
+            if format_ == "raw":
+                text = formats.get_raw(
                     tabconvo.convo,
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
+            elif format_ == "text":
+                text = formats.get_text(
+                    tabconvo.convo,
+                    mode=mode,
+                    name_mode="upload",
+                    include_thoughts=include_thoughts,
+                )
+
+                text = logs.text_details(text, tabconvo.convo)
             elif format_ == "json":
                 text = formats.get_json(
                     tabconvo.convo,
@@ -324,20 +334,15 @@ class Upload:
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
-            elif format_ == "raw":
-                text = formats.get_raw(
+            elif format_ == "markdown":
+                text = formats.get_markdown(
                     tabconvo.convo,
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
-            else:
-                text = formats.get_text(
-                    tabconvo.convo,
-                    mode=mode,
-                    name_mode="upload",
-                    include_thoughts=include_thoughts,
-                )
+
+                text = logs.markdown_details(text, tabconvo.convo)
 
         if self.service == "harambe":
             try:

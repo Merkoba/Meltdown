@@ -381,6 +381,9 @@ class Logs:
             if not text:
                 return ""
 
+        return self.text_details(text, conversation)
+
+    def text_details(self, text: str, conversation: Conversation) -> str:
         full_text = ""
         full_text += f"Name: {conversation.name}\n"
         date_created = utils.to_date(conversation.created)
@@ -399,7 +402,6 @@ class Logs:
         full_text += f"Saved: {date_saved}"
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text
-        return full_text
 
     def get_json(
         self, conversation: Conversation, include_thoughts: bool = False
@@ -438,6 +440,9 @@ class Logs:
             if not text:
                 return ""
 
+        return self.markdown_details(text, conversation)
+
+    def markdown_details(self, text: str, conversation: Conversation) -> str:
         full_text = ""
         full_text += f"# {conversation.name}\n\n"
         date_created = utils.to_date(conversation.created)
