@@ -129,6 +129,18 @@ pipx install "meltdown[llama] @ git+https://github.com/Merkoba/Meltdown"
 
 For `amd` you might need to install some `vulkan` system packages.
 
+For upgrade:
+
+```sh
+pipx upgrade meltdown
+```
+
+If you want to ensure all dependencies (like llama.cpp) are also refreshed or if you want to switch between the base version and the version with local model support, use the --force flag with the desired installation URL:
+
+```sh
+pipx install --force "meltdown[llama] @ git+https://github.com/Merkoba/Meltdown"
+```
+
 ---
 
 To install it with `Vulkan` support (GPU), you can do this:
