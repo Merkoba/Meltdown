@@ -263,7 +263,6 @@ class Logs:
         models: list[str] = []
         seen: set[str] = set()
 
-        # Safeguard if conversation or items are missing
         if not conversation or not getattr(conversation, "items", None):
             return models
 
@@ -281,7 +280,6 @@ class Logs:
         """Return header label list and a mapping model->index (1-based)."""
         models = self.get_models(conversation)
         ref_map: dict[str, int] = {m: i + 1 for i, m in enumerate(models)}
-        # Use full model strings for logs (less ambiguous)
         header_labels = [f"{m} ({ref_map[m]})" for m in models]
         return header_labels, ref_map
 
@@ -296,7 +294,6 @@ class Logs:
         self, conversation: Conversation, ref_map: dict[str, int]
     ) -> str:
         """Construct body text for logs including per-AI model references."""
-        # Use display prompts for consistent labels (no colons/spaces), then add our own
         user_label = self.normalize_label(
             display.get_prompt("user", put_colons=False, colon_space=False)
         )
@@ -310,19 +307,16 @@ class Logs:
         for it in conversation.items:
             item_lines: list[str] = []
 
-            # User message
             if getattr(it, "user", None):
                 utext = it.user.rstrip() if isinstance(it.user, str) else it.user
                 item_lines.append(f"{user_label}: {utext}")
 
                 file = getattr(it, "file", None)
                 if file:
-                    # single blank line before file path only if there is previous content
                     if item_lines:
                         item_lines.append("")
                     item_lines.append(f"File: {file}")
 
-            # AI message with model reference (use AI alias + (n))
             if getattr(it, "ai", None):
                 model_name = getattr(it, "model", None)
                 ref_num = ref_map.get(model_name or "", None)
@@ -334,14 +328,11 @@ class Logs:
 
                 atext = it.ai.rstrip() if isinstance(it.ai, str) else it.ai
 
-                # Add a blank line if there was user content before this
                 if item_lines:
                     item_lines.append("")
 
                 item_lines.append(f"{ai_label}: {atext}")
 
-            # Commit this item's block
-            # Remove any leading/trailing empties inside the block
             while item_lines and (item_lines[0] == ""):
                 item_lines.pop(0)
 
@@ -349,7 +340,6 @@ class Logs:
                 item_lines.pop()
 
             if item_lines:
-                # Collapse any accidental multiple blank lines inside the block
                 collapsed: list[str] = []
                 prev_blank = False
 
@@ -357,6 +347,7 @@ class Logs:
                     if ln == "":
                         if not prev_blank:
                             collapsed.append(ln)
+
                         prev_blank = True
                     else:
                         collapsed.append(ln)
@@ -364,7 +355,6 @@ class Logs:
 
                 blocks.append("\n".join(collapsed))
 
-        # Join items with the separator
         return f"\n\n{self.separator}\n\n".join(blocks)
 
     def get_text(
@@ -376,18 +366,14 @@ class Logs:
         if not conversation.items:
             return ""
 
-        # Determine model/reference behavior up-front
         models = self.get_models(conversation)
         multi_models = len(models) > 1
-
         header_labels: list[str] | None = None
 
         if multi_models and args.log_references:
-            # Build both header labels and body once using the same mapping
             header_labels, ref_map = self.build_model_refs(conversation)
             text = self.build_body_with_refs(conversation, ref_map=ref_map)
         else:
-            # Build base content using existing formatter
             text = formats.get_text(
                 conversation, name_mode="log", include_thoughts=include_thoughts
             )
@@ -397,25 +383,22 @@ class Logs:
 
         full_text = ""
         full_text += f"Name: {conversation.name}\n"
-
         date_created = utils.to_date(conversation.created)
         full_text += f"Created: {date_created}\n"
 
         if models:
             if multi_models and args.log_references:
-                # header_labels computed above in the branch
                 if header_labels is None:
                     header_labels, _ = self.build_model_refs(conversation)
+
                 full_text += f"Models: {', '.join(header_labels)}\n"
             else:
                 full_text += f"Models: {', '.join(models)}\n"
 
         date_saved = utils.to_date(utils.now())
         full_text += f"Saved: {date_saved}"
-
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text
-
         return full_text
 
     def get_json(
@@ -440,17 +423,14 @@ class Logs:
         if not conversation.items:
             return ""
 
-        # Determine model/reference behavior up-front
         models = self.get_models(conversation)
         multi_models = len(models) > 1
         header_labels: list[str] | None = None
 
         if multi_models and args.log_references:
-            # Build both header labels and body once using the same mapping
             header_labels, ref_map = self.build_model_refs(conversation)
             text = self.build_body_with_refs(conversation, ref_map=ref_map)
         else:
-            # Build base content using existing formatter
             text = formats.get_markdown(
                 conversation, name_mode="log", include_thoughts=include_thoughts
             )
@@ -460,7 +440,6 @@ class Logs:
 
         full_text = ""
         full_text += f"# {conversation.name}\n\n"
-
         date_created = utils.to_date(conversation.created)
         full_text += f"**Created:** {date_created}\n"
 
@@ -474,10 +453,8 @@ class Logs:
 
         date_saved = utils.to_date(utils.now())
         full_text += f"**Saved:** {date_saved}"
-
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text
-
         return full_text
 
     def open_last_log(self) -> None:
