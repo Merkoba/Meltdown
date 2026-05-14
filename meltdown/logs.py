@@ -388,6 +388,8 @@ class Logs:
         full_text += f"Name: {conversation.name}\n"
         date_created = utils.to_date(conversation.created)
         full_text += f"Created: {date_created}\n"
+        models = self.get_models(conversation)
+        multi_models = len(models) > 1
 
         if models:
             if multi_models and args.log_references:
@@ -402,6 +404,7 @@ class Logs:
         full_text += f"Saved: {date_saved}"
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text
+        return full_text
 
     def get_json(
         self, conversation: Conversation, include_thoughts: bool = False
@@ -446,16 +449,18 @@ class Logs:
         full_text = ""
         full_text += f"# {conversation.name}\n\n"
         date_created = utils.to_date(conversation.created)
-        full_text += f"**Created:** {date_created}\n"
+        full_text += f"**Created:** {date_created}\n\n"
+        models = self.get_models(conversation)
+        multi_models = len(models) > 1
 
         if models:
             if multi_models and args.log_references:
                 if header_labels is None:
                     header_labels, _ = self.build_model_refs(conversation)
 
-                full_text += f"**Models:** {', '.join(header_labels)}\n"
+                full_text += f"**Models:** {', '.join(header_labels)}\n\n"
             else:
-                full_text += f"**Models:** {', '.join(models)}\n"
+                full_text += f"**Models:** {', '.join(models)}\n\n"
 
         date_saved = utils.to_date(utils.now())
         full_text += f"**Saved:** {date_saved}"
