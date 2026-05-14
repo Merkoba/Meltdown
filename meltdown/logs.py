@@ -447,6 +447,7 @@ class Logs:
             if multi_models and args.log_references:
                 if header_labels is None:
                     header_labels, _ = self.build_model_refs(conversation)
+
                 full_text += f"**Models:** {', '.join(header_labels)}\n"
             else:
                 full_text += f"**Models:** {', '.join(models)}\n"
