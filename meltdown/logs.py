@@ -258,108 +258,8 @@ class Logs:
             "markdown", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts
         )
 
-    def get_models(self, conversation: Conversation) -> list[str]:
-        """Return unique model names used in the conversation, preserving order."""
-        models: list[str] = []
-        seen: set[str] = set()
-
-        if not conversation or not getattr(conversation, "items", None):
-            return models
-
-        for it in conversation.items:
-            m = getattr(it, "model", None)
-            if m and (m not in seen):
-                models.append(m)
-                seen.add(m)
-
-        return models
-
-    def build_model_refs(
-        self, conversation: Conversation
-    ) -> tuple[list[str], dict[str, int]]:
-        """Return header label list and a mapping model->index (1-based)."""
-        models = self.get_models(conversation)
-        ref_map: dict[str, int] = {m: i + 1 for i, m in enumerate(models)}
-        header_labels = [f"{m} ({ref_map[m]})" for m in models]
-        return header_labels, ref_map
-
-    def normalize_label(self, label: str) -> str:
-        """Strip spaces and a possible trailing colon from a label."""
-        s = label.strip()
-        if s.endswith(":"):
-            s = s[:-1].rstrip()
-        return s
-
-    def build_body_with_refs(
-        self, conversation: Conversation, ref_map: dict[str, int]
-    ) -> str:
-        """Construct body text for logs including per-AI model references."""
-        user_label = self.normalize_label(
-            display.get_prompt("user", put_colons=False, colon_space=False)
-        )
-
-        ai_label_base = self.normalize_label(
-            display.get_prompt("ai", put_colons=False, colon_space=False)
-        )
-
-        blocks: list[str] = []
-
-        for it in conversation.items:
-            item_lines: list[str] = []
-
-            if getattr(it, "user", None):
-                utext = it.user.rstrip() if isinstance(it.user, str) else it.user
-                item_lines.append(f"{user_label}: {utext}")
-                file = getattr(it, "file", None)
-
-                if file:
-                    if item_lines:
-                        item_lines.append("")
-
-                    item_lines.append(f"File: {file}")
-
-            if getattr(it, "ai", None):
-                model_name = getattr(it, "model", None)
-                ref_num = ref_map.get(model_name or "", None)
-
-                if ref_num is not None:
-                    ai_label = f"{ai_label_base} ({ref_num})"
-                else:
-                    ai_label = ai_label_base
-
-                atext = it.ai.rstrip() if isinstance(it.ai, str) else it.ai
-
-                if item_lines:
-                    item_lines.append("")
-
-                item_lines.append(f"{ai_label}: {atext}")
-
-            while item_lines and (item_lines[0] == ""):
-                item_lines.pop(0)
-
-            while item_lines and (item_lines[-1] == ""):
-                item_lines.pop()
-
-            if item_lines:
-                collapsed: list[str] = []
-                prev_blank = False
-
-                for ln in item_lines:
-                    if ln == "":
-                        if not prev_blank:
-                            collapsed.append(ln)
-
-                        prev_blank = True
-                    else:
-                        collapsed.append(ln)
-                        prev_blank = False
-
-                blocks.append("\n".join(collapsed))
-
-        return f"\n\n{self.separator}\n\n".join(blocks)
-
     def get_text(
-        self, conversation: Conversation, include_thoughts: bool = False, name_mode: str = "log"
+        self, conversation: Conversation, include_thoughts: bool = False, mode: str = "all", name_mode: str = "log"
     ) -> str:
         if not conversation:
             return ""
@@ -367,15 +267,9 @@ class Logs:
         if not conversation.items:
             return ""
 
-        models = self.get_models(conversation)
-        multi_models = len(models) > 1
-
-        if multi_models and args.log_references:
-            text = self.build_body_with_refs(conversation, ref_map=ref_map)
-        else:
-            text = formats.get_text(
-                conversation, name_mode=name_mode, include_thoughts=include_thoughts
-            )
+        text = formats.get_text(
+            conversation, mode=mode, name_mode=name_mode, include_thoughts=include_thoughts
+        )
 
         if not text:
             return ""
@@ -392,13 +286,13 @@ class Logs:
             date_created = utils.to_date(conversation.created)
             full_text += f"Created: {date_created}\n"
 
-        models = self.get_models(conversation)
+        models = formats.get_models(conversation)
         multi_models = len(models) > 1
         header_labels: list[str] | None = None
 
         if models:
             if multi_models and args.log_references:
-                header_labels, _ = self.build_model_refs(conversation)
+                header_labels, _ = formats.build_model_refs(conversation)
                 full_text += f"Models: {', '.join(header_labels)}\n"
             else:
                 full_text += f"Models: {', '.join(models)}\n"
@@ -413,7 +307,7 @@ class Logs:
         return full_text
 
     def get_json(
-        self, conversation: Conversation, include_thoughts: bool = False, name_mode: str = "log"
+        self, conversation: Conversation, include_thoughts: bool = False, mode: str = "all", name_mode: str = "log"
     ) -> str:
         if not conversation:
             return ""
@@ -422,11 +316,11 @@ class Logs:
             return ""
 
         return formats.get_json(
-            conversation, name_mode=name_mode, include_thoughts=include_thoughts
+            conversation, mode=mode, name_mode=name_mode, include_thoughts=include_thoughts
         )
 
     def get_markdown(
-        self, conversation: Conversation, include_thoughts: bool = False, name_mode: str = "log"
+        self, conversation: Conversation, include_thoughts: bool = False, mode: str = "all", name_mode: str = "log"
     ) -> str:
         if not conversation:
             return ""
@@ -434,15 +328,9 @@ class Logs:
         if not conversation.items:
             return ""
 
-        models = self.get_models(conversation)
-        multi_models = len(models) > 1
-
-        if multi_models and args.log_references:
-            text = self.build_body_with_refs(conversation, ref_map=ref_map)
-        else:
-            text = formats.get_markdown(
-                conversation, name_mode=name_mode, include_thoughts=include_thoughts
-            )
+        text = formats.get_markdown(
+            conversation, mode=mode, name_mode=name_mode, include_thoughts=include_thoughts
+        )
 
         if not text:
             return ""
@@ -459,14 +347,14 @@ class Logs:
             date_created = utils.to_date(conversation.created)
             full_text += f"**Created:** {date_created}\n\n"
 
-        models = self.get_models(conversation)
+        models = formats.get_models(conversation)
         multi_models = len(models) > 1
         header_labels: list[str] | None = None
 
         if models:
             if multi_models and args.log_references:
-                header_labels, _ = self.build_model_refs(conversation)
-                full_text += f"Models: {', '.join(header_labels)}\n"
+                header_labels, _ = formats.build_model_refs(conversation)
+                full_text += f"**Models**: {', '.join(header_labels)}\n\n"
             else:
                 full_text += f"**Models:** {', '.join(models)}\n\n"
 

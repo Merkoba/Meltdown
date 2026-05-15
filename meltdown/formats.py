@@ -25,6 +25,29 @@ class Formats:
 
         return conversation.items
 
+    def get_models(self, conversation: Conversation) -> list[str]:
+        models: list[str] = []
+        seen: set[str] = set()
+
+        if not conversation or not getattr(conversation, "items", None):
+            return models
+
+        for it in conversation.items:
+            m = getattr(it, "model", None)
+
+            if m and (m not in seen):
+                models.append(m)
+                seen.add(m)
+
+        return models
+
+    def build_model_refs(self, conversation: Conversation) -> tuple[list[str], dict[str, int]]:
+        models = self.get_models(conversation)
+        ref_map: dict[str, int] = {m: i + 1 for i, m in enumerate(models)}
+        header_labels = [f"{m} ({ref_map[m]})" for m in models]
+
+        return header_labels, ref_map
+
     def get_names(self, mode: str) -> tuple[str, str]:
         name_user = ""
         name_ai = ""
@@ -126,8 +149,23 @@ class Formats:
         items = self.get_items(conversation, mode)
         obj["items"] = [item.to_dict() for item in items]
 
+        header_labels, ref_map = self.build_model_refs(conversation)
+        use_refs = False
+
+        if args.log_references and len(header_labels) > 1:
+            use_refs = True
+
+        if use_refs:
+            obj["models"] = header_labels
+
         for o in obj["items"]:
             o["ai"] = self.check_content(o["ai"], name_mode, include_thoughts)
+
+            if use_refs:
+                model = o.get("model")
+
+                if model in ref_map:
+                    o["model_ref"] = ref_map[model]
 
         name_user, name_ai = self.get_names(name_mode)
 
@@ -186,18 +224,37 @@ class Formats:
         include_thoughts: bool = False,
     ) -> str:
         log = ""
-        name_user, name_ai = self.get_names(name_mode)
+        name_user, base_name_ai = self.get_names(name_mode)
         items = self.get_items(conversation, mode)
         extra_info = self.get_extra_info(name_mode)
 
+        header_labels, ref_map = self.build_model_refs(conversation)
+        use_refs = False
+
+        if args.log_references and len(header_labels) > 1:
+            use_refs = True
+
         for i, item in enumerate(items):
             for key in ["user", "ai"]:
+                current_name_ai = base_name_ai
+
+                if use_refs and key == "ai":
+                    model = getattr(item, "model", None)
+
+                    if model in ref_map:
+                        ref_num = ref_map[model]
+
+                        if current_name_ai:
+                            current_name_ai = f"{current_name_ai} ({ref_num})"
+                        else:
+                            current_name_ai = f"AI ({ref_num})"
+
                 prompt = display.get_prompt(
                     key,
                     show_avatar=avatars,
                     generic=generic,
                     name_user=name_user,
-                    name_ai=name_ai,
+                    name_ai=current_name_ai,
                 )
 
                 marker = Output.get_marker(key)
@@ -205,7 +262,7 @@ class Formats:
                 if prompt.startswith(marker):
                     prompt = prompt[len(marker) :]
 
-                if extra_info and (key == "ai"):
+                if extra_info and key == "ai":
                     prompt += f" ({item.model})\n\n"
 
                 log += prompt
@@ -216,13 +273,13 @@ class Formats:
 
                 log += content + "\n\n"
 
-                if files and (key == "user"):
+                if files and key == "user":
                     file = item.file
 
                     if file:
                         log += f"File: {file}\n\n"
 
-            if (i < len(items) - 1) and separate:
+            if i < len(items) - 1 and separate:
                 log += "---\n\n"
 
         return log.strip()
@@ -263,8 +320,14 @@ class Formats:
     ) -> str:
         log = ""
         items = self.get_items(conversation, mode)
-        name_user, name_ai = self.get_names(name_mode)
+        name_user, base_name_ai = self.get_names(name_mode)
         extra_info = self.get_extra_info(name_mode)
+
+        header_labels, ref_map = self.build_model_refs(conversation)
+        use_refs = False
+
+        if args.log_references and len(header_labels) > 1:
+            use_refs = True
 
         if args.emojis:
             thinking = "🧠 Thinking..."
@@ -273,15 +336,28 @@ class Formats:
 
         for i, item in enumerate(items):
             for key in ["user", "ai"]:
+                current_name_ai = base_name_ai
+
+                if use_refs and key == "ai":
+                    model = getattr(item, "model", None)
+
+                    if model in ref_map:
+                        ref_num = ref_map[model]
+
+                        if current_name_ai:
+                            current_name_ai = f"{current_name_ai} ({ref_num})"
+                        else:
+                            current_name_ai = f"AI ({ref_num})"
+
                 prompt = display.get_prompt(
                     key,
                     show_avatar=avatars,
                     generic=generic,
                     name_user=name_user,
-                    name_ai=name_ai,
+                    name_ai=current_name_ai,
                 )
 
-                if extra_info and (key == "ai"):
+                if extra_info and key == "ai":
                     prompt += f" ({item.model})\n\n"
 
                 log += prompt
@@ -292,18 +368,18 @@ class Formats:
                     value = value.replace("<think>", f"{thinking}\n")
                     value = value.replace("</think>", "\n---")
 
-                if "```" in value and (not extra_info):
+                if "```" in value and not extra_info:
                     log += "\n\n"
 
                 log += f"{value}\n\n"
 
-                if files and (key == "user"):
+                if files and key == "user":
                     file = item.file
 
                     if file:
                         log += f"**File:** {file}\n\n"
 
-            if (i < len(items) - 1) and separate:
+            if i < len(items) - 1 and separate:
                 log += "---\n\n"
 
         return log.strip()
