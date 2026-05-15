@@ -454,7 +454,8 @@ class Formats:
         if not tabconvo:
             return
 
-        text = self.get_text(tabconvo.convo, name_mode="view")
+        thoughts = not args.strip_thoughts_views
+        text = self.get_text(tabconvo.convo, name_mode="view", include_thoughts=thoughts)
         name = display.get_tab_name(tabconvo.tab.tab_id)
 
         if text:
@@ -472,7 +473,8 @@ class Formats:
         if not tabconvo:
             return
 
-        text = self.get_json(tabconvo.convo, name_mode="view")
+        thoughts = not args.strip_thoughts_views
+        text = self.get_json(tabconvo.convo, name_mode="view", include_thoughts=thoughts)
         name = display.get_tab_name(tabconvo.tab.tab_id)
 
         if text:
@@ -490,7 +492,8 @@ class Formats:
         if not tabconvo:
             return
 
-        text = self.get_markdown(tabconvo.convo, name_mode="view")
+        thoughts = not args.strip_thoughts_views
+        text = self.get_markdown(tabconvo.convo, name_mode="view", include_thoughts=thoughts)
         name = display.get_tab_name(tabconvo.tab.tab_id)
 
         if text:

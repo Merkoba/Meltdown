@@ -81,12 +81,18 @@ class Snippet(tk.Frame):
         self.header_copy = SnippetButton(self.header, "Copy")
         self.header_select = SnippetButton(self.header, "Select")
         self.header_find = SnippetButton(self.header, "Find")
-        self.header_explain = SnippetButton(self.header, "Explain")
-        self.header_run_python = SnippetButton(self.header, "Python")
-        self.header_run_shell = SnippetButton(self.header, "Shell")
+
+        if args.snippet_button_explain:
+            self.header_explain = SnippetButton(self.header, "Explain")
+
+        if args.snippet_button_python:
+            self.header_run_python = SnippetButton(self.header, "Python")
+
+        if args.snippet_button_shell:
+            self.header_run_shell = SnippetButton(self.header, "Shell")
+
         self.header_view = SnippetButton(self.header, "View")
         self.header_use = SnippetButton(self.header, "Use")
-
         self.header.pack(side=tk.TOP, fill=tk.X)
         self.text = tk.Text(self, wrap="none", state="normal")
         self.text.configure(borderwidth=0, highlightthickness=0)

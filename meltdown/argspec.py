@@ -2101,5 +2101,23 @@ class ArgSpec:
             info="Don't include the thoughts as part of the views",
         )
 
+        self.add_argument(
+            "no_snippet_button_explain",
+            action="store_false",
+            info="Don't show the Explain button in the snippets",
+        )
+
+        self.add_argument(
+            "no_snippet_button_shell",
+            action="store_false",
+            info="Don't show the Shell button in the snippets",
+        )
+
+        self.add_argument(
+            "no_snippet_button_python",
+            action="store_false",
+            info="Don't show the Python button in the snippets",
+        )
+
 
 argspec = ArgSpec()
