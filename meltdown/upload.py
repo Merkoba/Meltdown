@@ -213,17 +213,17 @@ class Upload:
         if (not messages) or ignored:
             return
 
-        def procedure(fmt: str = "") -> None:
+        def procedure(m: str, fmt: str = "") -> None:
             fmt = fmt or format_
-            self.thoughts_picker(tab_id=tab_id, mode=mode, format_=fmt, title=title)
+            self.thoughts_picker(tab_id=tab_id, mode=m, format_=fmt, title=title)
 
         if mode in ["last", "all"]:
-            procedure()
+            procedure(mode)
             return
 
-        def action() -> None:
+        def action(m) -> None:
             Dialog.hide_all()
-            procedure()
+            procedure(m)
 
         text = display.get_selected_text(tab_id)
 
@@ -232,8 +232,8 @@ class Upload:
             return
 
         cmds = Commands()
-        cmds.add("Last Item", lambda a: action())
-        cmds.add("All Of It", lambda a: action())
+        cmds.add("Last Item", lambda a: action("last"))
+        cmds.add("All Of It", lambda a: action("all"))
         fmt = formats.get_name(format_, True)
         text = "Upload conversation to\n"
 
