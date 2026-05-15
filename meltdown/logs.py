@@ -310,11 +310,12 @@ class Logs:
             if getattr(it, "user", None):
                 utext = it.user.rstrip() if isinstance(it.user, str) else it.user
                 item_lines.append(f"{user_label}: {utext}")
-
                 file = getattr(it, "file", None)
+
                 if file:
                     if item_lines:
                         item_lines.append("")
+
                     item_lines.append(f"File: {file}")
 
             if getattr(it, "ai", None):
@@ -358,7 +359,7 @@ class Logs:
         return f"\n\n{self.separator}\n\n".join(blocks)
 
     def get_text(
-        self, conversation: Conversation, include_thoughts: bool = False
+        self, conversation: Conversation, include_thoughts: bool = False, name_mode: str = "log"
     ) -> str:
         if not conversation:
             return ""
@@ -370,15 +371,14 @@ class Logs:
         multi_models = len(models) > 1
 
         if multi_models and args.log_references:
-            _, ref_map = self.build_model_refs(conversation)
             text = self.build_body_with_refs(conversation, ref_map=ref_map)
         else:
             text = formats.get_text(
-                conversation, name_mode="log", include_thoughts=include_thoughts
+                conversation, name_mode=name_mode, include_thoughts=include_thoughts
             )
 
-            if not text:
-                return ""
+        if not text:
+            return ""
 
         return self.text_details(text, conversation)
 
@@ -399,10 +399,6 @@ class Logs:
         if models:
             if multi_models and args.log_references:
                 header_labels, _ = self.build_model_refs(conversation)
-
-                if header_labels is None:
-                    header_labels, _ = self.build_model_refs(conversation)
-
                 full_text += f"Models: {', '.join(header_labels)}\n"
             else:
                 full_text += f"Models: {', '.join(models)}\n"
@@ -417,7 +413,7 @@ class Logs:
         return full_text
 
     def get_json(
-        self, conversation: Conversation, include_thoughts: bool = False
+        self, conversation: Conversation, include_thoughts: bool = False, name_mode: str = "log"
     ) -> str:
         if not conversation:
             return ""
@@ -426,11 +422,11 @@ class Logs:
             return ""
 
         return formats.get_json(
-            conversation, name_mode="log", include_thoughts=include_thoughts
+            conversation, name_mode=name_mode, include_thoughts=include_thoughts
         )
 
     def get_markdown(
-        self, conversation: Conversation, include_thoughts: bool = False
+        self, conversation: Conversation, include_thoughts: bool = False, name_mode: str = "log"
     ) -> str:
         if not conversation:
             return ""
@@ -442,20 +438,19 @@ class Logs:
         multi_models = len(models) > 1
 
         if multi_models and args.log_references:
-            _, ref_map = self.build_model_refs(conversation)
             text = self.build_body_with_refs(conversation, ref_map=ref_map)
         else:
             text = formats.get_markdown(
-                conversation, name_mode="log", include_thoughts=include_thoughts
+                conversation, name_mode=name_mode, include_thoughts=include_thoughts
             )
 
-            if not text:
-                return ""
+        if not text:
+            return ""
 
         return self.markdown_details(text, conversation)
 
     def markdown_details(
-        self, text: str, conversation: Conversation, minimal: bool = False
+        self, text: str, conversation: Conversation, minimal: bool = False,
     ) -> str:
         full_text = ""
 
@@ -471,11 +466,7 @@ class Logs:
         if models:
             if multi_models and args.log_references:
                 header_labels, _ = self.build_model_refs(conversation)
-
-                if header_labels is None:
-                    header_labels, _ = self.build_model_refs(conversation)
-
-                full_text += f"**Models:** {', '.join(header_labels)}\n\n"
+                full_text += f"Models: {', '.join(header_labels)}\n"
             else:
                 full_text += f"**Models:** {', '.join(models)}\n\n"
 

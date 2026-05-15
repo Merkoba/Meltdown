@@ -319,30 +319,26 @@ class Upload:
                     include_thoughts=include_thoughts,
                 )
             elif format_ == "text":
-                text = formats.get_text(
+                text = logs.get_text(
                     tabconvo.convo,
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
-
-                text = logs.text_details(text, tabconvo.convo, True)
             elif format_ == "json":
-                text = formats.get_json(
+                text = logs.get_json(
                     tabconvo.convo,
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
             elif format_ == "markdown":
-                text = formats.get_markdown(
+                text = logs.get_markdown(
                     tabconvo.convo,
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
-
-                text = logs.markdown_details(text, tabconvo.convo, True)
 
         if self.service == "harambe":
             try:
