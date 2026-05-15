@@ -267,9 +267,7 @@ class Logs:
         if not conversation.items:
             return ""
 
-        text = formats.get_text(
-            conversation, include_thoughts=include_thoughts
-        )
+        text = formats.get_text(conversation, include_thoughts=include_thoughts)
 
         if not text:
             return ""
@@ -315,9 +313,7 @@ class Logs:
         if not conversation.items:
             return ""
 
-        return formats.get_json(
-            conversation, include_thoughts=include_thoughts
-        )
+        return formats.get_json(conversation, include_thoughts=include_thoughts)
 
     def get_markdown(
         self, conversation: Conversation, include_thoughts: bool = False
@@ -328,9 +324,7 @@ class Logs:
         if not conversation.items:
             return ""
 
-        text = formats.get_markdown(
-            conversation, include_thoughts=include_thoughts
-        )
+        text = formats.get_markdown(conversation, include_thoughts=include_thoughts)
 
         if not text:
             return ""
@@ -338,7 +332,10 @@ class Logs:
         return self.markdown_details(text, conversation)
 
     def markdown_details(
-        self, text: str, conversation: Conversation, minimal: bool = False,
+        self,
+        text: str,
+        conversation: Conversation,
+        minimal: bool = False,
     ) -> str:
         full_text = ""
 

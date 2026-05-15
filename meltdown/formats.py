@@ -41,7 +41,9 @@ class Formats:
 
         return models
 
-    def build_model_refs(self, conversation: Conversation) -> tuple[list[str], dict[str, int]]:
+    def build_model_refs(
+        self, conversation: Conversation
+    ) -> tuple[list[str], dict[str, int]]:
         models = self.get_models(conversation)
         ref_map: dict[str, int] = {m: i + 1 for i, m in enumerate(models)}
         header_labels = [f"{m} ({ref_map[m]})" for m in models]
