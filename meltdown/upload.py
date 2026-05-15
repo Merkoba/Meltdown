@@ -222,7 +222,7 @@ class Upload:
             procedure(mode)
             return
 
-        def action(m) -> None:
+        def action(m: str) -> None:
             Dialog.hide_all()
             procedure(m)
 
