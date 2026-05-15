@@ -3206,6 +3206,14 @@ Action: store_false
 
 ---
 
+### no-strip-thoughts-copy
+
+Include the thoughts when copying AI
+
+Action: store_false
+
+---
+
 ### strip-thoughts-views
 
 Don't include the thoughts as part of the views
@@ -3213,3 +3221,27 @@ Don't include the thoughts as part of the views
 Default: False
 
 Action: store_true
+
+---
+
+### no-snippet-button-explain
+
+Don't show the Explain button in the snippets
+
+Action: store_false
+
+---
+
+### no-snippet-button-shell
+
+Don't show the Shell button in the snippets
+
+Action: store_false
+
+---
+
+### no-snippet-button-python
+
+Don't show the Python button in the snippets
+
+Action: store_false
