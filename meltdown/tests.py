@@ -346,5 +346,31 @@ def debug_print(var_name, value):
         ]
     }
 
+    thinkcode_test: Test = {
+        "items": [
+            {
+                "user": """Think python test""",
+                "ai": """<think>
+The user wants to see some small Python functions inside triple backticks to test markdown rendering. They explicitly said "No need to introduce yourself" and "No need to greet me, just answer." So I should provide the code blocks directly without any preamble or greeting.
+
+I should provide a few small Python functions in separate triple backtick blocks, or maybe one block with multiple functions. The user said "functions" plural, so I'll provide a few examples in separate code blocks to give them variety to test markdown with.
+
+Let me provide 3-4 small, distinct Python functions in triple backticks. No extra text.
+</think>
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+```
+
+```python
+def is_even(n):
+    return n % 2 == 0
+```
+                """,
+            },
+        ]
+    }
+
 
 tests = Tests()
