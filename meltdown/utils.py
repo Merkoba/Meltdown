@@ -759,5 +759,4 @@ class Utils:
         return ""
 
 
-
 utils = Utils()

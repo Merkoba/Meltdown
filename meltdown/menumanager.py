@@ -604,7 +604,9 @@ class CopyMenu:
         )
 
         self.menu.add(
-            text="Copy Thoughts", command=lambda e: Output.copy_item("thoughts"), disabled=unmod
+            text="Copy Thoughts",
+            command=lambda e: Output.copy_item("thoughts"),
+            disabled=unmod,
         )
 
     def show(self, event: Any = None) -> None:
