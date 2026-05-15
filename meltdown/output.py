@@ -476,6 +476,12 @@ class Output(tk.Text):
         if args.path_menu:
             self.tag_bind("path", "<ButtonRelease-1>", lambda e: self.on_path_click(e))
 
+        self.tag_bind(
+            "response_delimiter",
+            "<ButtonRelease-1>",
+            lambda e: self.scroll_to_ai(e),
+        )
+
         self.bind("<Motion>", lambda e: self.on_motion(e))
 
         def mousewheel_up() -> str:
@@ -573,6 +579,7 @@ class Output(tk.Text):
             "path",
             "name_user",
             "name_ai",
+            "response_delimiter",
         ):
             self.tag_lower(tag)
 
@@ -949,7 +956,7 @@ class Output(tk.Text):
             elif any(tag in ["list"] for tag in tags):
                 if args.list_menu:
                     self.configure(cursor="hand2")
-            elif any(tag in ["uselink"] for tag in tags):
+            elif any(tag in ["uselink", "response_delimiter"] for tag in tags):
                 self.configure(cursor="hand2")
         else:
             self.configure(cursor="xterm")
@@ -1464,3 +1471,24 @@ class Output(tk.Text):
         self.auto_bottom = False
         self.mark_set("scroll_item_mark", f"{target_line}.0")
         self.yview(f"{target_line}.0")
+
+    def scroll_to_ai(self, event: Any) -> None:
+        self.deselect_all()
+        self.auto_bottom = False
+
+        try:
+            autoscroll.stop()
+        except Exception:
+            pass
+
+        current_line = int(self.index("current").split(".")[0])
+        lines = self.get("1.0", "end - 1c").split("\n")
+        target_line = None
+
+        for i in range(current_line - 1, -1, -1):
+            if i < len(lines) and Output.marker_ai in lines[i]:
+                target_line = i + 1
+                break
+
+        if target_line:
+            self.yview(f"{target_line}.0")

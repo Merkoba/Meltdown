@@ -384,6 +384,8 @@ class Markdown:
         if self.enabled(who, "separator"):
             self.format_separators(start_ln, end_ln, who)
 
+        self.tag_response_markers(start_ln, end_ln)
+
     def highlight_text(self, text: str) -> None:
         if args.case_insensitive_highlights:
             flag = "(?i)"
@@ -821,28 +823,41 @@ class Markdown:
     def format_separators(self, start_ln: int, end_ln: int, who: str) -> None:
         matches = []
         lines = self.get_lines(start_ln, end_ln, who)
+        m_resp = getattr(Output, "marker_response", "")
 
         for i, line in enumerate(lines):
-            if re.match(Markdown.pattern_separator, line):
-                matches.append(i)
+            is_resp = False
+            check_line = line
 
-        for i in reversed(matches):
+            if m_resp and line.startswith(m_resp):
+                check_line = line[len(m_resp) :]
+                is_resp = True
+
+            if re.match(Markdown.pattern_separator, check_line):
+                matches.append((i, is_resp))
+
+        for i, is_resp in reversed(matches):
             self.widget_delete(
                 "separators",
                 f"{start_ln + i}.0",
                 f"{start_ln + i}.end",
             )
 
+            insert_text = Markdown.separator
+
+            if is_resp:
+                insert_text = m_resp + Markdown.separator
+
             self.widget_insert(
                 "separators",
                 f"{start_ln + i}.0",
-                Markdown.separator,
+                insert_text,
             )
 
             self.widget.tag_add(
                 "separator",
                 f"{start_ln + i}.0",
-                f"{start_ln + i}.0 + {len(Markdown.separator)}c",
+                f"{start_ln + i}.0 + {len(insert_text)}c",
             )
 
     def get_lines(self, start_ln: int, end_ln: int, who: str) -> list[str]:
@@ -1016,7 +1031,7 @@ class Markdown:
                 if started and (not content):
                     no_think = True
 
-                token = f"\n{end}"
+                token = f"\n{Output.marker_response}{end}"
 
                 if ((i + 1) < len(lines)) and lines[i + 1].strip():
                     token += "\n"
@@ -1024,6 +1039,7 @@ class Markdown:
                 new_lines.append(token)
                 end_index = i
                 ended = True
+                marked = True
             else:
                 if started and (not ended) and line.strip():
                     content = True
@@ -1087,6 +1103,31 @@ class Markdown:
 
     def widget_delete(self, where: str, *all_args: Any) -> None:
         self.widget.delete(*all_args)
+
+    def tag_response_markers(self, start_ln: int, end_ln: int) -> None:
+        m_resp = getattr(Output, "marker_response", "")
+
+        if not m_resp:
+            return
+
+        pos = f"{start_ln}.0"
+        end_index = f"{end_ln}.end"
+
+        while True:
+            pos = self.widget.search(m_resp, pos, stopindex=end_index)
+
+            if not pos:
+                break
+
+            line_num = pos.split(".")[0]
+
+            self.widget.tag_add(
+                "response_delimiter",
+                f"{line_num}.0",
+                f"{line_num}.end",
+            )
+
+            pos = f"{line_num}.end + 1c"
 
 
 Markdown.build_patterns()
