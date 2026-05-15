@@ -143,7 +143,10 @@ class Markdown:
         # (when immediately followed by the closing fence). Restrict only backticks
         # and newlines here to avoid breaking fence detection.
         # Allow optional leading whitespace before closing backticks to support indented fences.
-        Markdown.pattern_snippets = rf"^\s*{tick}{{3}}([^`\n]*)(?:\n|{tick}{{3}})(?=((?:(?![ \t]*{tick}{{3}})[^{tick}\n]+|\n|(?!^\s*{tick}{{3}}){tick}{{1,2}}|(?!{tick}{{3}}[^{tick}]){tick}{{3}})*))\2\s*(?:{tick}{{3}}|$)\s*$"
+        m_resp = utils.escape_regex(getattr(Output, "marker_response", ""))
+        opt_m = rf"(?:{m_resp})?" if m_resp else ""
+
+        Markdown.pattern_snippets = rf"^{opt_m}\s*{tick}{{3}}([^`\n]*)(?:\n|{tick}{{3}})(?=((?:(?![ \t]*{tick}{{3}})[^{tick}\n]+|\n|(?!^{opt_m}\s*{tick}{{3}}){tick}{{1,2}}|(?!{tick}{{3}}[^{tick}]){tick}{{3}})*))\2\s*(?:{tick}{{3}}|$)\s*$"
 
         # Uselink with the special chars
         Markdown.pattern_uselink = char_regex_1(uselink)
@@ -519,7 +522,11 @@ class Markdown:
         # We need to track complete fence blocks to properly detect nesting
         fence_ranges = []
 
-        for fence_match in re.finditer(r"^\s*```", ctext, flags=re.MULTILINE):
+        m_resp_raw = getattr(Output, "marker_response", "")
+        m_resp_esc = re.escape(m_resp_raw) if m_resp_raw else ""
+        opt_m = rf"(?:{m_resp_esc})?" if m_resp_esc else ""
+
+        for fence_match in re.finditer(rf"^{opt_m}\s*```", ctext, flags=re.MULTILINE):
             fence_pos = fence_match.start()
             fence_ranges.append(fence_pos)
 
@@ -620,10 +627,11 @@ class Markdown:
 
             # --- 2. CHECK FOR INLINE CONTENT ---
             # Check if there is text before the backticks on this specific line
-            text_before = line_content[:tick_index].strip() if tick_index != -1 else ""
+            text_before = line_content[:tick_index] if tick_index != -1 else ""
+            if m_resp_raw and text_before.startswith(m_resp_raw):
+                text_before = text_before[len(m_resp_raw):]
 
-            # It is inline if there is text before the backticks (like "ai: ")
-            is_inline_start = bool(text_before)
+            is_inline_start = bool(text_before.strip())
 
             # --- 3. CAPTURE TRAILING TEXT (Universal) ---
             end_line_num = int(match.end_line.split(".")[0])
@@ -654,8 +662,8 @@ class Markdown:
                 # Ensure exactly one empty line ABOVE the widget
                 above_idx = insertion_line - 1
                 if above_idx >= 1:
-                    above_line = self.widget.get(f"{above_idx}.0", f"{above_idx}.end")
-                    if above_line.strip() != "":
+                    above_col = int(self.widget.index(f"{above_idx}.end").split(".")[1])
+                    if above_col > 0:
                         self.widget_insert("snippets", f"{above_idx}.end", "\n")
                         insertion_line += 1
 
@@ -666,9 +674,9 @@ class Markdown:
 
             # Ensure exactly one empty line AFTER the widget
             after_idx = insertion_line + 1
-            after_line = self.widget.get(f"{after_idx}.0", f"{after_idx}.end")
+            after_col = int(self.widget.index(f"{after_idx}.end").split(".")[1])
 
-            if after_line.strip() != "":
+            if after_col > 0:
                 self.widget_insert("snippets", f"{after_idx}.0", "\n")
 
             # Re-insert trailing text if any
