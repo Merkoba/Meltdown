@@ -628,8 +628,9 @@ class Markdown:
             # --- 2. CHECK FOR INLINE CONTENT ---
             # Check if there is text before the backticks on this specific line
             text_before = line_content[:tick_index] if tick_index != -1 else ""
+
             if m_resp_raw and text_before.startswith(m_resp_raw):
-                text_before = text_before[len(m_resp_raw):]
+                text_before = text_before[len(m_resp_raw) :]
 
             is_inline_start = bool(text_before.strip())
 
