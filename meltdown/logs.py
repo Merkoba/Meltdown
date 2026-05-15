@@ -368,10 +368,9 @@ class Logs:
 
         models = self.get_models(conversation)
         multi_models = len(models) > 1
-        header_labels: list[str] | None = None
 
         if multi_models and args.log_references:
-            header_labels, ref_map = self.build_model_refs(conversation)
+            _, ref_map = self.build_model_refs(conversation)
             text = self.build_body_with_refs(conversation, ref_map=ref_map)
         else:
             text = formats.get_text(
@@ -383,16 +382,24 @@ class Logs:
 
         return self.text_details(text, conversation)
 
-    def text_details(self, text: str, conversation: Conversation) -> str:
+    def text_details(
+        self, text: str, conversation: Conversation, minimal: bool = False
+    ) -> str:
         full_text = ""
-        full_text += f"Name: {conversation.name}\n"
-        date_created = utils.to_date(conversation.created)
-        full_text += f"Created: {date_created}\n"
+
+        if not minimal:
+            full_text += f"Name: {conversation.name}\n"
+            date_created = utils.to_date(conversation.created)
+            full_text += f"Created: {date_created}\n"
+
         models = self.get_models(conversation)
         multi_models = len(models) > 1
+        header_labels: list[str] | None = None
 
         if models:
             if multi_models and args.log_references:
+                header_labels, _ = self.build_model_refs(conversation)
+
                 if header_labels is None:
                     header_labels, _ = self.build_model_refs(conversation)
 
@@ -401,7 +408,10 @@ class Logs:
                 full_text += f"Models: {', '.join(models)}\n"
 
         date_saved = utils.to_date(utils.now())
-        full_text += f"Saved: {date_saved}"
+
+        if not minimal:
+            full_text += f"Saved: {date_saved}"
+
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text
         return full_text
@@ -430,10 +440,9 @@ class Logs:
 
         models = self.get_models(conversation)
         multi_models = len(models) > 1
-        header_labels: list[str] | None = None
 
         if multi_models and args.log_references:
-            header_labels, ref_map = self.build_model_refs(conversation)
+            _, ref_map = self.build_model_refs(conversation)
             text = self.build_body_with_refs(conversation, ref_map=ref_map)
         else:
             text = formats.get_markdown(
@@ -445,16 +454,24 @@ class Logs:
 
         return self.markdown_details(text, conversation)
 
-    def markdown_details(self, text: str, conversation: Conversation) -> str:
+    def markdown_details(
+        self, text: str, conversation: Conversation, minimal: bool = False
+    ) -> str:
         full_text = ""
-        full_text += f"# {conversation.name}\n\n"
-        date_created = utils.to_date(conversation.created)
-        full_text += f"**Created:** {date_created}\n\n"
+
+        if not minimal:
+            full_text += f"# {conversation.name}\n\n"
+            date_created = utils.to_date(conversation.created)
+            full_text += f"**Created:** {date_created}\n\n"
+
         models = self.get_models(conversation)
         multi_models = len(models) > 1
+        header_labels: list[str] | None = None
 
         if models:
             if multi_models and args.log_references:
+                header_labels, _ = self.build_model_refs(conversation)
+
                 if header_labels is None:
                     header_labels, _ = self.build_model_refs(conversation)
 
@@ -463,7 +480,10 @@ class Logs:
                 full_text += f"**Models:** {', '.join(models)}\n\n"
 
         date_saved = utils.to_date(utils.now())
-        full_text += f"**Saved:** {date_saved}"
+
+        if not minimal:
+            full_text += f"**Saved:** {date_saved}"
+
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text
         return full_text
