@@ -9,6 +9,7 @@ from .harambe import Harambe
 from .rentry import Rentry
 from .dialogs import Dialog, Commands
 from .formats import formats
+from .logs import logs
 
 
 class Upload:
@@ -324,6 +325,8 @@ class Upload:
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
+
+                text = logs.text_details(text, tabconvo.convo)
             elif format_ == "json":
                 text = formats.get_json(
                     tabconvo.convo,
@@ -338,6 +341,8 @@ class Upload:
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
+
+                text = logs.markdown_details(text, tabconvo.convo)
 
         if self.service == "harambe":
             try:
