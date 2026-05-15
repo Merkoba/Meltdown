@@ -353,6 +353,7 @@ class Args:
         self.strip_thoughts = True
         self.strip_thoughts_logs = True
         self.strip_thoughts_uploads = True
+        self.strip_thoughts_copy = True
         self.strip_thoughts_views = False
         self.snippet_button_explain = True
         self.snippet_button_shell = True
@@ -458,6 +459,7 @@ class Args:
             ("no_strip_thoughts", "strip_thoughts"),
             ("no_strip_thoughts_logs", "strip_thoughts_logs"),
             ("no_strip_thoughts_uploads", "strip_thoughts_uploads"),
+            ("no_strip_thoughts_copy", "strip_thoughts_copy"),
             ("no_snippet_button_explain", "snippet_button_explain"),
             ("no_snippet_button_shell", "snippet_button_shell"),
             ("no_snippet_button_python", "snippet_button_python"),

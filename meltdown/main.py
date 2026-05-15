@@ -1,3 +1,13 @@
+#  __  __ ______ _    _______ _____   ______          __ _   _
+#  |  \/  |  ____| |  |__   __|  __ \ / __ \ \        / /| \ | |
+#  | \  / | |__  | |     | |  | |  | | |  | \ \  /\  / / |  \| |
+#  | |\/| |  __| | |     | |  | |  | | |  | |\ \/  \/ /  | . ` |
+#  | |  | | |____| |____ | |  | |__| | |__| | \  /\  /   | |\  |
+#  |_|  |_|______|______||_|  |_____/ \____/   \/  \/    |_| \_|
+
+# Please don't ruin the code with terrible formatting
+# I manually make the code have certain spacing and form
+
 # Standard
 import os
 import fcntl

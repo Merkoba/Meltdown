@@ -750,5 +750,14 @@ class Utils:
     def strip_thoughts(self, text: str) -> str:
         return re.sub(r"^\s*<think>.*?</think>\s*", "", text, flags=re.DOTALL)
 
+    def get_thoughts(self, text: str) -> str:
+        match = re.search(r"<think>(.*?)</think>", text, flags=re.DOTALL)
+
+        if match:
+            return match.group(1).strip()
+
+        return ""
+
+
 
 utils = Utils()

@@ -69,12 +69,18 @@ class ItemOps:
                 model.stream(prompt, tabconvo.tab.tab_id)
         elif mode == "copy":
             text = ""
+            thoughts = utils.get_thoughts(ai_text)
+
+            if args.strip_thoughts_copy:
+                ai_text = utils.strip_thoughts(ai_text)
 
             if who:
                 if who == "user":
                     text = user_text
                 elif who == "ai":
                     text = ai_text
+                elif who == "thoughts":
+                    text = thoughts
                 elif who == "both":
                     texts = []
 

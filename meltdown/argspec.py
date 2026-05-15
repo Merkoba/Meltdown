@@ -2096,6 +2096,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_strip_thoughts_copy",
+            action="store_false",
+            info="Include the thoughts when copying AI",
+        )
+
+        self.add_argument(
             "strip_thoughts_views",
             action="store_true",
             info="Don't include the thoughts as part of the views",

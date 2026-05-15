@@ -603,6 +603,10 @@ class CopyMenu:
             text="Copy AI", command=lambda e: Output.copy_item("ai"), disabled=unmod
         )
 
+        self.menu.add(
+            text="Copy Thoughts", command=lambda e: Output.copy_item("thoughts"), disabled=unmod
+        )
+
     def show(self, event: Any = None) -> None:
         self.make()
 
