@@ -9,7 +9,6 @@ from .harambe import Harambe
 from .rentry import Rentry
 from .dialogs import Dialog, Commands
 from .formats import formats
-from .logs import logs
 
 
 class Upload:
@@ -319,21 +318,21 @@ class Upload:
                     include_thoughts=include_thoughts,
                 )
             elif format_ == "text":
-                text = logs.get_text(
+                text = formats.get_text(
                     tabconvo.convo,
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
             elif format_ == "json":
-                text = logs.get_json(
+                text = formats.get_json(
                     tabconvo.convo,
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
                 )
             elif format_ == "markdown":
-                text = logs.get_markdown(
+                text = formats.get_markdown(
                     tabconvo.convo,
                     mode=mode,
                     name_mode="upload",

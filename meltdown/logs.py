@@ -259,7 +259,7 @@ class Logs:
         )
 
     def get_text(
-        self, conversation: Conversation, include_thoughts: bool = False, mode: str = "all", name_mode: str = "log"
+        self, conversation: Conversation, include_thoughts: bool = False
     ) -> str:
         if not conversation:
             return ""
@@ -268,7 +268,7 @@ class Logs:
             return ""
 
         text = formats.get_text(
-            conversation, mode=mode, name_mode=name_mode, include_thoughts=include_thoughts
+            conversation, include_thoughts=include_thoughts
         )
 
         if not text:
@@ -307,7 +307,7 @@ class Logs:
         return full_text
 
     def get_json(
-        self, conversation: Conversation, include_thoughts: bool = False, mode: str = "all", name_mode: str = "log"
+        self, conversation: Conversation, include_thoughts: bool = False
     ) -> str:
         if not conversation:
             return ""
@@ -316,11 +316,11 @@ class Logs:
             return ""
 
         return formats.get_json(
-            conversation, mode=mode, name_mode=name_mode, include_thoughts=include_thoughts
+            conversation, include_thoughts=include_thoughts
         )
 
     def get_markdown(
-        self, conversation: Conversation, include_thoughts: bool = False, mode: str = "all", name_mode: str = "log"
+        self, conversation: Conversation, include_thoughts: bool = False
     ) -> str:
         if not conversation:
             return ""
@@ -329,7 +329,7 @@ class Logs:
             return ""
 
         text = formats.get_markdown(
-            conversation, mode=mode, name_mode=name_mode, include_thoughts=include_thoughts
+            conversation, include_thoughts=include_thoughts
         )
 
         if not text:
