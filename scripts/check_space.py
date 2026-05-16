@@ -63,7 +63,20 @@ class CompoundGroupFormatter:
         This helps detect multi-line headers like a long def signature or if condition spanning lines.
         """
         stripped = line.lstrip()
-        prefixes = ("if ", "for ", "while ", "try", "with ", "def ", "class ", "elif ", "except", "else")
+
+        prefixes = (
+            "if ",
+            "for ",
+            "while ",
+            "try",
+            "with ",
+            "def ",
+            "class ",
+            "elif ",
+            "except",
+            "else",
+        )
+
         return any(stripped.startswith(p) for p in prefixes)
 
     def is_decorator_line(self, line: str) -> bool:
@@ -91,7 +104,9 @@ class CompoundGroupFormatter:
         cond = stripped[:-1]  # drop trailing colon
         return re.search(rf"\b{name}\b", cond) is not None
 
-    def detect_multiline_bracket_groups(self, tokens: list[tokenize.TokenInfo]) -> list[tuple[int, int]]:
+    def detect_multiline_bracket_groups(
+        self, tokens: list[tokenize.TokenInfo]
+    ) -> list[tuple[int, int]]:
         """
         Return (start_line, end_line) for expressions that span multiple physical lines due to
         parentheses/brackets/braces. We only consider groups that start at base depth and
@@ -219,7 +234,9 @@ class CompoundGroupFormatter:
                 prev_line.strip()
                 and not self.is_comment_only(prev_line)
                 and not self.is_closing_bracket_only(prev_line)
-                and not self.is_compound_header_line(prev_line)  # don't add after headers like `if:`
+                and not self.is_compound_header_line(
+                    prev_line
+                )  # don't add after headers like `if:`
             ):
                 if curr_line.strip() and self.is_comment_only(curr_line):
                     # Ensure there isn't already a blank line (we checked curr_line is non-empty)

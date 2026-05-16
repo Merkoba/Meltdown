@@ -63,9 +63,12 @@ class FileControl:
         if file:
             self.set(file)
 
-    def set(self, text: str) -> None:
+    def set(self, text: str, show: bool = True) -> None:
         self.file.set_text(text)
         self.file.move_to_end()
+
+        if text and show:
+            app.show_frame("file")
 
     def show_context(self, event: Any = None, only_items: bool = False) -> None:
         from .widgets import widgets
@@ -153,8 +156,13 @@ class FileControl:
 
         display.show_tab_list(event, "file")
 
-    def tab_picked(self, tab_id: str) -> None:
-        self.file.set_text(f"Tab: {tab_id}")
+    def tab_picked(self, tab_id: str | None = None) -> None:
+        from .display import display
+
+        if not tab_id:
+            tab_id = display.current_tab
+
+        self.set(f"Tab: {tab_id}")
 
 
 filecontrol = FileControl()

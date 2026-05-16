@@ -637,6 +637,14 @@ class CommandSpec:
         self.add_cmd("file", "Browse for a file", lambda a=None: filecontrol.browse())
 
         self.add_cmd(
+            "picktab", "Pick a tab to use for context", lambda a=None: filecontrol.pick_tab()
+        )
+
+        self.add_cmd(
+            "usetab", "Use a tab for context", lambda a=None: filecontrol.tab_picked()
+        )
+
+        self.add_cmd(
             "palette",
             "Show the command palette",
             lambda a=None: commands.show_palette(),

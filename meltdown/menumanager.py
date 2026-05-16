@@ -9,6 +9,7 @@ from .menus import Menu
 from .upload import upload
 from .modelcontrol import modelcontrol
 from .system_prompt import system_prompt
+from .filecontrol import filecontrol
 
 
 class MenuManager:
@@ -343,6 +344,12 @@ class TabMenu:
         self.menu.add(
             "Clear",
             lambda e: display.clear(tab_id=display.tab_menu_id),
+            disabled=unmod,
+        )
+
+        self.menu.add(
+            "Use",
+            lambda e: filecontrol.tab_picked(display.tab_menu_id),
             disabled=unmod,
         )
 
