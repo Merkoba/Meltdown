@@ -1,13 +1,13 @@
-q == 2.7
-psutil == 6.1.1
-appdirs == 1.4.4
-Pygments == 2.19.1
-pillow == 11.1.0
-prompt-toolkit == 3.0.48
-rich == 13.9.4
-requests == 2.32.3
-watchdog == 6.0.0
-GitPython == 3.1.44
-beautifulsoup4 == 4.13.4
-litellm == 1.75.6
-pyspellchecker == 0.9.0
+q
+psutil
+appdirs
+Pygments
+pillow
+prompt-toolkit
+rich
+requests
+watchdog
+GitPython
+beautifulsoup4
+litellm
+pyspellchecker

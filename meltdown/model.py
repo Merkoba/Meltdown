@@ -50,7 +50,6 @@ else:
     Llava15ChatHandler = None
     PaliGemmaChatHandler = None
 
-
 PromptArg = dict[str, Any]
 ToolCallsBuffer = dict[str, dict[str, Any]]
 

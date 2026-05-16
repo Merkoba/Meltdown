@@ -932,9 +932,7 @@ https://huggingface.co/mys/ggml_llava-v1.5-7b/tree/main
 
 Put those 2 files in the same directory.
 
-Rename the clip model file to `mmproj.gguf`.
-
-Set `Mode` to `images`.
+It will attempt to auto-detect the `mmproj.gguf` file.
 
 Now you can use the `File` field to include a URL or path to an image.
 
