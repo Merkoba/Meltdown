@@ -702,7 +702,7 @@ class Output(tk.Text):
         self.update_idletasks()
 
         if to_response:
-            self.scroll_item("last")
+            self.after(150, lambda: self.scroll_item("last"))
         elif to_bottom:
             self.to_bottom(True)
 
@@ -1432,14 +1432,13 @@ class Output(tk.Text):
             return
 
         top_line = int(self.index("@0,0").split(".")[0])
-        bottom_line = int(self.index(f"@0,{self.winfo_height()}").split(".")[0])
 
         try:
             current_line = int(self.index("scroll_item_mark").split(".")[0])
         except tk.TclError:
             current_line = top_line
 
-        if not (top_line <= current_line <= bottom_line):
+        if abs(current_line - top_line) > 1:
             current_line = top_line
 
         target_line = None
@@ -1459,14 +1458,6 @@ class Output(tk.Text):
 
         if target_line is None:
             return
-
-        # Strict visual direction checks to prevent unnatural jumps
-        if direction == "down":
-            if target_line <= top_line:
-                return
-        elif direction != "last":
-            if target_line >= top_line:
-                return
 
         self.auto_bottom = False
         self.mark_set("scroll_item_mark", f"{target_line}.0")
