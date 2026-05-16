@@ -731,16 +731,27 @@ class Model:
         if (not prompt_text) and (not prompt_file) and (ref_convo_items is None):
             return None
 
+        is_image_file = False
+
+        if prompt_file:
+            if config.mode == "image":
+                is_image_file = True
+            elif not utils.is_url(prompt_file):
+                ext = Path(prompt_file).suffix.lower()
+
+                if ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
+                    is_image_file = True
+
         file_text = ""
 
-        if prompt_file and (config.mode == "text"):
+        if prompt_file and (not is_image_file):
             file_text = self.read_file(prompt_file)
             file_text = self.limit_tokens(file_text)
 
             if file_text:
                 messages.append({"role": "user", "content": file_text})
 
-        if prompt_file and (config.mode == "image"):
+        if prompt_file and is_image_file:
             content_items = []
 
             if not utils.is_url(prompt_file):
@@ -1566,11 +1577,20 @@ class Model:
 
     def image_to_base64(self, path_str: str) -> str | None:
         path = Path(path_str)
+        ext = path.suffix.lower()
+        mime_type = "image/jpeg"
+
+        if ext == ".png":
+            mime_type = "image/png"
+        elif ext == ".gif":
+            mime_type = "image/gif"
+        elif ext == ".webp":
+            mime_type = "image/webp"
 
         try:
             with path.open("rb") as img_file:
                 base64_data = base64.b64encode(img_file.read()).decode("utf-8")
-                return f"data:image/png;base64,{base64_data}"
+                return f"data:{mime_type};base64,{base64_data}"
         except BaseException as e:
             utils.error(e)
             return None
