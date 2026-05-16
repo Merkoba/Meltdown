@@ -71,6 +71,9 @@ class FileControl:
         if text and show:
             app.show_frame("file")
 
+    def get(self) -> str:
+        return self.file.get().strip()
+
     def show_context(self, event: Any = None, only_items: bool = False) -> None:
         from .widgets import widgets
 
@@ -92,9 +95,6 @@ class FileControl:
 
     def show_menu(self, event: Any = None) -> None:
         self.show_context(event)
-
-    def get(self) -> None:
-        return self.file.get().strip()
 
     def open_file(self) -> None:
         file = self.get()
