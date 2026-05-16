@@ -608,6 +608,18 @@ Browse for a file
 
 ---
 
+### picktab
+
+Pick a tab to use for context
+
+---
+
+### usetab
+
+Use a tab for context
+
+---
+
 ### palette
 
 Show the command palette
