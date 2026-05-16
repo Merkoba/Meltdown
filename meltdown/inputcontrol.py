@@ -230,11 +230,6 @@ class InputControl:
             self.clear()
             widgets.file.clear(False)
 
-            if not text:
-                if args.fill_prompt:
-                    if config.mode == "image":
-                        text = args.image_prompt
-
             if text:
                 if args.commands:
                     if commands.exec(text):

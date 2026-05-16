@@ -117,14 +117,6 @@ class Widgets:
         if not args.model_icon:
             self.model_icon.grid_remove()
 
-        self.mode = widgetutils.make_combobox(
-            frame_data_model,
-            width=app.theme.combobox_width_small,
-            values=["text", "image"],
-        )
-
-        ToolTip(self.mode, tips["mode"])
-
         self.main_menu_button = widgetutils.make_button(
             frame_data_model, "Menu", lambda e: self.show_main_menu(e)
         )
@@ -343,7 +335,6 @@ class Widgets:
         setup_entrybox("gpu_layers", "Int")
 
         setup_combobox("format")
-        setup_combobox("mode")
         setup_combobox("search")
         setup_combobox("memory")
         setup_combobox("stream")
@@ -773,12 +764,6 @@ class Widgets:
                 return str(path.parent)
 
         return None
-
-    def change_mode(self, what: str) -> None:
-        if what not in config.modes:
-            return
-
-        config.set("mode", what)
 
     def scroll_up(self) -> None:
         ToolTip.hide_all()

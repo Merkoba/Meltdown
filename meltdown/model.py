@@ -35,15 +35,20 @@ from .variables import variables
 
 litellm.drop_params = True
 
-# Try Import
 llama_cpp = utils.try_import("llama_cpp")
 
 if llama_cpp:
     LlamaCPP = llama_cpp.Llama
     Llava15ChatHandler = llama_cpp.llama_chat_format.Llava15ChatHandler
+
+    if hasattr(llama_cpp.llama_chat_format, "PaliGemmaChatHandler"):
+        PaliGemmaChatHandler = llama_cpp.llama_chat_format.PaliGemmaChatHandler
+    else:
+        PaliGemmaChatHandler = None
 else:
     LlamaCPP = None
     Llava15ChatHandler = None
+    PaliGemmaChatHandler = None
 
 
 PromptArg = dict[str, Any]
@@ -448,34 +453,74 @@ class Model:
             else:
                 logits_all = False
 
-            if config.mode == "image":
-                mmproj = Path(Path(model).parent / "mmproj.gguf")
+            model_dir = Path(model).parent
+            model_name = Path(model).name
+            candidates = list(model_dir.glob("*mmproj*.gguf"))
+
+            is_vision_model = False
+            mmproj = None
+
+            if candidates:
+                best_match = candidates[0]
+                max_overlap = 0
+
+                for cand in candidates:
+                    overlap = len(os.path.commonprefix([cand.name, model_name]))
+
+                    if overlap > max_overlap:
+                        max_overlap = overlap
+                        best_match = cand
+
+                if max_overlap >= 4:
+                    is_vision_model = True
+                    mmproj = best_match
+
+            if is_vision_model:
+                if not mmproj:
+                    mmproj = model_dir / "mmproj.gguf"
 
                 if not mmproj.exists():
                     display.print(
-                        "Error: mmproj.gguf not found."
+                        "Error: Vision projector file (*mmproj*.gguf) not found."
                         " It must be in the same directory as the model.",
                     )
 
                     self.model_loading = False
                     return False
 
-                if Llava15ChatHandler:
-                    chat_handler = Llava15ChatHandler(clip_model_path=str(mmproj))
+                if "paligemma" in model.lower():
+                    if PaliGemmaChatHandler:
+                        chat_handler = PaliGemmaChatHandler(clip_model_path=str(mmproj))
+                    else:
+                        display.print("Error: PaliGemmaChatHandler not found. Update llama-cpp-python.")
+                        self.model_loading = False
+                        return False
                 else:
-                    self.model_loading = False
-                    return False
+                    if Llava15ChatHandler:
+                        chat_handler = Llava15ChatHandler(clip_model_path=str(mmproj))
+                    else:
+                        self.model_loading = False
+                        return False
 
             if not LlamaCPP:
                 self.model_loading = False
                 return False
 
-            fmt = config.format if (chat_format != "auto") else None
+            if chat_format != "auto":
+                fmt = config.format
+            else:
+                fmt = None
+
             name = Path(model).name
-            mlock = config.mlock == "yes"
+
+            if config.mlock == "yes":
+                mlock = True
+            else:
+                mlock = False
+
             display.to_bottom(tab_id)
 
-            if args.model_feedback and (not args.quiet):
+            if args.model_feedback and not args.quiet:
                 msg = f"Loading {name}"
                 display.print(utils.emoji_text(msg, "loading"), tab_id=tab_id)
 
@@ -734,9 +779,7 @@ class Model:
         is_image_file = False
 
         if prompt_file:
-            if config.mode == "image":
-                is_image_file = True
-            elif not utils.is_url(prompt_file):
+            if (not utils.is_url(prompt_file)):
                 ext = Path(prompt_file).suffix.lower()
 
                 if ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
