@@ -878,12 +878,6 @@ Set a model by its name
 
 ---
 
-### mode
-
-Change the model mode
-
----
-
 ### toggletabs
 
 Toggle tabs visibility

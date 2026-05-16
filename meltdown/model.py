@@ -464,7 +464,7 @@ class Model:
                 max_overlap = 0
 
                 for cand in candidates:
-                    overlap = len(os.path.commonprefix([cand.name, model_name]))
+                    overlap = len(os.path.commonpath([cand.name, model_name]))
 
                     if overlap > max_overlap:
                         max_overlap = overlap
@@ -491,15 +491,16 @@ class Model:
                     if PaliGemmaChatHandler:
                         chat_handler = PaliGemmaChatHandler(clip_model_path=str(mmproj))
                     else:
-                        display.print("Error: PaliGemmaChatHandler not found. Update llama-cpp-python.")
+                        display.print(
+                            "Error: PaliGemmaChatHandler not found. Update llama-cpp-python."
+                        )
                         self.model_loading = False
                         return False
+                elif Llava15ChatHandler:
+                    chat_handler = Llava15ChatHandler(clip_model_path=str(mmproj))
                 else:
-                    if Llava15ChatHandler:
-                        chat_handler = Llava15ChatHandler(clip_model_path=str(mmproj))
-                    else:
-                        self.model_loading = False
-                        return False
+                    self.model_loading = False
+                    return False
 
             if not LlamaCPP:
                 self.model_loading = False
@@ -778,7 +779,7 @@ class Model:
         is_image_file = False
 
         if prompt_file:
-            if (not utils.is_url(prompt_file)):
+            if not utils.is_url(prompt_file):
                 ext = Path(prompt_file).suffix.lower()
 
                 if ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:

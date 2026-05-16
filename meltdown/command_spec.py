@@ -917,14 +917,6 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "mode",
-            "Change the model mode",
-            lambda a=None: widgets.change_mode(a),
-            type=str,
-            arg_req=True,
-        )
-
-        self.add_cmd(
             "toggletabs",
             "Toggle tabs visibility",
             lambda a=None: display.toggle_tabs(),

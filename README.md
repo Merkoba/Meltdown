@@ -940,6 +940,8 @@ And you can use the input to include text as normal.
 
 While this has been tested to work, it's still considered experimental.
 
+Images also work for remote services.
+
 ---
 
 ## Themes <a name="themes"></a>
