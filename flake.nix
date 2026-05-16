@@ -47,23 +47,14 @@
           pyspellchecker
         ]);
 
-        # Explicitly pull and override llama-cpp-python to version 0.3.23
-        llamaCppPythonUpdated = pythonPackages.llama-cpp-python.overrideAttrs (oldAttrs: {
-          version = "0.3.23";
-          src = pythonPackages.fetchPypi {
-            pname = "llama_cpp_python";
-            version = "0.3.23";
-            hash = pkgs.lib.fakeHash;
-          };
-        });
-
         # Standard CPU llama dependency mapped from llama_reqs.txt
-        llamaDependencies = [
-          llamaCppPythonUpdated
+        llamaDependencies = with pythonPackages;
+        [
+          llama-cpp-python
         ];
 
-        # AMD/Vulkan llama dependency override down-stream from our updated version
-        llamaCppPythonVulkan = llamaCppPythonUpdated.overrideAttrs (oldAttrs: {
+        # AMD/Vulkan llama dependency override
+        llamaCppPythonVulkan = pythonPackages.llama-cpp-python.overrideAttrs (oldAttrs: {
           nativeBuildInputs = (oldAttrs.nativeBuildInputs or []) ++ [
             pkgs.shaderc # Provides the missing glslc compiler for Vulkan shaders
           ];
@@ -71,13 +62,13 @@
           buildInputs = (oldAttrs.buildInputs or []) ++ [
             pkgs.vulkan-headers
             pkgs.vulkan-loader
+            pkgs.spirv-headers
           ];
 
           preBuild = (oldAttrs.preBuild or "") + ''
             export CMAKE_ARGS="-DGGML_VULKAN=on"
           '';
         });
-
         # Helper function to build the application
         mkMeltdown = {extraDeps ?
         [], isVulkan ? false}: pythonPackages.buildPythonApplication {
@@ -164,4 +155,4 @@
         };
       }
     );
-  }
+}
