@@ -25,6 +25,7 @@ class FileControl:
         frame_data = widgets.frame_data_file
         self.file_label = widgetutils.make_label(frame_data, "File")
         self.file = widgetutils.make_entry(frame_data)
+        self.file.set_name("file")
         frame_data.expand()
         widgets.file = self.file
         self.file.bind_mousewheel()
@@ -92,8 +93,11 @@ class FileControl:
     def show_menu(self, event: Any = None) -> None:
         self.show_context(event)
 
+    def get(self) -> None:
+        return self.file.get().strip()
+
     def open_file(self) -> None:
-        file = self.file.get()
+        file = self.get()
         file = utils.expand_home(file)
 
         if not file:

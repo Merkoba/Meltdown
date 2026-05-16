@@ -659,6 +659,18 @@ class Widgets:
 
         return False
 
+    def file_focused(self) -> bool:
+        focused = app.focused()
+
+        if not focused:
+            return False
+
+        if isinstance(focused, EntryBox):
+            if focused.name == "file":
+                return True
+
+        return False
+
     def esckey(self) -> None:
         from .display import display
 
@@ -666,6 +678,10 @@ class Widgets:
             return
 
         if self.find_focused():
+            return
+
+        if self.file_focused() and filecontrol.get():
+            filecontrol.clear()
             return
 
         if self.input.get():
