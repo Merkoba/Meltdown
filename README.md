@@ -14,6 +14,8 @@ This is not focused on coding, it's more of a conversational tool.
 
 This doesn't aim to do everything AI-related, just some things, but do them well.
 
+`tk` forces design to be more raw and unconventional by having to make custom widgets and do some things differently.
+
 ---
 
 ## Index
