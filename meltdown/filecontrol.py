@@ -5,6 +5,7 @@ from typing import Any
 
 # Modules
 from .app import app
+from .args import args
 from .utils import utils
 from .tooltips import ToolTip
 from .entrybox import EntryBox
@@ -13,6 +14,7 @@ from .tips import tips
 from .files import files
 from .filepicker import FilePicker
 from .dialogs import Dialog
+from .menus import Menu
 
 
 class FileControl:
@@ -81,7 +83,6 @@ class FileControl:
                 self.set(file)
 
     def add_file(self, file: str) -> None:
-        text = self.get()
         files = self.get_files()
         files.append(file)
         self.set(";".join(files))

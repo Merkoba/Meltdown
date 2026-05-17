@@ -660,7 +660,10 @@ class Model:
             prompt_files = []
         else:
             original_file = prompt_file
-            prompt_files = [files.clean_path(f.strip()) for f in prompt_file.split(";") if f.strip()]
+
+            prompt_files = [
+                files.clean_path(f.strip()) for f in prompt_file.split(";") if f.strip()
+            ]
 
         for pf in prompt_files:
             if (not utils.is_url(pf)) and (not Path(pf).exists()):
@@ -785,7 +788,10 @@ class Model:
             if ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
                 is_image = True
             elif utils.is_url(pf):
-                if any(pf.lower().endswith(e) for e in [".png", ".jpg", ".jpeg", ".webp", ".gif"]):
+                if any(
+                    pf.lower().endswith(e)
+                    for e in [".png", ".jpg", ".jpeg", ".webp", ".gif"]
+                ):
                     is_image = True
 
             if is_image:

@@ -635,7 +635,10 @@ class CommandSpec:
         )
 
         self.add_cmd("file", "Pick a file", lambda a=None: filecontrol.pick_file())
-        self.add_cmd("addfile", "Add a file", lambda a=None: filecontrol.add_file())
+
+        self.add_cmd(
+            "addfile", "Add a file", lambda a=None: filecontrol.pick_file("add")
+        )
 
         self.add_cmd(
             "editfile", "Show the files editor", lambda a=None: filecontrol.edit_file()
