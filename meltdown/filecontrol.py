@@ -116,8 +116,8 @@ class FileControl:
             if items:
 
                 def cmd(item: str) -> None:
-                    textbox.set_text(item)
-                    textbox.focus_end()
+                    textbox.insert_text(item)
+                    textbox.focus_set()
 
                 utils.fill_recent(menu, items, text, cmd)
 
