@@ -1505,4 +1505,14 @@ class Output(tk.Text):
         except Exception:
             pass
 
-        self.scroll_item("down")
+        current_line = int(self.index("current").split(".")[0])
+        lines = self.get("1.0", "end - 1c").split("\n")
+        target_line = None
+
+        for i in range(current_line, len(lines)):
+            if Output.marker_response in lines[i]:
+                target_line = i + 1
+                break
+
+        if target_line:
+            self.yview(f"{target_line}.0")
