@@ -2850,7 +2850,7 @@ Action: store_true
 
 The text that replaces the <think> token
 
-Default: "**Thinking...**"
+Default: "Thinking..."
 
 Type: str
 
