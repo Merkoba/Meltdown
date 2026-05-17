@@ -138,7 +138,7 @@ class FileControl:
         return "\n".join(self.get_files())
 
     def format_files(self, text: str) -> str:
-        files = list(map(str.strip, text.split("\n")))
+        files = list(filter(lambda x: x, map(str.strip, text.split("\n"))))
         return ";".join(files)
 
     def set(self, text: str, show: bool = True) -> None:

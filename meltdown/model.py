@@ -657,21 +657,20 @@ class Model:
                 return None
 
             original_file = prompt_file
-            prompt_file = ""
+            prompt_files = []
         else:
             original_file = prompt_file
+            prompt_files = [files.clean_path(f.strip()) for f in prompt_file.split(";") if f.strip()]
 
-        if prompt_file:
-            prompt_file = files.clean_path(prompt_file)
-
-            if (not utils.is_url(prompt_file)) and (not Path(prompt_file).exists()):
-                display.print("Error: File not found.")
+        for pf in prompt_files:
+            if (not utils.is_url(pf)) and (not Path(pf).exists()):
+                display.print(f"Error: File not found: {pf}")
                 return None
 
         prompt_text = self.limit_tokens(prompt_text)
         original_text = prompt_text
 
-        if (not prompt_text) and (not prompt_file) and (ref_convo_items is None):
+        if (not prompt_text) and (not prompt_files) and (ref_convo_items is None):
             return None
 
         if not self.loaded_model:
@@ -773,50 +772,60 @@ class Model:
 
         prompt_text = utils.replace_keywords(prompt_text)
 
-        if (not prompt_text) and (not prompt_file) and (ref_convo_items is None):
+        if (not prompt_text) and (not prompt_files) and (ref_convo_items is None):
             return None
 
-        is_image_file = False
+        image_files = []
+        text_files = []
 
-        if prompt_file:
-            if not utils.is_url(prompt_file):
-                ext = Path(prompt_file).suffix.lower()
+        for pf in prompt_files:
+            is_image = False
+            ext = Path(pf).suffix.lower()
 
-                if ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
-                    is_image_file = True
+            if ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
+                is_image = True
+            elif utils.is_url(pf):
+                if any(pf.lower().endswith(e) for e in [".png", ".jpg", ".jpeg", ".webp", ".gif"]):
+                    is_image = True
 
-        file_text = ""
+            if is_image:
+                image_files.append(pf)
+            else:
+                text_files.append(pf)
 
-        if prompt_file and (not is_image_file):
-            file_text = self.read_file(prompt_file)
+        for tf in text_files:
+            file_text = self.read_file(tf)
             file_text = self.limit_tokens(file_text)
 
             if file_text:
                 messages.append({"role": "user", "content": file_text})
 
-        if prompt_file and is_image_file:
+        ptext = prompt_text
+
+        if internal:
+            ptext = f"{internal}\n{ptext}"
+
+        if image_files:
             content_items = []
 
-            if not utils.is_url(prompt_file):
-                converted = self.image_to_base64(prompt_file)
+            for img in image_files:
+                if not utils.is_url(img):
+                    converted = self.image_to_base64(img)
 
-                if not converted:
-                    return None
+                    if not converted:
+                        return None
 
-                prompt_file = converted
+                    img_url = converted
+                else:
+                    img_url = img
 
-            content_items.append(
-                {"type": "image_url", "image_url": {"url": prompt_file}}
-            )
+                content_items.append(
+                    {"type": "image_url", "image_url": {"url": img_url}}
+                )
 
-            content_items.append({"type": "text", "text": prompt_text})
+            content_items.append({"type": "text", "text": ptext})
             messages.append({"role": "user", "content": content_items})
         else:
-            ptext = prompt_text
-
-            if internal:
-                ptext = f"{internal}\n{ptext}"
-
             messages.append({"role": "user", "content": ptext})
 
         o_text = prompt_user if prompt_user else original_text
