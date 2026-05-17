@@ -132,7 +132,7 @@ class FileControl:
 
         Dialog.show_textbox(
             "input",
-            "Write an input",
+            "One file per line",
             lambda a: action(a),
             on_right_click=on_right_click,
             value=text,
