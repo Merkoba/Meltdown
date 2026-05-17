@@ -12,7 +12,7 @@ from .widgetutils import widgetutils
 from .tips import tips
 from .files import files
 from .filepicker import FilePicker
-from .dialog import Dialog
+from .dialogs import Dialog
 
 
 class FileControl:
