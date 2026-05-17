@@ -1,6 +1,6 @@
 ## An interface for llama.cpp, ChatGPT, Gemini, Claude, and Kimi
 
-<img src="meltdown/image.jpg" width="380">
+<img src="img/about.png">
 
 ---
 
