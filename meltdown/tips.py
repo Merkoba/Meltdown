@@ -25,6 +25,7 @@ tips = {
     "add_file_button": "Browse for a file to add",
     "edit_file_button": "Show the files editor",
     "open_file_button": "Open the current file",
+    "clear_file_button": "Clear the file input",
     "tab_file_button": "Select a conversation from a tab for context",
     "recent_files_button": "Show a list of files used recently",
     "user": "Personalize yourself",

@@ -256,7 +256,10 @@ class InputControl:
             files.add_model(config.model)
 
             if file:
-                files.add_file(file)
+                fls = list(map(str.strip, file.split(";")))
+
+                for f in fls:
+                    files.add_file(f)
 
             widgets.show_model()
             model.stream(prompt, tab.tab_id)

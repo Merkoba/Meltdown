@@ -34,6 +34,10 @@ class FileControl:
         self.file.bind_mousewheel()
         ToolTip(self.file_label, tips["file"])
         ToolTip(self.file, tips["file"])
+
+        self.clear_button = widgetutils.make_button(frame_data, "X", self.clear)
+        ToolTip(self.clear_button, tips["clear_file_button"])
+
         self.tab_button = widgetutils.make_button(frame_data, "T", self.pick_tab)
         ToolTip(self.tab_button, tips["tab_file_button"])
 
@@ -179,7 +183,12 @@ class FileControl:
         self.show_context(event)
 
     def open_file(self) -> None:
-        file = self.get()
+        files = self.get_files()
+
+        if not files:
+            return
+
+        file = files[0]
         file = utils.expand_home(file)
 
         if not file:

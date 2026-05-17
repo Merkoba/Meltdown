@@ -910,11 +910,14 @@ class Display:
             tab.get_output().insert_text(text)
 
         if file:
-            files = list(map(str.strip, file.split(";")))
+            fls = list(map(str.strip, file.split(";")))
+            fls_text = []
 
-            for f in files:
-                file_text = f"File:\u00a0{f}"
-                tab.get_output().print(file_text)
+            for f in fls:
+                fls_text.append(f"File:\u00a0{f}")
+
+            file_text = "\n".join(fls_text)
+            tab.get_output().print(file_text)
 
         if args.auto_name and (who == "user") and original:
             if not self.has_messages(tab_id):
