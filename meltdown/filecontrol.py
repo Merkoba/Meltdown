@@ -84,6 +84,10 @@ class FileControl:
 
     def add_file(self, file: str) -> None:
         files = self.get_files()
+
+        if file in files:
+            return
+
         files.append(file)
         self.set(";".join(files))
 
@@ -140,7 +144,7 @@ class FileControl:
 
     def format_files(self, text: str) -> str:
         files = list(filter(lambda x: x, map(str.strip, text.split("\n"))))
-        return ";".join(files)
+        return ";".join(dict.fromkeys(files))
 
     def set(self, text: str, show: bool = True) -> None:
         self.file.set_text(text)

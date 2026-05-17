@@ -661,9 +661,13 @@ class Model:
         else:
             original_file = prompt_file
 
-            prompt_files = [
-                files.clean_path(f.strip()) for f in prompt_file.split(";") if f.strip()
-            ]
+            prompt_files = list(
+                dict.fromkeys(
+                    files.clean_path(f.strip())
+                    for f in prompt_file.split(";")
+                    if f.strip()
+                )
+            )
 
         for pf in prompt_files:
             if (not utils.is_url(pf)) and (not Path(pf).exists()):
