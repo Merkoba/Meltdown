@@ -12,6 +12,7 @@ from .widgetutils import widgetutils
 from .tips import tips
 from .files import files
 from .filepicker import FilePicker
+from .dialog import Dialog
 
 
 class FileControl:
@@ -59,7 +60,7 @@ class FileControl:
         ToolTip(self.pick_file_button, tips["pick_file_button"])
 
         self.add_file_button = widgetutils.make_button(
-            frame_data, "Add", lambda: self.add_file()
+            frame_data, "Add", lambda: self.pick_file("add")
         )
 
         ToolTip(self.add_file_button, tips["add_file_button"])
@@ -67,14 +68,78 @@ class FileControl:
     def bind(self) -> None:
         self.file.bind("<Button-3>", lambda e: self.show_menu(e))
 
-    def pick_file(self) -> None:
+    def pick_file(self, mode: str = "normal") -> None:
         from .widgets import widgets
 
         initial_dir = widgets.get_dir(None, "files")
         file = FilePicker.create("Load File", initial_dir)
 
         if file:
-            self.set(file)
+            if mode == "add":
+                self.add_file(file)
+            else:
+                self.set(file)
+
+    def add_file(self, file: str) -> None:
+        text = self.get()
+        files = self.get_files()
+        files.append(file)
+        self.set(";".join(files))
+
+    def edit_file(
+        self, maxed: bool = False, text: str | None = None, add_line: bool = False
+    ) -> None:
+        from .textbox import TextBox
+
+        def on_right_click(event: Any, textbox: TextBox) -> None:
+            menu = Menu()
+
+            text = textbox.get_text()
+            menu.add(text="Copy", command=lambda e: textbox.copy())
+            menu.add(text="Paste", command=lambda e: textbox.paste())
+
+            if text:
+                menu.add(text="Clear", command=lambda e: textbox.clear())
+
+            inputs = files.get_list("files")
+            items = inputs[: args.max_list_items]
+
+            if items:
+
+                def cmd(item: str) -> None:
+                    textbox.set_text(item)
+                    textbox.focus_end()
+
+                utils.fill_recent(menu, items, text, cmd)
+
+            menu.show(event)
+
+        def action(ans: dict[str, Any]) -> None:
+            fmt = self.format_files(text=ans["text"])
+            self.set(fmt)
+
+        if not text:
+            text = self.file_lines()
+
+        Dialog.show_textbox(
+            "input",
+            "Write an input",
+            lambda a: action(a),
+            on_right_click=on_right_click,
+            value=text,
+            start_maximized=maxed,
+            ok_label="Submit",
+        )
+
+    def get_files(self) -> list[str]:
+        return list(map(str.strip, self.get().split(";")))
+
+    def file_lines(self) -> str:
+        return "\n".join(self.get_files())
+
+    def format_files(self, text: str) -> str:
+        files = list(map(str.strip, text.split("\n")))
+        return ";".join(files)
 
     def set(self, text: str, show: bool = True) -> None:
         self.file.set_text(text)
