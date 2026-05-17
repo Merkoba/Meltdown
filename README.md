@@ -14,9 +14,11 @@ This is not focused on coding, it's more of a conversational tool.
 
 This doesn't aim to do everything AI-related, just some things, but do them well.
 
-`tk` forces design to be raw and unconventional by having to make custom widgets and having to do some things differently.
+`Tk` forces design to be raw and unconventional by having to make custom widgets and having to do some things differently.
 
 The interface strives to be utilitarian, allowing text to be viewed and used in many ways.
+
+`Meltdown` is named after the album from `Vinnie Moore`.
 
 ---
 
