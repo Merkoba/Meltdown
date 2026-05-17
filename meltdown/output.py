@@ -157,9 +157,13 @@ class Output(tk.Text):
         return Output.url.strip()
 
     @staticmethod
-    def use_url() -> None:
+    def use_url(mode: str = "normal") -> None:
         url = Output.get_url()
-        filecontrol.set(url)
+
+        if mode == "add":
+            filecontrol.add_file(url)
+        else:
+            filecontrol.set(url)
 
     @staticmethod
     def use_words() -> None:

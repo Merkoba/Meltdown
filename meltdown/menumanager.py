@@ -550,6 +550,7 @@ class UrlMenu:
         self.menu.add(text="Open", command=lambda e: Output.open_url())
         self.menu.add(text="Copy", command=lambda e: Output.copy_url())
         self.menu.add(text="Use", command=lambda e: Output.use_url())
+        self.menu.add(text="Add", command=lambda e: Output.use_url("add"))
 
     def show(self, event: Any = None) -> None:
         if event:
@@ -568,6 +569,7 @@ class LinkMenu:
         self.menu.add(text="Open", command=lambda e: Output.open_url())
         self.menu.add(text="Copy", command=lambda e: Output.copy_url())
         self.menu.add(text="Use", command=lambda e: Output.use_url())
+        self.menu.add(text="Add", command=lambda e: Output.use_url("add"))
         self.menu.separator()
         self.menu.add(text="Copy", command=lambda e: Output.copy_words())
         self.menu.add(text="Explain", command=lambda e: Output.explain_words())
