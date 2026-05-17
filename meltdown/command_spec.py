@@ -634,7 +634,12 @@ class CommandSpec:
             "browse", "Browse the models", lambda a=None: modelcontrol.browse()
         )
 
-        self.add_cmd("file", "Browse for a file", lambda a=None: filecontrol.browse())
+        self.add_cmd("file", "Pick a file", lambda a=None: filecontrol.pick_file())
+        self.add_cmd("addfile", "Add a file", lambda a=None: filecontrol.add_file())
+
+        self.add_cmd(
+            "editfile", "Show the files editor", lambda a=None: filecontrol.edit_file()
+        )
 
         self.add_cmd(
             "picktab",

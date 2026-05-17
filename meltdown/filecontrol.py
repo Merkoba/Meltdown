@@ -31,31 +31,43 @@ class FileControl:
         self.file.bind_mousewheel()
         ToolTip(self.file_label, tips["file"])
         ToolTip(self.file, tips["file"])
-        self.tab_button = widgetutils.make_button(frame_data, "Tab", self.pick_tab)
+        self.tab_button = widgetutils.make_button(frame_data, "T", self.pick_tab)
         ToolTip(self.tab_button, tips["tab_file_button"])
 
         self.recent_files_button = widgetutils.make_button(
-            frame_data, "Recent", lambda: self.show_recent()
+            frame_data, "R", lambda: self.show_recent()
         )
 
         ToolTip(self.recent_files_button, tips["recent_files_button"])
 
-        self.browse_file_button = widgetutils.make_button(
-            frame_data, "Browse", lambda: self.browse()
+        self.edit_file_button = widgetutils.make_button(
+            frame_data, "W", lambda: self.edit_file()
         )
 
-        ToolTip(self.browse_file_button, tips["browse_file_button"])
+        ToolTip(self.edit_file_button, tips["edit_file_button"])
 
         self.open_file_button = widgetutils.make_button(
-            frame_data, "Open", lambda: self.open_file()
+            frame_data, "O", lambda: self.open_file()
         )
 
         ToolTip(self.open_file_button, tips["open_file_button"])
 
+        self.pick_file_button = widgetutils.make_button(
+            frame_data, "Pick", lambda: self.pick_file()
+        )
+
+        ToolTip(self.pick_file_button, tips["pick_file_button"])
+
+        self.add_file_button = widgetutils.make_button(
+            frame_data, "Add", lambda: self.add_file()
+        )
+
+        ToolTip(self.add_file_button, tips["add_file_button"])
+
     def bind(self) -> None:
         self.file.bind("<Button-3>", lambda e: self.show_menu(e))
 
-    def browse(self) -> None:
+    def pick_file(self) -> None:
         from .widgets import widgets
 
         initial_dir = widgets.get_dir(None, "files")
