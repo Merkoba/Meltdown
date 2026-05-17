@@ -1,6 +1,6 @@
 ## An interface for llama.cpp, ChatGPT, Gemini, Claude, and Kimi
 
-<img src="img/about.png">
+![](img/about.png)
 
 ---
 
