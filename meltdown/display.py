@@ -911,11 +911,7 @@ class Display:
 
         if file:
             fls = list(map(str.strip, file.split(";")))
-            fls_text = []
-
-            for f in fls:
-                fls_text.append(f"File:\u00a0{f}")
-
+            fls_text = [f"File:\u00a0{f}" for f in fls]
             file_text = "\n".join(fls_text)
             tab.get_output().print(file_text)
 

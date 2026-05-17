@@ -183,12 +183,12 @@ class FileControl:
         self.show_context(event)
 
     def open_file(self) -> None:
-        files = self.get_files()
+        fls = self.get_files()
 
-        if not files:
+        if not fls:
             return
 
-        file = files[0]
+        file = fls[0]
         file = utils.expand_home(file)
 
         if not file:
