@@ -385,6 +385,7 @@ class Markdown:
             self.format_separators(start_ln, end_ln, who)
 
         self.tag_response_markers(start_ln, end_ln)
+        self.tag_thinking_markers(start_ln, end_ln)
 
     def highlight_text(self, text: str) -> None:
         if args.case_insensitive_highlights:
@@ -1024,7 +1025,7 @@ class Markdown:
 
         for i, line in enumerate(lines):
             if line == config.think_token_start:
-                new_lines.append(f"{start}\n")
+                new_lines.append(f"{Output.marker_thinking}{start}\n")
                 start_index = i
                 started = True
             elif line == config.think_token_end:
@@ -1105,11 +1106,7 @@ class Markdown:
         self.widget.delete(*all_args)
 
     def tag_response_markers(self, start_ln: int, end_ln: int) -> None:
-        m_resp = getattr(Output, "marker_response", "")
-
-        if not m_resp:
-            return
-
+        m_resp = Output.marker_response
         pos = f"{start_ln}.0"
         end_index = f"{end_ln}.end"
 
@@ -1124,6 +1121,28 @@ class Markdown:
             self.widget.tag_add(
                 "response_delimiter",
                 f"{line_num}.0",
+                f"{line_num}.end",
+            )
+
+            pos = f"{line_num}.end + 1c"
+
+    def tag_thinking_markers(self, start_ln: int, end_ln: int) -> None:
+        m_think = Output.marker_thinking
+        pos = f"{start_ln}.0"
+        end_index = f"{end_ln}.end"
+
+        while True:
+            pos = self.widget.search(m_think, pos, stopindex=end_index)
+
+            if not pos:
+                break
+
+            line_num = int(pos.split(".")[0])
+            _, start_col = self.prompt_cols(line_num)
+
+            self.widget.tag_add(
+                "thinking_delimeter",
+                f"{line_num}.{start_col}",
                 f"{line_num}.end",
             )
 

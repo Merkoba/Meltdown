@@ -22,6 +22,7 @@ class Output(tk.Text):
     marker_user = "\u200b\u200b\u200b"
     marker_ai = "\u200c\u200c\u200c"
     marker_separator = "\u200d\u200d\u200d"
+    marker_thinking = "\u200d\u200c\u200b"
     marker_response = "\u200b\u200c\u200d"
     marker_space = " "
     clicked_who = ""
@@ -373,6 +374,8 @@ class Output(tk.Text):
         text = text.replace(Output.marker_user, "")
         text = text.replace(Output.marker_ai, "")
         text = text.replace(Output.marker_separator, "")
+        text = text.replace(Output.marker_thinking, "")
+        text = text.replace(Output.marker_response, "")
         return text.replace(Output.marker_space, " ")
 
     @staticmethod
@@ -481,6 +484,12 @@ class Output(tk.Text):
             lambda e: self.scroll_to_ai(e),
         )
 
+        self.tag_bind(
+            "thinking_delimeter",
+            "<ButtonRelease-1>",
+            lambda e: self.on_think_click(e),
+        )
+
         self.bind("<Motion>", lambda e: self.on_motion(e))
 
         def mousewheel_up() -> str:
@@ -579,6 +588,7 @@ class Output(tk.Text):
             "name_user",
             "name_ai",
             "response_delimiter",
+            "thinking_delimeter",
         ):
             self.tag_lower(tag)
 
@@ -955,7 +965,10 @@ class Output(tk.Text):
             elif any(tag in ["list"] for tag in tags):
                 if args.list_menu:
                     self.configure(cursor="hand2")
-            elif any(tag in ["uselink", "response_delimiter"] for tag in tags):
+            elif any(
+                tag in ["uselink", "response_delimiter", "thinking_delimeter"]
+                for tag in tags
+            ):
                 self.configure(cursor="hand2")
         else:
             self.configure(cursor="xterm")
@@ -1482,3 +1495,14 @@ class Output(tk.Text):
 
         if target_line:
             self.yview(f"{target_line}.0")
+
+    def on_think_click(self, event: Any) -> None:
+        self.deselect_all()
+        self.auto_bottom = False
+
+        try:
+            autoscroll.stop()
+        except Exception:
+            pass
+
+        self.scroll_item("down")

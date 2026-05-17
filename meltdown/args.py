@@ -308,7 +308,7 @@ class Args:
         self.crop_user = 0
         self.explain_sample = 250
         self.show_file = False
-        self.markdown_think_start = "**Thinking...**"
+        self.markdown_think_start = "Thinking..."
         self.markdown_think_end = "---"
         self.role_user_text = "**User:**"
         self.role_assistant_text = "**Assistant:**"
