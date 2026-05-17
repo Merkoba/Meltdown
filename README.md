@@ -920,6 +920,10 @@ The used file paths are remembered in the session file, but not their content.
 
 The file panel also has a `Tab` button to pick a tab from the list, the selected tab is used as the context. So you can do prompts like "any more thoughts on this?" when referencing a previous conversation.
 
+Multiple files can be added by separating them with semicolons.
+
+There's an editor to paste paths on each line, which joins them back to a ; separated list automatically.
+
 ---
 
 ## Images <a name="images"></a>

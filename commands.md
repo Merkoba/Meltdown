@@ -604,7 +604,19 @@ Browse the models
 
 ### file
 
-Browse for a file
+Pick a file
+
+---
+
+### addfile
+
+Add a file
+
+---
+
+### editfile
+
+Show the files editor
 
 ---
 
