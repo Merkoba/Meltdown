@@ -1469,6 +1469,11 @@ class Output(tk.Text):
                     break
 
         if target_line is None:
+            if direction == "up":
+                self.to_top()
+            else:
+                self.to_bottom()
+
             return
 
         self.auto_bottom = False
