@@ -379,21 +379,21 @@ class Commands:
             app.root.after(100, lambda: self.exec(args.after_stream))
 
     def filter_commands(self, text: str) -> list[str]:
-        words = filter(lambda x: x, text.split(" "))
-        words = filter(lambda x: len(x) >= 3, text)
-        words = map(lambda x: x.lower(), words)
+        raw_words = text.split(" ")
+        words = [w.lower() for w in raw_words if len(w) >= 3]
         matches = []
 
         def check_key(key: str) -> bool:
             cmd = self.commands[key]
             info = cmd["info"].lower()
+            kl = key.lower()
 
             for w in words:
-                if (w in k) or (k in w):
+                if (w in kl) or (kl in w):
                     return True
 
             for w in words:
-                if key in info:
+                if w in info:
                     return True
 
             return False
@@ -412,8 +412,15 @@ class Commands:
         return items
 
     def meta(self, text: str) -> None:
+        from .model import model
+        from .display import display
+
         items = self.filter_commands(text)
-        print(text)
-        print(items)
+        cmds = "\n\n".join(items)
+        prompt = f"Suggest which command(s) work for the following query: {text}"
+        prompt += f"\n\n{cmds}"
+        tab_id = display.current_tab
+        model.prompt(prompt, tab_id=tab_id)
+
 
 commands = Commands()
