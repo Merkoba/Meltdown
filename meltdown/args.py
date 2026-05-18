@@ -361,6 +361,8 @@ class Args:
         self.hide_file_on_submit = False
         self.confirm_run_shell = True
         self.confirm_run_python = True
+        self.snippets_max_lines = 18
+        self.snippets_wheel = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -713,6 +715,8 @@ class Args:
             "input_placeholder",
             "strip_thoughts_views",
             "hide_file_on_submit",
+            "snippets_max_lines",
+            "snippets_wheel",
         ]
 
         for n_item in normals:

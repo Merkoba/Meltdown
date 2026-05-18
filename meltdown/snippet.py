@@ -63,6 +63,9 @@ class SnippetButton(tk.Label):
         self.bind("<Leave>", on_leave)
 
 
+# Add to your argument parser so it can be configured:
+# parser.add_argument("--snippet-max-lines", type=int, default=20)
+
 class Snippet(tk.Frame):
     def __init__(self, parent: Output, content: str, language: str) -> None:
         super().__init__(parent, borderwidth=0, highlightthickness=0)
@@ -94,7 +97,9 @@ class Snippet(tk.Frame):
         self.header_view = SnippetButton(self.header, "View")
         self.header_use = SnippetButton(self.header, "Use")
         self.header.pack(side=tk.TOP, fill=tk.X)
-        self.text = tk.Text(self, wrap="none", state="normal")
+        self.text_container = tk.Frame(self)
+        self.text_container.configure(background=app.theme.snippet_background)
+        self.text = tk.Text(self.text_container, wrap="none", state="normal")
         self.text.configure(borderwidth=0, highlightthickness=0)
         self.text.delete("1.0", tk.END)
 
@@ -112,14 +117,24 @@ class Snippet(tk.Frame):
             insert()
 
         self.text.configure(state="disabled")
-        self.text.pack(side=tk.TOP, fill=tk.BOTH, expand=True, padx=5, pady=5)
 
-        self.scrollbar = ttk.Scrollbar(
+        self.scrollbar_y = ttk.Scrollbar(
+            self.text_container,
+            style="Normal.Vertical.TScrollbar",
+            orient=tk.VERTICAL,
+        )
+
+        self.scrollbar_y.configure(cursor="arrow")
+        self.text.configure(yscrollcommand=self.scrollbar_y.set)
+        self.scrollbar_y.configure(command=self.text.yview)
+
+        self.scrollbar_x = ttk.Scrollbar(
             self, style="Normal.Horizontal.TScrollbar", orient=tk.HORIZONTAL
         )
 
-        self.scrollbar.configure(cursor="arrow")
-        self.text.configure(xscrollcommand=self.scrollbar.set)
+        self.scrollbar_x.configure(cursor="arrow")
+        self.text.configure(xscrollcommand=self.scrollbar_x.set)
+        self.scrollbar_x.configure(command=self.text.xview)
 
         self.text.tag_configure(
             "sel",
@@ -127,22 +142,79 @@ class Snippet(tk.Frame):
             foreground=app.theme.snippet_selection_foreground,
         )
 
+        self.scrollbar_y.pack(side=tk.RIGHT, fill=tk.Y)
+        self.text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5, pady=5)
+        self.text_container.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
+
         if args.scrollbars:
-            self.scrollbar.pack(fill=tk.X)
+            self.scrollbar_x.pack(side=tk.BOTTOM, fill=tk.X)
 
         self.parent = parent
-
         num_lines = int(self.text.index("end - 1c").split(".")[0])
-        self.text.configure(height=num_lines)
-
+        max_lines = args.snippets_max_lines
+        self.text.configure(height=min(num_lines, max_lines))
         self.configure(background=app.theme.snippet_background)
         self.text.configure(background=app.theme.snippet_background)
         self.text.configure(foreground=app.theme.snippet_foreground)
         self.text.configure(font=app.theme.get_snippet_font())
-        self.scrollbar.configure(command=self.text.xview)
-
         self.update_size()
         self.setup_bindings()
+
+    def update_size(self) -> None:
+        try:
+            char_width = self.text.tk.call(
+                "font", "measure", self.text.cget("font"), "0"
+            )
+        except BaseException:
+            return
+
+        width_pixels = self.parent.winfo_width() - self.parent.scrollbar.winfo_width()
+        width_pixels = int(width_pixels * 0.98)
+
+        # Account for the new vertical scrollbar so lines don't overflow
+        if args.scrollbars:
+            sb_width = self.scrollbar_y.winfo_width()
+
+            if sb_width < 2:
+                sb_width = self.scrollbar_y.winfo_reqwidth()
+
+            width_pixels -= sb_width
+
+        width_chars = int(width_pixels / char_width)
+        self.text.configure(width=width_chars)
+
+    def overflowed(self) -> bool:
+        """Returns True if the *horizontal* scrollbar is active."""
+        pos = self.scrollbar_x.get()
+        return pos[0] > 0.0 or pos[1] < 1.0
+
+    def scroll_up(self) -> str:
+        if args.snippets_wheel:
+            top, _ = self.text.yview()
+
+            if top > 0.0:
+                self.text.yview_scroll(-3, "units")
+                return "break"
+
+            self.parent.scroll_up(True)
+        else:
+            self.parent.scroll_up()
+
+        return "break"
+
+    def scroll_down(self) -> str:
+        if args.snippets_wheel:
+            _, bottom = self.text.yview()
+
+            if bottom < 1.0:
+                self.text.yview_scroll(3, "units")
+                return "break"
+
+            self.parent.scroll_down(True)
+        else:
+            self.parent.scroll_down()
+
+        return "break"
 
     def setup_bindings(self) -> None:
         def bind_scroll_events(widget: tk.Widget | tk.Toplevel) -> None:
@@ -169,19 +241,6 @@ class Snippet(tk.Frame):
         self.header_find.bind("<Button-1>", lambda e: self.find())
         self.text.bind("<Motion>", lambda e: self.on_motion(e))
         self.gestures = Gestures(self, self.text, self.on_right_click)
-
-    def update_size(self) -> None:
-        try:
-            char_width = self.text.tk.call(
-                "font", "measure", self.text.cget("font"), "0"
-            )
-        except BaseException:
-            return
-
-        width_pixels = self.parent.winfo_width() - self.parent.scrollbar.winfo_width()
-        width_pixels = int(width_pixels * 0.98)
-        width_chars = int(width_pixels / char_width)
-        self.text.configure(width=width_chars)
 
     def update_font(self) -> None:
         font_header = app.theme.get_output_font(True)
@@ -315,14 +374,6 @@ class Snippet(tk.Frame):
         app.hide_all()
         self.parent.deselect_all()
         self.parent.display.unpick()
-
-    def scroll_up(self) -> str:
-        self.parent.scroll_up(True)
-        return "break"
-
-    def scroll_down(self) -> str:
-        self.parent.scroll_down(True)
-        return "break"
 
     def find(self) -> None:
         from .findmanager import findmanager

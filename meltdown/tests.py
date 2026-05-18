@@ -332,6 +332,34 @@ more text""",
 def debug_print(var_name, value):
     print(f"DEBUG: {var_name} = {value} (type: {type(value).__name__})")
     return value
+
+def debug_print(var_name, value):
+    print(f"DEBUG: {var_name} = {value} (type: {type(value).__name__})")
+    return value
+
+def debug_print(var_name, value):
+    print(f"DEBUG: {var_name} = {value} (type: {type(value).__name__})")
+    return value
+
+def debug_print(var_name, value):
+    print(f"DEBUG: {var_name} = {value} (type: {type(value).__name__})")
+    return value
+
+def debug_print(var_name, value):
+    print(f"DEBUG: {var_name} = {value} (type: {type(value).__name__})")
+    return value
+
+def debug_print(var_name, value):
+    print(f"DEBUG: {var_name} = {value} (type: {type(value).__name__})")
+    return value
+
+def debug_print(var_name, value):
+    print(f"DEBUG: {var_name} = {value} (type: {type(value).__name__})")
+    return value
+
+def debug_print(var_name, value):
+    print(f"DEBUG: {var_name} = {value} (type: {type(value).__name__})")
+    return value
 ```""",
             },
         ]

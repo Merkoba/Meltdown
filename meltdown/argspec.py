@@ -2143,5 +2143,17 @@ class ArgSpec:
             info="Run a python command without confirmation",
         )
 
+        self.add_argument(
+            "snippets_max_lines",
+            type=int,
+            info="Max number of lines a snippet has before overflow",
+        )
+
+        self.add_argument(
+            "snippets_wheel",
+            type=int,
+            info="Enable scrollwheel on snippets.",
+        )
+
 
 argspec = ArgSpec()
