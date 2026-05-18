@@ -239,10 +239,22 @@ class Snippet(tk.Frame):
         model.prompt(text, self.parent.tab_id)
 
     def run_shell(self) -> None:
+        if args.confirm_run_shell:
+            Dialog.show_confirm("Run shell ?", lambda: self.do_run_shell())
+        else:
+            self.do_run_shell()
+
+    def do_run_shell(self) -> None:
         text = self.get_text()
         run.run_shell(text)
 
     def run_python(self) -> None:
+        if args.confirm_run_python:
+            Dialog.show_confirm("Run python ?", lambda: self.do_run_python())
+        else:
+            self.do_run_python()
+
+    def do_run_python(self) -> None:
         text = self.get_text()
         run.run_python(text)
 

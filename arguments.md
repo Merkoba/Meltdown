@@ -3255,3 +3255,19 @@ Hide the file panel after submitting a prompt
 Default: False
 
 Action: store_true
+
+---
+
+### no-confirm-run-shell
+
+Run a shell command without confirmation
+
+Action: store_false
+
+---
+
+### no-confirm-run-python
+
+Run a python command without confirmation
+
+Action: store_false
