@@ -155,7 +155,7 @@ class FileControl:
         self.file.move_to_end()
 
         if text and show:
-            app.show_frame("file")
+            self.show_frame()
 
     def get(self) -> str:
         return self.file.get().strip()
@@ -258,6 +258,12 @@ class FileControl:
             tab_id = display.current_tab
 
         self.set(f"Tab: {tab_id}")
+
+    def show_frame(self) -> None:
+        app.show_frame("file")
+
+    def hide_frame(self) -> None:
+        app.hide_frame("file")
 
 
 filecontrol = FileControl()

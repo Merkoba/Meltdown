@@ -358,6 +358,7 @@ class Args:
         self.snippet_button_explain = True
         self.snippet_button_shell = True
         self.snippet_button_python = True
+        self.hide_file_on_submit = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -707,6 +708,7 @@ class Args:
             "bound_highlights",
             "input_placeholder",
             "strip_thoughts_views",
+            "hide_file_on_submit",
         ]
 
         for n_item in normals:

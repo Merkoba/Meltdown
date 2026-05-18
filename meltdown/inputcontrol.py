@@ -18,6 +18,7 @@ from .files import files
 from .menus import Menu
 from .widgetutils import widgetutils
 from .variables import variables
+from .filecontrol import filecontrol
 
 
 class InputControl:
@@ -260,6 +261,9 @@ class InputControl:
 
                 for f in fls:
                     files.add_file(f)
+
+                if args.hide_file_on_submit:
+                    filecontrol.hide_frame()
 
             widgets.show_model()
             model.stream(prompt, tab.tab_id)

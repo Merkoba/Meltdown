@@ -12,11 +12,9 @@ class Theme:
     def __init__(self) -> None:
         self.width = 880
         self.height = 920
-
         self.serif_family = "serif"
         self.font_family = "sans-serif"
         self.monospace_family = "monospace"
-
         self.font_size = 14
         self.font_entry_size = 14
         self.font_menu_size = 13
@@ -26,36 +24,25 @@ class Theme:
         self.font_tab_highlight_size = 12
         self.font_button_size = 12
         self.font_tooltips_size = 12
-
         self.user_color = "#87CEEB"
         self.ai_color = "#98FB98"
-
         self.syntax_style = "monokai"
-
         self.background_color = "#212121"
         self.foreground_color = "white"
-
         self.system_normal = "#44B3A1"
         self.system_heavy = "#FF6B6B"
-
         self.button_background = "#446CA1"
         self.button_foreground = "white"
         self.button_hover_background = "#387ADF"
-
         self.button_alt_background = "#3D4555"
         self.button_alt_hover_background = "#494D62"
-
         self.button_highlight_background = "#3F9687"
         self.button_highlight_hover_background = "#5FA086"
-
         self.button_active_background = "#3F9687"
         self.button_active_hover_background = "#944E63"
-
         self.button_disabled_background = "#2B303B"
-
         self.button_padx = 10
         self.button_width = 8
-
         self.entry_background = "#2B303B"
         self.entry_foreground = "white"
         self.entry_placeholder_color = "#494D62"
@@ -65,49 +52,34 @@ class Theme:
         self.entry_width = 10
         self.entry_width_small = 6
         self.entry_border_width = 0
-
-        # Dialog entries use light style (white background, black text)
         self.entry_background_dialog = "white"
         self.entry_foreground_dialog = "black"
         self.entry_insert_dialog = "black"
         self.entry_selection_background_dialog = "#C3C3C3"
         self.entry_selection_foreground_dialog = "black"
         self.entry_border_width_dialog = 0
-
         self.separator_color = "#2B303B"
-
         self.output_background = "#2B303B"
         self.output_foreground = "white"
-
         self.output_selection_background = "#C3C3C3"
         self.output_selection_foreground = "black"
-
         self.combobox_background = "#2B303B"
         self.combobox_foreground = "white"
         self.combobox_border_width = 0
-
         self.dialog_background = "white"
         self.dialog_foreground = "black"
         self.dialog_border = "#4cc2af"
         self.dialog_border_width = 4
         self.dialog_top_frame = "#F5F5F5"
-
         self.snippet_background = "#3D4555"
         self.snippet_foreground = "white"
-
         self.snippet_header_background = "#A9C3CA"
         self.snippet_header_foreground = "#2B303B"
-
         self.snippet_selection_background = "#C3C3C3"
         self.snippet_selection_foreground = "black"
-
         self.smaller_font = 1
-
-        # Unified highlight used by menus/dialogs/hover states
-        # Use the same blue as menu hover to ensure visibility and contrast
         self.highlight_background = "#6693C3"
         self.highlight_foreground = "white"
-
         self.menu_background = "white"
         self.menu_foreground = "black"
         self.menu_hover_background = "#6693C3"
@@ -118,7 +90,6 @@ class Theme:
         self.menu_border_width = 3
         self.menu_canvas_background = "white"
         self.menu_wrap_length = 480
-
         self.tab_normal_background = "#2B303B"
         self.tab_normal_foreground = "#C9C9C9"
         self.tab_selected_background = "#494D62"
@@ -129,49 +100,37 @@ class Theme:
         self.tab_border_width = 1
         self.tab_padx = 10
         self.tab_pady = 0
-
         self.scrollbar_1 = "#333B4B"
         self.scrollbar_2 = "#98A1A3"
-
         self.scrollbar_dialog_2 = "#949494"
         self.scrollbar_dialog_1 = "#B0B0B0"
-
         self.tooltip_background = "white"
         self.tooltip_foreground = "black"
         self.tooltip_padding = 4
         self.tooltip_border = "#959595"
         self.tooltip_border_width = 3
-
         self.padx = 4
         self.pady = 4
-
         self.frame_padx = 0
         self.frame_pady = 0
-
         self.combobox_width = 11
         self.combobox_width_small = 7
-
         self.find_background = "#6A7B83"
         self.find_match_background = "#C3C3C3"
         self.find_match_foreground = "black"
         self.find_entry_width = 12
-
         self.textbox_background = "white"
         self.textbox_foreground = "black"
         self.textbox_insert = "black"
         self.textbox_border_width = 2
         self.textbox_border_color = "#6a7b83"
         self.textbox_border_focus_color = "#4cc2af"
-        self.textbox_width = 38
-        self.textbox_height = 7
-
+        self.textbox_width = 42
+        self.textbox_height = 8
         self.input_width = 25
-
         self.effect_color = "#0adeff"
-
         self.msgbox_width = 34
         self.msgbox_height = 10
-
         self.spellcheck_error = "red"
 
     def get_monospace_family(self) -> str:

@@ -2125,5 +2125,11 @@ class ArgSpec:
             info="Don't show the Python button in the snippets",
         )
 
+        self.add_argument(
+            "hide_file_on_submit",
+            action="store_true",
+            info="Hide the file panel after submitting a prompt",
+        )
+
 
 argspec = ArgSpec()
