@@ -359,6 +359,8 @@ class Args:
         self.snippet_button_shell = True
         self.snippet_button_python = True
         self.hide_file_on_submit = False
+        self.confirm_run_shell = True
+        self.confirm_run_python = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -464,6 +466,8 @@ class Args:
             ("no_snippet_button_explain", "snippet_button_explain"),
             ("no_snippet_button_shell", "snippet_button_shell"),
             ("no_snippet_button_python", "snippet_button_python"),
+            ("no_confirm_run_shell", "confirm_run_shell"),
+            ("no_confirm_run_python", "confirm_run_python"),
         ]
 
         for r_item in other_name:

@@ -2131,5 +2131,17 @@ class ArgSpec:
             info="Hide the file panel after submitting a prompt",
         )
 
+        self.add_argument(
+            "no_confirm_run_shell",
+            action="store_false",
+            info="Run a shell command without confirmation",
+        )
+
+        self.add_argument(
+            "no_confirm_run_python",
+            action="store_false",
+            info="Run a python command without confirmation",
+        )
+
 
 argspec = ArgSpec()
