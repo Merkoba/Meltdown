@@ -137,7 +137,7 @@ class FileControl:
             on_right_click=on_right_click,
             value=text,
             start_maximized=maxed,
-            ok_label="Submit",
+            ok_label="Ok",
         )
 
     def get_files(self) -> list[str]:

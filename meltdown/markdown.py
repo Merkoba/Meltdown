@@ -1137,12 +1137,11 @@ class Markdown:
             if not pos:
                 break
 
-            line_num = int(pos.split(".")[0])
-            _, start_col = self.prompt_cols(line_num)
+            line_num = pos.split(".")[0]
 
             self.widget.tag_add(
                 "thinking_delimeter",
-                f"{line_num}.{start_col}",
+                pos,
                 f"{line_num}.end",
             )
 
