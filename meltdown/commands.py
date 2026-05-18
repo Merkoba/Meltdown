@@ -418,7 +418,7 @@ class Commands:
 
         items = self.filter_commands(text)
         cmds = "\n\n".join(items)
-        cmds_path = app.save_temp_file(cmds)
+        cmds_path = str(app.save_temp_file(cmds))
         prompt = f"Suggest which command(s) work for the following query: {text}"
         prompt += f"\n\n{cmds}"
         tab_id = display.current_tab

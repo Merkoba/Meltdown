@@ -1064,7 +1064,7 @@ class App:
         d = args.notify_duration
         os.system(f'notify-send "Meltdown 🫠" "{text}" -t {d}')
 
-    def save_temp_file(self, text: str) -> str:
+    def save_temp_file(self, text: str) -> Path:
         from .files import files
 
         tmpdir = tempfile.gettempdir()
