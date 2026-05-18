@@ -378,5 +378,42 @@ class Commands:
         if args.after_stream:
             app.root.after(100, lambda: self.exec(args.after_stream))
 
+    def filter_commands(self, text: str) -> list[str]:
+        words = filter(lambda x: x, text.split(" "))
+        words = filter(lambda x: len(x) >= 3, text)
+        words = map(lambda x: x.lower(), words)
+        matches = []
+
+        def check_key(key: str) -> bool:
+            cmd = self.commands[key]
+            info = cmd["info"].lower()
+
+            for w in words:
+                if (w in k) or (k in w):
+                    return True
+
+            for w in words:
+                if key in info:
+                    return True
+
+            return False
+
+        for key in self.commands:
+            if check_key(key):
+                matches.append(key)
+
+        items = []
+
+        for key in matches:
+            cmd = self.commands[key]
+            item = f"Command: {key}\nInfo: {cmd['info']}"
+            items.append(item)
+
+        return items
+
+    def meta(self, text: str) -> None:
+        items = self.filter_commands(text)
+        print(text)
+        print(items)
 
 commands = Commands()

@@ -1488,5 +1488,19 @@ class CommandSpec:
             lambda a=None: display.scroll_item_down(),
         )
 
+        self.add_cmd(
+            "metacmds",
+            "Use the AI to analyse the available commands",
+            lambda a=None: commands.meta(a),
+            type=str,
+        )
+
+        self.add_cmd(
+            "metargs",
+            "Use the AI to analyse the available arguments",
+            lambda a=None: args.meta(a),
+            type=str,
+        )
+
 
 command_spec = CommandSpec()
