@@ -574,7 +574,15 @@ class Output(tk.Text):
 
             self.scroll_action(*args)
 
-        self.scrollbar.configure(command=self.yview)
+        def on_scrollbar_move(*args: Any) -> None:
+            if self.yview()[1] <= 0.96:
+                self.auto_bottom = False
+            else:
+                self.auto_bottom = True
+
+            self.yview(*args)
+
+        self.scrollbar.configure(command=on_scrollbar_move)
         self.configure(yscrollcommand=on_scroll)
 
         self.configure(
