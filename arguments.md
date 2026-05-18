@@ -3245,3 +3245,13 @@ Action: store_false
 Don't show the Python button in the snippets
 
 Action: store_false
+
+---
+
+### hide-file-on-submit
+
+Hide the file panel after submitting a prompt
+
+Default: False
+
+Action: store_true
