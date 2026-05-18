@@ -2290,8 +2290,10 @@ class Model:
 
         return gen_config
 
-    def prompt(self, text: str, tab_id: str | None = None) -> None:
-        self.stream({"text": text}, tab_id=tab_id)
+    def prompt(
+        self, text: str, tab_id: str | None = None, file: str | None = None
+    ) -> None:
+        self.stream({"text": text, "file": file}, tab_id=tab_id)
 
     def tensor_split(self) -> list[float] | None:
         if config.num_gpus <= 0:
