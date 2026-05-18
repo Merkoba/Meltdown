@@ -66,6 +66,7 @@ class SnippetButton(tk.Label):
 # Add to your argument parser so it can be configured:
 # parser.add_argument("--snippet-max-lines", type=int, default=20)
 
+
 class Snippet(tk.Frame):
     def __init__(self, parent: Output, content: str, language: str) -> None:
         super().__init__(parent, borderwidth=0, highlightthickness=0)
@@ -250,10 +251,6 @@ class Snippet(tk.Frame):
         self.header_copy.configure(font=font_header)
         self.header_select.configure(font=font_header)
         self.update_size()
-
-    def overflowed(self) -> bool:
-        pos = self.scrollbar.get()
-        return pos[0] > 0.0 or pos[1] < 1.0
 
     def scroll_left(self) -> str:
         if not self.overflowed():
