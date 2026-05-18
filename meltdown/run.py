@@ -7,7 +7,7 @@ from typing import Any
 # Modules
 from .args import args
 from .utils import utils
-from .dialogs import Dialog, Commands
+from .dialogs import Dialog
 from .formats import formats
 
 
