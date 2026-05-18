@@ -60,17 +60,8 @@ class Run:
         def cmd_ok(arg: Any) -> None:
             pass
 
-        def cmd_cancel() -> None:
-            pass
-
-        def cmd_run(arg: Any) -> None:
-            pass
-
-        dcmds = Commands()
-        dcmds.add("Run", cmd_run)
-
         Dialog.show_textbox(
-            "shell_command", "Output", cmd_ok, cmd_cancel, message, commands=dcmds
+            "shell_command", "Output", cmd_ok, value=message, show_cancel=False
         )
 
     def run_python(self, command: str) -> None:
@@ -81,6 +72,7 @@ class Run:
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
+
             pcmd = "python3"
         except FileNotFoundError:
             pcmd = "python"
@@ -96,17 +88,8 @@ class Run:
         def cmd_ok(arg: Any) -> None:
             pass
 
-        def cmd_cancel() -> None:
-            pass
-
-        def cmd_run(arg: Any) -> None:
-            pass
-
-        dcmds = Commands()
-        dcmds.add("Run", cmd_run)
-
         Dialog.show_textbox(
-            "python_command", "Output", cmd_ok, cmd_cancel, message, commands=dcmds
+            "python_command", "Output", cmd_ok, value=message, show_cancel=False
         )
 
     def get_script(self, name: str) -> Script | None:

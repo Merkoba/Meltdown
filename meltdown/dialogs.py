@@ -318,6 +318,7 @@ class Dialog:
         on_right_click: Action | None = None,
         ok_label: str = "Ok",
         commands: Commands | None = None,
+        show_cancel: bool = True,
     ) -> None:
         from .textbox import TextBox
 
@@ -347,7 +348,10 @@ class Dialog:
             textbox.max()
 
         dialog.make_button("Max", lambda: do_max())
-        dialog.make_button("Cancel", textbox.cancel)
+
+        if show_cancel:
+            dialog.make_button("Cancel", textbox.cancel)
+
         dialog.make_button(ok_label, textbox.ok, alt_cmd=textbox.ok_alt)
         dialog.build_commands(dialog, commands)
 

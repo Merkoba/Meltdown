@@ -382,7 +382,7 @@ class InputControl:
         Dialog.show_textbox(
             "input",
             "Write an input",
-            lambda a: action(a),
+            action,
             on_right_click=on_right_click,
             value=text,
             start_maximized=maxed,
