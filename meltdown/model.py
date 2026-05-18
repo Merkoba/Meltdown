@@ -2098,6 +2098,14 @@ class Model:
                 if not toolfunc:
                     continue
 
+                tool_calls.append(
+                    {
+                        "id": tool_call_id,
+                        "type": "function",
+                        "function": {"name": fn_name, "arguments": fn_args_str},
+                    }
+                )
+
                 try:
                     fn_args = json.loads(fn_args_str) if fn_args_str else {}
 
@@ -2110,14 +2118,6 @@ class Model:
                             "role": "tool",
                             "name": fn_name,
                             "content": str(result),
-                        }
-                    )
-
-                    tool_calls.append(
-                        {
-                            "id": tool_call_id,
-                            "type": "function",
-                            "function": {"name": fn_name, "arguments": fn_args_str},
                         }
                     )
                 except json.JSONDecodeError:
@@ -2181,6 +2181,7 @@ class Model:
                     f'answer to this question: "{original_question}"\n\nUse the specific information, facts, '
                     f"and details from the search results to give an accurate, informative, and up-to-date response. "
                     f"Include relevant details, dates, numbers, and context from the search results in your answer."
+                    f"Do not do another web search."
                 )
             else:
                 follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}"'
