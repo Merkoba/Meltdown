@@ -1262,4 +1262,14 @@ Right clicking the highlighted words shows suggestions.
 
 ![](img/spellcheck.png)
 
-## Spellcheck <a name="spellcheck"></a>
+## Meta <a name="meta"></a>
+
+Meltdown can use introspection on its own commands arguments.
+
+This allows users to asks question about those.
+
+`/metacmds` for commands.
+
+`/metargs` for arguments.
+
+![](img/meta.png)
