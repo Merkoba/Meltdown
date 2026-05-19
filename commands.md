@@ -1409,3 +1409,15 @@ Scroll to the next prompt/response above
 ### itemdown
 
 Scroll to the next prompt/response below
+
+---
+
+### metacmds
+
+Use the AI to analyse the available commands
+
+---
+
+### metargs
+
+Use the AI to analyse the available arguments

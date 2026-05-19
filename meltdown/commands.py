@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 # Modules
 from .app import app
+from .config import config
 from .dialogs import Dialog
 from .menus import Menu
 from .args import args
@@ -330,13 +331,10 @@ class Commands:
         if not filter_text:
             text += "# Commands\n\n"
             text += "Commands can be chained:\n\n"
-
             text += "```\n"
             text += "/tab 2 & /sleep 0.5 & /select\n"
             text += "```\n\n"
-
             text += "This will select tab 2, then wait 500ms, then select all.\n\n"
-
             text += "Here are all the available commands:"
 
         for key in self.commands:
@@ -380,8 +378,14 @@ class Commands:
 
     def filter_commands(self, text: str) -> list[str]:
         raw_words = text.split(" ")
-        words = [w.lower() for w in raw_words if len(w) >= 3]
-        matches = []
+
+        words = [
+            clean_w
+            for w in raw_words
+            if (clean_w := "".join(filter(str.isalnum, w)).lower())
+            and len(clean_w) >= config.meta_min_length
+            and clean_w not in config.meta_exclude
+        ]
 
         def check_key(key: str) -> bool:
             cmd = self.commands[key]
@@ -392,8 +396,10 @@ class Commands:
                 if (w in kl) or (kl in w):
                     return True
 
+            info_words = list(filter(None, info.split(" ")))
+
             for w in words:
-                if w in info:
+                if w in info_words:
                     return True
 
             return False
@@ -421,6 +427,8 @@ class Commands:
         cmds_path = str(app.save_temp_file(cmds))
         prompt = f"Suggest which command(s) work for the following query: {text}"
         tab_id = display.current_tab
+        print(cmds)
+        return
         model.prompt(prompt, tab_id=tab_id, file=cmds_path)
 
 

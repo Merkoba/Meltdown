@@ -1021,9 +1021,17 @@ class Args:
                     setattr(self, nkey, value)
 
     def filter_args(self, text: str) -> list[str]:
+        from .config import config
+
         raw_words = text.split(" ")
-        words = [w.lower() for w in raw_words if len(w) >= 3]
-        matches = []
+
+        words = [
+            clean_w
+            for w in raw_words
+            if (clean_w := "".join(filter(str.isalnum, w)).lower())
+            and len(clean_w) >= config.meta_min_length
+            and clean_w not in config.meta_exclude
+        ]
 
         def check_key(key: str) -> bool:
             if key == "string_arg":
@@ -1037,8 +1045,10 @@ class Args:
                 if (w in kl) or (kl in w):
                     return True
 
+            info_words = list(filter(None, info.split(" ")))
+
             for w in words:
-                if w in info:
+                if w in info_words:
                     return True
 
             return False

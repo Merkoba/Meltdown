@@ -3271,3 +3271,23 @@ Action: store_false
 Run a python command without confirmation
 
 Action: store_false
+
+---
+
+### snippets-max-lines
+
+Max number of lines a snippet has before overflow
+
+Default: 18
+
+Type: int
+
+---
+
+### snippets-wheel
+
+Enable scrollwheel on snippets.
+
+Default: False
+
+Type: int

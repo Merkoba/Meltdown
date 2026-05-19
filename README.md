@@ -76,6 +76,7 @@ The interface strives to be utilitarian, allowing text to be viewed and used in 
 1. [Thinking](#thinking)
 1. [ToolCalling](#toolcalling)
 1. [Spellcheck](#spellcheck)
+1. [Meta](#meta)
 
 ### Docs
 
@@ -1260,3 +1261,5 @@ It works on words that are >= `config.spellcheck_min_length` in length (5).
 Right clicking the highlighted words shows suggestions.
 
 ![](img/spellcheck.png)
+
+## Spellcheck <a name="spellcheck"></a>
