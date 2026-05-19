@@ -425,9 +425,9 @@ class Commands:
         items = self.filter_commands(text)
         cmds = "\n\n".join(items)
         cmds_path = str(app.save_temp_file(cmds))
-        internal = config.internal
+        internal = config.meta_internal
         tab_id = display.current_tab
-        obj = {"text": text, "internal": internal, "tab_id": tab_id, "file": args_path}
+        obj = {"text": text, "internal": internal, "tab_id": tab_id, "file": cmds_path}
         model.stream(obj)
 
 
