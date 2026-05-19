@@ -1068,15 +1068,17 @@ class Args:
         return items
 
     def meta(self, text: str) -> None:
+        from .config import config
         from .model import model
         from .display import display
 
         items = self.filter_args(text)
         args = "\n\n".join(items)
         args_path = str(app.save_temp_file(args))
-        prompt = f"Suggest which argument(s) work for the following query: {text}"
+        internal = config.meta_internal
         tab_id = display.current_tab
-        model.prompt(prompt, tab_id=tab_id, file=args_path)
+        obj = {"text": text, "internal": internal, "tab_id": tab_id, "file": args_path}
+        model.stream(obj)
 
 
 args = Args()

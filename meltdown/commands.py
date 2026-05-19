@@ -425,11 +425,10 @@ class Commands:
         items = self.filter_commands(text)
         cmds = "\n\n".join(items)
         cmds_path = str(app.save_temp_file(cmds))
-        prompt = f"Suggest which command(s) work for the following query: {text}"
+        internal = config.internal
         tab_id = display.current_tab
-        print(cmds)
-        return
-        model.prompt(prompt, tab_id=tab_id, file=cmds_path)
+        obj = {"text": text, "internal": internal, "tab_id": tab_id, "file": args_path}
+        model.stream(obj)
 
 
 commands = Commands()

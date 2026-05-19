@@ -1536,7 +1536,7 @@ class Display:
         if not output:
             return
 
-        model.prompt(args.like_prompt, tab_id=tab_id)
+        model.prompt(args.like_prompt, tab_id)
 
     def react_dislike(self, tab_id: str | None = None) -> None:
         from .model import model
@@ -1549,7 +1549,7 @@ class Display:
         if not output:
             return
 
-        model.prompt(args.dislike_prompt, tab_id=tab_id)
+        model.prompt(args.dislike_prompt, tab_id)
 
     def scroll_item_up(self, tab_id: str | None = None) -> None:
         if not tab_id:

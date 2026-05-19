@@ -987,7 +987,7 @@ class App:
 
         name = self.get_name()
         text = f"Hello {name}. Please describe yourself."
-        model.prompt(text, tab_id=tab_id)
+        model.prompt(text, tab_id)
 
     def check_response_file(self) -> None:
         from .args import args

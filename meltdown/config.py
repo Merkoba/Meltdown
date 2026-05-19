@@ -36,6 +36,7 @@ class Config:
         self.role_system_token = "</|system|>"
         self.spellcheck_min_length = 5
         self.meta_min_length = 3
+        self.meta_internal = "Suggest which argument(s) work for the following query:"
 
         self.meta_exclude = [
             "what",
