@@ -1020,5 +1020,53 @@ class Args:
                 if isinstance(value, vtype):
                     setattr(self, nkey, value)
 
+    def filter_args(self, text: str) -> list[str]:
+        raw_words = text.split(" ")
+        words = [w.lower() for w in raw_words if len(w) >= 3]
+        matches = []
+
+        def check_key(key: str) -> bool:
+            if key == "string_arg":
+                return False
+
+            arg = argspec.arguments[key]
+            info = arg["help"].lower()
+            kl = key.lower()
+
+            for w in words:
+                if (w in kl) or (kl in w):
+                    return True
+
+            for w in words:
+                if w in info:
+                    return True
+
+            return False
+
+        matches = [k for k in argspec.arguments if check_key(k)]
+
+        if not matches:
+            return []
+
+        items = []
+
+        for key in matches:
+            arg = argspec.arguments[key]
+            item = f"Argument: {key}\nInfo: {arg['help']}"
+            items.append(item)
+
+        return items
+
+    def meta(self, text: str) -> None:
+        from .model import model
+        from .display import display
+
+        items = self.filter_args(text)
+        args = "\n\n".join(items)
+        args_path = str(app.save_temp_file(args))
+        prompt = f"Suggest which argument(s) work for the following query: {text}"
+        tab_id = display.current_tab
+        model.prompt(prompt, tab_id=tab_id, file=args_path)
+
 
 args = Args()
