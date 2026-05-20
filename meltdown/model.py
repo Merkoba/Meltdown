@@ -2319,8 +2319,7 @@ class Model:
     def get_system(self, text: str) -> str:
         frags = fragments.get_fragments(text)
         items = [config.system, *frags]
-        items = (utils.replace_keywords(x) for x in items)
-        return "\n\n".join(items)
+        return "\n\n".join(utils.replace_keywords(x) for x in items)
 
 
 model = Model()
