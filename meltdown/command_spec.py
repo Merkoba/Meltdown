@@ -29,6 +29,7 @@ from .close import close
 from .delete import delete
 from .summarize import summarize
 from .system_prompt import system_prompt
+from .fragments_prompt import fragments_prompt
 from .findmanager import findmanager
 from .formats import formats
 from .menumanager import menumanager
@@ -808,8 +809,15 @@ class CommandSpec:
 
         self.add_cmd(
             "system",
-            "Write the system prompt",
+            "Edit the system prompt",
             lambda a=None: system_prompt.write(a),
+            type=str,
+        )
+
+        self.add_cmd(
+            "fragments",
+            "Edit the fragments",
+            lambda a=None: fragments_prompt.write(a),
             type=str,
         )
 

@@ -778,7 +778,13 @@ Go to the tab that is currently streaming
 
 ### system
 
-Write the system prompt
+Edit the system prompt
+
+---
+
+### fragments
+
+Edit the fragments
 
 ---
 

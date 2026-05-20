@@ -77,6 +77,7 @@ The interface strives to be utilitarian, allowing text to be viewed and used in 
 1. [ToolCalling](#toolcalling)
 1. [Spellcheck](#spellcheck)
 1. [Meta](#meta)
+1. [Fragments](#fragments)
 
 ### Docs
 
@@ -1273,3 +1274,29 @@ This allows users to asks question about those.
 `/metargs` for arguments.
 
 ![](img/meta.png)
+
+## Fragments <a name="fragments"></a>
+
+Fragments are like system prompt plugins.
+
+They can be edited just like the system prompt, through the main menu.
+
+They can looks like this:
+
+```
+#code
+Use snake case.
+Don't add semicolons.
+
+#news
+Fetch news from BBC.
+Avoid paywalled sites.
+```
+
+In this case there are 2 fragments defined, code and news.
+
+Then if I do a prompt like: `[[code]] write a function`
+
+It will inject the lines under `#code`.
+
+This is a way to be flexible while using the same system prompt.
