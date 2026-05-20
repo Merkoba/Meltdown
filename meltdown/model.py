@@ -32,6 +32,7 @@ from .search import search
 from .files import files
 from .session import Item
 from .variables import variables
+from .fragments import fragments
 
 litellm.drop_params = True
 
@@ -718,7 +719,7 @@ class Model:
         messages: list[dict[str, Any]] = []
 
         if config.system:
-            system = utils.replace_keywords(config.system)
+            system = self.get_system(prompt_text)
             messages.append({"role": "system", "content": system})
 
         if (config.memory == "yes") and self.model_is_claude(self.loaded_model):
@@ -1312,12 +1313,12 @@ class Model:
                     if tabconvo and tabconvo.convo.items:
                         messages: list[dict[str, Any]] = []
 
-                        if config.system:
-                            system = utils.replace_keywords(config.system)
-                            messages.append({"role": "system", "content": system})
-
                         last_item = tabconvo.convo.items[-1]
                         user_content = getattr(last_item, "user", "")
+
+                        if config.system:
+                            system = self.get_system(user_content)
+                            messages.append({"role": "system", "content": system})
 
                         if user_content:
                             messages.append({"role": "user", "content": user_content})
@@ -2141,9 +2142,11 @@ class Model:
                 return ""
 
             messages: list[dict[str, Any]] = []
+            last_item = tabconvo.convo.items[-1]
+            user_content = getattr(last_item, "user", "")
 
             if config.system:
-                system = utils.replace_keywords(config.system)
+                system = self.get_system(user_content)
                 messages.append({"role": "system", "content": system})
 
             if (config.memory == "yes") and self.model_is_claude(self.loaded_model):
@@ -2159,9 +2162,6 @@ class Model:
                     messages.append(memory_block)
                 except Exception:
                     pass
-
-            last_item = tabconvo.convo.items[-1]
-            user_content = getattr(last_item, "user", "")
 
             if user_content:
                 messages.append({"role": "user", "content": user_content})
@@ -2315,6 +2315,12 @@ class Model:
             return f"{before}\n\n{after}"
 
         return before
+
+    def get_system(self, text: str) -> str:
+        frags = fragments.get_fragments(text)
+        items = [config.system, *frags]
+        items = map(lambda x: utils.replace_keywords(x), items)
+        return "\n\n".join(items)
 
 
 model = Model()

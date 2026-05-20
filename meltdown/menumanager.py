@@ -9,6 +9,7 @@ from .menus import Menu
 from .upload import upload
 from .modelcontrol import modelcontrol
 from .system_prompt import system_prompt
+from .fragments_prompt import fragments_prompt
 from .filecontrol import filecontrol
 
 
@@ -60,6 +61,7 @@ class MainMenu:
         self.menu = Menu()
 
         self.menu.add("System", lambda e: system_prompt.write())
+        self.menu.add("Fragments", lambda e: fragments_prompt.write())
 
         self.menu.separator()
 

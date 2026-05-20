@@ -59,6 +59,16 @@ class Config:
             "No need to greet me, just answer."
         )
 
+        self.default_fragments = (
+            "#code\n"
+            "Use snake case.\n"
+            "Don't add semicolons.\n"
+            "\n"
+            "#news\n"
+            "Fetch news from BBC.\n"
+            "Avoid paywalled sites.\n"
+        )
+
         self.default_avatar_user = "🥶"
         self.default_avatar_ai = "🫠"
         self.default_name_user = "Joe"
@@ -125,6 +135,7 @@ class Config:
         self.ubatch_size = self.default_ubatch_size
         self.num_gpus = self.default_num_gpus
         self.main_gpu = self.default_main_gpu
+        self.fragments = self.default_fragments
 
         self.locals = [
             "theme",
@@ -143,6 +154,7 @@ class Config:
             "avatar_user",
             "avatar_ai",
             "file",
+            "fragments",
         ]
 
         self.model_keys = [
