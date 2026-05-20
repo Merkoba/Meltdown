@@ -2319,7 +2319,7 @@ class Model:
     def get_system(self, text: str) -> str:
         frags = fragments.get_fragments(text)
         items = [config.system, *frags]
-        items = map(lambda x: utils.replace_keywords(x), items)
+        items = (utils.replace_keywords(x) for x in items)
         return "\n\n".join(items)
 
 
