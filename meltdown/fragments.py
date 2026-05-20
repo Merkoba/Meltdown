@@ -16,7 +16,7 @@ class Fragments:
 
         lines = config.fragments.split("\n")
         current_key = None
-        current_value = []
+        current_value: list[str] = []
 
         for line in lines:
             if line.startswith("#"):
