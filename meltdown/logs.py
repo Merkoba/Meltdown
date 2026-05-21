@@ -405,7 +405,6 @@ class Logs:
         cmds.add("Yes", lambda a: callback("on"))
         cmds.add("No", lambda a: callback("off"))
         cmds.add("Auto", lambda a: callback("auto"))
-
         Dialog.show_dialog("Include thoughts?", cmds)
 
 

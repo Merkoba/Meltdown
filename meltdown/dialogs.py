@@ -347,14 +347,13 @@ class Dialog:
         def do_max() -> None:
             textbox.max()
 
+        dialog.build_commands(dialog, commands)
         dialog.make_button("Max", lambda: do_max())
 
         if show_cancel:
             dialog.make_button("Cancel", textbox.cancel)
 
         dialog.make_button(ok_label, textbox.ok, alt_cmd=textbox.ok_alt)
-        dialog.build_commands(dialog, commands)
-
         dialog.show()
         dialog.highlight_no_button()
         textbox.insert_text(value)
