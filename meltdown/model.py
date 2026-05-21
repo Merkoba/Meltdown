@@ -884,6 +884,9 @@ class Model:
         return messages, convo_item
 
     def do_stream(self, prompt: PromptArg, tab_id: str) -> None:
+        if args.debug:
+            litellm._turn_on_debug()
+
         prepared = self.prepare_stream(prompt, tab_id)
 
         if not prepared:
@@ -1156,40 +1159,40 @@ class Model:
                             print_buffer()
                             buffer_date = now
 
-                if tool_calls_buffer and has_tool_calls:
-                    if not broken:
-                        print_buffer()
-
-                    if not first_content:
-                        desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
-
-                        if not desc:
-                            desc = "Using tools..."
-
-                        display.remove_last_ai(tab_id)
-                        display.prompt("ai", text=desc, tab_id=tab_id)
-
-                    tool_response = self.handle_tool_calls(tool_calls_buffer, tab_id)
-
-                    if tool_response:
-                        if not first_content:
-                            display.remove_last_ai(tab_id)
-                            display.prompt("ai", tab_id=tab_id)
-
-                        tokens.append(tool_response)
-
-                        display.insert(
-                            tool_response,
-                            tab_id=tab_id,
-                            to_bottom=args.auto_scroll,
-                        )
-                    elif not first_content:
-                        display.remove_last_ai(tab_id)
-
             if in_thinking_block and args.show_thinking:
                 closing_tag = "\n</think>"
                 add_token(closing_tag)
                 buffer.append(closing_tag)
+
+            if tool_calls_buffer and has_tool_calls:
+                if not broken:
+                    print_buffer()
+
+                if not first_content:
+                    desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
+
+                    if not desc:
+                        desc = "Using tools..."
+
+                    display.remove_last_ai(tab_id)
+                    display.prompt("ai", text=desc, tab_id=tab_id)
+
+                tool_response = self.handle_tool_calls(tool_calls_buffer, tab_id)
+
+                if tool_response:
+                    if not first_content:
+                        display.remove_last_ai(tab_id)
+                        display.prompt("ai", tab_id=tab_id)
+
+                    tokens.append(tool_response)
+
+                    display.insert(
+                        tool_response,
+                        tab_id=tab_id,
+                        to_bottom=args.auto_scroll,
+                    )
+                elif not first_content:
+                    display.remove_last_ai(tab_id)
 
         except InternalServerError as e:
             utils.error(e)
@@ -1354,19 +1357,34 @@ class Model:
                             user_content if user_content else "the user's question"
                         )
 
+                        has_web_search = any(
+                            tc.get("name") == "web_search" for tc in tool_messages
+                        )
+
+                        if has_web_search:
+                            follow_up_prompt = (
+                                f"Based on the web search results provided above, please provide a comprehensive and detailed "
+                                f'answer to this question: "{original_question}"\n\nUse the specific information, facts, '
+                                f"and details from the search results to give an accurate, informative, and up-to-date response. "
+                                f"Include relevant details, dates, numbers, and context from the search results in your answer."
+                            )
+                        else:
+                            follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}"'
+
                         messages.append(
                             {
                                 "role": "user",
-                                "content": (
-                                    f"Based on the web search results provided above, please provide a comprehensive and detailed "
-                                    f'answer to this question: "{original_question}"\n\nUse the specific information, facts, '
-                                    f"and details from the search results to give an accurate, informative, and up-to-date response. "
-                                    f"Include relevant details, dates, numbers, and context from the search results in your answer."
-                                ),
+                                "content": follow_up_prompt,
                             }
                         )
 
                         gen_config = self.get_gen_config(messages)
+
+                        if "tools" in gen_config:
+                            del gen_config["tools"]
+
+                        if "tool_choice" in gen_config:
+                            del gen_config["tool_choice"]
 
                         if self.is_remote_model():
                             follow_up = completion(
@@ -1451,16 +1469,17 @@ class Model:
             display.prompt("ai", text=args.generating_text, tab_id=tab_id)
             time_start = utils.now()
             self.lock.acquire()
+            gen_kwargs = {}
 
             if args.image_model == "dall-e-3":
                 gen_kwargs["quality"] = args.image_quality
-                gen_kwargs["style"] = args.image_style
 
             response = image_generation(
                 n=1,
                 prompt=prompt,
                 size=args.image_size,
                 model=args.image_model,
+                **gen_kwargs
             )
 
             if not response or not response.data or not response.data[0]:
@@ -2221,6 +2240,12 @@ class Model:
             gen_config = self.get_gen_config(messages)
             gen_config["stream"] = False
 
+            if "tools" in gen_config:
+                del gen_config["tools"]
+
+            if "tool_choice" in gen_config:
+                del gen_config["tool_choice"]
+
             if self.is_remote_model():
                 response = completion(**gen_config, timeout=self.tools_timeout)
             elif self.model:
@@ -2341,7 +2366,6 @@ class Model:
 
             if args.image_model == "dall-e-3":
                 gen_kwargs["quality"] = args.image_quality
-                gen_kwargs["style"] = args.image_style
 
             response = litellm.image_generation(
                 n=1,
