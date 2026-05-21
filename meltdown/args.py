@@ -302,9 +302,9 @@ class Args:
         self.pin_icon = "⭐"
         self.auto_sort_pins = False
         self.image_size = "1024x1024"
-        self.image_quality = "standard"
+        self.image_quality = "auto"
         self.image_prompt_max = 4000
-        self.image_model = "dall-e-3"
+        self.image_model = "gpt-image-2"
         self.auto_program = False
         self.crop_user = 0
         self.explain_sample = 250

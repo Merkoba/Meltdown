@@ -141,7 +141,7 @@ class Model:
                 "type": "function",
                 "function": {
                     "name": "generate_image",
-                    "description": "Generate an image using DALL-E based on a text prompt. Use this when the user explicitly asks to create, draw, or generate an image or picture.",
+                    "description": "Generate an image using the available image model based on a text prompt. Use this when the user explicitly asks to create, draw, or generate an image or picture.",
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -1471,14 +1471,12 @@ class Model:
             self.lock.acquire()
             gen_kwargs = {}
 
-            if args.image_model == "dall-e-3":
-                gen_kwargs["quality"] = args.image_quality
-
             response = image_generation(
                 n=1,
                 prompt=prompt,
                 size=args.image_size,
                 model=args.image_model,
+                quality=args.image_quality,
                 **gen_kwargs
             )
 
@@ -2364,14 +2362,12 @@ class Model:
         try:
             gen_kwargs = {}
 
-            if args.image_model == "dall-e-3":
-                gen_kwargs["quality"] = args.image_quality
-
             response = litellm.image_generation(
                 n=1,
                 prompt=prompt[:args.image_prompt_max].strip(),
                 size=args.image_size,
                 model=args.image_model,
+                quality=args.image_quality,
                 **gen_kwargs,
             )
 

@@ -1832,7 +1832,7 @@ class ArgSpec:
         self.add_argument(
             "image_quality",
             type=str,
-            info="The image quality. i.e standard or hd",
+            info="The image quality. i.e low, medium, high, or auto",
         )
 
         self.add_argument(
