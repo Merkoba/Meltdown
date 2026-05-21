@@ -90,8 +90,9 @@ class Config:
         self.default_font_family = "sans-serif"
         self.default_threads = 6
         self.default_mlock = "yes"
-        self.default_search = "no"
-        self.default_memory = "no"
+        self.default_search_tool = "no"
+        self.default_image_tool = "no"
+        self.default_memory_tool = "no"
         self.default_stream = "yes"
         self.default_theme = "dark"
         self.default_gpu_layers = 33
@@ -121,8 +122,9 @@ class Config:
         self.font_family = self.default_font_family
         self.threads = self.default_threads
         self.mlock = self.default_mlock
-        self.search = self.default_search
-        self.memory = self.default_memory
+        self.search_tool = self.default_search_tool
+        self.image_tool = self.default_image_tool
+        self.memory_tool = self.default_memory_tool
         self.stream = self.default_stream
         self.theme = self.default_theme
         self.gpu_layers = self.default_gpu_layers

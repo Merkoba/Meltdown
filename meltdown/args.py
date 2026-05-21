@@ -302,6 +302,8 @@ class Args:
         self.pin_icon = "⭐"
         self.auto_sort_pins = False
         self.image_size = "1024x1024"
+        self.image_quality = "standard"
+        self.image_style = "vivid"
         self.image_prompt_max = 4000
         self.image_model = "dall-e-3"
         self.auto_program = False
@@ -680,6 +682,8 @@ class Args:
             "pin_icon",
             "auto_sort_pins",
             "image_size",
+            "image_quality",
+            "image_style",
             "image_prompt_max",
             "image_model",
             "auto_program",

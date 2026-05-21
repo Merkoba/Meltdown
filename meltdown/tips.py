@@ -130,8 +130,9 @@ tips = {
         " On image mode, the model is able to analyse image paths you give it"
     ),
     "file": "The URL or path to a file",
-    "search": "Enable the search tool, which means the AI might do web searches to get information. This might incur slower and more expensive responses",
-    "memory": "Enable or disable memory tools to allow persistence",
+    "search_tool": "Enable the search tool, which means the AI might do web searches to get information",
+    "image_tool": "Enable the image tool, which means the AI can produce images when prompted in a certain way",
+    "memory_tool": "Enable or disable the memory tool to allow persistence",
     "stream": "Enable response streaming instead of waiting for the full response",
     "batch_size": "Batch size for prompt processing. Higher values can speed up initial prompt evaluation but use more memory",
     "ubatch_size": "Physical batch size for token generation. Higher values can improve generation speed but use more memory",

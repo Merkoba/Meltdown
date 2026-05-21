@@ -74,6 +74,8 @@ class Widgets:
         self.gpu_layers: EntryBox
         self.search_label: tk.Label
         self.search: ttk.Combobox
+        self.image_label: tk.Label
+        self.image: ttk.Combobox
         self.memory_label: tk.Label
         self.memory: ttk.Combobox
         self.stream_label: tk.Label
@@ -335,8 +337,9 @@ class Widgets:
         setup_entrybox("gpu_layers", "Int")
 
         setup_combobox("format")
-        setup_combobox("search")
-        setup_combobox("memory")
+        setup_combobox("search_tool")
+        setup_combobox("image_tool")
+        setup_combobox("memory_tool")
         setup_combobox("stream")
 
     def setup_binds(self) -> None:

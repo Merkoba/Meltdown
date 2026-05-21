@@ -114,8 +114,50 @@ class Model:
         self.anthropic_key = ""
         self.moonshot_key = ""
 
+        self.search_tool_def = [
+            {
+                "name": "web_search",
+                "type": "function",
+                "function": {
+                    "name": "web_search",
+                    "description": "Search the internet for current information, recent events, news, facts, or any information that might not be in the training data. This tool searches multiple sources including DuckDuckGo, Wikipedia, and Google to find accurate, up-to-date information. Use this when the user asks about: recent events, current information, specific facts that need verification, geographical information (like capitals of countries), current statistics, news, or anything happening after the model's training cutoff date. The tool returns structured search results with titles, URLs, and content snippets that provide comprehensive and factual information.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "query": {
+                                "type": "string",
+                                "description": "The search query to use. Should be specific and keyword-focused for best results. For factual questions like 'capital of Zimbabwe', use clear, direct queries. Include relevant keywords that would help find the information the user is looking for.",
+                            }
+                        },
+                        "required": ["query"],
+                    },
+                },
+            },
+        ]
+
+        self.image_tool_def = [
+            {
+                "name": "generate_image",
+                "type": "function",
+                "function": {
+                    "name": "generate_image",
+                    "description": "Generate an image using DALL-E based on a text prompt. Use this when the user explicitly asks to create, draw, or generate an image or picture.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "prompt": {
+                                "type": "string",
+                                "description": "The detailed visual description of the image to generate.",
+                            }
+                        },
+                        "required": ["prompt"],
+                    },
+                },
+            },
+        ]
+
         self.memory_tool_def = {
-            "name": "memory_20250818",
+            "name": "memory_tool",
             "description": "Manage a virtual /memories directory for persistent storage across conversations. Supports create, view, append, str_replace, and delete operations on text files.",
             "input_schema": {
                 "type": "object",
@@ -154,31 +196,10 @@ class Model:
             "cache_control": {"type": "ephemeral"},
         }
 
-        self.tools = [
-            {
-                "name": "web_search",
-                "type": "function",
-                "function": {
-                    "name": "web_search",
-                    "description": "Search the internet for current information, recent events, news, facts, or any information that might not be in the training data. This tool searches multiple sources including DuckDuckGo, Wikipedia, and Google to find accurate, up-to-date information. Use this when the user asks about: recent events, current information, specific facts that need verification, geographical information (like capitals of countries), current statistics, news, or anything happening after the model's training cutoff date. The tool returns structured search results with titles, URLs, and content snippets that provide comprehensive and factual information.",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {
-                            "query": {
-                                "type": "string",
-                                "description": "The search query to use. Should be specific and keyword-focused for best results. For factual questions like 'capital of Zimbabwe', use clear, direct queries. Include relevant keywords that would help find the information the user is looking for.",
-                            }
-                        },
-                        "required": ["query"],
-                    },
-                },
-            }
-        ]
-
-        # Map tool names to actual callable functions
         self.toolfuncs: dict[str, Callable[..., Any]] = {
             "web_search": self.web_search,
-            "memory_20250818": self.handle_memory_tool,
+            "memory_tool": self.handle_memory_tool,
+            "generate_image": self.tool_generate_image,
         }
 
     def setup(self) -> None:
@@ -722,7 +743,7 @@ class Model:
             system = self.get_system(prompt_text)
             messages.append({"role": "system", "content": system})
 
-        if (config.memory == "yes") and self.model_is_claude(self.loaded_model):
+        if config.memory_tool == "yes":
             try:
                 memories = self.memory_list_files()
 
@@ -1431,6 +1452,10 @@ class Model:
             time_start = utils.now()
             self.lock.acquire()
 
+            if args.image_model == "dall-e-3":
+                gen_kwargs["quality"] = args.image_quality
+                gen_kwargs["style"] = args.image_style
+
             response = image_generation(
                 n=1,
                 prompt=prompt,
@@ -2023,7 +2048,7 @@ class Model:
         if not name:
             return ""
 
-        if name == "memory_20250818":
+        if name == "memory_tool":
             return self.describe_memory_operation(args)
 
         if name == "web_search":
@@ -2149,7 +2174,7 @@ class Model:
                 system = self.get_system(user_content)
                 messages.append({"role": "system", "content": system})
 
-            if (config.memory == "yes") and self.model_is_claude(self.loaded_model):
+            if config.memory_tool == "yes":
                 try:
                     memories = self.memory_list_files()
 
@@ -2255,37 +2280,26 @@ class Model:
             del gen_config["stop"]
             del gen_config["top_p"]
 
-        if config.search == "yes":
-            gen_config["tools"] = list(self.tools)
-            gen_config["tool_choice"] = "auto"
+        gen_config["tool_choice"] = "auto"
+        tools = []
+
+        if config.search_tool == "yes":
+            tools.append(*self.search_tool_def)
+
+        if config.image_tool == "yes":
+            tools.append(*self.image_tool_def)
+
+        if config.memory_tool == "yes":
+            tools.append(*self.memory_tool_def)
+
+        gen_config["tools"] = tools
 
         if self.is_remote_model():
             gen_config["model"] = f"{self.loaded_provider}/{model}"
         else:
             gen_config["model"] = model
 
-        if self.model_is_claude(model):
-            gen_config["extra_headers"] = {
-                "anthropic-beta": "context-management-2025-06-27"
-            }
-
-            if config.memory == "yes":
-                if "tools" not in gen_config:
-                    gen_config["tools"] = []
-                    gen_config["tool_choice"] = "auto"
-
-                # Check if memory tool is already added
-                tools_list = gen_config.get("tools", [])
-
-                if not isinstance(tools_list, list):
-                    tools_list = []
-                    gen_config["tools"] = tools_list
-
-                has_memory = any(t.get("name") == "memory_20250818" for t in tools_list)
-
-                if not has_memory:
-                    tools_list.append(self.memory_tool_def)
-        elif self.model_is_kimi(model):
+        if self.model_is_kimi(model):
             del gen_config["temperature"]
 
         return gen_config
@@ -2320,6 +2334,38 @@ class Model:
         frags = fragments.get_fragments(text)
         items = [config.system, *frags]
         return "\n\n".join(utils.replace_keywords(x) for x in items)
+
+    def tool_generate_image(self, prompt: str) -> str:
+        try:
+            gen_kwargs = {}
+
+            if args.image_model == "dall-e-3":
+                gen_kwargs["quality"] = args.image_quality
+                gen_kwargs["style"] = args.image_style
+
+            response = litellm.image_generation(
+                n=1,
+                prompt=prompt[:args.image_prompt_max].strip(),
+                size=args.image_size,
+                model=args.image_model,
+                **gen_kwargs,
+            )
+
+            if not response or not response.data or not response.data[0]:
+                return "Error: No image generated."
+
+            img_obj = response.data[0]
+            url = getattr(img_obj, "url", None)
+            b64_json = getattr(img_obj, "b64_json", None)
+
+            if url:
+                return f"![Generated Image]({url})"
+            elif b64_json:
+                return f"![Generated Image](data:image/png;base64,{b64_json})"
+            else:
+                return "Error: No image data found in response."
+        except Exception as e:
+            return f"Error generating image: {e}"
 
 
 model = Model()

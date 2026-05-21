@@ -1195,9 +1195,9 @@ This might not work on all models.
 
 This is a tool that allows the AI to read and write files to store information.
 
-Right now only Claude supports this.
-
 The AI might need to be instructed directly to use this tool.
+
+This is still experimental and might not work.
 
 ---
 
