@@ -1284,11 +1284,11 @@ They can be edited just like the system prompt, through the main menu.
 They can looks like this:
 
 ```
-#code
+[[code]]
 Use snake case.
 Don't add semicolons.
 
-#news
+[[news]]
 Fetch news from BBC.
 Avoid paywalled sites.
 ```
@@ -1297,6 +1297,6 @@ In this case there are 2 fragments defined, code and news.
 
 Then if I do a prompt like: `[[code]] write a function`
 
-It will inject the lines under `#code`.
+It will inject the lines under `[[code]]`.
 
 This is a way to be flexible while using the same system prompt.
