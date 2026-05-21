@@ -1485,13 +1485,12 @@ class Model:
                 return
 
             img_obj = response.data[0]
-            url = getattr(img_obj, "url", None)
             b64_json = getattr(img_obj, "b64_json", None)
 
-            if not url and not b64_json:
+            if b64_json:
                 return
 
-            self.save_image(b64_json)
+            img_path = self.save_image(b64_json)
             tabconvo = display.get_tab_convo(tab_id)
 
             if not tabconvo:
@@ -1499,17 +1498,12 @@ class Model:
 
             time_end = utils.now()
             time_diff = time_end - time_start
-            link = utils.time_in("Image generated", time_start, time_end)
-
-            if url:
-                link = f"[{link}]({url})"
-
             display.remove_last_ai(tab_id)
-            display.prompt("ai", text=link, tab_id=tab_id)
+            display.prompt("ai", text=img_path, tab_id=tab_id)
 
             log_dict: dict[str, Any] = {}
             log_dict["user"] = prompt
-            log_dict["ai"] = link
+            log_dict["ai"] = img_path
             log_dict["date"] = time_end
             log_dict["duration"] = time_diff
             log_dict["model"] = args.image_model
@@ -2391,14 +2385,14 @@ class Model:
             elif b64_json:
                 from .paths import paths
 
-                self.save_image(b64_json)
-                return f"![Generated Image]({img_path})"
+                img_path = self.save_image(b64_json)
+                return f"![Generated Image"
             else:
                 return "Error: No image data found in response."
         except Exception as e:
             return f"Error generating image: {e}"
 
-    def save_image(self, b64_json: str) -> None:
+    def save_image(self, b64_json: str) -> str:
         from .paths import paths
 
         if not b64_json:
@@ -2407,7 +2401,9 @@ class Model:
         try:
             paths.images.mkdir(parents=True, exist_ok=True)
             img_path = paths.images / f"gen_{int(time.time() * 1000)}.png"
+            utils.msg(f"Image: {img_path}")
             img_path.write_bytes(base64.b64decode(b64_json))
+            return img_path
         except:
             pass
 
