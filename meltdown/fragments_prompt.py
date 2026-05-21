@@ -6,7 +6,7 @@ from typing import Any
 # Modules
 from .config import config
 from .menus import Menu
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .textbox import TextBox
 
 
@@ -16,6 +16,9 @@ class FragmentsPrompt:
             config.set("fragments", text)
             return
 
+        cmds = Commands()
+        cmds.add("Info", lambda a: self.show_info())
+
         Dialog.show_textbox(
             "fragments",
             "Fragments",
@@ -23,6 +26,7 @@ class FragmentsPrompt:
             value=config.fragments,
             start_maximized=maxed,
             on_right_click=self.on_right_click,
+            commands=cmds,
         )
 
     def action(self, ans: dict[str, Any]) -> None:
@@ -50,6 +54,21 @@ class FragmentsPrompt:
             config.reset_one("fragments")
 
         textbox.focus_end()
+
+    def show_info(self) -> None:
+        info = """Fragments are pieces of the system prompt you can inject.
+
+For instance if you want to keep a generic and neutral system prompt, but sometimes you make coding questions, you can inject the 'code' fragment by using [[code]].
+
+For instance a prompt can look like:
+
+[[code]] show me an example of recursion
+
+This will use the default system prompt but will append what you defined under [[code]] in the Fragments editor.
+
+You can inject multiple fragments in the same prompt."""
+
+        Dialog.show_msgbox("Fragments Info", info)
 
 
 fragments_prompt = FragmentsPrompt()

@@ -19,7 +19,7 @@ class Fragments:
         current_value: list[str] = []
 
         for line in lines:
-            if line.startswith("#"):
+            if line.startswith("[[") and line.endswith("]]"):
                 if current_key:
                     fragment_dict[current_key] = "\n".join(current_value).strip()
 

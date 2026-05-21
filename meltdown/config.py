@@ -60,13 +60,15 @@ class Config:
         )
 
         self.default_fragments = (
-            "#code\n"
+            "[[code]]\n"
+            "Use python for scripts."
             "Use snake case.\n"
             "Don't add semicolons.\n"
             "\n"
-            "#news\n"
+            "[[news]]\n"
             "Fetch news from BBC.\n"
             "Avoid paywalled sites.\n"
+            "News in spanish is ok.\n"
         )
 
         self.default_avatar_user = "🥶"
