@@ -126,10 +126,10 @@ class Theme:
         self.textbox_border_color = "#6a7b83"
         self.textbox_border_focus_color = "#4cc2af"
         self.textbox_width = 42
-        self.textbox_height = 8
+        self.textbox_height = 10
         self.input_width = 25
         self.effect_color = "#0adeff"
-        self.msgbox_width = 34
+        self.msgbox_width = 38
         self.msgbox_height = 10
         self.spellcheck_error = "red"
 

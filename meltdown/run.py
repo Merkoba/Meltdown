@@ -57,12 +57,7 @@ class Run:
         if not message:
             message = "Success"
 
-        def cmd_ok(arg: Any) -> None:
-            pass
-
-        Dialog.show_textbox(
-            "shell_command", "Output", cmd_ok, value=message, show_cancel=False
-        )
+        Dialog.show_msgbox("Shell Output", message)
 
     def run_python(self, command: str) -> None:
         try:
@@ -88,9 +83,7 @@ class Run:
         def cmd_ok(arg: Any) -> None:
             pass
 
-        Dialog.show_textbox(
-            "python_command", "Output", cmd_ok, value=message, show_cancel=False
-        )
+        Dialog.show_msgbox("Python Output", message)
 
     def get_script(self, name: str) -> Script | None:
         for script in self.scripts:

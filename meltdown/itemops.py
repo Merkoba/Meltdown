@@ -237,9 +237,15 @@ class ItemOps:
             text += f"\n\nUser: {w_user} {words} ({len(item.user)} chars)"
 
         if item.ai:
-            w_ai = len(utils.get_words(item.ai))
+            thoughts, response = utils.split_thoughts(item.ai)
+            w_ai = len(utils.get_words(response))
             words = utils.singular_or_plural(w_ai, "word", "words")
-            text += f"\nAI: {w_ai} {words} ({len(item.ai)} chars)"
+            text += f"\nAI: {w_ai} {words} ({len(response)} chars)"
+
+            if len(thoughts) > 0:
+                t_w_ai = len(utils.get_words(thoughts))
+                t_words = utils.singular_or_plural(w_ai, "word", "words")
+                text += f"\nThoughts: {t_w_ai} {t_words} ({len(thoughts)} chars)"
 
         if item.file:
             text += utils.no_break(f"\n\nFile: {item.file}")

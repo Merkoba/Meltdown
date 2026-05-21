@@ -758,5 +758,10 @@ class Utils:
 
         return ""
 
+    def split_thoughts(self, text: str) -> tuple[str, str]:
+        thoughts = self.get_thoughts(text)
+        response = self.strip_thoughts(text)
+        return thoughts, response
+
 
 utils = Utils()

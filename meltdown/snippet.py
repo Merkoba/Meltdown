@@ -384,8 +384,4 @@ class Snippet(tk.Frame):
     def view_text(self) -> None:
         text = self.content
         text = utils.remove_multiple_lines(text)
-
-        def cmd_ok(text: str) -> None:
-            pass
-
-        Dialog.show_textbox("snippet_view", "Raw Text", cmd_ok, value=text)
+        Dialog.show_msgbox("Raw Text", text)
