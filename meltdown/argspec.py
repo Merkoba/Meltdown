@@ -1836,12 +1836,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "image_style",
-            type=str,
-            info="The image style. i.e vivid or natural",
-        )
-
-        self.add_argument(
             "image_prompt_max",
             type=int,
             info="Maximum text length for the image prompt",
