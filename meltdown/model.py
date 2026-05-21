@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 # Libraries
+import time
 import requests  # type: ignore
 import litellm
 import tiktoken
@@ -1490,6 +1491,7 @@ class Model:
             if not url and not b64_json:
                 return
 
+            self.save_image(b64_json)
             tabconvo = display.get_tab_convo(tab_id)
 
             if not tabconvo:
@@ -1497,12 +1499,10 @@ class Model:
 
             time_end = utils.now()
             time_diff = time_end - time_start
-            link_text = utils.time_in("Image generated", time_start, time_end)
+            link = utils.time_in("Image generated", time_start, time_end)
 
             if url:
-                link = f"[{link_text}]({url})"
-            else:
-                link = f"![{link_text}](data:image/png;base64,{b64_json})"
+                link = f"[{link}]({url})"
 
             display.remove_last_ai(tab_id)
             display.prompt("ai", text=link, tab_id=tab_id)
@@ -2178,6 +2178,14 @@ class Model:
             if not tool_messages:
                 return ""
 
+            # Don't feed image base64 back into the LLM context
+            # Just return the image markdown directly to be rendered
+            if (
+                len(tool_calls) == 1
+                and tool_calls[0]["function"]["name"] == "generate_image"
+            ):
+                return f"\n\n{tool_messages[0]["content"]}"
+
             tabconvo = display.get_tab_convo(tab_id)
 
             if not tabconvo or not tabconvo.convo.items:
@@ -2381,11 +2389,27 @@ class Model:
             if url:
                 return f"![Generated Image]({url})"
             elif b64_json:
-                return f"![Generated Image](data:image/png;base64,{b64_json})"
+                from .paths import paths
+
+                self.save_image(b64_json)
+                return f"![Generated Image]({img_path})"
             else:
                 return "Error: No image data found in response."
         except Exception as e:
             return f"Error generating image: {e}"
+
+    def save_image(self, b64_json: str) -> None:
+        from .paths import paths
+
+        if not b64_json:
+            return
+
+        try:
+            paths.images.mkdir(parents=True, exist_ok=True)
+            img_path = paths.images / f"gen_{int(time.time() * 1000)}.png"
+            img_path.write_bytes(base64.b64decode(b64_json))
+        except:
+            pass
 
 
 model = Model()
