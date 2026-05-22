@@ -104,6 +104,8 @@ class Display:
         self.num_tabs_open = 0
         self.tab_number = 1
         self.max_old_tabs = 5
+        self.load_after = ""
+        self.load_delay = 250
 
     def make(self) -> None:
         from .widgets import widgets
@@ -302,8 +304,12 @@ class Display:
         if not tab:
             return
 
+        self.cancel_load()
+
         if not tab.loaded:
-            self.load_tab(tab.tab_id)
+            self.load_after = app.root.after(
+                self.load_delay, lambda tid=tab.tab_id: self.do_load_tab(tid)
+            )
 
         autoscroll.stop()
         tab.get_output().reset_drag()
@@ -1588,6 +1594,22 @@ class Display:
             return
 
         output.scroll_item("down")
+
+    def cancel_load(self) -> None:
+        if self.load_after:
+            app.root.after_cancel(self.load_after)
+            self.load_after = ""
+
+    def do_load_tab(self, tab_id: str) -> None:
+        self.load_after = ""
+
+        if self.current_tab != tab_id:
+            return
+
+        tab = self.get_tab(tab_id)
+
+        if tab and not tab.loaded:
+            self.load_tab(tab_id)
 
 
 display = Display()
