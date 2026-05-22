@@ -45,7 +45,6 @@
           litellm
           tkinter
           pyspellchecker
-          xlib
         ]);
 
         # Standard CPU llama dependency mapped from llama_reqs.txt

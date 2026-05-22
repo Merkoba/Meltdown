@@ -11,4 +11,3 @@ GitPython
 beautifulsoup4
 litellm
 pyspellchecker
-xlib
