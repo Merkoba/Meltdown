@@ -60,7 +60,7 @@ class Model:
     def __init__(self) -> None:
         self.mode = None
         self.lock = threading.Lock()
-        self.stop_stream_thread = threading.Event()
+        self.current_stop_event: threading.Event | None = None
         self.stream_thread = threading.Thread()
         self.streaming = False
         self.stream_loading = False
@@ -603,11 +603,10 @@ class Model:
         return self.model_loading or self.stream_loading
 
     def stop_stream(self) -> None:
-        if self.stop_stream_thread.is_set():
-            return
+        if self.current_stop_event is not None:
+            self.current_stop_event.set()
 
         if self.stream_thread and self.stream_thread.is_alive():
-            self.stop_stream_thread.set()
             self.stream_thread.join(timeout=self.stop_stream_timeout)
 
             if args.model_feedback and (not args.quiet):
@@ -645,15 +644,21 @@ class Model:
             self.load(prompt, tab_id)
             return
 
-        def wrapper(prompt: PromptArg, tab_id: str) -> None:
-            self.stop_stream_thread.clear()
+        self.stop_stream()
+
+        stop_event = threading.Event()
+        self.current_stop_event = stop_event
+
+        def wrapper(prompt: PromptArg, tab_id: str, event: threading.Event) -> None:
             self.streaming = True
             app.do_checks()
-            self.do_stream(prompt, tab_id)
+            self.do_stream(prompt, tab_id, event)
             self.streaming = False
 
-        self.stop_stream()
-        self.stream_thread = threading.Thread(target=lambda: wrapper(prompt, tab_id))
+        self.stream_thread = threading.Thread(
+            target=lambda: wrapper(prompt, tab_id, stop_event)
+        )
+
         self.stream_thread.daemon = True
         self.stream_thread.start()
 
@@ -885,7 +890,9 @@ class Model:
         display.stream_started(tab_id)
         return messages, convo_item
 
-    def do_stream(self, prompt: PromptArg, tab_id: str) -> None:
+    def do_stream(
+        self, prompt: PromptArg, tab_id: str, stop_event: threading.Event
+    ) -> None:
         if args.debug:
             litellm._turn_on_debug()  # type: ignore
 
@@ -943,7 +950,7 @@ class Model:
             self.release_lock()
             return
 
-        if self.stop_stream_thread.is_set():
+        if stop_event.is_set():  # <-- local event
             self.release_lock()
             return
 
@@ -953,9 +960,9 @@ class Model:
 
         try:
             if config.stream == "yes":
-                ans, start_gen = self.process_stream(output, tab_id)
+                ans, start_gen = self.process_stream(output, tab_id, stop_event)
             else:
-                ans, start_gen = self.process_instant(output, tab_id)
+                ans, start_gen = self.process_instant(output, tab_id, stop_event)
         except BaseException as e:
             utils.error(e)
             self.release_lock()
@@ -973,7 +980,6 @@ class Model:
             if start_gen > 0:
                 stream_duration = now_2 - start_gen
 
-                # Avoid huge TPS numbers from buffered chunks
                 if stream_duration > 0.2:
                     tps_duration = stream_duration
 
@@ -999,6 +1005,7 @@ class Model:
         self,
         output: ModelResponse | CustomStreamWrapper,
         tab_id: str,
+        stop_event: threading.Event,
     ) -> tuple[str, float]:
         broken = False
         in_thinking_block = False
@@ -1041,7 +1048,7 @@ class Model:
 
         try:
             for chunk in output:
-                if self.stop_stream_thread.is_set():
+                if stop_event.is_set():  # <-- local event
                     broken = True
                     break
 
