@@ -3340,7 +3340,7 @@ Type: int
 
 ### snippets-wheel
 
-Enable scrollwheel on snippets.
+Enable scrollwheel on snippets
 
 Default: False
 
@@ -3367,5 +3367,27 @@ Action: store_false
 ### no-drag-and-drop
 
 Disable drag and drop and the need for tkinterdnd2
+
+Action: store_false
+
+---
+
+### locket-prompt
+
+The instruction prompt for the locekts
+
+Default: "You are answering on behalf of a user who has sensitive data visible
+only to you. Do not print, list, or summarize the raw data. Answer
+the user's specific question using the data, but treat the raw values
+as invisible to anyone reading the screen. Be direct and helpful,
+but never produce a dump."
+
+Type: str
+
+---
+
+### no-browse-file-add
+
+Replace the file field when picking a file instead of adding it
 
 Action: store_false

@@ -604,13 +604,7 @@ Browse the models
 
 ### file
 
-Pick a file
-
----
-
-### addfile
-
-Add a file
+Browse files
 
 ---
 
