@@ -915,6 +915,14 @@ class Display:
             file_text = "\n".join(fls_text)
             tab.get_output().print(file_text)
 
+        if text or file:
+            if who == "user":
+                self.format_text(
+                    tab_id,
+                    to_bottom=True,
+                    to_response=False,
+                )
+
         if args.auto_name and (who == "user") and original:
             if not self.has_messages(tab_id):
                 self.auto_name_tab(tab_id, original)
