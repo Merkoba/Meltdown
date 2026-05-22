@@ -24,7 +24,6 @@ class Output(tk.Text):
     marker_separator = "\u200d\u200d\u200d"
     marker_thinking = "\u200d\u200c\u200b"
     marker_response = "\u200b\u200c\u200d"
-    marker_tab = "\u200c\u200d\u200b"
     marker_space = " "
     clicked_who = ""
     words = ""
@@ -410,7 +409,6 @@ class Output(tk.Text):
             "header_1",
             "header_2",
             "header_3",
-            "tab",
         )
 
         parent.grid_rowconfigure(0, weight=1)
@@ -442,7 +440,12 @@ class Output(tk.Text):
             self.deselect_all()
             self.uselink_click(event)
 
+        def on_tablink_click(event: Any) -> None:
+            self.deselect_all()
+            self.tablink_click(event)
+
         self.tag_bind("uselink", "<ButtonRelease-1>", lambda e: on_uselink_click(e))
+        self.tag_bind("tablink", "<ButtonRelease-1>", lambda e: on_tablink_click(e))
 
         def on_list_click(event: Any) -> None:
             self.deselect_all()
@@ -980,7 +983,7 @@ class Output(tk.Text):
                 if args.list_menu:
                     self.configure(cursor="hand2")
             elif any(
-                tag in ["uselink", "response_delimiter", "thinking_delimeter"]
+                tag in ["uselink", "tablink", "response_delimiter", "thinking_delimeter"]
                 for tag in tags
             ):
                 self.configure(cursor="hand2")
@@ -1250,11 +1253,11 @@ class Output(tk.Text):
         self.add_effects("link")
         self.add_effects("path")
         self.add_effects("uselink")
+        self.add_effects("tablink")
         self.add_effects("header_1", app.theme.get_header_size(1))
         self.add_effects("header_2", app.theme.get_header_size(2))
         self.add_effects("header_3", app.theme.get_header_size(3))
         self.add_effects("highlight_2")
-        self.add_effects("tab")
 
         self.tag_configure("separator", font=app.theme.get_separator_font())
 
@@ -1385,6 +1388,12 @@ class Output(tk.Text):
             return
 
         model.prompt(text, self.tab_id)
+
+    def tablink_click(self, event: Any) -> None:
+        from .display import display
+
+        tab_id = self.get_tagwords("tablink", event)
+        display.select_tab(tab_id)
 
     # Remove lines with only whitespace
     # They mess with the markdown regex

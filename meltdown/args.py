@@ -154,7 +154,7 @@ class Args:
         self.markdown_italic_underscore = "ai"
         self.markdown_bold_asterisk = "ai"
         self.markdown_bold_underscore = "ai"
-        self.markdown_tab = "ai"
+        self.markdown_tablink = "ai"
         self.markdown_highlight = "both"
         self.markdown_quote = "both"
         self.markdown_url = "both"
@@ -166,7 +166,7 @@ class Args:
         self.markdown_clean = "none"
         self.markdown_think = "ai"
         self.markdown_roles = "ai"
-        self.tab_effects = "color"
+        self.tablink_effects = "color"
         self.bold_effects = "bold"
         self.italic_effects = "italic_color"
         self.highlight_effects = "color"
@@ -365,6 +365,8 @@ class Args:
         self.recent_file_add = True
         self.drop_file_add = True
         self.drag_and_drop = True
+        self.uselink = "%@"
+        self.tablink = "%|"
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -606,7 +608,7 @@ class Args:
             "markdown_italic_underscore",
             "markdown_bold_asterisk",
             "markdown_bold_underscore",
-            "markdown_tab",
+            "markdown_tablink",
             "markdown_highlight",
             "markdown_quote",
             "markdown_url",
@@ -644,7 +646,7 @@ class Args:
             "use_both",
             "taps_command",
             "theme",
-            "tab_effects",
+            "tablink_effects",
             "bold_effects",
             "italic_effects",
             "highlight_effects",
@@ -726,6 +728,8 @@ class Args:
             "hide_file_on_submit",
             "snippets_max_lines",
             "snippets_wheel",
+            "uselink",
+            "tablink",
         ]
 
         for n_item in normals:

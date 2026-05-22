@@ -1019,6 +1019,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "tablink",
+            type=str,
+            info=f"Chars to use as tablink delimeters",
+        )
+
+        self.add_argument(
             "alias",
             type=str,
             action="append",
@@ -1417,7 +1423,7 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "markdown_tab",
+            "markdown_tablink",
             type=str,
             choices=self.markdown_choices,
             info="Markdown mode for text between tab markers",
@@ -1590,7 +1596,7 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "tab_effects",
+            "tablink_effects",
             type=str,
             info=f"Effects to apply to tab text. {self.effects_info}",
         )

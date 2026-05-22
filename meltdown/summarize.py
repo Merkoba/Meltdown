@@ -28,13 +28,13 @@ class Summarize:
 
         sumprompt = args.summarize_prompt
         sumprompt = utils.replace_keywords(sumprompt)
-        mrk = Output.marker_tab
+        tl = args.tablink
 
-        prompt["user"] = f"Please summarize {mrk}{tab_id}{mrk}"
+        prompt["user"] = f"Please summarize {tl}{tab_id}{tl}"
         prompt["text"] = f"{sumprompt}: "
         prompt["text"] += text
 
-        tab_id = display.make_tab()
+        tab_id = display.make_tab("Summary")
 
         if not tab_id:
             return

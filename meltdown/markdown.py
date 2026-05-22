@@ -51,6 +51,7 @@ class Markdown:
     pattern_italic_under: str
     pattern_highlight: str
     pattern_uselink: str
+    pattern_tablink: str
     pattern_quote: str
     pattern_url: str
     pattern_link: str
@@ -61,7 +62,6 @@ class Markdown:
     pattern_separator: str
     pattern_list_ordered: str
     pattern_list_unordered: str
-    pattern_tab: str
 
     @staticmethod
     def build_patterns() -> None:
@@ -71,10 +71,9 @@ class Markdown:
 
         tick = utils.escape_regex("`")
         hash_ = utils.escape_regex("#")
-        uselink = utils.escape_regex("%@")
 
         def get_u(c: str, n: int) -> str:
-            return f"{c}{{{n}}}"
+            return f"(?:{c}){{{n}}}"
 
         def get_t(c: str, n: int) -> str:
             u = get_u(c, n)
@@ -118,9 +117,6 @@ class Markdown:
         m_resp = utils.escape_regex(Output.marker_response)
         opt_m_resp = rf"(?:{m_resp})?" if m_resp else ""
 
-        m_tab = utils.escape_regex(Output.marker_tab)
-        opt_m_tab = rf"(?:{m_tab})?" if m_tab else ""
-
         # Italic with one asterisk
         Markdown.pattern_italic_aster = char_regex_1("*")
 
@@ -139,9 +135,6 @@ class Markdown:
         # Highlight with one double-quote
         Markdown.pattern_quote = char_regex_1('"')
 
-        # Tag for tab id
-        Markdown.pattern_tab = char_regex_1(m_tab)
-
         # Code snippets / fences
         # Capture stuff that could repeat BUT that has the slim
         # possibility of catastrophically backtracking in case
@@ -156,7 +149,10 @@ class Markdown:
         Markdown.pattern_snippets = rf"^{opt_m_resp}\s*{tick}{{3}}([^`\n]*)(?:\n|{tick}{{3}})(?=((?:(?![ \t]*{tick}{{3}})[^{tick}\n]+|\n|(?!^{opt_m_resp}\s*{tick}{{3}}){tick}{{1,2}}|(?!{tick}{{3}}[^{tick}]){tick}{{3}})*))\2\s*(?:{tick}{{3}}|$)\s*$"
 
         # Uselink with the special chars
-        Markdown.pattern_uselink = char_regex_1(uselink)
+        Markdown.pattern_uselink = char_regex_1(args.uselink)
+
+        # Tablink with the special chars
+        Markdown.pattern_tablink = char_regex_1(args.tablink)
 
         # URLs with http:// | https:// | ftp:// | www.
         Markdown.pattern_url = (
@@ -362,11 +358,6 @@ class Markdown:
                 start_ln, end_ln, who, Markdown.pattern_italic_under, "italic"
             )
 
-        # Tab - Text between marker_tab
-
-        if self.enabled(who, "tab"):
-            self.do_format(start_ln, end_ln, who, Markdown.pattern_tab, "tab")
-
         # ---
 
         if self.enabled(who, "quote"):
@@ -378,6 +369,7 @@ class Markdown:
             )
 
         self.do_format(start_ln, end_ln, who, Markdown.pattern_uselink, "uselink")
+        self.do_format(start_ln, end_ln, who, Markdown.pattern_tablink, "tablink")
 
         if self.enabled(who, "link"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_link, "link")

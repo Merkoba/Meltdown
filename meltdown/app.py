@@ -105,7 +105,8 @@ class App:
                 "List 5 interesting things",
             ]
 
-        uselinks = [f"%@{prompt}%@" for prompt in uselinks]
+        ul = args.uselink
+        uselinks = [f"{ul}{prompt}{ul}" for prompt in uselinks]
 
         self.intro = [
             f"Welcome to {title}.",
