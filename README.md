@@ -12,7 +12,7 @@ Written entirely in **Python** using **Tkinter** for the GUI, it is built first 
 
 It does not try to do everything AI-related; instead, it focuses on doing a few things very well.
 
-Tkinter's limitations encourage an unconventional design, requiring custom widgets and creative solutions to everyday interface problems. The result is an utilitarian interface that lets you view and manipulate text in many different ways.
+Tkinter's limitations encourage an unconventional design, requiring custom widgets and creative solutions to everyday interface problems. The result is a utilitarian interface that lets you view and manipulate text in many different ways.
 
 **Meltdown** is named after the album by *Vinnie Moore*.
 

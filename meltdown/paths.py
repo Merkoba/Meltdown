@@ -80,12 +80,16 @@ class Paths:
         self.systems = Path(self.data_dir, "systems.json")
         self.memory = Path(self.data_dir, "memory.json")
         self.memories = Path(self.data_dir, "memories")
-        self.images = Path(self.data_dir, "images")
 
         if args.logs_dir:
             self.logs = Path(args.logs_dir)
         else:
             self.logs = Path(self.data_dir, "logs")
+
+        if args.images_dir:
+            self.images = Path(args.images_dir)
+        else:
+            self.images = Path(self.data_dir, "images")
 
         self.openai_key = Path(self.data_dir, "openai_key.txt")
         self.google_key = Path(self.data_dir, "google_key.txt")

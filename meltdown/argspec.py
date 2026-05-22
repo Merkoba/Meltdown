@@ -2179,5 +2179,11 @@ class ArgSpec:
             info="Disable drag and drop and the need for tkinterdnd2",
         )
 
+        self.add_argument(
+            "images_dir",
+            type=str,
+            info="Where to save generated images",
+        )
+
 
 argspec = ArgSpec()

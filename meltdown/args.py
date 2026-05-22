@@ -277,6 +277,7 @@ class Args:
         self.thinking_text = "Thinking..."
         self.generating_text = "Generating..."
         self.logs_dir = ""
+        self.images_dir = ""
         self.upload_password = ""
         self.log_name_user = ""
         self.log_name_ai = ""
@@ -661,6 +662,7 @@ class Args:
             "thinking_text",
             "generating_text",
             "logs_dir",
+            "images_dir",
             "upload_password",
             "log_name_user",
             "log_name_ai",
