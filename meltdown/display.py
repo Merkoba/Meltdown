@@ -910,7 +910,7 @@ class Display:
             tab.get_output().insert_text(text)
 
         if file:
-            fls = list(map(str.strip, file.split(";")))
+            fls = list(filter(None, map(str.strip, file.split(";"))))
             fls_text = [f"File:\u00a0{f}" for f in fls]
             file_text = "\n".join(fls_text)
             tab.get_output().print(file_text)

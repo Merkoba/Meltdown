@@ -266,7 +266,7 @@ class InputControl:
             files.add_model(config.model)
 
             if file:
-                fls = list(map(str.strip, file.split(";")))
+                fls = list(filter(None, map(str.strip, file.split(";"))))
 
                 for f in fls:
                     files.add_file(f)
