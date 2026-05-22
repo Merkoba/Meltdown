@@ -86,28 +86,29 @@ class Model:
         self.moonshot_key_error = f"Error: Kimi API key not found. {kerr}"
 
         self.gpts: list[tuple[str, str]] = [
+            ("gpt-5.5", "GPT 5.5"),
+            ("gpt-5.4", "GPT 5.4"),
+            ("gpt-5.4-mini", "GPT 5.4 Mini"),
             ("gpt-4o", "GPT 4o"),
-            ("gpt-4o-mini", "GPT 4o Mini"),
-            ("gpt-3.5-turbo", "GPT 3.5 Turbo"),
         ]
 
         self.geminis: list[tuple[str, str]] = [
-            ("gemini-2.5-pro", "Gemini 2.5 Pro"),
-            ("gemini-2.5-flash", "Gemini 2.5 Flash"),
+            ("gemini-pro-latest", "Gemini Pro"),
+            ("gemini-flash-latest", "Gemini Flash"),
         ]
 
         self.claudes: list[tuple[str, str]] = [
-            ("claude-opus-4", "Claude 4 Opus"),
-            ("claude-4-sonnet", "Claude 4 Sonnet"),
-            ("claude-3-7-sonnet", "Claude 3.7 Sonnet"),
+            ("claude-opus-4-7", "Claude 4 Opus"),
+            ("claude-sonnet-4-6", "Claude Sonnet"),
+            ("claude-haiku-4-5", "Claude Haiku"),
         ]
 
         self.kimis: list[tuple[str, str]] = [
             ("kimi-k2.6", "Kimi K2.6"),
             ("kimi-k2.5", "Kimi K2.5"),
-            ("moonshot-v1-8k", "Moonshot 8K"),
-            ("moonshot-v1-32k", "Moonshot 32K"),
             ("moonshot-v1-128k", "Moonshot 128K"),
+            ("moonshot-v1-32k", "Moonshot 32K"),
+            ("moonshot-v1-8k", "Moonshot 8K"),
         ]
 
         self.openai_key = ""
