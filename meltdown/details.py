@@ -94,16 +94,29 @@ class Details:
         self.make_entry(widgets, data, "gpu_layers")
 
     def add_search(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "search_tool", "Search", padx=(0, app.theme.padx))
-        self.make_combobox(widgets, data, "search_tool", ["yes", "no"], width=self.width_2)
+        self.make_label(
+            widgets, data, "search_tool", "Search", padx=(0, app.theme.padx)
+        )
+
+        self.make_combobox(
+            widgets, data, "search_tool", ["yes", "no"], width=self.width_2
+        )
 
     def add_image(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "image_tool", "Image", padx=(0, app.theme.padx))
-        self.make_combobox(widgets, data, "image_tool", ["yes", "no"], width=self.width_2)
+
+        self.make_combobox(
+            widgets, data, "image_tool", ["yes", "no"], width=self.width_2
+        )
 
     def add_memory(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "memory_tool", "Memory", padx=(0, app.theme.padx))
-        self.make_combobox(widgets, data, "memory_tool", ["yes", "no"], width=self.width_2)
+        self.make_label(
+            widgets, data, "memory_tool", "Memory", padx=(0, app.theme.padx)
+        )
+
+        self.make_combobox(
+            widgets, data, "memory_tool", ["yes", "no"], width=self.width_2
+        )
 
     def add_stream(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "stream", "Stream", padx=(0, app.theme.padx))

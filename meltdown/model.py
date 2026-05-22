@@ -1477,7 +1477,7 @@ class Model:
                 size=args.image_size,
                 model=args.image_model,
                 quality=args.image_quality,
-                **gen_kwargs
+                **gen_kwargs,
             )
 
             if not response or not response.data or not response.data[0]:
@@ -2366,7 +2366,7 @@ class Model:
 
             response = litellm.image_generation(
                 n=1,
-                prompt=prompt[:args.image_prompt_max].strip(),
+                prompt=prompt[: args.image_prompt_max].strip(),
                 size=args.image_size,
                 model=args.image_model,
                 quality=args.image_quality,
@@ -2380,11 +2380,9 @@ class Model:
             b64_json = getattr(img_obj, "b64_json", None)
 
             if b64_json:
-                from .paths import paths
-
                 return self.save_image(b64_json)
-            else:
-                return "Error: No image data found in response."
+
+            return "Error: No image data found in response."
         except Exception as e:
             return f"Error generating image: {e}"
 
@@ -2392,7 +2390,7 @@ class Model:
         from .paths import paths
 
         if not b64_json:
-            return
+            return ""
 
         try:
             paths.images.mkdir(parents=True, exist_ok=True)
