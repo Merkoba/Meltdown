@@ -207,7 +207,7 @@ class InputControl:
         if not text:
             text = self.input.get()
 
-        text = .strip()
+        text = text.strip()
 
         if not tab_id:
             tab_id = display.current_tab
@@ -500,5 +500,4 @@ class InputControl:
         self.set(event.data)
 
 
-inputcontrol = ()
-textInputControl
+inputcontrol = InputControl()
