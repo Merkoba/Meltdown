@@ -77,7 +77,6 @@ def main() -> None:
     keyboard.setup()
     commands.setup()
     variables.setup()
-    fragments.setup()
     inputcontrol.setup()
     lockets.setup()
     run.setup()
