@@ -105,7 +105,6 @@ class Display:
         self.tab_number = 1
         self.max_old_tabs = 5
         self.load_after = ""
-        self.load_delay = 250
 
     def make(self) -> None:
         from .widgets import widgets
@@ -308,7 +307,7 @@ class Display:
 
         if not tab.loaded:
             self.load_after = app.root.after(
-                self.load_delay, lambda tid=tab.tab_id: self.do_load_tab(tid)
+                args.load_tab_debouncer, self.do_load_tab, tab.tab_id
             )
 
         autoscroll.stop()

@@ -2216,5 +2216,11 @@ class ArgSpec:
             info="Replace the file field when picking a file instead of adding it",
         )
 
+        self.add_argument(
+            "load_tab_debouncer",
+            type=int,
+            info="The delay for the debouncer to load the tabs",
+        )
+
 
 argspec = ArgSpec()
