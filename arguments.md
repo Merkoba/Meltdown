@@ -3391,3 +3391,13 @@ Type: str
 Replace the file field when picking a file instead of adding it
 
 Action: store_false
+
+---
+
+### load-tab-debouncer
+
+The delay for the debouncer to load the tabs
+
+Default: 250
+
+Type: int
