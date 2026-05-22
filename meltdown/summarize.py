@@ -6,7 +6,6 @@ from .display import display
 from .model import model
 from .utils import utils
 from .formats import formats
-from .output import Output
 
 
 class Summarize:
@@ -34,7 +33,7 @@ class Summarize:
         prompt["text"] = f"{sumprompt}: "
         prompt["text"] += text
 
-        tab_id = display.make_tab("Summary")
+        tab_id = display.make_tab(f"Summary for {tab_id}")
 
         if not tab_id:
             return

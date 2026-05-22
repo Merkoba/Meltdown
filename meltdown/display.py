@@ -37,6 +37,7 @@ class Tab:
         find: Find | None = None,
         bottom: Bottom | None = None,
         created: bool = False,
+        named: bool = False,
     ) -> None:
         self.page = page
         self.conversation_id = conversation_id
@@ -51,6 +52,7 @@ class Tab:
         self.find = find
         self.bottom = bottom
         self.created = created
+        self.named = named
 
     def create(self) -> None:
         if self.created:
@@ -189,6 +191,8 @@ class Display:
     ) -> str:
         from .session import session
 
+        named = bool(name)
+
         if not name:
             if args.name_mode == "random":
                 name = utils.random_word()
@@ -238,6 +242,7 @@ class Display:
             tab_id=tab_id,
             mode=mode,
             no_intro=no_intro,
+            named=named,
         )
 
         self.tabs[tab_id] = tab
@@ -939,6 +944,9 @@ class Display:
             return
 
         if tab.mode == "ignore":
+            return
+
+        if tab.named:
             return
 
         text = utils.compact_text(text, args.auto_name_length)

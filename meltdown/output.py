@@ -983,7 +983,8 @@ class Output(tk.Text):
                 if args.list_menu:
                     self.configure(cursor="hand2")
             elif any(
-                tag in ["uselink", "tablink", "response_delimiter", "thinking_delimeter"]
+                tag
+                in ["uselink", "tablink", "response_delimiter", "thinking_delimeter"]
                 for tag in tags
             ):
                 self.configure(cursor="hand2")

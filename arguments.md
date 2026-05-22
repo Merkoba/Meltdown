@@ -1436,7 +1436,19 @@ Type: str
 
 Add a custom uselink to the intro
 
+Default: "%@"
+
 Action: append
+
+Type: str
+
+---
+
+### tablink
+
+Chars to use as tablink delimeters
+
+Default: "%|"
 
 Type: str
 
@@ -2100,6 +2112,18 @@ Type: str
 
 ---
 
+### markdown-tablink
+
+Markdown mode for text between tab markers
+
+Default: "ai"
+
+Choices: "user", "ai", "both", "none"
+
+Type: str
+
+---
+
 ### markdown-highlight
 
 Markdown mode for highlights
@@ -2375,6 +2399,16 @@ What color theme to use
 Default: [Empty string]
 
 Choices: "dark", "light", "contrast"
+
+Type: str
+
+---
+
+### tablink-effects
+
+Effects to apply to tab text. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "color"
 
 Type: str
 

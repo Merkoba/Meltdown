@@ -1021,7 +1021,7 @@ class ArgSpec:
         self.add_argument(
             "tablink",
             type=str,
-            info=f"Chars to use as tablink delimeters",
+            info="Chars to use as tablink delimeters",
         )
 
         self.add_argument(

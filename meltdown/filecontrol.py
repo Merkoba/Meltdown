@@ -287,7 +287,7 @@ class FileControl:
             return [str(f) for f in data]
 
         # Match either {path with spaces} or path_without_spaces
-        matches = re.findall(r'\{([^}]*)\}|(\S+)', str(data))
+        matches = re.findall(r"\{([^}]*)\}|(\S+)", str(data))
         return [m[0] or m[1] for m in matches if m[0] or m[1]]
 
     def on_drop(self, event: Any) -> str:
