@@ -75,10 +75,10 @@ class FileControl:
         ToolTip(self.add_file_button, tips["add_file_button"])
 
         if args.drag_and_drop:
-            self.file.drop_target_register(DND_FILES)
-            self.file.dnd_bind("<<DropEnter>>", lambda e: "break")
-            self.file.dnd_bind("<<DropLeave>>", lambda e: "break")
-            self.file.dnd_bind("<<Drop>>", self.on_files_dropped)
+            self.file.drop_target_register(DND_FILES)  # type: ignore
+            self.file.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
+            self.file.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
+            self.file.dnd_bind("<<Drop>>", self.on_files_dropped)  # type: ignore
 
     def bind(self) -> None:
         self.file.bind("<Button-3>", lambda e: self.show_menu(e))
@@ -280,7 +280,7 @@ class FileControl:
     def hide_frame(self) -> None:
         app.hide_frame("file")
 
-    def on_files_dropped(self, event: Any) -> None:
+    def on_files_dropped(self, event: Any) -> str:
         if args.drop_file_add:
             self.add_file(event.data)
         else:
