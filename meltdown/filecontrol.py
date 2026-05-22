@@ -103,7 +103,8 @@ class FileControl:
             return
 
         files.append(file)
-        self.set(";".join(files))
+        joint = ";".join(files)
+        self.set(joint)
 
     def edit_file(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
@@ -151,7 +152,7 @@ class FileControl:
         )
 
     def get_files(self) -> list[str]:
-        return list(map(str.strip, self.get().split(";")))
+        return list(filter(None, map(str.strip, self.get().split(";"))))
 
     def file_lines(self) -> str:
         return "\n".join(self.get_files())
@@ -295,13 +296,12 @@ class FileControl:
         if not paths:
             return "break"
 
-        print(paths)
-
         if args.drop_file_add:
             for path in paths:
                 self.add_file(path)
         else:
-            self.set(";".join(paths))
+            joint = ";".join(paths)
+            self.set(joint)
 
         return "break"
 
