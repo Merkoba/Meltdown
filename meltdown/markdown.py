@@ -719,6 +719,7 @@ class Markdown:
             sliced = lines[line_1:line_end]
             sliced = [line.strip() for line in sliced]
             spacing_mode = getattr(args, f"{mode}_spacing")
+
             if spacing_mode == "never":
                 spaced = False
             elif spacing_mode == "always":
