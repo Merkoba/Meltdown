@@ -2271,7 +2271,7 @@ class Model:
                 return f"\n\n(Tool execution successful. The model attempted to run subsequent tools, which is not yet supported in this block. Tool attempted: {message.tool_calls[0].function.name})"
 
             if choices and content:
-                return content
+                return str(content)
 
             # Fallback if content is empty but no error occurred
             return "\n\n(Tool execution successful, but the model provided no text response.)"
