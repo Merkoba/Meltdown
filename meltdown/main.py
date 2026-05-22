@@ -36,6 +36,7 @@ from .autoscroll import autoscroll
 from .variables import variables
 from .run import run
 from .lockets import lockets
+from .drop import drop
 
 
 def main() -> None:
@@ -81,6 +82,7 @@ def main() -> None:
     lockets.setup()
     run.setup()
     app.setup(now)
+    drop.start()
     system.start()
     console.start()
     listener.start()
@@ -100,6 +102,8 @@ def main() -> None:
         pass
     except BaseException as e:
         utils.error(e)
+
+    drop.stop()
 
     try:
         model.unload()

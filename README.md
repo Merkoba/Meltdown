@@ -78,6 +78,7 @@ The interface strives to be utilitarian, allowing text to be viewed and used in 
 1. [Spellcheck](#spellcheck)
 1. [Meta](#meta)
 1. [Fragments](#fragments)
+1. [Drop](#drop)
 
 ### Docs
 
@@ -1302,3 +1303,11 @@ It will inject the lines under `[[code]]` to the system prompt.
 This is a way to be flexible while using the same system prompt.
 
 Multiple [[fragments]] can be used.
+
+## Drop <a name="drop"></a>
+
+There's custom code to enable dropping files into the window.
+
+For instance to drop files into the file field.
+
+This is achieved without 3rd party libraries.
