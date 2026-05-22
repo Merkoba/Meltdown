@@ -1681,7 +1681,13 @@ class ArgSpec:
         self.add_argument(
             "logs_dir",
             type=str,
-            info="Use a different directory for the logs",
+            info="Where to save the logs",
+        )
+
+        self.add_argument(
+            "images_dir",
+            type=str,
+            info="Where to save generated images",
         )
 
         self.add_argument(
@@ -2177,12 +2183,6 @@ class ArgSpec:
             "no_drag_and_drop",
             action="store_false",
             info="Disable drag and drop and the need for tkinterdnd2",
-        )
-
-        self.add_argument(
-            "images_dir",
-            type=str,
-            info="Where to save generated images",
         )
 
 

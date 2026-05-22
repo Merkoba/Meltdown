@@ -2542,7 +2542,17 @@ Type: str
 
 ### logs-dir
 
-Use a different directory for the logs
+Where to save the logs
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### images-dir
+
+Where to save generated images
 
 Default: [Empty string]
 
@@ -3307,5 +3317,21 @@ Type: int
 ### no-recent-file-add
 
 Don't add to the file field when using Recent, replace it entirely instead
+
+Action: store_false
+
+---
+
+### no-drop-file-add
+
+Don't add to the file field when dropping a file, replace it entirely instead
+
+Action: store_false
+
+---
+
+### no-drag-and-drop
+
+Disable drag and drop and the need for tkinterdnd2
 
 Action: store_false
