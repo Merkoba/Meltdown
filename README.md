@@ -75,8 +75,8 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Spellcheck](#spellcheck)
 1. [Meta](#meta)
 1. [Fragments](#fragments)
-1. [Drop](#drop)
 1. [Drag and Drop](#dragdrop)
+1. [Summarize](#summarize)
 
 ### Docs
 
@@ -346,6 +346,8 @@ Each snippet has action buttons on the top right:
 
 - **Use** — saves the snippet to the `$snippet` variable for later use in the input.
 - **Explain** — asks the AI to explain the snippet.
+- **Shell** — Run the code in the shell.
+- **Python** — Run the code with python.
 - **Find** — searches for text inside the snippet.
 - **Select** — selects all text in the snippet.
 - **Copy** — copies all text in the snippet.
@@ -973,14 +975,20 @@ Here, `code` and `news` are fragment names. Typing `[[code]] write a function` i
 
 ---
 
-## Drop <a name="drop"></a>
-
-Meltdown includes custom native code for dropping files onto the window (for example, into the file field). No third-party libraries are required for this.
-
----
-
 ## Drag and Drop <a name="dragdrop"></a>
 
 Full drag-and-drop support is provided by `tkinterdnd2`. Drop text into the input field and files into the files field.
 
 If this causes issues, disable it with `--no-drag-and-drop`.
+
+## Summarize <a name="summarize"></a>
+
+Every conversation can be summarized by the current model throug the context menu, or through the `/summarize` command.
+
+The prompt can be configured as an argument.
+
+`args.summarize_prompt` = "Summarize this, without addressing me. Take into account the whole text, not just the last part."
+
+This opens a new tab and starts summarizing the source tab.
+
+The content of the tab being summarized is not shown.
