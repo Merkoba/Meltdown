@@ -493,17 +493,17 @@ There is a command to find in all conversations: `/findall`.
 
 ## Images <a name="images"></a>
 
-It's possible to generate images using `Dall-E`.
+It's possible to generate images using models like `gpt-image-2`.
 
-An `OpenAI` key is required for this.
+Set the image model in the args using `--image-model model-name`.
 
 To use it there is the `/image` command.
 
 For example: `/image powerhouse of the cell`.
 
-It will use the normal streaming mechanisms.
+There's also a tool for conversational image generation:
 
-The response, if any, is the full `URL`.
+You can tell `gpt-4o` to generate an image and it will use the tool.
 
 Some parts of image generation can be customized through arguments.
 

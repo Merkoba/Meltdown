@@ -1311,7 +1311,6 @@ class Model:
                         continue
 
                     try:
-                        # toolfunc is guaranteed to be callable here due to the check above
                         result = toolfunc(**exec_args)
 
                         tool_messages.append(
@@ -2178,7 +2177,7 @@ class Model:
                 len(tool_calls) == 1
                 and tool_calls[0]["function"]["name"] == "generate_image"
             ):
-                return f"\n\n{tool_messages[0]["content"]}"
+                return tool_messages[0]["content"]
 
             tabconvo = display.get_tab_convo(tab_id)
 
@@ -2377,12 +2376,9 @@ class Model:
                 return "Error: No image generated."
 
             img_obj = response.data[0]
-            url = getattr(img_obj, "url", None)
             b64_json = getattr(img_obj, "b64_json", None)
 
-            if url:
-                return f"![Generated Image]({url})"
-            elif b64_json:
+            if b64_json:
                 from .paths import paths
 
                 return self.save_image(b64_json)

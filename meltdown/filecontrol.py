@@ -166,7 +166,7 @@ class FileControl:
         widgets.show_menu_items(
             "file",
             "files",
-            lambda m: self.set(m),
+            lambda m: self.add_file(m),
             event,
             only_items=only_items,
             alt_cmd=lambda m: self.forget(m, event),
