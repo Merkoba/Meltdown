@@ -47,7 +47,7 @@ class InputControl:
             self.input.drop_target_register(DND_TEXT)  # type: ignore
             self.input.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
             self.input.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
-            self.input.dnd_bind("<<Drop>>", self.on_text_dropped)  # type: ignore
+            self.input.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
 
         clear_button = widgetutils.make_button(frame_data, "x", lambda: self.clear())
         ToolTip(clear_button, tips["clear_input_button"])
@@ -496,7 +496,7 @@ class InputControl:
 
         self.set(new_text)
 
-    def on_text_dropped(self, event: Any) -> str:
+    def on_drop(self, event: Any) -> str:
         self.set(event.data)
         return "break"
 

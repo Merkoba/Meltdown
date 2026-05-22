@@ -7,6 +7,9 @@ from tkinter import ttk
 from typing import Any
 from collections.abc import Callable
 
+# Libraries
+from tkinterdnd2 import DND_TEXT, DND_FILES  # type: ignore
+
 # Modules
 from .app import app
 from .args import args
@@ -90,6 +93,12 @@ class TextBox(tk.Text):
         self.bind("<KeyRelease>", lambda e: self.check_spelling())
         self.bind("<FocusIn>", lambda e: self.check_spelling())
         self.bind("<Map>", lambda e: self.check_spelling())
+
+        if args.drag_and_drop:
+            self.drop_target_register(DND_TEXT, DND_FILES)  # type: ignore
+            self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
+            self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
+            self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
 
     def check_spelling(self) -> None:
         self.tag_remove("misspelled", "1.0", tk.END)
@@ -366,3 +375,8 @@ class TextBox(tk.Text):
     def clear(self) -> None:
         self.set_text("")
         self.focus_end()
+
+    def on_drop(self, event: Any) -> str:
+        self.insert_text(event.data)
+        self.focus_set()
+        return "break"
