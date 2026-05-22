@@ -160,13 +160,19 @@ class FileControl:
     def get(self) -> str:
         return self.file.get().strip()
 
+    def recent_action(self, path: str) -> None:
+        if args.recent_file_add:
+            self.add_file(path)
+        else:
+            self.set(path)
+
     def show_context(self, event: Any = None, only_items: bool = False) -> None:
         from .widgets import widgets
 
         widgets.show_menu_items(
             "file",
             "files",
-            lambda m: self.add_file(m),
+            lambda p: self.recent_action(p),
             event,
             only_items=only_items,
             alt_cmd=lambda m: self.forget(m, event),

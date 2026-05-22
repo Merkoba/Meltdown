@@ -146,7 +146,6 @@ class Args:
         self.ordered_spacing = "auto"
         self.unordered_spacing = "auto"
         self.start_tasks = True
-
         self.markdown = "both"
         self.markdown_snippets = "ai"
         self.markdown_ordered = "ai"
@@ -166,7 +165,6 @@ class Args:
         self.markdown_clean = "none"
         self.markdown_think = "ai"
         self.markdown_roles = "ai"
-
         self.bold_effects = "bold"
         self.italic_effects = "italic_color"
         self.highlight_effects = "color"
@@ -180,14 +178,12 @@ class Args:
         self.header_1_effects = "bold"
         self.header_2_effects = "bold"
         self.header_3_effects = "bold"
-
         self.errors = False
         self.log_errors = True
         self.program_text = ""
         self.program_json = ""
         self.program_markdown = ""
         self.program = ""
-
         self.gestures = True
         self.gestures_threshold = 33
         self.gestures_left = ""
@@ -364,6 +360,7 @@ class Args:
         self.confirm_run_python = True
         self.snippets_max_lines = 18
         self.snippets_wheel = False
+        self.recent_file_add = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -471,6 +468,7 @@ class Args:
             ("no_snippet_button_python", "snippet_button_python"),
             ("no_confirm_run_shell", "confirm_run_shell"),
             ("no_confirm_run_python", "confirm_run_python"),
+            ("no_recent_file_add", "recent_file_add"),
         ]
 
         for r_item in other_name:

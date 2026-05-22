@@ -3301,3 +3301,11 @@ Enable scrollwheel on snippets.
 Default: False
 
 Type: int
+
+---
+
+### no-recent-file-add
+
+Don't add to the file field when using Recent, replace it entirely instead
+
+Action: store_false

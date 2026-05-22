@@ -2161,5 +2161,11 @@ class ArgSpec:
             info="Enable scrollwheel on snippets.",
         )
 
+        self.add_argument(
+            "no_recent_file_add",
+            action="store_false",
+            info="Don't add to the file field when using Recent, replace it entirely instead",
+        )
+
 
 argspec = ArgSpec()
