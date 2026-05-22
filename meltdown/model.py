@@ -1486,7 +1486,8 @@ class Model:
             img_obj = response.data[0]
             b64_json = getattr(img_obj, "b64_json", None)
 
-            if b64_json:
+            if not b64_json:
+                display.print("Error: No image data received.")
                 return
 
             img_path = self.save_image(b64_json)
