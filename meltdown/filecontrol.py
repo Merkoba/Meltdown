@@ -30,13 +30,11 @@ class FileControl:
         from .widgets import widgets
 
         frame_data = widgets.frame_data_file
-        self.file_label = widgetutils.make_label(frame_data, "File")
         self.file = widgetutils.make_entry(frame_data)
         self.file.set_name("file")
         frame_data.expand()
         widgets.file = self.file
         self.file.bind_mousewheel()
-        ToolTip(self.file_label, tips["file"])
         ToolTip(self.file, tips["file"])
 
         self.clear_button = widgetutils.make_button(frame_data, "X", self.clear)
