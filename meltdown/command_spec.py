@@ -1044,6 +1044,12 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "copythoughts",
+            "Copy the last thoughts",
+            lambda a=None: Output.copy_item("thoughts", last=True),
+        )
+
+        self.add_cmd(
             "args",
             "Show the arguments used",
             lambda a=None: args.show_used_args(),

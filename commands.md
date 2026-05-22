@@ -1006,6 +1006,12 @@ Copy the last AI text
 
 ---
 
+### copythoughts
+
+Copy the last thoughts
+
+---
+
 ### args
 
 Show the arguments used
