@@ -886,7 +886,7 @@ class Model:
 
     def do_stream(self, prompt: PromptArg, tab_id: str) -> None:
         if args.debug:
-            litellm._turn_on_debug()
+            litellm._turn_on_debug()  # type: ignore
 
         prepared = self.prepare_stream(prompt, tab_id)
 
@@ -1469,7 +1469,6 @@ class Model:
             display.prompt("ai", text=args.generating_text, tab_id=tab_id)
             time_start = utils.now()
             self.lock.acquire()
-            gen_kwargs = {}
 
             response = image_generation(
                 n=1,
@@ -1477,7 +1476,6 @@ class Model:
                 size=args.image_size,
                 model=args.image_model,
                 quality=args.image_quality,
-                **gen_kwargs,
             )
 
             if not response or not response.data or not response.data[0]:
@@ -2362,15 +2360,12 @@ class Model:
 
     def tool_generate_image(self, prompt: str) -> str:
         try:
-            gen_kwargs = {}
-
             response = litellm.image_generation(
                 n=1,
                 prompt=prompt[: args.image_prompt_max].strip(),
                 size=args.image_size,
                 model=args.image_model,
                 quality=args.image_quality,
-                **gen_kwargs,
             )
 
             if not response or not response.data or not response.data[0]:
