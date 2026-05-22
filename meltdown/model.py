@@ -1255,7 +1255,10 @@ class Model:
         return "".join(tokens), first_token_time
 
     def process_instant(
-        self, output: ModelResponse | Any | CustomStreamWrapper, tab_id: str
+        self,
+        output: ModelResponse | Any | CustomStreamWrapper,
+        tab_id: str,
+        stop_event: threading.Event,
     ) -> tuple[str, float]:
         try:
             choices = getattr(output, "choices", None)
@@ -1457,7 +1460,6 @@ class Model:
             return
 
         def wrapper(prompt: str, tab_id: str) -> None:
-            self.stop_stream_thread.clear()
             self.streaming = True
             app.do_checks()
             self.do_generate_image(prompt, tab_id)
