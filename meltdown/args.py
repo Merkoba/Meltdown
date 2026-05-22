@@ -368,6 +368,7 @@ but never produce a dump."""
         self.confirm_run_python = True
         self.snippets_max_lines = 18
         self.snippets_wheel = False
+        self.browse_file_add = True
         self.recent_file_add = True
         self.drop_file_add = True
         self.drag_and_drop = True
@@ -483,6 +484,7 @@ but never produce a dump."""
             ("no_recent_file_add", "recent_file_add"),
             ("no_drop_file_add", "drop_file_add"),
             ("no_drag_and_drop", "drag_and_drop"),
+            ("no_browse_file_add", "browse_file_add"),
         ]
 
         for r_item in other_name:

@@ -63,17 +63,11 @@ class FileControl:
 
         ToolTip(self.open_file_button, tips["open_file_button"])
 
-        self.pick_file_button = widgetutils.make_button(
-            frame_data, "Pick", lambda: self.pick_file()
+        self.browse_file_button = widgetutils.make_button(
+            frame_data, "Browse", lambda: self.browse()
         )
 
-        ToolTip(self.pick_file_button, tips["pick_file_button"])
-
-        self.add_file_button = widgetutils.make_button(
-            frame_data, "Add", lambda: self.pick_file("add")
-        )
-
-        ToolTip(self.add_file_button, tips["add_file_button"])
+        ToolTip(self.browse_file_button, tips["browse_file_button"])
 
         if args.drag_and_drop:
             self.file.drop_target_register(DND_FILES)  # type: ignore
@@ -304,6 +298,12 @@ class FileControl:
             self.set(joint)
 
         return "break"
+
+    def browse(self) -> None:
+        if args.browse_file_add:
+            self.pick_file("add")
+        else:
+            self.pick_file()
 
 
 filecontrol = FileControl()

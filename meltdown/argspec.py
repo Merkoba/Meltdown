@@ -2183,7 +2183,7 @@ class ArgSpec:
         self.add_argument(
             "snippets_wheel",
             type=int,
-            info="Enable scrollwheel on snippets.",
+            info="Enable scrollwheel on snippets",
         )
 
         self.add_argument(
@@ -2208,6 +2208,12 @@ class ArgSpec:
             "locket_prompt",
             type=str,
             info="The instruction prompt for the locekts",
+        )
+
+        self.add_argument(
+            "no_browse_file_add",
+            action="store_false",
+            info="Replace the file field when picking a file instead of adding it",
         )
 
 
