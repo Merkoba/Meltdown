@@ -410,6 +410,7 @@ class Output(tk.Text):
             "header_1",
             "header_2",
             "header_3",
+            "tab",
         )
 
         parent.grid_rowconfigure(0, weight=1)
@@ -1253,6 +1254,7 @@ class Output(tk.Text):
         self.add_effects("header_2", app.theme.get_header_size(2))
         self.add_effects("header_3", app.theme.get_header_size(3))
         self.add_effects("highlight_2")
+        self.add_effects("tab")
 
         self.tag_configure("separator", font=app.theme.get_separator_font())
 

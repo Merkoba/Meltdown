@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import re
 from typing import Any
 
 # Libraries
@@ -280,11 +281,27 @@ class FileControl:
     def hide_frame(self) -> None:
         app.hide_frame("file")
 
+    def parse_drop_files(self, data: Any) -> list[str]:
+        if isinstance(data, list):
+            return [str(f) for f in data]
+
+        # Match either {path with spaces} or path_without_spaces
+        matches = re.findall(r'\{([^}]*)\}|(\S+)', str(data))
+        return [m[0] or m[1] for m in matches if m[0] or m[1]]
+
     def on_drop(self, event: Any) -> str:
+        paths = self.parse_drop_files(event.data)
+
+        if not paths:
+            return "break"
+
+        print(paths)
+
         if args.drop_file_add:
-            self.add_file(event.data)
+            for path in paths:
+                self.add_file(path)
         else:
-            self.set(event.data)
+            self.set(";".join(paths))
 
         return "break"
 

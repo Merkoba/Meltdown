@@ -166,6 +166,7 @@ class Args:
         self.markdown_clean = "none"
         self.markdown_think = "ai"
         self.markdown_roles = "ai"
+        self.tab_effects = "color"
         self.bold_effects = "bold"
         self.italic_effects = "italic_color"
         self.highlight_effects = "color"
@@ -643,6 +644,7 @@ class Args:
             "use_both",
             "taps_command",
             "theme",
+            "tab_effects",
             "bold_effects",
             "italic_effects",
             "highlight_effects",

@@ -139,6 +139,9 @@ class Markdown:
         # Highlight with one double-quote
         Markdown.pattern_quote = char_regex_1('"')
 
+        # Tag for tab id
+        Markdown.pattern_tab = char_regex_1(m_tab)
+
         # Code snippets / fences
         # Capture stuff that could repeat BUT that has the slim
         # possibility of catastrophically backtracking in case
@@ -202,9 +205,6 @@ class Markdown:
         Markdown.pattern_link = (
             r"(?:^|\s)(?P<all>\[(?P<content>[^\]]+)\]\((?P<url>[^\)]+)\))(?:$|\s)"
         )
-
-        # Tag for tab id
-        Markdown.pattern_tab = char_regex_1("*", 2)
 
     @staticmethod
     def escape_chars(chars: list[str], separator: str = "") -> str:

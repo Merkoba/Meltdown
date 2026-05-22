@@ -1590,6 +1590,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "tab_effects",
+            type=str,
+            info=f"Effects to apply to tab text. {self.effects_info}",
+        )
+
+        self.add_argument(
             "bold_effects",
             type=str,
             info=f"Effects to apply to bold text. {self.effects_info}",
