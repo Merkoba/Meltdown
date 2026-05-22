@@ -80,6 +80,7 @@ The interface strives to be utilitarian, allowing text to be viewed and used in 
 1. [Fragments](#fragments)
 1. [Drop](#drop)
 1. [Python](stuff/python.md)
+1. [DragDrop](stuff/dragdrop.md)
 
 ### Docs
 
@@ -1312,3 +1313,11 @@ There's custom code to enable dropping files into the window.
 For instance to drop files into the file field.
 
 This is achieved without 3rd party libraries.
+
+## Drag and Drop <a name="dragdrop"></a>
+
+There's support for drag and drop by using `tkinterdnd2`.
+
+Text can be dropped in the input, and files can dropped in the files input.
+
+If this is problematic it can be disabled with `--no-drag-and-drop`.

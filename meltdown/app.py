@@ -17,6 +17,7 @@ from typing import Any
 # Libraries
 import psutil  # type: ignore
 from rich.console import Console
+from tkinterdnd2 import TkinterDnD  # type: ignore
 
 # Modules
 from .theme import Theme
@@ -610,7 +611,11 @@ class App:
         from .paths import paths
 
         self.build_intro()
-        self.root = tk.Tk(className=self.manifest["program"])
+
+        if args.drag_and_drop:
+            self.root = TkinterDnD.Tk(className=self.manifest["program"])
+        else:
+            self.root = tk.Tk(className=self.manifest["program"])
 
         if not args.quiet:
             m_title = self.manifest["title"]

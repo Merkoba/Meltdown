@@ -190,7 +190,6 @@ class Args:
         self.gestures_right = ""
         self.gestures_up = ""
         self.gestures_down = ""
-
         self.increment_logs = True
         self.confirm_close = True
         self.confirm_clear = True
@@ -361,6 +360,8 @@ class Args:
         self.snippets_max_lines = 18
         self.snippets_wheel = False
         self.recent_file_add = True
+        self.drop_file_add = True
+        self.drag_and_drop = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -469,6 +470,8 @@ class Args:
             ("no_confirm_run_shell", "confirm_run_shell"),
             ("no_confirm_run_python", "confirm_run_python"),
             ("no_recent_file_add", "recent_file_add"),
+            ("no_drop_file_add", "drop_file_add"),
+            ("no_drag_and_drop", "drag_and_drop"),
         ]
 
         for r_item in other_name:

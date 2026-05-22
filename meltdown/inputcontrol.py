@@ -3,6 +3,9 @@ from __future__ import annotations
 # Standard
 from typing import Any
 
+# Libraries
+from tkinterdnd2 import DND_TEXT  # type: ignore
+
 # Modules
 from .app import app
 from .tooltips import ToolTip
@@ -39,6 +42,12 @@ class InputControl:
         widgets.input = self.input
         widgets.input_frame = frame_data.frame
         ToolTip(self.input, tips["input"])
+
+        if args.drag_and_drop:
+            self.input.drop_target_register(DND_TEXT)
+            self.input.dnd_bind("<<DropEnter>>", lambda e: "break")
+            self.input.dnd_bind("<<DropLeave>>", lambda e: "break")
+            self.input.dnd_bind("<<Drop>>", self.on_text_dropped)
 
         clear_button = widgetutils.make_button(frame_data, "x", lambda: self.clear())
         ToolTip(clear_button, tips["clear_input_button"])
@@ -198,7 +207,7 @@ class InputControl:
         if not text:
             text = self.input.get()
 
-        text = text.strip()
+        text = .strip()
 
         if not tab_id:
             tab_id = display.current_tab
@@ -487,5 +496,9 @@ class InputControl:
 
         self.set(new_text)
 
+    def on_text_dropped(self, event: Any) -> None:
+        self.set(event.data)
 
-inputcontrol = InputControl()
+
+inputcontrol = ()
+textInputControl

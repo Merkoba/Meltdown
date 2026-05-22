@@ -2167,5 +2167,17 @@ class ArgSpec:
             info="Don't add to the file field when using Recent, replace it entirely instead",
         )
 
+        self.add_argument(
+            "no_drop_file_add",
+            action="store_false",
+            info="Don't add to the file field when dropping a file, replace it entirely instead",
+        )
+
+        self.add_argument(
+            "no_drag_and_drop",
+            action="store_false",
+            info="Disable drag and drop and the need for tkinterdnd2",
+        )
+
 
 argspec = ArgSpec()
