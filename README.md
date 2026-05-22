@@ -1297,6 +1297,8 @@ In this case there are 2 fragments defined, code and news.
 
 Then if I do a prompt like: `[[code]] write a function`
 
-It will inject the lines under `[[code]]`.
+It will inject the lines under `[[code]]` to the system prompt.
 
 This is a way to be flexible while using the same system prompt.
+
+Multiple [[fragments]] can be used.

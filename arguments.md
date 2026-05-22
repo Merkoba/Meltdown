@@ -1734,7 +1734,7 @@ Type: int
 
 Maximum length of the text of list items
 
-Default: 1000
+Default: 5000
 
 Type: int
 
@@ -2786,6 +2786,16 @@ Type: str
 
 ---
 
+### image-quality
+
+The image quality. i.e low, medium, high, or auto
+
+Default: "auto"
+
+Type: str
+
+---
+
 ### image-prompt-max
 
 Maximum text length for the image prompt
@@ -2800,7 +2810,7 @@ Type: int
 
 The model used for image generation
 
-Default: "dall-e-3"
+Default: "gpt-image-2"
 
 Type: str
 
