@@ -2176,7 +2176,7 @@ class Model:
                 len(tool_calls) == 1
                 and tool_calls[0]["function"]["name"] == "generate_image"
             ):
-                return tool_messages[0]["content"]
+                return str(tool_messages[0]["content"])
 
             tabconvo = display.get_tab_convo(tab_id)
 
@@ -2304,7 +2304,7 @@ class Model:
             del gen_config["top_p"]
 
         gen_config["tool_choice"] = "auto"
-        tools = []
+        tools: list[Any] = []
 
         if config.search_tool == "yes":
             tools.append(*self.search_tool_def)
@@ -2392,9 +2392,9 @@ class Model:
             img_path = paths.images / f"gen_{int(time.time() * 1000)}.png"
             utils.msg(f"Image: {img_path}")
             img_path.write_bytes(base64.b64decode(b64_json))
-            return img_path
+            return str(img_path)
         except:
-            pass
+            return ""
 
 
 model = Model()
