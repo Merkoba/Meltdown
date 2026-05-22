@@ -61,6 +61,7 @@ class Markdown:
     pattern_separator: str
     pattern_list_ordered: str
     pattern_list_unordered: str
+    pattern_tab: str
 
     @staticmethod
     def build_patterns() -> None:
@@ -114,6 +115,12 @@ class Markdown:
             t2 = get_t2(c, n)
             return rf"(?P<all>{u}(?P<content>{t2}+){u})"
 
+        m_resp = utils.escape_regex(Output.marker_response)
+        opt_m_resp = rf"(?:{m_resp})?" if m_resp else ""
+
+        m_tab = utils.escape_regex(Output.marker_tab)
+        opt_m_tab = rf"(?:{m_tab})?" if m_tab else ""
+
         # Italic with one asterisk
         Markdown.pattern_italic_aster = char_regex_1("*")
 
@@ -143,10 +150,7 @@ class Markdown:
         # (when immediately followed by the closing fence). Restrict only backticks
         # and newlines here to avoid breaking fence detection.
         # Allow optional leading whitespace before closing backticks to support indented fences.
-        m_resp = utils.escape_regex(getattr(Output, "marker_response", ""))
-        opt_m = rf"(?:{m_resp})?" if m_resp else ""
-
-        Markdown.pattern_snippets = rf"^{opt_m}\s*{tick}{{3}}([^`\n]*)(?:\n|{tick}{{3}})(?=((?:(?![ \t]*{tick}{{3}})[^{tick}\n]+|\n|(?!^{opt_m}\s*{tick}{{3}}){tick}{{1,2}}|(?!{tick}{{3}}[^{tick}]){tick}{{3}})*))\2\s*(?:{tick}{{3}}|$)\s*$"
+        Markdown.pattern_snippets = rf"^{opt_m_resp}\s*{tick}{{3}}([^`\n]*)(?:\n|{tick}{{3}})(?=((?:(?![ \t]*{tick}{{3}})[^{tick}\n]+|\n|(?!^{opt_m_resp}\s*{tick}{{3}}){tick}{{1,2}}|(?!{tick}{{3}}[^{tick}]){tick}{{3}})*))\2\s*(?:{tick}{{3}}|$)\s*$"
 
         # Uselink with the special chars
         Markdown.pattern_uselink = char_regex_1(uselink)
@@ -198,6 +202,9 @@ class Markdown:
         Markdown.pattern_link = (
             r"(?:^|\s)(?P<all>\[(?P<content>[^\]]+)\]\((?P<url>[^\)]+)\))(?:$|\s)"
         )
+
+        # Tag for tab id
+        Markdown.pattern_tab = char_regex_1("*", 2)
 
     @staticmethod
     def escape_chars(chars: list[str], separator: str = "") -> str:
@@ -354,6 +361,11 @@ class Markdown:
             self.do_format(
                 start_ln, end_ln, who, Markdown.pattern_italic_under, "italic"
             )
+
+        # Tab - Text between marker_tab
+
+        if self.enabled(who, "tab"):
+            self.do_format(start_ln, end_ln, who, Markdown.pattern_tab, "tab")
 
         # ---
 
@@ -525,7 +537,7 @@ class Markdown:
         # We need to track complete fence blocks to properly detect nesting
         fence_ranges = []
 
-        m_resp_raw = getattr(Output, "marker_response", "")
+        m_resp_raw = Output.marker_response
         m_resp_esc = re.escape(m_resp_raw) if m_resp_raw else ""
         opt_m = rf"(?:{m_resp_esc})?" if m_resp_esc else ""
 
@@ -825,7 +837,7 @@ class Markdown:
     def format_separators(self, start_ln: int, end_ln: int, who: str) -> None:
         matches = []
         lines = self.get_lines(start_ln, end_ln, who)
-        m_resp = getattr(Output, "marker_response", "")
+        m_resp = Output.marker_response
 
         for i, line in enumerate(lines):
             is_resp = False

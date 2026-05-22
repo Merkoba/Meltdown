@@ -24,6 +24,7 @@ class Output(tk.Text):
     marker_separator = "\u200d\u200d\u200d"
     marker_thinking = "\u200d\u200c\u200b"
     marker_response = "\u200b\u200c\u200d"
+    marker_tab = "\u200c\u200d\u200b"
     marker_space = " "
     clicked_who = ""
     words = ""

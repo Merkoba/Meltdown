@@ -1417,6 +1417,13 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "markdown_tab",
+            type=str,
+            choices=self.markdown_choices,
+            info="Markdown mode for text between tab markers",
+        )
+
+        self.add_argument(
             "markdown_highlight",
             type=str,
             choices=self.markdown_choices,

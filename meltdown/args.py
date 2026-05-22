@@ -154,6 +154,7 @@ class Args:
         self.markdown_italic_underscore = "ai"
         self.markdown_bold_asterisk = "ai"
         self.markdown_bold_underscore = "ai"
+        self.markdown_tab = "ai"
         self.markdown_highlight = "both"
         self.markdown_quote = "both"
         self.markdown_url = "both"
@@ -604,6 +605,7 @@ class Args:
             "markdown_italic_underscore",
             "markdown_bold_asterisk",
             "markdown_bold_underscore",
+            "markdown_tab",
             "markdown_highlight",
             "markdown_quote",
             "markdown_url",

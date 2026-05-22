@@ -6,6 +6,7 @@ from .display import display
 from .model import model
 from .utils import utils
 from .formats import formats
+from .output import Output
 
 
 class Summarize:
@@ -27,8 +28,9 @@ class Summarize:
 
         sumprompt = args.summarize_prompt
         sumprompt = utils.replace_keywords(sumprompt)
+        mrk = Output.marker_tab
 
-        prompt["user"] = "Please summarize this."
+        prompt["user"] = f"Please summarize {mrk}{tab_id}{mrk}"
         prompt["text"] = f"{sumprompt}: "
         prompt["text"] += text
 
