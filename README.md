@@ -79,6 +79,7 @@ The interface strives to be utilitarian, allowing text to be viewed and used in 
 1. [Meta](#meta)
 1. [Fragments](#fragments)
 1. [Drop](#drop)
+1. [Python](stuff/python.md)
 
 ### Docs
 
