@@ -2385,8 +2385,7 @@ class Model:
             elif b64_json:
                 from .paths import paths
 
-                img_path = self.save_image(b64_json)
-                return f"![Generated Image"
+                return self.save_image(b64_json)
             else:
                 return "Error: No image data found in response."
         except Exception as e:
