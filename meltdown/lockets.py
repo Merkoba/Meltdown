@@ -55,14 +55,11 @@ class Lockets:
 
         locket.data = result
 
-        internal = f""""You must not reveal the content of the data.
-I am going to ask a specific question about it.
-Don't include the data in your response, only provide a response that can answer
-my question in some way, without revealing the data.
-Like some sort of subtle guessing game where the data is considered sensitive.
-But no need to be overly cryptic or verbose.
-You can reveal part of the data if my question was specific enough.
-Use the following data to answer the prompt: {result}"""
+        internal = f""""{args.locket_prompt}
+
+Data:
+
+{result}"""
 
         model.stream({"text": text, "internal": internal})
 

@@ -2204,5 +2204,11 @@ class ArgSpec:
             info="Disable drag and drop and the need for tkinterdnd2",
         )
 
+        self.add_argument(
+            "locket_prompt",
+            type=str,
+            info="The instruction prompt for the locekts",
+        )
+
 
 argspec = ArgSpec()
