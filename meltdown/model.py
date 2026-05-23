@@ -818,6 +818,10 @@ class Model:
 
         for tbf in tab_files:
             ref_tab_id = tbf.split(":", 1)[1].strip()
+
+            if not ref_tab_id:
+                continue
+
             ref_tabconvo = display.get_tab_convo(ref_tab_id)
 
             if ref_tabconvo and ref_tabconvo.convo:
@@ -826,9 +830,6 @@ class Model:
                 for rfi in tb_items:
                     messages.append({"role": "user", "content": rfi.user})
                     messages.append({"role": "assistant", "content": rfi.ai})
-            else:
-                display.print(f"Error: Could not load tab {ref_tab_id}")
-                return None
 
         for tf in text_files:
             file_text = self.read_file(tf)
@@ -2315,15 +2316,18 @@ class Model:
         tools: list[Any] = []
 
         if config.search_tool == "yes":
-            tools.append(*self.search_tool_def)
+            tools.extend(self.search_tool_def)
 
         if config.image_tool == "yes":
-            tools.append(*self.image_tool_def)
+            tools.extend(self.image_tool_def)
 
         if config.memory_tool == "yes":
-            tools.append(*self.memory_tool_def)
+            tools.append(self.memory_tool_def)
 
-        gen_config["tools"] = tools
+        if tools:
+            gen_config["tools"] = tools
+        else:
+            del gen_config["tool_choice"]
 
         if self.is_remote_model():
             gen_config["model"] = f"{self.loaded_provider}/{model}"
