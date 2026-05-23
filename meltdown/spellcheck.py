@@ -1,0 +1,71 @@
+# Standard
+import re
+import tkinter as tk
+from typing import Any
+
+# Libraries
+from spellchecker import SpellChecker
+
+# Modules
+from .app import app
+from .config import config
+from .menus import Menu
+
+
+class Spellcheck:
+    def __init__(self) -> None:
+        self.spell = SpellChecker()
+
+    def show_menu(self, widget: Any, event: Any, index: str) -> None:
+        range_start_item = widget.tag_prevrange("misspelled", f"{index}+1c")
+
+        if not range_start_item:
+            return
+
+        range_start = range_start_item[0]
+        range_end_item = widget.tag_nextrange("misspelled", range_start)
+
+        if not range_end_item:
+            return
+
+        range_end = range_end_item[1]
+        word = widget.get(range_start, range_end)
+        suggestions = self.spell.candidates(word)
+        menu = Menu()
+
+        if suggestions:
+            for suggestion in list(suggestions)[:5]:
+                menu.add(
+                    suggestion,
+                    command=lambda e, start=range_start, end=range_end, s=suggestion: (
+                        widget.replace_word(start, end, s)
+                    ),
+                )
+        else:
+            menu.add("No suggestions", disabled=True)
+
+        menu.show(event)
+
+    def check(self, widget: Any) -> None:
+        widget.tag_remove("misspelled", "1.0", tk.END)
+
+        widget.tag_configure(
+            "misspelled", underline=True, foreground=app.theme.spellcheck_error
+        )
+
+        lines = int(widget.index(tk.END).split(".")[0])
+
+        for line_num in range(1, lines):
+            line_text = widget.get(f"{line_num}.0", f"{line_num}.end")
+
+            for match in re.finditer(r"\b[A-Za-z]+(?:'[A-Za-z]+)?\b", line_text):
+                word = match.group()
+
+                if word and len(word) >= config.spellcheck_min_length:
+                    if not self.spell.known([word]):
+                        start_idx = f"{line_num}.{match.start()}"
+                        end_idx = f"{line_num}.{match.end()}"
+                        widget.tag_add("misspelled", start_idx, end_idx)
+
+
+spellcheck = Spellcheck()
