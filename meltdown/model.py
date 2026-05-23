@@ -904,6 +904,15 @@ class Model:
         if not tabconvo:
             return
 
+        files = prompt.get("files", [])
+
+        if files:
+            for f in files:
+                filesctrl.add_file(f)
+
+            if args.clear_files_on_submit:
+                filecontrol.clear()
+
         now = utils.now()
         self.stream_date = now
         messages, convo_item = prepared

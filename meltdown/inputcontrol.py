@@ -402,14 +402,6 @@ class InputControl:
             prompt = {"text": text, "files": files, "no_history": no_history}
             filesctrl.add_system(config.system)
             filesctrl.add_model(config.model)
-
-            if files:
-                for f in files:
-                    filesctrl.add_file(f)
-
-                if args.clear_files_on_submit:
-                    filecontrol.clear()
-
             widgets.show_model()
             model.stream(prompt, tab.tab_id)
         elif scroll:

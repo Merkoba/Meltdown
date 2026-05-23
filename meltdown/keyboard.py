@@ -313,8 +313,6 @@ class Keyboard:
         def on_shift_enter() -> None:
             if widgets.find_focused():
                 findmanager.find_next(reverse=True)
-            else:
-                inputcontrol.write(add_line=True)
 
         def on_ctrl_enter() -> None:
             inputcontrol.submit(no_history=True)

@@ -2152,7 +2152,7 @@ class ArgSpec:
 
         self.add_argument(
             "no_clear_files_on_submit",
-            action="store_true",
+            action="store_false",
             info="Don't clear the files when submitting a prompt",
         )
 
