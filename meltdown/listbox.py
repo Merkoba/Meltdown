@@ -156,19 +156,23 @@ class ListBox(tk.Frame):
             w.bind("<MouseWheel>", self.on_mousewheel)
 
         self.items.append(item_frame)
+        self.after(10, lambda: self.canvas.yview_moveto(1.0))
 
     def remove_item(self, item_frame: tk.Frame) -> None:
         if item_frame in self.items:
             self.items.remove(item_frame)
+
         item_frame.destroy()
 
     def get_item_frame(self, widget: tk.Widget) -> tk.Widget:
         while widget and widget.master != self.inner_frame:
             widget = widget.master
+
         return widget
 
     def on_drag_start(self, event: tk.Event) -> None:
         self._drag_item = self.get_item_frame(event.widget)
+
         if self._drag_item:
             self._drag_item.lift()
 
