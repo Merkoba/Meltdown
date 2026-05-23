@@ -26,18 +26,24 @@ class ListBox(tk.Frame):
             self,
             borderwidth=0,
             highlightthickness=0,
-            background=app.theme.dialog_background
+            background=app.theme.dialog_background,
         )
 
-        self.scrollbar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
+        self.scrollbar = ttk.Scrollbar(
+            self, orient="vertical", command=self.canvas.yview
+        )
+
         self.inner_frame = tk.Frame(self.canvas, background=app.theme.dialog_background)
 
         self.inner_frame.bind(
             "<Configure>",
-            lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all"))
+            lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")),
         )
 
-        self.canvas_window = self.canvas.create_window((0, 0), window=self.inner_frame, anchor="nw")
+        self.canvas_window = self.canvas.create_window(
+            (0, 0), window=self.inner_frame, anchor="nw"
+        )
+
         self.canvas.configure(yscrollcommand=self.scrollbar.set)
         self.canvas.bind("<Configure>", self.on_canvas_configure)
         self.canvas.pack(side="left", fill="both", expand=True)
@@ -70,12 +76,14 @@ class ListBox(tk.Frame):
         kb = size_bytes / 1024.0
         mb = kb / 1024.0
         gb = mb / 1024.0
+
         if gb >= 1.0:
             return f"{gb:.2f} GB"
-        elif mb >= 1.0:
+
+        if mb >= 1.0:
             return f"{mb:.2f} MB"
-        else:
-            return f"{kb:.2f} KB"
+
+        return f"{kb:.2f} KB"
 
     def add_file(self, file_path: str) -> None:
         files = self.get_files()
@@ -118,7 +126,7 @@ class ListBox(tk.Frame):
             background=bg_color,
             foreground=fg_color,
             anchor="w",
-            font=app.theme.font()
+            font=app.theme.font(),
         )
 
         lbl.pack(side="left", fill="x", expand=True)
@@ -129,7 +137,7 @@ class ListBox(tk.Frame):
             background=bg_color,
             foreground=fg_color,
             cursor="hand2",
-            font=app.theme.font()
+            font=app.theme.font(),
         )
 
         btn_rm.pack(side="right", padx=5)
@@ -188,7 +196,7 @@ class ListBox(tk.Frame):
         self.items = [w for w in self.inner_frame.winfo_children() if w in self.items]
 
     def get_files(self) -> list[str]:
-        return [getattr(item, 'file_path', '') for item in self.items]
+        return [getattr(item, "file_path", "") for item in self.items]
 
     def clear(self) -> None:
         for item in list(self.items):

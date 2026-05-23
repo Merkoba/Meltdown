@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 # Standard
-import re
 from typing import Any
 import tkinter as tk
 
@@ -99,6 +98,7 @@ class FileControl:
         listbox = Dialog.current_listbox
 
         if listbox:
+
             def bind_rc(w: tk.Widget) -> None:
                 w.bind("<Button-3>", lambda e: on_right_click(e, listbox))
 
