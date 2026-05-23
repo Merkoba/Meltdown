@@ -124,8 +124,41 @@ class InputBox(tk.Text):
         self.mark_set(tk.INSERT, tk.END)
         self.see(tk.END)
 
-    def insert_text(self, text: str, *args: Any, **kwargs: Any) -> None:
-        self.insert(tk.INSERT, text)
+    def insert_text(
+        self,
+        text: str,
+        check_placeholder: bool = True,
+        index: int = -1,
+        add_space: bool = False,
+    ) -> None:
+        if index < 0:
+            insert_index = self.index(tk.INSERT)
+        else:
+            insert_line = self.index(tk.INSERT).split(".")[0]
+            insert_index = f"{insert_line}.{index}"
+
+        end_index = self.index("end-1c")
+        at_end = self.compare(insert_index, "==", end_index)
+
+        if at_end:
+            if add_space and text:
+                if text[-1] != " ":
+                    text += " "
+
+        self.insert(insert_index, text)
+        self.changes.on_change()
+
+        if at_end:
+            self.focus_end()
+
+        if check_placeholder:
+            self.check_placeholder()
+
+    def delete_text(self, start: int, chars: int) -> None:
+        insert_line = self.index(tk.INSERT).split(".")[0]
+        start_index = f"{insert_line}.{start}"
+        end_index = f"{start_index}+{chars}c"
+        self.delete(start_index, end_index)
         self.changes.on_change()
 
     def bind_mousewheel(self) -> None:

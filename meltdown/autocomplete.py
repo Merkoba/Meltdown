@@ -45,7 +45,12 @@ class AutoComplete:
         text = self.widget.get_text()
 
         if "\n" in text:
-            text = text.split("\n")[-1]
+            try:
+                line_idx = int(str(self.widget.index(tk.INSERT)).split(".")[0]) - 1
+                lines = text.split("\n")
+                text = lines[line_idx] if line_idx < len(lines) else lines[-1]
+            except Exception:
+                text = text.split("\n")[-1]
 
         if not self.matches:
             self.get_matches(text)
@@ -54,7 +59,7 @@ class AutoComplete:
             if not self.widget:
                 return
 
-            if not isinstance(self.widget, EntryBox):
+            if not isinstance(self.widget, (EntryBox, InputBox)):
                 return
 
             if self.index >= len(self.matches):

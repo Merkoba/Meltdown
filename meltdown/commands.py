@@ -154,13 +154,17 @@ class Commands:
             display.print(f"Alias not found: {name}")
 
     def is_command(self, text: str) -> bool:
-        if len(text) < 2:
+        if not text:
             return False
 
         if "\n" in text:
             return False
 
         with_prefix = text.startswith(args.command_prefix)
+
+        if len(text) == 1:
+            return with_prefix
+
         second_char = text[1:2]
         return with_prefix and second_char.isalpha()
 

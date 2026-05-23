@@ -12,6 +12,7 @@ from .app import app
 from .args import args
 from .config import config
 from .modelcontrol import modelcontrol
+from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol
 from .display import display
 from .model import model
@@ -217,16 +218,16 @@ class Keyboard:
             items = self.commands[key]
 
             for item in items:
-                if not item.widget:
-                    if self.action(item):
-                        if item.return_break:
-                            return "break"
-
-                        return ""
-
-            for item in items:
                 if item.widget:
                     if item.widget == event.widget:
+                        if self.action(item):
+                            if item.return_break:
+                                return "break"
+
+                            return ""
+
+            for item in items:
+                if not item.widget:
                         if self.action(item):
                             if item.return_break:
                                 return "break"
@@ -241,6 +242,10 @@ class Keyboard:
                 return run_command(event, key)
 
             app.root.bind(key, lambda e: action(e))
+
+            for item in self.commands[key]:
+                if item.widget:
+                    item.widget.bind(key, lambda e: action(e))
 
         for key in self.commands:
             add_cmd(key)
