@@ -486,10 +486,9 @@ class InputControl:
             menu.show(event)
 
         def action(ans: dict[str, Any]) -> None:
-            self.submit(text=ans["text"], scroll=False, no_history=ans["alt"])
-
-        def apply(ans: dict[str, Any]) -> None:
-            self.set(ans["textbox"])
+            oktext = ans["text"]
+            oktext = utils.remove_multiple_lines(oktext)
+            self.set(oktext)
 
         if not text:
             text = self.input.get().strip()
@@ -497,8 +496,6 @@ class InputControl:
         if text and add_line:
             text += "\n"
 
-        cmds = Commands()
-        cmds.add("Apply", apply)
         self.clear()
 
         Dialog.show_textbox(
@@ -508,8 +505,6 @@ class InputControl:
             on_right_click=on_right_click,
             value=text,
             start_maximized=maxed,
-            ok_label="Submit",
-            commands=cmds,
         )
 
     def input_command(self, text: str | None = None, maxed: bool = False) -> None:
