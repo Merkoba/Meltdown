@@ -14,7 +14,7 @@ from .paths import paths
 from .args import args
 from .dialogs import Dialog, Commands
 from .utils import utils
-from .files import files
+from .files import files as filesctrl
 from .close import close
 from .tests import tests
 from .memory import memory
@@ -28,7 +28,7 @@ class Item:
             model=data.get("model", ""),
             user=data.get("user", ""),
             ai=data.get("ai", ""),
-            file=data.get("file", ""),
+            files=data.get("files", []),
             date=data.get("date", None),
             duration=data.get("duration", None),
             seed=data.get("seed", None),
@@ -45,7 +45,7 @@ class Item:
         model: str,
         user: str,
         ai: str,
-        file: str,
+        files: list[str],
         date: float | None,
         duration: float | None,
         seed: int | None,
@@ -60,7 +60,7 @@ class Item:
         self.duration = duration
         self.user = user
         self.ai = ai
-        self.file = file
+        self.files = files
         self.model = model
         self.seed = seed
         self.history = history
@@ -76,7 +76,7 @@ class Item:
             "duration": self.duration,
             "user": self.user,
             "ai": self.ai,
-            "file": self.file,
+            "files": self.files,
             "model": self.model,
             "seed": self.seed,
             "history": self.history,
@@ -157,7 +157,7 @@ class Conversation:
                 item.user,
                 tab_id=tab.tab_id,
                 to_bottom=False,
-                file=item.file,
+                files=item.files,
             )
 
             if replay:
@@ -247,7 +247,7 @@ class Session:
         if not paths.session.exists():
             paths.session.parent.mkdir(parents=True, exist_ok=True)
 
-        files.write(paths.session, self.to_json())
+        filesctrl.write(paths.session, self.to_json())
 
     def load_arg(self) -> None:
         try:
@@ -299,7 +299,7 @@ class Session:
         close.close_all(force=True, make_empty=False)
 
         try:
-            items = files.load(path)
+            items = filesctrl.load(path)
         except BaseException:
             if not args.quiet:
                 utils.msg("Creating empty session.json")
@@ -359,7 +359,7 @@ class Session:
             return
 
         path = Path(file_path)
-        files.write(path, self.to_json())
+        filesctrl.write(path, self.to_json())
         memory.set_value("last_session", path.stem)
 
         if not args.quiet:
@@ -374,7 +374,7 @@ class Session:
             paths.sessions.mkdir(parents=True, exist_ok=True)
 
         if name:
-            fname = files.full_name(name)
+            fname = filesctrl.full_name(name)
             path = Path(paths.sessions, fname)
         else:
             initial_dir = paths.sessions

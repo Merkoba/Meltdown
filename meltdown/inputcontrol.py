@@ -19,7 +19,7 @@ from .paths import paths
 from .dialogs import Dialog, Commands
 from .tips import tips
 from .utils import utils
-from .files import files
+from .files import files as filesctrl
 from .menus import Menu
 from .widgetutils import widgetutils
 from .variables import variables
@@ -174,7 +174,7 @@ class InputControl:
         ToolTip(self.write_button, tips["write_button"])
 
         submit_button = widgetutils.make_button(
-            bot_fd, "Send", lambda: self.submit(scroll=False)
+            bot_fd, "Send", lambda: self.submit(scroll=False),
         )
 
         submit_button.set_bind(
@@ -210,7 +210,7 @@ class InputControl:
                 self.set(text)
 
         def forget(text: str) -> None:
-            files.remove_input(text)
+            filesctrl.remove_input(text)
             self.show_menu(event, only_items=only_items)
 
         widgets.show_menu_items(
@@ -237,7 +237,7 @@ class InputControl:
     def get_history_list(
         self, force_no_cmds: bool = False, no_multi: bool = False
     ) -> list[str]:
-        inputs = files.get_list("inputs")
+        inputs = filesctrl.get_list("inputs")
 
         if no_multi:
             inputs = [i for i in inputs if ("\n" not in i)]
@@ -306,7 +306,7 @@ class InputControl:
         tab_id: str | None = None,
         text: str | None = None,
         scroll: bool = True,
-        file: str | None = None,
+        files: list[str] | None = None,
         no_history: bool = False,
         mode: str = "normal",
     ) -> None:
@@ -327,10 +327,8 @@ class InputControl:
         if not tab:
             return
 
-        if file:
-            fls = [file]
-        else:
-            fls = filecontrol.get_files(True)
+        if not files:
+            files = filecontrol.get_files(True)
 
         text = self.replace_trigger(text)
         text = variables.replace_variables(text)
@@ -341,7 +339,7 @@ class InputControl:
 
         def add_input() -> None:
             if text and (mode == "normal"):
-                files.add_input(text)
+                filesctrl.add_input(text)
 
         def add_words() -> None:
             if text:
@@ -370,13 +368,13 @@ class InputControl:
             if model.model_loading:
                 return
 
-            prompt = {"text": text, "files": fls, "no_history": no_history}
-            files.add_system(config.system)
-            files.add_model(config.model)
+            prompt = {"text": text, "files": files, "no_history": no_history}
+            filesctrl.add_system(config.system)
+            filesctrl.add_model(config.model)
 
-            if fls:
-                for f in fls:
-                    files.add_file(f)
+            if files:
+                for f in files:
+                    filesctrl.add_file(f)
 
                 if args.clear_files_on_submit:
                     filecontrol.clear()
@@ -391,7 +389,7 @@ class InputControl:
 
         if path.exists() and path.is_file():
             try:
-                self.autocomplete = files.load(path)
+                self.autocomplete = filesctrl.load(path)
             except BaseException as e:
                 utils.error(e)
                 self.autocomplete = []
@@ -403,10 +401,14 @@ class InputControl:
     def check(self) -> None:
         from .display import display
 
+        files = []
         text = args.input.strip()
         file = args.file.strip()
 
-        if (not text) and (not file):
+        if file:
+            files = [file]
+
+        if (not text) and (not files):
             return
 
         tab_id = display.current_tab
@@ -421,7 +423,7 @@ class InputControl:
         if not tab_id:
             return
 
-        self.submit(tab_id=tab_id, text=text, file=file)
+        self.submit(tab_id=tab_id, text=text, files=files)
 
     def add_words(self, text: str) -> None:
         from .console import console
@@ -454,7 +456,7 @@ class InputControl:
             self.autocomplete = self.autocomplete[-n:]
 
         if added:
-            files.save(paths.autocomplete, self.autocomplete)
+            filesctrl.save(paths.autocomplete, self.autocomplete)
 
     def write(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False

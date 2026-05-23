@@ -924,7 +924,7 @@ class Display:
             file_text = "\n".join(files_text)
             tab.get_output().print(file_text)
 
-        if text or file:
+        if text or files:
             if who == "user":
                 self.format_text(
                     tab_id,

@@ -30,7 +30,7 @@ from .display import display
 from .tips import tips
 from .utils import utils
 from .search import search
-from .files import files
+from .files import files as filesctrl
 from .session import Item
 from .variables import variables
 from .fragments import fragments
@@ -313,7 +313,7 @@ class Model:
         from .paths import paths
 
         try:
-            self.openai_key = files.read(paths.openai_key)
+            self.openai_key = filesctrl.read(paths.openai_key)
         except BaseException:
             self.openai_key = ""
 
@@ -321,7 +321,7 @@ class Model:
         from .paths import paths
 
         try:
-            self.google_key = files.read(paths.google_key)
+            self.google_key = filesctrl.read(paths.google_key)
         except BaseException:
             self.google_key = ""
 
@@ -329,7 +329,7 @@ class Model:
         from .paths import paths
 
         try:
-            self.anthropic_key = files.read(paths.anthropic_key)
+            self.anthropic_key = filesctrl.read(paths.anthropic_key)
         except BaseException:
             self.anthropic_key = ""
 
@@ -337,7 +337,7 @@ class Model:
         from .paths import paths
 
         try:
-            self.moonshot_key = files.read(paths.moonshot_key)
+            self.moonshot_key = filesctrl.read(paths.moonshot_key)
         except BaseException:
             self.moonshot_key = ""
 
@@ -817,7 +817,7 @@ class Model:
                 text_files.append(pf)
 
         for tbf in tab_files:
-            ref_tab_id = prompt_files.split(":", 1)[1].strip()
+            ref_tab_id = tbf.split(":", 1)[1].strip()
             ref_tabconvo = display.get_tab_convo(ref_tab_id)
 
             if ref_tabconvo and ref_tabconvo.convo:
@@ -875,7 +875,7 @@ class Model:
             text=prompt_user,
             tab_id=tab_id,
             original=o_text,
-            file=original_files,
+            files=original_files,
         )
 
         display.prompt(
@@ -1588,7 +1588,7 @@ class Model:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.openai_key, exist_ok=True)
 
-            files.write(path, key)
+            filesctrl.write(path, key)
             self.read_openai_key()
 
         self.read_openai_key()
@@ -1611,7 +1611,7 @@ class Model:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.google_key, exist_ok=True)
 
-            files.write(path, key)
+            filesctrl.write(path, key)
             self.read_google_key()
 
         self.read_google_key()
@@ -1634,7 +1634,7 @@ class Model:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.anthropic_key, exist_ok=True)
 
-            files.write(path, key)
+            filesctrl.write(path, key)
             self.read_anthropic_key()
 
         self.read_anthropic_key()
@@ -1657,7 +1657,7 @@ class Model:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.moonshot_key, exist_ok=True)
 
-            files.write(path, key)
+            filesctrl.write(path, key)
             self.read_moonshot_key()
 
         self.read_moonshot_key()
@@ -1717,7 +1717,7 @@ class Model:
                 utils.error(e)
         else:
             try:
-                text = files.read(Path(path))
+                text = filesctrl.read(Path(path))
             except BaseException as e:
                 utils.error(e)
 

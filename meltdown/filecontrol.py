@@ -78,7 +78,7 @@ class FileControl:
 
         def action(ans: dict[str, Any]) -> None:
             self.set(ans["text"])
-            inputcontrol.update_buttons()
+            # inputcontrol.update_buttons()
 
         if not text:
             text = self.files
