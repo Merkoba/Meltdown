@@ -11,7 +11,7 @@ from .utils import utils
 from .entrybox import EntryBox
 from .textbox import TextBox
 from .variables import variables
-from .inputbox import InputBox
+from .inputcontrol import InputBox
 
 
 InputWidget = EntryBox | TextBox | InputBox | None

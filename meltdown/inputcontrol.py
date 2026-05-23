@@ -31,7 +31,10 @@ class InputBox(tk.Text):
         from .changes import Changes
 
         super().__init__(master, undo=False, wrap=tk.WORD, height=2, **kwargs)
+
         self.key = ""
+        self.placeholder = ""
+
         self.configure(font=app.theme.font("entry"))
         self.configure(background=app.theme.entry_background)
         self.configure(foreground=app.theme.entry_foreground)
@@ -88,7 +91,7 @@ class InputBox(tk.Text):
 
         self.insert_text(" ")
 
-    def get(self, *args: Any, **kwargs: Any) -> str:  # type: ignore[override]
+    def get(self, *args: Any, **kwargs: Any) -> str:
         if not args:
             return super().get("1.0", tk.END).strip()
 
@@ -324,7 +327,7 @@ class InputControl:
         self.input.clear()
         self.reset_history_index()
 
-    def full_clear(self) -> None:
+    def full_clear(self, force: bool = False) -> None:
         if (not self.input.get()) and (not filecontrol.get()):
             return
 
