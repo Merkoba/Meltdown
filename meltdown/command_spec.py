@@ -635,17 +635,7 @@ class CommandSpec:
             "browse", "Browse the models", lambda a=None: modelcontrol.browse()
         )
 
-        self.add_cmd("file", "Browse files", lambda a=None: filecontrol.browse())
-
-        self.add_cmd(
-            "editfile", "Show the files editor", lambda a=None: filecontrol.edit_file()
-        )
-
-        self.add_cmd(
-            "picktab",
-            "Pick a tab to use for context",
-            lambda a=None: filecontrol.pick_tab(None),
-        )
+        self.add_cmd("files", "Edit files", lambda a=None: filecontrol.edit_files())
 
         self.add_cmd(
             "usetab", "Use a tab for context", lambda a=None: filecontrol.tab_picked()
@@ -983,12 +973,6 @@ class CommandSpec:
             extra=self.delcmd,
             type=str,
             arg_req=True,
-        )
-
-        self.add_cmd(
-            "openfile",
-            "Open the last file used",
-            lambda a=None: files.open_last_file(),
         )
 
         self.add_cmd(

@@ -28,8 +28,9 @@ class Command:
         self.no_hide = no_hide
 
     def build(self, dialog: Dialog) -> None:
-        def generic(func: Action) -> None:
+        def generic(func: Action, event: Any) -> None:
             ans = {
+                "event": event,
                 "entry": Dialog.get_entry(),
                 "msgbox": Dialog.get_msgbox(),
                 "textbox": Dialog.get_textbox(),
@@ -45,7 +46,7 @@ class Command:
         else:
             num_cmds = 0
 
-        dialog.make_button(self.text, lambda: generic(self.cmd), num_cmds)
+        dialog.make_button(self.text, lambda e: generic(self.cmd, e), num_cmds)
 
 
 class Commands:
@@ -326,6 +327,7 @@ class Dialog:
         ok_label: str = "Ok",
         commands: Commands | None = None,
         show_cancel: bool = True,
+        spellcheck: bool = True,
     ) -> None:
         from .textbox import TextBox
 
@@ -349,6 +351,7 @@ class Dialog:
             cmd_ok=cmd_ok,
             cmd_cancel=cmd_cancel,
             on_right_click=on_right_click,
+            spellcheck=spellcheck,
         )
 
         def do_max() -> None:
@@ -497,7 +500,7 @@ class Dialog:
 
         button.grid(row=row, column=column, padx=6, pady=8)
         self.buttons.append(button)
-        self.root.bind(str(num + 1), lambda e: command())
+        self.root.bind(str(num + 1), lambda e: command(e))
 
     def left(self) -> None:
         if not len(self.buttons):

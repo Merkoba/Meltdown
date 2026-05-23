@@ -17,7 +17,7 @@ from .widgetutils import widgetutils
 from .tips import tips
 from .files import files
 from .filepicker import FilePicker
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .menus import Menu
 
 
@@ -69,19 +69,20 @@ class FileControl:
             if items:
 
                 def cmd(item: str) -> None:
-                    textbox.insert_text(item)
-                    textbox.focus_set()
+                    textbox.space_item(item)
 
                 utils.fill_recent(menu, items, text, cmd)
 
             menu.show(event)
 
         def action(ans: dict[str, Any]) -> None:
-            fmt = self.format_files(text=ans["text"])
-            self.set(fmt)
+            self.set(ans["text"])
 
         if not text:
             text = self.files
+
+        cmds = Commands()
+        cmds.add("Tab", self.pick_tab, no_hide=True)
 
         Dialog.show_textbox(
             "input",
@@ -91,6 +92,8 @@ class FileControl:
             value=text,
             start_maximized=maxed,
             ok_label="Ok",
+            spellcheck=False,
+            commands=cmds,
         )
 
     def get_files(self, expand: bool = False) -> list[str]:
@@ -106,58 +109,15 @@ class FileControl:
         return "\n".join(dict.fromkeys(files))
 
     def set(self, text: str) -> None:
-        self.text = text
+        self.files = text
 
     def get(self) -> str:
-        return self.text
+        return self.files
 
-    def recent_action(self, path: str) -> None:
-        if args.recent_file_add:
-            self.add_file(path)
-        else:
-            self.set(path)
-
-    def show_context(self, event: Any = None, only_items: bool = False) -> None:
-        from .widgets import widgets
-
-        widgets.show_menu_items(
-            "file",
-            "files",
-            lambda p: self.recent_action(p),
-            event,
-            only_items=only_items,
-            alt_cmd=lambda m: self.forget(m, event),
-        )
-
-    def forget(self, text: str, event: Any) -> None:
-        files.remove_file(text)
-        self.show_context(event)
-
-    def show_recent(self) -> None:
-        self.show_context(only_items=True)
-
-    def show_menu(self, event: Any = None) -> None:
-        self.show_context(event)
-
-    def open_file(self) -> None:
-        fls = self.get_files()
-
-        if not fls:
-            return
-
-        file = fls[0]
-        file = utils.expand_home(file)
-
-        if not file:
-            files.open_last_file()
-            return
-
-        app.open_generic(file)
-
-    def pick_tab(self, event: Any) -> None:
+    def pick_tab(self, ans: Any) -> None:
         from .display import display
 
-        display.show_tab_list(event, "file")
+        display.show_tab_list(ans["event"], "file")
 
     def tab_picked(self, tab_id: str | None = None) -> None:
         from .display import display
@@ -165,7 +125,8 @@ class FileControl:
         if not tab_id:
             tab_id = display.current_tab
 
-        self.set(f"Tab: {tab_id}")
+        if Dialog.current_textbox:
+            Dialog.current_textbox.space_item(tab_id)
 
     def parse_drop_files(self, data: Any) -> list[str]:
         if isinstance(data, list):

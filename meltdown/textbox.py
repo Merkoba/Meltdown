@@ -29,10 +29,12 @@ class TextBox(tk.Text):
         cmd_ok: Callable[..., Any],
         cmd_cancel: Callable[..., Any] | None = None,
         on_right_click: Callable[..., Any] | None = None,
+        spellcheck: bool = True,
     ) -> None:
         from .changes import Changes
 
         super().__init__(dialog.top_frame, undo=False)
+        self.spellcheck = spellcheck
         self.configure(font=app.theme.font("textbox"))
         self.configure(width=app.theme.textbox_width, height=app.theme.textbox_height)
         self.configure(background=app.theme.textbox_background)
@@ -89,9 +91,11 @@ class TextBox(tk.Text):
         self.bind("<Right>", lambda e: self.on_right())
         self.bind("<Prior>", lambda e: self.on_page_up())  # PageUp
         self.bind("<Next>", lambda e: self.on_page_down())  # PageDown
-        self.bind("<KeyRelease>", lambda e: spellcheck.check(self))
-        self.bind("<FocusIn>", lambda e: spellcheck.check(self))
-        self.bind("<Map>", lambda e: spellcheck.check(self))
+
+        if self.spellcheck:
+            self.bind("<KeyRelease>", lambda e: spellcheck.check(self))
+            self.bind("<FocusIn>", lambda e: spellcheck.check(self))
+            self.bind("<Map>", lambda e: spellcheck.check(self))
 
         if args.drag_and_drop:
             self.drop_target_register(DND_TEXT, DND_FILES)  # type: ignore
@@ -120,7 +124,7 @@ class TextBox(tk.Text):
         click_index = self.index(f"@{event.x},{event.y}")
         tags = self.tag_names(click_index)
 
-        if "misspelled" in tags:
+        if self.spellcheck and ("misspelled" in tags):
             spellcheck.show_menu(self, event, click_index)
             return
 
@@ -132,7 +136,10 @@ class TextBox(tk.Text):
     def replace_word(self, start: str, end: str, new_word: str) -> None:
         self.delete(start, end)
         self.insert(start, new_word)
-        spellcheck.check(self)
+
+        if self.spellcheck:
+            spellcheck.check(self)
+
         self.changes.on_change()
 
     def get_ans(self) -> dict[str, Any]:
@@ -328,3 +335,14 @@ class TextBox(tk.Text):
         self.insert_text(event.data)
         self.focus_set()
         return "break"
+
+    def to_bottom(self) -> None:
+        self.yview_moveto(1.0)
+
+    def space_item(self, item: str) -> None:
+        current_text = self.get_text()
+        new_text = f"{current_text}\n\n{item}\n\n".strip()
+        new_text = utils.remove_multiple_lines(new_text)
+        self.set_text(new_text)
+        self.to_bottom()
+        self.focus_end()
