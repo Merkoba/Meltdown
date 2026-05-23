@@ -17,7 +17,6 @@ from .modelcontrol import modelcontrol
 from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol
 from .commands import commands
-from .files import files
 from .output import Output
 from .keyboard import keyboard
 from .utils import utils

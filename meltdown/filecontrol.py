@@ -5,16 +5,11 @@ import re
 from typing import Any
 
 # Libraries
-from tkinterdnd2 import DND_FILES  # type: ignore
 
 # Modules
 from .app import app
 from .args import args
 from .utils import utils
-from .tooltips import ToolTip
-from .entrybox import EntryBox
-from .widgetutils import widgetutils
-from .tips import tips
 from .files import files
 from .filepicker import FilePicker
 from .dialogs import Dialog, Commands

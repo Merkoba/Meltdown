@@ -119,7 +119,6 @@ class App:
             self.intro.extend(uselinks)
 
     def setup(self, time_started: float) -> None:
-        from .args import args
 
         self.time_started = time_started
         self.check_commandoc()

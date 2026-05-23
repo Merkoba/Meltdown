@@ -12,7 +12,6 @@ from .app import app
 from .args import args
 from .config import config
 from .modelcontrol import modelcontrol
-from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol
 from .display import display
 from .model import model

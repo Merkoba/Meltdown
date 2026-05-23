@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 # Standard
-import re
 import tkinter as tk
 from tkinter import ttk
 from typing import Any
@@ -13,11 +12,9 @@ from tkinterdnd2 import DND_TEXT, DND_FILES  # type: ignore
 # Modules
 from .app import app
 from .args import args
-from .config import config
 from .utils import utils
 from .dialogs import Dialog, Commands
 from .keyboard import keyboard
-from .menus import Menu
 from .spellcheck import spellcheck
 
 

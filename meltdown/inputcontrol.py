@@ -1,12 +1,10 @@
 from __future__ import annotations
 
 # Standard
-import re
 import tkinter as tk
 from typing import Any
 
 # Libraries
-from spellchecker import SpellChecker
 from tkinterdnd2 import DND_TEXT, DND_FILES  # type: ignore
 
 # Modules
@@ -16,7 +14,7 @@ from .commands import commands
 from .config import config
 from .args import args
 from .paths import paths
-from .dialogs import Dialog, Commands
+from .dialogs import Dialog
 from .tips import tips
 from .utils import utils
 from .files import files as filesctrl
@@ -208,7 +206,9 @@ class InputControl:
         ToolTip(clear_button, tips["clear_button"])
 
         submit_button = widgetutils.make_button(
-            bot_fd, "Send", lambda: self.submit(scroll=False),
+            bot_fd,
+            "Send",
+            lambda: self.submit(scroll=False),
         )
 
         submit_button.grid(sticky="ew")
