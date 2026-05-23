@@ -604,10 +604,6 @@ class Keyboard:
         if args.arrow_mode == "history":
             if focused == modelcontrol.model:
                 modelcontrol.history_up()
-            elif focused == filecontrol.file:
-                filecontrol.history_up()
-            else:
-                inputcontrol.history_up()
         elif args.arrow_mode == "scroll":
             commands.run("scrollup")
 
@@ -617,10 +613,6 @@ class Keyboard:
         if args.arrow_mode == "history":
             if focused == modelcontrol.model:
                 modelcontrol.history_down()
-            elif focused == filecontrol.file:
-                filecontrol.history_down()
-            else:
-                inputcontrol.history_down()
 
         elif args.arrow_mode == "scroll":
             commands.run("scrolldown")

@@ -486,7 +486,7 @@ class InputControl:
             menu.show(event)
 
         def action(ans: dict[str, Any]) -> None:
-            oktext = ans["text"]
+            oktext = ans["text"].strip()
             oktext = utils.remove_multiple_lines(oktext)
             self.set(oktext)
 
