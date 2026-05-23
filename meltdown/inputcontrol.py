@@ -339,12 +339,12 @@ class InputControl:
         widgets.input_frame = frame_data.frame
         ToolTip(self.input, tips["input"])
 
-        btn_box = tk.Frame(frame_data.frame, bg=app.theme.background_color)
+        btn_box = tk.Frame(frame_data.frame, bg=app.theme.entry_background)
         btn_box.grid(row=0, column=1, sticky="ns", padx=(0, 3), pady=0)
 
         # ---- Top Row ----
 
-        top_frm = tk.Frame(btn_box, bg=app.theme.background_color)
+        top_frm = tk.Frame(btn_box, bg=app.theme.entry_background)
         top_frm.pack(fill="x", pady=(3, 2))
         top_frm.grid_columnconfigure(0, weight=1, uniform="btn")
         top_frm.grid_columnconfigure(1, weight=1, uniform="btn")
@@ -368,7 +368,7 @@ class InputControl:
 
         # Bottom row
 
-        bot_frm = tk.Frame(btn_box, bg=app.theme.background_color)
+        bot_frm = tk.Frame(btn_box, bg=app.theme.entry_background)
         bot_frm.pack(fill="x", pady=(1, 0))
         bot_frm.grid_columnconfigure(0, weight=1, uniform="btn")
         bot_frm.grid_columnconfigure(1, weight=1, uniform="btn")
@@ -706,7 +706,7 @@ class InputControl:
 
         Dialog.show_textbox(
             "input",
-            "Write an input",
+            "Write a Prompt",
             action,
             on_right_click=on_right_click,
             value=text,

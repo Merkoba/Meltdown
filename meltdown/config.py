@@ -10,7 +10,6 @@ from pathlib import Path
 # Modules
 from .utils import utils
 from .memory import memory
-from .filepicker import FilePicker
 
 
 class Config:
@@ -253,6 +252,7 @@ class Config:
         from .paths import paths
         from .args import args
         from .files import files
+        from .app import app
 
         if name == "last":
             self.save_last()
@@ -265,7 +265,7 @@ class Config:
             file_path = str(Path(paths.configs, f"{name}.json"))
         else:
             initial_dir = paths.configs
-            file_path = FilePicker.create("Save Config", initial_dir)
+            file_path = app.save_file("Save Config", initial_dir)
 
         if not file_path:
             return
@@ -283,6 +283,7 @@ class Config:
         from .paths import paths
         from .display import display
         from .files import files
+        from .app import app
 
         if name == "last":
             self.load_last()
@@ -296,7 +297,7 @@ class Config:
             path = Path(paths.configs, fname)
         else:
             initial_dir = paths.configs
-            file_path = FilePicker.create("Load State", initial_dir)
+            file_path = app.pick_file("Load State", initial_dir)
 
             if not file_path:
                 return

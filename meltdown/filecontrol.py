@@ -79,7 +79,7 @@ class FileControl:
 
         Dialog.show_textbox(
             "files",
-            "One file per line",
+            "Files or Tabs for Context",
             lambda a: action(a),
             on_right_click=on_right_click,
             value=text,

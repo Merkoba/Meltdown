@@ -18,7 +18,6 @@ from .files import files as filesctrl
 from .close import close
 from .tests import tests
 from .memory import memory
-from .filepicker import FilePicker
 
 
 class Item:
@@ -353,7 +352,7 @@ class Session:
             file_path = str(Path(paths.sessions, f"{name}.json"))
         else:
             initial_dir = paths.sessions
-            file_path = FilePicker.create("Save Session", initial_dir)
+            file_path = app.save_file("Save Session", initial_dir)
 
         if not file_path:
             return
@@ -378,7 +377,7 @@ class Session:
             path = Path(paths.sessions, fname)
         else:
             initial_dir = paths.sessions
-            file_path = FilePicker.create("Load Session", initial_dir)
+            file_path = app.pick_file("Load Session", initial_dir)
 
             if not file_path:
                 return

@@ -10,7 +10,6 @@ from .config import config
 from .model import model
 from .entrybox import EntryBox
 from .files import files
-from .filepicker import FilePicker
 
 
 class ModelControl:
@@ -101,7 +100,7 @@ class ModelControl:
             return
 
         initial_dir = widgets.get_dir("model", "models")
-        file = FilePicker.create("Select Model", initial_dir)
+        file = app.pick_file("Select Model", initial_dir)
 
         if file:
             self.set(file)
