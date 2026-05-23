@@ -264,6 +264,9 @@ class InputControl:
         self.input.set_text(text)
         self.focus()
 
+    def change_value(self) -> None:
+        return self.get()
+
     def clear(self) -> None:
         self.input.clear()
         self.reset_history_index()
