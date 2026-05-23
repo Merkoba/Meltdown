@@ -392,7 +392,7 @@ class Keyboard:
             "<Up>",
             lambda: self.up_arrow(),
             on_ctrl=lambda: run_command("scrollup"),
-            on_shift=lambda: run_command("context"),
+            on_shift=lambda: self.shift_up_arrow(),
             help="History up",
             shift_help="Show context",
             ctrl_help="Scroll up",
@@ -402,6 +402,7 @@ class Keyboard:
             "<Down>",
             lambda: self.down_arrow(),
             on_ctrl=lambda: run_command("scrolldown"),
+            on_shift=lambda: self.shift_down_arrow(),
             help="History down",
             ctrl_help="Scroll down",
         )
@@ -605,18 +606,19 @@ class Keyboard:
         if args.arrow_mode == "history":
             if focused == modelcontrol.model:
                 modelcontrol.history_up()
+            else:
+                inputcontrol.history_up()
         elif args.arrow_mode == "scroll":
             commands.run("scrollup")
 
+    def shift_up_arrow(self) -> None:
+        pass
+
     def down_arrow(self) -> None:
-        focused = app.focused()
+        pass
 
-        if args.arrow_mode == "history":
-            if focused == modelcontrol.model:
-                modelcontrol.history_down()
-
-        elif args.arrow_mode == "scroll":
-            commands.run("scrolldown")
+    def shift_down_arrow(self) -> None:
+        inputcontrol.history_down()
 
     def make_keyboardoc(self, pathstr: str) -> None:
         from .display import display
