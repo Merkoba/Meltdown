@@ -51,6 +51,11 @@ class InputBox(tk.Text):
         self.bind("<KeyRelease>", lambda e: spellcheck.check(self))
         self.bind("<FocusIn>", lambda e: spellcheck.check(self))
         self.bind("<Map>", lambda e: spellcheck.check(self))
+        self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
+
+    def select_all(self) -> str:
+        self.tag_add("sel", "1.0", tk.END)
+        return "break"
 
     def replace_word(self, start: str, end: str, new_word: str) -> None:
         self.delete(start, end)
@@ -489,6 +494,7 @@ class InputControl:
             oktext = ans["text"].strip()
             oktext = utils.remove_multiple_lines(oktext)
             self.set(oktext)
+            self.update_buttons()
 
         if not text:
             text = self.input.get().strip()
@@ -610,11 +616,10 @@ class InputControl:
         return "break"
 
     def update_buttons(self) -> None:
-        if self.get():
-            if filecontrol.get():
-                self.write_button.set_font(app.theme.font("button_highlight"))
-            else:
-                self.write_button.set_font(app.theme.font("button"))
+        if self.input.get():
+            self.write_button.set_font(app.theme.font("button_highlight"))
+        else:
+            self.write_button.set_font(app.theme.font("button"))
 
         if filecontrol.get():
             self.files_button.set_font(app.theme.font("button_highlight"))
