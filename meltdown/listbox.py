@@ -49,25 +49,24 @@ class ListBox(tk.Frame):
         self.canvas.pack(side="left", fill="both", expand=True)
         self.scrollbar.pack(side="right", fill="y")
         self._drag_item: tk.Widget | None = None
-
-        def on_mousewheel(event: tk.Event) -> None:
-            if event.num == 4 or getattr(event, "delta", 0) > 0:
-                self.canvas.yview_scroll(-1, "units")
-            elif event.num == 5 or getattr(event, "delta", 0) < 0:
-                self.canvas.yview_scroll(1, "units")
-
-        self.canvas.bind("<Button-4>", on_mousewheel)
-        self.canvas.bind("<Button-5>", on_mousewheel)
-        self.canvas.bind("<MouseWheel>", on_mousewheel)
-        self.inner_frame.bind("<Button-4>", on_mousewheel)
-        self.inner_frame.bind("<Button-5>", on_mousewheel)
-        self.inner_frame.bind("<MouseWheel>", on_mousewheel)
+        self.canvas.bind("<Button-4>", self.on_mousewheel)
+        self.canvas.bind("<Button-5>", self.on_mousewheel)
+        self.canvas.bind("<MouseWheel>", self.on_mousewheel)
+        self.inner_frame.bind("<Button-4>", self.on_mousewheel)
+        self.inner_frame.bind("<Button-5>", self.on_mousewheel)
+        self.inner_frame.bind("<MouseWheel>", self.on_mousewheel)
 
         if args.drag_and_drop:
             self.drop_target_register(DND_FILES)  # type: ignore
             self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
+
+    def on_mousewheel(self, event: tk.Event) -> None:
+        if event.num == 4 or getattr(event, "delta", 0) > 0:
+            self.canvas.yview_scroll(-1, "units")
+        elif event.num == 5 or getattr(event, "delta", 0) < 0:
+            self.canvas.yview_scroll(1, "units")
 
     def on_canvas_configure(self, event: tk.Event) -> None:
         self.canvas.itemconfig(self.canvas_window, width=event.width)
@@ -150,6 +149,11 @@ class ListBox(tk.Frame):
             w.bind("<ButtonPress-1>", self.on_drag_start)
             w.bind("<B1-Motion>", self.on_drag_motion)
             w.bind("<ButtonRelease-1>", self.on_drag_stop)
+
+        for w in (item_frame, lbl, btn_rm):
+            w.bind("<Button-4>", self.on_mousewheel)
+            w.bind("<Button-5>", self.on_mousewheel)
+            w.bind("<MouseWheel>", self.on_mousewheel)
 
         self.items.append(item_frame)
 
