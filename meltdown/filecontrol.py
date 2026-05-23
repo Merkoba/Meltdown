@@ -24,27 +24,7 @@ from .menus import Menu
 class FileControl:
     def __init__(self) -> None:
         self.history_index = -1
-        self.file: EntryBox
-
-    def fill(self) -> None:
-        from .widgets import widgets
-
-        frame_data = widgets.frame_data_file
-        self.file = widgetutils.make_entry(frame_data)
-        self.file.set_name("file")
-        frame_data.expand()
-        widgets.file = self.file
-        self.file.bind_mousewheel()
-        ToolTip(self.file, tips["file"])
-
-        if args.drag_and_drop:
-            self.file.drop_target_register(DND_FILES)  # type: ignore
-            self.file.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
-            self.file.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
-            self.file.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
-
-    def bind(self) -> None:
-        self.file.bind("<Button-3>", lambda e: self.show_menu(e))
+        self.files = ""
 
     def pick_file(self, mode: str = "normal") -> None:
         from .widgets import widgets
@@ -65,10 +45,10 @@ class FileControl:
             return
 
         files.append(file)
-        joint = ";".join(files)
+        joint = "\n".join(files)
         self.set(joint)
 
-    def edit_file(
+    def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
         from .textbox import TextBox
@@ -101,7 +81,7 @@ class FileControl:
             self.set(fmt)
 
         if not text:
-            text = self.file_lines()
+            text = self.files
 
         Dialog.show_textbox(
             "input",
@@ -113,25 +93,23 @@ class FileControl:
             ok_label="Ok",
         )
 
-    def get_files(self) -> list[str]:
-        return list(filter(None, map(str.strip, self.get().split(";"))))
+    def get_files(self, expand: bool = False) -> list[str]:
+        files = list(filter(None, map(str.strip, self.files.split("\n"))))
 
-    def file_lines(self) -> str:
-        return "\n".join(self.get_files())
+        if expand:
+            files = [utils.expand_home(f) for f in files]
+
+        return files
 
     def format_files(self, text: str) -> str:
         files = list(filter(None, map(str.strip, text.split("\n"))))
-        return ";".join(dict.fromkeys(files))
+        return "\n".join(dict.fromkeys(files))
 
-    def set(self, text: str, show: bool = True) -> None:
-        self.file.set_text(text)
-        self.file.move_to_end()
-
-        if text and show:
-            self.show_frame()
+    def set(self, text: str) -> None:
+        self.text = text
 
     def get(self) -> str:
-        return self.file.get().strip()
+        return self.text
 
     def recent_action(self, path: str) -> None:
         if args.recent_file_add:
@@ -176,55 +154,6 @@ class FileControl:
 
         app.open_generic(file)
 
-    def apply_history(self, inputs: list[str]) -> None:
-        text = inputs[self.history_index]
-        self.set(text)
-        self.file.focus_end()
-
-    def get_history_list(self) -> list[str]:
-        return files.get_list("files")
-
-    def history_up(self) -> None:
-        files = self.get_history_list()
-
-        if not files:
-            return
-
-        if self.history_index == -1:
-            self.history_index = 0
-        else:
-            if self.history_index == len(files) - 1:
-                self.clear()
-                return
-
-            self.history_index = (self.history_index + 1) % len(files)
-
-        self.apply_history(files)
-
-    def history_down(self) -> None:
-        files = self.get_history_list()
-
-        if not files:
-            return
-
-        if self.history_index == -1:
-            self.history_index = len(files) - 1
-        else:
-            if self.history_index == 0:
-                self.clear()
-                return
-
-            self.history_index = (self.history_index - 1) % len(files)
-
-        self.apply_history(files)
-
-    def clear(self) -> None:
-        self.file.clear()
-        self.reset_history_index()
-
-    def reset_history_index(self) -> None:
-        self.history_index = -1
-
     def pick_tab(self, event: Any) -> None:
         from .display import display
 
@@ -237,12 +166,6 @@ class FileControl:
             tab_id = display.current_tab
 
         self.set(f"Tab: {tab_id}")
-
-    def show_frame(self) -> None:
-        app.show_frame("file")
-
-    def hide_frame(self) -> None:
-        app.hide_frame("file")
 
     def parse_drop_files(self, data: Any) -> list[str]:
         if isinstance(data, list):
@@ -262,7 +185,7 @@ class FileControl:
             for path in paths:
                 self.add_file(path)
         else:
-            joint = ";".join(paths)
+            joint = "\n".join(paths)
             self.set(joint)
 
         return "break"

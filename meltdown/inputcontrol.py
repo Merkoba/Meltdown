@@ -146,35 +146,17 @@ class InputControl:
         top_frm.pack(fill="x", pady=(3, 2))
         top_fd = FrameData(top_frm)
 
-        self.clear_button = widgetutils.make_button(top_fd, "X", filecontrol.clear)
-        ToolTip(self.clear_button, tips["clear_file_button"])
+        prev_button = widgetutils.make_button(top_fd, "<", lambda: self.history_up())
+        ToolTip(prev_button, tips["prev_button"])
 
-        self.tab_button = widgetutils.make_button(top_fd, "T", filecontrol.pick_tab)
-        ToolTip(self.tab_button, tips["tab_file_button"])
+        next_button = widgetutils.make_button(top_fd, ">", lambda: self.history_down())
+        ToolTip(next_button, tips["next_button"])
 
-        self.recent_files_button = widgetutils.make_button(
-            top_fd, "R", lambda: filecontrol.show_recent()
+        edit_files_button = widgetutils.make_button(
+            top_fd, "Files", lambda: filecontrol.edit_files()
         )
 
-        ToolTip(self.recent_files_button, tips["recent_files_button"])
-
-        self.edit_file_button = widgetutils.make_button(
-            top_fd, "W", lambda: filecontrol.edit_file()
-        )
-
-        ToolTip(self.edit_file_button, tips["edit_file_button"])
-
-        self.open_file_button = widgetutils.make_button(
-            top_fd, "O", lambda: filecontrol.open_file()
-        )
-
-        ToolTip(self.open_file_button, tips["open_file_button"])
-
-        self.browse_file_button = widgetutils.make_button(
-            top_fd, "Browse", lambda: filecontrol.browse()
-        )
-
-        ToolTip(self.browse_file_button, tips["browse_file_button"])
+        ToolTip(edit_files_button, tips["edit_files_button"])
 
         # Bottom row
 
@@ -182,26 +164,11 @@ class InputControl:
         bot_frm.pack(fill="x", pady=(1, 0))
         bot_fd = FrameData(bot_frm)
 
-        clear_button = widgetutils.make_button(bot_fd, "x", lambda: self.clear())
-        ToolTip(clear_button, tips["clear_input_button"])
-
-        prev_button = widgetutils.make_button(bot_fd, "<", lambda: self.history_up())
-        ToolTip(prev_button, tips["prev_button"])
-
-        next_button = widgetutils.make_button(bot_fd, ">", lambda: self.history_down())
-        ToolTip(next_button, tips["next_button"])
-
         recent_button = widgetutils.make_button(
             bot_fd, "R", lambda e: self.show_menu(e, only_items=True)
         )
 
         ToolTip(recent_button, tips["recent_input_button"])
-
-        file_button = widgetutils.make_button(
-            bot_fd, "F", lambda e: app.toggle_frame("file")
-        )
-
-        ToolTip(file_button, tips["toggle_file_button"])
 
         self.write_button = widgetutils.make_button(
             bot_fd, "W", lambda e: self.write()
@@ -353,10 +320,11 @@ class InputControl:
         if not tab:
             return
 
-        if not file:
-            file = widgets.file.get().strip()
+        if file:
+            files = [file]
+        else:
+            files = filecontrol.get_files(True)
 
-        file = utils.expand_home(file)
         text = self.replace_trigger(text)
         text = variables.replace_variables(text)
         text = utils.replace_keywords(text)
@@ -374,7 +342,6 @@ class InputControl:
 
         if text or file:
             self.clear()
-            widgets.file.clear(False)
 
             if text:
                 if args.commands:

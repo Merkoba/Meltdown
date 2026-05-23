@@ -256,7 +256,6 @@ class Widgets:
         from .details import details
 
         modelcontrol.fill()
-        filecontrol.fill()
         inputcontrol.fill()
         system.add_items()
         details.add_items()
@@ -359,7 +358,6 @@ class Widgets:
         )
 
         modelcontrol.bind()
-        filecontrol.bind()
         inputcontrol.bind()
 
     def add_common_commands(self, menu: Menu, key: str) -> None:

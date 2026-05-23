@@ -22,7 +22,7 @@ tips = {
     "write_button": "Write an elaborate input. Middle click to maximize",
     "submit_button": "Submit the input. Middle click to avoid using history",
     "browse_file_button": "Browse for a file to use",
-    "edit_file_button": "Show the files editor",
+    "edit_files_button": "Show the files editor",
     "open_file_button": "Open the current file",
     "clear_file_button": "Clear the file input",
     "tab_file_button": "Select a conversation from a tab for context",
