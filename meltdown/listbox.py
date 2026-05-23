@@ -1,18 +1,23 @@
 from __future__ import annotations
 
 # Standard
+import re
 import tkinter as tk
 from tkinter import ttk
 from pathlib import Path
 
+# Libraries
+from tkinterdnd2 import DND_FILES  # type: ignore
+
 # Modules
 from .app import app
+from .args import args
 from .tooltips import ToolTip
 
 
 class ListBox(tk.Frame):
-    def __init__(self, parent: tk.Widget, *args: any, **kwargs: any) -> None:
-        super().__init__(parent, *args, **kwargs)
+    def __init__(self, parent: tk.Widget, *pargs: any, **kwargs: any) -> None:
+        super().__init__(parent, *pargs, **kwargs)
         self.configure(background=app.theme.dialog_background)
         self.items: list[tk.Frame] = []
 
@@ -22,6 +27,7 @@ class ListBox(tk.Frame):
             highlightthickness=0,
             background=app.theme.dialog_background
         )
+
         self.scrollbar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
         self.inner_frame = tk.Frame(self.canvas, background=app.theme.dialog_background)
 
@@ -32,30 +38,34 @@ class ListBox(tk.Frame):
 
         self.canvas_window = self.canvas.create_window((0, 0), window=self.inner_frame, anchor="nw")
         self.canvas.configure(yscrollcommand=self.scrollbar.set)
-        self.canvas.bind("<Configure>", self._on_canvas_configure)
-
+        self.canvas.bind("<Configure>", self.on_canvas_configure)
         self.canvas.pack(side="left", fill="both", expand=True)
         self.scrollbar.pack(side="right", fill="y")
-
         self._drag_item: tk.Widget | None = None
 
-        def _on_mousewheel(event: tk.Event) -> None:
+        def on_mousewheel(event: tk.Event) -> None:
             if event.num == 4 or getattr(event, "delta", 0) > 0:
                 self.canvas.yview_scroll(-1, "units")
             elif event.num == 5 or getattr(event, "delta", 0) < 0:
                 self.canvas.yview_scroll(1, "units")
 
-        self.canvas.bind("<Button-4>", _on_mousewheel)
-        self.canvas.bind("<Button-5>", _on_mousewheel)
-        self.canvas.bind("<MouseWheel>", _on_mousewheel)
-        self.inner_frame.bind("<Button-4>", _on_mousewheel)
-        self.inner_frame.bind("<Button-5>", _on_mousewheel)
-        self.inner_frame.bind("<MouseWheel>", _on_mousewheel)
+        self.canvas.bind("<Button-4>", on_mousewheel)
+        self.canvas.bind("<Button-5>", on_mousewheel)
+        self.canvas.bind("<MouseWheel>", on_mousewheel)
+        self.inner_frame.bind("<Button-4>", on_mousewheel)
+        self.inner_frame.bind("<Button-5>", on_mousewheel)
+        self.inner_frame.bind("<MouseWheel>", on_mousewheel)
 
-    def _on_canvas_configure(self, event: tk.Event) -> None:
+        if args.drag_and_drop:
+            self.drop_target_register(DND_FILES)  # type: ignore
+            self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
+            self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
+            self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
+
+    def on_canvas_configure(self, event: tk.Event) -> None:
         self.canvas.itemconfig(self.canvas_window, width=event.width)
 
-    def _format_size(self, size_bytes: int) -> str:
+    def format_size(self, size_bytes: int) -> str:
         kb = size_bytes / 1024.0
         mb = kb / 1024.0
         gb = mb / 1024.0
@@ -67,6 +77,9 @@ class ListBox(tk.Frame):
             return f"{kb:.2f} KB"
 
     def add_file(self, file_path: str) -> None:
+        if self.items.count(file_path) > 0:
+            return
+
         path = Path(file_path)
 
         try:
@@ -74,12 +87,15 @@ class ListBox(tk.Frame):
         except Exception:
             size_bytes = 0
 
-        size_str = self._format_size(size_bytes)
-        tooltip_text = f"{path.resolve()}\n{size_str}"
+        size_str = self.format_size(size_bytes)
+
+        if file_path.startswith("Tab:"):
+            tooltip_text = "Tab Reference"
+        else:
+            tooltip_text = f"{path.resolve()}\n{size_str}"
 
         bg_color = app.theme.button_background
         fg_color = app.theme.button_foreground
-
         item_frame = tk.Frame(self.inner_frame, background=bg_color, pady=2, padx=4)
         item_frame.pack(fill="x", padx=2, pady=2)
         item_frame.file_path = str(path)  # type: ignore
@@ -92,6 +108,7 @@ class ListBox(tk.Frame):
             anchor="w",
             font=app.theme.font()
         )
+
         lbl.pack(side="left", fill="x", expand=True)
 
         btn_rm = tk.Label(
@@ -102,6 +119,7 @@ class ListBox(tk.Frame):
             cursor="hand2",
             font=app.theme.font()
         )
+
         btn_rm.pack(side="right", padx=5)
         btn_rm.bind("<ButtonRelease-1>", lambda e, f=item_frame: self.remove_item(f))
 
@@ -109,9 +127,9 @@ class ListBox(tk.Frame):
         ToolTip(lbl, tooltip_text)
 
         for w in (item_frame, lbl):
-            w.bind("<ButtonPress-1>", self._on_drag_start)
-            w.bind("<B1-Motion>", self._on_drag_motion)
-            w.bind("<ButtonRelease-1>", self._on_drag_stop)
+            w.bind("<ButtonPress-1>", self.on_drag_start)
+            w.bind("<B1-Motion>", self.on_drag_motion)
+            w.bind("<ButtonRelease-1>", self.on_drag_stop)
 
         self.items.append(item_frame)
 
@@ -120,17 +138,17 @@ class ListBox(tk.Frame):
             self.items.remove(item_frame)
         item_frame.destroy()
 
-    def _get_item_frame(self, widget: tk.Widget) -> tk.Widget:
+    def get_item_frame(self, widget: tk.Widget) -> tk.Widget:
         while widget and widget.master != self.inner_frame:
             widget = widget.master
         return widget
 
-    def _on_drag_start(self, event: tk.Event) -> None:
-        self._drag_item = self._get_item_frame(event.widget)
+    def on_drag_start(self, event: tk.Event) -> None:
+        self._drag_item = self.get_item_frame(event.widget)
         if self._drag_item:
             self._drag_item.lift()
 
-    def _on_drag_motion(self, event: tk.Event) -> None:
+    def on_drag_motion(self, event: tk.Event) -> None:
         if not self._drag_item:
             return
 
@@ -153,7 +171,7 @@ class ListBox(tk.Frame):
                     self._drag_item.pack(after=sibling)
                 break
 
-    def _on_drag_stop(self, event: tk.Event) -> None:
+    def on_drag_stop(self, event: tk.Event) -> None:
         self._drag_item = None
         self.items = [w for w in self.inner_frame.winfo_children() if w in self.items]
 
@@ -163,3 +181,25 @@ class ListBox(tk.Frame):
     def clear(self) -> None:
         for item in list(self.items):
             self.remove_item(item)
+
+    def parse_drop_files(self, data: Any) -> list[str]:
+        if isinstance(data, list):
+            return [str(f) for f in data]
+
+        # Match either {path with spaces} or path_without_spaces
+        matches = re.findall(r"\{([^}]*)\}|(\S+)", str(data))
+        return [m[0] or m[1] for m in matches if m[0] or m[1]]
+
+    def on_drop(self, event: Any) -> str:
+        paths = self.parse_drop_files(event.data)
+
+        if not paths:
+            return "break"
+
+        if not args.drop_file_add:
+            self.clear()
+
+        for path in paths:
+            self.add_file(path)
+
+        return "break"

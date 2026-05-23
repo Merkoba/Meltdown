@@ -48,18 +48,14 @@ class FileControl:
 
         def on_right_click(event: Any, listbox: ListBox) -> None:
             menu = Menu()
-
             current_files = listbox.get_files()
 
             def paste() -> None:
-                paste_text = utils.get_paste()
-                if paste_text:
-                    existing = listbox.get_files()
-                    for line in paste_text.split('\n'):
-                        line = line.strip()
-                        if line and line not in existing:
-                            listbox.add_file(line)
-                            existing.append(line)
+                ptext = utils.get_paste()
+
+                if ptext:
+                    for line in filter(None, map(str.strip, ptext.split("\n"))):
+                        listbox.add_file(line)
 
             menu.add(text="Paste", command=lambda e: paste())
 
@@ -101,6 +97,7 @@ class FileControl:
         )
 
         listbox = Dialog.current_listbox
+
         if listbox:
             def bind_rc(w: tk.Widget) -> None:
                 w.bind("<Button-3>", lambda e: on_right_click(e, listbox))
@@ -113,9 +110,11 @@ class FileControl:
 
             def new_add_file(file_path: str) -> None:
                 orig_add_file(file_path)
+
                 if listbox.items:
                     last_item = listbox.items[-1]
                     bind_rc(last_item)
+
                     for child in last_item.winfo_children():
                         bind_rc(child)
 
@@ -123,6 +122,7 @@ class FileControl:
 
             for item in listbox.items:
                 bind_rc(item)
+
                 for child in item.winfo_children():
                     bind_rc(child)
 
@@ -158,29 +158,6 @@ class FileControl:
 
         text = f"Tab: {tab_id}"
         self.set_textbox(text)
-
-    def parse_drop_files(self, data: Any) -> list[str]:
-        if isinstance(data, list):
-            return [str(f) for f in data]
-
-        # Match either {path with spaces} or path_without_spaces
-        matches = re.findall(r"\{([^}]*)\}|(\S+)", str(data))
-        return [m[0] or m[1] for m in matches if m[0] or m[1]]
-
-    def on_drop(self, event: Any) -> str:
-        paths = self.parse_drop_files(event.data)
-
-        if not paths:
-            return "break"
-
-        if args.drop_file_add:
-            for path in paths:
-                self.add_file(path)
-        else:
-            joint = "\n".join(paths)
-            self.set(joint)
-
-        return "break"
 
     def browse(self) -> None:
         if args.browse_file_add:
