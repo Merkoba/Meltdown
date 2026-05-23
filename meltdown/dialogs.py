@@ -80,6 +80,8 @@ class Dialog:
             if Dialog.current_dialog.msgbox:
                 return Dialog.current_dialog.msgbox.get("1.0", tk.END)
 
+        return ""
+
     @staticmethod
     def get_textbox() -> str:
         if Dialog.current_textbox:

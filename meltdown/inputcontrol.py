@@ -203,7 +203,7 @@ class InputControl:
 
         clear_button.grid(sticky="ew")
 
-        ToolTip(clear_button, tips["clear_button"])
+        ToolTip(clear_button, tips["full_clear_button"])
 
         submit_button = widgetutils.make_button(
             bot_fd,
@@ -381,7 +381,7 @@ class InputControl:
             if text:
                 self.add_words(text)
 
-        if text or file:
+        if text or files:
             self.clear()
 
             if text:
