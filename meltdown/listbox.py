@@ -66,16 +66,16 @@ class ListBox(tk.Frame):
             self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
 
-    def on_click(self, event: tk.Event) -> None:
+    def on_click(self, event: Any) -> None:
         Menu.hide_all()
 
-    def on_mousewheel(self, event: tk.Event) -> None:
+    def on_mousewheel(self, event: Any) -> None:
         if event.num == 4 or getattr(event, "delta", 0) > 0:
             self.canvas.yview_scroll(-1, "units")
         elif event.num == 5 or getattr(event, "delta", 0) < 0:
             self.canvas.yview_scroll(1, "units")
 
-    def on_canvas_configure(self, event: tk.Event) -> None:
+    def on_canvas_configure(self, event: Any) -> None:
         self.canvas.itemconfig(self.canvas_window, width=event.width)
 
     def format_size(self, size_bytes: int) -> str:
@@ -188,17 +188,17 @@ class ListBox(tk.Frame):
 
     def get_item_frame(self, widget: tk.Widget) -> tk.Widget:
         while widget and widget.master != self.inner_frame:
-            widget = widget.master
+            widget = widget.master  # type: ignore
 
         return widget
 
-    def on_drag_start(self, event: tk.Event) -> None:
+    def on_drag_start(self, event: Any) -> None:
         self.drag_item = self.get_item_frame(event.widget)
 
         if self.drag_item:
             self.drag_item.lift()
 
-    def on_drag_motion(self, event: tk.Event) -> None:
+    def on_drag_motion(self, event: Any) -> None:
         if not self.drag_item:
             return
 
@@ -223,12 +223,12 @@ class ListBox(tk.Frame):
                 self.dragged = True
                 break
 
-    def on_drag_stop(self, event: tk.Event) -> None:
+    def on_drag_stop(self, event: Any) -> None:
         if not self.dragged:
             return
 
         self.drag_item = None
-        self.items = [w for w in self.inner_frame.winfo_children() if w in self.items]
+        self.items = [w for w in self.inner_frame.winfo_children() if w in self.items]  # type: ignore
         self.dragged = False
 
     def get_files(self) -> list[str]:

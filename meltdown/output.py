@@ -163,7 +163,9 @@ class Output(tk.Text):
         if mode == "add":
             filecontrol.add_file(url)
         else:
-            filecontrol.set(url)
+            filecontrol.set([url])
+
+        filecontrol.edit_files()
 
     @staticmethod
     def use_words() -> None:
