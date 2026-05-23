@@ -53,7 +53,8 @@ class InputBox(tk.Text):
         self.changes = Changes(self)
 
         self.bind("<KeyRelease>", lambda e: self.on_key_release(e))
-        self.bind("<Button-1>", lambda e: self.on_click())
+        self.bind("<Button-1>", lambda e: self.on_click_custom(e))
+        self.bind("<B1-Motion>", lambda e: self.on_drag_custom(e))
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
         self.bind("<FocusIn>", lambda e: self.on_focus_in())
         self.bind("<FocusOut>", lambda e: self.on_focus_change("out"))
@@ -104,6 +105,34 @@ class InputBox(tk.Text):
 
         if output:
             output.deselect_all()
+
+    def on_click_custom(self, event: Any) -> None:
+        self.mark_set("sel_anchor", f"@{event.x},{event.y}")
+        self.on_click()
+
+    def on_drag_custom(self, event: Any) -> str:
+        try:
+            anchor = self.index("sel_anchor")
+        except tk.TclError:
+            self.mark_set("sel_anchor", f"@{event.x},{event.y}")
+            anchor = self.index("sel_anchor")
+
+        self.tag_remove("sel", "1.0", tk.END)
+
+        # Real-time boundary auto-scroll
+        if event.y < 0:
+            self.yview_scroll(-1, "units")
+        elif event.y > self.winfo_height():
+            self.yview_scroll(1, "units")
+
+        curr = self.index(f"@{event.x},{event.y}")
+        if self.compare(curr, "<", anchor):
+            self.tag_add("sel", curr, anchor)
+        else:
+            self.tag_add("sel", anchor, curr)
+
+        self.mark_set(tk.INSERT, curr)
+        return "break"
 
     def select_all(self) -> str:
         self.tag_add("sel", "1.0", tk.END)

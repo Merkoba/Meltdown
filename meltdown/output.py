@@ -542,8 +542,8 @@ class Output(tk.Text):
             return "break"
 
         self.gestures = Gestures(self, self, self.on_right_click)
-
-        self.bind("<Button-1>", lambda e: self.on_click())
+        self.bind("<Button-1>", lambda e: self.on_click_custom(e))
+        self.bind("<B1-Motion>", lambda e: self.on_drag_custom(e))
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
         self.bind("<Button-2>", lambda e: self.on_middle_click(False, False))
         self.bind("<Control-Button-2>", lambda e: self.on_middle_click(True, False))
@@ -1077,6 +1077,35 @@ class Output(tk.Text):
         self.remove_highlights()
         self.display.unpick()
         inputcontrol.input.deselect_all()
+
+    def on_click_custom(self, event: Any) -> None:
+        self.mark_set("sel_anchor", f"@{event.x},{event.y}")
+        self.on_click()
+
+    def on_drag_custom(self, event: Any) -> str:
+        try:
+            anchor = self.index("sel_anchor")
+        except tk.TclError:
+            self.mark_set("sel_anchor", f"@{event.x},{event.y}")
+            anchor = self.index("sel_anchor")
+
+        self.tag_remove("sel", "1.0", tk.END)
+
+        # Real-time boundary auto-scroll
+        if event.y < 0:
+            self.yview_scroll(-1, "units")
+        elif event.y > self.winfo_height():
+            self.yview_scroll(1, "units")
+
+        curr = self.index(f"@{event.x},{event.y}")
+
+        if self.compare(curr, "<", anchor):
+            self.tag_add("sel", curr, anchor)
+        else:
+            self.tag_add("sel", anchor, curr)
+
+        self.mark_set(tk.INSERT, curr)
+        return "break"
 
     def on_button_release(self, event: Any) -> None:
         selected = self.get_selected_text()
