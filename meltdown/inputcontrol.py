@@ -403,7 +403,8 @@ class InputControl:
             self.set_trigger(trigger)
 
     def bind(self) -> None:
-        self.write_button.bind("<Button-2>", lambda e: self.write(True))
+        self.write_button.set_bind("<Button-2>", lambda e: self.write(True))
+        self.files_button.set_bind("<Button-2>", lambda e: filecontrol.edit_files(True))
         self.input.bind("<Button-3>", lambda e: self.on_input_right_click(e))
 
     def on_input_right_click(self, event: Any) -> None:

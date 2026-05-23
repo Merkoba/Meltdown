@@ -58,6 +58,9 @@ class ListBox(tk.Frame):
         self.inner_frame.bind("<Button-4>", self.on_mousewheel)
         self.inner_frame.bind("<Button-5>", self.on_mousewheel)
         self.inner_frame.bind("<MouseWheel>", self.on_mousewheel)
+        self.is_maximized = False
+        self.orig_width = self.canvas.cget("width")
+        self.orig_height = self.canvas.cget("height")
 
         if args.drag_and_drop:
             self.drop_target_register(DND_FILES)  # type: ignore
@@ -262,3 +265,20 @@ class ListBox(tk.Frame):
             self.add_file(path)
 
         return "break"
+
+    def max(self) -> None:
+        from .dialogs import Dialog
+
+        if self.is_maximized:
+            self.is_maximized = False
+            self.canvas.configure(width=self.orig_width, height=self.orig_height)
+        else:
+            self.is_maximized = True
+            width = app.main_frame.winfo_width() - 100
+            height = app.main_frame.winfo_height() - 250
+
+            if width > 0 and height > 0:
+                self.canvas.configure(width=width, height=height)
+
+        if Dialog.current_dialog:
+            Dialog.current_dialog.show()

@@ -398,6 +398,7 @@ class Dialog:
         ok_label: str = "Ok",
         commands: Commands | None = None,
         show_cancel: bool = True,
+        start_maximized: bool = False,
     ) -> None:
         from .listbox import ListBox
 
@@ -434,7 +435,11 @@ class Dialog:
             if cmd_cancel:
                 cmd_cancel(None)
 
+        def do_max() -> None:
+            listbox.max()
+
         dialog.build_commands(dialog, commands)
+        dialog.make_button("Max", lambda: do_max())
 
         if show_cancel:
             dialog.make_button("Cancel", cancel)
@@ -442,6 +447,9 @@ class Dialog:
         dialog.make_button(ok_label, ok)
         dialog.show()
         dialog.highlight_no_button()
+
+        if start_maximized:
+            listbox.max()
 
     @staticmethod
     def hide_all() -> None:

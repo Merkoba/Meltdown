@@ -84,6 +84,7 @@ class FileControl:
             files=file_list,
             ok_label="Ok",
             commands=cmds,
+            start_maximized=maxed,
         )
 
         listbox = Dialog.current_listbox
