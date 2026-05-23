@@ -92,6 +92,9 @@ class InputBox(tk.Text):
     def deselect_all(self) -> None:
         self.tag_remove("sel", "1.0", tk.END)
 
+    def to_bottom(self) -> None:
+        self.yview_moveto(1.0)
+
     def on_button_release(self, event: Any) -> None:
         selected = self.get_selected_text()
 
@@ -483,6 +486,7 @@ class InputControl:
 
     def set(self, text: str) -> None:
         self.input.set_text(text)
+        self.input.to_bottom()
         self.focus()
 
     def clear(self) -> None:
@@ -544,7 +548,7 @@ class InputControl:
             return
 
         if not files:
-            files = filecontrol.get_files(True)
+            files = filecontrol.get(True)
 
         text = self.replace_trigger(text)
         text = variables.replace_variables(text)

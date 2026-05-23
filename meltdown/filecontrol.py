@@ -16,7 +16,7 @@ from .menus import Menu
 class FileControl:
     def __init__(self) -> None:
         self.history_index = -1
-        self.files = ""
+        self.files: list[str] = []
 
     def pick_file(self, mode: str = "normal") -> None:
         from .widgets import widgets
@@ -31,7 +31,7 @@ class FileControl:
                 self.set_listbox(file)
 
     def add_file(self, file: str) -> None:
-        files = self.get_files()
+        files = self.get()
 
         if file in files:
             return
@@ -75,7 +75,7 @@ class FileControl:
             menu.show(event)
 
         def action(ans: dict[str, Any]) -> None:
-            self.set("\n".join(ans.get("files", [])))
+            self.set(ans.get("files", []))
 
         if not text:
             text = self.files
@@ -83,8 +83,7 @@ class FileControl:
         cmds = Commands()
         cmds.add("Browse", lambda e: self.browse(), no_hide=True)
         cmds.add("Tab", self.pick_tab, no_hide=True)
-
-        file_list = [f.strip() for f in text.split("\n") if f.strip()]
+        file_list = self.get()
 
         Dialog.show_listbox(
             "files",
@@ -126,29 +125,21 @@ class FileControl:
                 for child in item.winfo_children():
                     bind_rc(child)
 
-    def get_files(self, expand: bool = False) -> list[str]:
-        lb = self.get_listbox()
-        files = []
-
-        if lb:
-            files = lb.get_files()
-
-            if expand:
-                files = [utils.expand_home(f) for f in files]
-
-        return files
-
-
     def format_files(self, text: str) -> str:
         files = list(filter(None, map(str.strip, text.split("\n"))))
         return "\n".join(dict.fromkeys(files))
 
-    def set(self, text: str) -> None:
-        self.files = text
+    def set(self, files: list[str]) -> None:
+        self.files = files
         app.update_input()
 
-    def get(self) -> str:
-        return self.files.strip()
+    def get(self, expand: bool = False) -> str:
+        files = self.files
+
+        if expand:
+            files = [utils.expand_home(f) for f in files]
+
+        return files
 
     def pick_tab(self, ans: Any) -> None:
         from .display import display
@@ -171,7 +162,7 @@ class FileControl:
             self.pick_file()
 
     def clear(self) -> None:
-        self.set("")
+        self.set([])
 
     def set_listbox(self, file: str) -> None:
         lb = self.get_listbox()
