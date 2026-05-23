@@ -486,7 +486,7 @@ class InputControl:
 
     def set(self, text: str) -> None:
         self.input.set_text(text)
-        self.input.to_bottom()
+        self.to_bottom()
         self.focus()
 
     def clear(self) -> None:
@@ -814,6 +814,9 @@ class InputControl:
             new_text += " "
 
         self.set(new_text)
+
+    def to_bottom(self) -> None:
+        self.input.to_bottom()
 
 
 inputcontrol = InputControl()
