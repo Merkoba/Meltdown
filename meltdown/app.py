@@ -18,6 +18,7 @@ from typing import Any
 import psutil  # type: ignore
 from rich.console import Console
 from tkinterdnd2 import TkinterDnD  # type: ignore
+from tkinter import filedialog
 
 # Modules
 from .theme import Theme
@@ -1088,32 +1089,46 @@ class App:
         else:
             inputcontrol.files_button.set_font(app.theme.font("button"))
 
-    def file_dialog(self, title: str, initial_dir: str | Path | None, mode: str = "open", multiple: bool = False) -> Any:
+    def file_dialog(
+        self,
+        title: str,
+        initial_dir: str | Path | None,
+        mode: str = "open",
+        multiple: bool = False,
+    ) -> Any:
         if platform.system() not in ("Windows", "Darwin"):
             if shutil.which("kdialog"):
                 cmd = ["kdialog", "--title", title]
+
                 if mode == "save":
                     cmd.append("--getsavefilename")
                 else:
                     cmd.append("--getopenfilename")
+
                 cmd.append(str(initial_dir) if initial_dir else ".")
 
                 if multiple:
                     cmd.extend(["--multiple", "--separate-output"])
 
                 try:
-                    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+                    result = subprocess.run(
+                        cmd, capture_output=True, text=True, check=False
+                    )
+
                     if result.returncode == 0:
                         if multiple:
-                            files = result.stdout.strip().split('\n')
+                            files = result.stdout.strip().split("\n")
                             return [f for f in files if f]
+
                         return result.stdout.strip()
+
                     return [] if multiple else ""
                 except BaseException as e:
                     utils.error(e)
                     return [] if multiple else ""
             elif shutil.which("zenity"):
                 cmd = ["zenity", "--file-selection", "--title", title]
+
                 if mode == "save":
                     cmd.extend(["--save", "--confirm-overwrite"])
                 if multiple:
@@ -1121,36 +1136,44 @@ class App:
                 if initial_dir:
                     cmd.append(f"--filename={initial_dir}/")
                 try:
-                    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+                    result = subprocess.run(
+                        cmd, capture_output=True, text=True, check=False
+                    )
+
                     if result.returncode == 0:
                         if multiple:
-                            files = result.stdout.strip().split('\n')
+                            files = result.stdout.strip().split("\n")
                             return [f for f in files if f]
+
                         return result.stdout.strip()
+
                     return [] if multiple else ""
                 except BaseException as e:
                     utils.error(e)
                     return [] if multiple else ""
 
-        from tkinter import filedialog
-
         if mode == "save":
             res = filedialog.asksaveasfilename(title=title, initialdir=initial_dir)
             return res or ""
-        elif multiple:
+        if multiple:
             res = filedialog.askopenfilenames(title=title, initialdir=initial_dir)
             return list(res) if res else []
-        else:
-            res = filedialog.askopenfilename(title=title, initialdir=initial_dir)
-            return res or ""
+        res = filedialog.askopenfilename(title=title, initialdir=initial_dir)
+        return res or ""
 
-    def pick_file(self, title: str = "Select File", initial_dir: str | Path | None = None) -> str:
+    def pick_file(
+        self, title: str = "Select File", initial_dir: str | Path | None = None
+    ) -> str:
         return self.file_dialog(title, initial_dir, mode="open", multiple=False)
 
-    def save_file(self, title: str = "Save File", initial_dir: str | Path | None = None) -> str:
+    def save_file(
+        self, title: str = "Save File", initial_dir: str | Path | None = None
+    ) -> str:
         return self.file_dialog(title, initial_dir, mode="save", multiple=False)
 
-    def pick_files(self, title: str = "Select Files", initial_dir: str | Path | None = None) -> list[str]:
+    def pick_files(
+        self, title: str = "Select Files", initial_dir: str | Path | None = None
+    ) -> list[str]:
         return self.file_dialog(title, initial_dir, mode="open", multiple=True)
 
 
