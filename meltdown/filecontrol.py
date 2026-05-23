@@ -10,6 +10,7 @@ from .args import args
 from .utils import utils
 from .files import files
 from .dialogs import Dialog, Commands
+from .listbox import ListBox
 from .menus import Menu
 
 
@@ -31,20 +32,14 @@ class FileControl:
                 self.set_listbox(file)
 
     def add_file(self, file: str) -> None:
-        files = self.get()
+        lb = self.get_listbox()
 
-        if file in files:
-            return
-
-        files.append(file)
-        joint = "\n".join(files)
-        self.set_listbox(joint)
+        if lb:
+            lb.add_file(file)  # type: ignore
 
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
-        from .listbox import ListBox
-
         def on_right_click(event: Any, listbox: ListBox) -> None:
             menu = Menu()
             current_files = listbox.get_files()
@@ -76,9 +71,6 @@ class FileControl:
 
         def action(ans: dict[str, Any]) -> None:
             self.set(ans.get("files", []))
-
-        if not text:
-            text = self.files
 
         cmds = Commands()
         cmds.add("Browse", lambda e: self.browse(), no_hide=True)
@@ -168,9 +160,10 @@ class FileControl:
         lb = self.get_listbox()
 
         if lb:
+            lb.clear()
             lb.add_file(file)  # type: ignore
 
-    def get_listbox(self) -> None:
+    def get_listbox(self) -> tk.Widget | None:
         if Dialog.current_listbox:
             return Dialog.current_listbox
 

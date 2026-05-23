@@ -1155,25 +1155,27 @@ class App:
         if mode == "save":
             res = filedialog.asksaveasfilename(title=title, initialdir=initial_dir)
             return res or ""
+
         if multiple:
-            res = filedialog.askopenfilenames(title=title, initialdir=initial_dir)
-            return list(res) if res else []
+            res_lst = filedialog.askopenfilenames(title=title, initialdir=initial_dir)
+            return list(res_lst) if res_lst else []
+
         res = filedialog.askopenfilename(title=title, initialdir=initial_dir)
         return res or ""
 
     def pick_file(
         self, title: str = "Select File", initial_dir: str | Path | None = None
-    ) -> str:
+    ) -> Any:
         return self.file_dialog(title, initial_dir, mode="open", multiple=False)
 
     def save_file(
         self, title: str = "Save File", initial_dir: str | Path | None = None
-    ) -> str:
+    ) -> Any:
         return self.file_dialog(title, initial_dir, mode="save", multiple=False)
 
     def pick_files(
         self, title: str = "Select Files", initial_dir: str | Path | None = None
-    ) -> list[str]:
+    ) -> Any:
         return self.file_dialog(title, initial_dir, mode="open", multiple=True)
 
 

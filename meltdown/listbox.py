@@ -19,7 +19,7 @@ from .menus import Menu
 
 
 class ListBox(tk.Frame):
-    def __init__(self, parent: tk.Widget, *pargs: any, **kwargs: any) -> None:
+    def __init__(self, parent: tk.Widget, *pargs: Any, **kwargs: Any) -> None:
         super().__init__(parent, *pargs, **kwargs)
         self.configure(background=app.theme.dialog_background)
         self.items: list[tk.Frame] = []
@@ -147,7 +147,7 @@ class ListBox(tk.Frame):
         )
 
         btn_rm.pack(side="right", padx=5)
-        btn_rm.bind("<ButtonRelease-1>", lambda e, f=item_frame: self.remove_item(f))
+        btn_rm.bind("<ButtonRelease-1>", lambda e, f=item_frame: self.remove_item(f))  # type: ignore
 
         ToolTip(item_frame, tooltip_text)
         ToolTip(lbl, tooltip_text)
@@ -155,7 +155,7 @@ class ListBox(tk.Frame):
         for w in (item_frame, lbl):
             w.bind("<B1-Motion>", self.on_drag_motion)
             w.bind("<ButtonPress-1>", self.on_drag_start)
-            w.bind("<ButtonRelease-1>", lambda e, p=file_path: self.on_file_click(p))
+            w.bind("<ButtonRelease-1>", lambda e, p=file_path: self.on_file_click(p))  # type: ignore
             w.bind("<ButtonRelease-1>", self.on_drag_stop, add="+")
 
         for w in (item_frame, lbl, btn_rm):
