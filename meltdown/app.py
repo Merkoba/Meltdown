@@ -1075,5 +1075,19 @@ class App:
         files.write(path, text)
         return path
 
+    def update_input(self) -> None:
+        from .inputcontrol import inputcontrol
+        from .filecontrol import filecontrol
+
+        if inputcontrol.input.get():
+            inputcontrol.write_button.set_font(app.theme.font("button_highlight"))
+        else:
+            inputcontrol.write_button.set_font(app.theme.font("button"))
+
+        if filecontrol.get():
+            inputcontrol.files_button.set_font(app.theme.font("button_highlight"))
+        else:
+            inputcontrol.files_button.set_font(app.theme.font("button"))
+
 
 app = App()

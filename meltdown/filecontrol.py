@@ -109,10 +109,8 @@ class FileControl:
         return "\n".join(dict.fromkeys(files))
 
     def set(self, text: str) -> None:
-        from .inputcontrol import inputcontrol
-
         self.files = text
-        inputcontrol.update_buttons()
+        app.update_input()
 
     def get(self) -> str:
         return self.files.strip()

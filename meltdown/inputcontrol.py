@@ -57,6 +57,7 @@ class InputBox(tk.Text):
         from .keyboard import keyboard
 
         spellcheck.check(self)
+        app.update_input()
 
         if not keyboard.ctrl:
             self.changes.on_change()
@@ -90,6 +91,8 @@ class InputBox(tk.Text):
 
         if on_change:
             self.changes.on_change()
+
+        app.update_input()
 
     def clear(self, focus: bool = True) -> None:
         self.set_text("")
@@ -300,7 +303,6 @@ class InputControl:
     def set(self, text: str) -> None:
         self.input.set_text(text)
         self.focus()
-        self.update_buttons()
 
     def clear(self) -> None:
         self.input.clear()
@@ -413,8 +415,6 @@ class InputControl:
         elif scroll:
             display.toggle_scroll()
 
-        self.update_buttons()
-
     def setup(self) -> None:
         path = paths.autocomplete
 
@@ -520,7 +520,6 @@ class InputControl:
             oktext = ans["text"].strip()
             oktext = utils.remove_multiple_lines(oktext)
             self.set(oktext)
-            self.update_buttons()
 
         if not text:
             text = self.input.get().strip()
@@ -638,17 +637,6 @@ class InputControl:
     def on_drop(self, event: Any) -> str:
         self.set(event.data)
         return "break"
-
-    def update_buttons(self) -> None:
-        if self.input.get():
-            self.write_button.set_font(app.theme.font("button_highlight"))
-        else:
-            self.write_button.set_font(app.theme.font("button"))
-
-        if filecontrol.get():
-            self.files_button.set_font(app.theme.font("button_highlight"))
-        else:
-            self.files_button.set_font(app.theme.font("button"))
 
 
 inputcontrol = InputControl()
