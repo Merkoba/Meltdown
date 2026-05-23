@@ -713,13 +713,13 @@ Variables also work in the **Model** field.
 
 ## Files <a name="files"></a>
 
-The **Files** panel lets you attach file paths for text analysis or image input (with multimodal models). Files are consumed when used and removed from the input for subsequent prompts.
+There is an editor to paste file paths.
 
-Used paths are remembered in the session file, but their content is not.
+It also supports selecting tabs to reference.
 
-The panel includes a **Tab** button to pick an existing conversation tab as context. This lets you ask follow-up questions like *"Any more thoughts on this?"* referencing earlier discussions.
+These are used for context in the prompts.
 
-Add multiple files by separating paths with semicolons. An editor is available to paste paths line-by-line; it automatically joins them into a semicolon-separated list.
+This is located on the bottom right or with `/files`.
 
 ---
 

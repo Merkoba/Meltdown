@@ -544,6 +544,7 @@ class Output(tk.Text):
         self.gestures = Gestures(self, self, self.on_right_click)
 
         self.bind("<Button-1>", lambda e: self.on_click())
+        self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
         self.bind("<Button-2>", lambda e: self.on_middle_click(False, False))
         self.bind("<Control-Button-2>", lambda e: self.on_middle_click(True, False))
         self.bind("<Shift-Button-2>", lambda e: self.on_middle_click(False, True))
@@ -1075,6 +1076,12 @@ class Output(tk.Text):
         self.reset_drag()
         self.remove_highlights()
         self.display.unpick()
+
+    def on_button_release(self, event: Any) -> None:
+        selected = self.get_selected_text()
+
+        if selected and not selected.strip():
+            self.deselect_all()
 
     def on_middle_click(self, ctrl: bool = False, shift: bool = False) -> str:
         from .commands import commands
