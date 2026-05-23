@@ -465,9 +465,6 @@ class InputControl:
         return self.input.get()
 
     def history_up(self) -> None:
-        if self.get():
-            return
-
         inputs = self.get_history_list(no_multi=True)
 
         if not inputs:
@@ -478,9 +475,6 @@ class InputControl:
             self.apply_history(inputs)
 
     def history_down(self) -> None:
-        if self.get():
-            return
-
         inputs = self.get_history_list(no_multi=True)
 
         if not inputs:
@@ -491,6 +485,13 @@ class InputControl:
             self.apply_history(inputs)
         elif self.history_index == 0:
             self.clear()
+
+    def last_history(self) -> None:
+        if self.get():
+            return
+
+        self.reset_history_index()
+        self.history_up()
 
     def set(self, text: str) -> None:
         self.input.set_text(text)
