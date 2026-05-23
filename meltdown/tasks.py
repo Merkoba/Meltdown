@@ -42,7 +42,8 @@ class Task:
 
             if not self.first:
                 if self.now:
-                    self.run()
+                    if not model.is_busy():
+                        self.run()
 
                 self.first = True
 
@@ -56,10 +57,8 @@ class Task:
                 slept += 1
 
             if Tasks.enabled.is_set():
-                if args.task_debounce:
-                    if model.streaming:
-                        utils.sleep(args.task_debounce_delay)
-                        continue
+                if model.is_busy():
+                    continue
 
                 self.run()
 

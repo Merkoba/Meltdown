@@ -603,6 +603,9 @@ class Model:
     def is_loading(self) -> bool:
         return self.model_loading or self.stream_loading
 
+    def is_busy(self) -> bool:
+        return self.streaming or self.is_loading()
+
     def stop_stream(self) -> None:
         if self.current_stop_event is not None:
             self.current_stop_event.set()
