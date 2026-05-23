@@ -8,6 +8,7 @@ from spellchecker import SpellChecker
 
 # Modules
 from .app import app
+from .args import args
 from .config import config
 from .menus import Menu
 
@@ -60,10 +61,18 @@ class Spellcheck:
 
             for match in re.finditer(r"\b[A-Za-z]+(?:'[A-Za-z]+)?\b", line_text):
                 word = match.group()
+                start_pos = match.start()
+                prefix = line_text[:start_pos]
+
+                if args.command_prefix and prefix.endswith(args.command_prefix):
+                    continue
+
+                if args.variable_prefix and prefix.endswith(args.variable_prefix):
+                    continue
 
                 if word and len(word) >= config.spellcheck_min_length:
                     if not self.spell.known([word]):
-                        start_idx = f"{line_num}.{match.start()}"
+                        start_idx = f"{line_num}.{start_pos}"
                         end_idx = f"{line_num}.{match.end()}"
                         widget.tag_add("misspelled", start_idx, end_idx)
 
