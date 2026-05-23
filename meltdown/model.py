@@ -821,13 +821,14 @@ class Model:
             ref_tabconvo = display.get_tab_convo(ref_tab_id)
 
             if ref_tabconvo and ref_tabconvo.convo:
-                ref_convfo_items = ref_tabconvo.convo.items
+                tb_items = ref_tabconvo.convo.items
+
+                for rfi in tb_items:
+                    messages.append({"role": "user", "content": rfi.user})
+                    messages.append({"role": "assistant", "content": rfi.ai})
             else:
                 display.print(f"Error: Could not load tab {ref_tab_id}")
                 return None
-
-            original_file = prompt_file
-            prompt_files = []
 
         for tf in text_files:
             file_text = self.read_file(tf)
