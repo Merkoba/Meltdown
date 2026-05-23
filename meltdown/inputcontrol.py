@@ -152,11 +152,15 @@ class InputControl:
 
         top_frm = tk.Frame(btn_box, bg=app.theme.background_color)
         top_frm.pack(fill="x", pady=(3, 2))
+        top_frm.grid_columnconfigure(0, weight=1, uniform="btn")
+        top_frm.grid_columnconfigure(1, weight=1, uniform="btn")
         top_fd = FrameData(top_frm)
 
         self.write_button = widgetutils.make_button(
             top_fd, "Write", lambda e: self.write()
         )
+
+        self.write_button.grid(sticky="ew")
 
         ToolTip(self.write_button, tips["write_button"])
 
@@ -164,23 +168,31 @@ class InputControl:
             top_fd, "Files", lambda: filecontrol.edit_files()
         )
 
+        self.files_button.grid(sticky="ew")
+
         ToolTip(self.files_button, tips["files_button"])
 
         # Bottom row
 
         bot_frm = tk.Frame(btn_box, bg=app.theme.background_color)
         bot_frm.pack(fill="x", pady=(1, 0))
+        bot_frm.grid_columnconfigure(0, weight=1, uniform="btn")
+        bot_frm.grid_columnconfigure(1, weight=1, uniform="btn")
         bot_fd = FrameData(bot_frm)
 
         clear_button = widgetutils.make_button(
             bot_fd, "Clear", lambda: self.full_clear()
         )
 
+        clear_button.grid(sticky="ew")
+
         ToolTip(clear_button, tips["clear_button"])
 
         submit_button = widgetutils.make_button(
             bot_fd, "Send", lambda: self.submit(scroll=False),
         )
+
+        submit_button.grid(sticky="ew")
 
         submit_button.set_bind(
             "<Button-2>", lambda e: self.submit(scroll=False, no_history=True)
