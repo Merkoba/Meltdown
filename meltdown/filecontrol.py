@@ -81,7 +81,7 @@ class FileControl:
         cmds.add("Tab", self.pick_tab, no_hide=True)
 
         Dialog.show_textbox(
-            "input",
+            "files",
             "One file per line",
             lambda a: action(a),
             on_right_click=on_right_click,
