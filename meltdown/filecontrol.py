@@ -29,7 +29,7 @@ class FileControl:
             if mode == "add":
                 self.add_file(file)
             else:
-                self.set_textbox(file)
+                self.set_listbox(file)
 
     def add_file(self, file: str) -> None:
         files = self.get_files()
@@ -39,7 +39,7 @@ class FileControl:
 
         files.append(file)
         joint = "\n".join(files)
-        self.set_textbox(joint)
+        self.set_listbox(joint)
 
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
@@ -157,7 +157,7 @@ class FileControl:
             tab_id = display.current_tab
 
         text = f"Tab: {tab_id}"
-        self.set_textbox(text)
+        self.set_listbox(text)
 
     def browse(self) -> None:
         if args.browse_file_add:
@@ -168,9 +168,9 @@ class FileControl:
     def clear(self) -> None:
         self.set("")
 
-    def set_textbox(self, text: str) -> None:
-        if Dialog.current_textbox:
-            Dialog.current_textbox.space_item(text)  # type: ignore
+    def set_listbox(self, file: str) -> None:
+        if Dialog.current_listbox:
+            Dialog.current_listbox.add_file(file)  # type: ignore
 
 
 filecontrol = FileControl()

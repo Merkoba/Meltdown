@@ -13,6 +13,7 @@ from tkinterdnd2 import DND_FILES  # type: ignore
 from .app import app
 from .args import args
 from .tooltips import ToolTip
+from .display import display
 
 
 class ListBox(tk.Frame):
@@ -77,7 +78,9 @@ class ListBox(tk.Frame):
             return f"{kb:.2f} KB"
 
     def add_file(self, file_path: str) -> None:
-        if self.items.count(file_path) > 0:
+        files = self.get_files()
+
+        if file_path in files:
             return
 
         path = Path(file_path)
@@ -88,11 +91,20 @@ class ListBox(tk.Frame):
             size_bytes = 0
 
         size_str = self.format_size(size_bytes)
+        is_tab = file_path.startswith("Tab:")
 
-        if file_path.startswith("Tab:"):
-            tooltip_text = "Tab Reference"
+        if is_tab:
+            tab_id = file_path.split(":", 1)[1].strip()
+            tab = display.get_tab(tab_id)
+
+            if not tab:
+                return
+
+            tooltip_text = f"{tab.page.name} ({tab_id})"
+            text = tab.page.name
         else:
             tooltip_text = f"{path.resolve()}\n{size_str}"
+            text = path.name
 
         bg_color = app.theme.button_background
         fg_color = app.theme.button_foreground
@@ -102,7 +114,7 @@ class ListBox(tk.Frame):
 
         lbl = tk.Label(
             item_frame,
-            text=path.name,
+            text=text,
             background=bg_color,
             foreground=fg_color,
             anchor="w",
