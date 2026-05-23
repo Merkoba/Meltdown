@@ -14,7 +14,6 @@ from tkinterdnd2 import DND_FILES  # type: ignore
 from .app import app
 from .args import args
 from .tooltips import ToolTip
-from .display import display
 from .menus import Menu
 
 
@@ -92,6 +91,8 @@ class ListBox(tk.Frame):
         return f"{kb:.2f} KB"
 
     def add_file(self, file_path: str) -> None:
+        from .display import display
+
         files = self.get_files()
 
         if file_path in files:
@@ -167,6 +168,8 @@ class ListBox(tk.Frame):
         self.after(10, lambda: self.canvas.yview_moveto(1.0))
 
     def on_file_click(self, file_path: str) -> None:
+        from .display import display
+
         if Menu.current_menu:
             Menu.hide_all()
             return

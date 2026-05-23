@@ -109,7 +109,7 @@ class FileControl:
                     for child in last_item.winfo_children():
                         bind_rc(child)
 
-            listbox.add_file = new_add_file
+            listbox.add_file = new_add_file  # type: ignore[method-assign]
 
             for item in listbox.items:
                 bind_rc(item)
@@ -145,7 +145,11 @@ class FileControl:
             tab_id = display.current_tab
 
         text = f"Tab: {tab_id}"
-        self.set_listbox(text)
+
+        if args.browse_file_add:
+            self.add_file(text)
+        else:
+            self.set_listbox(text)
 
     def browse(self) -> None:
         if args.browse_file_add:
