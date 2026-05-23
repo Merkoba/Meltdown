@@ -34,6 +34,7 @@ class Command:
                 "entry": Dialog.get_entry(),
                 "msgbox": Dialog.get_msgbox(),
                 "textbox": Dialog.get_textbox(),
+                "listbox": Dialog.get_listbox(),
             }
 
             if not self.no_hide:
@@ -61,6 +62,7 @@ class Commands:
 class Dialog:
     current_dialog: Dialog | None = None
     current_textbox: tk.Widget | None = None
+    current_listbox: tk.Widget | None = None
 
     @staticmethod
     def open() -> bool:
@@ -89,6 +91,13 @@ class Dialog:
                 return str(Dialog.current_textbox.get("1.0", tk.END))  # type: ignore
 
         return ""
+
+    @staticmethod
+    def get_listbox() -> list[str]:
+        if Dialog.current_listbox:
+            return Dialog.current_listbox.get_files()  # type: ignore
+
+        return []
 
     @staticmethod
     def show_dialog(
@@ -380,6 +389,61 @@ class Dialog:
             textbox.max()
 
     @staticmethod
+    def show_listbox(
+        id_: str,
+        text: str,
+        cmd_ok: Action,
+        cmd_cancel: Action | None = None,
+        files: list[str] | None = None,
+        ok_label: str = "Ok",
+        commands: Commands | None = None,
+        show_cancel: bool = True,
+    ) -> None:
+        from .listbox import ListBox
+
+        if Dialog.open():
+            curr = Dialog.current_dialog
+
+            if curr:
+                if curr.id_ == id_:
+                    lb = Dialog.current_listbox
+
+                    if lb:
+                        lb.focus_set()
+
+                    return
+
+        dialog = Dialog(text, top_frame=True, id_=id_)
+        listbox = ListBox(dialog.top_frame)
+        listbox.pack(padx=3, pady=3, expand=True, fill=tk.BOTH)
+
+        if files:
+            for f in files:
+                listbox.add_file(f)
+
+        Dialog.current_listbox = listbox
+
+        def ok(event: Any = None) -> None:
+            ans = {"files": listbox.get_files()}
+            dialog.hide()
+            cmd_ok(ans)
+
+        def cancel(event: Any = None) -> None:
+            dialog.hide()
+
+            if cmd_cancel:
+                cmd_cancel(None)
+
+        dialog.build_commands(dialog, commands)
+
+        if show_cancel:
+            dialog.make_button("Cancel", cancel)
+
+        dialog.make_button(ok_label, ok)
+        dialog.show()
+        dialog.highlight_no_button()
+
+    @staticmethod
     def hide_all() -> None:
         if Dialog.current_dialog:
             Dialog.current_dialog.hide()
@@ -410,6 +474,7 @@ class Dialog:
 
         Dialog.current_dialog = self
         Dialog.current_textbox = None
+        Dialog.current_listbox = None
 
     def make(self, text: str, with_top_frame: bool = False) -> None:
         from .menus import Menu

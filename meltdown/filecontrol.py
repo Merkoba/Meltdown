@@ -43,13 +43,12 @@ class FileControl:
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
-        from .textbox import TextBox
+        from .listbox import ListBox
 
-        def on_right_click(event: Any, textbox: TextBox) -> None:
+        def on_right_click(event: Any, listbox: ListBox) -> None:
             menu = Menu()
 
-            text = textbox.get_text()
-            menu.add(text="Copy", command=lambda e: textbox.copy())
+            text = textbox.get_files()
             menu.add(text="Paste", command=lambda e: textbox.paste())
 
             if text:
@@ -77,7 +76,7 @@ class FileControl:
         cmds.add("Browse", lambda e: self.browse(), no_hide=True)
         cmds.add("Tab", self.pick_tab, no_hide=True)
 
-        Dialog.show_textbox(
+        Dialog.show_listbox(
             "files",
             "Files or Tabs for Context",
             lambda a: action(a),
