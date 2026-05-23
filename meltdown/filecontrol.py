@@ -35,7 +35,7 @@ class FileControl:
         lb = self.get_listbox()
 
         if lb:
-            lb.add_file(file)  # type: ignore
+            lb.add_file(file)
 
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
@@ -88,9 +88,9 @@ class FileControl:
 
         listbox = Dialog.current_listbox
 
-        if listbox:
+        if isinstance(listbox, ListBox):
 
-            def bind_rc(w: tk.Widget) -> None:
+            def bind_rc(w: tk.Widget | tk.Toplevel) -> None:
                 w.bind("<Button-3>", lambda e: on_right_click(e, listbox))
 
             bind_rc(listbox)
@@ -125,7 +125,7 @@ class FileControl:
         self.files = files
         app.update_input()
 
-    def get(self, expand: bool = False) -> str:
+    def get(self, expand: bool = False) -> list[str]:
         files = self.files
 
         if expand:
@@ -161,10 +161,10 @@ class FileControl:
 
         if lb:
             lb.clear()
-            lb.add_file(file)  # type: ignore
+            lb.add_file(file)
 
-    def get_listbox(self) -> tk.Widget | None:
-        if Dialog.current_listbox:
+    def get_listbox(self) -> ListBox | None:
+        if isinstance(Dialog.current_listbox, ListBox):
             return Dialog.current_listbox
 
         return None
