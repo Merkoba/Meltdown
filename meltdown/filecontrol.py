@@ -36,7 +36,7 @@ class FileControl:
             if mode == "add":
                 self.add_file(file)
             else:
-                self.set(file)
+                self.set_textbox(file)
 
     def add_file(self, file: str) -> None:
         files = self.get_files()
@@ -46,7 +46,7 @@ class FileControl:
 
         files.append(file)
         joint = "\n".join(files)
-        self.set(joint)
+        self.set_textbox(joint)
 
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
@@ -82,6 +82,7 @@ class FileControl:
             text = self.files
 
         cmds = Commands()
+        cmds.add("Browse", lambda e: self.browse(), no_hide=True)
         cmds.add("Tab", self.pick_tab, no_hide=True)
 
         Dialog.show_textbox(
@@ -126,9 +127,8 @@ class FileControl:
         if not tab_id:
             tab_id = display.current_tab
 
-        if Dialog.current_textbox:
-            text = f"Tab: {tab_id}"
-            Dialog.current_textbox.space_item(text)
+        text = f"Tab: {tab_id}"
+        self.set_textbox(text)
 
     def parse_drop_files(self, data: Any) -> list[str]:
         if isinstance(data, list):
@@ -161,6 +161,10 @@ class FileControl:
 
     def clear(self) -> None:
         self.set("")
+
+    def set_textbox(self, text: str) -> None:
+        if Dialog.current_textbox:
+            Dialog.current_textbox.space_item(text)
 
 
 filecontrol = FileControl()

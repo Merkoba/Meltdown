@@ -7,7 +7,7 @@ from typing import Any
 
 # Libraries
 from spellchecker import SpellChecker
-from tkinterdnd2 import DND_TEXT  # type: ignore
+from tkinterdnd2 import DND_TEXT, DND_FILES  # type: ignore
 
 # Modules
 from .app import app
@@ -52,6 +52,12 @@ class InputBox(tk.Text):
         self.bind("<FocusIn>", lambda e: spellcheck.check(self))
         self.bind("<Map>", lambda e: spellcheck.check(self))
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
+
+        if args.drag_and_drop:
+            self.drop_target_register(DND_TEXT, DND_FILES)  # type: ignore
+            self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
+            self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
+            self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
 
     def on_key_release(self, event: Any) -> None:
         from .keyboard import keyboard
@@ -129,6 +135,11 @@ class InputBox(tk.Text):
     def check_placeholder(self) -> None:
         pass
 
+    def on_drop(self, event: Any) -> str:
+        self.set_text(event.data)
+        return "break"
+
+
 class InputControl:
     def __init__(self) -> None:
         self.history_index = -1
@@ -152,12 +163,6 @@ class InputControl:
         widgets.input = self.input
         widgets.input_frame = frame_data.frame
         ToolTip(self.input, tips["input"])
-
-        if args.drag_and_drop:
-            self.input.drop_target_register(DND_TEXT)  # type: ignore
-            self.input.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
-            self.input.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
-            self.input.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
 
         btn_box = tk.Frame(frame_data.frame, bg=app.theme.background_color)
         btn_box.grid(row=0, column=1, sticky="ns", padx=(0, 3), pady=0)
@@ -625,10 +630,6 @@ class InputControl:
             new_text += " "
 
         self.set(new_text)
-
-    def on_drop(self, event: Any) -> str:
-        self.set(event.data)
-        return "break"
 
 
 inputcontrol = InputControl()
