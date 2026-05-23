@@ -109,7 +109,7 @@ class CommandSpec:
         self.add_cmd(
             "clearinput",
             "Clear the input and the files",
-            lambda a=None: inputcontrol.fullclear(force=a),
+            lambda a=None: inputcontrol.full_clear(force=a),
         )
 
         self.add_cmd(

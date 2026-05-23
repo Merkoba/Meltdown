@@ -86,7 +86,7 @@ class Dialog:
     def get_textbox() -> str:
         if Dialog.current_textbox:
             if Dialog.current_textbox:
-                return Dialog.current_textbox.get("1.0", tk.END)
+                return str(Dialog.current_textbox.get("1.0", tk.END))  # type: ignore
 
         return ""
 

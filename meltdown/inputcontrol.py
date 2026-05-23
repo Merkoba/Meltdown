@@ -76,6 +76,17 @@ class InputBox(tk.Text):
         spellcheck.check(self)
         self.changes.on_change()
 
+    def smart_space(self) -> None:
+        text = self.get()
+
+        if not text:
+            return
+
+        if text[-1] == " ":
+            return
+
+        self.insert_text(" ")
+
     def get(self, *args: Any, **kwargs: Any) -> str:  # type: ignore[override]
         if not args:
             return super().get("1.0", tk.END).strip()
@@ -202,7 +213,6 @@ class InputControl:
         )
 
         clear_button.grid(sticky="ew")
-
         ToolTip(clear_button, tips["full_clear_button"])
 
         submit_button = widgetutils.make_button(

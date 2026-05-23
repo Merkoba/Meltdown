@@ -159,7 +159,7 @@ class FileControl:
 
     def set_textbox(self, text: str) -> None:
         if Dialog.current_textbox:
-            Dialog.current_textbox.space_item(text)
+            Dialog.current_textbox.space_item(text)  # type: ignore
 
 
 filecontrol = FileControl()

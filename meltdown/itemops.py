@@ -51,7 +51,7 @@ class ItemOps:
 
         user_text = item.user
         ai_text = item.ai
-        file = item.file
+        file = item.files
 
         both_text = f"User: {user_text}\n\nAI: {ai_text}"
         no_history = history_mode == "no_history"
@@ -247,8 +247,8 @@ class ItemOps:
                 t_words = utils.singular_or_plural(w_ai, "word", "words")
                 text += f"\nThoughts: {t_w_ai} {t_words} ({len(thoughts)} chars)"
 
-        if item.file:
-            text += utils.no_break(f"\n\nFile: {item.file}")
+        if item.files:
+            text += utils.no_break(f"\n\nFile: {item.files}")
 
         if item.seed is not None:
             text += f"\n\nSeed: {item.seed}"
