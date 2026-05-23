@@ -447,7 +447,6 @@ class InputControl:
     def apply_history(self, inputs: list[str]) -> None:
         text = inputs[self.history_index]
         self.set(text)
-        self.input.focus_end()
 
     def get_history_list(
         self, force_no_cmds: bool = False, no_multi: bool = False
@@ -486,7 +485,8 @@ class InputControl:
 
     def set(self, text: str) -> None:
         self.input.set_text(text)
-        self.to_bottom()
+        self.input.update_idletasks()
+        self.input.focus_end()
         self.focus()
 
     def clear(self) -> None:
