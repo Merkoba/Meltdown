@@ -166,6 +166,10 @@ class ListBox(tk.Frame):
         self.after(10, lambda: self.canvas.yview_moveto(1.0))
 
     def on_file_click(self, file_path: str) -> None:
+        if Menu.current_menu:
+            Menu.hide_all()
+            return
+
         if self.dragged:
             return
 
