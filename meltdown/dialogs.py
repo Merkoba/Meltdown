@@ -352,6 +352,9 @@ class Dialog:
             cmd_cancel=cmd_cancel,
             on_right_click=on_right_click,
             spellcheck=spellcheck,
+            commands=commands,
+            show_cancel=show_cancel,
+            ok_label=ok_label,
         )
 
         def do_max() -> None:

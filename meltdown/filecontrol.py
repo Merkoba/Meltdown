@@ -52,7 +52,6 @@ class FileControl:
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
         from .textbox import TextBox
-        from .inputcontrol import inputcontrol
 
         def on_right_click(event: Any, textbox: TextBox) -> None:
             menu = Menu()
@@ -78,7 +77,6 @@ class FileControl:
 
         def action(ans: dict[str, Any]) -> None:
             self.set(ans["text"])
-            inputcontrol.update_buttons()
 
         if not text:
             text = self.files
@@ -111,7 +109,10 @@ class FileControl:
         return "\n".join(dict.fromkeys(files))
 
     def set(self, text: str) -> None:
+        from .inputcontrol import inputcontrol
+
         self.files = text
+        inputcontrol.update_buttons()
 
     def get(self) -> str:
         return self.files.strip()
@@ -128,7 +129,8 @@ class FileControl:
             tab_id = display.current_tab
 
         if Dialog.current_textbox:
-            Dialog.current_textbox.space_item(tab_id)
+            text = f"Tab: {tab_id}"
+            Dialog.current_textbox.space_item(text)
 
     def parse_drop_files(self, data: Any) -> list[str]:
         if isinstance(data, list):

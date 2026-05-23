@@ -33,7 +33,7 @@
 
           buildInputs = [
             pkgs.libX11
-            pkgs.xorg.libXcursor
+            pkgs.libXcursor
             pkgs.stdenv.cc.cc.lib
             pkgs.tcl
             pkgs.tk

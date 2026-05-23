@@ -79,6 +79,7 @@ class InputBox(tk.Text):
         self.delete("1.0", tk.END)
         self.insert("1.0", text)
         self.changes.on_change()
+        self.update_buttons()
 
     def clear(self, focus: bool = True) -> None:
         self.set_text("")
@@ -401,6 +402,8 @@ class InputControl:
         elif scroll:
             display.toggle_scroll()
 
+        self.update_buttons()
+
     def setup(self) -> None:
         path = paths.autocomplete
 
@@ -513,8 +516,6 @@ class InputControl:
 
         if text and add_line:
             text += "\n"
-
-        self.clear()
 
         Dialog.show_textbox(
             "input",

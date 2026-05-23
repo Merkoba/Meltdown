@@ -15,7 +15,7 @@ from .app import app
 from .args import args
 from .config import config
 from .utils import utils
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .keyboard import keyboard
 from .menus import Menu
 from .spellcheck import spellcheck
@@ -30,6 +30,9 @@ class TextBox(tk.Text):
         cmd_cancel: Callable[..., Any] | None = None,
         on_right_click: Callable[..., Any] | None = None,
         spellcheck: bool = True,
+        commands: Commands | None = None,
+        show_cancel: bool = True,
+        ok_label: str = "Ok",
     ) -> None:
         from .changes import Changes
 
@@ -69,6 +72,9 @@ class TextBox(tk.Text):
         self.cmd_cancel = cmd_cancel
         self.on_right_click = on_right_click
         self.text = text
+        self.commands = commands
+        self.show_cancel = show_cancel
+        self.ok_label = ok_label
         self.set_binds()
 
         self.grid(row=0, column=0, padx=3, pady=3, sticky="nsew")
@@ -187,6 +193,10 @@ class TextBox(tk.Text):
                 self.cmd_cancel,
                 value=value,
                 on_right_click=self.on_right_click,
+                ok_label=self.ok_label,
+                commands=self.commands,
+                show_cancel=self.show_cancel,
+                spellcheck=self.spellcheck,
             )
         else:
             self.maximize()
