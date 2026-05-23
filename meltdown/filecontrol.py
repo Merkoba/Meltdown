@@ -127,12 +127,17 @@ class FileControl:
                     bind_rc(child)
 
     def get_files(self, expand: bool = False) -> list[str]:
-        files = list(filter(None, map(str.strip, self.files.split("\n"))))
+        lb = self.get_listbox()
+        files = []
 
-        if expand:
-            files = [utils.expand_home(f) for f in files]
+        if lb:
+            files = lb.get_files()
+
+            if expand:
+                files = [utils.expand_home(f) for f in files]
 
         return files
+
 
     def format_files(self, text: str) -> str:
         files = list(filter(None, map(str.strip, text.split("\n"))))
@@ -169,8 +174,16 @@ class FileControl:
         self.set("")
 
     def set_listbox(self, file: str) -> None:
+        lb = self.get_listbox()
+
+        if lb:
+            lb.add_file(file)  # type: ignore
+
+    def get_listbox(self) -> None:
         if Dialog.current_listbox:
-            Dialog.current_listbox.add_file(file)  # type: ignore
+            return Dialog.current_listbox
+
+        return None
 
 
 filecontrol = FileControl()
