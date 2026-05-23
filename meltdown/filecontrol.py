@@ -4,14 +4,11 @@ from __future__ import annotations
 import re
 from typing import Any
 
-# Libraries
-
 # Modules
 from .app import app
 from .args import args
 from .utils import utils
 from .files import files
-from .filepicker import FilePicker
 from .dialogs import Dialog, Commands
 from .menus import Menu
 
@@ -25,9 +22,9 @@ class FileControl:
         from .widgets import widgets
 
         initial_dir = widgets.get_dir(None, "files")
-        file = FilePicker.create("Load File", initial_dir)
+        files = app.pick_files("Load File(s)", initial_dir)
 
-        if file:
+        for file in files:
             if mode == "add":
                 self.add_file(file)
             else:
