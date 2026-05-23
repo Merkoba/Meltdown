@@ -278,9 +278,11 @@ class Formats:
                 if files and key == "user":
                     files = item.files
 
-                    if files:
-                        for f in files:
-                            log += f"File: {f}\n\n"
+                    if item.files:
+                        for f in item.files:
+                            log += f"File: {f}\n"
+
+                        log += "\n"
 
             if i < len(items) - 1 and separate:
                 log += "---\n\n"
@@ -377,10 +379,11 @@ class Formats:
                 log += f"{value}\n\n"
 
                 if files and key == "user":
-                    files = item.files
+                    if item.files:
+                        for f in item.files:
+                            log += f"**File:** {f}\n"
 
-                    for f in files:
-                        log += f"**File:** {f}\n\n"
+                        log += "\n"
 
             if i < len(items) - 1 and separate:
                 log += "---\n\n"
