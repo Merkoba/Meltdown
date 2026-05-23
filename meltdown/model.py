@@ -668,12 +668,12 @@ class Model:
         tab_id: str,
     ) -> tuple[list[dict[str, str]], Item] | None:
         prompt_text = prompt.get("text", "").strip()
-        prompt_files = prompt.get("files", []).strip()
+        prompt_files = prompt.get("files", [])
         prompt_user = prompt.get("user", "").strip()
         no_history = prompt.get("no_history", False)
         history_cutoff = prompt.get("history_cutoff", -1)
         internal = prompt.get("internal", None)
-        original_file = prompt_file
+        original_files = prompt_files
 
         for pf in prompt_files:
             if pf.lower().startswith("tab:"):
@@ -710,7 +710,7 @@ class Model:
         log_dict: dict[str, Any] = {}
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
-        log_dict["files"] = original_file
+        log_dict["files"] = original_files
         log_dict["model"] = utils.last_slash(self.loaded_model)
         log_dict["seed"] = config.seed
         log_dict["history"] = config.history
@@ -875,7 +875,7 @@ class Model:
             text=prompt_user,
             tab_id=tab_id,
             original=o_text,
-            file=original_file,
+            file=original_files,
         )
 
         display.prompt(
