@@ -645,7 +645,6 @@ class Model:
             return
 
         self.stop_stream()
-
         stop_event = threading.Event()
         self.current_stop_event = stop_event
 

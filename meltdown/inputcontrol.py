@@ -149,17 +149,17 @@ class InputControl:
         top_frm.pack(fill="x", pady=(3, 2))
         top_fd = FrameData(top_frm)
 
-        clear_button = widgetutils.make_button(
-            top_fd, "Clear", lambda: self.full_clear()
+        self.write_button = widgetutils.make_button(
+            top_fd, "Write", lambda e: self.write()
         )
 
-        ToolTip(clear_button, tips["clear_button"])
+        ToolTip(self.write_button, tips["write_button"])
 
-        self.edit_files_button = widgetutils.make_button(
+        self.files_button = widgetutils.make_button(
             top_fd, "Files", lambda: filecontrol.edit_files()
         )
 
-        ToolTip(self.edit_files_button, tips["edit_files_button"])
+        ToolTip(self.files_button, tips["files_button"])
 
         # Bottom row
 
@@ -167,11 +167,11 @@ class InputControl:
         bot_frm.pack(fill="x", pady=(1, 0))
         bot_fd = FrameData(bot_frm)
 
-        self.write_button = widgetutils.make_button(
-            bot_fd, "Write", lambda e: self.write()
+        clear_button = widgetutils.make_button(
+            bot_fd, "Clear", lambda: self.full_clear()
         )
 
-        ToolTip(self.write_button, tips["write_button"])
+        ToolTip(clear_button, tips["clear_button"])
 
         submit_button = widgetutils.make_button(
             bot_fd, "Send", lambda: self.submit(scroll=False),
@@ -615,10 +615,16 @@ class InputControl:
         return "break"
 
     def update_buttons(self) -> None:
+        if self.get():
+            if filecontrol.get():
+                self.write_button.set_font(app.theme.font("button_highlight"))
+            else:
+                self.write_button.set_font(app.theme.font("button"))
+
         if filecontrol.get():
-            self.edit_files_button.configure(underline=1)
+            self.files_button.set_font(app.theme.font("button_highlight"))
         else:
-            self.edit_files_button.configure(underline=0)
+            self.files_button.set_font(app.theme.font("button"))
 
 
 inputcontrol = InputControl()
