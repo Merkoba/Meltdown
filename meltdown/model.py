@@ -668,37 +668,17 @@ class Model:
         tab_id: str,
     ) -> tuple[list[dict[str, str]], Item] | None:
         prompt_text = prompt.get("text", "").strip()
-        prompt_file = prompt.get("file", "").strip()
+        prompt_files = prompt.get("files", []).strip()
         prompt_user = prompt.get("user", "").strip()
         no_history = prompt.get("no_history", False)
         history_cutoff = prompt.get("history_cutoff", -1)
         internal = prompt.get("internal", None)
-        ref_convo_items = None
-
-        if prompt_file.lower().startswith("tab:"):
-            ref_tab_id = prompt_file.split(":", 1)[1].strip()
-            ref_tabconvo = display.get_tab_convo(ref_tab_id)
-
-            if ref_tabconvo and ref_tabconvo.convo:
-                ref_convo_items = ref_tabconvo.convo.items
-            else:
-                display.print(f"Error: Could not load tab {ref_tab_id}")
-                return None
-
-            original_file = prompt_file
-            prompt_files = []
-        else:
-            original_file = prompt_file
-
-            prompt_files = list(
-                dict.fromkeys(
-                    files.clean_path(f.strip())
-                    for f in prompt_file.split(";")
-                    if f.strip()
-                )
-            )
+        original_file = prompt_file
 
         for pf in prompt_files:
+            if pf.lower().startswith("tab:"):
+                continue
+
             if (not utils.is_url(pf)) and (not Path(pf).exists()):
                 display.print(f"Error: File not found: {pf}")
                 return None
@@ -706,7 +686,7 @@ class Model:
         prompt_text = self.limit_tokens(prompt_text)
         original_text = prompt_text
 
-        if (not prompt_text) and (not prompt_files) and (ref_convo_items is None):
+        if (not prompt_text) and (not prompt_files):
             return None
 
         if not self.loaded_model:
@@ -730,7 +710,7 @@ class Model:
         log_dict: dict[str, Any] = {}
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
-        log_dict["file"] = original_file
+        log_dict["files"] = original_file
         log_dict["model"] = utils.last_slash(self.loaded_model)
         log_dict["seed"] = config.seed
         log_dict["history"] = config.history
@@ -766,9 +746,7 @@ class Model:
 
         history_items = []
 
-        if ref_convo_items is not None:
-            history_items = ref_convo_items
-        elif tabconvo.convo.items and config.history and (not no_history):
+        if tabconvo.convo.items and config.history and (not no_history):
             history_items = tabconvo.convo.items
 
         if history_items:
@@ -808,17 +786,21 @@ class Model:
 
         prompt_text = utils.replace_keywords(prompt_text)
 
-        if (not prompt_text) and (not prompt_files) and (ref_convo_items is None):
+        if (not prompt_text) and (not prompt_files):
             return None
 
+        tab_files = []
         image_files = []
         text_files = []
 
         for pf in prompt_files:
+            is_tab = False
             is_image = False
             ext = Path(pf).suffix.lower()
 
-            if ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
+            if pf.lower().startswith("tab:"):
+                is_tab = True
+            elif ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
                 is_image = True
             elif utils.is_url(pf):
                 if any(
@@ -827,10 +809,25 @@ class Model:
                 ):
                     is_image = True
 
-            if is_image:
+            if is_tab:
+                tab_files.append(pf)
+            elif is_image:
                 image_files.append(pf)
             else:
                 text_files.append(pf)
+
+        for tbf in tab_files:
+            ref_tab_id = prompt_files.split(":", 1)[1].strip()
+            ref_tabconvo = display.get_tab_convo(ref_tab_id)
+
+            if ref_tabconvo and ref_tabconvo.convo:
+                ref_convfo_items = ref_tabconvo.convo.items
+            else:
+                display.print(f"Error: Could not load tab {ref_tab_id}")
+                return None
+
+            original_file = prompt_file
+            prompt_files = []
 
         for tf in text_files:
             file_text = self.read_file(tf)
@@ -1520,7 +1517,7 @@ class Model:
             log_dict["max_tokens"] = config.max_tokens
             log_dict["temperature"] = config.temperature
             log_dict["format"] = config.format
-            log_dict["file"] = ""
+            log_dict["files"] = []
 
             tabconvo.convo.add(log_dict)
             tabconvo.convo.update()

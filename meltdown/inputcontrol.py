@@ -67,6 +67,9 @@ class InputBox(tk.Text):
     def get_text(self) -> str:
         return self.get()
 
+    def change_value(self) -> None:
+        return self.get()
+
     def set_text(self, text: str, *args: Any, **kwargs: Any) -> None:
         self.delete("1.0", tk.END)
         self.insert("1.0", text)
@@ -264,9 +267,6 @@ class InputControl:
         self.input.set_text(text)
         self.focus()
 
-    def change_value(self) -> None:
-        return self.get()
-
     def clear(self) -> None:
         self.input.clear()
         self.reset_history_index()
@@ -312,9 +312,9 @@ class InputControl:
             return
 
         if file:
-            files = [file]
+            fls = [file]
         else:
-            files = filecontrol.get_files(True)
+            fls = filecontrol.get_files(True)
 
         text = self.replace_trigger(text)
         text = variables.replace_variables(text)
@@ -354,13 +354,11 @@ class InputControl:
             if model.model_loading:
                 return
 
-            prompt = {"text": text, "file": file, "no_history": no_history}
+            prompt = {"text": text, "files": fls, "no_history": no_history}
             files.add_system(config.system)
             files.add_model(config.model)
 
-            if file:
-                fls = list(filter(None, map(str.strip, file.split(";"))))
-
+            if fls:
                 for f in fls:
                     files.add_file(f)
 
