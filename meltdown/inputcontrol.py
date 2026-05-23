@@ -48,10 +48,18 @@ class InputBox(tk.Text):
         self.configure(highlightcolor=app.theme.button_hover_background)
         self.changes = Changes(self)
 
-        self.bind("<KeyRelease>", lambda e: spellcheck.check(self))
+        self.bind("<KeyRelease>", lambda e: self.on_key_release(e))
         self.bind("<FocusIn>", lambda e: spellcheck.check(self))
         self.bind("<Map>", lambda e: spellcheck.check(self))
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
+
+    def on_key_release(self, event: Any) -> None:
+        from .keyboard import keyboard
+
+        spellcheck.check(self)
+
+        if not keyboard.ctrl:
+            self.changes.on_change()
 
     def select_all(self) -> str:
         self.tag_add("sel", "1.0", tk.END)
@@ -72,14 +80,16 @@ class InputBox(tk.Text):
     def get_text(self) -> str:
         return self.get()
 
-    def change_value(self) -> None:
+    def change_value(self) -> str:
         return self.get()
 
     def set_text(self, text: str, *args: Any, **kwargs: Any) -> None:
+        on_change = kwargs.get("on_change", True)
         self.delete("1.0", tk.END)
         self.insert("1.0", text)
-        self.changes.on_change()
-        self.update_buttons()
+
+        if on_change:
+            self.changes.on_change()
 
     def clear(self, focus: bool = True) -> None:
         self.set_text("")
@@ -290,6 +300,7 @@ class InputControl:
     def set(self, text: str) -> None:
         self.input.set_text(text)
         self.focus()
+        self.update_buttons()
 
     def clear(self) -> None:
         self.input.clear()

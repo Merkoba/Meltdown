@@ -1,14 +1,15 @@
 from __future__ import annotations
 
+# Standard
+from typing import Any
+
 # Modules
 from .app import app
 from .config import config
-from .entrybox import EntryBox
-from .textbox import TextBox
 
 
 class Changes:
-    def __init__(self, widget: EntryBox | TextBox) -> None:
+    def __init__(self, widget: Any) -> None:
         self.widget = widget
         self.changes_delay = config.changes_delay
         self.changes_after = ""
@@ -20,25 +21,27 @@ class Changes:
         widget.bind("<Control-Shift-KeyPress-z>", lambda e: self.redo())
         widget.bind("<Control-Shift-KeyPress-Z>", lambda e: self.redo())
 
-    def undo(self) -> None:
+    def undo(self) -> str:
         self.changes_index -= 1
 
         if self.changes_index < 0:
             self.changes_index = 0
-            return
+            return "break"
 
         text = self.changes[self.changes_index]
         self.widget.set_text(text, on_change=False)
+        return "break"
 
-    def redo(self) -> None:
+    def redo(self) -> str:
         self.changes_index += 1
 
         if self.changes_index >= len(self.changes):
             self.changes_index = len(self.changes) - 1
-            return
+            return "break"
 
         text = self.changes[self.changes_index]
         self.widget.set_text(text, on_change=False)
+        return "break"
 
     def on_change(self) -> None:
         if self.changes_after:
@@ -54,12 +57,13 @@ class Changes:
 
         text = self.widget.change_value()
 
-        if self.changes[-1] == text:
+        if self.changes[self.changes_index] == text:
             return
 
+        self.changes = self.changes[: self.changes_index + 1]
         self.changes.append(text)
 
-        if len(self.changes) > 50:
+        if len(self.changes) > config.max_changes:
             self.changes = self.changes[-config.max_changes :]
 
         self.changes_index = len(self.changes) - 1
