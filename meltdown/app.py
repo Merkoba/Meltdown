@@ -1088,69 +1088,70 @@ class App:
         else:
             inputcontrol.files_button.set_font(app.theme.font("button"))
 
-    def pick_file(self, title: str = "Select File", initial_dir: str | Path | None = None) -> str:
-        if shutil.which("kdialog"):
-            cmd = ["kdialog", "--title", title, "--getopenfilename", str(initial_dir) if initial_dir else "."]
-        elif shutil.which("zenity"):
-            cmd = ["zenity", "--file-selection", "--title", title]
-            if initial_dir:
-                cmd.append(f"--filename={initial_dir}/")
-        else:
-            utils.msg("No file picker found (kdialog or zenity).")
-            return ""
+    def file_dialog(self, title: str, initial_dir: str | Path | None, mode: str = "open", multiple: bool = False) -> Any:
+        if platform.system() not in ("Windows", "Darwin"):
+            if shutil.which("kdialog"):
+                cmd = ["kdialog", "--title", title]
+                if mode == "save":
+                    cmd.append("--getsavefilename")
+                else:
+                    cmd.append("--getopenfilename")
+                cmd.append(str(initial_dir) if initial_dir else ".")
 
-        try:
-            result = subprocess.run(cmd, capture_output=True, text=True, check=False)
-            if result.returncode == 0:
-                return result.stdout.strip()
-            return ""
-        except BaseException as e:
-            utils.error(e)
-            return ""
+                if multiple:
+                    cmd.extend(["--multiple", "--separate-output"])
+
+                try:
+                    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+                    if result.returncode == 0:
+                        if multiple:
+                            files = result.stdout.strip().split('\n')
+                            return [f for f in files if f]
+                        return result.stdout.strip()
+                    return [] if multiple else ""
+                except BaseException as e:
+                    utils.error(e)
+                    return [] if multiple else ""
+            elif shutil.which("zenity"):
+                cmd = ["zenity", "--file-selection", "--title", title]
+                if mode == "save":
+                    cmd.extend(["--save", "--confirm-overwrite"])
+                if multiple:
+                    cmd.extend(["--multiple", "--separator=\n"])
+                if initial_dir:
+                    cmd.append(f"--filename={initial_dir}/")
+                try:
+                    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+                    if result.returncode == 0:
+                        if multiple:
+                            files = result.stdout.strip().split('\n')
+                            return [f for f in files if f]
+                        return result.stdout.strip()
+                    return [] if multiple else ""
+                except BaseException as e:
+                    utils.error(e)
+                    return [] if multiple else ""
+
+        from tkinter import filedialog
+
+        if mode == "save":
+            res = filedialog.asksaveasfilename(title=title, initialdir=initial_dir)
+            return res or ""
+        elif multiple:
+            res = filedialog.askopenfilenames(title=title, initialdir=initial_dir)
+            return list(res) if res else []
+        else:
+            res = filedialog.askopenfilename(title=title, initialdir=initial_dir)
+            return res or ""
+
+    def pick_file(self, title: str = "Select File", initial_dir: str | Path | None = None) -> str:
+        return self.file_dialog(title, initial_dir, mode="open", multiple=False)
 
     def save_file(self, title: str = "Save File", initial_dir: str | Path | None = None) -> str:
-        if shutil.which("kdialog"):
-            cmd = ["kdialog", "--title", title, "--getsavefilename", str(initial_dir) if initial_dir else "."]
-        elif shutil.which("zenity"):
-            cmd = ["zenity", "--file-selection", "--save", "--confirm-overwrite", "--title", title]
-            if initial_dir:
-                cmd.append(f"--filename={initial_dir}/")
-        else:
-            utils.msg("No file picker found (kdialog or zenity).")
-            return ""
-
-        try:
-            result = subprocess.run(cmd, capture_output=True, text=True, check=False)
-            if result.returncode == 0:
-                return result.stdout.strip()
-            return ""
-        except BaseException as e:
-            utils.error(e)
-            return ""
+        return self.file_dialog(title, initial_dir, mode="save", multiple=False)
 
     def pick_files(self, title: str = "Select Files", initial_dir: str | Path | None = None) -> list[str]:
-        if shutil.which("kdialog"):
-            cmd = ["kdialog", "--title", title, "--getopenfilename", str(initial_dir) if initial_dir else ".", "--multiple", "--separate-output"]
-        elif shutil.which("zenity"):
-            cmd = ["zenity", "--file-selection", "--title", title, "--multiple", "--separator=\n"]
-
-            if initial_dir:
-                cmd.append(f"--filename={initial_dir}/")
-        else:
-            utils.msg("No file picker found (kdialog or zenity).")
-            return []
-
-        try:
-            result = subprocess.run(cmd, capture_output=True, text=True, check=False)
-
-            if result.returncode == 0:
-                files = result.stdout.strip().split('\n')
-                return [f for f in files if f]
-
-            return []
-        except BaseException as e:
-            utils.error(e)
-            return []
+        return self.file_dialog(title, initial_dir, mode="open", multiple=True)
 
 
 app = App()
