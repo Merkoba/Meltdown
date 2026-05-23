@@ -16,17 +16,9 @@ tips = {
     "bottom_button": f"Scroll to the bottom. {scroll}. Right click to go to the top",
     "bottom_button_up": "Go to the next prompt or response above",
     "bottom_button_down": "Go to the next prompt or response below",
-    "clear_input_button": "Clear the input",
-    "prev_button": "Previous item in the input history",
-    "next_button": "Next item in the input history",
     "write_button": "Write an elaborate input. Middle click to maximize",
     "submit_button": "Submit the input. Middle click to avoid using history",
-    "browse_file_button": "Browse for a file to use",
     "edit_files_button": "Show the files editor",
-    "open_file_button": "Open the current file",
-    "clear_file_button": "Clear the file input",
-    "tab_file_button": "Select a conversation from a tab for context",
-    "recent_files_button": "Show a list of files used recently",
     "user": "Personalize yourself",
     "ai": "Personalize the AI",
     "input": (
@@ -34,8 +26,6 @@ tips = {
         " Use up/down arrows to cycle input history."
         " You can also use commands here. See /commands"
     ),
-    "recent_input_button": "Show a list of recent inputs",
-    "toggle_file_button": "Toggle the file frame",
     # System
     "system_cpu": "Current CPU usage",
     "system_ram": "Current RAM usage",

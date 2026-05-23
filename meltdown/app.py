@@ -124,10 +124,6 @@ class App:
         self.time_started = time_started
         self.check_commandoc()
         self.check_compact()
-
-        if not args.show_file:
-            self.hide_frame("file")
-
         self.check_sticky()
 
     def sigint_handler(self, sig: Any, frame: Any) -> None:

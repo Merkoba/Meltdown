@@ -312,7 +312,6 @@ but never produce a dump."""
         self.auto_program = False
         self.crop_user = 0
         self.explain_sample = 250
-        self.show_file = False
         self.markdown_think_start = "Thinking..."
         self.markdown_think_end = "---"
         self.role_user_text = "**User:**"
@@ -705,7 +704,6 @@ but never produce a dump."""
             "auto_program",
             "crop_user",
             "explain_sample",
-            "show_file",
             "markdown_think_start",
             "markdown_think_end",
             "reverse_tablist",

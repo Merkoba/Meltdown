@@ -146,12 +146,6 @@ class InputControl:
         top_frm.pack(fill="x", pady=(3, 2))
         top_fd = FrameData(top_frm)
 
-        prev_button = widgetutils.make_button(top_fd, "<", lambda: self.history_up())
-        ToolTip(prev_button, tips["prev_button"])
-
-        next_button = widgetutils.make_button(top_fd, ">", lambda: self.history_down())
-        ToolTip(next_button, tips["next_button"])
-
         edit_files_button = widgetutils.make_button(
             top_fd, "Files", lambda: filecontrol.edit_files()
         )
@@ -164,20 +158,14 @@ class InputControl:
         bot_frm.pack(fill="x", pady=(1, 0))
         bot_fd = FrameData(bot_frm)
 
-        recent_button = widgetutils.make_button(
-            bot_fd, "R", lambda e: self.show_menu(e, only_items=True)
-        )
-
-        ToolTip(recent_button, tips["recent_input_button"])
-
         self.write_button = widgetutils.make_button(
-            bot_fd, "W", lambda e: self.write()
+            bot_fd, "Write", lambda e: self.write()
         )
 
         ToolTip(self.write_button, tips["write_button"])
 
         submit_button = widgetutils.make_button(
-            bot_fd, "S", lambda: self.submit(scroll=False)
+            bot_fd, "Send", lambda: self.submit(scroll=False)
         )
 
         submit_button.set_bind(

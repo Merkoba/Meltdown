@@ -1891,12 +1891,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "show_file",
-            action="store_true",
-            info="Show the file frame at startup",
-        )
-
-        self.add_argument(
             "markdown_think_start",
             type=str,
             info="The text that replaces the <think> token",

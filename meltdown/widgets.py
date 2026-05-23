@@ -598,7 +598,7 @@ class Widgets:
     def paste(self, key: str) -> None:
         widget = self.get_widget(key)
 
-        if (not widget) or (not isinstance(widget, EntryBox, InputBox)):
+        if (not widget) or (not isinstance(widget, (EntryBox, InputBox))):
             return
 
         utils.paste(widget)
@@ -608,7 +608,7 @@ class Widgets:
     def clear(self, key: str) -> None:
         widget = self.get_widget(key)
 
-        if (not widget) or (not isinstance(widget, EntryBox, InputBox)):
+        if (not widget) or (not isinstance(widget, (EntryBox, InputBox))):
             return
 
         widget.clear()
