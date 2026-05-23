@@ -34,6 +34,7 @@ from .files import files as filesctrl
 from .session import Item
 from .variables import variables
 from .fragments import fragments
+from .filecontrol import filecontrol
 
 litellm.drop_params = True
 
