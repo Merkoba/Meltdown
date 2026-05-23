@@ -335,6 +335,10 @@ class InputControl:
             self.clear()
             filecontrol.clear()
 
+        if force:
+            action()
+            return
+
         Dialog.show_confirm("Clear input and files ?", lambda: action())
 
     def reset_history_index(self) -> None:
