@@ -334,7 +334,7 @@ class Display:
 
         self.show_header(tab_id)
 
-        if tabconvo.convo.id != "ignore":
+        if not tabconvo.convo.id.startswith("ignore"):
             if not tabconvo.convo.items:
                 if not tabconvo.tab.no_intro:
                     self.show_intro(tab_id)

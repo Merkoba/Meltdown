@@ -276,10 +276,11 @@ class Formats:
                 log += content + "\n\n"
 
                 if files and key == "user":
-                    file = item.file
+                    files = item.files
 
-                    if file:
-                        log += f"File: {file}\n\n"
+                    if files:
+                        for f in files:
+                            log += f"File: {f}\n\n"
 
             if i < len(items) - 1 and separate:
                 log += "---\n\n"
@@ -376,10 +377,10 @@ class Formats:
                 log += f"{value}\n\n"
 
                 if files and key == "user":
-                    file = item.file
+                    files = item.files
 
-                    if file:
-                        log += f"**File:** {file}\n\n"
+                    for f in files:
+                        log += f"**File:** {f}\n\n"
 
             if i < len(items) - 1 and separate:
                 log += "---\n\n"
@@ -501,9 +502,11 @@ class Formats:
             return
 
         thoughts = not args.strip_thoughts_views
+
         text = self.get_markdown(
             tabconvo.convo, name_mode="view", include_thoughts=thoughts
         )
+
         name = display.get_tab_name(tabconvo.tab.tab_id)
 
         if text:
@@ -572,7 +575,6 @@ class Formats:
         cmds.add("Copy", lambda a: self.do_copy(mode))
         cmds.add("Upload", lambda a: upload.upload(format_=mode))
         name = self.get_name(mode, True)
-
         Dialog.show_dialog(f"Use {name}", cmds)
 
     def get_name(self, mode: str, capitalize: bool = False) -> str:
