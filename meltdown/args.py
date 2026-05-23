@@ -90,7 +90,7 @@ but never produce a dump."""
         self.tasks: list[str] = []
         self.max_tab_width = 0
         self.old_tabs_minutes = 30
-        self.max_list_items = 10
+        self.max_list_items = 50
         self.list_item_width = 100
         self.drag_threshold = 90
         self.tab_highlight = True
