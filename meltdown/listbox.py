@@ -3,8 +3,9 @@ from __future__ import annotations
 # Standard
 import re
 import tkinter as tk
-from tkinter import ttk
+from typing import Any
 from pathlib import Path
+from tkinter import ttk
 
 # Libraries
 from tkinterdnd2 import DND_FILES  # type: ignore
