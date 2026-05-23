@@ -2151,9 +2151,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "hide_file_on_submit",
+            "no_clear_files_on_submit",
             action="store_true",
-            info="Hide the file panel after submitting a prompt",
+            info="Don't clear the files when submitting a prompt",
         )
 
         self.add_argument(

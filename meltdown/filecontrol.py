@@ -52,6 +52,7 @@ class FileControl:
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
         from .textbox import TextBox
+        from .inputcontrol import inputcontrol
 
         def on_right_click(event: Any, textbox: TextBox) -> None:
             menu = Menu()
@@ -77,6 +78,7 @@ class FileControl:
 
         def action(ans: dict[str, Any]) -> None:
             self.set(ans["text"])
+            inputcontrol.update_buttons()
 
         if not text:
             text = self.files
@@ -112,7 +114,7 @@ class FileControl:
         self.files = text
 
     def get(self) -> str:
-        return self.files
+        return self.files.strip()
 
     def pick_tab(self, ans: Any) -> None:
         from .display import display
@@ -156,6 +158,9 @@ class FileControl:
             self.pick_file("add")
         else:
             self.pick_file()
+
+    def clear(self) -> None:
+        self.set("")
 
 
 filecontrol = FileControl()

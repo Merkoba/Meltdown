@@ -892,7 +892,7 @@ class Display:
         tab_id: str | None = None,
         to_bottom: bool = True,
         original: str | None = None,
-        file: str | None = None,
+        files: list[str] | None = None,
     ) -> None:
         if not tab_id:
             tab_id = self.current_tab
@@ -919,10 +919,9 @@ class Display:
             text = utils.clean_lines(text)
             tab.get_output().insert_text(text)
 
-        if file:
-            fls = list(filter(None, map(str.strip, file.split(";"))))
-            fls_text = [f"File:\u00a0{f}" for f in fls]
-            file_text = "\n".join(fls_text)
+        if files:
+            files_text = [f"File:\u00a0{f}" for f in files]
+            file_text = "\n".join(files_text)
             tab.get_output().print(file_text)
 
         if text or file:

@@ -362,7 +362,7 @@ but never produce a dump."""
         self.snippet_button_explain = True
         self.snippet_button_shell = True
         self.snippet_button_python = True
-        self.hide_file_on_submit = False
+        self.clear_files_on_submit = True
         self.confirm_run_shell = True
         self.confirm_run_python = True
         self.snippets_max_lines = 18
@@ -485,6 +485,7 @@ but never produce a dump."""
             ("no_drop_file_add", "drop_file_add"),
             ("no_drag_and_drop", "drag_and_drop"),
             ("no_browse_file_add", "browse_file_add"),
+            ("no_clear_files_on_submit", "clear_files_on_submit"),
         ]
 
         for r_item in other_name:
@@ -732,7 +733,6 @@ but never produce a dump."""
             "bound_highlights",
             "input_placeholder",
             "strip_thoughts_views",
-            "hide_file_on_submit",
             "snippets_max_lines",
             "snippets_wheel",
             "uselink",

@@ -108,6 +108,12 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "clearinput",
+            "Clear the input and the files",
+            lambda a=None: inputcontrol.fullclear(force=a),
+        )
+
+        self.add_cmd(
             "exit",
             "Exit the application",
             lambda a=None: app.exit(a),

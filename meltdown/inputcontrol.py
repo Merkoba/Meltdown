@@ -149,11 +149,17 @@ class InputControl:
         top_frm.pack(fill="x", pady=(3, 2))
         top_fd = FrameData(top_frm)
 
-        edit_files_button = widgetutils.make_button(
+        clear_button = widgetutils.make_button(
+            top_fd, "Clear", lambda: self.full_clear()
+        )
+
+        ToolTip(clear_button, tips["clear_button"])
+
+        self.edit_files_button = widgetutils.make_button(
             top_fd, "Files", lambda: filecontrol.edit_files()
         )
 
-        ToolTip(edit_files_button, tips["edit_files_button"])
+        ToolTip(self.edit_files_button, tips["edit_files_button"])
 
         # Bottom row
 
@@ -271,6 +277,16 @@ class InputControl:
         self.input.clear()
         self.reset_history_index()
 
+    def full_clear(self) -> None:
+        if (not self.input.get()) and (not filecontrol.get()):
+            return
+
+        def action() -> None:
+            self.clear()
+            filecontrol.clear()
+
+        Dialog.show_confirm("Clear input and files ?", lambda: action())
+
     def reset_history_index(self) -> None:
         self.history_index = -1
 
@@ -362,8 +378,8 @@ class InputControl:
                 for f in fls:
                     files.add_file(f)
 
-                if args.hide_file_on_submit:
-                    filecontrol.hide_frame()
+                if args.clear_files_on_submit:
+                    filecontrol.clear()
 
             widgets.show_model()
             model.stream(prompt, tab.tab_id)
@@ -595,5 +611,12 @@ class InputControl:
     def on_drop(self, event: Any) -> str:
         self.set(event.data)
         return "break"
+
+    def update_buttons(self) -> None:
+        if filecontrol.get():
+            self.edit_files_button.configure(underline=1)
+        else:
+            self.edit_files_button.configure(underline=0)
+
 
 inputcontrol = InputControl()
