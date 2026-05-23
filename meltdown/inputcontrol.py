@@ -31,6 +31,7 @@ class InputBox(tk.Text):
         from .changes import Changes
 
         super().__init__(master, undo=False, wrap=tk.WORD, height=2, **kwargs)
+        self.key = ""
         self.configure(font=app.theme.font("entry"))
         self.configure(background=app.theme.entry_background)
         self.configure(foreground=app.theme.entry_foreground)

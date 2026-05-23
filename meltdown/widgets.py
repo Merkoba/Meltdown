@@ -38,7 +38,6 @@ TextWidget = (EntryBox, tk.Text)
 
 class Widgets:
     def __init__(self) -> None:
-        self.file: EntryBox
         self.input: InputBox
         self.canvas_scroll = 1
 
@@ -205,7 +204,6 @@ class Widgets:
 
         # File
         self.frame_data_file = widgetutils.make_frame()
-        self.file_frame = self.frame_data_file.frame
 
         # Input
         self.frame_data_input = widgetutils.make_frame()
@@ -703,8 +701,6 @@ class Widgets:
 
         if widget == self.input:
             inputcontrol.show_menu()
-        elif widget == self.file:
-            filecontrol.show_menu()
         elif widget == self.model:
             modelcontrol.show_context()
 

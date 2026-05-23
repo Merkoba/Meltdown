@@ -11,9 +11,10 @@ from .utils import utils
 from .entrybox import EntryBox
 from .textbox import TextBox
 from .variables import variables
+from .inputbox import InputBox
 
 
-InputWidget = EntryBox | TextBox | None
+InputWidget = EntryBox | TextBox | InputBox | None
 
 
 class AutoComplete:
