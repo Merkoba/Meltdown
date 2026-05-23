@@ -34,6 +34,8 @@ class InputBox(tk.Text):
 
         self.key = ""
         self.placeholder = ""
+        self.placeholder_active = False
+        self.focused = False
 
         self.configure(font=app.theme.font("entry"))
         self.configure(background=app.theme.entry_background)
@@ -45,13 +47,16 @@ class InputBox(tk.Text):
             selectforeground=app.theme.entry_selection_foreground,
         )
 
-        self.configure(borderwidth=0, highlightthickness=1)
+        self.configure(borderwidth=app.theme.entry_border_width, highlightthickness=0)
         self.configure(highlightbackground=app.theme.entry_background)
-        self.configure(highlightcolor=app.theme.button_hover_background)
+        self.configure(highlightcolor=app.theme.entry_background)
         self.changes = Changes(self)
 
         self.bind("<KeyRelease>", lambda e: self.on_key_release(e))
-        self.bind("<FocusIn>", lambda e: spellcheck.check(self))
+        self.bind("<Button-1>", lambda e: self.on_click())
+        self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
+        self.bind("<FocusIn>", lambda e: self.on_focus_in())
+        self.bind("<FocusOut>", lambda e: self.on_focus_change("out"))
         self.bind("<Map>", lambda e: spellcheck.check(self))
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
 
@@ -64,11 +69,41 @@ class InputBox(tk.Text):
     def on_key_release(self, event: Any) -> None:
         from .keyboard import keyboard
 
-        spellcheck.check(self)
+        self.check_placeholder()
+
+        if not self.placeholder_active:
+            spellcheck.check(self)
+
         app.update_input()
 
         if not keyboard.ctrl:
-            self.changes.on_change()
+            if not self.placeholder_active:
+                self.changes.on_change()
+
+    def get_selected_text(self) -> str:
+        try:
+            start = self.index(tk.SEL_FIRST)
+            end = self.index(tk.SEL_LAST)
+            return self.get(start, end)
+        except tk.TclError:
+            return ""
+
+    def deselect_all(self) -> None:
+        self.tag_remove("sel", "1.0", tk.END)
+
+    def on_button_release(self, event: Any) -> None:
+        selected = self.get_selected_text()
+
+        if selected and not selected.strip():
+            self.deselect_all()
+
+    def on_click(self) -> None:
+        from .display import display
+
+        output = display.get_current_output()
+
+        if output:
+            output.deselect_all()
 
     def select_all(self) -> str:
         self.tag_add("sel", "1.0", tk.END)
@@ -81,6 +116,9 @@ class InputBox(tk.Text):
         self.changes.on_change()
 
     def smart_space(self) -> None:
+        if self.placeholder_active:
+            return
+
         text = self.get()
 
         if not text:
@@ -93,6 +131,9 @@ class InputBox(tk.Text):
 
     def get(self, *args: Any, **kwargs: Any) -> str:
         if not args:
+            if self.placeholder_active:
+                return ""
+
             return super().get("1.0", tk.END).strip()
 
         return super().get(*args, **kwargs)
@@ -104,16 +145,21 @@ class InputBox(tk.Text):
         return self.get()
 
     def set_text(self, text: str, *args: Any, **kwargs: Any) -> None:
+        check_placeholder = kwargs.get("check_placeholder", True)
         on_change = kwargs.get("on_change", True)
         self.delete("1.0", tk.END)
         self.insert("1.0", text)
 
-        if on_change:
+        if check_placeholder:
+            self.check_placeholder()
+
+        if on_change and not self.placeholder_active:
             self.changes.on_change()
 
         app.update_input()
 
     def clear(self, focus: bool = True) -> None:
+        self.placeholder_active = False
         self.set_text("")
 
         if focus:
@@ -131,6 +177,9 @@ class InputBox(tk.Text):
         index: int = -1,
         add_space: bool = False,
     ) -> None:
+        if self.placeholder_active:
+            self.disable_placeholder()
+
         if index < 0:
             insert_index = self.index(tk.INSERT)
         else:
@@ -146,7 +195,9 @@ class InputBox(tk.Text):
                     text += " "
 
         self.insert(insert_index, text)
-        self.changes.on_change()
+
+        if not self.placeholder_active:
+            self.changes.on_change()
 
         if at_end:
             self.focus_end()
@@ -155,11 +206,16 @@ class InputBox(tk.Text):
             self.check_placeholder()
 
     def delete_text(self, start: int, chars: int) -> None:
+        if self.placeholder_active:
+            self.disable_placeholder()
+
         insert_line = self.index(tk.INSERT).split(".")[0]
         start_index = f"{insert_line}.{start}"
         end_index = f"{start_index}+{chars}c"
         self.delete(start_index, end_index)
-        self.changes.on_change()
+
+        if not self.placeholder_active:
+            self.changes.on_change()
 
     def bind_mousewheel(self) -> None:
         def scroll(direction: str) -> None:
@@ -175,11 +231,55 @@ class InputBox(tk.Text):
         self.bind("<Button-4>", lambda e: scroll("up"))
         self.bind("<Button-5>", lambda e: scroll("down"))
 
+    def on_focus_in(self) -> None:
+        self.on_focus_change("in")
+
+        if not self.placeholder_active:
+            spellcheck.check(self)
+
     def on_focus_change(self, mode: str) -> None:
-        pass
+        if mode == "out":
+            self.deselect_all()
+            self.focused = False
+        elif mode == "in":
+            self.focused = True
+
+        self.check_placeholder()
+
+    def enable_placeholder(self) -> None:
+        if self.placeholder_active:
+            return
+
+        self.placeholder_active = True
+        self.set_text(self.placeholder, check_placeholder=False)
+        self.configure(foreground=app.theme.entry_placeholder_color)
+        self.tag_remove("misspelled", "1.0", tk.END)
+
+    def disable_placeholder(self) -> None:
+        if not self.placeholder_active:
+            return
+
+        self.placeholder_active = False
+        raw_text = super().get("1.0", "end-1c").strip()
+
+        if raw_text == self.placeholder:
+            self.set_text("", check_placeholder=False)
+
+        self.configure(foreground=app.theme.entry_foreground)
 
     def check_placeholder(self) -> None:
-        pass
+        if not self.placeholder:
+            return
+
+        raw_text = super().get("1.0", "end-1c").strip()
+
+        if self.focused:
+            self.disable_placeholder()
+        elif self.placeholder_active:
+            if raw_text != self.placeholder:
+                self.disable_placeholder()
+        elif not raw_text:
+            self.enable_placeholder()
 
     def on_drop(self, event: Any) -> str:
         self.set_text(event.data)

@@ -1076,6 +1076,7 @@ class Output(tk.Text):
         self.reset_drag()
         self.remove_highlights()
         self.display.unpick()
+        inputcontrol.input.deselect_all()
 
     def on_button_release(self, event: Any) -> None:
         selected = self.get_selected_text()
