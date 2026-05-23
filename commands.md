@@ -20,6 +20,14 @@ Use 'force' to force
 
 ---
 
+### clearinput
+
+Clear the input and the files
+
+Use 'force' to force
+
+---
+
 ### exit
 
 Exit the application
@@ -602,21 +610,9 @@ Browse the models
 
 ---
 
-### file
+### files
 
-Browse files
-
----
-
-### editfile
-
-Show the files editor
-
----
-
-### picktab
-
-Pick a tab to use for context
+Edit files
 
 ---
 
@@ -943,12 +939,6 @@ You can use a specific number, or words like 'first' and 'last'
 Delete the other items
 
 You can use a specific number, or words like 'first' and 'last'
-
----
-
-### openfile
-
-Open the last file used
 
 ---
 

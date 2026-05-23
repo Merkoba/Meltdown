@@ -1578,7 +1578,7 @@ Type: int
 
 Max number of items in context menu lists
 
-Default: 10
+Default: 50
 
 Type: int
 
@@ -2890,16 +2890,6 @@ Type: int
 
 ---
 
-### show-file
-
-Show the file frame at startup
-
-Default: False
-
-Action: store_true
-
----
-
 ### markdown-think-start
 
 The text that replaces the <think> token
@@ -3302,13 +3292,11 @@ Action: store_false
 
 ---
 
-### hide-file-on-submit
+### no-clear-files-on-submit
 
-Hide the file panel after submitting a prompt
+Don't clear the files when submitting a prompt
 
-Default: False
-
-Action: store_true
+Action: store_false
 
 ---
 
