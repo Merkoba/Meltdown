@@ -32,6 +32,7 @@ class Command:
             ans = {
                 "entry": Dialog.get_entry(),
                 "msgbox": Dialog.get_msgbox(),
+                "textbox": Dialog.get_textbox(),
             }
 
             if not self.no_hide:
@@ -77,6 +78,12 @@ class Dialog:
         if Dialog.current_dialog:
             if Dialog.current_dialog.msgbox:
                 return Dialog.current_dialog.msgbox.get("1.0", tk.END)
+
+    @staticmethod
+    def get_textbox() -> str:
+        if Dialog.current_textbox:
+            if Dialog.current_textbox:
+                return Dialog.current_textbox.get("1.0", tk.END)
 
         return ""
 

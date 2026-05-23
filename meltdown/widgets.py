@@ -17,7 +17,7 @@ from .dialogs import Dialog
 from .entrybox import EntryBox
 from .modelcontrol import modelcontrol
 from .filecontrol import filecontrol
-from .inputcontrol import inputcontrol
+from .inputcontrol import inputcontrol, InputBox
 from .display import display
 from .commands import commands
 from .framedata import FrameData
@@ -32,14 +32,14 @@ from .scrollers import scrollers
 from .widgetutils import widgetutils
 
 
-Gettable = (EntryBox, ttk.Combobox)
+Gettable = (EntryBox, ttk.Combobox, InputBox)
 TextWidget = (EntryBox, tk.Text)
 
 
 class Widgets:
     def __init__(self) -> None:
         self.file: EntryBox
-        self.input: EntryBox
+        self.input: InputBox
         self.canvas_scroll = 1
 
         self.cpu: tk.StringVar
@@ -237,7 +237,7 @@ class Widgets:
         if not widget:
             return
 
-        if isinstance(widget, EntryBox):
+        if isinstance(widget, (EntryBox, InputBox)):
             if value not in [None, ""]:
                 widget.set_text(str(value))
             else:
@@ -305,7 +305,7 @@ class Widgets:
             if not widget:
                 return
 
-            if not isinstance(widget, EntryBox):
+            if not isinstance(widget, (EntryBox, InputBox)):
                 return
 
             widget.key = key
@@ -600,7 +600,7 @@ class Widgets:
     def paste(self, key: str) -> None:
         widget = self.get_widget(key)
 
-        if (not widget) or (not isinstance(widget, EntryBox)):
+        if (not widget) or (not isinstance(widget, EntryBox, InputBox)):
             return
 
         utils.paste(widget)
@@ -610,7 +610,7 @@ class Widgets:
     def clear(self, key: str) -> None:
         widget = self.get_widget(key)
 
-        if (not widget) or (not isinstance(widget, EntryBox)):
+        if (not widget) or (not isinstance(widget, EntryBox, InputBox)):
             return
 
         widget.clear()

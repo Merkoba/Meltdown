@@ -37,36 +37,6 @@ class FileControl:
         self.file.bind_mousewheel()
         ToolTip(self.file, tips["file"])
 
-        self.clear_button = widgetutils.make_button(frame_data, "X", self.clear)
-        ToolTip(self.clear_button, tips["clear_file_button"])
-
-        self.tab_button = widgetutils.make_button(frame_data, "T", self.pick_tab)
-        ToolTip(self.tab_button, tips["tab_file_button"])
-
-        self.recent_files_button = widgetutils.make_button(
-            frame_data, "R", lambda: self.show_recent()
-        )
-
-        ToolTip(self.recent_files_button, tips["recent_files_button"])
-
-        self.edit_file_button = widgetutils.make_button(
-            frame_data, "W", lambda: self.edit_file()
-        )
-
-        ToolTip(self.edit_file_button, tips["edit_file_button"])
-
-        self.open_file_button = widgetutils.make_button(
-            frame_data, "O", lambda: self.open_file()
-        )
-
-        ToolTip(self.open_file_button, tips["open_file_button"])
-
-        self.browse_file_button = widgetutils.make_button(
-            frame_data, "Browse", lambda: self.browse()
-        )
-
-        ToolTip(self.browse_file_button, tips["browse_file_button"])
-
         if args.drag_and_drop:
             self.file.drop_target_register(DND_FILES)  # type: ignore
             self.file.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
