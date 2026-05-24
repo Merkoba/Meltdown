@@ -97,7 +97,7 @@ class Display:
     def __init__(self) -> None:
         self.prev_tab = "none"
         self.current_tab = "none"
-        self.tab_streaming = "none"
+        self.num_tabs_after: str | None = None
         self.book: Book
         self.min_font_size = 6
         self.max_font_size = 36
@@ -1053,29 +1053,31 @@ class Display:
         self.update_session()
 
     def stream_started(self, tab_id: str) -> None:
+        self.set_tab_streaming(tab_id)
+
         if not args.tab_highlight:
             return
 
         app.border_effect_on()
         self.book.highlight(tab_id)
-        self.set_tab_streaming(tab_id)
-        self.tab_streaming = tab_id
 
-    def stream_ended(self) -> None:
-        if not args.tab_highlight:
-            return
+    def stream_ended(self, tab_id: str) -> None:
+        from .model import model
 
-        app.border_effect_off()
-        self.book.remove_highlights()
-        self.clear_tab_streaming()
+        self.clear_tab_streaming(tab_id)
+
+        if args.tab_highlight:
+            self.book.remove_highlight(tab_id)
+            if not model.streaming:
+                app.border_effect_off()
 
         self.format_text(
-            self.tab_streaming,
+            tab_id,
             to_bottom=args.auto_scroll,
             to_response=args.auto_scroll_response,
         )
 
-        self.update_tooltip(self.tab_streaming)
+        self.update_tooltip(tab_id)
 
         if args.auto_program:
             itemops.run_program(auto=True)
@@ -1084,12 +1086,13 @@ class Display:
         for key, values in self.tabs.items():
             if values.tab_id == tab_id:
                 self.tabs[key].streaming = True
-            else:
-                self.tabs[key].streaming = False
+                break
 
-    def clear_tab_streaming(self) -> None:
-        for key in self.tabs:
-            self.tabs[key].streaming = False
+    def clear_tab_streaming(self, tab_id: str) -> None:
+        for key, values in self.tabs.items():
+            if values.tab_id == tab_id:
+                self.tabs[key].streaming = False
+                break
 
     def toggle_scroll(self) -> None:
         tab = self.get_current_tab()

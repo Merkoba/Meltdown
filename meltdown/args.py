@@ -374,6 +374,7 @@ but never produce a dump."""
         self.uselink = "%@"
         self.tablink = "%|"
         self.load_tab_debouncer = 250
+        self.skip_task_if_busy = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -739,6 +740,7 @@ but never produce a dump."""
             "tablink",
             "locket_prompt",
             "load_tab_debouncer",
+            "skip_task_if_busy",
         ]
 
         for n_item in normals:

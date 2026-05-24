@@ -2216,5 +2216,11 @@ class ArgSpec:
             info="The delay for the debouncer to load the tabs",
         )
 
+        self.add_argument(
+            "skip_task_if_busy",
+            action="store_true",
+            info="Don't start a task if a model is already running",
+        )
+
 
 argspec = ArgSpec()

@@ -840,8 +840,13 @@ class Book(tk.Frame):
         for page in self.pages:
             if page.id_ == id_:
                 page.tab.label.configure(font=app.theme.font("tab_highlight"))
-            else:
+                break
+
+    def remove_highlight(self, id_: str) -> None:
+        for page in self.pages:
+            if page.id_ == id_:
                 page.tab.label.configure(font=app.theme.font("tab"))
+                break
 
     def remove_highlights(self) -> None:
         for page in self.pages:

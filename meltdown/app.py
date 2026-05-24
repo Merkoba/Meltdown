@@ -838,6 +838,13 @@ class App:
         if exit:
             sys.exit(0)
 
+    def on_stream_ended(self, tab_id: str) -> None:
+        from .commands import commands
+
+        commands.after_stream()
+        self.check_response_file()
+        self.check_response_program()
+
     def do_checks(self) -> None:
         from .args import args
         from .model import model
@@ -857,7 +864,9 @@ class App:
             self.update()
             widgets.model.move_to_end()
 
-        if model.streaming:
+        is_current_streaming = display.current_tab in model.streaming_tabs
+
+        if is_current_streaming:
             if not self.streaming:
                 self.streaming = True
                 self.stop_requested = False
@@ -866,10 +875,6 @@ class App:
             self.streaming = False
             self.stop_requested = False
             widgets.disable_stop_button()
-            display.stream_ended()
-            commands.after_stream()
-            self.check_response_file()
-            self.check_response_program()
 
         if args.disable_buttons:
             model_empty = widgets.model.get() == ""

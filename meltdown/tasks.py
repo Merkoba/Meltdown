@@ -42,7 +42,13 @@ class Task:
 
             if not self.first:
                 if self.now:
-                    if not model.is_busy():
+                    do_run = True
+
+                    if model.is_busy():
+                        if args.skip_task_if_busy:
+                            do_run = False
+
+                    if do_run:
                         self.run()
 
                 self.first = True
@@ -58,7 +64,8 @@ class Task:
 
             if Tasks.enabled.is_set():
                 if model.is_busy():
-                    continue
+                    if args.skip_task_if_busy:
+                        continue
 
                 self.run()
 

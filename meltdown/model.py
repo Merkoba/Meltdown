@@ -61,10 +61,10 @@ class Model:
     def __init__(self) -> None:
         self.mode = None
         self.lock = threading.Lock()
-        self.current_stop_event: threading.Event | None = None
-        self.stream_thread = threading.Thread()
-        self.streaming = False
-        self.stream_loading = False
+        self.stop_events: dict[str, threading.Event] = {}
+        self.stream_threads: dict[str, threading.Thread] = {}
+        self.streaming_tabs: set[str] = set()
+        self.stream_loading_tabs: set[str] = set()
         self.model: LlamaCPP | None = None  # type: ignore
         self.model_loading = False
         self.loaded_model = ""
@@ -205,6 +205,14 @@ class Model:
             "generate_image": self.tool_generate_image,
         }
 
+    @property
+    def streaming(self) -> bool:
+        return len(self.streaming_tabs) > 0
+
+    @property
+    def stream_loading(self) -> bool:
+        return len(self.stream_loading_tabs) > 0
+
     def setup(self) -> None:
         from .paths import paths
 
@@ -218,7 +226,7 @@ class Model:
         if self.model_loading:
             return
 
-        self.stop_stream()
+        self.stop_all_streams()
 
         if self.loaded_model and announce:
             msg = "Model unloaded"
@@ -606,17 +614,39 @@ class Model:
     def is_busy(self) -> bool:
         return self.streaming or self.is_loading()
 
-    def stop_stream(self) -> None:
-        if self.current_stop_event is not None:
-            self.current_stop_event.set()
+    def stop_stream(self, tab_id: str | None = None) -> None:
+        if tab_id is None:
+            tab_id = display.current_tab
 
-        if self.stream_thread and self.stream_thread.is_alive():
-            self.stream_thread.join(timeout=self.stop_stream_timeout)
+        event = self.stop_events.get(tab_id)
+
+        if event is not None:
+            event.set()
+
+        thread = self.stream_threads.get(tab_id)
+
+        if thread and thread.is_alive():
+            thread.join(timeout=self.stop_stream_timeout)
 
             if args.model_feedback and (not args.quiet):
                 display.print("< Interrupted >")
 
             app.on_stop_requested()
+
+    def stop_all_streams(self) -> None:
+        for event in self.stop_events.values():
+            event.set()
+
+        for thread in self.stream_threads.values():
+            if thread and thread.is_alive():
+                thread.join(timeout=self.stop_stream_timeout)
+
+        if self.stream_threads and args.model_feedback and (not args.quiet):
+            display.print("< Interrupted >")
+            app.on_stop_requested()
+
+        self.stop_events.clear()
+        self.stream_threads.clear()
 
     def stream(self, prompt: PromptArg, tab_id: str | None = None) -> None:
         if self.is_loading():
@@ -648,22 +678,30 @@ class Model:
             self.load(prompt, tab_id)
             return
 
-        self.stop_stream()
+        self.stop_stream(tab_id)
         stop_event = threading.Event()
-        self.current_stop_event = stop_event
+        self.stop_events[tab_id] = stop_event
 
         def wrapper(prompt: PromptArg, tab_id: str, event: threading.Event) -> None:
-            self.streaming = True
+            self.streaming_tabs.add(tab_id)
             app.do_checks()
-            self.do_stream(prompt, tab_id, event)
-            self.streaming = False
 
-        self.stream_thread = threading.Thread(
+            try:
+                self.do_stream(prompt, tab_id, event)
+            finally:
+                self.streaming_tabs.discard(tab_id)
+                self.stream_threads.pop(tab_id, None)
+                self.stop_events.pop(tab_id, None)
+                display.stream_ended(tab_id)
+                app.on_stream_ended(tab_id)
+
+        thread = threading.Thread(
             target=lambda: wrapper(prompt, tab_id, stop_event)
         )
 
-        self.stream_thread.daemon = True
-        self.stream_thread.start()
+        self.stream_threads[tab_id] = thread
+        thread.daemon = True
+        thread.start()
 
     def prepare_stream(
         self,
@@ -918,14 +956,18 @@ class Model:
                 filecontrol.clear()
 
         now = utils.now()
-        self.stream_date = now
         messages, convo_item = prepared
-        self.stream_loading = True
-        self.lock.acquire()
+        self.stream_loading_tabs.add(tab_id)
+
+        is_remote = self.is_remote_model()
+
+        if not is_remote:
+            self.lock.acquire()
+
         gen_config = self.get_gen_config(messages)
         output: ModelResponse | CustomStreamWrapper | Any | None = None
 
-        if self.is_remote_model():
+        if is_remote:
             try:
                 output = completion(**gen_config, timeout=self.stream_timeout)
             except BaseException as e:
@@ -938,35 +980,36 @@ class Model:
                     " or there is no internet connection."
                 )
 
-                self.stream_loading = False
-                self.release_lock()
+                self.stream_loading_tabs.discard(tab_id)
                 return
-        else:
-            if not self.model:
-                self.stream_loading = False
+        elif not self.model:
+            self.stream_loading_tabs.discard(tab_id)
+
+            if not is_remote:
                 self.release_lock()
-                return
+
+            return
 
             try:
                 output = self.model.create_chat_completion_openai_v1(**gen_config)  # type: ignore[attr-defined]
             except BaseException as e:
                 utils.error(e)
-                self.stream_loading = False
-                self.release_lock()
+                self.stream_loading_tabs.discard(tab_id)
+
+                if not is_remote:
+                    self.release_lock()
                 return
 
-        self.stream_loading = False
-
-        if self.stream_date != now:
-            self.release_lock()
-            return
+        self.stream_loading_tabs.discard(tab_id)
 
         if stop_event.is_set():  # <-- local event
-            self.release_lock()
+            if not is_remote:
+                self.release_lock()
             return
 
         if not output:
-            self.release_lock()
+            if not is_remote:
+                self.release_lock()
             return
 
         try:
@@ -976,7 +1019,10 @@ class Model:
                 ans, start_gen = self.process_instant(output, tab_id, stop_event)
         except BaseException as e:
             utils.error(e)
-            self.release_lock()
+
+            if not is_remote:
+                self.release_lock()
+
             return
 
         res = self.clean_response(ans)
@@ -1010,7 +1056,9 @@ class Model:
                 display.print(f"Duration: {duration:.2f} {word}", tab_id=tab_id)
 
         self.stream_date = now_2
-        self.release_lock()
+
+        if not is_remote:
+            self.release_lock()
 
     def process_stream(
         self,
@@ -1470,16 +1518,30 @@ class Model:
         elif not self.load_openai(tab_id, quiet=True):
             return
 
-        def wrapper(prompt: str, tab_id: str) -> None:
-            self.streaming = True
-            app.do_checks()
-            self.do_generate_image(prompt, tab_id)
-            self.streaming = False
+        self.stop_stream(tab_id)
+        stop_event = threading.Event()
+        self.stop_events[tab_id] = stop_event
 
-        self.stop_stream()
-        self.stream_thread = threading.Thread(target=lambda: wrapper(prompt, tab_id))
-        self.stream_thread.daemon = True
-        self.stream_thread.start()
+        def wrapper(prompt: str, tab_id: str, event: threading.Event) -> None:
+            self.streaming_tabs.add(tab_id)
+            app.do_checks()
+
+            try:
+                self.do_generate_image(prompt, tab_id)
+            finally:
+                self.streaming_tabs.discard(tab_id)
+                self.stream_threads.pop(tab_id, None)
+                self.stop_events.pop(tab_id, None)
+                display.stream_ended(tab_id)
+                app.on_stream_ended(tab_id)
+
+        thread = threading.Thread(
+            target=lambda: wrapper(prompt, tab_id, stop_event)
+        )
+
+        self.stream_threads[tab_id] = thread
+        thread.daemon = True
+        thread.start()
 
     def do_generate_image(self, prompt: str, tab_id: str) -> None:
         prompt = prompt[: args.image_prompt_max].strip()
@@ -1489,7 +1551,6 @@ class Model:
             display.prompt("user", text=prompt, tab_id=tab_id, original=prompt)
             display.prompt("ai", text=args.generating_text, tab_id=tab_id)
             time_start = utils.now()
-            self.lock.acquire()
 
             response = image_generation(
                 n=1,
@@ -1538,8 +1599,6 @@ class Model:
         except BaseException as e:
             display.print("Error generating the image.")
             utils.error(e)
-
-        self.release_lock()
 
     def load_or_unload(self) -> None:
         if self.model_loading:
