@@ -2024,27 +2024,41 @@ class Model:
             provider = "custom"
 
         if self.model_is_custom(model):
-            api_base = model.rstrip("/")
+            if "::" in model:
+                base_part, specific_model = model.split("::", 1)
+                api_base = base_part.rstrip("/")
+                actual_model = specific_model.strip()
+            else:
+                api_base = model.rstrip("/")
+                actual_model = "custom"
+                fetch_base = api_base
+
+                if not fetch_base.endswith("/v1"):
+                    fetch_base += "/v1"
+
+                try:
+                    resp = requests.get(f"{fetch_base}/models", timeout=3)
+
+                    if resp.status_code == 200:
+                        data = resp.json()
+
+                        if "data" in data and len(data["data"]) > 0:
+                            actual_model = data["data"][0].get("id", "custom")
+                except Exception as e:
+                    utils.error(f"Failed to fetch models from custom endpoint: {e}")
 
             if not api_base.endswith("/v1"):
                 api_base += "/v1"
 
-            actual_model = "custom"
-
-            try:
-                resp = requests.get(f"{api_base}/models", timeout=3)
-
-                if resp.status_code == 200:
-                    data = resp.json()
-
-                    if "data" in data and len(data["data"]) > 0:
-                        actual_model = data["data"][0].get("id", "custom")
-            except Exception as e:
-                utils.error(f"Failed to fetch models from custom endpoint: {e}")
-
             gen_config["model"] = f"openai/{actual_model}"
             gen_config["api_base"] = api_base
             gen_config["api_key"] = "dummy"
+
+            if "tools" in gen_config:
+                del gen_config["tools"]
+
+            if "tool_choice" in gen_config:
+                del gen_config["tool_choice"]
         else:
             gen_config["model"] = f"{provider}/{model}"
 
