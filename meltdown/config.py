@@ -161,12 +161,10 @@ class Config:
         ]
 
         self.model_keys = [
-            "model",
             "context",
             "threads",
             "gpu_layers",
             "mlock",
-            "format",
             "mode",
             "logits",
             "batch_size",

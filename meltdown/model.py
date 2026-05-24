@@ -226,6 +226,9 @@ class Model:
         if self.model_loading:
             return
 
+        if not self.loaded_model:
+            return
+
         self.stop_all_streams()
 
         if self.loaded_model and announce:
@@ -266,22 +269,18 @@ class Model:
                 return
 
         if self.model_is_gpt(self.get_model()):
-            self.unload()
             self.load_openai(tab_id, prompt)
             return
 
         if self.model_is_gemini(self.get_model()):
-            self.unload()
             self.load_google(tab_id, prompt)
             return
 
         if self.model_is_claude(self.get_model()):
-            self.unload()
             self.load_anthropic(tab_id, prompt)
             return
 
         if self.model_is_kimi(self.get_model()):
-            self.unload()
             self.load_moonshot(tab_id, prompt)
             return
 
@@ -361,12 +360,10 @@ class Model:
         try:
             now = utils.now()
             os.environ["OPENAI_API_KEY"] = self.openai_key
-            self.model_loading = False
-            self.loaded_model = self.get_model()
-            self.loaded_format = "openai"
-            self.loaded_provider = "openai"
-            self.loaded_type = "remote"
-            self.after_load(now, quiet=quiet)
+
+            if args.model_feedback and (not args.quiet) and (not quiet):
+                msg = f"{self.get_model()} is ready to use"
+                display.print(utils.emoji_text(msg, "remote"))
 
             if prompt:
                 self.stream(prompt, tab_id)
@@ -390,12 +387,10 @@ class Model:
         try:
             now = utils.now()
             os.environ["GOOGLE_API_KEY"] = self.google_key
-            self.model_loading = False
-            self.loaded_model = self.get_model()
-            self.loaded_format = "google"
-            self.loaded_provider = "gemini"
-            self.loaded_type = "remote"
-            self.after_load(now, quiet=quiet)
+
+            if args.model_feedback and (not args.quiet) and (not quiet):
+                msg = f"{self.get_model()} is ready to use"
+                display.print(utils.emoji_text(msg, "remote"))
 
             if prompt:
                 self.stream(prompt, tab_id)
@@ -419,12 +414,10 @@ class Model:
         try:
             now = utils.now()
             os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
-            self.model_loading = False
-            self.loaded_model = self.get_model()
-            self.loaded_format = "anthropic"
-            self.loaded_provider = "anthropic"
-            self.loaded_type = "remote"
-            self.after_load(now, quiet=quiet)
+
+            if args.model_feedback and (not args.quiet) and (not quiet):
+                msg = f"{self.get_model()} is ready to use"
+                display.print(utils.emoji_text(msg, "remote"))
 
             if prompt:
                 self.stream(prompt, tab_id)
@@ -448,12 +441,10 @@ class Model:
         try:
             now = utils.now()
             os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
-            self.model_loading = False
-            self.loaded_model = self.get_model()
-            self.loaded_format = "moonshot"
-            self.loaded_provider = "moonshot"
-            self.loaded_type = "remote"
-            self.after_load(now, quiet=quiet)
+
+            if args.model_feedback and (not args.quiet) and (not quiet):
+                msg = f"{self.get_model()} is ready to use"
+                display.print(utils.emoji_text(msg, "remote"))
 
             if prompt:
                 self.stream(prompt, tab_id)
@@ -672,9 +663,47 @@ class Model:
 
             return
 
-        if not self.loaded_model:
-            self.load(prompt, tab_id)
-            return
+        is_remote = self.is_remote_model()
+
+        if is_remote:
+            model_name = self.get_model()
+
+            if self.model_is_gpt(model_name):
+                self.read_openai_key()
+
+                if not self.openai_key:
+                    display.print(self.openai_key_error, tab_id=tab_id)
+                    return
+
+                os.environ["OPENAI_API_KEY"] = self.openai_key
+            elif self.model_is_gemini(model_name):
+                self.read_google_key()
+
+                if not self.google_key:
+                    display.print(self.google_key_error, tab_id=tab_id)
+                    return
+
+                os.environ["GOOGLE_API_KEY"] = self.google_key
+            elif self.model_is_claude(model_name):
+                self.read_anthropic_key()
+
+                if not self.anthropic_key:
+                    display.print(self.anthropic_key_error, tab_id=tab_id)
+                    return
+
+                os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
+            elif self.model_is_kimi(model_name):
+                self.read_moonshot_key()
+
+                if not self.moonshot_key:
+                    display.print(self.moonshot_key_error, tab_id=tab_id)
+                    return
+
+                os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
+        else:
+            if not self.loaded_model:
+                self.load(prompt, tab_id)
+                return
 
         self.stop_stream(tab_id)
         stop_event = threading.Event()
@@ -729,7 +758,7 @@ class Model:
         if (not prompt_text) and (not prompt_files):
             return None
 
-        if not self.loaded_model:
+        if not self.loaded_model and not self.is_remote_model():
             utils.msg("Model not loaded")
             return None
 
@@ -751,7 +780,12 @@ class Model:
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
         log_dict["files"] = original_files
-        log_dict["model"] = utils.last_slash(self.loaded_model)
+
+        if self.is_remote_model():
+            log_dict["model"] = utils.last_slash(self.get_model())
+        else:
+            log_dict["model"] = utils.last_slash(self.loaded_model)
+
         log_dict["seed"] = config.seed
         log_dict["history"] = config.history
         log_dict["max_tokens"] = config.max_tokens
@@ -1817,7 +1851,11 @@ class Model:
                 pass
 
         try:
-            model_name = self.loaded_model if self.loaded_model else "gpt-3.5-turbo"
+            model_name = self.get_model() if self.is_remote_model() else self.loaded_model
+
+            if not model_name:
+                model_name = "gpt-3.5-turbo"
+
             encoder = tiktoken.encoding_for_model(model_name)
             return len(encoder.encode(text))
         except BaseException:
@@ -2396,7 +2434,20 @@ class Model:
             del gen_config["tool_choice"]
 
         if self.is_remote_model():
-            gen_config["model"] = f"{self.loaded_provider}/{model}"
+            provider = ""
+
+            if self.model_is_gpt(model):
+                provider = "openai"
+            elif self.model_is_gemini(model):
+                provider = "gemini"
+            elif self.model_is_claude(model):
+                provider = "anthropic"
+            elif self.model_is_kimi(model):
+                provider = "moonshot"
+            else:
+                provider = self.loaded_provider
+
+            gen_config["model"] = f"{provider}/{model}"
         else:
             gen_config["model"] = model
 
