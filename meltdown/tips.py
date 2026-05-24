@@ -1,7 +1,7 @@
 middleprev = "Middle click to find previous"
 scroll = "Right click to scroll one step. Wheel to scroll. Middle click to autoscroll"
 tab_btns = "Shift click to scroll. Ctrl click to move"
-maxi = "Middle click to maximize"
+clear = "Middle click to clear"
 
 tips = {
     "main_menu": "Open the main menu",
@@ -17,10 +17,10 @@ tips = {
     "bottom_button": f"Scroll to the bottom. {scroll}. Right click to go to the top",
     "bottom_button_up": "Go to the next prompt or response above",
     "bottom_button_down": "Go to the next prompt or response below",
-    "write_button": f"Write an elaborate input. {maxi}",
+    "write_button": f"Write an elaborate input. {clear}",
     "submit_button": "Submit the input. Middle click to avoid using history",
     "full_clear_button": "Clear the input and files",
-    "files_button": f"Show the files editor. {maxi}",
+    "files_button": f"Show the files editor. {clear}",
     "user": "Personalize yourself",
     "ai": "Personalize the AI",
     "input": (
