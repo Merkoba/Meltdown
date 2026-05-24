@@ -69,7 +69,6 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Search](#search)
 1. [Memory](#memory)
 1. [Next](#next)
-1. [Browser](#browser)
 1. [Up & Down](#updown)
 1. [Thinking](#thinking)
 1. [Tool Calling](#toolcalling)
@@ -890,14 +889,6 @@ Queue prompts for later without interrupting your current task.
 ```
 
 When you are ready, run `/next` again to populate the input box with the saved prompt. Any number of items can be queued; they are removed after use.
-
----
-
-## Browser <a name="browser"></a>
-
-Meltdown includes a custom file picker for browsing files and directories. It supports keyboard navigation: **Backspace**, **Arrow keys**, type-to-search, and **Enter**.
-
-![](img/browser.png)
 
 ---
 
