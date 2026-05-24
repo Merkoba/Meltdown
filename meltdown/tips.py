@@ -28,6 +28,7 @@ tips = {
         " Use ctrl + shift + up/down arrows or shift + wheel to cycle input history."
         " You can also use commands here. See /commands"
     ),
+    "compact_button": "Toggle compact mode",
     # System
     "system_cpu": "Current CPU usage",
     "system_ram": "Current RAM usage",

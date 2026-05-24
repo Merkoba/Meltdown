@@ -108,6 +108,12 @@ class Widgets:
         self.model.bind_mousewheel()
         ToolTip(self.model, tips["model"])
 
+        self.compact_button = widgetutils.make_button(
+            frame_data_model, "Compact", lambda e: app.toggle_compact()
+        )
+
+        ToolTip(self.compact_button, tips["compact_button"])
+
         self.main_menu_button = widgetutils.make_button(
             frame_data_model, "Menu", lambda e: self.show_main_menu(e)
         )

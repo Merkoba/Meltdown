@@ -391,11 +391,17 @@ class App:
     def after_compact(self, enabled: bool) -> None:
         from .display import display
         from .inputcontrol import inputcontrol
+        from .widgets import widgets
 
         self.update()
         inputcontrol.focus()
         self.compact_enabled = enabled
         display.update_scroll()
+
+        if enabled:
+            widgets.compact_button.set_text("Expand")
+        else:
+            widgets.compact_button.set_text("Compact")
 
     def check_compact(self) -> None:
         from .args import args
