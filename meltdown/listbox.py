@@ -248,6 +248,7 @@ class ListBox(tk.Frame):
     def clear(self) -> None:
         for item in list(self.items):
             self.remove_item(item)
+            self.update_idletasks()
 
         self.canvas.yview_moveto(0.0)
 
