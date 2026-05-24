@@ -116,6 +116,7 @@ class ModelMenu:
             ),
         )
 
+        self.menu.separator()
         self.menu.add("OpenAI", lambda e: self.parent.openai_menu.show())
         self.menu.add("Google", lambda e: self.parent.google_menu.show())
         self.menu.add("Anthropic", lambda e: self.parent.anthropic_menu.show())
