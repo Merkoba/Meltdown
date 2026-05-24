@@ -57,7 +57,8 @@ class FileControl:
                 menu.add(text="Clear", command=lambda e: listbox.clear())
 
             inputs = files.get_list("files")
-            items = inputs[: args.max_list_items]
+            items = [f for f in inputs if f not in current_files]
+            items = items[: args.max_list_items]
 
             if items:
 
