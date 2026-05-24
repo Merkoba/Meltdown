@@ -25,6 +25,11 @@ class FileControl:
         initial_dir = widgets.get_dir(None, "files")
         files = app.pick_files("Load File(s)", initial_dir)
 
+        if not files:
+            return
+
+        self.edit_files()
+
         for file in files:
             if mode == "add":
                 self.add_file(file)
@@ -138,7 +143,8 @@ class FileControl:
     def pick_tab(self, ans: Any) -> None:
         from .display import display
 
-        display.show_tab_list(ans["event"], "file")
+        event = ans["event"] if ans else None
+        display.show_tab_list(event, "file")
 
     def tab_picked(self, tab_id: str | None = None) -> None:
         from .display import display
@@ -147,6 +153,7 @@ class FileControl:
             tab_id = display.current_tab
 
         text = f"Tab: {tab_id}"
+        self.edit_files()
 
         if args.browse_file_add:
             self.add_file(text)
