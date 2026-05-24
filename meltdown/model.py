@@ -265,10 +265,6 @@ class Model:
             if self.loaded_format == config.format:
                 return
 
-        if self.is_loading():
-            utils.msg("(Load) Slow down!")
-            return
-
         if self.model_is_gpt(self.get_model()):
             self.unload()
             self.load_openai(tab_id, prompt)
@@ -558,7 +554,6 @@ class Model:
                 display.print(utils.emoji_text(msg, "loading"), tab_id=tab_id)
 
             app.update()
-            self.lock.acquire()
 
             self.model = LlamaCPP(
                 model_path=model,
@@ -649,10 +644,6 @@ class Model:
         self.stream_threads.clear()
 
     def stream(self, prompt: PromptArg, tab_id: str | None = None) -> None:
-        if self.is_loading():
-            utils.msg("(Stream) Slow down!")
-            return
-
         if not tab_id:
             tab_id = display.current_tab
 
@@ -695,10 +686,7 @@ class Model:
                 display.stream_ended(tab_id)
                 app.on_stream_ended(tab_id)
 
-        thread = threading.Thread(
-            target=lambda: wrapper(prompt, tab_id, stop_event)
-        )
-
+        thread = threading.Thread(target=lambda: wrapper(prompt, tab_id, stop_event))
         self.stream_threads[tab_id] = thread
         thread.daemon = True
         thread.start()
@@ -961,9 +949,6 @@ class Model:
 
         is_remote = self.is_remote_model()
 
-        if not is_remote:
-            self.lock.acquire()
-
         gen_config = self.get_gen_config(messages)
         output: ModelResponse | CustomStreamWrapper | Any | None = None
 
@@ -991,7 +976,7 @@ class Model:
             return
 
             try:
-                output = self.model.create_chat_completion_openai_v1(**gen_config)  # type: ignore[attr-defined]
+                output = self.model.create_chat_completion_openai_v1(**gen_config)
             except BaseException as e:
                 utils.error(e)
                 self.stream_loading_tabs.discard(tab_id)
@@ -1535,10 +1520,7 @@ class Model:
                 display.stream_ended(tab_id)
                 app.on_stream_ended(tab_id)
 
-        thread = threading.Thread(
-            target=lambda: wrapper(prompt, tab_id, stop_event)
-        )
-
+        thread = threading.Thread(target=lambda: wrapper(prompt, tab_id, stop_event))
         self.stream_threads[tab_id] = thread
         thread.daemon = True
         thread.start()

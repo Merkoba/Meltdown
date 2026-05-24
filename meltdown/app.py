@@ -848,7 +848,6 @@ class App:
     def do_checks(self) -> None:
         from .args import args
         from .model import model
-        from .commands import commands
         from .widgets import widgets
         from .display import display
 
