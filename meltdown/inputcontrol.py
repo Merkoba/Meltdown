@@ -141,6 +141,7 @@ class InputBox(tk.Text):
     def on_click(self) -> None:
         from .display import display
 
+        app.hide_all()
         output = display.get_current_output()
 
         if output:

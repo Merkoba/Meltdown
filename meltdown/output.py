@@ -605,6 +605,7 @@ class Output(tk.Text):
             relief="flat",
             pady=config.output_padding,
         )
+
         self.configure_tags()
 
         for tag in (
