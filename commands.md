@@ -606,7 +606,13 @@ Browse files
 
 ### usetab
 
-Use a tab for context
+Use the current tab for context
+
+---
+
+### picktab
+
+Pick a tab for context
 
 ---
 

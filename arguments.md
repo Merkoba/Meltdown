@@ -962,7 +962,7 @@ Type: int
 
 Max number of tabs to keep open. 0 to disable
 
-Default: 100
+Default: 200
 
 Type: int
 
