@@ -394,9 +394,7 @@ class Keyboard:
             on_ctrl=lambda: run_command("scrollup"),
             on_shift=lambda: self.shift_up_arrow(),
             on_ctrl_shift=lambda: self.ctrl_shift_up_arrow(),
-            help="History up",
-            shift_help="Show context",
-            ctrl_help="Scroll up",
+            ctrl_shift_help="History up",
         )
 
         self.register(
@@ -405,8 +403,7 @@ class Keyboard:
             on_ctrl=lambda: run_command("scrolldown"),
             on_shift=lambda: self.shift_down_arrow(),
             on_ctrl_shift=lambda: self.ctrl_shift_down_arrow(),
-            help="History down",
-            ctrl_help="Scroll down",
+            ctrl_shift_help="History down",
         )
 
         self.register(

@@ -50,19 +50,13 @@ Shift: Go to the item below
 
 < UP >
 
-History up
-
-Ctrl: Scroll up
-
-Shift: Show context
+Ctrl+Shift: History up
 
 ---
 
 < DOWN >
 
-History down
-
-Ctrl: Scroll down
+Ctrl+Shift: History down
 
 ---
 
