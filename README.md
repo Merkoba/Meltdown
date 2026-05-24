@@ -712,6 +712,8 @@ These are used for context in the prompts.
 
 This is located on the bottom right or with `/files`.
 
+![](img/listbox.png)
+
 ---
 
 ## Image Input <a name="image-input"></a>
