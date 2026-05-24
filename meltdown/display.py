@@ -822,7 +822,7 @@ class Display:
 
     def apply_font_size_input(self, size: int) -> None:
         from .inputcontrol import inputcontrol
-        
+
         config.set("font_size_input", size)
         inputcontrol.update_font()
 
@@ -844,7 +844,7 @@ class Display:
 
     def reset_font_input(self) -> None:
         from .inputcontrol import inputcontrol
-        
+
         config.reset_one("font_size_input", False)
         inputcontrol.update_font()
 

@@ -486,7 +486,7 @@ class Config:
                 self.on_font_change(key)
             elif key == "font_size_input":
                 from .inputcontrol import inputcontrol
-                
+
                 inputcontrol.update_font()
 
         return True
