@@ -428,6 +428,20 @@ class InputControl:
         self.write_button.set_bind("<Button-2>", lambda e: self.clear())
         self.files_button.set_bind("<Button-2>", lambda e: filecontrol.clear())
         self.input.bind("<Button-3>", lambda e: self.on_input_right_click(e))
+        self.input.bind("<Button-4>", lambda e: self.on_wheel_up(e))
+        self.input.bind("<Button-5>", lambda e: self.on_wheel_down(e))
+
+    def on_wheel_up(self, event: Any) -> None:
+        from .keyboard import keyboard
+
+        if keyboard.shift:
+            self.history_up()
+
+    def on_wheel_down(self, event: Any) -> None:
+        from .keyboard import keyboard
+
+        if keyboard.shift:
+            self.history_down()
 
     def on_input_right_click(self, event: Any) -> None:
         click_index = self.input.index(f"@{event.x},{event.y}")
