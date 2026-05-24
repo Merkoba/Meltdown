@@ -985,7 +985,7 @@ class Model:
             return
         else:
             try:
-                output = self.model.create_chat_completion_openai_v1(**gen_config)
+                output = self.model.create_chat_completion_openai_v1(**gen_config)  # type: ignore[attr-defined]
             except BaseException as e:
                 utils.error(e)
                 self.stream_loading_tabs.discard(tab_id)
