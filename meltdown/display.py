@@ -735,7 +735,7 @@ class Display:
                 perc = int((1.0 - yview[1]) / total_range * 100)
                 tab.get_bottom().set_text(f"{perc}%")
 
-        if args.disable_buttons:
+        if args.disable_buttons and (tab_id == self.current_tab):
             if yview[0] <= 0.0001:
                 widgets.disable_top_button()
             else:

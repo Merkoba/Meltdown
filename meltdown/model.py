@@ -682,16 +682,19 @@ class Model:
 
         def wrapper(prompt: PromptArg, tab_id: str, event: threading.Event) -> None:
             self.streaming_tabs.add(tab_id)
-            app.do_checks()
+            app.root.after(0, app.do_checks)
 
             try:
                 self.do_stream(prompt, tab_id, event)
             finally:
-                self.streaming_tabs.discard(tab_id)
-                self.stream_threads.pop(tab_id, None)
-                self.stop_events.pop(tab_id, None)
-                display.stream_ended(tab_id)
-                app.on_stream_ended(tab_id)
+                def finalize(t_id=tab_id):
+                    self.streaming_tabs.discard(t_id)
+                    self.stream_threads.pop(t_id, None)
+                    self.stop_events.pop(t_id, None)
+                    display.stream_ended(t_id)
+                    app.on_stream_ended(t_id)
+
+                app.root.after(0, finalize)
 
         thread = threading.Thread(target=lambda: wrapper(prompt, tab_id, stop_event))
         self.stream_threads[tab_id] = thread
@@ -756,7 +759,7 @@ class Model:
         log_dict["internal"] = internal
 
         # Temporary
-        log_dict["ai"] = "Empty"
+        log_dict["ai"] = ""
         log_dict["duration"] = 0
         log_dict["tokens_per_second"] = 0
 
