@@ -7,7 +7,6 @@ from typing import Any
 # Modules
 from .app import app
 from .config import config
-from .model import model
 from .entrybox import EntryBox
 from .files import files
 

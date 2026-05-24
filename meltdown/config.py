@@ -317,7 +317,6 @@ class Config:
 
     def after_load(self) -> None:
         from .widgets import widgets
-        from .model import model
 
         widgets.fill()
         self.save()
@@ -430,7 +429,6 @@ class Config:
     def set(
         self, key: str, value: Any, on_change: bool = True, prints: bool = False
     ) -> bool:
-        from .model import model
         from .widgets import widgets
         from .display import display
 

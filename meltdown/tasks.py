@@ -8,7 +8,6 @@ from .args import args
 from .commands import commands
 from .utils import utils
 from .display import display
-from .model import model
 
 
 class Task:

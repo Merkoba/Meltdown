@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 from .app import app
 from .tooltips import ToolTip
 from .tips import tips
-from .utils import utils
 from .widgetutils import widgetutils
 
 

@@ -36,9 +36,7 @@ tips = {
     "system_gpu_ram": "Current GPU RAM usage",
     "system_gpu_temp": "Current GPU temperature",
     # Config
-    "model": (
-        "Name of a remote model"
-    ),
+    "model": ("Name of a remote model"),
     "avatar_user": "The avatar of the user (You)",
     "name_user": "The name of the user (You)",
     "avatar_ai": "The avatar of the AI",

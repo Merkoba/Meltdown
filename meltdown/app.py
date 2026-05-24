@@ -863,8 +863,6 @@ class App:
             widgets.disable_stop_button()
 
         if args.disable_buttons:
-            model_empty = widgets.model.get() == ""
-
             if display.num_tabs_open <= 1:
                 if self.close_enabled:
                     self.close_enabled = False
@@ -882,10 +880,10 @@ class App:
                 widgets.enable_clear_button()
 
     def on_stop_requested(self) -> None:
+        from .widgets import widgets
+
         if self.stop_requested:
             return
-
-        from .widgets import widgets
 
         self.stop_requested = True
         widgets.disable_stop_button()
