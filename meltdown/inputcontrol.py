@@ -60,12 +60,30 @@ class InputBox(tk.Text):
         self.bind("<FocusOut>", lambda e: self.on_focus_change("out"))
         self.bind("<Map>", lambda e: spellcheck.check(self))
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
+        self.bind("<Button-2>", lambda e: self.on_middle_click())
+
+        self.bind(
+            "<ButtonRelease-2>", lambda e: self.after_idle(self.on_middle_click_release)
+        )
 
         if args.drag_and_drop:
             self.drop_target_register(DND_TEXT, DND_FILES)  # type: ignore
             self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
+
+    def on_middle_click(self) -> None:
+        if self.placeholder_active:
+            self.disable_placeholder()
+
+    def on_middle_click_release(self) -> None:
+        self.check_placeholder()
+
+        if not self.placeholder_active:
+            spellcheck.check(self)
+            self.changes.on_change()
+
+        app.update_input()
 
     def on_key_release(self, event: Any) -> None:
         from .keyboard import keyboard
@@ -293,9 +311,13 @@ class InputBox(tk.Text):
 
         self.placeholder_active = False
         raw_text = super().get("1.0", "end-1c").strip()
+        raw_text = super().get("1.0", "end-1c")
 
-        if raw_text == self.placeholder:
+        if raw_text.strip() == self.placeholder:
             self.set_text("", check_placeholder=False)
+        elif self.placeholder in raw_text:
+            new_text = raw_text.replace(self.placeholder, "", 1)
+            self.set_text(new_text, check_placeholder=False)
 
         self.configure(foreground=app.theme.entry_foreground)
 

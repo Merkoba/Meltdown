@@ -43,6 +43,11 @@ class EntryBox(ttk.Entry):
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
         self.bind("<Left>", lambda e: self.on_left())
         self.bind("<Right>", lambda e: self.on_right())
+        self.bind("<Button-2>", lambda e: self.on_middle_click())
+
+    def on_middle_click(self) -> None:
+        if self.placeholder_active:
+            self.disable_placeholder()
 
     def bind_mousewheel(self) -> None:
         self.bind("<Button-4>", lambda e: self.on_mousewheel("up"))
