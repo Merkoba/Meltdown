@@ -292,6 +292,8 @@ class Model:
             return
 
         def wrapper() -> None:
+            self.lock.acquire()
+
             if not self.load_local(self.get_model(), tab_id):
                 return
 
@@ -467,6 +469,7 @@ class Model:
 
         if not llama_cpp:
             self.no_llama_error()
+            self.release_lock()
             return False
 
         self.model_loading = True
@@ -514,6 +517,7 @@ class Model:
                     )
 
                     self.model_loading = False
+                    self.release_lock()
                     return False
 
                 if "paligemma" in model.lower():
@@ -524,15 +528,18 @@ class Model:
                             "Error: PaliGemmaChatHandler not found. Update llama-cpp-python."
                         )
                         self.model_loading = False
+                        self.release_lock()
                         return False
                 elif Llava15ChatHandler:
                     chat_handler = Llava15ChatHandler(clip_model_path=str(mmproj))
                 else:
                     self.model_loading = False
+                    self.release_lock()
                     return False
 
             if not LlamaCPP:
                 self.model_loading = False
+                self.release_lock()
                 return False
 
             if chat_format != "auto":
@@ -946,8 +953,10 @@ class Model:
         now = utils.now()
         messages, convo_item = prepared
         self.stream_loading_tabs.add(tab_id)
-
         is_remote = self.is_remote_model()
+
+        if not is_remote:
+            self.lock.acquire()
 
         gen_config = self.get_gen_config(messages)
         output: ModelResponse | CustomStreamWrapper | Any | None = None
@@ -974,7 +983,7 @@ class Model:
                 self.release_lock()
 
             return
-
+        else:
             try:
                 output = self.model.create_chat_completion_openai_v1(**gen_config)
             except BaseException as e:
