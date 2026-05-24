@@ -953,9 +953,11 @@ class Display:
             for f in files:
                 if utils.is_tab_page(f):
                     split = list(map(str.strip, f.split(":")))
+                    ptab = self.get_tab(split[1])
+                    pname = ptab.page.name
 
                     files_text.append(
-                        f"{split[0]}: {args.tablink}{split[1]}{args.tablink}"
+                        f"Tab: {args.tablink}{split[1]}{args.tablink} {pname}"
                     )
                 else:
                     files_text.append(f"File: {f}")
