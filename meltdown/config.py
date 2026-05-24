@@ -86,6 +86,7 @@ class Config:
         self.default_before = ""
         self.default_after = ""
         self.default_font_size = 14
+        self.default_font_size_input = 14
         self.default_font_family = "sans-serif"
         self.default_threads = 6
         self.default_mlock = "yes"
@@ -118,6 +119,7 @@ class Config:
         self.before = self.default_before
         self.after = self.default_after
         self.font_size = self.default_font_size
+        self.font_size_input = self.default_font_size_input
         self.font_family = self.default_font_family
         self.threads = self.default_threads
         self.mlock = self.default_mlock
@@ -482,6 +484,10 @@ class Config:
         if on_change:
             if (key == "font_size") or (key == "font_family"):
                 self.on_font_change(key)
+            elif key == "font_size_input":
+                from .inputcontrol import inputcontrol
+                
+                inputcontrol.update_font()
 
         return True
 

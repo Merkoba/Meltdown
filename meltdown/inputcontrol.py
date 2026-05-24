@@ -37,7 +37,7 @@ class InputBox(tk.Text):
         self.placeholder_active = False
         self.focused = False
 
-        self.configure(font=app.theme.font("entry"))
+        self.configure(font=app.theme.font("input"))
         self.configure(background=app.theme.entry_background)
         self.configure(foreground=app.theme.entry_foreground)
         self.configure(insertbackground=app.theme.entry_insert)
@@ -638,6 +638,12 @@ class InputControl:
             model.stream(prompt, tab.tab_id)
         elif scroll:
             display.toggle_scroll()
+
+    def update_font(self) -> None:
+        if hasattr(self, "input"):
+            from .app import app
+            
+            self.input.configure(font=app.theme.font("input"))
 
     def setup(self) -> None:
         path = paths.autocomplete

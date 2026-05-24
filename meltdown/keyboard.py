@@ -483,37 +483,55 @@ class Keyboard:
             ctrl_shift_help="Open the last log",
         )
 
+        def on_bigger() -> None:
+            if getattr(inputcontrol.input, "focused", False):
+                display.increase_font_input()
+            else:
+                run_command("bigger")
+
+        def on_smaller() -> None:
+            if getattr(inputcontrol.input, "focused", False):
+                display.decrease_font_input()
+            else:
+                run_command("smaller")
+
+        def on_resetfont() -> None:
+            if getattr(inputcontrol.input, "focused", False):
+                display.reset_font_input()
+            else:
+                run_command("resetfont")
+
         self.register(
             "<KP_Add>",
-            on_ctrl=lambda: run_command("bigger"),
-            on_ctrl_shift=lambda: run_command("resetfont"),
+            on_ctrl=lambda: on_bigger(),
+            on_ctrl_shift=lambda: on_resetfont(),
             ctrl_help="Increase the font size",
             ctrl_shift_help="Reset the font size",
         )
 
         self.register(
             "<KP_Subtract>",
-            on_ctrl=lambda: run_command("smaller"),
-            on_ctrl_shift=lambda: run_command("resetfont"),
+            on_ctrl=lambda: on_smaller(),
+            on_ctrl_shift=lambda: on_resetfont(),
             ctrl_help="Decrease the font size",
             ctrl_shift_help="Reset the font size",
         )
 
         self.register(
             "<equal>",
-            on_ctrl=lambda: run_command("bigger"),
+            on_ctrl=lambda: on_bigger(),
             ctrl_help="Increase the font size",
         )
 
         self.register(
             "<minus>",
-            on_ctrl=lambda: run_command("smaller"),
+            on_ctrl=lambda: on_smaller(),
             ctrl_help="Decrease the font size",
         )
 
         self.register(
             "0",
-            on_ctrl=lambda: run_command("resetfont"),
+            on_ctrl=lambda: on_resetfont(),
             ctrl_help="Reset the font size",
         )
 

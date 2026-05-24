@@ -820,6 +820,34 @@ class Display:
         config.reset_one("font_size", False)
         config.reset_one("font_family")
 
+    def apply_font_size_input(self, size: int) -> None:
+        from .inputcontrol import inputcontrol
+        
+        config.set("font_size_input", size)
+        inputcontrol.update_font()
+
+    def decrease_font_input(self) -> None:
+        new_size = config.font_size_input - 1
+
+        if new_size < self.min_font_size:
+            return
+
+        self.apply_font_size_input(new_size)
+
+    def increase_font_input(self) -> None:
+        new_size = config.font_size_input + 1
+
+        if new_size > self.max_font_size:
+            return
+
+        self.apply_font_size_input(new_size)
+
+    def reset_font_input(self) -> None:
+        from .inputcontrol import inputcontrol
+        
+        config.reset_one("font_size_input", False)
+        inputcontrol.update_font()
+
     def update_font(self, key: str) -> None:
         for tab in self.tabs.values():
             if not tab.created:
