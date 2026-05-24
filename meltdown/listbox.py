@@ -130,17 +130,6 @@ class ListBox(tk.Frame):
         item_frame.pack(fill="x", padx=2, pady=2)
         item_frame.file_path = str(path)  # type: ignore
 
-        lbl = tk.Label(
-            item_frame,
-            text=text,
-            background=bg_color,
-            foreground=fg_color,
-            anchor="w",
-            font=app.theme.font(),
-        )
-
-        lbl.pack(side="left", fill="x", expand=True)
-
         btn_rm = tk.Label(
             item_frame,
             text="✕",
@@ -152,6 +141,17 @@ class ListBox(tk.Frame):
 
         btn_rm.pack(side="right", padx=5)
         btn_rm.bind("<ButtonRelease-1>", lambda e, f=item_frame: self.remove_item(f))  # type: ignore
+
+        lbl = tk.Label(
+            item_frame,
+            text=text,
+            background=bg_color,
+            foreground=fg_color,
+            anchor="w",
+            font=app.theme.font(),
+        )
+
+        lbl.pack(side="left", fill="x", expand=True)
 
         ToolTip(item_frame, tooltip_text)
         ToolTip(lbl, tooltip_text)
