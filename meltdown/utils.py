@@ -764,5 +764,8 @@ class Utils:
         response = self.strip_thoughts(text)
         return thoughts, response
 
+    def is_tab_page(self, text: str) -> bool:
+        return text.lower().startswith("tab:")
+
 
 utils = Utils()

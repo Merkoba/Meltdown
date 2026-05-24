@@ -109,7 +109,7 @@ class ListBox(tk.Frame):
             size_bytes = 0
 
         size_str = self.format_size(size_bytes)
-        is_tab = file_path.lower().startswith("tab:")
+        is_tab = utils.is_tab_page(file_path)
 
         if is_tab:
             tab_id = file_path.split(":", 1)[1].strip()
@@ -185,7 +185,7 @@ class ListBox(tk.Frame):
         if self.dragged:
             return
 
-        if file_path.lower().startswith("tab:"):
+        if utils.is_tab_page(file_path):
             tab_id = file_path.split(":", 1)[1].strip()
             display.select_tab(tab_id)
         else:

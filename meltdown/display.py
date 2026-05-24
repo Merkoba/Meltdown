@@ -948,7 +948,14 @@ class Display:
             tab.get_output().insert_text(text)
 
         if files:
-            files_text = [f"File:\u00a0{f}" for f in files]
+            files_text = []
+
+            for f in files:
+                if utils.is_tab_page(f):
+                    files_text.append(f)
+                else:
+                    files_text.append(f"File: {f}")
+
             file_text = "\n".join(files_text)
             tab.get_output().print(file_text)
 

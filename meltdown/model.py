@@ -552,7 +552,7 @@ class Model:
         original_files = prompt_files
 
         for pf in prompt_files:
-            if pf.lower().startswith("tab:"):
+            if utils.is_tab_page(pf):
                 continue
 
             if (not utils.is_url(pf)) and (not Path(pf).exists()):
@@ -669,7 +669,7 @@ class Model:
             is_image = False
             ext = Path(pf).suffix.lower()
 
-            if pf.lower().startswith("tab:"):
+            if utils.is_tab_page(pf):
                 is_tab = True
             elif ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
                 is_image = True
