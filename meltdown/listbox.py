@@ -211,7 +211,7 @@ class ListBox(tk.Frame):
         ToolTip.hide_all()
 
         y = self.inner_frame.winfo_pointery() - self.inner_frame.winfo_rooty()
-        siblings = self.inner_frame.winfo_children()
+        siblings = self.inner_frame.pack_slaves()
 
         for sibling in siblings:
             if sibling == self.drag_item:
@@ -234,7 +234,7 @@ class ListBox(tk.Frame):
             return
 
         self.drag_item = None
-        self.items = [w for w in self.inner_frame.winfo_children() if w in self.items]  # type: ignore
+        self.items = [w for w in self.inner_frame.pack_slaves() if w in self.items]  # type: ignore
         self.dragged = False
 
     def get_files(self) -> list[str]:
