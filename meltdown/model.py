@@ -19,6 +19,7 @@ from litellm.exceptions import Timeout
 from litellm.exceptions import InternalServerError
 from litellm.exceptions import NotFoundError
 from litellm.exceptions import RateLimitError
+from litellm.exceptions import AuthenticationError
 from litellm.types.utils import ModelResponse
 from litellm.litellm_core_utils.streaming_handler import CustomStreamWrapper
 
@@ -275,6 +276,46 @@ class Model:
             self.moonshot_key = filesctrl.read(paths.moonshot_key)
         except BaseException:
             self.moonshot_key = ""
+
+    def get_custom_key(self, api_base: str) -> str:
+        from .paths import paths
+
+        safe_name = api_base.replace("://", "_").replace("/", "_").replace(":", "_")
+        key_path = paths.custom_keys / f"{safe_name}.txt"
+
+        if key_path.exists() and key_path.is_file():
+            try:
+                return filesctrl.read(key_path).strip()
+            except Exception:
+                pass
+
+        return "dummy"
+
+    def prompt_custom_key(self, api_base: str, tab_id: str, prompt: PromptArg) -> None:
+        from .dialogs import Dialog
+        from .paths import paths
+
+        def action(key: str) -> None:
+            if not key:
+                return
+
+            paths.custom_keys.mkdir(parents=True, exist_ok=True)
+            safe_name = api_base.replace("://", "_").replace("/", "_").replace(":", "_")
+            key_path = paths.custom_keys / f"{safe_name}.txt"
+
+            filesctrl.write(key_path, key)
+            self.stream(prompt, tab_id)
+
+        current_key = self.get_custom_key(api_base)
+        if current_key == "dummy":
+            current_key = ""
+
+        Dialog.show_input(
+            f"API Key for {api_base}",
+            action,
+            value=current_key,
+            mode="password",
+        )
 
     def load_openai(
         self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
@@ -745,6 +786,17 @@ class Model:
 
         try:
             output = completion(**gen_config, timeout=self.stream_timeout)
+        except AuthenticationError as e:
+            utils.error(e)
+
+            if self.model_is_custom(self.get_model()):
+                api_base = gen_config.get("api_base", "")
+                app.root.after(0, lambda: self.prompt_custom_key(api_base, tab_id, prompt))
+            else:
+                display.print("Error: Invalid API Key or Authentication failed.")
+
+            self.stream_loading_tabs.discard(tab_id)
+            return
         except BaseException as e:
             utils.error(e)
 
@@ -2027,7 +2079,10 @@ class Model:
             if "::" in model:
                 base_part, specific_model = model.split("::", 1)
                 api_base = base_part.rstrip("/")
+                if not api_base.endswith("/v1"):
+                    api_base += "/v1"
                 actual_model = specific_model.strip()
+                custom_key = self.get_custom_key(api_base)
             else:
                 api_base = model.rstrip("/")
                 actual_model = "custom"
@@ -2036,8 +2091,16 @@ class Model:
                 if not fetch_base.endswith("/v1"):
                     fetch_base += "/v1"
 
+                api_base = fetch_base
+                custom_key = self.get_custom_key(fetch_base)
+
                 try:
-                    resp = requests.get(f"{fetch_base}/models", timeout=3)
+                    headers = {}
+
+                    if custom_key != "dummy":
+                        headers["Authorization"] = f"Bearer {custom_key}"
+
+                    resp = requests.get(f"{fetch_base}/models", timeout=3, headers=headers)
 
                     if resp.status_code == 200:
                         data = resp.json()
@@ -2047,12 +2110,9 @@ class Model:
                 except Exception as e:
                     utils.error(f"Failed to fetch models from custom endpoint: {e}")
 
-            if not api_base.endswith("/v1"):
-                api_base += "/v1"
-
             gen_config["model"] = f"openai/{actual_model}"
             gen_config["api_base"] = api_base
-            gen_config["api_key"] = "dummy"
+            gen_config["api_key"] = custom_key
 
             if "tools" in gen_config:
                 del gen_config["tools"]

@@ -32,6 +32,7 @@ class Paths:
         self.nouns: Path
         self.memories: Path
         self.images: Path
+        self.custom_keys: Path
 
     def error(self, what: str) -> None:
         utils.msg(f"Error: Can't find or create the '{what}' directory.")
@@ -95,6 +96,7 @@ class Paths:
         self.google_key = Path(self.data_dir, "google_key.txt")
         self.anthropic_key = Path(self.data_dir, "anthropic_key.txt")
         self.moonshot_key = Path(self.data_dir, "moonshot_key.txt")
+        self.custom_keys = Path(self.data_dir, "custom_keys")
         self.errors = Path(self.data_dir, "errors")
 
         # Assets
