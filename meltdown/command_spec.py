@@ -638,11 +638,15 @@ class CommandSpec:
         self.add_cmd("browse", "Browse files", lambda a=None: filecontrol.browse())
 
         self.add_cmd(
-            "usetab", "Use the current tab for context", lambda a=None: filecontrol.tab_picked()
+            "usetab",
+            "Use the current tab for context",
+            lambda a=None: filecontrol.tab_picked(),
         )
 
         self.add_cmd(
-            "picktab", "Pick a tab for context", lambda a=None: filecontrol.pick_tab(None)
+            "picktab",
+            "Pick a tab for context",
+            lambda a=None: filecontrol.pick_tab(None),
         )
 
         self.add_cmd(
