@@ -42,7 +42,6 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Logs](#logs)
 1. [Upload](#upload)
 1. [Signals](#signals)
-1. [System](#system)
 1. [Aliases](#aliases)
 1. [Triggers](#triggers)
 1. [Tasks](#tasks)
@@ -413,20 +412,6 @@ Example configuration:
 The `data` object supports keywords such as `((now))` (Unix timestamp) and `((date))` (full date).
 
 Run a signal with `/signal test`. Feedback appears in the window on success or failure.
-
----
-
-## System <a name="system"></a>
-
-System monitors for **CPU**, **RAM**, **Temperature**, and **GPU** appear at the top of the window. GPU monitoring has only been tested on certain AMD systems.
-
-Monitors suspend shortly after the last response (1 minute by default). Adjust this with `--system-suspend` (minutes). Use `--system-suspend 0` to keep them active indefinitely.
-
-Monitors turn red when they exceed configurable thresholds.
-
-By default, the system frame is visible only when a local model is loaded. Use `--no-system-auto-hide` to always show it.
-
-![](img/system.png)
 
 ---
 
