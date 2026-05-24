@@ -642,6 +642,7 @@ class Output(tk.Text):
 
         self.auto_bottom = True
         self.yview_moveto(1.0)
+        self.see("end")
 
     def last_characters(self, n: int) -> str:
         text = self.get("1.0", "end - 1c")

@@ -137,6 +137,7 @@ class TextBox(tk.Text):
         self.on_right_click(event, self)
 
     def replace_word(self, start: str, end: str, new_word: str) -> None:
+        yview = self.yview()
         self.delete(start, end)
         self.insert(start, new_word)
 
@@ -144,6 +145,7 @@ class TextBox(tk.Text):
             spellcheck.check(self)
 
         self.changes.on_change()
+        self.yview_moveto(yview[0])
 
     def get_ans(self) -> dict[str, Any]:
         return {"text": self.get_text(), "maxed": self.maxed}

@@ -179,10 +179,12 @@ class InputBox(tk.Text):
         return "break"
 
     def replace_word(self, start: str, end: str, new_word: str) -> None:
+        yview = self.yview()
         self.delete(start, end)
         self.insert(start, new_word)
         spellcheck.check(self)
         self.changes.on_change()
+        self.yview_moveto(yview[0])
 
     def smart_space(self) -> None:
         if self.placeholder_active:

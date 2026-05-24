@@ -930,7 +930,7 @@ class Display:
         if not tab:
             return
 
-        if (who == "user") and to_bottom:
+        if to_bottom:
             self.to_bottom(tab_id)
 
         if args.separators and (who == "user"):
