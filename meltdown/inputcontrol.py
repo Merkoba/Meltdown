@@ -36,7 +36,6 @@ class InputBox(tk.Text):
         self.placeholder = ""
         self.placeholder_active = False
         self.focused = False
-
         self.configure(font=app.theme.font("input"))
         self.configure(background=app.theme.entry_background)
         self.configure(foreground=app.theme.entry_foreground)
@@ -61,6 +60,8 @@ class InputBox(tk.Text):
         self.bind("<Map>", lambda e: spellcheck.check(self))
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
         self.bind("<Button-2>", lambda e: self.on_middle_click())
+        self.bind("<Control-Button-4>", lambda e: self.increase_font())
+        self.bind("<Control-Button-5>", lambda e: self.decrease_font())
 
         self.bind(
             "<ButtonRelease-2>", lambda e: self.after_idle(self.on_middle_click_release)
@@ -71,6 +72,24 @@ class InputBox(tk.Text):
             self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
+
+    def increase_font(self) -> str:
+        from .display import display
+
+        if not args.display_wheel:
+            return ""
+
+        display.increase_font_input()
+        return "break"
+
+    def decrease_font(self) -> str:
+        from .display import display
+
+        if not args.display_wheel:
+            return ""
+
+        display.decrease_font_input()
+        return "break"
 
     def on_middle_click(self) -> None:
         if self.placeholder_active:
@@ -642,7 +661,7 @@ class InputControl:
     def update_font(self) -> None:
         if hasattr(self, "input"):
             from .app import app
-            
+
             self.input.configure(font=app.theme.font("input"))
 
     def setup(self) -> None:

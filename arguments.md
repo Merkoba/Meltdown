@@ -212,62 +212,6 @@ Action: store_false
 
 ---
 
-### no-system-colors
-
-Disable system monitor colors
-
-Action: store_false
-
----
-
-### no-cpu
-
-Don't show the CPU monitor
-
-Action: store_false
-
----
-
-### no-gpu
-
-Don't show the GPU monitor
-
-Action: store_false
-
----
-
-### no-gpu-ram
-
-Don't show the GPU memory monitor
-
-Action: store_false
-
----
-
-### no-gpu-temp
-
-Don't show the GPU temperature monitor
-
-Action: store_false
-
----
-
-### no-ram
-
-Don't show the RAM monitor
-
-Action: store_false
-
----
-
-### no-temp
-
-Don't show the temperature monitor
-
-Action: store_false
-
----
-
 ### no-keyboard
 
 Disable keyboard shortcuts
@@ -393,14 +337,6 @@ Action: store_false
 ### no-clean-slate
 
 Don't make a new tab when starting with an input
-
-Action: store_false
-
----
-
-### no-model-icon
-
-Don't show the model icon
 
 Action: store_false
 
@@ -802,16 +738,6 @@ Action: store_true
 
 ---
 
-### compact-system
-
-Hide the system frame in compact mode
-
-Default: False
-
-Action: store_true
-
----
-
 ### compact-details-1
 
 Hide the first details frame in compact mode
@@ -962,16 +888,6 @@ Action: store_true
 
 ---
 
-### short-system
-
-Use the short version of system monitors
-
-Default: False
-
-Action: store_true
-
----
-
 ### errors
 
 Show error messages
@@ -987,16 +903,6 @@ Action: store_true
 Max length for tab tooltips
 
 Default: 235
-
-Type: int
-
----
-
-### auto-unload
-
-Auto-unload the model after this number of minutes after last use. 0 to disable
-
-Default: 0
 
 Type: int
 
@@ -1634,44 +1540,6 @@ Type: str
 
 ---
 
-### system-threshold
-
-Show system monitors as critical after this percentage threshold
-
-Default: 70
-
-Type: int
-
----
-
-### system-delay
-
-Delay in seconds for system monitor updates
-
-Default: 2
-
-Type: int
-
----
-
-### system-suspend
-
-Stop updating the system these minutes after the last stream. 0 to disable
-
-Default: 1
-
-Type: int
-
----
-
-### no-system-auto-hide
-
-Auto-hide the system panel automatically when it gets suspended
-
-Action: store_false
-
----
-
 ### autorun
 
 Run this command at startup
@@ -1939,46 +1807,6 @@ Type: str
 The color of the text for the name of the AI
 
 Default: "auto"
-
-Type: str
-
----
-
-### emoji-unloaded
-
-Emoji to show when a model is not loaded
-
-Default: "👻"
-
-Type: str
-
----
-
-### emoji-local
-
-Emoji to show when a model is loaded locally
-
-Default: "✅"
-
-Type: str
-
----
-
-### emoji-remote
-
-Emoji to show when a model is loaded remotely
-
-Default: "🌐"
-
-Type: str
-
----
-
-### emoji-loading
-
-Emoji to show when loading a model
-
-Default: "⏰"
 
 Type: str
 

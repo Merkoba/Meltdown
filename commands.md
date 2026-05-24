@@ -482,18 +482,6 @@ Scroll down more
 
 ---
 
-### load
-
-Load the model
-
----
-
-### unload
-
-Unload the model
-
----
-
 ### context
 
 Show the context list
@@ -604,15 +592,15 @@ Show the recent models
 
 ---
 
-### browse
-
-Browse the models
-
----
-
 ### files
 
 Edit files
+
+---
+
+### browse
+
+Browse files
 
 ---
 
