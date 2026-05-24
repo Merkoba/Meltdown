@@ -932,7 +932,7 @@ class Display:
 
         has_messages = self.has_messages(tab_id)
 
-        if not has_messages:
+        if (who == "user") and (not has_messages):
             if args.clear_intro:
                 tab.get_output().reset()
 

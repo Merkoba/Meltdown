@@ -214,13 +214,11 @@ class App:
         title = self.manifest["title"]
         version = self.manifest["version"]
         author = self.manifest["author"]
-        repo = self.manifest["repo"]
 
         lines = [
             f"{title} v{version}",
             f"Developed by {author}",
             "All Rights Reserved",
-            repo,
         ]
 
         cmds = Commands()
