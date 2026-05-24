@@ -20,7 +20,6 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 
 ## Index
 
-1. [Screenshots](#screenshots)
 1. [Installation](#installation)
 1. [Models](#models)
 1. [ChatGPT](#chatgpt)
@@ -83,16 +82,6 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Commands](commands.md)
 1. [Arguments](arguments.md)
 1. [Keyboard](keyboard.md)
-
----
-
-## Screenshots <a name="screenshots"></a>
-
-![](img/readme_1.png)
-
-![](img/readme_2.png)
-
-![](img/readme_3.png)
 
 ---
 
@@ -741,12 +730,6 @@ Image input also works with remote services. While functional, this feature is s
 ## Themes <a name="themes"></a>
 
 Three color themes are available: **Dark**, **Light**, and **High Contrast**.
-
-### Dark
-
-![](img/theme_dark.png)
-
----
 
 ### Light
 
