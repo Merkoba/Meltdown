@@ -102,14 +102,6 @@ class ListBox(tk.Frame):
         if file_path in files:
             return
 
-        path = Path(file_path)
-
-        try:
-            size_bytes = path.stat().st_size
-        except Exception:
-            size_bytes = 0
-
-        size_str = self.format_size(size_bytes)
         is_tab = utils.is_tab_page(file_path)
 
         if is_tab:
@@ -119,9 +111,17 @@ class ListBox(tk.Frame):
             if not tab:
                 return
 
-            tooltip_text = f"{tab.page.name} ({tab_id})"
+            tooltip_text = f"{tab.page.name}\n{tab_id}"
             text = tab.page.name
         else:
+            path = Path(file_path)
+
+            try:
+                size_bytes = path.stat().st_size
+            except Exception:
+                size_bytes = 0
+
+            size_str = self.format_size(size_bytes)
             tooltip_text = f"{path.resolve()}\n{size_str}"
             text = path.name
 

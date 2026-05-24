@@ -160,7 +160,6 @@ class ItemOps:
         cmds.add("Program", lambda a: self.run_program(text))
         cmds.add("Markdown", lambda a: action("markdown"))
         cmds.add("Text", lambda a: action("text"))
-
         Dialog.show_dialog("Use Item", cmds)
 
     def run_program(
