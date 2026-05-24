@@ -17,3 +17,4 @@ llama.log
 *.iml
 *.idea
 result
+*.log

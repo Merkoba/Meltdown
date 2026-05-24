@@ -11,17 +11,12 @@ from typing import Any, Callable
 # Libraries
 import time
 import requests  # type: ignore
-import litellm
-import tiktoken
-from litellm import completion
-from litellm import image_generation
-from litellm.exceptions import Timeout
-from litellm.exceptions import InternalServerError
-from litellm.exceptions import NotFoundError
-from litellm.exceptions import RateLimitError
-from litellm.exceptions import AuthenticationError
-from litellm.types.utils import ModelResponse
-from litellm.litellm_core_utils.streaming_handler import CustomStreamWrapper
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import litellm
+    from litellm.types.utils import ModelResponse
+    from litellm.litellm_core_utils.streaming_handler import CustomStreamWrapper
 
 # Modules
 from .app import app
@@ -36,7 +31,6 @@ from .variables import variables
 from .fragments import fragments
 from .filecontrol import filecontrol
 
-litellm.drop_params = True
 PromptArg = dict[str, Any]
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
@@ -762,6 +756,12 @@ class Model:
     def do_stream(
         self, prompt: PromptArg, tab_id: str, stop_event: threading.Event
     ) -> None:
+        import litellm
+        from litellm import completion
+        from litellm.exceptions import AuthenticationError
+
+        litellm.drop_params = True
+
         if args.debug:
             litellm._turn_on_debug()  # type: ignore
 
@@ -788,7 +788,7 @@ class Model:
         messages, convo_item = prepared
         self.stream_loading_tabs.add(tab_id)
         gen_config = self.get_gen_config(messages)
-        output: ModelResponse | CustomStreamWrapper | Any | None = None
+        output: "ModelResponse | CustomStreamWrapper | Any | None" = None
 
         try:
             output = completion(**gen_config, timeout=self.stream_timeout)
@@ -870,10 +870,17 @@ class Model:
 
     def process_stream(
         self,
-        output: ModelResponse | CustomStreamWrapper,
+        output: "ModelResponse | CustomStreamWrapper",
         tab_id: str,
         stop_event: threading.Event,
     ) -> tuple[str, float]:
+        from litellm.exceptions import (
+            InternalServerError,
+            NotFoundError,
+            RateLimitError,
+            Timeout,
+        )
+
         broken = False
         in_thinking_block = False
         in_literal_thinking_block = False
@@ -1123,10 +1130,12 @@ class Model:
 
     def process_instant(
         self,
-        output: ModelResponse | Any | CustomStreamWrapper,
+        output: "ModelResponse | Any | CustomStreamWrapper",
         tab_id: str,
         stop_event: threading.Event,
     ) -> tuple[str, float]:
+        from litellm import completion
+
         try:
             if stop_event.is_set():
                 return "", 0.0
@@ -1344,6 +1353,9 @@ class Model:
     def do_generate_image(
         self, prompt: str, tab_id: str, event: threading.Event
     ) -> None:
+        import litellm
+        from litellm import image_generation
+
         prompt = prompt[: args.image_prompt_max].strip()
 
         try:
@@ -1564,6 +1576,8 @@ class Model:
             return None
 
     def count_tokens(self, text: str) -> int | None:
+        import tiktoken
+
         if not text:
             return None
 
@@ -1897,6 +1911,8 @@ class Model:
         return self.format_tool_descriptions(descriptions)
 
     def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, tab_id: str) -> str:
+        from litellm import completion
+
         try:
             tool_calls = []
             tool_messages = []
@@ -2178,6 +2194,8 @@ class Model:
         return "\n\n".join(utils.replace_keywords(x) for x in items)
 
     def tool_generate_image(self, prompt: str) -> str:
+        import litellm
+
         try:
             response = litellm.image_generation(
                 n=1,
