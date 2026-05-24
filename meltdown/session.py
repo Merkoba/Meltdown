@@ -360,7 +360,9 @@ class Session:
                         item_obj = Item.from_dict(it)
                         convo.items.append(item_obj)
                     except BaseException as e:
-                        utils.error(f"Failed to load item in conversation {convo.id}: {e}")
+                        utils.error(
+                            f"Failed to load item in conversation {convo.id}: {e}"
+                        )
 
                 self.conversations[convo.id] = convo
 
