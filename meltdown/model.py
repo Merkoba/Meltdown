@@ -14,7 +14,6 @@ import requests  # type: ignore
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    import litellm
     from litellm.types.utils import ModelResponse
     from litellm.litellm_core_utils.streaming_handler import CustomStreamWrapper
 
@@ -788,7 +787,7 @@ class Model:
         messages, convo_item = prepared
         self.stream_loading_tabs.add(tab_id)
         gen_config = self.get_gen_config(messages)
-        output: "ModelResponse | CustomStreamWrapper | Any | None" = None
+        output: ModelResponse | CustomStreamWrapper | Any | None = None
 
         try:
             output = completion(**gen_config, timeout=self.stream_timeout)
@@ -870,7 +869,7 @@ class Model:
 
     def process_stream(
         self,
-        output: "ModelResponse | CustomStreamWrapper",
+        output: ModelResponse | CustomStreamWrapper,
         tab_id: str,
         stop_event: threading.Event,
     ) -> tuple[str, float]:
@@ -1130,7 +1129,7 @@ class Model:
 
     def process_instant(
         self,
-        output: "ModelResponse | Any | CustomStreamWrapper",
+        output: ModelResponse | Any | CustomStreamWrapper,
         tab_id: str,
         stop_event: threading.Event,
     ) -> tuple[str, float]:
@@ -1353,7 +1352,6 @@ class Model:
     def do_generate_image(
         self, prompt: str, tab_id: str, event: threading.Event
     ) -> None:
-        import litellm
         from litellm import image_generation
 
         prompt = prompt[: args.image_prompt_max].strip()
