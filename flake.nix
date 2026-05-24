@@ -79,26 +79,6 @@
           xlib
         ]);
 
-        # Standard CPU llama dependency mapped from llama_reqs.txt
-        llamaDependencies = with pythonPackages; [
-          llama-cpp-python
-        ];
-        # AMD/Vulkan llama dependency override
-        llamaCppPythonVulkan = pythonPackages.llama-cpp-python.overrideAttrs (oldAttrs: {
-          nativeBuildInputs = (oldAttrs.nativeBuildInputs or []) ++ [
-            pkgs.shaderc # Provides the missing glslc compiler for Vulkan shaders
-          ];
-
-          buildInputs = (oldAttrs.buildInputs or []) ++ [
-            pkgs.vulkan-headers
-            pkgs.vulkan-loader
-            pkgs.spirv-headers
-          ];
-
-          preBuild = (oldAttrs.preBuild or "") + ''
-            export CMAKE_ARGS="-DGGML_VULKAN=on"
-          '';
-        });
         # Helper function to build the application
         mkMeltdown = {extraDeps ? [], isVulkan ? false}: pythonPackages.buildPythonApplication {
           pname = "meltdown";
@@ -150,35 +130,15 @@
         };
       in {
         packages = {
-          default = mkMeltdown {extraDeps = llamaDependencies; isVulkan = false;};
-          amd = mkMeltdown {extraDeps = [ llamaCppPythonVulkan ]; isVulkan = true;};
+          default = mkMeltdown {};
         };
         devShells = {
           default = pkgs.mkShell {
             buildInputs = [
-              (pkgs.python3.withPackages (ps: dependencies ++ llamaDependencies ++ [ ps.ruff ps.mypy ]))
+              (pkgs.python3.withPackages (ps: dependencies ++ [ ps.ruff ps.mypy ]))
               pkgs.pyright
             ];
             shellHook = ''
-              export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath [
-                pkgs.stdenv.cc.cc.lib
-                pkgs.libX11
-                pkgs.tcl
-                pkgs.tk
-              ]}:$LD_LIBRARY_PATH
-            '';
-          };
-          amd = pkgs.mkShell {
-            nativeBuildInputs = [ pkgs.shaderc ];
-            buildInputs = [
-              (pkgs.python3.withPackages (ps: dependencies ++ [ llamaCppPythonVulkan ps.ruff ps.mypy ]))
-              pkgs.vulkan-headers
-              pkgs.vulkan-loader
-              pkgs.rocmPackages.rocm-smi
-              pkgs.pyright
-            ];
-            shellHook = ''
-              export LD_LIBRARY_PATH="${pkgs.vulkan-loader}/lib:$LD_LIBRARY_PATH"
               export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath [
                 pkgs.stdenv.cc.cc.lib
                 pkgs.libX11

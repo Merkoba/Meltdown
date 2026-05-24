@@ -125,7 +125,6 @@ but never produce a dump."""
         self.after_stream = ""
         self.clean_slate = True
         self.tabs_always = False
-        self.model_icon = True
         self.model_feedback = True
         self.time = True
         self.verbose = False
@@ -415,7 +414,6 @@ but never produce a dump."""
             ("no_header", "show_header"),
             ("no_clean_slate", "clean_slate"),
             ("no_emojis", "emojis"),
-            ("no_model_icon", "model_icon"),
             ("no_model_feedback", "model_feedback"),
             ("no_input_memory", "input_memory"),
             ("no_write_button", "write_button"),

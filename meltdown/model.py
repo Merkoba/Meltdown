@@ -37,22 +37,6 @@ from .fragments import fragments
 from .filecontrol import filecontrol
 
 litellm.drop_params = True
-
-llama_cpp = utils.try_import("llama_cpp")
-
-if llama_cpp:
-    LlamaCPP = llama_cpp.Llama
-    Llava15ChatHandler = llama_cpp.llama_chat_format.Llava15ChatHandler
-
-    if hasattr(llama_cpp.llama_chat_format, "PaliGemmaChatHandler"):
-        PaliGemmaChatHandler = llama_cpp.llama_chat_format.PaliGemmaChatHandler
-    else:
-        PaliGemmaChatHandler = None
-else:
-    LlamaCPP = None
-    Llava15ChatHandler = None
-    PaliGemmaChatHandler = None
-
 PromptArg = dict[str, Any]
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
@@ -219,7 +203,6 @@ class Model:
         # Memory Tool Configuration
         paths.memories.mkdir(parents=True, exist_ok=True)
 
-        self.update_icon()
         self.start_auto_unload()
 
     def unload(self, announce: bool = False) -> None:
@@ -254,19 +237,7 @@ class Model:
             tab_id = display.current_tab
 
         if not self.get_model():
-            display.print(
-                "You must configure a model first."
-                " It can be a local model which you can download"
-                " from the HuggingFace website (or elsewhere), or a remote ChatGPT model by"
-                " using your API key. Check the model menu on the top right.",
-                tab_id=tab_id,
-            )
-
             return
-
-        if self.loaded_model == self.get_model():
-            if self.loaded_format == config.format:
-                return
 
         if self.model_is_gpt(self.get_model()):
             self.load_openai(tab_id, prompt)
@@ -284,27 +255,6 @@ class Model:
             self.load_moonshot(tab_id, prompt)
             return
 
-        model_path = Path(self.get_model())
-
-        if (not model_path.exists()) or (not model_path.is_file()):
-            display.print("Error: Model not found. Check the path.", tab_id=tab_id)
-            return
-
-        def wrapper() -> None:
-            self.lock.acquire()
-
-            if not self.load_local(self.get_model(), tab_id):
-                return
-
-            if prompt:
-                self.stream(prompt, tab_id)
-
-        self.unload()
-        self.stream_date = utils.now()
-        self.load_thread = threading.Thread(target=lambda: wrapper())
-        self.load_thread.daemon = True
-        self.load_thread.start()
-
     def clear_model(self) -> None:
         self.model = None
         self.loaded_model = ""
@@ -313,7 +263,6 @@ class Model:
         self.loaded_format = ""
         self.loaded_provider = ""
         self.stream_date = 0.0
-        self.update_icon()
 
     def read_openai_key(self) -> None:
         from .paths import paths
@@ -358,12 +307,7 @@ class Model:
             return False
 
         try:
-            now = utils.now()
             os.environ["OPENAI_API_KEY"] = self.openai_key
-
-            if args.model_feedback and (not args.quiet) and (not quiet):
-                msg = f"{self.get_model()} is ready to use"
-                display.print(utils.emoji_text(msg, "remote"))
 
             if prompt:
                 self.stream(prompt, tab_id)
@@ -385,12 +329,7 @@ class Model:
             return False
 
         try:
-            now = utils.now()
             os.environ["GOOGLE_API_KEY"] = self.google_key
-
-            if args.model_feedback and (not args.quiet) and (not quiet):
-                msg = f"{self.get_model()} is ready to use"
-                display.print(utils.emoji_text(msg, "remote"))
 
             if prompt:
                 self.stream(prompt, tab_id)
@@ -412,12 +351,7 @@ class Model:
             return False
 
         try:
-            now = utils.now()
             os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
-
-            if args.model_feedback and (not args.quiet) and (not quiet):
-                msg = f"{self.get_model()} is ready to use"
-                display.print(utils.emoji_text(msg, "remote"))
 
             if prompt:
                 self.stream(prompt, tab_id)
@@ -439,12 +373,7 @@ class Model:
             return False
 
         try:
-            now = utils.now()
             os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
-
-            if args.model_feedback and (not args.quiet) and (not quiet):
-                msg = f"{self.get_model()} is ready to use"
-                display.print(utils.emoji_text(msg, "remote"))
 
             if prompt:
                 self.stream(prompt, tab_id)
@@ -455,148 +384,8 @@ class Model:
 
         return True
 
-    def load_local(self, model: str, tab_id: str, quiet: bool = False) -> bool:
-        from .app import app
-
-        if not llama_cpp:
-            self.no_llama_error()
-            self.release_lock()
-            return False
-
-        self.model_loading = True
-        now = utils.now()
-        chat_format = config.format
-
-        try:
-            chat_handler = None
-
-            if config.logits == "all":
-                logits_all = True
-            else:
-                logits_all = False
-
-            model_dir = Path(model).parent
-            model_name = Path(model).name
-            candidates = list(model_dir.glob("*mmproj*.gguf"))
-
-            is_vision_model = False
-            mmproj = None
-
-            if candidates:
-                best_match = candidates[0]
-                max_overlap = 0
-
-                for cand in candidates:
-                    overlap = len(os.path.commonpath([cand.name, model_name]))
-
-                    if overlap > max_overlap:
-                        max_overlap = overlap
-                        best_match = cand
-
-                if max_overlap >= 4:
-                    is_vision_model = True
-                    mmproj = best_match
-
-            if is_vision_model:
-                if not mmproj:
-                    mmproj = model_dir / "mmproj.gguf"
-
-                if not mmproj.exists():
-                    display.print(
-                        "Error: Vision projector file (*mmproj*.gguf) not found."
-                        " It must be in the same directory as the model.",
-                    )
-
-                    self.model_loading = False
-                    self.release_lock()
-                    return False
-
-                if "paligemma" in model.lower():
-                    if PaliGemmaChatHandler:
-                        chat_handler = PaliGemmaChatHandler(clip_model_path=str(mmproj))
-                    else:
-                        display.print(
-                            "Error: PaliGemmaChatHandler not found. Update llama-cpp-python."
-                        )
-                        self.model_loading = False
-                        self.release_lock()
-                        return False
-                elif Llava15ChatHandler:
-                    chat_handler = Llava15ChatHandler(clip_model_path=str(mmproj))
-                else:
-                    self.model_loading = False
-                    self.release_lock()
-                    return False
-
-            if not LlamaCPP:
-                self.model_loading = False
-                self.release_lock()
-                return False
-
-            if chat_format != "auto":
-                fmt = config.format
-            else:
-                fmt = None
-
-            name = Path(model).name
-
-            if config.mlock == "yes":
-                mlock = True
-            else:
-                mlock = False
-
-            display.to_bottom(tab_id)
-
-            if args.model_feedback and not args.quiet:
-                msg = f"Loading {name}"
-                display.print(utils.emoji_text(msg, "loading"), tab_id=tab_id)
-
-            app.update()
-
-            self.model = LlamaCPP(
-                model_path=model,
-                n_ctx=config.context,
-                n_batch=config.batch_size,
-                n_ubatch=config.ubatch_size,
-                n_threads=config.threads,
-                n_gpu_layers=config.gpu_layers,
-                main_gpu=config.main_gpu,
-                tensor_split=self.tensor_split(),
-                use_mlock=mlock,
-                chat_format=fmt,
-                chat_handler=chat_handler,
-                logits_all=logits_all,
-                verbose=args.verbose,
-            )
-        except BaseException as e:
-            utils.error(e)
-            display.print("Error: Model failed to load.")
-            self.clear_model()
-            self.release_lock()
-            return False
-
-        self.model_loading = False
-        self.loaded_model = model
-        self.loaded_format = chat_format
-        self.loaded_provider = "local"
-        self.loaded_type = "local"
-        self.after_load(now, quiet=quiet)
-        self.release_lock()
-        return True
-
     def after_load(self, start_date: float, quiet: bool = False) -> None:
         from .system import system
-
-        self.update_icon()
-
-        if args.model_feedback and (not args.quiet) and (not quiet):
-            if self.loaded_type == "local":
-                text = utils.emoji_text("Model loaded", "local")
-                msg, _ = utils.check_time(text, start_date)
-                display.print(msg)
-            elif self.loaded_type == "remote":
-                msg = f"{self.get_model()} is ready to use"
-                display.print(utils.emoji_text(msg, "remote"))
 
         if args.system_auto_hide:
             system.check_auto_hide()
@@ -663,47 +452,40 @@ class Model:
 
             return
 
-        is_remote = self.is_remote_model()
+        model_name = self.get_model()
 
-        if is_remote:
-            model_name = self.get_model()
+        if self.model_is_gpt(model_name):
+            self.read_openai_key()
 
-            if self.model_is_gpt(model_name):
-                self.read_openai_key()
-
-                if not self.openai_key:
-                    display.print(self.openai_key_error, tab_id=tab_id)
-                    return
-
-                os.environ["OPENAI_API_KEY"] = self.openai_key
-            elif self.model_is_gemini(model_name):
-                self.read_google_key()
-
-                if not self.google_key:
-                    display.print(self.google_key_error, tab_id=tab_id)
-                    return
-
-                os.environ["GOOGLE_API_KEY"] = self.google_key
-            elif self.model_is_claude(model_name):
-                self.read_anthropic_key()
-
-                if not self.anthropic_key:
-                    display.print(self.anthropic_key_error, tab_id=tab_id)
-                    return
-
-                os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
-            elif self.model_is_kimi(model_name):
-                self.read_moonshot_key()
-
-                if not self.moonshot_key:
-                    display.print(self.moonshot_key_error, tab_id=tab_id)
-                    return
-
-                os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
-        else:
-            if not self.loaded_model:
-                self.load(prompt, tab_id)
+            if not self.openai_key:
+                display.print(self.openai_key_error, tab_id=tab_id)
                 return
+
+            os.environ["OPENAI_API_KEY"] = self.openai_key
+        elif self.model_is_gemini(model_name):
+            self.read_google_key()
+
+            if not self.google_key:
+                display.print(self.google_key_error, tab_id=tab_id)
+                return
+
+            os.environ["GOOGLE_API_KEY"] = self.google_key
+        elif self.model_is_claude(model_name):
+            self.read_anthropic_key()
+
+            if not self.anthropic_key:
+                display.print(self.anthropic_key_error, tab_id=tab_id)
+                return
+
+            os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
+        elif self.model_is_kimi(model_name):
+            self.read_moonshot_key()
+
+            if not self.moonshot_key:
+                display.print(self.moonshot_key_error, tab_id=tab_id)
+                return
+
+            os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
 
         self.stop_stream(tab_id)
         stop_event = threading.Event()
@@ -758,10 +540,6 @@ class Model:
         if (not prompt_text) and (not prompt_files):
             return None
 
-        if not self.loaded_model and not self.is_remote_model():
-            utils.msg("Model not loaded")
-            return None
-
         if config.before:
             prompt_text = self.check_dot(config.before) + prompt_text
 
@@ -780,12 +558,7 @@ class Model:
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
         log_dict["files"] = original_files
-
-        if self.is_remote_model():
-            log_dict["model"] = utils.last_slash(self.get_model())
-        else:
-            log_dict["model"] = utils.last_slash(self.loaded_model)
-
+        log_dict["model"] = utils.last_slash(self.get_model())
         log_dict["seed"] = config.seed
         log_dict["history"] = config.history
         log_dict["max_tokens"] = config.max_tokens
@@ -991,57 +764,30 @@ class Model:
         now = utils.now()
         messages, convo_item = prepared
         self.stream_loading_tabs.add(tab_id)
-        is_remote = self.is_remote_model()
-
-        if not is_remote:
-            self.lock.acquire()
-
         gen_config = self.get_gen_config(messages)
         output: ModelResponse | CustomStreamWrapper | Any | None = None
 
-        if is_remote:
-            try:
-                output = completion(**gen_config, timeout=self.stream_timeout)
-            except BaseException as e:
-                utils.error(e)
+        try:
+            output = completion(**gen_config, timeout=self.stream_timeout)
+        except BaseException as e:
+            utils.error(e)
 
-                display.print(
-                    "Error: Remote model failed to stream."
-                    " You might not have access to this particular model,"
-                    " not enough credits, invalid API key,"
-                    " or there is no internet connection."
-                )
+            display.print(
+                "Error: model failed to stream."
+                " You might not have access to this particular model,"
+                " not enough credits, invalid API key,"
+                " or there is no internet connection."
+            )
 
-                self.stream_loading_tabs.discard(tab_id)
-                return
-        elif not self.model:
             self.stream_loading_tabs.discard(tab_id)
-
-            if not is_remote:
-                self.release_lock()
-
             return
-        else:
-            try:
-                output = self.model.create_chat_completion_openai_v1(**gen_config)  # type: ignore[attr-defined]
-            except BaseException as e:
-                utils.error(e)
-                self.stream_loading_tabs.discard(tab_id)
-
-                if not is_remote:
-                    self.release_lock()
-                return
 
         self.stream_loading_tabs.discard(tab_id)
 
         if stop_event.is_set():  # <-- local event
-            if not is_remote:
-                self.release_lock()
             return
 
         if not output:
-            if not is_remote:
-                self.release_lock()
             return
 
         try:
@@ -1051,10 +797,6 @@ class Model:
                 ans, start_gen = self.process_instant(output, tab_id, stop_event)
         except BaseException as e:
             utils.error(e)
-
-            if not is_remote:
-                self.release_lock()
-
             return
 
         res = self.clean_response(ans)
@@ -1088,9 +830,6 @@ class Model:
                 display.print(f"Duration: {duration:.2f} {word}", tab_id=tab_id)
 
         self.stream_date = now_2
-
-        if not is_remote:
-            self.release_lock()
 
     def process_stream(
         self,
@@ -1488,21 +1227,9 @@ class Model:
                         if "tool_choice" in gen_config:
                             del gen_config["tool_choice"]
 
-                        if self.is_remote_model():
-                            follow_up = completion(
-                                **gen_config, timeout=self.tools_timeout
-                            )
-                        elif self.model:
-                            local_gen_config = gen_config.copy()
-
-                            if "model" in local_gen_config:
-                                del local_gen_config["model"]
-
-                            follow_up = self.model.create_chat_completion_openai_v1(  # type: ignore[attr-defined]
-                                **local_gen_config
-                            )
-                        else:
-                            return "", 0.0
+                        follow_up = completion(
+                            **gen_config, timeout=self.tools_timeout
+                        )
 
                         choices = getattr(follow_up, "choices", None)
 
@@ -1637,46 +1364,6 @@ class Model:
             self.unload(True)
         else:
             self.load()
-
-    def update_icon(self) -> None:
-        from .widgets import widgets
-
-        if not app.exists():
-            return
-
-        icon = widgets.model_icon
-        tooltip = widgets.model_icon_tooltip
-        text = ""
-
-        if not self.loaded_model:
-            if args.emojis:
-                text = utils.get_emoji("unloaded")
-            else:
-                text = "Not Loaded"
-
-            self.icon_text = tips["model_unloaded"]
-        elif (
-            self.model_is_gpt(self.loaded_model)
-            or self.model_is_gemini(self.loaded_model)
-            or self.model_is_claude(self.loaded_model)
-            or self.model_is_kimi(self.loaded_model)
-        ):
-            if args.emojis:
-                text = utils.get_emoji("remote")
-            else:
-                text = "Remote"
-
-            self.icon_text = tips["model_remote"]
-        else:
-            if args.emojis:
-                text = utils.get_emoji("local")
-            else:
-                text = "Local"
-
-            self.icon_text = tips["model_local"]
-
-        icon.configure(text=text)
-        tooltip.set_text(self.icon_text)
 
     def set_openai_key(self) -> None:
         from .dialogs import Dialog
@@ -1851,10 +1538,10 @@ class Model:
                 pass
 
         try:
-            model_name = self.get_model() if self.is_remote_model() else self.loaded_model
+            model_name = self.get_model()
 
             if not model_name:
-                model_name = "gpt-3.5-turbo"
+                model_name = "gpt-4o"
 
             encoder = tiktoken.encoding_for_model(model_name)
             return len(encoder.encode(text))
@@ -1934,10 +1621,6 @@ class Model:
                     self.unload()
 
             utils.sleep(10)
-
-    def no_llama_error(self) -> None:
-        msg = "Error: llama.cpp support is not enabled. A library must be installed to use local models. Check the documentation."
-        display.print(msg)
 
     def long_url(self, text: str) -> bool:
         if " " in text:
@@ -2357,18 +2040,7 @@ class Model:
             if "tool_choice" in gen_config:
                 del gen_config["tool_choice"]
 
-            if self.is_remote_model():
-                response = completion(**gen_config, timeout=self.tools_timeout)
-            elif self.model:
-                local_gen_config = gen_config.copy()
-                del local_gen_config["model"]
-
-                response = self.model.create_chat_completion_openai_v1(  # type: ignore[attr-defined]
-                    **local_gen_config
-                )
-            else:
-                return "\n\nError: No model available"
-
+            response = completion(**gen_config, timeout=self.tools_timeout)
             choices = getattr(response, "choices", None)
 
             if not choices or not choices[0]:
@@ -2391,14 +2063,6 @@ class Model:
         except Exception as e:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
-
-    def is_remote_model(self) -> bool:
-        return (
-            self.model_is_gpt(self.get_model())
-            or self.model_is_gemini(self.get_model())
-            or self.model_is_claude(self.get_model())
-            or self.model_is_kimi(self.get_model())
-        )
 
     def get_gen_config(self, messages: list[dict[str, Any]]) -> dict[str, Any]:
         gen_config = {
@@ -2433,23 +2097,20 @@ class Model:
         else:
             del gen_config["tool_choice"]
 
-        if self.is_remote_model():
-            provider = ""
+        provider = ""
 
-            if self.model_is_gpt(model):
-                provider = "openai"
-            elif self.model_is_gemini(model):
-                provider = "gemini"
-            elif self.model_is_claude(model):
-                provider = "anthropic"
-            elif self.model_is_kimi(model):
-                provider = "moonshot"
-            else:
-                provider = self.loaded_provider
-
-            gen_config["model"] = f"{provider}/{model}"
+        if self.model_is_gpt(model):
+            provider = "openai"
+        elif self.model_is_gemini(model):
+            provider = "gemini"
+        elif self.model_is_claude(model):
+            provider = "anthropic"
+        elif self.model_is_kimi(model):
+            provider = "moonshot"
         else:
-            gen_config["model"] = model
+            provider = self.loaded_provider
+
+        gen_config["model"] = f"{provider}/{model}"
 
         if self.model_is_kimi(model):
             del gen_config["temperature"]

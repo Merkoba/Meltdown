@@ -111,13 +111,6 @@ class Widgets:
         self.model.bind_mousewheel()
         ToolTip(self.model, tips["model"])
 
-        self.model_icon = widgetutils.make_label(frame_data_model, "", colons=False)
-        self.model_icon_tooltip = ToolTip(self.model_icon, "")
-        self.model_icon.configure(cursor="hand2")
-
-        if not args.model_icon:
-            self.model_icon.grid_remove()
-
         self.main_menu_button = widgetutils.make_button(
             frame_data_model, "Menu", lambda e: self.show_main_menu(e)
         )
@@ -340,7 +333,6 @@ class Widgets:
         setup_combobox("stream")
 
     def setup_binds(self) -> None:
-        self.model_icon.bind("<Button-1>", lambda e: self.model_icon_click())
         self.main_menu_button.set_bind("<Button-2>", lambda e: app.show_about())
         self.main_menu_button.set_bind("<Button-3>", lambda e: commands.show_palette())
         self.tab_menu_button.set_bind("<Button-2>", lambda e: self.show_tab_list(e))
@@ -715,9 +707,6 @@ class Widgets:
 
     def use_kimi(self, name: str) -> None:
         config.set("model", name)
-
-    def model_icon_click(self) -> None:
-        Dialog.show_message(model.icon_text)
 
     def check_move_to_end(self, key: str) -> None:
         if key in ["model", "file"]:

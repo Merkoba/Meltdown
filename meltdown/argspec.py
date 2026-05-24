@@ -358,12 +358,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "no_model_icon",
-            action="store_false",
-            info="Don't show the model icon",
-        )
-
-        self.add_argument(
             "no_model_feedback",
             action="store_false",
             info="Don't show model feedback when loading",

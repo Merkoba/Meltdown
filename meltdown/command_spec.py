@@ -638,10 +638,6 @@ class CommandSpec:
             lambda a=None: modelcontrol.show_recent(),
         )
 
-        self.add_cmd(
-            "browse", "Browse the models", lambda a=None: modelcontrol.browse()
-        )
-
         self.add_cmd("files", "Edit files", lambda a=None: filecontrol.edit_files())
 
         self.add_cmd(

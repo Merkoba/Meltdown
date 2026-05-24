@@ -1,4 +1,4 @@
-## An interface for llama.cpp, ChatGPT, Gemini, Claude, and Kimi
+## An interface to AI
 
 ![](img/about.png)
 
@@ -56,7 +56,6 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Gestures](#gestures)
 1. [Variables](#variables)
 1. [Files](#files)
-1. [Image Input](#image-input)
 1. [Themes](#themes)
 1. [Compact](#compact)
 1. [Autoscroll](#autoscroll)
@@ -89,8 +88,6 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 
 ## Installation <a name="installation"></a>
 
-> **Note:** Support for local models via `llama.cpp` is **not** installed by default.
->
 > This application has only been tested on **Linux**.
 
 ---
@@ -103,40 +100,10 @@ The easiest way to install Meltdown is with [pipx](https://pypi.org/project/pipx
 pipx install git+https://github.com/Merkoba/Meltdown
 ```
 
-This enables remote providers such as ChatGPT and Gemini, but not local models.
-
-To include `llama.cpp` support for local models, use one of the following commands:
-
-```sh
-pipx install git+https://github.com/Merkoba/Meltdown#egg=meltdown[llama]
-```
-
-If that does not work, try:
-
-```sh
-pipx install "meltdown[llama] @ git+https://github.com/Merkoba/Meltdown"
-```
-
-#### GPU Support
-
-To install with **Vulkan** support for AMD GPUs:
-
-```sh
-CMAKE_ARGS="-DGGML_VULKAN=on" pipx install git+https://github.com/Merkoba/Meltdown#egg=meltdown[llama]
-```
-
-GPU acceleration dramatically improves token generation speed on local models. You may need to install additional Vulkan system packages for AMD. NVIDIA GPUs have not yet been tested.
-
 To upgrade:
 
 ```sh
 pipx upgrade meltdown
-```
-
-To force a reinstall and refresh all dependencies (for example, when switching between base and local-model versions):
-
-```sh
-pipx install --force "meltdown[llama] @ git+https://github.com/Merkoba/Meltdown"
 ```
 
 After installation, the `meltdown` command will be available. On Linux, a `.desktop` entry is also created so you can launch it from your applications menu.
@@ -153,14 +120,6 @@ pipx uninstall meltdown
 
 For a manual install, create a virtual environment and use `requirements.txt`. The included `scripts/venv.sh` automates this step.
 
-After setting up the virtual environment, add local model support with one of the following:
-
-- `scripts/add_llama.sh` — CPU-only
-- `scripts/add_llama_amd.sh` — with Vulkan support for AMD
-- `scripts/add_llama_amd_rocm.sh` — with ROCm support for AMD
-
-These scripts install the extra libraries defined in `llama_reqs.txt` and should be run **after** `venv.sh`.
-
 Launch the program with `./run.sh` from the project root.
 
 ---
@@ -171,33 +130,15 @@ Try it without installing:
 
 ```sh
 nix run
-# or
-nix run .#amd
 ```
 
 Install it:
 
 ```sh
 nix profile install
-# or
-nix profile install .#amd
 ```
 
 Or add it to your system configuration.
-
----
-
-Meltdown uses [`llama-cpp-python`](https://github.com/abetlen/llama-cpp-python) to interface with `llama.cpp`. This library handles compilation of `llama.cpp` automatically.
-
----
-
-## Models <a name="models"></a>
-
-Local **GGUF** models are fully supported.
-
-A good starting model is [Meta-Llama-3-8B-Instruct.Q5_K_M.gguf](https://huggingface.co/QuantFactory/Meta-Llama-3-8B-Instruct-GGUF/blob/main/Meta-Llama-3-8B-Instruct.Q5_K_M.gguf). You can find many more on [Hugging Face](https://huggingface.co).
-
-Larger models take longer to load. Responses are streamed in real time and can be interrupted at any time. Models can also be unloaded manually. Use `--auto-unload 60` to automatically unload a model after 60 minutes of inactivity.
 
 ---
 
@@ -596,7 +537,6 @@ Example:
         "gpt /loadconfig gpt",
         "gem /loadconfig gem",
         "pro /loadconfig pro",
-        "llama /loadconfig llama",
         "think /promptforce Tell something interesting you thought about ((noun))...",
         "listen /notify Listen to this",
         "talk /listen & /think"
@@ -609,7 +549,8 @@ Example:
         "2h /talk"
     ],
     "variables": [
-        "meta /media/struct1/models/Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf"
+        "name George",
+        "num 1200"
     ]
 }
 ```
@@ -713,21 +654,6 @@ These are used for context in the prompts.
 This is located on the bottom right or with `/files`.
 
 ![](img/listbox.png)
-
----
-
-## Image Input <a name="image-input"></a>
-
-Multimodal models such as **LLaVA 1.5** are supported.
-
-1. Download the model GGUF and the corresponding `mmproj.gguf` (CLIP model):
-   [https://huggingface.co/mys/ggml_llava-v1.5-7b/tree/main](https://huggingface.co/mys/ggml_llava-v1.5-7b/tree/main)
-
-2. Place both files in the same directory. Meltdown will try to auto-detect the `mmproj.gguf` file.
-
-3. Enter the image path or URL in the **File** field and type your question normally.
-
-Image input also works with remote services. While functional, this feature is still considered experimental.
 
 ---
 

@@ -110,11 +110,6 @@ class ModelMenu:
         # rebuild menu each time to reflect current load state
         self.menu.clear()
 
-        # Dynamic Load/Unload entry at the top
-        label = "Unload" if model.loaded_model else "Load"
-        self.menu.add(label, lambda e: widgets.load_or_unload())
-        self.menu.separator()
-
         # Existing items
         self.menu.add(
             "Recent",
@@ -122,10 +117,6 @@ class ModelMenu:
                 e, target=MenuManager.get_model_button()
             ),
         )
-
-        self.menu.add("Browse", lambda e: modelcontrol.browse())
-
-        self.menu.separator()
 
         self.menu.add("OpenAI", lambda e: self.parent.openai_menu.show())
         self.menu.add("Google", lambda e: self.parent.google_menu.show())
