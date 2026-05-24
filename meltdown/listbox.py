@@ -126,7 +126,11 @@ class ListBox(tk.Frame):
 
         bg_color = app.theme.button_background
         fg_color = app.theme.button_foreground
-        item_frame = tk.Frame(self.inner_frame, background=bg_color, pady=2, padx=4)
+
+        item_frame = tk.Frame(
+            self.inner_frame, background=bg_color, pady=2, padx=4, cursor="hand2"
+        )
+
         item_frame.pack(fill="x", padx=2, pady=2)
         item_frame.file_path = str(path)  # type: ignore
 
@@ -149,6 +153,7 @@ class ListBox(tk.Frame):
             foreground=fg_color,
             anchor="w",
             font=app.theme.font(),
+            cursor="hand2",
         )
 
         lbl.pack(side="left", fill="x", expand=True)
@@ -243,6 +248,8 @@ class ListBox(tk.Frame):
     def clear(self) -> None:
         for item in list(self.items):
             self.remove_item(item)
+
+        self.canvas.yview_moveto(0.0)
 
     def parse_drop_files(self, data: Any) -> list[str]:
         if isinstance(data, list):
