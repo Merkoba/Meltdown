@@ -1234,30 +1234,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "emoji_unloaded",
-            type=str,
-            info="Emoji to show when a model is not loaded",
-        )
-
-        self.add_argument(
-            "emoji_local",
-            type=str,
-            info="Emoji to show when a model is loaded locally",
-        )
-
-        self.add_argument(
-            "emoji_remote",
-            type=str,
-            info="Emoji to show when a model is loaded remotely",
-        )
-
-        self.add_argument(
-            "emoji_loading",
-            type=str,
-            info="Emoji to show when loading a model",
-        )
-
-        self.add_argument(
             "emoji_storage",
             type=str,
             info="Emoji to show when saving a log",

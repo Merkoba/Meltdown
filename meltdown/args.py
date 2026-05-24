@@ -201,10 +201,6 @@ but never produce a dump."""
         self.show_labels = True
         self.short_buttons = False
         self.syntax_highlighting = True
-        self.emoji_unloaded = "👻"
-        self.emoji_local = "✅"
-        self.emoji_remote = "🌐"
-        self.emoji_loading = "⏰"
         self.emoji_storage = "💾"
         self.name_mode = "random"
         self.auto_name = True
@@ -561,10 +557,6 @@ but never produce a dump."""
             "snippets_font",
             "short_labels",
             "short_buttons",
-            "emoji_unloaded",
-            "emoji_local",
-            "emoji_remote",
-            "emoji_loading",
             "emoji_storage",
             "name_mode",
             "auto_name_length",
