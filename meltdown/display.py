@@ -952,17 +952,7 @@ class Display:
 
             for f in files:
                 if utils.is_tab_page(f):
-                    split = list(map(str.strip, f.split(":")))
-                    ptab = self.get_tab(split[1])
-
-                    if not ptab:
-                        continue
-
-                    pname = ptab.page.name
-
-                    files_text.append(
-                        f"Tab: {args.tablink}{split[1]}{args.tablink} {pname}"
-                    )
+                    files_text.append(self.format_tab_page(f))
                 else:
                     files_text.append(f"File: {f}")
 
@@ -1656,6 +1646,19 @@ class Display:
 
         if tab and not tab.loaded:
             self.load_tab(tab_id)
+
+    def format_tab_page(self, text: str) -> str:
+        split = list(map(str.strip, text.split(":")))
+        tid = split[1]
+        ptab = self.get_tab(tid)
+
+        if ptab:
+            pname = ptab.page.name
+            ans = f"Tab: {args.tablink}{tid}{args.tablink} {pname}"
+        else:
+            ans = f"Tab: {tid} (Not found)"
+
+        return ans
 
 
 display = Display()
