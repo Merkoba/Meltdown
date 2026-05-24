@@ -954,6 +954,10 @@ class Display:
                 if utils.is_tab_page(f):
                     split = list(map(str.strip, f.split(":")))
                     ptab = self.get_tab(split[1])
+
+                    if not ptab:
+                        continue
+
                     pname = ptab.page.name
 
                     files_text.append(
