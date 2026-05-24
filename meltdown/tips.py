@@ -24,7 +24,7 @@ tips = {
     "user": "Personalize yourself",
     "ai": "Personalize the AI",
     "input": (
-        " Write a message that the AI will respond to."
+        "Write a message that the AI will respond to."
         " Use ctrl + shift + up/down arrows or shift + wheel to cycle input history."
         " You can also use commands here. See /commands"
     ),
@@ -74,7 +74,7 @@ tips = {
         " Use enough layers to almost fill the GPU memory but no more"
     ),
     "format": (
-        "That will format the prompt according to how model expects it."
+        "That will format the prompt according to how the model expects it."
         " Auto is supposed to work with newer models that include the format in the metadata."
         " Check llama-cpp-python to find all the available formats"
     ),
@@ -118,7 +118,7 @@ tips = {
     "after": "Add this to the end of the prompt",
     "mode": (
         "The mode of the model. Either text or image."
-        " On image mode, the model is able to analyse image paths you give it"
+        " On image mode, the model is able to analyze image paths you give it"
     ),
     "file": "The URL or path to a file",
     "search_tool": "Enable the search tool, which means the AI might do web searches to get information",
