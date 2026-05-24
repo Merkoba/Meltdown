@@ -1341,7 +1341,9 @@ class Model:
         thread.daemon = True
         thread.start()
 
-    def do_generate_image(self, prompt: str, tab_id: str, event: threading.Event) -> None:
+    def do_generate_image(
+        self, prompt: str, tab_id: str, event: threading.Event
+    ) -> None:
         prompt = prompt[: args.image_prompt_max].strip()
 
         try:
