@@ -208,8 +208,9 @@ class Utils:
     def paste(self, widget: tk.Widget) -> None:
         from .entrybox import EntryBox
         from .textbox import TextBox
+        from .inputcontrol import InputBox
 
-        if not isinstance(widget, (EntryBox, TextBox)):
+        if not isinstance(widget, (EntryBox, TextBox, InputBox)):
             return
 
         text = self.get_paste()
