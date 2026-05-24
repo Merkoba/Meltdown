@@ -687,7 +687,8 @@ class Model:
             try:
                 self.do_stream(prompt, tab_id, event)
             finally:
-                def finalize(t_id=tab_id):
+
+                def finalize(t_id: str = tab_id) -> None:
                     self.streaming_tabs.discard(t_id)
                     self.stream_threads.pop(t_id, None)
                     self.stop_events.pop(t_id, None)

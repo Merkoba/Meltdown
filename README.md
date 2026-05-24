@@ -77,6 +77,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Fragments](#fragments)
 1. [Drag and Drop](#dragdrop)
 1. [Summarize](#summarize)
+1. [Concurrency](#concurrency)
 
 ### Docs
 
@@ -970,3 +971,9 @@ The prompt can be configured as an argument.
 This opens a new tab and starts summarizing the source tab.
 
 The content of the tab being summarized is not shown.
+
+## Concurrency <a name="concurrency"></a>
+
+Multiple model tasks can run at the same time.
+
+At the same time if remote, and locked/queued if local.
