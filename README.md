@@ -2,6 +2,8 @@
 
 ![](img/about.png)
 
+![](img/about_2.png)
+
 ---
 
 Meltdown is a desktop application for chatting with large language models.
