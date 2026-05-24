@@ -37,9 +37,7 @@ tips = {
     "system_gpu_temp": "Current GPU temperature",
     # Config
     "model": (
-        "Path to a model file. This should be a file that works with"
-        " llama.cpp, like gguf files for instance. It can also be a ChatGPT or Gemini model."
-        " Check the main menu on the right to load the available models"
+        "Name of a remote model"
     ),
     "avatar_user": "The avatar of the user (You)",
     "name_user": "The name of the user (You)",
@@ -68,7 +66,6 @@ tips = {
     "format": (
         "That will format the prompt according to how the model expects it."
         " Auto is supposed to work with newer models that include the format in the metadata."
-        " Check llama-cpp-python to find all the available formats"
     ),
     "temperature": (
         "The temperature parameter is used to control"

@@ -10,12 +10,6 @@ from .tips import tips
 from .utils import utils
 from .widgetutils import widgetutils
 
-# Try Import
-llama_cpp = utils.try_import("llama_cpp")
-
-if llama_cpp:
-    Formats = llama_cpp.llama_chat_format.LlamaChatCompletionHandlerRegistry
-
 
 if TYPE_CHECKING:
     from .widgets import Widgets
@@ -125,11 +119,6 @@ class Details:
     def add_format(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "format", "Format")
         values = ["auto"]
-
-        if llama_cpp:
-            fmts = sorted(Formats._chat_handlers)
-            values.extend(fmts)
-
         self.make_combobox(widgets, data, "format", values, width=13)
 
     def add_temperature(self, widgets: Widgets, data: FrameData) -> None:
