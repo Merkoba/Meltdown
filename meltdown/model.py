@@ -50,7 +50,6 @@ class Model:
         self.stream_loading_tabs: set[str] = set()
         self.loaded_model = ""
         self.loaded_format = ""
-        self.loaded_provider = ""
         self.loaded_type = ""
         self.load_thread = threading.Thread()
         self.stream_date = 0.0
@@ -212,6 +211,9 @@ class Model:
     def model_is_kimi(self, name: str) -> bool:
         return name.startswith(("kimi-", "moonshot-"))
 
+    def model_is_custom(self, name: str) -> bool:
+        return name.startswith(("http://", "https://"))
+
     def load(self, prompt: PromptArg | None = None, tab_id: str | None = None) -> None:
         if not tab_id:
             tab_id = display.current_tab
@@ -233,6 +235,10 @@ class Model:
 
         if self.model_is_kimi(self.get_model()):
             self.load_moonshot(tab_id, prompt)
+            return
+
+        if self.model_is_custom(self.get_model()):
+            self.load_custom(tab_id, prompt)
             return
 
     def clear_model(self) -> None:
@@ -358,6 +364,14 @@ class Model:
 
         return True
 
+    def load_custom(
+        self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
+    ) -> bool:
+        if prompt:
+            self.stream(prompt, tab_id)
+
+        return True
+
     def stop_stream(self, tab_id: str | None = None) -> None:
         if tab_id is None:
             tab_id = display.current_tab
@@ -448,6 +462,8 @@ class Model:
                 return
 
             os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
+        elif self.model_is_custom(model_name):
+            pass
 
         self.stop_stream(tab_id)
         stop_event = threading.Event()
@@ -2002,10 +2018,35 @@ class Model:
             provider = "anthropic"
         elif self.model_is_kimi(model):
             provider = "moonshot"
+        elif self.model_is_custom(model):
+            provider = "openai"
         else:
-            provider = self.loaded_provider
+            provider = "custom"
 
-        gen_config["model"] = f"{provider}/{model}"
+        if self.model_is_custom(model):
+            api_base = model.rstrip("/")
+
+            if not api_base.endswith("/v1"):
+                api_base += "/v1"
+
+            actual_model = "custom"
+
+            try:
+                resp = requests.get(f"{api_base}/models", timeout=3)
+
+                if resp.status_code == 200:
+                    data = resp.json()
+
+                    if "data" in data and len(data["data"]) > 0:
+                        actual_model = data["data"][0].get("id", "custom")
+            except Exception as e:
+                utils.error(f"Failed to fetch models from custom endpoint: {e}")
+
+            gen_config["model"] = f"openai/{actual_model}"
+            gen_config["api_base"] = api_base
+            gen_config["api_key"] = "dummy"
+        else:
+            gen_config["model"] = f"{provider}/{model}"
 
         if self.model_is_kimi(model):
             del gen_config["temperature"]
