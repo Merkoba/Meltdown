@@ -5,7 +5,7 @@ clear = "Middle click to clear"
 
 tips = {
     "main_menu": "Open the main menu",
-    "model_menu": "Open the model menu\nMiddle click to unload",
+    "model_menu": "Open the model menu",
     "tab_menu": "Show the tabs menu\nMiddle click to show the tab list",
     "more_menu": "Show more options\nMiddle click to upload",
     "scroller_button": "Scroll this row. Middle click for instant",
@@ -35,14 +35,6 @@ tips = {
     "system_gpu": "Current GPU usage",
     "system_gpu_ram": "Current GPU RAM usage",
     "system_gpu_temp": "Current GPU temperature",
-    # Model state
-    "model_unloaded": "No model is loaded.\nPick a local or remote model to start chatting",
-    "model_remote": (
-        "You are using a remote service."
-        "\nIts usage might cost money."
-        "\nInternet connection is required"
-    ),
-    "model_local": "You are using a local model.\nInternet is not required",
     # Config
     "model": (
         "Path to a model file. This should be a file that works with"

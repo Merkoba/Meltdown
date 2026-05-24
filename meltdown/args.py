@@ -24,17 +24,6 @@ but never produce a dump."""
         self.scrollbars = True
         self.colors = True
         self.avatars = True
-        self.system_colors = True
-        self.system_cpu = True
-        self.system_gpu = True
-        self.system_gpu_ram = True
-        self.system_gpu_temp = True
-        self.system_ram = True
-        self.system_temp = True
-        self.system_threshold = 70
-        self.system_delay = 2
-        self.system_suspend = 1
-        self.system_auto_hide = True
         self.keyboard = True
         self.taps = True
         self.taps_command = ""
@@ -100,7 +89,6 @@ but never produce a dump."""
         self.andchar = "&"
         self.commands = True
         self.compact = False
-        self.compact_system = False
         self.compact_model = False
         self.compact_details_1 = False
         self.compact_details_2 = False
@@ -212,7 +200,6 @@ but never produce a dump."""
         self.short_labels = False
         self.show_labels = True
         self.short_buttons = False
-        self.short_system = False
         self.syntax_highlighting = True
         self.emoji_unloaded = "👻"
         self.emoji_local = "✅"
@@ -276,7 +263,6 @@ but never produce a dump."""
         self.use_program = ""
         self.use_both = False
         self.theme = ""
-        self.auto_unload = 0
         self.tab_tooltip_length = 235
         self.uselinks: list[str] = []
         self.concat_logs = False
@@ -373,7 +359,6 @@ but never produce a dump."""
         self.uselink = "%@"
         self.tablink = "%|"
         self.load_tab_debouncer = 250
-        self.skip_task_if_busy = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -397,10 +382,6 @@ but never produce a dump."""
             ("no_scrollbars", "scrollbars"),
             ("no_colors", "colors"),
             ("no_avatars", "avatars"),
-            ("no_system_colors", "system_colors"),
-            ("no_cpu", "system_cpu"),
-            ("no_ram", "system_ram"),
-            ("no_temp", "system_temp"),
             ("no_keyboard", "keyboard"),
             ("no_tabs", "show_tabs"),
             ("no_taps", "taps"),
@@ -419,9 +400,6 @@ but never produce a dump."""
             ("no_write_button", "write_button"),
             ("no_log_feedback", "log_feedback"),
             ("no_wrap_textbox", "wrap_textbox"),
-            ("no_gpu", "system_gpu"),
-            ("no_gpu_ram", "system_gpu"),
-            ("no_gpu_temp", "system_gpu"),
             ("no_log_errors", "log_errors"),
             ("no_time", "time"),
             ("no_gestures", "gestures"),
@@ -456,7 +434,6 @@ but never produce a dump."""
             ("no_separate_logs", "separate_logs"),
             ("no_separate_uploads", "separate_uploads"),
             ("no_quote_used_words", "quote_used_words"),
-            ("no_system_auto_hide", "system_auto_hide"),
             ("no_keep_empty_tab", "keep_empty_tab"),
             ("no_autoscroll_interrupt", "autoscroll_interrupt"),
             ("no_wrap_menus", "wrap_menus"),
@@ -531,15 +508,11 @@ but never produce a dump."""
             "old_tabs_minutes",
             "max_list_items",
             "list_item_width",
-            "system_threshold",
             "drag_threshold",
-            "system_delay",
-            "system_suspend",
             "quiet",
             "delay",
             "command_prefix",
             "andchar",
-            "compact_system",
             "compact_details_1",
             "compact_details_2",
             "compact_buttons",
@@ -588,7 +561,6 @@ but never produce a dump."""
             "snippets_font",
             "short_labels",
             "short_buttons",
-            "short_system",
             "emoji_unloaded",
             "emoji_local",
             "emoji_remote",
@@ -668,7 +640,6 @@ but never produce a dump."""
             "header_1_effects",
             "header_2_effects",
             "header_3_effects",
-            "auto_unload",
             "tab_tooltip_length",
             "ascii_logs",
             "concat_logs",
@@ -738,7 +709,6 @@ but never produce a dump."""
             "tablink",
             "locket_prompt",
             "load_tab_debouncer",
-            "skip_task_if_busy",
         ]
 
         for n_item in normals:
@@ -768,7 +738,6 @@ but never produce a dump."""
             self.compact_model = True
             self.compact_details_1 = True
             self.compact_details_2 = True
-            self.compact_system = True
             self.compact_buttons = True
             self.compact_input = True
             self.show_tabs = False

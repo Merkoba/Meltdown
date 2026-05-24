@@ -532,7 +532,6 @@ Example:
 
 ```json
 {
-    "auto_unload": 60,
     "aliases": [
         "gpt /loadconfig gpt",
         "gem /loadconfig gem",

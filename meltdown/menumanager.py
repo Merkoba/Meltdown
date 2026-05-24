@@ -104,8 +104,6 @@ class ModelMenu:
         self.menu = Menu()
 
     def make(self) -> None:
-        from .model import model
-        from .widgets import widgets
 
         # rebuild menu each time to reflect current load state
         self.menu.clear()

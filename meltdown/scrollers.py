@@ -18,7 +18,6 @@ class Scrollers:
         self.right_icon = ">"
 
     def setup(self) -> None:
-        self.do_setup("system")
         self.do_setup("details_1")
         self.do_setup("details_2")
         self.check_all_buttons()
@@ -111,7 +110,6 @@ class Scrollers:
             right.set_style("alt")
 
     def check_all_buttons(self) -> None:
-        self.check_buttons("system")
         self.check_buttons("details_1")
         self.check_buttons("details_2")
 

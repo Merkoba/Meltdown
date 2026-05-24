@@ -534,10 +534,6 @@ class CommandSpec:
             lambda a=None: display.scroll_down(more=True, disable_autoscroll=True),
         )
 
-        self.add_cmd("load", "Load the model", lambda a=None: model.load())
-
-        self.add_cmd("unload", "Unload the model", lambda a=None: model.unload(True))
-
         self.add_cmd(
             "context",
             "Show the context list",

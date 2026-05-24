@@ -33,9 +33,6 @@ class ModelControl:
     ) -> None:
         from .widgets import widgets
 
-        if model.model_loading:
-            return
-
         widgets.show_menu_items(
             "model",
             "models",
@@ -92,18 +89,6 @@ class ModelControl:
 
     def show_recent(self, event: Any = None, target: tk.Widget | None = None) -> None:
         self.show_context(event, only_items=True, target=target)
-
-    def browse(self) -> None:
-        from .widgets import widgets
-
-        if model.model_loading:
-            return
-
-        initial_dir = widgets.get_dir("model", "models")
-        file = app.pick_file("Select Model", initial_dir)
-
-        if file:
-            self.set(file)
 
     def change(self, name: str) -> None:
         if not name:

@@ -27,7 +27,6 @@ from .keyboard import keyboard
 from .inputcontrol import inputcontrol
 from .utils import utils
 from .paths import paths
-from .system import system
 from .console import console
 from .listener import listener
 from .tasks import tasks
@@ -81,7 +80,6 @@ def main() -> None:
     lockets.setup()
     run.setup()
     app.setup(now)
-    system.start()
     console.start()
     listener.start()
     tasks.start_all()
@@ -96,13 +94,6 @@ def main() -> None:
 
     try:
         app.run()
-    except KeyboardInterrupt:
-        pass
-    except BaseException as e:
-        utils.error(e)
-
-    try:
-        model.unload()
     except KeyboardInterrupt:
         pass
     except BaseException as e:

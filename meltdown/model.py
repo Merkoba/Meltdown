@@ -27,7 +27,6 @@ from .app import app
 from .args import args
 from .config import config
 from .display import display
-from .tips import tips
 from .utils import utils
 from .search import search
 from .files import files as filesctrl
@@ -49,8 +48,6 @@ class Model:
         self.stream_threads: dict[str, threading.Thread] = {}
         self.streaming_tabs: set[str] = set()
         self.stream_loading_tabs: set[str] = set()
-        self.model: LlamaCPP | None = None  # type: ignore
-        self.model_loading = False
         self.loaded_model = ""
         self.loaded_format = ""
         self.loaded_provider = ""
@@ -203,23 +200,6 @@ class Model:
         # Memory Tool Configuration
         paths.memories.mkdir(parents=True, exist_ok=True)
 
-        self.start_auto_unload()
-
-    def unload(self, announce: bool = False) -> None:
-        if self.model_loading:
-            return
-
-        if not self.loaded_model:
-            return
-
-        self.stop_all_streams()
-
-        if self.loaded_model and announce:
-            msg = "Model unloaded"
-            display.print(utils.emoji_text(msg, "unloaded"))
-
-        self.clear_model()
-
     def model_is_gpt(self, name: str) -> bool:
         return name.startswith("gpt-")
 
@@ -256,12 +236,6 @@ class Model:
             return
 
     def clear_model(self) -> None:
-        self.model = None
-        self.loaded_model = ""
-        self.loaded_type = ""
-        self.model_loading = False
-        self.loaded_format = ""
-        self.loaded_provider = ""
         self.stream_date = 0.0
 
     def read_openai_key(self) -> None:
@@ -383,18 +357,6 @@ class Model:
             self.clear_model()
 
         return True
-
-    def after_load(self, start_date: float, quiet: bool = False) -> None:
-        from .system import system
-
-        if args.system_auto_hide:
-            system.check_auto_hide()
-
-    def is_loading(self) -> bool:
-        return self.model_loading or self.stream_loading
-
-    def is_busy(self) -> bool:
-        return self.streaming or self.is_loading()
 
     def stop_stream(self, tab_id: str | None = None) -> None:
         if tab_id is None:
@@ -534,7 +496,6 @@ class Model:
                 display.print(f"Error: File not found: {pf}")
                 return None
 
-        prompt_text = self.limit_tokens(prompt_text)
         original_text = prompt_text
 
         if (not prompt_text) and (not prompt_files):
@@ -680,7 +641,6 @@ class Model:
 
         for tf in text_files:
             file_text = self.read_file(tf)
-            file_text = self.limit_tokens(file_text)
 
             if file_text:
                 messages.append({"role": "user", "content": file_text})
@@ -1227,9 +1187,7 @@ class Model:
                         if "tool_choice" in gen_config:
                             del gen_config["tool_choice"]
 
-                        follow_up = completion(
-                            **gen_config, timeout=self.tools_timeout
-                        )
+                        follow_up = completion(**gen_config, timeout=self.tools_timeout)
 
                         choices = getattr(follow_up, "choices", None)
 
@@ -1355,15 +1313,6 @@ class Model:
         except BaseException as e:
             display.print("Error generating the image.")
             utils.error(e)
-
-    def load_or_unload(self) -> None:
-        if self.model_loading:
-            return
-
-        if self.loaded_model:
-            self.unload(True)
-        else:
-            self.load()
 
     def set_openai_key(self) -> None:
         from .dialogs import Dialog
@@ -1529,14 +1478,6 @@ class Model:
         if not text:
             return None
 
-        if self.model:
-            try:
-                token_ids = self.model.tokenize(text.encode("utf-8"))  # type: ignore[attr-defined]
-
-                return len(token_ids)
-            except BaseException:
-                pass
-
         try:
             model_name = self.get_model()
 
@@ -1552,26 +1493,6 @@ class Model:
             return len(text.split())
         except BaseException:
             return None
-
-    def limit_tokens(self, text: str) -> str:
-        if not args.limit_tokens:
-            return text
-
-        if not self.model:
-            return text
-
-        if config.max_tokens <= 0:
-            return text
-
-        try:
-            max_tokens = int(config.max_tokens * config.token_limit)
-            encoded = text.encode("utf-8")
-            tokens = self.model.tokenize(encoded)  # type: ignore[attr-defined]
-            bytes = self.model.detokenize(tokens[:max_tokens])  # type: ignore[attr-defined]
-            return str(bytes.decode("utf-8")).strip()
-        except BaseException as e:
-            utils.error(e)
-            return text
 
     def show_name(self) -> None:
         from .widgets import widgets
@@ -1595,32 +1516,6 @@ class Model:
             stop_list = [item.strip() for item in stop_list]
 
         return stop_list
-
-    def start_auto_unload(self) -> None:
-        if args.auto_unload < 1:
-            return
-
-        m = utils.singular_or_plural(args.auto_unload, "min", "mins")
-
-        if not args.quiet:
-            utils.msg(f"Model will auto-unload in {args.auto_unload} {m}")
-
-        thread = threading.Thread(target=lambda: self.auto_unload_loop())
-        thread.daemon = True
-        thread.start()
-
-    def auto_unload_loop(self) -> None:
-        utils.sleep(10)
-
-        while True:
-            if self.loaded_model and self.stream_date:
-                seconds = utils.now() - self.stream_date
-                minutes = seconds / 60
-
-                if minutes >= args.auto_unload:
-                    self.unload()
-
-            utils.sleep(10)
 
     def long_url(self, text: str) -> bool:
         if " " in text:

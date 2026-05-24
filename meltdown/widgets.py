@@ -86,10 +86,8 @@ class Widgets:
         self.seed_label: tk.Label
         self.seed: EntryBox
 
-        self.scroller_system: tk.Frame
         self.scroller_details_1: tk.Frame
         self.scroller_details_2: tk.Frame
-        self.system_frame: tk.Frame
 
     def make(self) -> None:
         # Model
@@ -103,7 +101,6 @@ class Widgets:
             lambda e: self.show_model_menu(e),
         )
 
-        self.model_menu_button.set_bind("<Button-2>", lambda e: model.unload(True))
         ToolTip(self.model_menu_button, tips["model_menu"])
 
         self.model = widgetutils.make_entry(frame_data_model)
@@ -118,7 +115,6 @@ class Widgets:
         ToolTip(self.main_menu_button, tips["main_menu"])
 
         # Scrollers
-        scrollers.add(self, "system")
         scrollers.add(self, "details_1")
         scrollers.add(self, "details_2")
 
@@ -243,12 +239,10 @@ class Widgets:
 
     def setup(self) -> None:
         from .display import display
-        from .system import system
         from .details import details
 
         modelcontrol.fill()
         inputcontrol.fill()
-        system.add_items()
         details.add_items()
 
         self.fill()
@@ -322,7 +316,6 @@ class Widgets:
         setup_entrybox("temperature", "Float")
         setup_entrybox("seed", "Int")
         setup_entrybox("model", "Local path or model name")
-        setup_entrybox("file", "Path to a remote or local file")
         setup_entrybox("threads", "Int")
         setup_entrybox("gpu_layers", "Int")
 
@@ -470,7 +463,7 @@ class Widgets:
             self.add_common_commands(menu, key_config)
 
         if items:
-            short = key_config in ("model", "file")
+            short = key_config in ["model"]
 
             utils.fill_recent(
                 menu,
@@ -506,7 +499,7 @@ class Widgets:
             if not widget:
                 return
 
-            if key not in ["model", "file", "input", "system"]:
+            if key not in ["model", "input"]:
                 widget.bind("<Button-3>", lambda e: show_menu(key, e))
 
         for key in config.defaults():
@@ -565,9 +558,6 @@ class Widgets:
 
         display.to_bottom()
         model.stop_stream()
-
-    def load_or_unload(self) -> None:
-        model.load_or_unload()
 
     def copy(self, key: str, text: str | None = None) -> None:
         widget = self.get_widget(key)
@@ -709,7 +699,7 @@ class Widgets:
         config.set("model", name)
 
     def check_move_to_end(self, key: str) -> None:
-        if key in ["model", "file"]:
+        if key in ["model"]:
             widget = widgets.get_widget(key)
 
             if not widget:

@@ -320,7 +320,6 @@ class Config:
         from .model import model
 
         widgets.fill()
-        model.unload(True)
         self.save()
 
     def apply(self, path: Path) -> None:
@@ -485,9 +484,6 @@ class Config:
         if on_change:
             if (key == "font_size") or (key == "font_family"):
                 self.on_font_change(key)
-
-            if key in self.model_keys:
-                model.unload()
 
         return True
 

@@ -220,48 +220,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "no_system_colors",
-            action="store_false",
-            info="Disable system monitor colors",
-        )
-
-        self.add_argument(
-            "no_cpu",
-            action="store_false",
-            info="Don't show the CPU monitor",
-        )
-
-        self.add_argument(
-            "no_gpu",
-            action="store_false",
-            info="Don't show the GPU monitor",
-        )
-
-        self.add_argument(
-            "no_gpu_ram",
-            action="store_false",
-            info="Don't show the GPU memory monitor",
-        )
-
-        self.add_argument(
-            "no_gpu_temp",
-            action="store_false",
-            info="Don't show the GPU temperature monitor",
-        )
-
-        self.add_argument(
-            "no_ram",
-            action="store_false",
-            info="Don't show the RAM monitor",
-        )
-
-        self.add_argument(
-            "no_temp",
-            action="store_false",
-            info="Don't show the temperature monitor",
-        )
-
-        self.add_argument(
             "no_keyboard",
             action="store_false",
             info="Disable keyboard shortcuts",
@@ -628,12 +586,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "compact_system",
-            action="store_true",
-            info="Hide the system frame in compact mode",
-        )
-
-        self.add_argument(
             "compact_details_1",
             action="store_true",
             info="Hide the first details frame in compact mode",
@@ -724,12 +676,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "short_system",
-            action="store_true",
-            info="Use the short version of system monitors",
-        )
-
-        self.add_argument(
             "errors",
             action="store_true",
             info="Show error messages",
@@ -739,12 +685,6 @@ class ArgSpec:
             "tab_tooltip_length",
             type=int,
             info="Max length for tab tooltips",
-        )
-
-        self.add_argument(
-            "auto_unload",
-            type=int,
-            info=f"Auto-unload the model after this number of minutes after last use. {self.zero}",
         )
 
         self.add_argument(
@@ -1128,30 +1068,6 @@ class ArgSpec:
             "andchar",
             type=str,
             info="Character used to join commands like &",
-        )
-
-        self.add_argument(
-            "system_threshold",
-            type=int,
-            info="Show system monitors as critical after this percentage threshold",
-        )
-
-        self.add_argument(
-            "system_delay",
-            type=int,
-            info="Delay in seconds for system monitor updates",
-        )
-
-        self.add_argument(
-            "system_suspend",
-            type=int,
-            info=f"Stop updating the system these minutes after the last stream. {self.zero}",
-        )
-
-        self.add_argument(
-            "no_system_auto_hide",
-            action="store_false",
-            info="Auto-hide the system panel automatically when it gets suspended",
         )
 
         self.add_argument(
@@ -2208,12 +2124,6 @@ class ArgSpec:
             "load_tab_debouncer",
             type=int,
             info="The delay for the debouncer to load the tabs",
-        )
-
-        self.add_argument(
-            "skip_task_if_busy",
-            action="store_true",
-            info="Don't start a task if a model is already running",
         )
 
 

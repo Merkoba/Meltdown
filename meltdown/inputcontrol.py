@@ -632,9 +632,6 @@ class InputControl:
 
             display.to_bottom()
 
-            if model.model_loading:
-                return
-
             prompt = {"text": text, "files": files, "no_history": no_history}
             filesctrl.add_system(config.system)
             filesctrl.add_model(config.model)

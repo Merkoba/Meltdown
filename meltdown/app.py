@@ -57,7 +57,6 @@ class App:
         self.clear_enabled = True
         self.time_started = 0.0
         self.model_frame_enabled = True
-        self.system_frame_enabled = True
         self.details_1_frame_enabled = True
         self.details_2_frame_enabled = True
         self.buttons_frame_enabled = True
@@ -312,7 +311,6 @@ class App:
 
     def hide_frame(self, name: str) -> None:
         from .widgets import widgets
-        from .system import system
 
         widget = getattr(widgets, f"{name}_frame")
 
@@ -321,9 +319,6 @@ class App:
 
         widget.grid_remove()
         setattr(self, f"{name}_frame_enabled", False)
-
-        if name == "system":
-            system.reset()
 
     def show_frame_cmd(self, name: str) -> None:
         from .display import display
@@ -356,7 +351,6 @@ class App:
 
         confs = [
             args.compact_model,
-            args.compact_system,
             args.compact_details_1,
             args.compact_details_2,
             args.compact_buttons,
@@ -368,9 +362,6 @@ class App:
         if custom:
             if args.compact_model:
                 self.hide_frame("model")
-
-            if args.compact_system:
-                self.hide_frame("system")
 
             if args.compact_details_1:
                 self.hide_frame("details_1")
@@ -384,7 +375,6 @@ class App:
             if args.compact_input:
                 self.hide_frame("input")
         else:
-            self.hide_frame("system")
             self.hide_frame("details_1")
             self.hide_frame("details_2")
 
@@ -392,7 +382,6 @@ class App:
 
     def disable_compact(self) -> None:
         self.show_frame("model")
-        self.show_frame("system")
         self.show_frame("details_1")
         self.show_frame("details_2")
         self.show_frame("buttons")
@@ -402,13 +391,11 @@ class App:
     def after_compact(self, enabled: bool) -> None:
         from .display import display
         from .inputcontrol import inputcontrol
-        from .system import system
 
         self.update()
         inputcontrol.focus()
         self.compact_enabled = enabled
         display.update_scroll()
-        system.check_auto_hide()
 
     def check_compact(self) -> None:
         from .args import args
@@ -877,14 +864,6 @@ class App:
 
         if args.disable_buttons:
             model_empty = widgets.model.get() == ""
-
-            if model.model_loading or (model_empty and (not model.loaded_model)):
-                if not self.loading:
-                    self.loading = True
-                    widgets.disable_format_select()
-            elif self.loading:
-                self.loading = False
-                widgets.enable_format_select()
 
             if display.num_tabs_open <= 1:
                 if self.close_enabled:
