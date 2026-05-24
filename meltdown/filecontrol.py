@@ -75,9 +75,6 @@ class FileControl:
 
             menu.show(event)
 
-        def action(ans: dict[str, Any]) -> None:
-            self.set(ans.get("files", []))
-
         cmds = Commands()
         cmds.add("Browse", lambda e: self.browse(), no_hide=True)
         cmds.add("Tab", self.pick_tab, no_hide=True)
@@ -86,9 +83,7 @@ class FileControl:
         Dialog.show_listbox(
             "files",
             "Files or Tabs for Context",
-            lambda a: action(a),
             files=file_list,
-            ok_label="Ok",
             commands=cmds,
             start_maximized=maxed,
         )

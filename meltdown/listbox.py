@@ -175,6 +175,7 @@ class ListBox(tk.Frame):
 
         self.items.append(item_frame)
         self.after(10, lambda: self.canvas.yview_moveto(1.0))
+        self.save_files()
 
     def on_file_click(self, file_path: str) -> None:
         from .display import display
@@ -197,6 +198,7 @@ class ListBox(tk.Frame):
             self.items.remove(item_frame)
 
         item_frame.destroy()
+        self.save_files()
 
     def get_item_frame(self, widget: tk.Widget) -> tk.Widget:
         while widget and widget.master != self.inner_frame:
@@ -291,3 +293,8 @@ class ListBox(tk.Frame):
 
         if Dialog.current_dialog:
             Dialog.current_dialog.show()
+
+    def save_files(self) -> None:
+        from .filecontrol import filecontrol
+
+        filecontrol.set(self.get_files())

@@ -392,12 +392,8 @@ class Dialog:
     def show_listbox(
         id_: str,
         text: str,
-        cmd_ok: Action,
-        cmd_cancel: Action | None = None,
         files: list[str] | None = None,
-        ok_label: str = "Ok",
         commands: Commands | None = None,
-        show_cancel: bool = True,
         start_maximized: bool = False,
     ) -> None:
         from .listbox import ListBox
@@ -424,27 +420,11 @@ class Dialog:
 
         Dialog.current_listbox = listbox
 
-        def ok(event: Any = None) -> None:
-            ans = {"files": listbox.get_files()}
-            dialog.hide()
-            cmd_ok(ans)
-
-        def cancel(event: Any = None) -> None:
-            dialog.hide()
-
-            if cmd_cancel:
-                cmd_cancel(None)
-
         def do_max() -> None:
             listbox.max()
 
         dialog.build_commands(dialog, commands)
         dialog.make_button("Max", lambda: do_max())
-
-        if show_cancel:
-            dialog.make_button("Cancel", cancel)
-
-        dialog.make_button(ok_label, ok)
         dialog.show()
         dialog.highlight_no_button()
 
