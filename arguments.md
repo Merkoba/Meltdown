@@ -3217,3 +3217,11 @@ The delay for the debouncer to load the tabs
 Default: 250
 
 Type: int
+
+---
+
+### no-clear-intro
+
+Don't clear the intro on the first prompt
+
+Action: store_false
