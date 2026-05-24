@@ -8,12 +8,12 @@ from collections import OrderedDict
 
 # Modules
 from .app import app
+from .args import args
+from .utils import utils
 from .config import config
 from .display import display
 from .paths import paths
-from .args import args
 from .dialogs import Dialog, Commands
-from .utils import utils
 from .files import files as filesctrl
 from .close import close
 from .tests import tests
@@ -24,6 +24,7 @@ class Item:
     @staticmethod
     def from_dict(data: dict[str, Any]) -> Item:
         return Item(
+            id=data.get("id", "no_id"),
             model=data.get("model", ""),
             user=data.get("user", ""),
             ai=data.get("ai", ""),
@@ -41,6 +42,7 @@ class Item:
 
     def __init__(
         self,
+        id: str,
         model: str,
         user: str,
         ai: str,
@@ -55,6 +57,7 @@ class Item:
         internal: str | None,
         tokens_per_second: float | None,
     ) -> None:
+        self.id = self.get_id()
         self.date = date
         self.duration = duration
         self.user = user
@@ -71,6 +74,7 @@ class Item:
 
     def to_dict(self) -> dict[str, Any]:
         return {
+            "id": self.id,
             "date": self.date,
             "duration": self.duration,
             "user": self.user,
@@ -85,6 +89,11 @@ class Item:
             "internal": self.internal,
             "tokens_per_second": self.tokens_per_second,
         }
+
+    def get_id(self) -> str:
+        now = utils.now()
+        word = utils.random_word()
+        return f"{now}_{word}"
 
 
 class Conversation:
@@ -194,11 +203,17 @@ class Session:
         self.conversations: OrderedDict[str, Conversation] = OrderedDict()
         self.save_after = ""
 
+    def get_id(self) -> str:
+        now = utils.now()
+        word = utils.random_word()
+        num = len(self.conversations)
+        return f"{now}_{word}_{num}"
+
     def add(
         self, name: str, conv_id: str | None = None, position: str = "end"
     ) -> Conversation:
         if not conv_id:
-            conv_id = str(utils.now())
+            conv_id = self.get_id()
 
         conversation = Conversation(conv_id, name)
         conversation.last_modified = utils.now()
