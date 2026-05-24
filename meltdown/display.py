@@ -930,6 +930,12 @@ class Display:
         if not tab:
             return
 
+        has_messages = self.has_messages(tab_id)
+
+        if not has_messages:
+            if args.clear_intro:
+                tab.get_output().reset()
+
         if to_bottom:
             self.to_bottom(tab_id)
 
@@ -968,7 +974,7 @@ class Display:
                 )
 
         if args.auto_name and (who == "user") and original:
-            if not self.has_messages(tab_id):
+            if not has_messages:
                 self.auto_name_tab(tab_id, original)
 
         if who == "ai":

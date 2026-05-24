@@ -2102,5 +2102,11 @@ class ArgSpec:
             info="The delay for the debouncer to load the tabs",
         )
 
+        self.add_argument(
+            "no_clear_intro",
+            action="store_false",
+            info="Don't clear the intro on the first prompt",
+        )
+
 
 argspec = ArgSpec()

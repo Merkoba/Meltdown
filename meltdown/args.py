@@ -355,6 +355,7 @@ but never produce a dump."""
         self.uselink = "%@"
         self.tablink = "%|"
         self.load_tab_debouncer = 250
+        self.clear_intro = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -458,6 +459,7 @@ but never produce a dump."""
             ("no_drag_and_drop", "drag_and_drop"),
             ("no_browse_file_add", "browse_file_add"),
             ("no_clear_files_on_submit", "clear_files_on_submit"),
+            ("no_clear_intro", "clear_intro"),
         ]
 
         for r_item in other_name:
