@@ -952,7 +952,11 @@ class Display:
 
             for f in files:
                 if utils.is_tab_page(f):
-                    files_text.append(f)
+                    split = list(map(str.strip, f.split(":")))
+
+                    files_text.append(
+                        f"{split[0]}: {args.tablink}{split[1]}{args.tablink}"
+                    )
                 else:
                     files_text.append(f"File: {f}")
 

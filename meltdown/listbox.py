@@ -12,6 +12,7 @@ from tkinterdnd2 import DND_FILES  # type: ignore
 
 # Modules
 from .app import app
+from .utils import utils
 from .args import args
 from .tooltips import ToolTip
 from .menus import Menu
