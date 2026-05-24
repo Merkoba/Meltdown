@@ -87,6 +87,7 @@ class Config:
         self.default_after = ""
         self.default_font_size = 14
         self.default_font_size_input = 14
+        self.default_output_padding = 10
         self.default_font_family = "sans-serif"
         self.default_threads = 6
         self.default_mlock = "yes"
@@ -120,6 +121,7 @@ class Config:
         self.after = self.default_after
         self.font_size = self.default_font_size
         self.font_size_input = self.default_font_size_input
+        self.output_padding = self.default_output_padding
         self.font_family = self.default_font_family
         self.threads = self.default_threads
         self.mlock = self.default_mlock
@@ -146,6 +148,7 @@ class Config:
             "theme",
             "font_size",
             "font_family",
+            "output_padding",
         ]
 
         self.clearables = [

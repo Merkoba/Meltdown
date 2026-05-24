@@ -15,6 +15,7 @@ from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol
 from .itemops import itemops
 from .dialogs import Dialog
+from .config import config
 
 
 class Output(tk.Text):
@@ -598,7 +599,12 @@ class Output(tk.Text):
             foreground=app.theme.output_foreground,
         )
 
-        self.configure(border=4, highlightthickness=0, relief="flat")
+        self.configure(
+            border=4,
+            highlightthickness=0,
+            relief="flat",
+            pady=config.output_padding,
+        )
         self.configure_tags()
 
         for tag in (
