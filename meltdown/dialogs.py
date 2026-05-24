@@ -47,7 +47,7 @@ class Command:
         else:
             num_cmds = 0
 
-        dialog.make_button(self.text, lambda e: generic(self.cmd, e), num_cmds)
+        dialog.make_button(self.text, lambda e=None: generic(self.cmd, e), num_cmds)
 
 
 class Commands:
