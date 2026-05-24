@@ -25,7 +25,7 @@ tips = {
     "ai": "Personalize the AI",
     "input": (
         " Write a message that the AI will respond to."
-        " Use ctrl+shift up/down arrows to cycle input history."
+        " Use ctrl + shift + up/down arrows or shift + wheel to cycle input history."
         " You can also use commands here. See /commands"
     ),
     # System
