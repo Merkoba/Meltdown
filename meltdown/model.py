@@ -425,25 +425,30 @@ class Model:
         thread = self.stream_threads.get(tab_id)
 
         if thread and thread.is_alive():
-            thread.join(timeout=self.stop_stream_timeout)
-
             if args.model_feedback and (not args.quiet):
                 display.print("< Interrupted >")
 
             app.on_stop_requested()
 
+        self.stop_events.pop(tab_id, None)
+        self.stream_threads.pop(tab_id, None)
+        self.streaming_tabs.discard(tab_id)
+        display.stream_ended(tab_id)
+        app.on_stream_ended(tab_id)
+
     def stop_all_streams(self) -> None:
         for event in self.stop_events.values():
             event.set()
-
-        for thread in self.stream_threads.values():
-            if thread and thread.is_alive():
-                thread.join(timeout=self.stop_stream_timeout)
 
         if self.stream_threads and args.model_feedback and (not args.quiet):
             display.print("< Interrupted >")
             app.on_stop_requested()
 
+        for tab_id in list(self.streaming_tabs):
+            display.stream_ended(tab_id)
+            app.on_stream_ended(tab_id)
+
+        self.streaming_tabs.clear()
         self.stop_events.clear()
         self.stream_threads.clear()
 
@@ -518,12 +523,13 @@ class Model:
                 self.do_stream(prompt, tab_id, event)
             finally:
 
-                def finalize(t_id: str = tab_id) -> None:
-                    self.streaming_tabs.discard(t_id)
-                    self.stream_threads.pop(t_id, None)
-                    self.stop_events.pop(t_id, None)
-                    display.stream_ended(t_id)
-                    app.on_stream_ended(t_id)
+                def finalize(t_id: str = tab_id, e: threading.Event = event) -> None:
+                    if self.stop_events.get(t_id) is e:
+                        self.streaming_tabs.discard(t_id)
+                        self.stream_threads.pop(t_id, None)
+                        self.stop_events.pop(t_id, None)
+                        display.stream_ended(t_id)
+                        app.on_stream_ended(t_id)
 
                 app.root.after(0, finalize)
 
@@ -1122,6 +1128,9 @@ class Model:
         stop_event: threading.Event,
     ) -> tuple[str, float]:
         try:
+            if stop_event.is_set():
+                return "", 0.0
+
             choices = getattr(output, "choices", None)
 
             if not choices or not choices[0]:
@@ -1260,6 +1269,9 @@ class Model:
 
                         follow_up = completion(**gen_config, timeout=self.tools_timeout)
 
+                        if stop_event.is_set():
+                            return "", 0.0
+
                         choices = getattr(follow_up, "choices", None)
 
                         if not choices or not choices[0]:
@@ -1315,20 +1327,21 @@ class Model:
             app.do_checks()
 
             try:
-                self.do_generate_image(prompt, tab_id)
+                self.do_generate_image(prompt, tab_id, event)
             finally:
-                self.streaming_tabs.discard(tab_id)
-                self.stream_threads.pop(tab_id, None)
-                self.stop_events.pop(tab_id, None)
-                display.stream_ended(tab_id)
-                app.on_stream_ended(tab_id)
+                if self.stop_events.get(tab_id) is event:
+                    self.streaming_tabs.discard(tab_id)
+                    self.stream_threads.pop(tab_id, None)
+                    self.stop_events.pop(tab_id, None)
+                    display.stream_ended(tab_id)
+                    app.on_stream_ended(tab_id)
 
         thread = threading.Thread(target=lambda: wrapper(prompt, tab_id, stop_event))
         self.stream_threads[tab_id] = thread
         thread.daemon = True
         thread.start()
 
-    def do_generate_image(self, prompt: str, tab_id: str) -> None:
+    def do_generate_image(self, prompt: str, tab_id: str, event: threading.Event) -> None:
         prompt = prompt[: args.image_prompt_max].strip()
 
         try:
@@ -1344,6 +1357,9 @@ class Model:
                 model=args.image_model,
                 quality=args.image_quality,
             )
+
+            if event.is_set():
+                return
 
             if not response or not response.data or not response.data[0]:
                 return
