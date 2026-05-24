@@ -261,7 +261,10 @@ class Session:
         if not paths.session.exists():
             paths.session.parent.mkdir(parents=True, exist_ok=True)
 
-        filesctrl.write(paths.session, self.to_json())
+        try:
+            filesctrl.write(paths.session, self.to_json())
+        except BaseException as e:
+            utils.error(f"Failed to save session: {e}")
 
     def load_arg(self) -> None:
         try:
@@ -303,7 +306,6 @@ class Session:
             self.load_items(path)
         except BaseException as e:
             utils.error(e)
-            self.reset()
 
     def reset(self) -> None:
         self.conversations = OrderedDict()
@@ -329,31 +331,47 @@ class Session:
         if not items:
             return
 
+        if not isinstance(items, list):
+            utils.error(f"Invalid session format in {path}")
+            return
+
         for i, item in enumerate(items):
             if args.max_tabs > 0:
                 if i >= args.max_tabs:
                     break
 
-            convo = Conversation(
-                item["id"],
-                name=item["name"],
-                created=item.get("created", 0.0),
-                last_modified=item.get("last_modified", 0.0),
-                pin=item.get("pin", False),
-            )
+            if not isinstance(item, dict):
+                continue
 
-            for it in item["items"]:
-                item_obj = Item.from_dict(it)
-                convo.items.append(item_obj)
+            try:
+                convo = Conversation(
+                    item.get("id", self.get_id()),
+                    name=item.get("name", "Unknown"),
+                    created=item.get("created", 0.0),
+                    last_modified=item.get("last_modified", 0.0),
+                    pin=item.get("pin", False),
+                )
 
-            self.conversations[convo.id] = convo
+                for it in item.get("items", []):
+                    if not isinstance(it, dict):
+                        continue
 
-            tab_id = display.make_tab(
-                convo.name, convo.id, select_tab=False, save=False
-            )
+                    try:
+                        item_obj = Item.from_dict(it)
+                        convo.items.append(item_obj)
+                    except BaseException as e:
+                        utils.error(f"Failed to load item in conversation {convo.id}: {e}")
 
-            if not tab_id:
-                break
+                self.conversations[convo.id] = convo
+
+                tab_id = display.make_tab(
+                    convo.name, convo.id, select_tab=False, save=False
+                )
+
+                if not tab_id:
+                    break
+            except BaseException as e:
+                utils.error(f"Failed to load conversation: {e}")
 
     def save_state(self, name: str | None = None) -> None:
         if name == "last":
@@ -373,11 +391,15 @@ class Session:
             return
 
         path = Path(file_path)
-        filesctrl.write(path, self.to_json())
-        memory.set_value("last_session", path.stem)
 
-        if not args.quiet:
-            utils.saved_path(path)
+        try:
+            filesctrl.write(path, self.to_json())
+            memory.set_value("last_session", path.stem)
+
+            if not args.quiet:
+                utils.saved_path(path)
+        except BaseException as e:
+            utils.error(f"Failed to save state: {e}")
 
     def load_state(self, name: str | None = None) -> None:
         if name == "last":
@@ -412,7 +434,6 @@ class Session:
             self.save()
         except BaseException as e:
             utils.error(e)
-            self.reset()
 
     def update(self) -> None:
         tabs = display.tab_ids()
