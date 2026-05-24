@@ -791,7 +791,10 @@ class Model:
 
             if self.model_is_custom(self.get_model()):
                 api_base = gen_config.get("api_base", "")
-                app.root.after(0, lambda: self.prompt_custom_key(api_base, tab_id, prompt))
+
+                app.root.after(
+                    0, lambda: self.prompt_custom_key(api_base, tab_id, prompt)
+                )
             else:
                 display.print("Error: Invalid API Key or Authentication failed.")
 
@@ -2100,7 +2103,9 @@ class Model:
                     if custom_key != "dummy":
                         headers["Authorization"] = f"Bearer {custom_key}"
 
-                    resp = requests.get(f"{fetch_base}/models", timeout=3, headers=headers)
+                    resp = requests.get(
+                        f"{fetch_base}/models", timeout=3, headers=headers
+                    )
 
                     if resp.status_code == 200:
                         data = resp.json()
@@ -2113,12 +2118,8 @@ class Model:
             gen_config["model"] = f"openai/{actual_model}"
             gen_config["api_base"] = api_base
             gen_config["api_key"] = custom_key
-
-            if "tools" in gen_config:
-                del gen_config["tools"]
-
-            if "tool_choice" in gen_config:
-                del gen_config["tool_choice"]
+            gen_config.pop("tools", None)
+            gen_config.pop("tool_choice", None)
         else:
             gen_config["model"] = f"{provider}/{model}"
 
