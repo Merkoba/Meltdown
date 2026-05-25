@@ -29,9 +29,6 @@ class Upload:
         if (not messages) or ignored:
             return
 
-        if not tab_id:
-            tab_id = display.current_tab
-
         self.full = full
         self.service = service
 

@@ -374,7 +374,10 @@ class Display:
     def get_current_bottom(self) -> Bottom | None:
         return self.get_bottom(self.current_tab)
 
-    def get_tab(self, tab_id: str) -> Tab | None:
+    def get_tab(self, tab_id: str | None) -> Tab | None:
+        if not tab_id:
+            tab_id = self.current_tab
+
         return self.tabs.get(tab_id)
 
     def get_tab_by_conversation_id(self, conversation_id: str) -> Tab | None:
