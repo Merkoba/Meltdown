@@ -79,7 +79,7 @@ class Config:
         self.default_temperature = 0.8
         self.default_top_k = 40
         self.default_top_p = 0.95
-        self.default_models = []
+        self.default_models: list[str] = []
         self.default_history = 3
         self.default_seed = -1
         self.default_format = "auto"

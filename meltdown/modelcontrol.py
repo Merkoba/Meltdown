@@ -5,9 +5,7 @@ import tkinter as tk
 from typing import Any
 
 # Modules
-from .app import app
 from .config import config
-from .entrybox import EntryBox
 from .files import files
 from .utils import utils
 from .args import args
@@ -63,17 +61,6 @@ class ModelControl:
                 self.set(item)
                 return
 
-    def is_focused(self) -> bool:
-        focused = app.focused()
-
-        if not focused:
-            return False
-
-        if isinstance(focused, EntryBox):
-            return focused == self.model
-
-        return False
-
     def edit_models(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
@@ -81,7 +68,7 @@ class ModelControl:
         def on_right_click(event: Any, modelbox: ModelBox) -> None:
             menu = Menu()
             current_models = modelbox.get_models()
-            target_item = modelbox.get_item_frame(event.widget)
+            target_item: tk.Widget | None = modelbox.get_item_frame(event.widget)
 
             if target_item not in modelbox.items:
                 target_item = None
@@ -106,7 +93,7 @@ class ModelControl:
 
                 def cmd(item: str) -> None:
                     if target_item:
-                        modelbox.add_model(item, replace_item=target_item)
+                        modelbox.add_model(item, replace_item=target_item)  # type: ignore
                     elif item not in modelbox.get_models():
                         modelbox.add_model(item)
 
@@ -118,8 +105,9 @@ class ModelControl:
             def on_ok(entry: Any) -> None:
                 if entry and entry.get():
                     mb = Dialog.current_modelbox
+
                     if mb:
-                        mb.add_model(entry.get())
+                        mb.add_model(entry.get())  # type: ignore
 
             Dialog.show_input("Add Model", on_ok)
 

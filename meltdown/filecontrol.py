@@ -52,7 +52,7 @@ class FileControl:
         def on_right_click(event: Any, filebox: FileBox) -> None:
             menu = Menu()
             current_files = filebox.get_files()
-            target_item = filebox.get_item_frame(event.widget)
+            target_item: tk.Widget | None = filebox.get_item_frame(event.widget)
 
             if target_item not in filebox.items:
                 target_item = None
@@ -89,7 +89,7 @@ class FileControl:
 
                 def cmd(item: str) -> None:
                     if target_item:
-                        filebox.add_file(item, replace_item=target_item)
+                        filebox.add_file(item, replace_item=target_item)  # type: ignore
                     elif item not in filebox.get_files():
                         filebox.add_file(item)
 

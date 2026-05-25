@@ -46,8 +46,6 @@ class App:
         self.exit_after: str = ""
         self.streaming = False
         self.stop_requested = False
-        self.loading = False
-        self.loaded = False
         self.checks_delay = 200
         self.autorun_delay = 250
         self.geometry_delay = 250
@@ -829,18 +827,6 @@ class App:
         from .models import models
         from .widgets import widgets
         from .display import display
-
-        if models.loaded_model:
-            if not self.loaded:
-                self.loaded = True
-                widgets.model_menu_button.set_style("active")
-                self.update()
-                widgets.models.move_to_end()
-        elif self.loaded:
-            self.loaded = False
-            widgets.model_menu_button.set_style("normal")
-            self.update()
-            widgets.models.move_to_end()
 
         is_current_streaming = display.current_tab in models.streaming_tabs
 

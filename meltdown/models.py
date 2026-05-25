@@ -367,7 +367,7 @@ class Models:
                 job = Job(new_tab_id, prompt.copy(), model)
                 self.use_model(job)
 
-    def get_api_keys(self, job: Job) -> None:
+    def get_api_keys(self, job: Job) -> bool:
         model = job.model
         tab_id = job.tab_id
 
@@ -1517,19 +1517,15 @@ class Models:
             return None
 
     def show_name(self) -> None:
-        from .widgets import widgets
         from .dialogs import Dialog
 
-        model_ = self.loaded_model
+        model = self.loaded_model
 
-        if not model_:
-            model_ = widgets.model.get()
-
-        if not model_:
+        if not model:
             return
 
-        model_ = utils.split_long(model_)
-        Dialog.show_message(model_)
+        model = utils.split_long(model)
+        Dialog.show_message(model)
 
     def get_stop_list(self) -> list[str] | None:
         stop_list = config.stop.split(";;") if config.stop else None
@@ -1549,7 +1545,7 @@ class Models:
 
         return False
 
-    def get_models(self) -> str:
+    def get_models(self) -> list[str]:
         models = config.models
         return [variables.replace_variables(m) for m in models]
 

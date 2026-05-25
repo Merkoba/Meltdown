@@ -10,11 +10,8 @@ from dataclasses import dataclass
 # Modules
 from .app import app
 from .args import args
-from .config import config
-from .modelcontrol import modelcontrol
 from .inputcontrol import inputcontrol
 from .display import display
-from .models import models
 from .commands import commands
 from .tooltips import ToolTip
 from .utils import utils
@@ -306,9 +303,6 @@ class Keyboard:
         def on_enter() -> None:
             if widgets.find_focused():
                 findmanager.find_next()
-            elif modelcontrol.is_focused():
-                config.update("model")
-                models.load()
             else:
                 inputcontrol.focus()
                 inputcontrol.submit()
