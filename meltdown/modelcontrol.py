@@ -157,7 +157,7 @@ class ModelControl:
         if box:
             box.add_model(model)  # type: ignore
 
-    def get_modelbox(self) -> FileBox | None:
+    def get_modelbox(self) -> ModelBox | None:
         if not self.dialog:
             return None
 

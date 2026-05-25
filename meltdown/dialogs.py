@@ -404,7 +404,7 @@ class Dialog:
         files: list[str] | None = None,
         commands: Commands | None = None,
         start_maximized: bool = False,
-    ) -> None:
+    ) -> Dialog:
         from .filebox import FileBox
 
         if Dialog.open():
@@ -447,7 +447,7 @@ class Dialog:
         models: list[str] | None = None,
         commands: Commands | None = None,
         start_maximized: bool = False,
-    ) -> None:
+    ) -> Dialog:
         from .modelbox import ModelBox
 
         if Dialog.open():
@@ -456,7 +456,7 @@ class Dialog:
                     if curr.modelbox:
                         curr.modelbox.focus_set()
 
-                    return
+                    return None
 
         dialog = Dialog(text, top_frame=True, id_=id_)
         modelbox = ModelBox(dialog.top_frame)

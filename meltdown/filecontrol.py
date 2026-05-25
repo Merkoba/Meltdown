@@ -19,7 +19,7 @@ class FileControl:
     def __init__(self) -> None:
         self.history_index = -1
         self.files: list[str] = []
-        self.dialog: Dialog | None = None,
+        self.dialog: Dialog | None = (None,)
 
     def pick_file(self, mode: str = "normal") -> None:
         from .widgets import widgets
