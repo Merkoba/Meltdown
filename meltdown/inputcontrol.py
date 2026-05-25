@@ -396,7 +396,7 @@ class InputControl:
         )
 
         submit_button.grid(sticky="ew")
-        submit_button.set_bind("<Button-2>", lambda e: self.submit(no_history=True))
+        submit_button.set_bind("<Button-2>", lambda e: self.show_send_menu(e))
         submit_button.set_bind("<Button-3>", lambda e: self.show_send_menu(e))
         ToolTip(submit_button, tips["submit_button"])
         self.input.bind_mousewheel()
@@ -843,15 +843,24 @@ class InputControl:
     def show_send_menu(self, event: Any) -> None:
         menu = Menu()
         menu.add(text="No History", command=lambda e: self.submit(no_history=True))
-        menu.add(text="All Models", command=lambda e: self.submit(model="all"))
 
-        if config.models:
+        if len(config.models) > 1:
+            menu.add(text="All Models", command=lambda e: self.all_models())
             menu.separator()
 
             for model in config.models:
                 menu.add(text=model, command=lambda e, m=model: self.submit(model=m))
 
         menu.show(event)
+
+    def all_models(self) -> None:
+        def action() -> None:
+            self.submit(model="all")
+
+        num = len(config.models)
+        word = utils.singular_or_plural(num, "model", "models")
+        info = f"{num} {word}"
+        Dialog.show_confirm(f"Use all models ?\n{info}", lambda: action())
 
 
 inputcontrol = InputControl()
