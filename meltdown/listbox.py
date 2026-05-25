@@ -166,8 +166,10 @@ class ListBox(tk.Frame):
             w.bind("<ButtonPress-1>", self.on_drag_start)
             w.bind("<ButtonRelease-1>", lambda e, p=file_path: self.on_file_click(p))  # type: ignore
             w.bind("<ButtonRelease-1>", self.on_drag_stop, add="+")
+            w.bind("<Button-2>", self.on_middle_click)
 
         for w in (item_frame, lbl, btn_rm):
+            w.bind("<Button-2>", self.on_middle_click)
             w.bind("<Button-4>", self.on_mousewheel)
             w.bind("<Button-5>", self.on_mousewheel)
             w.bind("<MouseWheel>", self.on_mousewheel)
@@ -191,6 +193,12 @@ class ListBox(tk.Frame):
             display.select_tab(tab_id)
         else:
             app.open_generic(file_path)
+
+    def on_middle_click(self, event: Any) -> None:
+        if self.dragged:
+            return
+
+        self.remove_item(self.get_item_frame(event.widget))
 
     def remove_item(self, item_frame: tk.Frame) -> None:
         if item_frame in self.items:
