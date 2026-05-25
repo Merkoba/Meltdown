@@ -46,7 +46,7 @@ class Page:
         self.tab = self.make_tab_widget()
         self.content = self.make_content_widget()
         self.pin = pin
-        self.id_ = f"page_{Page.notebox_id}"
+        self.id = f"page_{Page.notebox_id}"
         Page.notebox_id += 1
 
     def make_tab_widget(self) -> TabWidget:
@@ -267,11 +267,11 @@ class Book(tk.Frame):
 
     def tab_middle_click(self, page: Page) -> None:
         if self.on_tab_middle_click:
-            self.on_tab_middle_click(page.id_)
+            self.on_tab_middle_click(page.id)
 
     def bind_tab_click(self, page: Page) -> None:
         self.bind_recursive(
-            "<ButtonRelease-1>", lambda e: self.tab_click(page.id_), page.tab.frame
+            "<ButtonRelease-1>", lambda e: self.tab_click(page.id), page.tab.frame
         )
 
     def mousewheel_up(self, ctrl: bool = False, shift: bool = False) -> None:
@@ -319,7 +319,7 @@ class Book(tk.Frame):
 
     def bind_tab_right_click(self, page: Page) -> None:
         self.bind_recursive(
-            "<Button-3>", lambda e: self.tab_right_click(e, page.id_), page.tab.frame
+            "<Button-3>", lambda e: self.tab_right_click(e, page.id), page.tab.frame
         )
 
     def bind_tab_middle_click(self, page: Page) -> None:
@@ -372,7 +372,7 @@ class Book(tk.Frame):
         if not self.current_page:
             return ""
 
-        return self.current_page.id_
+        return self.current_page.id
 
     def select(self, id_: str, unpick: bool = True) -> bool:
         if not self.pages:
@@ -383,7 +383,7 @@ class Book(tk.Frame):
         if not page:
             return False
 
-        self.hide_all_except(page.id_)
+        self.hide_all_except(page.id)
         self.current_page = page
         self.scroll_to_page(page)
 
@@ -401,13 +401,13 @@ class Book(tk.Frame):
         if not self.pages:
             return
 
-        self.select(self.pages[0].id_)
+        self.select(self.pages[0].id)
 
     def select_last(self) -> None:
         if not self.pages:
             return
 
-        self.select(self.pages[-1].id_)
+        self.select(self.pages[-1].id)
 
     def get_first(self) -> Page | None:
         if not self.pages:
@@ -430,7 +430,7 @@ class Book(tk.Frame):
         elif index >= len(self.pages):
             index = len(self.pages) - 1
 
-        self.select(self.pages[index].id_)
+        self.select(self.pages[index].id)
 
     def select_by_name(self, name: str) -> None:
         closest = ""
@@ -440,11 +440,11 @@ class Book(tk.Frame):
             page_name = page.name.lower()
 
             if page_name == name:
-                closest = page.id_
+                closest = page.id
                 break
 
             if page_name.startswith(name):
-                closest = page.id_
+                closest = page.id
 
         if closest:
             self.select(closest)
@@ -454,7 +454,7 @@ class Book(tk.Frame):
             return
 
         for page in self.pages:
-            if page.id_ == self.current_page.id_:
+            if page.id == self.current_page.id:
                 page.tab.inner.configure(background=app.theme.tab_selected_background)
                 page.tab.label.configure(background=app.theme.tab_selected_background)
                 page.tab.label.configure(foreground=app.theme.tab_selected_foreground)
@@ -465,14 +465,14 @@ class Book(tk.Frame):
 
     def hide_all_except(self, id_: str) -> None:
         for page in self.pages:
-            if page.id_ != id_:
+            if page.id != id_:
                 page.content.grid_remove()
             else:
                 page.content.grid()
 
     def get_page_by_id(self, id_: str) -> Page | None:
         for page in self.pages:
-            if page.id_ == id_:
+            if page.id == id_:
                 return page
 
         return None
@@ -484,7 +484,7 @@ class Book(tk.Frame):
         return self.pages[index]
 
     def ids(self) -> list[str]:
-        return [page.id_ for page in self.pages]
+        return [page.id for page in self.pages]
 
     def add_tab(self, page: Page) -> None:
         self.bind_tab_click(page)
@@ -501,7 +501,7 @@ class Book(tk.Frame):
 
     def index(self, id_: str) -> int:
         for i, page in enumerate(self.pages):
-            if page.id_ == id_:
+            if page.id == id_:
                 return i
 
         return -1
@@ -513,7 +513,7 @@ class Book(tk.Frame):
         if not self.current_page:
             return
 
-        index = self.index(self.current_page.id_)
+        index = self.index(self.current_page.id)
         length = len(self.pages)
 
         if index == 0:
@@ -526,7 +526,7 @@ class Book(tk.Frame):
 
         ToolTip.hide_all()
         page = self.pages[index]
-        self.select(page.id_)
+        self.select(page.id)
 
     def select_right(self) -> None:
         if not self.pages:
@@ -535,7 +535,7 @@ class Book(tk.Frame):
         if not self.current_page:
             return
 
-        index = self.index(self.current_page.id_)
+        index = self.index(self.current_page.id)
         length = len(self.pages)
 
         if index == length - 1:
@@ -548,7 +548,7 @@ class Book(tk.Frame):
 
         ToolTip.hide_all()
         page = self.pages[index]
-        self.select(page.id_)
+        self.select(page.id)
 
     def get_name(self, id_: str) -> str:
         page = self.get_page_by_id(id_)
@@ -596,9 +596,9 @@ class Book(tk.Frame):
             self.current_page = None
         elif was_current:
             if index == len(self.pages):
-                self.select(self.pages[index - 1].id_)
+                self.select(self.pages[index - 1].id)
             else:
-                self.select(self.pages[index].id_)
+                self.select(self.pages[index].id)
 
         self.update_tab_columns()
         self.discover()
@@ -619,7 +619,7 @@ class Book(tk.Frame):
             self.drag_page = page
             self.drag_index = self.pages.index(page)
             self.drag_x = event.x_root
-            self.select(page.id_, False)
+            self.select(page.id, False)
             return
 
         if not self.drag_page:
@@ -812,7 +812,7 @@ class Book(tk.Frame):
 
         self.pages.insert(index - 1, self.pages.pop(index))
         self.update_tab_columns()
-        self.select(page.id_)
+        self.select(page.id)
 
         if self.on_reorder:
             self.on_reorder()
@@ -831,20 +831,20 @@ class Book(tk.Frame):
 
         self.pages.insert(index + 1, self.pages.pop(index))
         self.update_tab_columns()
-        self.select(page.id_)
+        self.select(page.id)
 
         if self.on_reorder:
             self.on_reorder()
 
     def highlight(self, id_: str) -> None:
         for page in self.pages:
-            if page.id_ == id_:
+            if page.id == id_:
                 page.tab.label.configure(font=app.theme.font("tab_highlight"))
                 break
 
     def remove_highlight(self, id_: str) -> None:
         for page in self.pages:
-            if page.id_ == id_:
+            if page.id == id_:
                 page.tab.label.configure(font=app.theme.font("tab"))
                 break
 
@@ -900,7 +900,7 @@ class Book(tk.Frame):
         self.unpick()
         ids = self.ids()
         index = ids.index(id_)
-        start = ids.index(self.current_page.id_)
+        start = ids.index(self.current_page.id)
         end = index
 
         if start > end:
@@ -1000,7 +1000,7 @@ class Book(tk.Frame):
             if not self.current_page:
                 return
 
-            index = self.index(self.current_page.id_)
+            index = self.index(self.current_page.id)
 
             if index == 0:
                 self.disable_button("left")
@@ -1070,4 +1070,4 @@ class Book(tk.Frame):
 
     def reselect(self) -> None:
         if self.current_page:
-            self.select(self.current_page.id_)
+            self.select(self.current_page.id)

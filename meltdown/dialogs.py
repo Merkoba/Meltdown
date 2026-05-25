@@ -346,7 +346,7 @@ class Dialog:
             curr = Dialog.current_dialog
 
             if curr:
-                if curr.id_ == id_:
+                if curr.id == id_:
                     tb = Dialog.current_textbox
 
                     if tb:
@@ -402,7 +402,7 @@ class Dialog:
             curr = Dialog.current_dialog
 
             if curr:
-                if curr.id_ == id_:
+                if curr.id == id_:
                     lb = Dialog.current_listbox
 
                     if lb:
@@ -444,7 +444,7 @@ class Dialog:
     def __init__(self, text: str, top_frame: bool = False, id_: str = "") -> None:
         Dialog.hide_all()
 
-        self.id_ = id_
+        self.id = id_
         self.buttons: list[ButtonBox] = []
         self.commands: Commands | None = None
         self.max_buttons = 8

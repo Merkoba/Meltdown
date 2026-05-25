@@ -367,7 +367,7 @@ class TabMenu:
 
             if widget:
                 if mode == "normal":
-                    display.tab_menu_id = page.id_
+                    display.tab_menu_id = page.id
 
                 self.make()
                 self.menu.show(widget=widget)

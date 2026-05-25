@@ -155,11 +155,11 @@ class Display:
             if not page:
                 return False
 
-            if self.tab_is_empty(page.id_):
-                if self.is_ignored(page.id_):
+            if self.tab_is_empty(page.id):
+                if self.is_ignored(page.id):
                     return False
 
-                self.select_tab(page.id_)
+                self.select_tab(page.id)
                 return True
 
             return False
@@ -235,7 +235,7 @@ class Display:
             pin=pin,
         )
 
-        tab_id = page.id_
+        tab_id = page.id
 
         tab = Tab(
             page=page,
@@ -451,16 +451,16 @@ class Display:
         self.tab_list_menu.clear()
 
         def add_item(page: Page, num: int) -> None:
-            tab = self.get_tab(page.id_)
+            tab = self.get_tab(page.id)
 
             def command() -> None:
                 if mode == "file":
-                    return filecontrol.tab_picked(page.id_)
+                    return filecontrol.tab_picked(page.id)
 
-                return self.select_tab(page.id_)
+                return self.select_tab(page.id)
 
             def alt_cmd() -> None:
-                close.close(tab_id=page.id_, force=True)
+                close.close(tab_id=page.id, force=True)
                 self.show_tab_list(event)
 
             if not tab:
@@ -480,7 +480,7 @@ class Display:
         items = self.book.pages if args.reverse_tablist else reversed(self.book.pages)
 
         for i, page in enumerate(items):
-            if used and page.id_ in used:
+            if used and page.id in used:
                 continue
 
             if mode == "pins":
@@ -489,7 +489,7 @@ class Display:
 
             add_item(page, i + 1)
 
-            if page.id_ == self.current_tab:
+            if page.id == self.current_tab:
                 selected = i
 
         self.tab_list_menu.show(event, widget=widget, selected=selected)
@@ -1352,7 +1352,7 @@ class Display:
         tabs = []
 
         for page in picked:
-            tab = self.get_tab(page.id_)
+            tab = self.get_tab(page.id)
 
             if tab:
                 tabs.append(tab)
