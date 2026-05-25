@@ -403,6 +403,7 @@ class Output(tk.Text):
         self.checked_markers_user: list[int] = []
         self.checked_markers_ai: list[int] = []
         self.last_scroll_args: tuple[str, str] | None = None
+        self.parent = parent
 
         self.word_tags = (
             "bold",
@@ -414,9 +415,9 @@ class Output(tk.Text):
             "header_3",
         )
 
-        parent.grid_rowconfigure(0, weight=1)
-        parent.grid_columnconfigure(0, weight=1)
-        parent.grid_columnconfigure(1, weight=0)
+        self.parent.grid_rowconfigure(0, weight=1)
+        self.parent.grid_columnconfigure(0, weight=1)
+        self.parent.grid_columnconfigure(1, weight=0)
         self.grid(row=0, column=0, sticky="nsew", padx=0, pady=0)
 
         if args.scrollbars:
@@ -564,6 +565,16 @@ class Output(tk.Text):
         self.bind("<Control-Button-5>", lambda e: self.decrease_font())
         self.bind("<Control-Shift-Button-4>", lambda e: self.move_left())
         self.bind("<Control-Shift-Button-5>", lambda e: self.move_right())
+
+        self.parent.bind("<Button-4>", lambda e: mousewheel_up() if e.widget != self else None)
+        self.parent.bind("<Button-5>", lambda e: mousewheel_down() if e.widget != self else None)
+        self.parent.bind("<Shift-Button-4>", lambda e: self.tab_left() if e.widget != self else None)
+        self.parent.bind("<Shift-Button-5>", lambda e: self.tab_right() if e.widget != self else None)
+        self.parent.bind("<Control-Button-4>", lambda e: self.increase_font() if e.widget != self else None)
+        self.parent.bind("<Control-Button-5>", lambda e: self.decrease_font() if e.widget != self else None)
+        self.parent.bind("<Control-Shift-Button-4>", lambda e: self.move_left() if e.widget != self else None)
+        self.parent.bind("<Control-Shift-Button-5>", lambda e: self.move_right() if e.widget != self else None)
+
         self.bind("<Prior>", lambda e: scroll_up())
         self.bind("<Control-Prior>", lambda e: scroll_up(True))
         self.bind("<Shift-Prior>", lambda e: scroll_item_up())
