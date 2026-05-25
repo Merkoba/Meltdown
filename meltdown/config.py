@@ -79,7 +79,7 @@ class Config:
         self.default_temperature = 0.8
         self.default_top_k = 40
         self.default_top_p = 0.95
-        self.default_model = ""
+        self.default_models = []
         self.default_history = 3
         self.default_seed = -1
         self.default_format = "auto"
@@ -106,7 +106,7 @@ class Config:
         self.default_num_gpus = 0
         self.default_main_gpu = 0
 
-        self.model = self.default_model
+        self.models = self.default_models
         self.name_user = self.default_name_user
         self.name_ai = self.default_name_ai
         self.max_tokens = self.default_max_tokens
@@ -163,19 +163,6 @@ class Config:
             "avatar_ai",
             "file",
             "fragments",
-        ]
-
-        self.model_keys = [
-            "context",
-            "threads",
-            "gpu_layers",
-            "mlock",
-            "mode",
-            "logits",
-            "batch_size",
-            "ubatch_size",
-            "num_gpus",
-            "main_gpu",
         ]
 
         self.path_keys = [

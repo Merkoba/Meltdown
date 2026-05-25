@@ -826,23 +826,23 @@ class App:
 
     def do_checks(self) -> None:
         from .args import args
-        from .model import model
+        from .models import models
         from .widgets import widgets
         from .display import display
 
-        if model.loaded_model:
+        if models.loaded_model:
             if not self.loaded:
                 self.loaded = True
                 widgets.model_menu_button.set_style("active")
                 self.update()
-                widgets.model.move_to_end()
+                widgets.models.move_to_end()
         elif self.loaded:
             self.loaded = False
             widgets.model_menu_button.set_style("normal")
             self.update()
-            widgets.model.move_to_end()
+            widgets.models.move_to_end()
 
-        is_current_streaming = display.current_tab in model.streaming_tabs
+        is_current_streaming = display.current_tab in models.streaming_tabs
 
         if is_current_streaming:
             if not self.streaming:
@@ -953,7 +953,7 @@ class App:
 
     def describe(self) -> None:
         from .display import display
-        from .model import model
+        from .models import models
 
         tab_id = display.current_tab
 
@@ -962,11 +962,11 @@ class App:
 
         name = self.get_name()
         text = f"Hello {name}. Please describe yourself."
-        model.prompt(text, tab_id)
+        models.prompt(text, tab_id)
 
     def check_response_file(self) -> None:
         from .args import args
-        from .model import model
+        from .models import models
         from .files import files
 
         if not args.response_file:
@@ -978,7 +978,7 @@ class App:
         if not path.exists():
             return
 
-        text = model.last_response
+        text = models.last_response
 
         if not text:
             return
@@ -987,12 +987,12 @@ class App:
 
     def check_response_program(self) -> None:
         from .args import args
-        from .model import model
+        from .models import models
 
         if not args.response_program:
             return
 
-        text = model.last_response
+        text = models.last_response
 
         if not text:
             return

@@ -3,7 +3,7 @@ from __future__ import annotations
 # Modules
 from .args import args
 from .display import display
-from .model import model
+from .models import models
 from .utils import utils
 from .formats import formats
 
@@ -38,7 +38,7 @@ class Summarize:
         if not tab_id:
             return
 
-        model.stream(prompt, tab_id=tab_id)
+        models.stream(prompt, tab_id=tab_id)
 
 
 summarize = Summarize()

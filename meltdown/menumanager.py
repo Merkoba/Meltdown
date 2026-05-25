@@ -139,16 +139,16 @@ class ModelMenu:
 
 class OpenAIMenu:
     def __init__(self, parent: MenuManager) -> None:
-        from .model import model
+        from .models import models
         from .widgets import widgets
 
         self.parent = parent
         self.menu = Menu()
 
-        self.menu.add("API Key", lambda e: model.set_openai_key())
+        self.menu.add("API Key", lambda e: models.set_openai_key())
         self.menu.separator()
 
-        for gpt in model.gpts:
+        for gpt in models.gpts:
             self.menu.add(gpt[1], lambda e, gpt=gpt: widgets.use_gpt(gpt[0]))
 
     def show(self, event: Any = None) -> None:
@@ -161,16 +161,16 @@ class OpenAIMenu:
 
 class GoogleMenu:
     def __init__(self, parent: MenuManager) -> None:
-        from .model import model
+        from .models import models
         from .widgets import widgets
 
         self.parent = parent
         self.menu = Menu()
 
-        self.menu.add("API Key", lambda e: model.set_google_key())
+        self.menu.add("API Key", lambda e: models.set_google_key())
         self.menu.separator()
 
-        for gemini in model.geminis:
+        for gemini in models.geminis:
             self.menu.add(
                 gemini[1], lambda e, gemini=gemini: widgets.use_gemini(gemini[0])
             )
@@ -185,16 +185,16 @@ class GoogleMenu:
 
 class AnthropicMenu:
     def __init__(self, parent: MenuManager) -> None:
-        from .model import model
+        from .models import models
         from .widgets import widgets
 
         self.parent = parent
         self.menu = Menu()
 
-        self.menu.add("API Key", lambda e: model.set_anthropic_key())
+        self.menu.add("API Key", lambda e: models.set_anthropic_key())
         self.menu.separator()
 
-        for claude in model.claudes:
+        for claude in models.claudes:
             self.menu.add(
                 claude[1], lambda e, claude=claude: widgets.use_claude(claude[0])
             )
@@ -209,16 +209,16 @@ class AnthropicMenu:
 
 class MoonshotMenu:
     def __init__(self, parent: MenuManager) -> None:
-        from .model import model
+        from .models import models
         from .widgets import widgets
 
         self.parent = parent
         self.menu = Menu()
 
-        self.menu.add("API Key", lambda e: model.set_moonshot_key())
+        self.menu.add("API Key", lambda e: models.set_moonshot_key())
         self.menu.separator()
 
-        for kimi in model.kimis:
+        for kimi in models.kimis:
             self.menu.add(kimi[1], lambda e, kimi=kimi: widgets.use_kimi(kimi[0]))
 
     def show(self, event: Any = None) -> None:

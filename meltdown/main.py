@@ -19,7 +19,7 @@ from .app import app
 from .config import config
 from .widgets import widgets
 from .display import display
-from .model import model
+from .models import models
 from .session import session
 from .args import args
 from .commands import commands
@@ -69,7 +69,7 @@ def main() -> None:
     app.prepare()
     widgets.make()
     autoscroll.setup()
-    model.setup()
+    models.setup()
     display.make()
     session.load()
     widgets.setup()

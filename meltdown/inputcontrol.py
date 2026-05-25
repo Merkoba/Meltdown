@@ -599,7 +599,7 @@ class InputControl:
         no_history: bool = False,
         mode: str = "normal",
     ) -> None:
-        from .model import model
+        from .models import models
         from .display import display
         from .widgets import widgets
 
@@ -656,7 +656,7 @@ class InputControl:
             prompt = {"text": text, "files": files, "no_history": no_history}
             filesctrl.add_system(config.system)
             filesctrl.add_model(config.model)
-            model.stream(prompt, tab.tab_id)
+            models.stream(prompt, tab.tab_id)
         elif scroll:
             display.toggle_scroll()
 

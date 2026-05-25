@@ -1051,7 +1051,7 @@ but never produce a dump."""
 
     def meta(self, text: str) -> None:
         from .config import config
-        from .model import model
+        from .models import models
         from .display import display
 
         items = self.filter_args(text)
@@ -1060,7 +1060,7 @@ but never produce a dump."""
         internal = config.meta_internal
         tab_id = display.current_tab
         obj = {"text": text, "internal": internal, "tab_id": tab_id, "file": args_path}
-        model.stream(obj)
+        models.stream(obj)
 
 
 args = Args()

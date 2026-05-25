@@ -224,7 +224,7 @@ class Output(tk.Text):
 
     @staticmethod
     def custom_prompt(text: str) -> None:
-        from .model import model
+        from .models import models
 
         output = Output.current_output()
 
@@ -244,7 +244,7 @@ class Output(tk.Text):
         quoted = utils.smart_quotes(words, force=True)
         text = utils.replace_keywords(text, words=quoted)
         tab_id = output.tab_id
-        model.prompt(text, tab_id)
+        models.prompt(text, tab_id)
 
     @staticmethod
     def explain_words() -> None:
@@ -354,7 +354,7 @@ class Output(tk.Text):
     @staticmethod
     def new_tab() -> None:
         from .display import display
-        from .model import model
+        from .models import models
 
         output = Output.current_output()
 
@@ -374,7 +374,7 @@ class Output(tk.Text):
         if not tab_id:
             return
 
-        model.prompt(text, tab_id)
+        models.prompt(text, tab_id)
 
     @staticmethod
     def remove_markers(text: str) -> str:
@@ -1426,7 +1426,7 @@ class Output(tk.Text):
         menumanager.url_menu.show(event)
 
     def uselink_click(self, event: Any) -> None:
-        from .model import model
+        from .models import models
 
         current_index = self.index(tk.CURRENT)
         tags = self.tag_names(current_index)
@@ -1435,7 +1435,7 @@ class Output(tk.Text):
         if not text:
             return
 
-        model.prompt(text, self.tab_id)
+        models.prompt(text, self.tab_id)
 
     def tablink_click(self, event: Any) -> None:
         from .display import display

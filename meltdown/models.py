@@ -34,7 +34,7 @@ PromptArg = dict[str, Any]
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
-class Model:
+class Models:
     def __init__(self) -> None:
         self.mode = None
         self.lock = threading.Lock()
@@ -467,9 +467,13 @@ class Model:
 
             return
 
-        model_name = self.get_model()
+        models = self.get_models()
 
-        if self.model_is_gpt(model_name):
+        for model in models:
+            self.use_model(model)
+
+    def use_model(self, model: str) -> None:
+        if self.model_is_gpt(model):
             self.read_openai_key()
 
             if not self.openai_key:
@@ -477,7 +481,7 @@ class Model:
                 return
 
             os.environ["OPENAI_API_KEY"] = self.openai_key
-        elif self.model_is_gemini(model_name):
+        elif self.model_is_gemini(model):
             self.read_google_key()
 
             if not self.google_key:
@@ -485,7 +489,7 @@ class Model:
                 return
 
             os.environ["GOOGLE_API_KEY"] = self.google_key
-        elif self.model_is_claude(model_name):
+        elif self.model_is_claude(model):
             self.read_anthropic_key()
 
             if not self.anthropic_key:
@@ -493,7 +497,7 @@ class Model:
                 return
 
             os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
-        elif self.model_is_kimi(model_name):
+        elif self.model_is_kimi(model):
             self.read_moonshot_key()
 
             if not self.moonshot_key:
@@ -501,7 +505,7 @@ class Model:
                 return
 
             os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
-        elif self.model_is_custom(model_name):
+        elif self.model_is_custom(model):
             pass
 
         self.stop_stream(tab_id)
@@ -2232,4 +2236,4 @@ class Model:
             return ""
 
 
-model = Model()
+models = Models()

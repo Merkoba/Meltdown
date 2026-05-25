@@ -451,11 +451,11 @@ class Utils:
         return name
 
     def random_prompt(self) -> None:
-        from .model import model
+        from .models import models
 
         noun = self.random_noun()
         text = f"Tell me about: {noun}"
-        model.prompt(text)
+        models.prompt(text)
 
     def remove_multiple_lines(self, text: str) -> str:
         pattern = re.compile(r"\n{3,}")

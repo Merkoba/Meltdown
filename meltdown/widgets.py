@@ -25,7 +25,7 @@ from .tips import tips
 from .files import files
 from .logs import logs
 from .utils import utils
-from .model import model
+from .models import models
 from .autoscroll import autoscroll
 from .close import close
 from .scrollers import scrollers
@@ -521,7 +521,7 @@ class Widgets:
         from .display import display
 
         display.to_bottom()
-        model.stop_stream()
+        models.stop_stream()
 
     def copy(self, key: str, text: str | None = None) -> None:
         widget = self.get_widget(key)
@@ -636,7 +636,7 @@ class Widgets:
         if display.select_active_tab():
             return
 
-        if model.streaming:
+        if models.streaming:
             self.stop_stream()
             return
 

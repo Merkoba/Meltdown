@@ -14,7 +14,7 @@ from .config import config
 from .modelcontrol import modelcontrol
 from .inputcontrol import inputcontrol
 from .display import display
-from .model import model
+from .models import models
 from .commands import commands
 from .tooltips import ToolTip
 from .utils import utils
@@ -308,7 +308,7 @@ class Keyboard:
                 findmanager.find_next()
             elif modelcontrol.is_focused():
                 config.update("model")
-                model.load()
+                models.load()
             else:
                 inputcontrol.focus()
                 inputcontrol.submit()

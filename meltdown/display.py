@@ -1111,13 +1111,13 @@ class Display:
         self.book.highlight(tab_id)
 
     def stream_ended(self, tab_id: str) -> None:
-        from .model import model
+        from .models import models
 
         self.clear_tab_streaming(tab_id)
 
         if args.tab_highlight:
             self.book.remove_highlight(tab_id)
-            if not model.streaming:
+            if not models.streaming:
                 app.border_effect_off()
 
         self.format_text(
@@ -1598,7 +1598,7 @@ class Display:
         Dialog.show_message(msg)
 
     def react_like(self, tab_id: str | None = None) -> None:
-        from .model import model
+        from .models import models
 
         if not tab_id:
             tab_id = self.current_tab
@@ -1608,10 +1608,10 @@ class Display:
         if not output:
             return
 
-        model.prompt(args.like_prompt, tab_id)
+        models.prompt(args.like_prompt, tab_id)
 
     def react_dislike(self, tab_id: str | None = None) -> None:
-        from .model import model
+        from .models import models
 
         if not tab_id:
             tab_id = self.current_tab
@@ -1621,7 +1621,7 @@ class Display:
         if not output:
             return
 
-        model.prompt(args.dislike_prompt, tab_id)
+        models.prompt(args.dislike_prompt, tab_id)
 
     def scroll_item_up(self, tab_id: str | None = None) -> None:
         if not tab_id:

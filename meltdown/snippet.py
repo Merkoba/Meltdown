@@ -16,7 +16,7 @@ from .args import args
 from .app import app
 from .utils import utils
 from .gestures import Gestures
-from .model import model
+from .models import models
 from .inputcontrol import inputcontrol
 from .dialogs import Dialog
 from .variables import variables
@@ -290,7 +290,7 @@ class Snippet(tk.Frame):
     def explain(self) -> None:
         sample = self.get_sample()
         text = f"Explain this snippet: {sample}"
-        model.prompt(text, self.parent.tab_id)
+        models.prompt(text, self.parent.tab_id)
 
     def run_shell(self) -> None:
         if args.confirm_run_shell:

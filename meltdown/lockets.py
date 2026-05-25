@@ -6,7 +6,7 @@ from dataclasses import dataclass
 # Modules
 from .args import args
 from .utils import utils
-from .model import model
+from .models import models
 from .display import display
 from .run import run
 
@@ -61,7 +61,7 @@ Data:
 
 {result}"""
 
-        model.stream({"text": text, "internal": internal})
+        models.stream({"text": text, "internal": internal})
 
 
 lockets = Lockets()

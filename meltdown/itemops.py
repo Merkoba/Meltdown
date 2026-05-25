@@ -25,7 +25,7 @@ class ItemOps:
         history_mode: str = "normal",
         who: str = "both",
     ) -> None:
-        from .model import model
+        from .models import models
         from .display import display
         from .output import Output
 
@@ -67,7 +67,7 @@ class ItemOps:
                     "history_cutoff": history_cutoff,
                 }
 
-                model.stream(prompt, tabconvo.tab.tab_id)
+                models.stream(prompt, tabconvo.tab.tab_id)
         elif mode == "copy":
             text = ""
             thoughts = utils.get_thoughts(ai_text)

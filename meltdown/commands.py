@@ -260,10 +260,10 @@ class Commands:
         return utils.most_similar(cmd, list(self.aliases.keys()))
 
     def help(self) -> None:
-        from .model import model
+        from .models import models
 
         text = utils.replace_keywords(args.help_prompt)
-        model.prompt(text)
+        models.prompt(text)
 
     def show_help(
         self, tab_id: str | None = None, filter_text: str | None = None
@@ -423,7 +423,7 @@ class Commands:
         return items
 
     def meta(self, text: str) -> None:
-        from .model import model
+        from .models import models
         from .display import display
 
         items = self.filter_commands(text)
@@ -432,7 +432,7 @@ class Commands:
         internal = config.meta_internal
         tab_id = display.current_tab
         obj = {"text": text, "internal": internal, "tab_id": tab_id, "file": cmds_path}
-        model.stream(obj)
+        models.stream(obj)
 
 
 commands = Commands()

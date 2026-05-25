@@ -9,7 +9,7 @@ from .app import app
 from .config import config
 from .args import args
 from .display import display
-from .model import model
+from .models import models
 from .session import session
 from .logs import logs
 from .widgets import widgets
@@ -232,7 +232,7 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "stop", "Stop the current stream", lambda a=None: model.stop_stream()
+            "stop", "Stop the current stream", lambda a=None: models.stop_stream()
         )
 
         self.add_cmd(
@@ -860,25 +860,25 @@ class CommandSpec:
         self.add_cmd(
             "openaikey",
             "Set the OpenAI API key",
-            lambda a=None: model.set_openai_key(),
+            lambda a=None: models.set_openai_key(),
         )
 
         self.add_cmd(
             "googlekey",
             "Set the Google API key",
-            lambda a=None: model.set_google_key(),
+            lambda a=None: models.set_google_key(),
         )
 
         self.add_cmd(
             "anthropickey",
             "Set the Anthropic API key",
-            lambda a=None: model.set_anthropic_key(),
+            lambda a=None: models.set_anthropic_key(),
         )
 
         self.add_cmd(
             "moonshotkey",
             "Set the Moonshot API key",
-            lambda a=None: model.set_moonshot_key(),
+            lambda a=None: models.set_moonshot_key(),
         )
 
         self.add_cmd(
@@ -1209,7 +1209,7 @@ class CommandSpec:
         self.add_cmd(
             "modelname",
             "Show the model name",
-            lambda a=None: model.show_name(),
+            lambda a=None: models.show_name(),
         )
 
         self.add_cmd(
@@ -1380,7 +1380,7 @@ class CommandSpec:
         self.add_cmd(
             "image",
             "Generate an image through a prompt",
-            lambda a=None: model.generate_image(prompt=a),
+            lambda a=None: models.generate_image(prompt=a),
             type=str,
         )
 
