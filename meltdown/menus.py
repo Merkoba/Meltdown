@@ -499,7 +499,7 @@ class Menu:
 
         if hasattr(self, "click_bind_id") and self.click_bind_id:
             app.root.unbind("<ButtonPress-1>", self.click_bind_id)
-            self.click_bind_id = None
+            self.click_bind_id = ""
 
         if self.root:
             self.canvas.grab_release()

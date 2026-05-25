@@ -404,7 +404,7 @@ class Dialog:
         files: list[str] | None = None,
         commands: Commands | None = None,
         start_maximized: bool = False,
-    ) -> Dialog:
+    ) -> Dialog | None:
         from .filebox import FileBox
 
         if Dialog.open():
@@ -413,7 +413,7 @@ class Dialog:
                     if curr.filebox:
                         curr.filebox.focus_set()
 
-                    return
+                    return None
 
         dialog = Dialog(text, top_frame=True, id_=id_)
         filebox = FileBox(dialog.top_frame)
@@ -440,6 +440,8 @@ class Dialog:
         if start_maximized:
             filebox.max()
 
+        return dialog
+
     @staticmethod
     def show_modelbox(
         id_: str,
@@ -447,7 +449,7 @@ class Dialog:
         models: list[str] | None = None,
         commands: Commands | None = None,
         start_maximized: bool = False,
-    ) -> Dialog:
+    ) -> Dialog | None:
         from .modelbox import ModelBox
 
         if Dialog.open():
@@ -613,7 +615,7 @@ class Dialog:
 
         if self.click_bind_id:
             app.root.unbind("<ButtonPress-1>", self.click_bind_id)
-            self.click_bind_id = None
+            self.click_bind_id = ""
 
         self.root.grab_release()
         self.root.destroy()

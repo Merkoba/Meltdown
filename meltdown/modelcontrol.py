@@ -15,6 +15,9 @@ from .modelbox import ModelBox
 
 
 class ModelControl:
+    def __init__(self) -> None:
+        self.dialog: Dialog | None = None
+
     def get(self) -> list[str]:
         return config.models
 
@@ -23,7 +26,6 @@ class ModelControl:
         event: Any = None,
         only_items: bool = False,
         target: tk.Widget | None = None,
-        dialog: Dialog | None = None,
     ) -> None:
         from .widgets import widgets
 
@@ -157,7 +159,7 @@ class ModelControl:
         if box:
             box.add_model(model)  # type: ignore
 
-    def get_modelbox(self) -> ModelBox | None:
+    def get_modelbox(self) -> tk.Widget | None:
         if not self.dialog:
             return None
 

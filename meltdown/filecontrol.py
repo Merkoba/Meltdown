@@ -19,7 +19,7 @@ class FileControl:
     def __init__(self) -> None:
         self.history_index = -1
         self.files: list[str] = []
-        self.dialog: Dialog | None = (None,)
+        self.dialog: Dialog | None = None
 
     def pick_file(self, mode: str = "normal") -> None:
         from .widgets import widgets
@@ -43,7 +43,7 @@ class FileControl:
         box = self.get_filebox()
 
         if box:
-            box.add_file(file)
+            box.add_file(file)  # type: ignore
 
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
@@ -111,7 +111,7 @@ class FileControl:
             start_maximized=maxed,
         )
 
-        filebox = Dialog.current_filebox
+        filebox = self.get_filebox()
 
         if isinstance(filebox, FileBox):
 
@@ -203,10 +203,10 @@ class FileControl:
         box = self.get_filebox()
 
         if box:
-            box.clear()
-            box.add_file(file)
+            box.clear()  # type: ignore
+            box.add_file(file)  # type: ignore
 
-    def get_filebox(self) -> FileBox | None:
+    def get_filebox(self) -> tk.Widget | None:
         if not self.dialog:
             return None
 
