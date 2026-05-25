@@ -16,9 +16,10 @@ from .utils import utils
 from .dialogs import Dialog, Commands
 from .keyboard import keyboard
 from .spellcheck import spellcheck
+from .textinput import TextInput
 
 
-class TextBox(tk.Text):
+class TextBox(TextInput):
     def __init__(
         self,
         dialog: Dialog,
@@ -31,8 +32,6 @@ class TextBox(tk.Text):
         show_cancel: bool = True,
         ok_label: str = "Ok",
     ) -> None:
-        from .changes import Changes
-
         super().__init__(dialog.top_frame, undo=False)
         self.spellcheck = spellcheck
         self.configure(font=app.theme.font("textbox"))
@@ -82,8 +81,6 @@ class TextBox(tk.Text):
             if not args.wrap_textbox:
                 scrollbar_x.grid(row=1, column=0, sticky="ew")
 
-        self.changes = Changes(self)
-
     def set_binds(self) -> None:
         self.bind("<ButtonRelease-3>", lambda e: self.right_click(e))
         self.bind("<Tab>", lambda e: self.on_tab())
@@ -106,17 +103,6 @@ class TextBox(tk.Text):
             self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
 
-    def get_selected_text(self, widget: tk.Text | None = None) -> str:
-        if not widget:
-            widget = self
-
-        try:
-            start = widget.index(tk.SEL_FIRST)
-            end = widget.index(tk.SEL_LAST)
-            return widget.get(start, end)
-        except tk.TclError:
-            return ""
-
     def on_tab(self) -> str:
         from .autocomplete import autocomplete
 
@@ -135,17 +121,6 @@ class TextBox(tk.Text):
             return
 
         self.on_right_click(event, self)
-
-    def replace_word(self, start: str, end: str, new_word: str) -> None:
-        yview = self.yview()
-        self.delete(start, end)
-        self.insert(start, new_word)
-
-        if self.spellcheck:
-            spellcheck.check(self)
-
-        self.changes.on_change()
-        self.yview_moveto(yview[0])
 
     def get_ans(self) -> dict[str, Any]:
         return {"text": self.get_text(), "maxed": self.maxed}
@@ -173,13 +148,6 @@ class TextBox(tk.Text):
         if keyboard.ctrl:
             self.ok()
 
-    def get_text(self) -> str:
-        text = self.get("1.0", tk.END).strip()
-        return utils.remove_multiple_lines(text).strip()
-
-    def change_value(self) -> str:
-        return self.get_text()
-
     def max(self) -> None:
         if self.maxed:
             value = self.get_text()
@@ -200,13 +168,6 @@ class TextBox(tk.Text):
         else:
             self.maximize()
             self.maxed = True
-
-    def select_all(self) -> str:
-        self.tag_add("sel", "1.0", tk.END)
-        return "break"
-
-    def deselect_all(self) -> None:
-        self.tag_remove("sel", "1.0", tk.END)
 
     def maximize(self) -> None:
         self.dialog.root.place(
@@ -289,10 +250,6 @@ class TextBox(tk.Text):
 
         return ""
 
-    def focus_end(self) -> None:
-        self.focus_set()
-        self.move_to_end()
-
     def focus_start(self) -> None:
         self.focus_set()
         self.move_to_start()
@@ -317,9 +274,6 @@ class TextBox(tk.Text):
         utils.copy(text)
         self.focus_end()
 
-    def paste(self) -> None:
-        utils.text_paste(self)
-
     def clear(self) -> None:
         self.set_text("")
         self.focus_end()
@@ -328,9 +282,6 @@ class TextBox(tk.Text):
         self.insert_text(event.data)
         self.focus_set()
         return "break"
-
-    def to_bottom(self) -> None:
-        self.yview_moveto(1.0)
 
     def space_item(self, item: str) -> None:
         current_text = self.get_text()

@@ -24,12 +24,11 @@ from .variables import variables
 from .filecontrol import filecontrol
 from .framedata import FrameData
 from .spellcheck import spellcheck
+from .textinput import TextInput
 
 
-class InputBox(tk.Text):
+class InputBox(TextInput):
     def __init__(self, master: Any, **kwargs: Any) -> None:
-        from .changes import Changes
-
         super().__init__(master, undo=False, wrap=tk.WORD, height=2, **kwargs)
 
         self.key = ""
@@ -49,7 +48,6 @@ class InputBox(tk.Text):
         self.configure(borderwidth=app.theme.entry_border_width, highlightthickness=0)
         self.configure(highlightbackground=app.theme.entry_background)
         self.configure(highlightcolor=app.theme.entry_background)
-        self.changes = Changes(self)
 
         self.bind("<KeyRelease>", lambda e: self.on_key_release(e))
         self.bind("<Button-1>", lambda e: self.on_click_custom(e))
@@ -118,20 +116,6 @@ class InputBox(tk.Text):
             if not self.placeholder_active:
                 self.changes.on_change()
 
-    def get_selected_text(self) -> str:
-        try:
-            start = self.index(tk.SEL_FIRST)
-            end = self.index(tk.SEL_LAST)
-            return self.get(start, end)
-        except tk.TclError:
-            return ""
-
-    def deselect_all(self) -> None:
-        self.tag_remove("sel", "1.0", tk.END)
-
-    def to_bottom(self) -> None:
-        self.yview_moveto(1.0)
-
     def on_button_release(self, event: Any) -> None:
         selected = self.get_selected_text()
 
@@ -175,18 +159,6 @@ class InputBox(tk.Text):
         self.mark_set(tk.INSERT, curr)
         return "break"
 
-    def select_all(self) -> str:
-        self.tag_add("sel", "1.0", tk.END)
-        return "break"
-
-    def replace_word(self, start: str, end: str, new_word: str) -> None:
-        yview = self.yview()
-        self.delete(start, end)
-        self.insert(start, new_word)
-        spellcheck.check(self)
-        self.changes.on_change()
-        self.yview_moveto(yview[0])
-
     def smart_space(self) -> None:
         if self.placeholder_active:
             return
@@ -210,12 +182,6 @@ class InputBox(tk.Text):
 
         return super().get(*args, **kwargs)
 
-    def get_text(self) -> str:
-        return self.get()
-
-    def change_value(self) -> str:
-        return self.get()
-
     def set_text(self, text: str, *args: Any, **kwargs: Any) -> None:
         check_placeholder = kwargs.get("check_placeholder", True)
         on_change = kwargs.get("on_change", True)
@@ -236,11 +202,6 @@ class InputBox(tk.Text):
 
         if focus:
             self.focus_set()
-
-    def focus_end(self) -> None:
-        self.focus_set()
-        self.mark_set(tk.INSERT, tk.END)
-        self.see(tk.END)
 
     def insert_text(
         self,
@@ -360,9 +321,6 @@ class InputBox(tk.Text):
     def on_drop(self, event: Any) -> str:
         self.set_text(event.data)
         return "break"
-
-    def paste(self) -> None:
-        utils.text_paste(self)
 
 
 class InputControl:
