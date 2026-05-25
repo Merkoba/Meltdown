@@ -428,6 +428,11 @@ class Models:
         prompt: PromptArg,
         tab_id: str,
     ) -> tuple[list[dict[str, str]], Item] | None:
+        model = prompt.get("model", None)
+
+        if not model:
+            return
+
         prompt_text = prompt.get("text", "").strip()
         prompt_files = prompt.get("files", [])
         prompt_user = prompt.get("user", "").strip()
@@ -467,7 +472,7 @@ class Models:
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
         log_dict["files"] = original_files
-        log_dict["model"] = utils.last_slash(self.get_model())
+        log_dict["model"] = utils.last_slash(model)
         log_dict["seed"] = config.seed
         log_dict["history"] = config.history
         log_dict["max_tokens"] = config.max_tokens
@@ -661,6 +666,11 @@ class Models:
         if not prepared:
             return
 
+        model = prompt["model"]
+
+        if not model:
+            return
+
         tabconvo = display.get_tab_convo(tab_id)
 
         if not tabconvo:
@@ -678,7 +688,7 @@ class Models:
         now = utils.now()
         messages, convo_item = prepared
         self.stream_loading_tabs.add(tab_id)
-        gen_config = self.get_gen_config(messages)
+        gen_config = self.get_gen_config(messages, model)
         output: ModelResponse | CustomStreamWrapper | Any | None = None
 
         try:
@@ -686,7 +696,7 @@ class Models:
         except AuthenticationError as e:
             utils.error(e)
 
-            if self.model_is_custom(self.get_model()):
+            if self.model_is_custom(model):
                 api_base = gen_config.get("api_base", "")
 
                 app.root.after(
@@ -720,9 +730,9 @@ class Models:
 
         try:
             if config.stream == "yes":
-                ans, start_gen = self.process_stream(output, tab_id, stop_event)
+                ans, start_gen = self.process_stream(output, tab_id, stop_event, model=model)
             else:
-                ans, start_gen = self.process_instant(output, tab_id, stop_event)
+                ans, start_gen = self.process_instant(output, tab_id, stop_event, model=model)
         except BaseException as e:
             utils.error(e)
             return
@@ -742,7 +752,7 @@ class Models:
                 if stream_duration > 0.2:
                     tps_duration = stream_duration
 
-            tokens_per_second = self.calculate_tokens_per_second(res, tps_duration)
+            tokens_per_second = self.calculate_tokens_per_second(res, tps_duration, model)
 
             if tokens_per_second is not None:
                 try:
@@ -764,6 +774,7 @@ class Models:
         output: ModelResponse | CustomStreamWrapper,
         tab_id: str,
         stop_event: threading.Event,
+        model: str,
     ) -> tuple[str, float]:
         from litellm.exceptions import (
             InternalServerError,
@@ -951,7 +962,7 @@ class Models:
                     display.remove_last_ai(tab_id)
                     display.prompt("ai", text=desc, tab_id=tab_id)
 
-                tool_response = self.handle_tool_calls(tool_calls_buffer, tab_id)
+                tool_response = self.handle_tool_calls(tool_calls_buffer, tab_id, model)
 
                 if tool_response:
                     if not first_content:
@@ -1024,6 +1035,7 @@ class Models:
         output: ModelResponse | Any | CustomStreamWrapper,
         tab_id: str,
         stop_event: threading.Event,
+        model: str,
     ) -> tuple[str, float]:
         from litellm import completion
 
@@ -1159,7 +1171,7 @@ class Models:
                             }
                         )
 
-                        gen_config = self.get_gen_config(messages)
+                        gen_config = self.get_gen_config(messages, model)
 
                         if "tools" in gen_config:
                             del gen_config["tools"]
@@ -1445,11 +1457,11 @@ class Models:
 
         return text
 
-    def calculate_tokens_per_second(self, text: str, duration: float) -> float | None:
+    def calculate_tokens_per_second(self, text: str, duration: float, model: str) -> float | None:
         if (not text) or (duration <= 0):
             return None
 
-        tokens = self.count_tokens(text)
+        tokens = self.count_tokens(text, model)
 
         if not tokens:
             return None
@@ -1459,19 +1471,14 @@ class Models:
         except BaseException:
             return None
 
-    def count_tokens(self, text: str) -> int | None:
+    def count_tokens(self, text: str, model: str) -> int | None:
         import tiktoken
 
         if not text:
             return None
 
         try:
-            model_name = self.get_model()
-
-            if not model_name:
-                model_name = "gpt-4o"
-
-            encoder = tiktoken.encoding_for_model(model_name)
+            encoder = tiktoken.encoding_for_model(model)
             return len(encoder.encode(text))
         except BaseException:
             pass
@@ -1795,7 +1802,7 @@ class Models:
 
         return self.format_tool_descriptions(descriptions)
 
-    def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, tab_id: str) -> str:
+    def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, tab_id: str, model: str) -> str:
         from litellm import completion
 
         try:
@@ -1916,7 +1923,7 @@ class Models:
                 }
             )
 
-            gen_config = self.get_gen_config(messages)
+            gen_config = self.get_gen_config(messages, model)
             gen_config["stream"] = False
 
             if "tools" in gen_config:
@@ -1949,7 +1956,7 @@ class Models:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
 
-    def get_gen_config(self, messages: list[dict[str, Any]]) -> dict[str, Any]:
+    def get_gen_config(self, messages: list[dict[str, Any]], model: str) -> dict[str, Any]:
         gen_config = {
             "messages": messages,
             "stream": config.stream == "yes",
@@ -1958,8 +1965,6 @@ class Models:
             "seed": config.seed,
             "stop": self.get_stop_list(),
         }
-
-        model = self.get_model()
 
         if self.model_is_gpt(model):
             del gen_config["stop"]
