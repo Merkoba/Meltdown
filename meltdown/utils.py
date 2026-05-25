@@ -569,6 +569,7 @@ class Utils:
         label: bool = True,
         short: bool = False,
         alt_cmd: Callable[..., Any] | None = None,
+        ignore: list[str] | None = None,
     ) -> None:
         from .args import args
         from .config import config
@@ -603,6 +604,9 @@ class Utils:
             )
 
         for item in items:
+            if item in ignore:
+                continue
+
             add_item(item)
 
     def no_break(self, text: str) -> str:

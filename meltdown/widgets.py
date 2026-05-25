@@ -397,6 +397,7 @@ class Widgets:
         alt_cmd: Callable[..., Any] | None = None,
         target: tk.Widget | None = None,
         mode: str = "normal",
+        ignore: list[str] | None = None
     ) -> None:
         menu = getattr(self, f"{key_list}_menu")
 
@@ -434,6 +435,7 @@ class Widgets:
                 label=not only_items,
                 short=short,
                 alt_cmd=alt_cmd,
+                ignore=ignore,
             )
 
         if event:

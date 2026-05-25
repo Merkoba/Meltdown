@@ -35,6 +35,7 @@ class Command:
                 "msgbox": Dialog.get_msgbox(),
                 "textbox": Dialog.get_textbox(),
                 "filebox": Dialog.get_filebox(),
+                "modelbox": Dialog.get_modelbox(),
             }
 
             if not self.no_hide:

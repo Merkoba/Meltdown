@@ -32,15 +32,16 @@ class ModelControl:
         widgets.show_menu_items(
             "models",
             "models",
-            lambda m: self.set(m),
+            lambda m: self.add_model(m),
             event,
             alt_cmd=lambda m: self.forget(m, event),
             target=target,
             mode=mode,
+            ignore=self.get(),
         )
 
     def set(self, m: str) -> None:
-        config.set("model", m)
+        config.set("models", m)
 
     def forget(self, m: str, event: Any) -> None:
         files.remove_model(m)
@@ -110,8 +111,12 @@ class ModelControl:
 
             Dialog.show_input("Add Model", on_ok)
 
+        def recent_model_cmd(ans: Any = None) -> None:
+            self.show_context(ans["event"], mode="items", target=ans["modelbox"])
+
         cmds = Commands()
         cmds.add("Add", add_model_cmd, no_hide=True)
+        cmds.add("Recent", recent_model_cmd, no_hide=True)
         model_list = self.get()
 
         d = Dialog.show_modelbox(
