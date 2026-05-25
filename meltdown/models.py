@@ -353,7 +353,18 @@ class Models:
 
             return
 
-        models = self.get_models()
+        model = prompt["model"]
+        all_models = self.get_models()
+
+        if not all_models:
+            return
+
+        if model == "all":
+            models = all_models
+        elif model:
+            models = [model]
+        else:
+            models = [all_models[0]]
 
         if not models:
             return
