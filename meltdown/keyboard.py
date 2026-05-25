@@ -69,7 +69,7 @@ class Keyboard:
         if Menu.current_menu:
             return True
 
-        if Dialog.current_dialog:
+        if Dialog.current():
             return True
 
         return (utils.now() - self.block_date) < 0.15

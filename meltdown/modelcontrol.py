@@ -23,6 +23,7 @@ class ModelControl:
         event: Any = None,
         only_items: bool = False,
         target: tk.Widget | None = None,
+        dialog: Dialog | None = None,
     ) -> None:
         from .widgets import widgets
 
@@ -111,7 +112,7 @@ class ModelControl:
         cmds.add("Add", add_model_cmd, no_hide=True)
         model_list = self.get()
 
-        Dialog.show_modelbox(
+        self.dialog = Dialog.show_modelbox(
             "models",
             "Active Models",
             models=model_list,
@@ -119,7 +120,7 @@ class ModelControl:
             start_maximized=maxed,
         )
 
-        modelbox = Dialog.current_modelbox
+        modelbox = self.get_modelbox()
 
         if isinstance(modelbox, ModelBox):
 
@@ -151,10 +152,11 @@ class ModelControl:
                     bind_rc(child)
 
     def add_model(self, model: str) -> None:
-        mb = Dialog.current_modelbox
+        if not self.dialog:
+            return
 
-        if mb:
-            mb.add_model(model)  # type: ignore
+        mb = self.dialog.modelbox
+        mb.add_model(model)  # type: ignore
 
 
 modelcontrol = ModelControl()

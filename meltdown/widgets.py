@@ -614,7 +614,7 @@ class Widgets:
     def esckey(self) -> None:
         from .display import display
 
-        if Dialog.current_dialog or Menu.current_menu:
+        if Dialog.current() or Menu.current_menu:
             return
 
         if self.find_focused():

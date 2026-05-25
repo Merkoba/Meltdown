@@ -481,6 +481,8 @@ class Dialog:
         if start_maximized:
             modelbox.max()
 
+        return dialog
+
     @staticmethod
     def hide_all() -> None:
         while Dialog.dialog_stack:
@@ -601,21 +603,21 @@ class Dialog:
             return
 
         ToolTip.block()
-        
+
         if self.click_bind_id:
             app.root.unbind("<ButtonPress-1>", self.click_bind_id)
             self.click_bind_id = None
 
         self.root.grab_release()
         self.root.destroy()
-        
+
         if self in Dialog.dialog_stack:
             Dialog.dialog_stack.remove(self)
-            
+
         if Dialog.dialog_stack:
             top = Dialog.dialog_stack[-1]
             top.root.grab_set()
-            
+
             if top.textbox:
                 top.textbox.focus_set()
             elif top.filebox:

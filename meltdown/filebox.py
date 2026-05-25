@@ -299,7 +299,8 @@ class FileBox(tk.Frame):
     def max(self) -> None:
         from .dialogs import Dialog
 
-        dialog = Dialog.current_dialog
+        dialog = Dialog.current()
+
         if not dialog:
             return
 
