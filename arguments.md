@@ -3215,3 +3215,13 @@ Type: int
 Don't clear the intro on the first prompt
 
 Action: store_false
+
+---
+
+### max-output-width
+
+Limit the width of the output
+
+Default: 0
+
+Type: int
