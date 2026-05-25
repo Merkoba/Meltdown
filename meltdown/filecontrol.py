@@ -173,6 +173,8 @@ class FileControl:
 
         if box:
             box.clear()  # type: ignore
+        else:
+            self.set([])
 
     def set_filebox(self, file: str) -> None:
         box = self.get_filebox()
@@ -182,10 +184,12 @@ class FileControl:
             box.add_file(file)  # type: ignore
 
     def get_filebox(self) -> tk.Widget | None:
-        if not self.dialog:
-            return None
+        dialog = Dialog.get_by_id("files")
 
-        return self.dialog.filebox
+        if dialog and dialog.filebox:
+            return dialog.filebox
+
+        return None
 
     def show_context(
         self,

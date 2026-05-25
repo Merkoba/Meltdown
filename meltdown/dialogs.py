@@ -67,6 +67,14 @@ class Dialog:
     def current(cls) -> Dialog | None:
         return cls.dialog_stack[-1] if cls.dialog_stack else None
 
+    @classmethod
+    def get_by_id(cls, id_: str) -> Dialog | None:
+        for curr in cls.dialog_stack:
+            if curr.id == id_:
+                return curr
+
+        return None
+
     @staticmethod
     def open() -> bool:
         return bool(Dialog.dialog_stack)

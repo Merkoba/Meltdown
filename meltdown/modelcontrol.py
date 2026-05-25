@@ -151,16 +151,20 @@ class ModelControl:
             box.add_model(model)  # type: ignore
 
     def get_modelbox(self) -> tk.Widget | None:
-        if not self.dialog:
-            return None
+        dialog = Dialog.get_by_id("models")
 
-        return self.dialog.modelbox
+        if dialog and dialog.modelbox:
+            return dialog.modelbox
+
+        return None
 
     def clear(self) -> None:
         box = self.get_modelbox()
 
         if box:
             box.clear()  # type: ignore
+        else:
+            self.set([])
 
 
 modelcontrol = ModelControl()
