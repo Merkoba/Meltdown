@@ -342,3 +342,7 @@ class FileBox(tk.Frame):
         from .filecontrol import filecontrol
 
         filecontrol.set(self.get_files())
+
+    def paste(self) -> None:
+        text = utils.get_paste()
+        self.add_file(text)

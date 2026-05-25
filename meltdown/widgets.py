@@ -18,6 +18,8 @@ from .entrybox import EntryBox
 from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol, InputBox
 from .modelcontrol import modelcontrol
+from .filebox import FileBox
+from .modelbox import ModelBox
 from .display import display
 from .commands import commands
 from .framedata import FrameData
@@ -31,6 +33,7 @@ from .scrollers import scrollers
 from .widgetutils import widgetutils
 
 
+ListBox = (FileBox, ModelBox)
 Gettable = (EntryBox, ttk.Combobox, InputBox)
 TextWidget = (EntryBox, tk.Text)
 
@@ -170,6 +173,12 @@ class Widgets:
         self.inputs_menu = Menu()
 
     def get_widget(self, key: str) -> tk.Widget | None:
+        if key == "files":
+            return filecontrol.get_filebox()
+
+        if key == "models":
+            return modelcontrol.get_modelbox()
+
         if hasattr(self, key):
             widget = getattr(self, key)
 
@@ -313,6 +322,7 @@ class Widgets:
             return
 
         defvalue = config.get_default(key)
+        is_box = isinstance(widget, ListBox)
 
         if isinstance(widget, Gettable):
             value = widget.get()
@@ -333,6 +343,10 @@ class Widgets:
 
             if value and (key in config.clearables):
                 menu.add(text="Clear", command=lambda e: self.clear(key))
+        elif is_box:
+            menu.add(text="Paste", command=lambda e: self.paste(key))
+            menu.add(text="Clear", command=lambda e: self.clear(key))
+            return
 
         conf_value = config.get(key)
 
@@ -537,7 +551,11 @@ class Widgets:
     def paste(self, key: str) -> None:
         widget = self.get_widget(key)
 
-        if (not widget) or (not isinstance(widget, (EntryBox, InputBox))):
+        if (not widget) or (not isinstance(widget, (EntryBox, InputBox, ListBox))):
+            return
+
+        if key in ["models", "files"]:
+            widget.paste()
             return
 
         utils.paste(widget)
@@ -547,7 +565,11 @@ class Widgets:
     def clear(self, key: str) -> None:
         widget = self.get_widget(key)
 
-        if (not widget) or (not isinstance(widget, (EntryBox, InputBox))):
+        if (not widget) or (not isinstance(widget, (EntryBox, InputBox, ListBox))):
+            return
+
+        if key in ["models", "files"]:
+            widget.clear()
             return
 
         widget.clear()

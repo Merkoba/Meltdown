@@ -89,7 +89,7 @@ class ModelControl:
                 elif item not in modelbox.get_models():
                     modelbox.add_model(item)
 
-            self.show_context(event, mode="items", cmd=cmd)
+            self.show_context(event, mode="full", cmd=cmd)
 
         def add_model_cmd(ans: Any = None) -> None:
             def on_ok(name: Any) -> None:
@@ -158,6 +158,12 @@ class ModelControl:
             return None
 
         return self.dialog.modelbox
+
+    def clear(self) -> None:
+        box = self.get_modelbox()
+
+        if box:
+            box.clear()  # type: ignore
 
 
 modelcontrol = ModelControl()

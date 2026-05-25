@@ -7,6 +7,7 @@ from tkinter import ttk
 
 # Modules
 from .app import app
+from .utils import utils
 from .config import config
 from .tooltips import ToolTip
 from .menus import Menu
@@ -266,3 +267,7 @@ class ModelBox(tk.Frame):
 
     def save_models(self) -> None:
         config.set("models", self.get_models())
+
+    def paste(self) -> None:
+        text = utils.get_paste()
+        self.add_model(text)

@@ -203,6 +203,9 @@ class Config:
 
         return None
 
+    def exists(self, key: str) -> bool:
+        return hasattr(self, key)
+
     def print_config(self) -> None:
         from .display import display
 

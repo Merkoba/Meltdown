@@ -204,7 +204,10 @@ class FileControl:
             self.pick_file()
 
     def clear(self) -> None:
-        self.set([])
+        box = self.get_filebox()
+
+        if box:
+            box.clear()  # type: ignore
 
     def set_filebox(self, file: str) -> None:
         box = self.get_filebox()
