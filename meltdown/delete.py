@@ -65,11 +65,17 @@ class Delete:
             elif mode == "others":
                 tabconvo.convo.items = [tabconvo.convo.items[index]]
 
+            output = tabconvo.tab.get_output()
+            yview = output.yview()
+
             session.save()
             display.reset_tab(tabconvo.tab)
 
             if tabconvo.convo.items:
                 tabconvo.convo.print()
+
+            output.update_idletasks()
+            output.yview_moveto(yview[0])
 
         if not args.confirm_delete:
             force = True
