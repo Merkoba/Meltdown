@@ -132,6 +132,8 @@ class Theme:
         self.msgbox_width = 38
         self.msgbox_height = 10
         self.spellcheck_error = "red"
+        self.box_width = 400
+        self.box_height = 300
 
     def get_monospace_family(self) -> str:
         if sys.platform == "darwin":

@@ -621,10 +621,7 @@ class Keyboard:
         focused = app.focused()
 
         if args.arrow_mode == "history":
-            if focused == modelcontrol.model:
-                modelcontrol.history_up()
-            else:
-                inputcontrol.last_history()
+            inputcontrol.last_history()
         elif args.arrow_mode == "scroll":
             commands.run("scrollup")
 
@@ -637,10 +634,7 @@ class Keyboard:
     def down_arrow(self) -> None:
         focused = app.focused()
 
-        if args.arrow_mode == "history":
-            if focused == modelcontrol.model:
-                modelcontrol.history_down()
-        elif args.arrow_mode == "scroll":
+        if args.arrow_mode == "scroll":
             commands.run("scrolldown")
 
     def shift_down_arrow(self) -> None:

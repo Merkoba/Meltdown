@@ -104,7 +104,7 @@ class Widgets:
         self.model_menu_button = widgetutils.make_button(
             frame_data_model,
             "Models",
-            lambda e: modelcontrol.edit_models(e),
+            lambda e: modelcontrol.edit_models(),
         )
 
         ToolTip(self.model_menu_button, tips["model_menu"])

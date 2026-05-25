@@ -420,6 +420,9 @@ class Dialog:
 
         dialog = Dialog(text, top_frame=True, id_=id_)
         filebox = FileBox(dialog.top_frame)
+        filebox.dialog_id = id_  # type: ignore
+        filebox.dialog_text = text  # type: ignore
+        filebox.dialog_commands = commands  # type: ignore
         filebox.pack(padx=3, pady=3, expand=True, fill=tk.BOTH)
 
         if files:
@@ -433,6 +436,7 @@ class Dialog:
 
         dialog.build_commands(dialog, commands)
         dialog.make_button("Max", lambda: do_max())
+        dialog.make_button("Ok", lambda: dialog.hide())
         dialog.show()
         dialog.highlight_no_button()
 
@@ -463,6 +467,9 @@ class Dialog:
 
         dialog = Dialog(text, top_frame=True, id_=id_)
         modelbox = ModelBox(dialog.top_frame)
+        modelbox.dialog_id = id_  # type: ignore
+        modelbox.dialog_text = text  # type: ignore
+        modelbox.dialog_commands = commands  # type: ignore
         modelbox.pack(padx=3, pady=3, expand=True, fill=tk.BOTH)
 
         if models:
@@ -476,6 +483,7 @@ class Dialog:
 
         dialog.build_commands(dialog, commands)
         dialog.make_button("Max", lambda: do_max())
+        dialog.make_button("Ok", lambda: dialog.hide())
         dialog.show()
         dialog.highlight_no_button()
 

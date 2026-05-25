@@ -23,6 +23,8 @@ class ModelBox(tk.Frame):
             borderwidth=0,
             highlightthickness=0,
             background=app.theme.dialog_background,
+            width=app.theme.box_width,
+            height=app.theme.box_height,
         )
 
         self.scrollbar = ttk.Scrollbar(
@@ -214,19 +216,44 @@ class ModelBox(tk.Frame):
     def max(self) -> None:
         from .dialogs import Dialog
 
+        dialog = Dialog.current_dialog
+        if not dialog:
+            return
+
         if self.is_maximized:
             self.is_maximized = False
-            self.canvas.configure(width=self.orig_width, height=self.orig_height)
+            models = self.get_models()
+            dialog_id = getattr(self, "dialog_id", "")
+            dialog_text = getattr(self, "dialog_text", "")
+            dialog_commands = getattr(self, "dialog_commands", None)
+
+            dialog.hide()
+
+            Dialog.show_modelbox(
+                dialog_id,
+                dialog_text,
+                models=models,
+                commands=dialog_commands,
+                start_maximized=False,
+            )
         else:
             self.is_maximized = True
-            width = app.main_frame.winfo_width() - 100
-            height = app.main_frame.winfo_height() - 250
 
-            if width > 0 and height > 0:
-                self.canvas.configure(width=width, height=height)
+            dialog.root.place(
+                x=0,
+                y=0,
+                width=app.main_frame.winfo_width(),
+                height=app.main_frame.winfo_height(),
+            )
 
-        if Dialog.current_dialog:
-            Dialog.current_dialog.show()
+            dialog.root.grid_columnconfigure(0, weight=1)
+            dialog.root.grid_rowconfigure(0, weight=1)
+            dialog.main.grid_columnconfigure(0, weight=1)
+            dialog.main.grid_rowconfigure(0, weight=1)
+            dialog.container.grid_columnconfigure(0, weight=1)
+            dialog.container.grid_rowconfigure(1, weight=1)
+            dialog.top_frame.grid_columnconfigure(0, weight=1)
+            dialog.top_frame.grid_rowconfigure(0, weight=1)
 
     def save_models(self) -> None:
         from .modelcontrol import modelcontrol
