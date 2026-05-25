@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any
 import tkinter as tk
 from pathlib import Path
+from collections.abc import Callable
 
 # Modules
 from .app import app
@@ -12,7 +13,6 @@ from .utils import utils
 from .files import files
 from .dialogs import Dialog, Commands
 from .filebox import FileBox
-from .menus import Menu
 
 
 class FileControl:
@@ -48,7 +48,6 @@ class FileControl:
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
-        from .display import display
 
         def on_right_click(event: Any, filebox: FileBox) -> None:
             target_item: tk.Widget | None = filebox.get_item_frame(event.widget)
@@ -199,10 +198,10 @@ class FileControl:
         from .widgets import widgets
 
         if not cmd:
-            cmd = lambda m: self.add_model(m)
+            cmd = lambda f: self.add_file(f)
 
         if not alt_cmd:
-            alt_cmd = lambda m: self.forget(m, event)
+            alt_cmd = lambda f: self.forget(f, event)
 
         widgets.show_menu_items(
             "files",

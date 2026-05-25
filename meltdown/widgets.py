@@ -555,12 +555,12 @@ class Widgets:
             return
 
         if key in ["models", "files"]:
-            widget.paste()
+            widget.paste()  # type: ignore
             return
 
         utils.paste(widget)
         config.update(key)
-        widget.focus_end()
+        widget.focus_end()  # type: ignore
 
     def clear(self, key: str) -> None:
         widget = self.get_widget(key)
