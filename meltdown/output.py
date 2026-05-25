@@ -765,7 +765,7 @@ class Output(tk.Text):
             pass
 
         self.configure(padx=0)
-        self.master.configure(background=self.cget("background"))
+        self.master.configure(background=self.cget("background"))  # type: ignore
         max_width = getattr(args, "max_output_width", 0)
         current_pad = self.grid_info().get("padx", 0)
 
