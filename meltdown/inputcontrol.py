@@ -361,6 +361,8 @@ class InputBox(tk.Text):
         self.set_text(event.data)
         return "break"
 
+    def paste(self) -> None:
+        utils.text_paste(self)
 
 class InputControl:
     def __init__(self) -> None:

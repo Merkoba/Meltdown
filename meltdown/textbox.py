@@ -318,23 +318,7 @@ class TextBox(tk.Text):
         self.focus_end()
 
     def paste(self) -> None:
-        try:
-            text = utils.get_paste()
-
-            if not text:
-                return
-
-            if self.get_selected_text():
-                start = self.index(tk.SEL_FIRST)
-                end = self.index(tk.SEL_LAST)
-                self.delete(start, end)
-                self.insert(tk.INSERT, text)
-            else:
-                self.set_text(text)
-
-            self.focus_end()
-        except tk.TclError:
-            pass
+        utils.text_paste(self)
 
     def clear(self) -> None:
         self.set_text("")

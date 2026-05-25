@@ -225,20 +225,21 @@ class Utils:
 
         system = app.get_system()
         timeout = self.clipboard_timeout
+        text = ""
 
         if system == "darwin":
-            return app.exec("pbpaste", timeout=timeout)[0]
+            text = app.exec("pbpaste", timeout=timeout)[0]
 
         if system == "windows":
-            return app.exec("powershell.exe Get-Clipboard", timeout=timeout)[0]
+            text = app.exec("powershell.exe Get-Clipboard", timeout=timeout)[0]
 
         if self.get_linux_display() == "wayland" and shutil.which("wl-paste"):
-            return app.exec("wl-paste", timeout=timeout)[0]
+            text = app.exec("wl-paste", timeout=timeout)[0]
 
         if shutil.which("xclip"):
-            return app.exec("xclip -o -sel clip", timeout=timeout)[0]
+            text = app.exec("xclip -o -sel clip", timeout=timeout)[0]
 
-        return ""
+        return text.strip()
 
     def padnum(self, num: int) -> str:
         return str(num).zfill(3)
@@ -773,6 +774,25 @@ class Utils:
 
     def get_tab_id(self, text: str) -> str:
         return text.split(":", 1)[1].strip()
+
+    def text_paste(self, widget: tk.Text) -> None:
+        try:
+            text = utils.get_paste()
+
+            if not text:
+                return
+
+            if widget.get_selected_text():
+                start = widget.index(tk.SEL_FIRST)
+                end = widget.index(tk.SEL_LAST)
+                widget.delete(start, end)
+                widget.insert(tk.INSERT, text)
+            else:
+                widget.insert_text(text)
+
+            widget.focus_end()
+        except tk.TclError:
+            pass
 
 
 utils = Utils()

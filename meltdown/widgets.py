@@ -546,7 +546,9 @@ class Widgets:
 
         utils.copy(text)
         widget.focus_set()
-        config.update(key)
+
+        if config.exists(key):
+            config.update(key)
 
     def paste(self, key: str) -> None:
         widget = self.get_widget(key)
@@ -554,13 +556,15 @@ class Widgets:
         if (not widget) or (not isinstance(widget, (EntryBox, InputBox, ListBox))):
             return
 
-        if key in ["models", "files"]:
+        if isinstance(widget, (InputBox, ListBox)):
             widget.paste()  # type: ignore
             return
 
         utils.paste(widget)
-        config.update(key)
         widget.focus_end()  # type: ignore
+
+        if config.exists(key):
+            config.update(key)
 
     def clear(self, key: str) -> None:
         widget = self.get_widget(key)
@@ -568,13 +572,15 @@ class Widgets:
         if (not widget) or (not isinstance(widget, (EntryBox, InputBox, ListBox))):
             return
 
-        if key in ["models", "files"]:
+        if isinstance(widget, (InputBox, ListBox)):
             widget.clear()
             return
 
         widget.clear()
         widget.focus_set()
-        config.update(key)
+
+        if config.exists(key):
+            config.update(key)
 
     def change_number(self, key: str, mode: str) -> None:
         widget = self.get_widget(key)
