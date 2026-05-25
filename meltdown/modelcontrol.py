@@ -114,13 +114,16 @@ class ModelControl:
         cmds.add("Add", add_model_cmd, no_hide=True)
         model_list = self.get()
 
-        self.dialog = Dialog.show_modelbox(
+        d = Dialog.show_modelbox(
             "models",
             "Active Models",
             models=model_list,
             commands=cmds,
             start_maximized=maxed,
         )
+
+        if d:
+            self.dialog = d
 
         modelbox = self.get_modelbox()
 

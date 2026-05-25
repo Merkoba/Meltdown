@@ -103,13 +103,16 @@ class FileControl:
         cmds.add("Tab", self.pick_tab, no_hide=True)
         file_list = self.get()
 
-        self.dialog = Dialog.show_filebox(
+        d = Dialog.show_filebox(
             "files",
             "Files or Tabs for Context",
             files=file_list,
             commands=cmds,
             start_maximized=maxed,
         )
+
+        if d:
+            self.dialog = d
 
         filebox = self.get_filebox()
 
