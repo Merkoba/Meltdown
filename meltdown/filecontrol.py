@@ -36,7 +36,8 @@ class FileControl:
             else:
                 self.set_listbox(file)
 
-    def add_file(self, file: str) -> None:
+    def add_file(self, file: str | Path) -> None:
+        file = str(file)
         lb = self.get_listbox()
 
         if lb:

@@ -9,6 +9,7 @@ from .args import args
 from .utils import utils
 from .dialogs import Dialog, Commands
 from .memory import memory
+from .filecontrol import filecontrol
 
 
 if TYPE_CHECKING:
@@ -157,6 +158,7 @@ class ItemOps:
             formats.do_open(mode, text=text)
 
         cmds = Commands()
+        cmds.add("File", lambda a: self.make_file(text))
         cmds.add("Program", lambda a: self.run_program(text))
         cmds.add("Markdown", lambda a: action("markdown"))
         cmds.add("Text", lambda a: action("text"))
@@ -278,6 +280,11 @@ class ItemOps:
             return None
 
         return tabconvo.convo.items[-1]
+
+    def make_file(self, text: str) -> None:
+        file = app.save_temp_file(text)
+        filecontrol.edit_files()
+        filecontrol.add_file(file)
 
 
 itemops = ItemOps()
