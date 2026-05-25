@@ -1523,7 +1523,7 @@ class Models:
 
     def get_models(self) -> str:
         models = config.models
-        return models.map(lambda m: variables.replace_variables(m), models)
+        return map(lambda m: variables.replace_variables(m), models)
 
     def handle_memory_tool(
         self,

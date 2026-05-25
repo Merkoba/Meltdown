@@ -17,15 +17,8 @@ from .modelbox import ModelBox
 
 
 class ModelControl:
-    def __init__(self) -> None:
-        self.models: list[str] = []
-
     def get(self) -> list[str]:
-        return self.models
-
-    def set_models(self, models: list[str]) -> None:
-        self.models = models
-        app.update_input()
+        return config.models
 
     def show_context(
         self,

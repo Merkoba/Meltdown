@@ -7,6 +7,7 @@ from tkinter import ttk
 
 # Modules
 from .app import app
+from .config import config
 from .tooltips import ToolTip
 from .menus import Menu
 
@@ -90,7 +91,7 @@ class ModelBox(tk.Frame):
             item_frame.pack(before=replace_item, fill="x", padx=2, pady=2)
         else:
             item_frame.pack(fill="x", padx=2, pady=2)
-        
+
         item_frame.model_name = text  # type: ignore
 
         btn_rm = tk.Label(
@@ -140,7 +141,7 @@ class ModelBox(tk.Frame):
         else:
             self.items.append(item_frame)
             self.after(10, lambda: self.canvas.yview_moveto(1.0))
-            
+
         self.save_models()
 
     def on_model_click(self, model_name: str) -> None:
@@ -266,6 +267,5 @@ class ModelBox(tk.Frame):
             dialog.top_frame.grid_rowconfigure(0, weight=1)
 
     def save_models(self) -> None:
-        from .modelcontrol import modelcontrol
-
-        modelcontrol.set_models(self.get_models())
+        config.models = self.get_models()
+        config.save()
