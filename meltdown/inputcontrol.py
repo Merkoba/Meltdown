@@ -655,7 +655,10 @@ class InputControl:
             display.to_bottom()
             prompt = {"text": text, "files": files, "no_history": no_history}
             filesctrl.add_system(config.system)
-            filesctrl.add_model(config.model)
+
+            for model in config.models:
+                filesctrl.add_model(model)
+
             models.stream(prompt, tab.tab_id)
         elif scroll:
             display.toggle_scroll()

@@ -1633,7 +1633,8 @@ class Models:
         return False
 
     def get_model(self) -> str:
-        return variables.replace_variables(config.model)
+        models = config.models
+        return models.map(lambda m: variables.replace_variables(m), models)
 
     def handle_memory_tool(
         self,
