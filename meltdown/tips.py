@@ -19,7 +19,7 @@ tips = {
     "bottom_button_down": "Go to the next prompt or response below",
     "write_button": f"Write an elaborate input. {clear}",
     "submit_button": "Submit the input. Middle click to avoid using history",
-    "full_clear_button": "Clear the input and files",
+    "recent_button": "Show recent inputs",
     "files_button": f"Show the files editor. {clear}",
     "user": "Personalize yourself",
     "ai": "Personalize the AI",

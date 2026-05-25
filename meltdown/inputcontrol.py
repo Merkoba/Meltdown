@@ -421,12 +421,12 @@ class InputControl:
         bot_frm.grid_columnconfigure(1, weight=1, uniform="btn")
         bot_fd = FrameData(bot_frm)
 
-        clear_button = widgetutils.make_button(
-            bot_fd, "Clear", lambda: self.full_clear()
+        recent_button = widgetutils.make_button(
+            bot_fd, "Recent", lambda e: self.show_context(e, "items")
         )
 
-        clear_button.grid(sticky="ew")
-        ToolTip(clear_button, tips["full_clear_button"])
+        recent_button.grid(sticky="ew")
+        ToolTip(recent_button, tips["recent_button"])
 
         submit_button = widgetutils.make_button(
             bot_fd,
@@ -472,20 +472,17 @@ class InputControl:
         if "misspelled" in tags:
             spellcheck.show_menu(self.input, event, click_index)
         else:
-            self.show_menu(event)
+            self.show_context(event)
 
-    def show_menu(self, event: Any = None, only_items: bool = False) -> None:
+    def show_context(self, event: Any = None, mode = "normal") -> None:
         from .widgets import widgets
 
         def action(text: str) -> None:
-            if "\n" in text:
-                self.write(text=text)
-            else:
-                self.set(text)
+            self.write(text=text)
 
         def forget(text: str) -> None:
             filesctrl.remove_input(text)
-            self.show_menu(event, only_items=only_items)
+            self.show_context(event, mode)
 
         widgets.show_menu_items(
             "input",
@@ -493,7 +490,7 @@ class InputControl:
             lambda s: action(s),
             event,
             alt_cmd=lambda s: forget(s),
-            only_items=only_items,
+            mode=mode,
         )
 
     def focus(self) -> None:
@@ -752,20 +749,10 @@ class InputControl:
             text = textbox.get_text()
             menu.add(text="Copy", command=lambda e: textbox.copy())
             menu.add(text="Paste", command=lambda e: textbox.paste())
+            text = textbox.get_text()
 
             if text:
                 menu.add(text="Clear", command=lambda e: textbox.clear())
-
-            inputs = self.get_history_list()
-            items = inputs[: args.max_list_items]
-
-            if items:
-
-                def cmd(item: str) -> None:
-                    textbox.set_text(item)
-                    textbox.focus_end()
-
-                utils.fill_recent(menu, items, text, cmd)
 
             menu.show(event)
 

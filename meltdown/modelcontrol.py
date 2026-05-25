@@ -26,17 +26,19 @@ class ModelControl:
         event: Any = None,
         only_items: bool = False,
         target: tk.Widget | None = None,
+        mode: str = "normal",
     ) -> None:
         from .widgets import widgets
 
         widgets.show_menu_items(
-            "model",
+            "models",
             "models",
             lambda m: self.set(m),
             event,
             only_items=only_items,
             alt_cmd=lambda m: self.forget(m, event),
             target=target,
+            mode=mode,
         )
 
     def set(self, m: str) -> None:

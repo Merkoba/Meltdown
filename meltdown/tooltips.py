@@ -136,7 +136,11 @@ class ToolTip:
             self.tooltip.destroy()
             self.tooltip = None
         if self.debouncer:
-            self.widget.after_cancel(self.debouncer)
+            try:
+                self.widget.after_cancel(self.debouncer)
+            except Exception:
+                pass
+
             self.debouncer = ""
 
         ToolTip.current_tooltip = None

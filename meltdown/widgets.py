@@ -394,9 +394,9 @@ class Widgets:
         key_list: str,
         cmd: Callable[..., Any],
         event: Any = None,
-        only_items: bool = False,
         alt_cmd: Callable[..., Any] | None = None,
         target: tk.Widget | None = None,
+        mode: str = "normal",
     ) -> None:
         menu = getattr(self, f"{key_list}_menu")
 
@@ -418,15 +418,13 @@ class Widgets:
 
         menu.clear()
 
-        if only_items:
-            if not items:
-                Dialog.show_message("No items yet")
-                return
-        else:
+        if mode in ["normal", "full"]:
             self.add_common_commands(menu, key_config)
 
-        if items:
-            short = key_config in ["model"]
+        only_items = mode == "items"
+
+        if items and (mode in ["items", "full"]):
+            short = key_config in ["models"]
 
             utils.fill_recent(
                 menu,
@@ -641,7 +639,7 @@ class Widgets:
         widget = app.focused()
 
         if widget == self.input:
-            inputcontrol.show_menu()
+            inputcontrol.show_context()
 
     def use_gpt(self, name: str) -> None:
         config.set("model", name)
