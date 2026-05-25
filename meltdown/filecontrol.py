@@ -3,6 +3,7 @@ from __future__ import annotations
 # Standard
 from typing import Any
 import tkinter as tk
+from pathlib import Path
 
 # Modules
 from .app import app
