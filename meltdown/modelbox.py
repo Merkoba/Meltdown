@@ -1,0 +1,234 @@
+from __future__ import annotations
+
+# Standard
+import tkinter as tk
+from typing import Any
+from tkinter import ttk
+
+# Modules
+from .app import app
+from .tooltips import ToolTip
+from .menus import Menu
+
+
+class ModelBox(tk.Frame):
+    def __init__(self, parent: tk.Widget, *pargs: Any, **kwargs: Any) -> None:
+        super().__init__(parent, *pargs, **kwargs)
+        self.configure(background=app.theme.dialog_background)
+        self.items: list[tk.Frame] = []
+        self.dragged = False
+
+        self.canvas = tk.Canvas(
+            self,
+            borderwidth=0,
+            highlightthickness=0,
+            background=app.theme.dialog_background,
+        )
+
+        self.scrollbar = ttk.Scrollbar(
+            self, orient="vertical", command=self.canvas.yview
+        )
+
+        self.inner_frame = tk.Frame(self.canvas, background=app.theme.dialog_background)
+
+        self.inner_frame.bind(
+            "<Configure>",
+            lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")),
+        )
+
+        self.canvas_window = self.canvas.create_window(
+            (0, 0), window=self.inner_frame, anchor="nw"
+        )
+
+        self.canvas.configure(yscrollcommand=self.scrollbar.set)
+        self.canvas.bind("<Configure>", self.on_canvas_configure)
+        self.canvas.pack(side="left", fill="both", expand=True)
+        self.scrollbar.pack(side="right", fill="y")
+        self.drag_item: tk.Widget | None = None
+        self.canvas.bind("<Button-1>", self.on_click)
+        self.canvas.bind("<Button-4>", self.on_mousewheel)
+        self.canvas.bind("<Button-5>", self.on_mousewheel)
+        self.canvas.bind("<MouseWheel>", self.on_mousewheel)
+        self.inner_frame.bind("<Button-4>", self.on_mousewheel)
+        self.inner_frame.bind("<Button-5>", self.on_mousewheel)
+        self.inner_frame.bind("<MouseWheel>", self.on_mousewheel)
+        self.is_maximized = False
+        self.orig_width = self.canvas.cget("width")
+        self.orig_height = self.canvas.cget("height")
+
+    def on_click(self, event: Any) -> None:
+        Menu.hide_all()
+
+    def on_mousewheel(self, event: Any) -> None:
+        if event.num == 4 or getattr(event, "delta", 0) > 0:
+            self.canvas.yview_scroll(-1, "units")
+        elif event.num == 5 or getattr(event, "delta", 0) < 0:
+            self.canvas.yview_scroll(1, "units")
+
+    def on_canvas_configure(self, event: Any) -> None:
+        self.canvas.itemconfig(self.canvas_window, width=event.width)
+
+    def add_model(self, model_name: str) -> None:
+        models = self.get_models()
+
+        if model_name in models:
+            return
+
+        text = model_name
+        tooltip_text = text
+
+        bg_color = app.theme.button_background
+        fg_color = app.theme.button_foreground
+
+        item_frame = tk.Frame(
+            self.inner_frame, background=bg_color, pady=2, padx=4, cursor="hand2"
+        )
+
+        item_frame.pack(fill="x", padx=2, pady=2)
+        item_frame.model_name = text  # type: ignore
+
+        btn_rm = tk.Label(
+            item_frame,
+            text="✕",
+            background=bg_color,
+            foreground=fg_color,
+            cursor="hand2",
+            font=app.theme.font(),
+        )
+
+        btn_rm.pack(side="right", padx=5)
+        btn_rm.bind("<ButtonRelease-1>", lambda e, f=item_frame: self.remove_item(f))  # type: ignore
+
+        lbl = tk.Label(
+            item_frame,
+            text=text,
+            background=bg_color,
+            foreground=fg_color,
+            anchor="w",
+            font=app.theme.font(),
+            cursor="hand2",
+        )
+
+        lbl.pack(side="left", fill="x", expand=True)
+
+        ToolTip(item_frame, tooltip_text)
+        ToolTip(lbl, tooltip_text)
+
+        for w in (item_frame, lbl):
+            w.bind("<B1-Motion>", self.on_drag_motion)
+            w.bind("<ButtonPress-1>", self.on_drag_start)
+            w.bind("<ButtonRelease-1>", lambda e, m=model_name: self.on_model_click(m))  # type: ignore
+            w.bind("<ButtonRelease-1>", self.on_drag_stop, add="+")
+            w.bind("<Button-2>", self.on_middle_click)
+
+        for w in (item_frame, lbl, btn_rm):
+            w.bind("<Button-2>", self.on_middle_click)
+            w.bind("<Button-4>", self.on_mousewheel)
+            w.bind("<Button-5>", self.on_mousewheel)
+            w.bind("<MouseWheel>", self.on_mousewheel)
+
+        self.items.append(item_frame)
+        self.after(10, lambda: self.canvas.yview_moveto(1.0))
+        self.save_models()
+
+    def on_model_click(self, model_name: str) -> None:
+        if Menu.current_menu:
+            Menu.hide_all()
+            return
+
+        if self.dragged:
+            return
+
+        # Could select the model here, but generally strings in this box are just for the list.
+        pass
+
+    def on_middle_click(self, event: Any) -> None:
+        if self.dragged:
+            return
+
+        self.remove_item(self.get_item_frame(event.widget))  # type: ignore
+
+    def remove_item(self, item_frame: tk.Frame) -> None:
+        if item_frame in self.items:
+            self.items.remove(item_frame)
+
+        item_frame.destroy()
+        self.save_models()
+
+    def get_item_frame(self, widget: tk.Widget) -> tk.Widget:
+        while widget and widget.master != self.inner_frame:
+            widget = widget.master  # type: ignore
+
+        return widget
+
+    def on_drag_start(self, event: Any) -> None:
+        self.drag_item = self.get_item_frame(event.widget)
+
+        if self.drag_item:
+            self.drag_item.lift()
+
+    def on_drag_motion(self, event: Any) -> None:
+        if not self.drag_item:
+            return
+
+        ToolTip.hide_all()
+
+        y = self.inner_frame.winfo_pointery() - self.inner_frame.winfo_rooty()
+        siblings = self.inner_frame.pack_slaves()
+
+        for sibling in siblings:
+            if sibling == self.drag_item:
+                continue
+
+            sy = sibling.winfo_y()
+            sh = sibling.winfo_height()
+
+            if sy <= y <= sy + sh:
+                if y < sy + (sh / 2):
+                    self.drag_item.pack(before=sibling)
+                else:
+                    self.drag_item.pack(after=sibling)
+
+                self.dragged = True
+                break
+
+    def on_drag_stop(self, event: Any) -> None:
+        if not self.dragged:
+            return
+
+        self.drag_item = None
+        self.items = [w for w in self.inner_frame.pack_slaves() if w in self.items]  # type: ignore
+        self.dragged = False
+        self.save_models()
+
+    def get_models(self) -> list[str]:
+        return [getattr(item, "model_name", "") for item in self.items]
+
+    def clear(self) -> None:
+        for item in list(self.items):
+            self.remove_item(item)
+            self.update_idletasks()
+
+        self.canvas.yview_moveto(0.0)
+
+    def max(self) -> None:
+        from .dialogs import Dialog
+
+        if self.is_maximized:
+            self.is_maximized = False
+            self.canvas.configure(width=self.orig_width, height=self.orig_height)
+        else:
+            self.is_maximized = True
+            width = app.main_frame.winfo_width() - 100
+            height = app.main_frame.winfo_height() - 250
+
+            if width > 0 and height > 0:
+                self.canvas.configure(width=width, height=height)
+
+        if Dialog.current_dialog:
+            Dialog.current_dialog.show()
+
+    def save_models(self) -> None:
+        from .modelcontrol import modelcontrol
+
+        modelcontrol.set_models(self.get_models())

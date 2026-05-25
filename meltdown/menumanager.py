@@ -82,6 +82,7 @@ class MainMenu:
 
         self.menu.separator()
 
+        self.menu.add("Compact", lambda e: app.toggle_compact())
         self.menu.add("Resize", lambda e: app.resize())
         self.menu.add("About", lambda e: app.show_about())
 

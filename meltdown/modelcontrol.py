@@ -9,11 +9,23 @@ from .app import app
 from .config import config
 from .entrybox import EntryBox
 from .files import files
+from .utils import utils
+from .args import args
+from .menus import Menu
+from .dialogs import Dialog, Commands
+from .modelbox import ModelBox
 
 
 class ModelControl:
     def __init__(self) -> None:
-        self.models: list[str]
+        self.models: list[str] = []
+
+    def get(self) -> list[str]:
+        return self.models
+
+    def set_models(self, models: list[str]) -> None:
+        self.models = models
+        app.update_input()
 
     def show_context(
         self,
@@ -74,39 +86,47 @@ class ModelControl:
     ) -> None:
         from .display import display
 
-        def on_right_click(event: Any, filebox: FileBox) -> None:
+        def on_right_click(event: Any, modelbox: ModelBox) -> None:
             menu = Menu()
-            current_files = filebox.get_files()
+            current_models = modelbox.get_models()
 
             def paste() -> None:
                 ptext = utils.get_paste()
 
                 if ptext:
                     for line in filter(None, map(str.strip, ptext.split("\n"))):
-                        filebox.add_file(line)
+                        modelbox.add_model(line)
 
             menu.add(text="Paste", command=lambda e: paste())
 
-            if current_files:
-                menu.add(text="Clear", command=lambda e: filebox.clear())
+            if current_models:
+                menu.add(text="Clear", command=lambda e: modelbox.clear())
 
             inputs = files.get_list("models")
-            items = [f for f in inputs if f not in current_files]
+            items = [f for f in inputs if f not in current_models]
             items = items[: args.max_list_items]
 
             if items:
 
                 def cmd(item: str) -> None:
-                    if item not in filebox.get_files():
-                        filebox.add_file(item)
+                    if item not in modelbox.get_models():
+                        modelbox.add_model(item)
 
-                utils.fill_recent(menu, items, "\n".join(current_files), cmd)
+                utils.fill_recent(menu, items, "\n".join(current_models), cmd)
 
             menu.show(event)
 
+        def add_model_cmd(ans: Any = None) -> None:
+            def on_ok(entry: Any) -> None:
+                if entry and entry.get():
+                    mb = Dialog.current_modelbox
+                    if mb:
+                        mb.add_model(entry.get())
+
+            Dialog.show_input("Add Model", on_ok)
+
         cmds = Commands()
-        cmds.add("Browse", lambda e: self.browse(), no_hide=True)
-        cmds.add("Tab", self.pick_tab, no_hide=True)
+        cmds.add("Add", add_model_cmd, no_hide=True)
         model_list = self.get()
 
         Dialog.show_modelbox(
@@ -117,32 +137,32 @@ class ModelControl:
             start_maximized=maxed,
         )
 
-        filebox = Dialog.current_filebox
+        modelbox = Dialog.current_modelbox
 
-        if isinstance(filebox, FileBox):
+        if isinstance(modelbox, ModelBox):
 
             def bind_rc(w: tk.Widget | tk.Toplevel) -> None:
-                w.bind("<Button-3>", lambda e: on_right_click(e, filebox))
+                w.bind("<Button-3>", lambda e: on_right_click(e, modelbox))
 
-            bind_rc(filebox)
-            bind_rc(filebox.canvas)
-            bind_rc(filebox.inner_frame)
+            bind_rc(modelbox)
+            bind_rc(modelbox.canvas)
+            bind_rc(modelbox.inner_frame)
 
-            orig_add_file = filebox.add_file
+            orig_add_model = modelbox.add_model
 
-            def new_add_file(file_path: str) -> None:
-                orig_add_file(file_path)
+            def new_add_model(model_name: str) -> None:
+                orig_add_model(model_name)
 
-                if filebox.items:
-                    last_item = filebox.items[-1]
+                if modelbox.items:
+                    last_item = modelbox.items[-1]
                     bind_rc(last_item)
 
                     for child in last_item.winfo_children():
                         bind_rc(child)
 
-            filebox.add_file = new_add_file  # type: ignore[method-assign]
+            modelbox.add_model = new_add_model  # type: ignore[method-assign]
 
-            for item in filebox.items:
+            for item in modelbox.items:
                 bind_rc(item)
 
                 for child in item.winfo_children():

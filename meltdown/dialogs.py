@@ -63,6 +63,7 @@ class Dialog:
     current_dialog: Dialog | None = None
     current_textbox: tk.Widget | None = None
     current_filebox: tk.Widget | None = None
+    current_modelbox: tk.Widget | None = None
 
     @staticmethod
     def open() -> bool:
@@ -96,6 +97,13 @@ class Dialog:
     def get_filebox() -> list[str]:
         if Dialog.current_filebox:
             return Dialog.current_filebox.get_files()  # type: ignore
+
+        return []
+
+    @staticmethod
+    def get_modelbox() -> list[str]:
+        if Dialog.current_modelbox:
+            return Dialog.current_modelbox.get_models()  # type: ignore
 
         return []
 
@@ -432,6 +440,49 @@ class Dialog:
             filebox.max()
 
     @staticmethod
+    def show_modelbox(
+        id_: str,
+        text: str,
+        models: list[str] | None = None,
+        commands: Commands | None = None,
+        start_maximized: bool = False,
+    ) -> None:
+        from .modelbox import ModelBox
+
+        if Dialog.open():
+            curr = Dialog.current_dialog
+
+            if curr:
+                if curr.id == id_:
+                    mb = Dialog.current_modelbox
+
+                    if mb:
+                        mb.focus_set()
+
+                    return
+
+        dialog = Dialog(text, top_frame=True, id_=id_)
+        modelbox = ModelBox(dialog.top_frame)
+        modelbox.pack(padx=3, pady=3, expand=True, fill=tk.BOTH)
+
+        if models:
+            for m in models:
+                modelbox.add_model(m)
+
+        Dialog.current_modelbox = modelbox
+
+        def do_max() -> None:
+            modelbox.max()
+
+        dialog.build_commands(dialog, commands)
+        dialog.make_button("Max", lambda: do_max())
+        dialog.show()
+        dialog.highlight_no_button()
+
+        if start_maximized:
+            modelbox.max()
+
+    @staticmethod
     def hide_all() -> None:
         if Dialog.current_dialog:
             Dialog.current_dialog.hide()
@@ -463,6 +514,7 @@ class Dialog:
         Dialog.current_dialog = self
         Dialog.current_textbox = None
         Dialog.current_filebox = None
+        Dialog.current_modelbox = None
 
     def make(self, text: str, with_top_frame: bool = False) -> None:
         from .menus import Menu

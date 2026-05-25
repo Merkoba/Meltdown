@@ -17,6 +17,7 @@ from .dialogs import Dialog
 from .entrybox import EntryBox
 from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol, InputBox
+from .modelcontrol import modelcontrol
 from .display import display
 from .commands import commands
 from .framedata import FrameData
@@ -108,11 +109,11 @@ class Widgets:
 
         ToolTip(self.model_menu_button, tips["model_menu"])
 
-        self.compact_button = widgetutils.make_button(
-            frame_data_model, "Compact", lambda e: app.toggle_compact()
+        self.new_button = widgetutils.make_button(
+            frame_data_model, "New", lambda: display.new_tab()
         )
 
-        ToolTip(self.compact_button, tips["compact_button"])
+        ToolTip(self.new_button, tips["new_button"])
 
         self.stop_button = widgetutils.make_button(
             frame_data_model, "Stop", lambda: self.stop_stream()
@@ -120,11 +121,11 @@ class Widgets:
 
         ToolTip(self.stop_button, tips["stop_button"])
 
-        self.new_button = widgetutils.make_button(
-            frame_data_model, "New", lambda: display.new_tab()
+        self.top_button = widgetutils.make_button(
+            frame_data_model, "Top", lambda: display.to_top()
         )
 
-        ToolTip(self.new_button, tips["new_button"])
+        ToolTip(self.top_button, tips["top_button"])
 
         self.clear_button = widgetutils.make_button(
             frame_data_model, "Clear", lambda: display.clear()
@@ -137,12 +138,6 @@ class Widgets:
         )
 
         ToolTip(self.close_button, tips["close_button"])
-
-        self.top_button = widgetutils.make_button(
-            frame_data_model, "Top", lambda: display.to_top()
-        )
-
-        ToolTip(self.top_button, tips["top_button"])
 
         self.more_menu_button = widgetutils.make_button(
             frame_data_model,
