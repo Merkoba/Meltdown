@@ -60,50 +60,53 @@ class Commands:
 
 
 class Dialog:
-    current_dialog: Dialog | None = None
-    current_textbox: tk.Widget | None = None
-    current_filebox: tk.Widget | None = None
-    current_modelbox: tk.Widget | None = None
+    dialog_stack: list[Dialog] = []
+
+    @classmethod
+    def current(cls) -> Dialog | None:
+        return cls.dialog_stack[-1] if cls.dialog_stack else None
 
     @staticmethod
     def open() -> bool:
-        return Dialog.current_dialog is not None
+        return bool(Dialog.dialog_stack)
 
     @staticmethod
     def get_entry() -> str:
-        if Dialog.current_dialog:
-            if Dialog.current_dialog.entry:
-                return Dialog.current_dialog.entry.get()
+        curr = Dialog.current()
+        if curr and curr.entry:
+            return curr.entry.get()
 
         return ""
 
     @staticmethod
     def get_msgbox() -> str:
-        if Dialog.current_dialog:
-            if Dialog.current_dialog.msgbox:
-                return Dialog.current_dialog.msgbox.get("1.0", tk.END)
+        curr = Dialog.current()
+        if curr and curr.msgbox:
+            return curr.msgbox.get("1.0", tk.END)
 
         return ""
 
     @staticmethod
     def get_textbox() -> str:
-        if Dialog.current_textbox:
-            if Dialog.current_textbox:
-                return str(Dialog.current_textbox.get("1.0", tk.END))  # type: ignore
+        curr = Dialog.current()
+        if curr and curr.textbox:
+            return str(curr.textbox.get("1.0", tk.END))  # type: ignore
 
         return ""
 
     @staticmethod
     def get_filebox() -> list[str]:
-        if Dialog.current_filebox:
-            return Dialog.current_filebox.get_files()  # type: ignore
+        curr = Dialog.current()
+        if curr and curr.filebox:
+            return curr.filebox.get_files()  # type: ignore
 
         return []
 
     @staticmethod
     def get_modelbox() -> list[str]:
-        if Dialog.current_modelbox:
-            return Dialog.current_modelbox.get_models()  # type: ignore
+        curr = Dialog.current()
+        if curr and curr.modelbox:
+            return curr.modelbox.get_models()  # type: ignore
 
         return []
 
@@ -351,14 +354,10 @@ class Dialog:
         from .textbox import TextBox
 
         if Dialog.open():
-            curr = Dialog.current_dialog
-
-            if curr:
+            for curr in Dialog.dialog_stack:
                 if curr.id == id_:
-                    tb = Dialog.current_textbox
-
-                    if tb:
-                        tb.focus_set()
+                    if curr.textbox:
+                        curr.textbox.focus_set()
 
                     return
 
@@ -391,7 +390,7 @@ class Dialog:
         textbox.insert_text(value)
         textbox.focus_set()
 
-        Dialog.current_textbox = textbox
+        dialog.textbox = textbox
 
         if start_maximized:
             textbox.max()
@@ -407,14 +406,10 @@ class Dialog:
         from .filebox import FileBox
 
         if Dialog.open():
-            curr = Dialog.current_dialog
-
-            if curr:
+            for curr in Dialog.dialog_stack:
                 if curr.id == id_:
-                    lb = Dialog.current_filebox
-
-                    if lb:
-                        lb.focus_set()
+                    if curr.filebox:
+                        curr.filebox.focus_set()
 
                     return
 
@@ -429,7 +424,7 @@ class Dialog:
             for f in files:
                 filebox.add_file(f)
 
-        Dialog.current_filebox = filebox
+        dialog.filebox = filebox
 
         def do_max() -> None:
             filebox.max()
@@ -454,14 +449,10 @@ class Dialog:
         from .modelbox import ModelBox
 
         if Dialog.open():
-            curr = Dialog.current_dialog
-
-            if curr:
+            for curr in Dialog.dialog_stack:
                 if curr.id == id_:
-                    mb = Dialog.current_modelbox
-
-                    if mb:
-                        mb.focus_set()
+                    if curr.modelbox:
+                        curr.modelbox.focus_set()
 
                     return
 
@@ -476,7 +467,7 @@ class Dialog:
             for m in models:
                 modelbox.add_model(m)
 
-        Dialog.current_modelbox = modelbox
+        dialog.modelbox = modelbox
 
         def do_max() -> None:
             modelbox.max()
@@ -492,17 +483,15 @@ class Dialog:
 
     @staticmethod
     def hide_all() -> None:
-        if Dialog.current_dialog:
-            Dialog.current_dialog.hide()
+        while Dialog.dialog_stack:
+            Dialog.dialog_stack[-1].hide()
 
     @staticmethod
     def focus_all() -> None:
-        if Dialog.current_dialog:
-            Dialog.current_dialog.focus()
+        if Dialog.dialog_stack:
+            Dialog.dialog_stack[-1].focus()
 
     def __init__(self, text: str, top_frame: bool = False, id_: str = "") -> None:
-        Dialog.hide_all()
-
         self.id = id_
         self.buttons: list[ButtonBox] = []
         self.commands: Commands | None = None
@@ -514,15 +503,37 @@ class Dialog:
         self.current_button: int | None = None
         self.entry: EntryBox | None = None
         self.msgbox: tk.Text | None = None
+        self.textbox: tk.Widget | None = None
+        self.filebox: tk.Widget | None = None
+        self.modelbox: tk.Widget | None = None
 
         self.root.bind("<Left>", lambda e: self.left())
         self.root.bind("<Right>", lambda e: self.right())
         self.root.bind("<Return>", lambda e: self.enter())
 
-        Dialog.current_dialog = self
-        Dialog.current_textbox = None
-        Dialog.current_filebox = None
-        Dialog.current_modelbox = None
+        if Dialog.dialog_stack:
+            Dialog.dialog_stack[-1].root.grab_release()
+
+        Dialog.dialog_stack.append(self)
+        self.root.grab_set()
+
+        def on_click(e: Any) -> None:
+            if Dialog.current() != self:
+                return
+
+            try:
+                x, y = e.x_root, e.y_root
+                x1 = self.root.winfo_rootx()
+                y1 = self.root.winfo_rooty()
+                x2 = x1 + self.root.winfo_width()
+                y2 = y1 + self.root.winfo_height()
+
+                if not (x1 <= x <= x2 and y1 <= y <= y2):
+                    self.hide()
+            except tk.TclError:
+                pass
+
+        self.click_bind_id = app.root.bind("<ButtonPress-1>", on_click, add="+")
 
     def make(self, text: str, with_top_frame: bool = False) -> None:
         from .menus import Menu
@@ -577,6 +588,7 @@ class Dialog:
         x = (window_width - dialog_width) // 2
         y = (window_height - dialog_height) // 2
         self.root.place(x=x, y=y)
+        self.root.lift()
         self.root.focus_set()
 
     def hide(self) -> None:
@@ -589,10 +601,34 @@ class Dialog:
             return
 
         ToolTip.block()
-        keyboard.block()
-        inputcontrol.focus()
+        
+        if self.click_bind_id:
+            app.root.unbind("<ButtonPress-1>", self.click_bind_id)
+            self.click_bind_id = None
+
+        self.root.grab_release()
         self.root.destroy()
-        Dialog.current_dialog = None
+        
+        if self in Dialog.dialog_stack:
+            Dialog.dialog_stack.remove(self)
+            
+        if Dialog.dialog_stack:
+            top = Dialog.dialog_stack[-1]
+            top.root.grab_set()
+            
+            if top.textbox:
+                top.textbox.focus_set()
+            elif top.filebox:
+                top.filebox.focus_set()
+            elif top.modelbox:
+                top.modelbox.focus_set()
+            elif top.entry:
+                top.entry.focus_end()
+            else:
+                top.focus()
+        else:
+            keyboard.block()
+            inputcontrol.focus()
 
     def make_button(
         self,
