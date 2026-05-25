@@ -310,14 +310,16 @@ class Dialog:
                 cmd_cancel(None)
 
         def reveal(ans: Answer) -> None:
-            if not Dialog.current_dialog:
+            curr = Dialog.current()
+
+            if not curr:
                 return
 
-            if not Dialog.current_dialog.entry:
+            if not curr.entry:
                 return
 
-            Dialog.current_dialog.entry.reveal()
-            Dialog.current_dialog.entry.focus_start()
+            curr.entry.reveal()
+            curr.entry.focus_start()
 
         cmds = Commands()
 

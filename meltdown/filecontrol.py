@@ -19,6 +19,7 @@ class FileControl:
     def __init__(self) -> None:
         self.history_index = -1
         self.files: list[str] = []
+        self.dialog: Dialog | None = None,
 
     def pick_file(self, mode: str = "normal") -> None:
         from .widgets import widgets
@@ -39,10 +40,10 @@ class FileControl:
 
     def add_file(self, file: str | Path) -> None:
         file = str(file)
-        lb = self.get_filebox()
+        box = self.get_filebox()
 
-        if lb:
-            lb.add_file(file)
+        if box:
+            box.add_file(file)
 
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
@@ -102,7 +103,7 @@ class FileControl:
         cmds.add("Tab", self.pick_tab, no_hide=True)
         file_list = self.get()
 
-        Dialog.show_filebox(
+        self.dialog = Dialog.show_filebox(
             "files",
             "Files or Tabs for Context",
             files=file_list,
@@ -199,17 +200,17 @@ class FileControl:
         self.set([])
 
     def set_filebox(self, file: str) -> None:
-        lb = self.get_filebox()
+        box = self.get_filebox()
 
-        if lb:
-            lb.clear()
-            lb.add_file(file)
+        if box:
+            box.clear()
+            box.add_file(file)
 
     def get_filebox(self) -> FileBox | None:
-        if isinstance(Dialog.current_filebox, FileBox):
-            return Dialog.current_filebox
+        if not self.dialog:
+            return None
 
-        return None
+        return self.dialog.filebox
 
 
 filecontrol = FileControl()

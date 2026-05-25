@@ -152,11 +152,16 @@ class ModelControl:
                     bind_rc(child)
 
     def add_model(self, model: str) -> None:
-        if not self.dialog:
-            return
+        box = self.get_modelbox()
 
-        mb = self.dialog.modelbox
-        mb.add_model(model)  # type: ignore
+        if box:
+            box.add_model(model)  # type: ignore
+
+    def get_modelbox(self) -> FileBox | None:
+        if not self.dialog:
+            return None
+
+        return self.dialog.modelbox
 
 
 modelcontrol = ModelControl()
