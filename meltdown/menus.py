@@ -130,6 +130,24 @@ class Menu:
 
         self.canvas.create_window((0, 0), window=self.container, anchor="nw")
         self.canvas.bind("<FocusOut>", lambda e: self.hide())
+
+        def on_menu_click(e: Any) -> None:
+            if Menu.current_menu != self:
+                return
+            try:
+                x, y = e.x_root, e.y_root
+                x1 = self.canvas.winfo_rootx()
+                y1 = self.canvas.winfo_rooty()
+                x2 = x1 + self.canvas.winfo_width()
+                y2 = y1 + self.canvas.winfo_height()
+
+                if not (x1 <= x <= x2 and y1 <= y <= y2):
+                    self.hide()
+            except tk.TclError:
+                pass
+
+        self.click_bind_id = app.root.bind("<ButtonPress-1>", on_menu_click, add="+")
+
         self.canvas.grid_columnconfigure(0, weight=1)
         self.container.grid_columnconfigure(0, weight=1)
         self.current_widget = None
@@ -468,22 +486,33 @@ class Menu:
             Menu.current_menu = self
             self.canvas.update_idletasks()
             self.focus()
+            self.canvas.grab_set()
 
         if selected:
             self.select_item(selected)
 
     def hide(self) -> None:
         from .keyboard import keyboard
+        from .dialogs import Dialog
 
         ToolTip.hide_all()
 
+        if hasattr(self, "click_bind_id") and self.click_bind_id:
+            app.root.unbind("<ButtonPress-1>", self.click_bind_id)
+            self.click_bind_id = None
+
         if self.root:
+            self.canvas.grab_release()
             self.root.place_forget()
             self.root.destroy()
             ToolTip.block()
             keyboard.block()
 
         Menu.current_menu = None
+        top_dialog = Dialog.current()
+
+        if top_dialog:
+            top_dialog.root.grab_set()
 
     def no_item(self) -> bool:
         return self.selected_index not in self.elements

@@ -3,7 +3,7 @@ from __future__ import annotations
 # Standard
 import tkinter as tk
 from tkinter import ttk
-from typing import Any
+from typing import Any, ClassVar
 from collections.abc import Callable
 from PIL import Image, ImageTk
 from pathlib import Path
@@ -60,7 +60,7 @@ class Commands:
 
 
 class Dialog:
-    dialog_stack: list[Dialog] = []
+    dialog_stack: ClassVar[list[Dialog]] = []
 
     @classmethod
     def current(cls) -> Dialog | None:
@@ -523,6 +523,11 @@ class Dialog:
 
         def on_click(e: Any) -> None:
             if Dialog.current() != self:
+                return
+
+            from .menus import Menu
+
+            if Menu.current_menu:
                 return
 
             try:
