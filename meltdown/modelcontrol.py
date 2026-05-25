@@ -89,6 +89,10 @@ class ModelControl:
         def on_right_click(event: Any, modelbox: ModelBox) -> None:
             menu = Menu()
             current_models = modelbox.get_models()
+            target_item = modelbox.get_item_frame(event.widget)
+
+            if target_item not in modelbox.items:
+                target_item = None
 
             def paste() -> None:
                 ptext = utils.get_paste()
@@ -109,7 +113,9 @@ class ModelControl:
             if items:
 
                 def cmd(item: str) -> None:
-                    if item not in modelbox.get_models():
+                    if target_item:
+                        modelbox.add_model(item, replace_item=target_item)
+                    elif item not in modelbox.get_models():
                         modelbox.add_model(item)
 
                 utils.fill_recent(menu, items, "\n".join(current_models), cmd)
@@ -147,17 +153,15 @@ class ModelControl:
             bind_rc(modelbox)
             bind_rc(modelbox.canvas)
             bind_rc(modelbox.inner_frame)
-
             orig_add_model = modelbox.add_model
 
-            def new_add_model(model_name: str) -> None:
-                orig_add_model(model_name)
+            def new_add_model(model_name: str, replace_item: tk.Frame | None = None) -> None:
+                orig_add_model(model_name, replace_item=replace_item)
 
-                if modelbox.items:
-                    last_item = modelbox.items[-1]
-                    bind_rc(last_item)
+                for item in modelbox.items:
+                    bind_rc(item)
 
-                    for child in last_item.winfo_children():
+                    for child in item.winfo_children():
                         bind_rc(child)
 
             modelbox.add_model = new_add_model  # type: ignore[method-assign]
@@ -167,7 +171,6 @@ class ModelControl:
 
                 for child in item.winfo_children():
                     bind_rc(child)
-
 
 
 modelcontrol = ModelControl()

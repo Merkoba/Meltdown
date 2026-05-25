@@ -96,7 +96,7 @@ class FileBox(tk.Frame):
 
         return f"{kb:.2f} KB"
 
-    def add_file(self, file_path: str) -> None:
+    def add_file(self, file_path: str, replace_item: tk.Frame | None = None) -> None:
         from .display import display
 
         files = self.get_files()
@@ -133,7 +133,11 @@ class FileBox(tk.Frame):
             self.inner_frame, background=bg_color, pady=2, padx=4, cursor="hand2"
         )
 
-        item_frame.pack(fill="x", padx=2, pady=2)
+        if replace_item and replace_item in self.items:
+            item_frame.pack(before=replace_item, fill="x", padx=2, pady=2)
+        else:
+            item_frame.pack(fill="x", padx=2, pady=2)
+            
         item_frame.file_path = str(path)  # type: ignore
 
         btn_rm = tk.Label(
@@ -176,8 +180,14 @@ class FileBox(tk.Frame):
             w.bind("<Button-5>", self.on_mousewheel)
             w.bind("<MouseWheel>", self.on_mousewheel)
 
-        self.items.append(item_frame)
-        self.after(10, lambda: self.canvas.yview_moveto(1.0))
+        if replace_item and replace_item in self.items:
+            idx = self.items.index(replace_item)
+            self.items.insert(idx, item_frame)
+            self.remove_item(replace_item)
+        else:
+            self.items.append(item_frame)
+            self.after(10, lambda: self.canvas.yview_moveto(1.0))
+            
         self.save_files()
 
     def on_file_click(self, file_path: str) -> None:

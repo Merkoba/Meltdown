@@ -52,6 +52,10 @@ class FileControl:
         def on_right_click(event: Any, filebox: FileBox) -> None:
             menu = Menu()
             current_files = filebox.get_files()
+            target_item = filebox.get_item_frame(event.widget)
+
+            if target_item not in filebox.items:
+                target_item = None
 
             def paste() -> None:
                 ptext = utils.get_paste()
@@ -84,7 +88,9 @@ class FileControl:
             if items:
 
                 def cmd(item: str) -> None:
-                    if item not in filebox.get_files():
+                    if target_item:
+                        filebox.add_file(item, replace_item=target_item)
+                    elif item not in filebox.get_files():
                         filebox.add_file(item)
 
                 utils.fill_recent(menu, items, "\n".join(current_files), cmd)
@@ -114,17 +120,15 @@ class FileControl:
             bind_rc(filebox)
             bind_rc(filebox.canvas)
             bind_rc(filebox.inner_frame)
-
             orig_add_file = filebox.add_file
 
-            def new_add_file(file_path: str) -> None:
-                orig_add_file(file_path)
+            def new_add_file(file_path: str, replace_item: tk.Frame | None = None) -> None:
+                orig_add_file(file_path, replace_item=replace_item)
 
-                if filebox.items:
-                    last_item = filebox.items[-1]
-                    bind_rc(last_item)
+                for item in filebox.items:
+                    bind_rc(item)
 
-                    for child in last_item.winfo_children():
+                    for child in item.winfo_children():
                         bind_rc(child)
 
             filebox.add_file = new_add_file  # type: ignore[method-assign]
