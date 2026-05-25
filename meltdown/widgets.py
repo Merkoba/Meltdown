@@ -102,8 +102,8 @@ class Widgets:
 
         self.model_menu_button = widgetutils.make_button(
             frame_data_model,
-            "Model",
-            lambda e: self.show_model_menu(e),
+            "Models",
+            lambda e: modelcontrol.edit_models(e),
         )
 
         ToolTip(self.model_menu_button, tips["model_menu"])
@@ -299,7 +299,6 @@ class Widgets:
     def setup_binds(self) -> None:
         self.main_menu_button.set_bind("<Button-2>", lambda e: app.show_about())
         self.main_menu_button.set_bind("<Button-3>", lambda e: commands.show_palette())
-        self.tab_menu_button.set_bind("<Button-2>", lambda e: self.show_tab_list(e))
         self.more_menu_button.set_bind("<Button-2>", lambda e: self.show_upload())
         self.top_button.set_bind("<Button-2>", lambda e: autoscroll.toggle("up"))
         self.top_button.set_bind("<ButtonRelease-3>", lambda e: self.scroll_up())

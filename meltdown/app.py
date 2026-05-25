@@ -350,7 +350,6 @@ class App:
             args.compact_model,
             args.compact_details_1,
             args.compact_details_2,
-            args.compact_buttons,
             args.compact_input,
         ]
 
