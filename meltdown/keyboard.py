@@ -618,8 +618,6 @@ class Keyboard:
         commands.exec(args.taps_command)
 
     def up_arrow(self) -> None:
-        focused = app.focused()
-
         if args.arrow_mode == "history":
             inputcontrol.last_history()
         elif args.arrow_mode == "scroll":
@@ -632,8 +630,6 @@ class Keyboard:
         inputcontrol.history_up()
 
     def down_arrow(self) -> None:
-        focused = app.focused()
-
         if args.arrow_mode == "scroll":
             commands.run("scrolldown")
 

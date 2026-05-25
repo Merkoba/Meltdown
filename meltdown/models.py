@@ -367,7 +367,10 @@ class Models:
                 job = Job(new_tab_id, prompt.copy(), model)
                 self.use_model(job)
 
-    def get_api_keys(self, model: str) -> None:
+    def get_api_keys(self, job: Job) -> None:
+        model = job.model
+        tab_id = job.tab_id
+
         if not model:
             return False
 
@@ -409,7 +412,7 @@ class Models:
         return True
 
     def use_model(self, job: Job) -> None:
-        if not self.get_api_keys(job.model):
+        if not self.get_api_keys(job):
             return
 
         self.stop_stream(job.tab_id)
@@ -800,7 +803,6 @@ class Models:
         )
 
         tab_id = job.tab_id
-        model = job.model
         broken = False
         in_thinking_block = False
         in_literal_thinking_block = False
@@ -1242,12 +1244,11 @@ class Models:
             tab_id = display.current_tab
 
         model = args.image_model
-
-        if not self.get_api_keys(model):
-            return
-
         job = Job(tab_id, {"text": prompt}, model)
         job.is_image = True
+
+        if not self.get_api_keys(job):
+            return
 
         self.stop_stream(job.tab_id)
         stop_event = threading.Event()
@@ -1550,7 +1551,7 @@ class Models:
 
     def get_models(self) -> str:
         models = config.models
-        return list(map(lambda m: variables.replace_variables(m), models))
+        return [variables.replace_variables(m) for m in models]
 
     def handle_memory_tool(
         self,
