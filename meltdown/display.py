@@ -45,6 +45,7 @@ class Tab:
         self.modified = False
         self.mode = mode
         self.loaded = False
+        self.loading = False
         self.streaming = False
         self.num_user_prompts = 0
         self.no_intro = no_intro
@@ -97,6 +98,7 @@ class Display:
     def __init__(self) -> None:
         self.prev_tab = "none"
         self.current_tab = "none"
+        self.loading_tab_id = ""
         self.num_tabs_after: str | None = None
         self.book: Book
         self.min_font_size = 6
@@ -305,7 +307,9 @@ class Display:
 
         self.cancel_load()
 
-        if not tab.loaded:
+        if not tab.loaded and (not tab.loading):
+            tab.loading = True
+            self.loading_tab_id = tab.tab_id
             tabconvo = self.get_tab_convo(tab.tab_id)
 
             if tabconvo and not tabconvo.convo.items:
@@ -351,6 +355,8 @@ class Display:
             tabconvo.convo.print()
 
         tabconvo.tab.loaded = True
+        tabconvo.tab.loading = False
+        self.loading_tab_id = ""
 
     def show_header(self, tab_id: str) -> None:
         tabconvo = self.get_tab_convo(tab_id)
@@ -1654,6 +1660,14 @@ class Display:
         if self.load_after:
             app.root.after_cancel(self.load_after)
             self.load_after = ""
+
+        if self.loading_tab_id:
+            tab = self.get_tab(self.loading_tab_id)
+
+            if tab:
+                tab.loading = False
+
+            self.loading_tab_id = ""
 
     def do_load_tab(self, tab_id: str) -> None:
         self.load_after = ""
