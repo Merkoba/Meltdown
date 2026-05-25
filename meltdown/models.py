@@ -208,33 +208,6 @@ class Models:
     def model_is_custom(self, name: str) -> bool:
         return name.startswith(("http://", "https://"))
 
-    def load(self, prompt: PromptArg | None = None, tab_id: str | None = None) -> None:
-        if not tab_id:
-            tab_id = display.current_tab
-
-        if not self.get_model():
-            return
-
-        if self.model_is_gpt(self.get_model()):
-            self.load_openai(tab_id, prompt)
-            return
-
-        if self.model_is_gemini(self.get_model()):
-            self.load_google(tab_id, prompt)
-            return
-
-        if self.model_is_claude(self.get_model()):
-            self.load_anthropic(tab_id, prompt)
-            return
-
-        if self.model_is_kimi(self.get_model()):
-            self.load_moonshot(tab_id, prompt)
-            return
-
-        if self.model_is_custom(self.get_model()):
-            self.load_custom(tab_id, prompt)
-            return
-
     def clear_model(self) -> None:
         self.stream_date = 0.0
 
@@ -300,6 +273,7 @@ class Models:
             self.stream(prompt, tab_id)
 
         current_key = self.get_custom_key(api_base)
+
         if current_key == "dummy":
             current_key = ""
 
@@ -309,102 +283,6 @@ class Models:
             value=current_key,
             mode="password",
         )
-
-    def load_openai(
-        self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
-    ) -> bool:
-        self.read_openai_key()
-
-        if not self.openai_key:
-            display.print(self.openai_key_error)
-            self.clear_model()
-            return False
-
-        try:
-            os.environ["OPENAI_API_KEY"] = self.openai_key
-
-            if prompt:
-                self.stream(prompt, tab_id)
-        except BaseException as e:
-            utils.error(e)
-            display.print("Error: OpenAI failed to load.")
-            self.clear_model()
-
-        return True
-
-    def load_google(
-        self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
-    ) -> bool:
-        self.read_google_key()
-
-        if not self.google_key:
-            display.print(self.google_key_error)
-            self.clear_model()
-            return False
-
-        try:
-            os.environ["GOOGLE_API_KEY"] = self.google_key
-
-            if prompt:
-                self.stream(prompt, tab_id)
-        except BaseException as e:
-            utils.error(e)
-            display.print("Error: Google failed to load.")
-            self.clear_model()
-
-        return True
-
-    def load_anthropic(
-        self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
-    ) -> bool:
-        self.read_anthropic_key()
-
-        if not self.anthropic_key:
-            display.print(self.anthropic_key_error)
-            self.clear_model()
-            return False
-
-        try:
-            os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
-
-            if prompt:
-                self.stream(prompt, tab_id)
-        except BaseException as e:
-            utils.error(e)
-            display.print("Error: Anthropic failed to load.")
-            self.clear_model()
-
-        return True
-
-    def load_moonshot(
-        self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
-    ) -> bool:
-        self.read_moonshot_key()
-
-        if not self.moonshot_key:
-            display.print(self.moonshot_key_error)
-            self.clear_model()
-            return False
-
-        try:
-            os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
-
-            if prompt:
-                self.stream(prompt, tab_id)
-        except BaseException as e:
-            utils.error(e)
-            display.print("Error: Moonshot failed to load.")
-            self.clear_model()
-
-        return True
-
-    def load_custom(
-        self, tab_id: str, prompt: PromptArg | None = None, quiet: bool = False
-    ) -> bool:
-        if prompt:
-            self.stream(prompt, tab_id)
-
-        return True
 
     def stop_stream(self, tab_id: str | None = None) -> None:
         if tab_id is None:
@@ -470,9 +348,10 @@ class Models:
         models = self.get_models()
 
         for model in models:
-            self.use_model(model)
+            prompt["model"] = model
+            self.use_model(prompt, tab_id)
 
-    def use_model(self, model: str) -> None:
+    def use_model(self, prompt: PromptArg, tab_id: str | None = None) -> None:
         if self.model_is_gpt(model):
             self.read_openai_key()
 
@@ -1632,7 +1511,7 @@ class Models:
 
         return False
 
-    def get_model(self) -> str:
+    def get_models(self) -> str:
         models = config.models
         return models.map(lambda m: variables.replace_variables(m), models)
 
