@@ -198,7 +198,7 @@ class ListBox(tk.Frame):
         if self.dragged:
             return
 
-        self.remove_item(self.get_item_frame(event.widget))
+        self.remove_item(self.get_item_frame(event.widget))  # type: ignore
 
     def remove_item(self, item_frame: tk.Frame) -> None:
         if item_frame in self.items:
