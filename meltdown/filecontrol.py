@@ -45,6 +45,8 @@ class FileControl:
     def edit_files(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
+        from .display import display
+
         def on_right_click(event: Any, listbox: ListBox) -> None:
             menu = Menu()
             current_files = listbox.get_files()
@@ -62,7 +64,19 @@ class FileControl:
                 menu.add(text="Clear", command=lambda e: listbox.clear())
 
             inputs = files.get_list("files")
-            items = [f for f in inputs if f not in current_files]
+            all_items = [f for f in inputs if f not in current_files]
+            items = []
+
+            for item in all_items:
+                if utils.is_tab_page(item):
+                    tab_id = utils.get_tab_id(item)
+                    tab = display.get_tab(tab_id)
+
+                    if not tab:
+                        continue
+
+                items.append(item)
+
             items = items[: args.max_list_items]
 
             if items:
