@@ -437,7 +437,9 @@ class Display:
     def on_tabs_double_click(self) -> None:
         self.make_tab()
 
-    def show_tab_list(self, event: Any = None, mode: str = "normal") -> None:
+    def show_tab_list(
+        self, event: Any = None, mode: str = "normal", used: list[str] | None = None
+    ) -> None:
         from .widgets import widgets
         from .close import close
 
@@ -478,6 +480,9 @@ class Display:
         items = self.book.pages if args.reverse_tablist else reversed(self.book.pages)
 
         for i, page in enumerate(items):
+            if used and page.id_ in used:
+                continue
+
             if mode == "pins":
                 if not page.pin:
                     continue

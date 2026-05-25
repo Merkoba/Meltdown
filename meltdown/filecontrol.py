@@ -149,11 +149,23 @@ class FileControl:
 
         return files
 
+    def used_tabs(self) -> list[str]:
+        tabs = []
+        files = self.files
+
+        for file in files:
+            if utils.is_tab_page(file):
+                tab_id = utils.get_tab_id(file)
+                tabs.append(tab_id)
+
+        return tabs
+
     def pick_tab(self, ans: Any) -> None:
         from .display import display
 
         event = ans["event"] if ans else None
-        display.show_tab_list(event, "file")
+        used = self.used_tabs()
+        display.show_tab_list(event, "file", used=used)
 
     def tab_picked(self, tab_id: str | None = None) -> None:
         from .display import display
