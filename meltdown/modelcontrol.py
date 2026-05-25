@@ -26,15 +26,23 @@ class ModelControl:
         event: Any = None,
         target: tk.Widget | None = None,
         mode: str = "normal",
+        cmd: Callable[..., Any] | None = None,
+        alt_cmd: Callable[..., Any] | None = None,
     ) -> None:
         from .widgets import widgets
+
+        if not cmd:
+            cmd = lambda m: self.add_model(m)
+
+        if not alt_cmd:
+            alt_cmd = lambda m: self.forget(m, event)
 
         widgets.show_menu_items(
             "models",
             "models",
-            lambda m: self.add_model(m),
+            cmd,
             event,
-            alt_cmd=lambda m: self.forget(m, event),
+            alt_cmd,
             target=target,
             mode=mode,
             ignore=self.get(),
@@ -70,40 +78,18 @@ class ModelControl:
     ) -> None:
 
         def on_right_click(event: Any, modelbox: ModelBox) -> None:
-            menu = Menu()
-            current_models = modelbox.get_models()
             target_item: tk.Widget | None = modelbox.get_item_frame(event.widget)
 
             if target_item not in modelbox.items:
                 target_item = None
 
-            def paste() -> None:
-                ptext = utils.get_paste()
+            def cmd(item: str) -> None:
+                if target_item:
+                    modelbox.add_model(item, replace_item=target_item)  # type: ignore
+                elif item not in modelbox.get_models():
+                    modelbox.add_model(item)
 
-                if ptext:
-                    for line in filter(None, map(str.strip, ptext.split("\n"))):
-                        modelbox.add_model(line)
-
-            menu.add(text="Paste", command=lambda e: paste())
-
-            if current_models:
-                menu.add(text="Clear", command=lambda e: modelbox.clear())
-
-            inputs = files.get_list("models")
-            items = [f for f in inputs if f not in current_models]
-            items = items[: args.max_list_items]
-
-            if items:
-
-                def cmd(item: str) -> None:
-                    if target_item:
-                        modelbox.add_model(item, replace_item=target_item)  # type: ignore
-                    elif item not in modelbox.get_models():
-                        modelbox.add_model(item)
-
-                utils.fill_recent(menu, items, "\n".join(current_models), cmd)
-
-            menu.show(event)
+            self.show_context(event, mode="items", cmd=cmd)
 
         def add_model_cmd(ans: Any = None) -> None:
             def on_ok(name: Any) -> None:
