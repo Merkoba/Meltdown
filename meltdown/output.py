@@ -764,6 +764,30 @@ class Output(tk.Text):
         except tk.TclError:
             pass
 
+        self.configure(padx=0)
+        self.master.configure(background=self.cget("background"))
+        max_width = getattr(args, "max_output_width", 0)
+        current_pad = self.grid_info().get("padx", 0)
+
+        try:
+            if isinstance(current_pad, tuple):
+                right_pad = int(current_pad[-1])
+            elif isinstance(current_pad, str):
+                parts = current_pad.split()
+                right_pad = int(parts[-1])
+            else:
+                right_pad = int(current_pad)
+        except (ValueError, IndexError, TypeError):
+            right_pad = 0
+
+        available_width = self.winfo_width() + right_pad
+
+        if max_width and available_width > max_width:
+            pad = available_width - max_width
+            self.grid_configure(padx=(0, pad))
+        else:
+            self.grid_configure(padx=(0, 0))
+
         self.update_scroll()
 
     def check_auto_bottom(self, direction: str) -> None:

@@ -355,6 +355,7 @@ but never produce a dump."""
         self.tablink = "%|"
         self.load_tab_debouncer = 250
         self.clear_intro = True
+        self.max_output_width = 0
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -701,6 +702,7 @@ but never produce a dump."""
             "tablink",
             "locket_prompt",
             "load_tab_debouncer",
+            "max_output_width",
         ]
 
         for n_item in normals:

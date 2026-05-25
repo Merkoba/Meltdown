@@ -2102,5 +2102,11 @@ class ArgSpec:
             info="Don't clear the intro on the first prompt",
         )
 
+        self.add_argument(
+            "max_output_width",
+            type=int,
+            info="Limit the width of the output",
+        )
+
 
 argspec = ArgSpec()
