@@ -562,6 +562,7 @@ class App:
 
     def set_title(self, extra: str = "") -> None:
         from .args import args
+        from .config import config
         from .tasks import Tasks
 
         title = args.title
@@ -571,6 +572,9 @@ class App:
 
             if args.profile:
                 title += f" ({args.profile})"
+
+        if config.models:
+            title += f" - {" | ".join(config.models)}"
 
         if Tasks.enabled.is_set():
             title += " - Tasks Running"

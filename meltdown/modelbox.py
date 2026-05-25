@@ -264,5 +264,4 @@ class ModelBox(tk.Frame):
             dialog.top_frame.grid_rowconfigure(0, weight=1)
 
     def save_models(self) -> None:
-        config.models = self.get_models()
-        config.save()
+        config.set("models", self.get_models())

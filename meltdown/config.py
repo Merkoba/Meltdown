@@ -421,6 +421,7 @@ class Config:
     def set(
         self, key: str, value: Any, on_change: bool = True, prints: bool = False
     ) -> bool:
+        from .app import app
         from .widgets import widgets
         from .display import display
 
@@ -478,6 +479,8 @@ class Config:
                 from .inputcontrol import inputcontrol
 
                 inputcontrol.update_font()
+            elif key == "models":
+                app.set_title()
 
         return True
 
