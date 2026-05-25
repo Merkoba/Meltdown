@@ -809,7 +809,6 @@ class Models:
         first_content = False
         first_token_time = 0.0
         token_printed = False
-        last_token = " "
         buffer_date = 0.0
         tokens: list[str] = []
         buffer: list[str] = []
@@ -945,11 +944,7 @@ class Models:
                         if token == "\n":
                             if not token_printed:
                                 continue
-                        elif token == " ":
-                            if last_token == " ":
-                                continue
 
-                        last_token = token
                         c_token = token
 
                         if not token_printed:
