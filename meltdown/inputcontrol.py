@@ -474,7 +474,7 @@ class InputControl:
         else:
             self.show_context(event)
 
-    def show_context(self, event: Any = None, mode = "normal") -> None:
+    def show_context(self, event: Any = None, mode: str = "normal") -> None:
         from .widgets import widgets
 
         def action(text: str) -> None:

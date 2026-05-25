@@ -24,7 +24,6 @@ class ModelControl:
     def show_context(
         self,
         event: Any = None,
-        only_items: bool = False,
         target: tk.Widget | None = None,
         mode: str = "normal",
     ) -> None:
@@ -35,7 +34,6 @@ class ModelControl:
             "models",
             lambda m: self.set(m),
             event,
-            only_items=only_items,
             alt_cmd=lambda m: self.forget(m, event),
             target=target,
             mode=mode,
@@ -49,7 +47,7 @@ class ModelControl:
         self.show_context(event)
 
     def show_recent(self, event: Any = None, target: tk.Widget | None = None) -> None:
-        self.show_context(event, only_items=True, target=target)
+        self.show_context(event, mode="items", target=target)
 
     def change(self, name: str) -> None:
         if not name:
