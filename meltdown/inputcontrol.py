@@ -601,7 +601,6 @@ class InputControl:
     ) -> None:
         from .models import models
         from .display import display
-        from .widgets import widgets
 
         if not text:
             text = self.input.get()

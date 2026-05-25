@@ -137,7 +137,7 @@ class FileBox(tk.Frame):
             item_frame.pack(before=replace_item, fill="x", padx=2, pady=2)
         else:
             item_frame.pack(fill="x", padx=2, pady=2)
-            
+
         item_frame.file_path = str(path)  # type: ignore
 
         btn_rm = tk.Label(
@@ -187,7 +187,7 @@ class FileBox(tk.Frame):
         else:
             self.items.append(item_frame)
             self.after(10, lambda: self.canvas.yview_moveto(1.0))
-            
+
         self.save_files()
 
     def on_file_click(self, file_path: str) -> None:

@@ -23,7 +23,6 @@ from .commands import commands
 from .framedata import FrameData
 from .tips import tips
 from .files import files
-from .logs import logs
 from .utils import utils
 from .models import models
 from .autoscroll import autoscroll

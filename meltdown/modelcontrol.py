@@ -77,7 +77,6 @@ class ModelControl:
     def edit_models(
         self, maxed: bool = False, text: str | None = None, add_line: bool = False
     ) -> None:
-        from .display import display
 
         def on_right_click(event: Any, modelbox: ModelBox) -> None:
             menu = Menu()
@@ -148,7 +147,9 @@ class ModelControl:
             bind_rc(modelbox.inner_frame)
             orig_add_model = modelbox.add_model
 
-            def new_add_model(model_name: str, replace_item: tk.Frame | None = None) -> None:
+            def new_add_model(
+                model_name: str, replace_item: tk.Frame | None = None
+            ) -> None:
                 orig_add_model(model_name, replace_item=replace_item)
 
                 for item in modelbox.items:

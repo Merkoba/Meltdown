@@ -152,9 +152,6 @@ class ModelBox(tk.Frame):
         if self.dragged:
             return
 
-        # Could select the model here, but generally strings in this box are just for the list.
-        pass
-
     def on_middle_click(self, event: Any) -> None:
         if self.dragged:
             return

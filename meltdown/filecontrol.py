@@ -122,7 +122,9 @@ class FileControl:
             bind_rc(filebox.inner_frame)
             orig_add_file = filebox.add_file
 
-            def new_add_file(file_path: str, replace_item: tk.Frame | None = None) -> None:
+            def new_add_file(
+                file_path: str, replace_item: tk.Frame | None = None
+            ) -> None:
                 orig_add_file(file_path, replace_item=replace_item)
 
                 for item in filebox.items:

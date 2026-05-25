@@ -265,7 +265,7 @@ class Models:
 
         return "dummy"
 
-    def prompt_custom_key(self, api_base: str, job: 'Job') -> None:
+    def prompt_custom_key(self, api_base: str, job: Job) -> None:
         from .dialogs import Dialog
         from .paths import paths
 
@@ -408,7 +408,7 @@ class Models:
 
         return True
 
-    def use_model(self, job: 'Job') -> None:
+    def use_model(self, job: Job) -> None:
         if not self.get_api_keys(job.model):
             return
 
@@ -416,7 +416,7 @@ class Models:
         stop_event = threading.Event()
         self.stop_events[job.tab_id] = stop_event
 
-        def wrapper(job: 'Job', event: threading.Event) -> None:
+        def wrapper(job: Job, event: threading.Event) -> None:
             self.streaming_tabs.add(job.tab_id)
             app.root.after(0, app.do_checks)
 
@@ -424,7 +424,9 @@ class Models:
                 self.do_stream(job, event)
             finally:
 
-                def finalize(t_id: str = job.tab_id, e: threading.Event = event) -> None:
+                def finalize(
+                    t_id: str = job.tab_id, e: threading.Event = event
+                ) -> None:
                     if self.stop_events.get(t_id) is e:
                         self.streaming_tabs.discard(t_id)
                         self.stream_threads.pop(t_id, None)
@@ -441,12 +443,12 @@ class Models:
 
     def prepare_stream(
         self,
-        job: 'Job',
+        job: Job,
     ) -> tuple[list[dict[str, str]], Item] | None:
         model = job.model
 
         if not model:
-            return
+            return None
 
         prompt_text = job.prompt.get("text", "").strip()
         prompt_files = job.prompt.get("files", [])
@@ -665,9 +667,7 @@ class Models:
         display.stream_started(tab_id)
         return messages, convo_item
 
-    def do_stream(
-        self, job: 'Job', stop_event: threading.Event
-    ) -> None:
+    def do_stream(self, job: Job, stop_event: threading.Event) -> None:
         import litellm
         from litellm import completion
         from litellm.exceptions import AuthenticationError
@@ -716,9 +716,7 @@ class Models:
             if self.model_is_custom(model):
                 api_base = gen_config.get("api_base", "")
 
-                app.root.after(
-                    0, lambda: self.prompt_custom_key(api_base, job)
-                )
+                app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
             else:
                 display.print("Error: Invalid API Key or Authentication failed.")
 
@@ -769,7 +767,9 @@ class Models:
                 if stream_duration > 0.2:
                     tps_duration = stream_duration
 
-            tokens_per_second = self.calculate_tokens_per_second(res, tps_duration, model)
+            tokens_per_second = self.calculate_tokens_per_second(
+                res, tps_duration, model
+            )
 
             if tokens_per_second is not None:
                 try:
@@ -789,7 +789,7 @@ class Models:
     def process_stream(
         self,
         output: ModelResponse | CustomStreamWrapper,
-        job: 'Job',
+        job: Job,
         stop_event: threading.Event,
     ) -> tuple[str, float]:
         from litellm.exceptions import (
@@ -1051,7 +1051,7 @@ class Models:
     def process_instant(
         self,
         output: ModelResponse | Any | CustomStreamWrapper,
-        job: 'Job',
+        job: Job,
         stop_event: threading.Event,
     ) -> tuple[str, float]:
         from litellm import completion
@@ -1253,7 +1253,7 @@ class Models:
         stop_event = threading.Event()
         self.stop_events[job.tab_id] = stop_event
 
-        def wrapper(job: 'Job', event: threading.Event) -> None:
+        def wrapper(job: Job, event: threading.Event) -> None:
             self.streaming_tabs.add(job.tab_id)
             app.do_checks()
 
@@ -1272,9 +1272,7 @@ class Models:
         thread.daemon = True
         thread.start()
 
-    def do_generate_image(
-        self, job: 'Job', event: threading.Event
-    ) -> None:
+    def do_generate_image(self, job: Job, event: threading.Event) -> None:
         from litellm import image_generation
 
         prompt = job.prompt.get("text", "")
@@ -1484,7 +1482,9 @@ class Models:
 
         return text
 
-    def calculate_tokens_per_second(self, text: str, duration: float, model: str) -> float | None:
+    def calculate_tokens_per_second(
+        self, text: str, duration: float, model: str
+    ) -> float | None:
         if (not text) or (duration <= 0):
             return None
 
@@ -1829,7 +1829,7 @@ class Models:
 
         return self.format_tool_descriptions(descriptions)
 
-    def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, job: 'Job') -> str:
+    def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, job: Job) -> str:
         from litellm import completion
 
         tab_id = job.tab_id
@@ -1986,7 +1986,9 @@ class Models:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
 
-    def get_gen_config(self, messages: list[dict[str, Any]], model: str) -> dict[str, Any]:
+    def get_gen_config(
+        self, messages: list[dict[str, Any]], model: str
+    ) -> dict[str, Any]:
         gen_config = {
             "messages": messages,
             "stream": config.stream == "yes",
