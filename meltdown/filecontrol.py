@@ -98,9 +98,13 @@ class FileControl:
 
             menu.show(event)
 
+        def recent_model_cmd(ans: Any = None) -> None:
+            self.show_context(ans["event"], mode="items", target=ans["modelbox"])
+
         cmds = Commands()
         cmds.add("Browse", lambda e: self.browse(), no_hide=True)
         cmds.add("Tab", self.pick_tab, no_hide=True)
+        cmds.add("Recent", recent_model_cmd, no_hide=True)
         file_list = self.get()
 
         d = Dialog.show_filebox(
@@ -214,6 +218,25 @@ class FileControl:
             return None
 
         return self.dialog.filebox
+
+    def show_context(
+        self,
+        event: Any = None,
+        target: tk.Widget | None = None,
+        mode: str = "normal",
+    ) -> None:
+        from .widgets import widgets
+
+        widgets.show_menu_items(
+            "files",
+            "files",
+            lambda f: self.add_file(f),
+            event,
+            alt_cmd=lambda f: self.forget(f, event),
+            target=target,
+            mode=mode,
+            ignore=self.get(),
+        )
 
 
 filecontrol = FileControl()

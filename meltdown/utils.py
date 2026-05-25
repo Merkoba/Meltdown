@@ -604,7 +604,7 @@ class Utils:
             )
 
         for item in items:
-            if item in ignore:
+            if ignore and (item in ignore):
                 continue
 
             add_item(item)
