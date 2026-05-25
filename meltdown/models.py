@@ -347,9 +347,18 @@ class Models:
 
         models = self.get_models()
 
-        for model in models:
+        if not models:
+            return
+
+        if len(models) == 1:
             prompt["model"] = model
             self.use_model(prompt, tab_id)
+        else:
+            for model in models:
+                new_prompt = prompt.copy()
+                new_prompt["model"] = model
+                new_tab_id = display.make_tab(no_intro=True)
+                self.use_model(new_prompt, new_tab_id)
 
     def get_api_keys(self, model: str) -> None:
         if not model:
@@ -1523,7 +1532,7 @@ class Models:
 
     def get_models(self) -> str:
         models = config.models
-        return map(lambda m: variables.replace_variables(m), models)
+        return list(map(lambda m: variables.replace_variables(m), models))
 
     def handle_memory_tool(
         self,
