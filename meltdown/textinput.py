@@ -72,12 +72,12 @@ class TextInput(tk.Text):
             if self.get_selected_text():
                 start = self.index(tk.SEL_FIRST)
                 end = self.index(tk.SEL_LAST)
+                self.mark_set(tk.INSERT, start)
                 self.delete(start, end)
-                self.insert(tk.INSERT, text)
-            else:
-                self.insert(tk.INSERT, text)
 
-            self.focus_end()
+            self.insert(tk.INSERT, text)
+            self.focus_set()
+            self.see(tk.INSERT)
         except tk.TclError:
             pass
 
