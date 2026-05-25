@@ -102,12 +102,8 @@ class ModelControl:
             menu.show(event)
 
         def add_model_cmd(ans: Any = None) -> None:
-            def on_ok(entry: Any) -> None:
-                if entry and entry.get():
-                    mb = Dialog.current_modelbox
-
-                    if mb:
-                        mb.add_model(entry.get())  # type: ignore
+            def on_ok(name: Any) -> None:
+                self.add_model(name)
 
             Dialog.show_input("Add Model", on_ok)
 
@@ -153,6 +149,12 @@ class ModelControl:
 
                 for child in item.winfo_children():
                     bind_rc(child)
+
+    def add_model(self, model: str) -> None:
+        mb = Dialog.current_modelbox
+
+        if mb:
+            mb.add_model(model)  # type: ignore
 
 
 modelcontrol = ModelControl()
