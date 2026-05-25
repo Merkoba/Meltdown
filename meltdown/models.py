@@ -351,13 +351,16 @@ class Models:
             prompt["model"] = model
             self.use_model(prompt, tab_id)
 
-    def use_model(self, prompt: PromptArg, tab_id: str | None = None) -> None:
+    def get_api_keys(self, model: str) -> None:
+        if not model:
+            return False
+
         if self.model_is_gpt(model):
             self.read_openai_key()
 
             if not self.openai_key:
                 display.print(self.openai_key_error, tab_id=tab_id)
-                return
+                return False
 
             os.environ["OPENAI_API_KEY"] = self.openai_key
         elif self.model_is_gemini(model):
@@ -365,7 +368,7 @@ class Models:
 
             if not self.google_key:
                 display.print(self.google_key_error, tab_id=tab_id)
-                return
+                return False
 
             os.environ["GOOGLE_API_KEY"] = self.google_key
         elif self.model_is_claude(model):
@@ -373,7 +376,7 @@ class Models:
 
             if not self.anthropic_key:
                 display.print(self.anthropic_key_error, tab_id=tab_id)
-                return
+                return False
 
             os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
         elif self.model_is_kimi(model):
@@ -381,11 +384,17 @@ class Models:
 
             if not self.moonshot_key:
                 display.print(self.moonshot_key_error, tab_id=tab_id)
-                return
+                return False
 
             os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
         elif self.model_is_custom(model):
             pass
+
+        return True
+
+    def use_model(self, prompt: PromptArg, tab_id: str | None = None) -> None:
+        if not self.get_api_keys(prompt["model"]):
+            return
 
         self.stop_stream(tab_id)
         stop_event = threading.Event()
@@ -1200,13 +1209,7 @@ class Models:
         if not tab_id:
             tab_id = display.current_tab
 
-        if self.model_is_gemini(args.image_model):
-            if not self.load_google(tab_id, quiet=True):
-                return
-        elif self.model_is_claude(args.image_model):
-            if not self.load_anthropic(tab_id, quiet=True):
-                return
-        elif not self.load_openai(tab_id, quiet=True):
+        if not self.get_api_keys(args.image_model):
             return
 
         self.stop_stream(tab_id)
