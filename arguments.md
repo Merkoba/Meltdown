@@ -758,16 +758,6 @@ Action: store_true
 
 ---
 
-### compact-buttons
-
-Hide the buttons frame in compact mode
-
-Default: False
-
-Action: store_true
-
----
-
 ### compact-input
 
 Hide the input frame in compact mode

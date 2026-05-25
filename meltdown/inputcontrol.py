@@ -364,6 +364,7 @@ class InputBox(tk.Text):
     def paste(self) -> None:
         utils.text_paste(self)
 
+
 class InputControl:
     def __init__(self) -> None:
         self.history_index = -1

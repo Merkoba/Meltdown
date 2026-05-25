@@ -557,11 +557,11 @@ class Widgets:
             return
 
         if isinstance(widget, (InputBox, ListBox)):
-            widget.paste()  # type: ignore
+            widget.paste()
             return
 
         utils.paste(widget)
-        widget.focus_end()  # type: ignore
+        widget.focus_end()
 
         if config.exists(key):
             config.update(key)

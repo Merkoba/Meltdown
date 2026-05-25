@@ -782,15 +782,15 @@ class Utils:
             if not text:
                 return
 
-            if widget.get_selected_text():
+            if widget.get_selected_text():  # type: ignore
                 start = widget.index(tk.SEL_FIRST)
                 end = widget.index(tk.SEL_LAST)
                 widget.delete(start, end)
                 widget.insert(tk.INSERT, text)
             else:
-                widget.insert_text(text)
+                widget.insert_text(text)  # type: ignore
 
-            widget.focus_end()
+            widget.focus_end()  # type: ignore
         except tk.TclError:
             pass
 
