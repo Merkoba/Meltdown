@@ -965,7 +965,7 @@ class Models:
                             buffer_date = now
 
             if in_thinking_block and args.show_thinking:
-                closing_tag = "\n</think>"
+                closing_tag = "\n</think>\n"
                 add_token(closing_tag)
                 buffer.append(closing_tag)
 
