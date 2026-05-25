@@ -415,12 +415,12 @@ class Models:
         if not self.get_api_keys(job):
             return
 
+        self.stop_stream(job.tab_id)
         prepared = self.prepare_stream(job)
 
         if not prepared:
             return
 
-        self.stop_stream(job.tab_id)
         stop_event = threading.Event()
         self.stop_events[job.tab_id] = stop_event
 
