@@ -123,17 +123,17 @@ class Widgets:
 
         ToolTip(self.stop_button, tips["stop_button"])
 
-        self.top_button = widgetutils.make_button(
-            frame_data_model, "Top", lambda: display.to_top()
-        )
-
-        ToolTip(self.top_button, tips["top_button"])
-
         self.clear_button = widgetutils.make_button(
             frame_data_model, "Clear", lambda: display.clear()
         )
 
         ToolTip(self.clear_button, tips["clear_button"])
+
+        self.top_button = widgetutils.make_button(
+            frame_data_model, "Top", lambda: display.to_top()
+        )
+
+        ToolTip(self.top_button, tips["top_button"])
 
         self.close_button = widgetutils.make_button(
             frame_data_model, "Close", lambda: close.close()

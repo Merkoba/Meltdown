@@ -530,7 +530,6 @@ class Dialog:
             Dialog.dialog_stack[-1].root.grab_release()
 
         Dialog.dialog_stack.append(self)
-        self.root.grab_set()
 
         def on_click(e: Any) -> None:
             if Dialog.current() != self:
@@ -610,6 +609,15 @@ class Dialog:
         self.root.place(x=x, y=y)
         self.root.lift()
         self.root.focus_set()
+        self.do_grab()
+
+    def do_grab(self) -> None:
+        if not self.root.winfo_exists():
+            return
+        try:
+            self.root.grab_set()
+        except tk.TclError:
+            self.root.after(10, self.do_grab)
 
     def hide(self) -> None:
         from .tooltips import ToolTip
@@ -634,7 +642,7 @@ class Dialog:
 
         if Dialog.dialog_stack:
             top = Dialog.dialog_stack[-1]
-            top.root.grab_set()
+            top.do_grab()
 
             if top.textbox:
                 top.textbox.focus_set()
