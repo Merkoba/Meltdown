@@ -415,16 +415,25 @@ class Models:
         if not self.get_api_keys(job):
             return
 
+        prepared = self.prepare_stream(job)
+
+        if not prepared:
+            return
+
         self.stop_stream(job.tab_id)
         stop_event = threading.Event()
         self.stop_events[job.tab_id] = stop_event
 
-        def wrapper(job: Job, event: threading.Event) -> None:
+        def wrapper(
+            job: Job,
+            event: threading.Event,
+            prep_data: tuple[list[dict[str, str]], Item],
+        ) -> None:
             self.streaming_tabs.add(job.tab_id)
             app.root.after(0, app.do_checks)
 
             try:
-                self.do_stream(job, event)
+                self.do_stream(job, event, prep_data)
             finally:
 
                 def finalize(
@@ -439,7 +448,7 @@ class Models:
 
                 app.root.after(0, finalize)
 
-        thread = threading.Thread(target=lambda: wrapper(job, stop_event))
+        thread = threading.Thread(target=lambda: wrapper(job, stop_event, prepared))
         self.stream_threads[job.tab_id] = thread
         thread.daemon = True
         thread.start()
@@ -670,7 +679,12 @@ class Models:
         display.stream_started(tab_id)
         return messages, convo_item
 
-    def do_stream(self, job: Job, stop_event: threading.Event) -> None:
+    def do_stream(
+        self,
+        job: Job,
+        stop_event: threading.Event,
+        prepared: tuple[list[dict[str, str]], Item],
+    ) -> None:
         import litellm
         from litellm import completion
         from litellm.exceptions import AuthenticationError
@@ -679,8 +693,6 @@ class Models:
 
         if args.debug:
             litellm._turn_on_debug()  # type: ignore
-
-        prepared = self.prepare_stream(job)
 
         if not prepared:
             return
@@ -721,18 +733,26 @@ class Models:
 
                 app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
             else:
-                display.print("Error: Invalid API Key or Authentication failed.")
+                app.root.after(
+                    0,
+                    lambda: display.print(
+                        "Error: Invalid API Key or Authentication failed."
+                    ),
+                )
 
             self.stream_loading_tabs.discard(tab_id)
             return
         except BaseException as e:
             utils.error(e)
 
-            display.print(
-                "Error: model failed to stream."
-                " You might not have access to this particular model,"
-                " not enough credits, invalid API key,"
-                " or there is no internet connection."
+            app.root.after(
+                0,
+                lambda: display.print(
+                    "Error: model failed to stream."
+                    " You might not have access to this particular model,"
+                    " not enough credits, invalid API key,"
+                    " or there is no internet connection."
+                ),
             )
 
             self.stream_loading_tabs.discard(tab_id)

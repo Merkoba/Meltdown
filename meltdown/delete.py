@@ -67,7 +67,6 @@ class Delete:
 
             output = tabconvo.tab.get_output()
             yview = output.yview()
-
             session.save()
             display.reset_tab(tabconvo.tab)
 

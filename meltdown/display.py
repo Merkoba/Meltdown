@@ -306,9 +306,14 @@ class Display:
         self.cancel_load()
 
         if not tab.loaded:
-            self.load_after = app.root.after(
-                args.load_tab_debouncer, self.do_load_tab, tab.tab_id
-            )
+            tabconvo = self.get_tab_convo(tab.tab_id)
+
+            if tabconvo and not tabconvo.convo.items:
+                self.load_tab(tab.tab_id)
+            else:
+                self.load_after = app.root.after(
+                    args.load_tab_debouncer, self.do_load_tab, tab.tab_id
+                )
 
         autoscroll.stop()
         tab.get_output().reset_drag()
