@@ -566,14 +566,45 @@ class Output(tk.Text):
         self.bind("<Control-Shift-Button-4>", lambda e: self.move_left())
         self.bind("<Control-Shift-Button-5>", lambda e: self.move_right())
 
-        self.parent.bind("<Button-4>", lambda e: mousewheel_up() if e.widget != self else None)
-        self.parent.bind("<Button-5>", lambda e: mousewheel_down() if e.widget != self else None)
-        self.parent.bind("<Shift-Button-4>", lambda e: self.tab_left() if e.widget != self else None)
-        self.parent.bind("<Shift-Button-5>", lambda e: self.tab_right() if e.widget != self else None)
-        self.parent.bind("<Control-Button-4>", lambda e: self.increase_font() if e.widget != self else None)
-        self.parent.bind("<Control-Button-5>", lambda e: self.decrease_font() if e.widget != self else None)
-        self.parent.bind("<Control-Shift-Button-4>", lambda e: self.move_left() if e.widget != self else None)
-        self.parent.bind("<Control-Shift-Button-5>", lambda e: self.move_right() if e.widget != self else None)
+        self.parent.bind(
+            "<Button-4>",
+            lambda e: mousewheel_up() if e.widget != self else None,  # type: ignore
+        )
+
+        self.parent.bind(
+            "<Button-5>",
+            lambda e: mousewheel_down() if e.widget != self else None,  # type: ignore
+        )
+
+        self.parent.bind(
+            "<Shift-Button-4>",
+            lambda e: self.tab_left() if e.widget != self else None,  # type: ignore
+        )
+
+        self.parent.bind(
+            "<Shift-Button-5>",
+            lambda e: self.tab_right() if e.widget != self else None,  # type: ignore
+        )
+
+        self.parent.bind(
+            "<Control-Button-4>",
+            lambda e: self.increase_font() if e.widget != self else None,  # type: ignore
+        )
+
+        self.parent.bind(
+            "<Control-Button-5>",
+            lambda e: self.decrease_font() if e.widget != self else None,  # type: ignore
+        )
+
+        self.parent.bind(
+            "<Control-Shift-Button-4>",
+            lambda e: self.move_left() if e.widget != self else None,  # type: ignore
+        )
+
+        self.parent.bind(
+            "<Control-Shift-Button-5>",
+            lambda e: self.move_right() if e.widget != self else None,  # type: ignore
+        )
 
         self.bind("<Prior>", lambda e: scroll_up())
         self.bind("<Control-Prior>", lambda e: scroll_up(True))
