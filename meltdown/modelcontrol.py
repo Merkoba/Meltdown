@@ -46,8 +46,8 @@ class ModelControl:
             ignore=self.get(),
         )
 
-    def set(self, m: str) -> None:
-        config.set("models", m)
+    def set(self, models: list[str]) -> None:
+        config.set("models", models)
 
     def forget(self, m: str, event: Any) -> None:
         files.remove_model(m)
@@ -67,7 +67,7 @@ class ModelControl:
 
         for item in list:
             if name in item.lower():
-                self.set(item)
+                self.set([item])
                 return
 
     def edit_models(
