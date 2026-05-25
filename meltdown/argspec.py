@@ -598,12 +598,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "compact_buttons",
-            action="store_true",
-            info="Hide the buttons frame in compact mode",
-        )
-
-        self.add_argument(
             "compact_input",
             action="store_true",
             info="Hide the input frame in compact mode",

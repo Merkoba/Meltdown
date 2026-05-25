@@ -18,7 +18,7 @@ from .tooltips import ToolTip
 from .menus import Menu
 
 
-class ListBox(tk.Frame):
+class FileBox(tk.Frame):
     def __init__(self, parent: tk.Widget, *pargs: Any, **kwargs: Any) -> None:
         super().__init__(parent, *pargs, **kwargs)
         self.configure(background=app.theme.dialog_background)

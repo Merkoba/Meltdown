@@ -323,7 +323,7 @@ class Theme:
         style.configure("Normal.TCombobox", padding=[4, 0, 0, 0])
         app.root.option_add("*TCombobox*Listbox.font", ("sans-serif", 13))
 
-        # Ensure visible hover/active highlights in classic Tk widgets used for menus/listboxes.
+        # Ensure visible hover/active highlights in classic Tk widgets.
         # This avoids platform-specific branches by setting option database values globally.
         # Menus (classic Tk "Menu")
         app.root.option_add("*Menu.activeBackground", self.menu_hover_background)

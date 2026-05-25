@@ -92,7 +92,6 @@ but never produce a dump."""
         self.compact_model = False
         self.compact_details_1 = False
         self.compact_details_2 = False
-        self.compact_buttons = False
         self.compact_input = False
         self.show_intro = True
         self.show_header = True
@@ -513,7 +512,6 @@ but never produce a dump."""
             "andchar",
             "compact_details_1",
             "compact_details_2",
-            "compact_buttons",
             "compact_model",
             "compact_input",
             "autorun",
@@ -732,7 +730,6 @@ but never produce a dump."""
             self.compact_model = True
             self.compact_details_1 = True
             self.compact_details_2 = True
-            self.compact_buttons = True
             self.compact_input = True
             self.show_tabs = False
             self.show_intro = False

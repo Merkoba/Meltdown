@@ -11,7 +11,7 @@ from .args import args
 from .utils import utils
 from .files import files
 from .dialogs import Dialog, Commands
-from .listbox import ListBox
+from .filebox import FileBox
 from .menus import Menu
 
 
@@ -35,11 +35,11 @@ class FileControl:
             if mode == "add":
                 self.add_file(file)
             else:
-                self.set_listbox(file)
+                self.set_filebox(file)
 
     def add_file(self, file: str | Path) -> None:
         file = str(file)
-        lb = self.get_listbox()
+        lb = self.get_filebox()
 
         if lb:
             lb.add_file(file)
@@ -49,21 +49,21 @@ class FileControl:
     ) -> None:
         from .display import display
 
-        def on_right_click(event: Any, listbox: ListBox) -> None:
+        def on_right_click(event: Any, filebox: FileBox) -> None:
             menu = Menu()
-            current_files = listbox.get_files()
+            current_files = filebox.get_files()
 
             def paste() -> None:
                 ptext = utils.get_paste()
 
                 if ptext:
                     for line in filter(None, map(str.strip, ptext.split("\n"))):
-                        listbox.add_file(line)
+                        filebox.add_file(line)
 
             menu.add(text="Paste", command=lambda e: paste())
 
             if current_files:
-                menu.add(text="Clear", command=lambda e: listbox.clear())
+                menu.add(text="Clear", command=lambda e: filebox.clear())
 
             inputs = files.get_list("files")
             all_items = [f for f in inputs if f not in current_files]
@@ -84,8 +84,8 @@ class FileControl:
             if items:
 
                 def cmd(item: str) -> None:
-                    if item not in listbox.get_files():
-                        listbox.add_file(item)
+                    if item not in filebox.get_files():
+                        filebox.add_file(item)
 
                 utils.fill_recent(menu, items, "\n".join(current_files), cmd)
 
@@ -96,7 +96,7 @@ class FileControl:
         cmds.add("Tab", self.pick_tab, no_hide=True)
         file_list = self.get()
 
-        Dialog.show_listbox(
+        Dialog.show_filebox(
             "files",
             "Files or Tabs for Context",
             files=file_list,
@@ -104,32 +104,32 @@ class FileControl:
             start_maximized=maxed,
         )
 
-        listbox = Dialog.current_listbox
+        filebox = Dialog.current_filebox
 
-        if isinstance(listbox, ListBox):
+        if isinstance(filebox, FileBox):
 
             def bind_rc(w: tk.Widget | tk.Toplevel) -> None:
-                w.bind("<Button-3>", lambda e: on_right_click(e, listbox))
+                w.bind("<Button-3>", lambda e: on_right_click(e, filebox))
 
-            bind_rc(listbox)
-            bind_rc(listbox.canvas)
-            bind_rc(listbox.inner_frame)
+            bind_rc(filebox)
+            bind_rc(filebox.canvas)
+            bind_rc(filebox.inner_frame)
 
-            orig_add_file = listbox.add_file
+            orig_add_file = filebox.add_file
 
             def new_add_file(file_path: str) -> None:
                 orig_add_file(file_path)
 
-                if listbox.items:
-                    last_item = listbox.items[-1]
+                if filebox.items:
+                    last_item = filebox.items[-1]
                     bind_rc(last_item)
 
                     for child in last_item.winfo_children():
                         bind_rc(child)
 
-            listbox.add_file = new_add_file  # type: ignore[method-assign]
+            filebox.add_file = new_add_file  # type: ignore[method-assign]
 
-            for item in listbox.items:
+            for item in filebox.items:
                 bind_rc(item)
 
                 for child in item.winfo_children():
@@ -181,7 +181,7 @@ class FileControl:
         if args.browse_file_add:
             self.add_file(text)
         else:
-            self.set_listbox(text)
+            self.set_filebox(text)
 
     def browse(self) -> None:
         if args.browse_file_add:
@@ -192,16 +192,16 @@ class FileControl:
     def clear(self) -> None:
         self.set([])
 
-    def set_listbox(self, file: str) -> None:
-        lb = self.get_listbox()
+    def set_filebox(self, file: str) -> None:
+        lb = self.get_filebox()
 
         if lb:
             lb.clear()
             lb.add_file(file)
 
-    def get_listbox(self) -> ListBox | None:
-        if isinstance(Dialog.current_listbox, ListBox):
-            return Dialog.current_listbox
+    def get_filebox(self) -> FileBox | None:
+        if isinstance(Dialog.current_filebox, FileBox):
+            return Dialog.current_filebox
 
         return None
 

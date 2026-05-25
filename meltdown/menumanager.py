@@ -104,10 +104,15 @@ class ModelMenu:
 
     def make(self) -> None:
 
-        # rebuild menu each time to reflect current load state
         self.menu.clear()
 
-        # Existing items
+        self.menu.add(
+            "Recent",
+            lambda e: modelcontrol.show_recent(
+                e, target=MenuManager.get_model_button()
+            ),
+        )
+
         self.menu.add(
             "Recent",
             lambda e: modelcontrol.show_recent(

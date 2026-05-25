@@ -15,7 +15,6 @@ from .tooltips import ToolTip
 from .menus import Menu
 from .dialogs import Dialog
 from .entrybox import EntryBox
-from .modelcontrol import modelcontrol
 from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol, InputBox
 from .display import display
@@ -95,6 +94,12 @@ class Widgets:
         frame_data_model = widgetutils.make_frame()
         self.model_frame = frame_data_model.frame
 
+        self.main_menu_button = widgetutils.make_button(
+            frame_data_model, "Menu", lambda e: self.show_main_menu(e)
+        )
+
+        ToolTip(self.main_menu_button, tips["main_menu"])
+
         self.model_menu_button = widgetutils.make_button(
             frame_data_model,
             "Model",
@@ -103,92 +108,53 @@ class Widgets:
 
         ToolTip(self.model_menu_button, tips["model_menu"])
 
-        self.model = widgetutils.make_entry(frame_data_model)
-        frame_data_model.expand()
-        self.model.bind_mousewheel()
-        ToolTip(self.model, tips["model"])
-
         self.compact_button = widgetutils.make_button(
             frame_data_model, "Compact", lambda e: app.toggle_compact()
         )
 
         ToolTip(self.compact_button, tips["compact_button"])
 
-        self.main_menu_button = widgetutils.make_button(
-            frame_data_model, "Menu", lambda e: self.show_main_menu(e)
-        )
-
-        ToolTip(self.main_menu_button, tips["main_menu"])
-
-        # Scrollers
-        scrollers.add(self, "details_1")
-        scrollers.add(self, "details_2")
-
-        # Buttons
-        frame_data_buttons = widgetutils.make_frame()
-        self.buttons_frame = frame_data_buttons.frame
-
         self.stop_button = widgetutils.make_button(
-            frame_data_buttons, "Stop", lambda: self.stop_stream()
+            frame_data_model, "Stop", lambda: self.stop_stream()
         )
 
-        frame_data_buttons.expand()
         ToolTip(self.stop_button, tips["stop_button"])
 
         self.new_button = widgetutils.make_button(
-            frame_data_buttons, "New", lambda: display.new_tab()
+            frame_data_model, "New", lambda: display.new_tab()
         )
 
-        frame_data_buttons.expand()
         ToolTip(self.new_button, tips["new_button"])
 
         self.clear_button = widgetutils.make_button(
-            frame_data_buttons, "Clear", lambda: display.clear()
+            frame_data_model, "Clear", lambda: display.clear()
         )
 
-        frame_data_buttons.expand()
         ToolTip(self.clear_button, tips["clear_button"])
 
         self.close_button = widgetutils.make_button(
-            frame_data_buttons, "Close", lambda: close.close()
+            frame_data_model, "Close", lambda: close.close()
         )
 
-        frame_data_buttons.expand()
         ToolTip(self.close_button, tips["close_button"])
 
         self.top_button = widgetutils.make_button(
-            frame_data_buttons, "Top", lambda: display.to_top()
+            frame_data_model, "Top", lambda: display.to_top()
         )
 
-        frame_data_buttons.expand()
         ToolTip(self.top_button, tips["top_button"])
 
-        self.tab_menu_button = self.more_menu_button = widgetutils.make_button(
-            frame_data_buttons,
-            "Tab",
-            lambda e: self.show_tab_menu(e),
-        )
-
-        ToolTip(self.more_menu_button, tips["tab_menu"])
-        frame_data_buttons.expand()
-
-        self.save_button = widgetutils.make_button(
-            frame_data_buttons,
-            "Save",
-            lambda: logs.to_text(),
-        )
-
-        ToolTip(self.save_button, "Save log as text")
-        frame_data_buttons.expand()
-
         self.more_menu_button = widgetutils.make_button(
-            frame_data_buttons,
+            frame_data_model,
             "More",
             lambda e: self.show_more_menu(e),
         )
 
         ToolTip(self.more_menu_button, tips["more_menu"])
-        frame_data_buttons.expand()
+
+        # Scrollers
+        scrollers.add(self, "details_1")
+        scrollers.add(self, "details_2")
 
         # Display
         app.main_frame.grid_rowconfigure(FrameData.frame_number, weight=1)
@@ -247,7 +213,6 @@ class Widgets:
         from .display import display
         from .details import details
 
-        modelcontrol.fill()
         inputcontrol.fill()
         details.add_items()
 
@@ -346,7 +311,6 @@ class Widgets:
             "<Button-2>", lambda e: display.new_tab(position="start")
         )
 
-        modelcontrol.bind()
         inputcontrol.bind()
 
     def add_common_commands(self, menu: Menu, key: str) -> None:
@@ -689,8 +653,6 @@ class Widgets:
 
         if widget == self.input:
             inputcontrol.show_menu()
-        elif widget == self.model:
-            modelcontrol.show_context()
 
     def use_gpt(self, name: str) -> None:
         config.set("model", name)

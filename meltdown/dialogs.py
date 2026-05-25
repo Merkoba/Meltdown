@@ -34,7 +34,7 @@ class Command:
                 "entry": Dialog.get_entry(),
                 "msgbox": Dialog.get_msgbox(),
                 "textbox": Dialog.get_textbox(),
-                "listbox": Dialog.get_listbox(),
+                "filebox": Dialog.get_filebox(),
             }
 
             if not self.no_hide:
@@ -62,7 +62,7 @@ class Commands:
 class Dialog:
     current_dialog: Dialog | None = None
     current_textbox: tk.Widget | None = None
-    current_listbox: tk.Widget | None = None
+    current_filebox: tk.Widget | None = None
 
     @staticmethod
     def open() -> bool:
@@ -93,9 +93,9 @@ class Dialog:
         return ""
 
     @staticmethod
-    def get_listbox() -> list[str]:
-        if Dialog.current_listbox:
-            return Dialog.current_listbox.get_files()  # type: ignore
+    def get_filebox() -> list[str]:
+        if Dialog.current_filebox:
+            return Dialog.current_filebox.get_files()  # type: ignore
 
         return []
 
@@ -389,21 +389,21 @@ class Dialog:
             textbox.max()
 
     @staticmethod
-    def show_listbox(
+    def show_filebox(
         id_: str,
         text: str,
         files: list[str] | None = None,
         commands: Commands | None = None,
         start_maximized: bool = False,
     ) -> None:
-        from .listbox import ListBox
+        from .filebox import FileBox
 
         if Dialog.open():
             curr = Dialog.current_dialog
 
             if curr:
                 if curr.id == id_:
-                    lb = Dialog.current_listbox
+                    lb = Dialog.current_filebox
 
                     if lb:
                         lb.focus_set()
@@ -411,17 +411,17 @@ class Dialog:
                     return
 
         dialog = Dialog(text, top_frame=True, id_=id_)
-        listbox = ListBox(dialog.top_frame)
-        listbox.pack(padx=3, pady=3, expand=True, fill=tk.BOTH)
+        filebox = FileBox(dialog.top_frame)
+        filebox.pack(padx=3, pady=3, expand=True, fill=tk.BOTH)
 
         if files:
             for f in files:
-                listbox.add_file(f)
+                filebox.add_file(f)
 
-        Dialog.current_listbox = listbox
+        Dialog.current_filebox = filebox
 
         def do_max() -> None:
-            listbox.max()
+            filebox.max()
 
         dialog.build_commands(dialog, commands)
         dialog.make_button("Max", lambda: do_max())
@@ -429,7 +429,7 @@ class Dialog:
         dialog.highlight_no_button()
 
         if start_maximized:
-            listbox.max()
+            filebox.max()
 
     @staticmethod
     def hide_all() -> None:
@@ -462,7 +462,7 @@ class Dialog:
 
         Dialog.current_dialog = self
         Dialog.current_textbox = None
-        Dialog.current_listbox = None
+        Dialog.current_filebox = None
 
     def make(self, text: str, with_top_frame: bool = False) -> None:
         from .menus import Menu

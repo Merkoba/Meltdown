@@ -59,7 +59,6 @@ class App:
         self.model_frame_enabled = True
         self.details_1_frame_enabled = True
         self.details_2_frame_enabled = True
-        self.buttons_frame_enabled = True
         self.file_frame_enabled = True
         self.input_frame_enabled = True
         self.running = True
@@ -367,9 +366,6 @@ class App:
             if args.compact_details_2:
                 self.hide_frame("details_2")
 
-            if args.compact_buttons:
-                self.hide_frame("buttons")
-
             if args.compact_input:
                 self.hide_frame("input")
         else:
@@ -382,7 +378,6 @@ class App:
         self.show_frame("model")
         self.show_frame("details_1")
         self.show_frame("details_2")
-        self.show_frame("buttons")
         self.show_frame("input")
         self.after_compact(False)
 
