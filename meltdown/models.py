@@ -34,6 +34,14 @@ PromptArg = dict[str, Any]
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
+class Job:
+    def __init__(self, tab_id: str, prompt: PromptArg, model: str = "") -> None:
+        self.tab_id = tab_id
+        self.prompt = prompt
+        self.model = model
+        self.is_image = False
+
+
 class Models:
     def __init__(self) -> None:
         self.mode = None
@@ -257,7 +265,7 @@ class Models:
 
         return "dummy"
 
-    def prompt_custom_key(self, api_base: str, tab_id: str, prompt: PromptArg) -> None:
+    def prompt_custom_key(self, api_base: str, job: 'Job') -> None:
         from .dialogs import Dialog
         from .paths import paths
 
@@ -270,7 +278,7 @@ class Models:
             key_path = paths.custom_keys / f"{safe_name}.txt"
 
             filesctrl.write(key_path, key)
-            self.stream(prompt, tab_id)
+            self.use_model(job)
 
         current_key = self.get_custom_key(api_base)
 
@@ -351,14 +359,13 @@ class Models:
             return
 
         if len(models) == 1:
-            prompt["model"] = model
-            self.use_model(prompt, tab_id)
+            job = Job(tab_id, prompt, models[0])
+            self.use_model(job)
         else:
             for model in models:
-                new_prompt = prompt.copy()
-                new_prompt["model"] = model
                 new_tab_id = display.make_tab(no_intro=True)
-                self.use_model(new_prompt, new_tab_id)
+                job = Job(new_tab_id, prompt.copy(), model)
+                self.use_model(job)
 
     def get_api_keys(self, model: str) -> None:
         if not model:
@@ -401,23 +408,23 @@ class Models:
 
         return True
 
-    def use_model(self, prompt: PromptArg, tab_id: str | None = None) -> None:
-        if not self.get_api_keys(prompt["model"]):
+    def use_model(self, job: 'Job') -> None:
+        if not self.get_api_keys(job.model):
             return
 
-        self.stop_stream(tab_id)
+        self.stop_stream(job.tab_id)
         stop_event = threading.Event()
-        self.stop_events[tab_id] = stop_event
+        self.stop_events[job.tab_id] = stop_event
 
-        def wrapper(prompt: PromptArg, tab_id: str, event: threading.Event) -> None:
-            self.streaming_tabs.add(tab_id)
+        def wrapper(job: 'Job', event: threading.Event) -> None:
+            self.streaming_tabs.add(job.tab_id)
             app.root.after(0, app.do_checks)
 
             try:
-                self.do_stream(prompt, tab_id, event)
+                self.do_stream(job, event)
             finally:
 
-                def finalize(t_id: str = tab_id, e: threading.Event = event) -> None:
+                def finalize(t_id: str = job.tab_id, e: threading.Event = event) -> None:
                     if self.stop_events.get(t_id) is e:
                         self.streaming_tabs.discard(t_id)
                         self.stream_threads.pop(t_id, None)
@@ -427,28 +434,28 @@ class Models:
 
                 app.root.after(0, finalize)
 
-        thread = threading.Thread(target=lambda: wrapper(prompt, tab_id, stop_event))
-        self.stream_threads[tab_id] = thread
+        thread = threading.Thread(target=lambda: wrapper(job, stop_event))
+        self.stream_threads[job.tab_id] = thread
         thread.daemon = True
         thread.start()
 
     def prepare_stream(
         self,
-        prompt: PromptArg,
-        tab_id: str,
+        job: 'Job',
     ) -> tuple[list[dict[str, str]], Item] | None:
-        model = prompt.get("model", None)
+        model = job.model
 
         if not model:
             return
 
-        prompt_text = prompt.get("text", "").strip()
-        prompt_files = prompt.get("files", [])
-        prompt_user = prompt.get("user", "").strip()
-        no_history = prompt.get("no_history", False)
-        history_cutoff = prompt.get("history_cutoff", -1)
-        internal = prompt.get("internal", None)
+        prompt_text = job.prompt.get("text", "").strip()
+        prompt_files = job.prompt.get("files", [])
+        prompt_user = job.prompt.get("user", "").strip()
+        no_history = job.prompt.get("no_history", False)
+        history_cutoff = job.prompt.get("history_cutoff", -1)
+        internal = job.prompt.get("internal", None)
         original_files = prompt_files
+        tab_id = job.tab_id
 
         for pf in prompt_files:
             if utils.is_tab_page(pf):
@@ -659,7 +666,7 @@ class Models:
         return messages, convo_item
 
     def do_stream(
-        self, prompt: PromptArg, tab_id: str, stop_event: threading.Event
+        self, job: 'Job', stop_event: threading.Event
     ) -> None:
         import litellm
         from litellm import completion
@@ -670,12 +677,13 @@ class Models:
         if args.debug:
             litellm._turn_on_debug()  # type: ignore
 
-        prepared = self.prepare_stream(prompt, tab_id)
+        prepared = self.prepare_stream(job)
 
         if not prepared:
             return
 
-        model = prompt["model"]
+        model = job.model
+        tab_id = job.tab_id
 
         if not model:
             return
@@ -685,7 +693,7 @@ class Models:
         if not tabconvo:
             return
 
-        files = prompt.get("files", [])
+        files = job.prompt.get("files", [])
 
         if files:
             for f in files:
@@ -709,7 +717,7 @@ class Models:
                 api_base = gen_config.get("api_base", "")
 
                 app.root.after(
-                    0, lambda: self.prompt_custom_key(api_base, tab_id, prompt)
+                    0, lambda: self.prompt_custom_key(api_base, job)
                 )
             else:
                 display.print("Error: Invalid API Key or Authentication failed.")
@@ -739,9 +747,9 @@ class Models:
 
         try:
             if config.stream == "yes":
-                ans, start_gen = self.process_stream(output, tab_id, stop_event, model=model)
+                ans, start_gen = self.process_stream(output, job, stop_event)
             else:
-                ans, start_gen = self.process_instant(output, tab_id, stop_event, model=model)
+                ans, start_gen = self.process_instant(output, job, stop_event)
         except BaseException as e:
             utils.error(e)
             return
@@ -781,9 +789,8 @@ class Models:
     def process_stream(
         self,
         output: ModelResponse | CustomStreamWrapper,
-        tab_id: str,
+        job: 'Job',
         stop_event: threading.Event,
-        model: str,
     ) -> tuple[str, float]:
         from litellm.exceptions import (
             InternalServerError,
@@ -792,6 +799,8 @@ class Models:
             Timeout,
         )
 
+        tab_id = job.tab_id
+        model = job.model
         broken = False
         in_thinking_block = False
         in_literal_thinking_block = False
@@ -971,7 +980,7 @@ class Models:
                     display.remove_last_ai(tab_id)
                     display.prompt("ai", text=desc, tab_id=tab_id)
 
-                tool_response = self.handle_tool_calls(tool_calls_buffer, tab_id, model)
+                tool_response = self.handle_tool_calls(tool_calls_buffer, job)
 
                 if tool_response:
                     if not first_content:
@@ -1042,11 +1051,13 @@ class Models:
     def process_instant(
         self,
         output: ModelResponse | Any | CustomStreamWrapper,
-        tab_id: str,
+        job: 'Job',
         stop_event: threading.Event,
-        model: str,
     ) -> tuple[str, float]:
         from litellm import completion
+
+        tab_id = job.tab_id
+        model = job.model
 
         try:
             if stop_event.is_set():
@@ -1230,38 +1241,45 @@ class Models:
         if not tab_id:
             tab_id = display.current_tab
 
-        if not self.get_api_keys(args.image_model):
+        model = args.image_model
+
+        if not self.get_api_keys(model):
             return
 
-        self.stop_stream(tab_id)
-        stop_event = threading.Event()
-        self.stop_events[tab_id] = stop_event
+        job = Job(tab_id, {"text": prompt}, model)
+        job.is_image = True
 
-        def wrapper(prompt: str, tab_id: str, event: threading.Event) -> None:
-            self.streaming_tabs.add(tab_id)
+        self.stop_stream(job.tab_id)
+        stop_event = threading.Event()
+        self.stop_events[job.tab_id] = stop_event
+
+        def wrapper(job: 'Job', event: threading.Event) -> None:
+            self.streaming_tabs.add(job.tab_id)
             app.do_checks()
 
             try:
-                self.do_generate_image(prompt, tab_id, event)
+                self.do_generate_image(job, event)
             finally:
-                if self.stop_events.get(tab_id) is event:
-                    self.streaming_tabs.discard(tab_id)
-                    self.stream_threads.pop(tab_id, None)
-                    self.stop_events.pop(tab_id, None)
-                    display.stream_ended(tab_id)
-                    app.on_stream_ended(tab_id)
+                if self.stop_events.get(job.tab_id) is event:
+                    self.streaming_tabs.discard(job.tab_id)
+                    self.stream_threads.pop(job.tab_id, None)
+                    self.stop_events.pop(job.tab_id, None)
+                    display.stream_ended(job.tab_id)
+                    app.on_stream_ended(job.tab_id)
 
-        thread = threading.Thread(target=lambda: wrapper(prompt, tab_id, stop_event))
-        self.stream_threads[tab_id] = thread
+        thread = threading.Thread(target=lambda: wrapper(job, stop_event))
+        self.stream_threads[job.tab_id] = thread
         thread.daemon = True
         thread.start()
 
     def do_generate_image(
-        self, prompt: str, tab_id: str, event: threading.Event
+        self, job: 'Job', event: threading.Event
     ) -> None:
         from litellm import image_generation
 
+        prompt = job.prompt.get("text", "")
         prompt = prompt[: args.image_prompt_max].strip()
+        tab_id = job.tab_id
 
         try:
             display.stream_started(tab_id)
@@ -1273,7 +1291,7 @@ class Models:
                 n=1,
                 prompt=prompt,
                 size=args.image_size,
-                model=args.image_model,
+                model=job.model,
                 quality=args.image_quality,
             )
 
@@ -1306,7 +1324,7 @@ class Models:
             log_dict["ai"] = img_path
             log_dict["date"] = time_end
             log_dict["duration"] = time_diff
-            log_dict["model"] = args.image_model
+            log_dict["model"] = job.model
             log_dict["seed"] = config.seed
             log_dict["history"] = config.history
             log_dict["max_tokens"] = config.max_tokens
@@ -1811,8 +1829,11 @@ class Models:
 
         return self.format_tool_descriptions(descriptions)
 
-    def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, tab_id: str, model: str) -> str:
+    def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, job: 'Job') -> str:
         from litellm import completion
+
+        tab_id = job.tab_id
+        model = job.model
 
         try:
             tool_calls = []
