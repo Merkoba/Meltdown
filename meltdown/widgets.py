@@ -411,7 +411,7 @@ class Widgets:
         alt_cmd: Callable[..., Any] | None = None,
         target: tk.Widget | None = None,
         mode: str = "normal",
-        ignore: list[str] | None = None
+        ignore: list[str] | None = None,
     ) -> None:
         menu = getattr(self, f"{key_list}_menu")
 

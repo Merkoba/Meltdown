@@ -51,52 +51,18 @@ class FileControl:
         from .display import display
 
         def on_right_click(event: Any, filebox: FileBox) -> None:
-            menu = Menu()
-            current_files = filebox.get_files()
             target_item: tk.Widget | None = filebox.get_item_frame(event.widget)
 
             if target_item not in filebox.items:
                 target_item = None
 
-            def paste() -> None:
-                ptext = utils.get_paste()
+            def cmd(item: str) -> None:
+                if target_item:
+                    filebox.add_file(item, replace_item=target_item)  # type: ignore
+                elif item not in filebox.get_files():
+                    filebox.add_file(item)
 
-                if ptext:
-                    for line in filter(None, map(str.strip, ptext.split("\n"))):
-                        filebox.add_file(line)
-
-            menu.add(text="Paste", command=lambda e: paste())
-
-            if current_files:
-                menu.add(text="Clear", command=lambda e: filebox.clear())
-
-            inputs = files.get_list("files")
-            all_items = [f for f in inputs if f not in current_files]
-            items = []
-
-            for item in all_items:
-                if utils.is_tab_page(item):
-                    tab_id = utils.get_tab_id(item)
-                    tab = display.get_tab(tab_id)
-
-                    if not tab:
-                        continue
-
-                items.append(item)
-
-            items = items[: args.max_list_items]
-
-            if items:
-
-                def cmd(item: str) -> None:
-                    if target_item:
-                        filebox.add_file(item, replace_item=target_item)  # type: ignore
-                    elif item not in filebox.get_files():
-                        filebox.add_file(item)
-
-                utils.fill_recent(menu, items, "\n".join(current_files), cmd)
-
-            menu.show(event)
+            self.show_context(event, mode="full", cmd=cmd)
 
         def recent_model_cmd(ans: Any = None) -> None:
             self.show_context(ans["event"], mode="items", target=ans["modelbox"])
@@ -227,19 +193,30 @@ class FileControl:
         event: Any = None,
         target: tk.Widget | None = None,
         mode: str = "normal",
+        cmd: Callable[..., Any] | None = None,
+        alt_cmd: Callable[..., Any] | None = None,
     ) -> None:
         from .widgets import widgets
+
+        if not cmd:
+            cmd = lambda m: self.add_model(m)
+
+        if not alt_cmd:
+            alt_cmd = lambda m: self.forget(m, event)
 
         widgets.show_menu_items(
             "files",
             "files",
-            lambda f: self.add_file(f),
+            cmd,
             event,
-            alt_cmd=lambda f: self.forget(f, event),
+            alt_cmd=alt_cmd,
             target=target,
             mode=mode,
             ignore=self.get(),
         )
+
+    def forget(self, f: str, event: Any) -> None:
+        files.remove_file(f)
 
 
 filecontrol = FileControl()

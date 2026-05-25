@@ -3,13 +3,11 @@ from __future__ import annotations
 # Standard
 import tkinter as tk
 from typing import Any
+from collections.abc import Callable
 
 # Modules
 from .config import config
 from .files import files
-from .utils import utils
-from .args import args
-from .menus import Menu
 from .dialogs import Dialog, Commands
 from .modelbox import ModelBox
 
@@ -53,7 +51,6 @@ class ModelControl:
 
     def forget(self, m: str, event: Any) -> None:
         files.remove_model(m)
-        self.show_context(event)
 
     def show_recent(self, event: Any = None, target: tk.Widget | None = None) -> None:
         self.show_context(event, mode="items", target=target)
