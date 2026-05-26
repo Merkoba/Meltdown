@@ -111,6 +111,15 @@ class Details:
             widgets, data, "memory_tool", ["yes", "no"], width=self.width_2
         )
 
+    def add_document(self, widgets: Widgets, data: FrameData) -> None:
+        self.make_label(
+            widgets, data, "document_tool", "Document", padx=(0, app.theme.padx)
+        )
+
+        self.make_combobox(
+            widgets, data, "document_tool", ["yes", "no"], width=self.width_2
+        )
+
     def add_stream(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "stream", "Stream", padx=(0, app.theme.padx))
         self.make_combobox(widgets, data, "stream", ["yes", "no"], width=self.width_2)
@@ -146,6 +155,7 @@ class Details:
         self.add_search(widgets, data)
         self.add_image(widgets, data)
         self.add_memory(widgets, data)
+        self.add_document(widgets, data)
         self.add_format(widgets, data)
         self.add_seed(widgets, data)
         self.add_threads(widgets, data)

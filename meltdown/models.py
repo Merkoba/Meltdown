@@ -181,10 +181,36 @@ class Models:
             "cache_control": {"type": "ephemeral"},
         }
 
+        self.document_tool_def = [
+            {
+                "name": "create_document",
+                "type": "function",
+                "function": {
+                    "name": "create_document",
+                    "description": "Create a document file (e.g., .md, .txt, .html, .csv) and save it in the temp directory. Returns the path of the created file. Prefer this over code snippets for large text, documents, or reports.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "content": {
+                                "type": "string",
+                                "description": "The text content of the document to create.",
+                            },
+                            "extension": {
+                                "type": "string",
+                                "description": "The file extension without the dot (e.g., 'md', 'txt', 'html', 'csv').",
+                            }
+                        },
+                        "required": ["content", "extension"],
+                    },
+                },
+            },
+        ]
+
         self.toolfuncs: dict[str, Callable[..., Any]] = {
             "web_search": self.web_search,
             "memory_tool": self.handle_memory_tool,
             "generate_image": self.tool_generate_image,
+            "create_document": self.tool_create_document,
         }
 
     @property
@@ -2037,6 +2063,9 @@ class Models:
         if config.memory_tool == "yes":
             tools.append(self.memory_tool_def)
 
+        if config.document_tool == "yes":
+            tools.extend(self.document_tool_def)
+
         if tools:
             gen_config["tools"] = tools
         else:
@@ -2177,6 +2206,13 @@ class Models:
             return str(img_path)
         except:
             return ""
+
+    def tool_create_document(self, content: str, extension: str) -> str:
+        try:
+            path = app.save_temp_file(content, extension)
+            return f"Document created successfully at: {path}"
+        except Exception as e:
+            return f"Error creating document: {e}"
 
 
 models = Models()

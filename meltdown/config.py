@@ -94,6 +94,7 @@ class Config:
         self.default_search_tool = "no"
         self.default_image_tool = "no"
         self.default_memory_tool = "no"
+        self.default_document_tool = "no"
         self.default_stream = "yes"
         self.default_theme = "dark"
         self.default_gpu_layers = 33
@@ -128,6 +129,7 @@ class Config:
         self.search_tool = self.default_search_tool
         self.image_tool = self.default_image_tool
         self.memory_tool = self.default_memory_tool
+        self.document_tool = self.default_document_tool
         self.stream = self.default_stream
         self.theme = self.default_theme
         self.gpu_layers = self.default_gpu_layers

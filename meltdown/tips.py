@@ -113,6 +113,7 @@ tips = {
     "search_tool": "Enable the search tool, which means the AI might do web searches to get information",
     "image_tool": "Enable the image tool, which means the AI can produce images when prompted in a certain way",
     "memory_tool": "Enable or disable the memory tool to allow persistence",
+    "document_tool": "Enable or disable the document tool to allow creating local text files",
     "stream": "Enable response streaming instead of waiting for the full response",
     "batch_size": "Batch size for prompt processing. Higher values can speed up initial prompt evaluation but use more memory",
     "ubatch_size": "Physical batch size for token generation. Higher values can improve generation speed but use more memory",

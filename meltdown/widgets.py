@@ -304,6 +304,7 @@ class Widgets:
         setup_combobox("search_tool")
         setup_combobox("image_tool")
         setup_combobox("memory_tool")
+        setup_combobox("document_tool")
         setup_combobox("stream")
 
     def setup_binds(self) -> None:
