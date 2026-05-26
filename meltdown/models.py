@@ -2068,8 +2068,17 @@ class Models:
             created_docs = []
 
             for tm in tool_messages:
-                if tm["name"] == "create_document" and "Document created successfully at: " in str(tm["content"]):
-                    path = str(tm["content"]).replace("Document created successfully at: ", "").strip()
+                if tm[
+                    "name"
+                ] == "create_document" and "Document created successfully at: " in str(
+                    tm["content"]
+                ):
+                    path = (
+                        str(tm["content"])
+                        .replace("Document created successfully at: ", "")
+                        .strip()
+                    )
+
                     created_docs.append(path)
 
             if created_docs:
