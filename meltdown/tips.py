@@ -21,6 +21,7 @@ tips = {
     "submit_button": "Submit the input. Right click to show a menu",
     "recent_button": "Show recent inputs",
     "files_button": f"Show the files editor. {clear}",
+    "save_button": "Save the conversation to a text file",
     "user": "Personalize yourself",
     "ai": "Personalize the AI",
     "input": (

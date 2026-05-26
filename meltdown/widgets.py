@@ -31,6 +31,7 @@ from .autoscroll import autoscroll
 from .close import close
 from .scrollers import scrollers
 from .widgetutils import widgetutils
+from .logs import logs
 
 
 ListBox = (FileBox, ModelBox)
@@ -134,6 +135,12 @@ class Widgets:
         )
 
         ToolTip(self.top_button, tips["top_button"])
+
+        self.save_button = widgetutils.make_button(
+            frame_data_model, "Save", lambda: logs.to_text()
+        )
+
+        ToolTip(self.save_button, tips["save_button"])
 
         self.close_button = widgetutils.make_button(
             frame_data_model, "Close", lambda: close.close()
