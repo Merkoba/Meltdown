@@ -817,11 +817,6 @@ class Models:
                     self.stream_loading_tabs.discard(tab_id)
                     return
             else:
-                app.root.after(
-                    0,
-                    lambda: display.print(f"Error: {e}"),
-                )
-
                 self.stream_loading_tabs.discard(tab_id)
                 return
         except BaseException as e:
@@ -1319,7 +1314,9 @@ class Models:
                             del gen_config["tool_choice"]
 
                         try:
-                            follow_up = completion(**gen_config, timeout=self.tools_timeout)
+                            follow_up = completion(
+                                **gen_config, timeout=self.tools_timeout
+                            )
                         except Exception as e:
                             utils.error(e)
                             err_msg = f"\n\nError getting follow-up response: {e}"
