@@ -113,8 +113,11 @@ class FindManager:
                 return False
 
             for item in conversation.items:
-                for key in ["user", "ai", "file"]:
+                for key in ["user", "ai", "files"]:
                     value = getattr(item, key)
+
+                    if key == "files":
+                        value = " ".join(value)
 
                     if find(value):
                         if not tab.loaded:

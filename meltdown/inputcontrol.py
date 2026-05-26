@@ -645,12 +645,8 @@ class InputControl:
     def check(self) -> None:
         from .display import display
 
-        files = []
         text = args.input.strip()
-        file = args.file.strip()
-
-        if file:
-            files = [file]
+        files = [f.strip() for f in args.files if f.strip()]
 
         if (not text) and (not files):
             return

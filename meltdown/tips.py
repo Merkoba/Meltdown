@@ -109,7 +109,6 @@ tips = {
         "The mode of the model. Either text or image."
         " On image mode, the model is able to analyze image paths you give it"
     ),
-    "file": "The URL or path to a file",
     "search_tool": "Enable the search tool, which means the AI might do web searches to get information",
     "image_tool": "Enable the image tool, which means the AI can produce images when prompted in a certain way",
     "memory_tool": "Enable or disable the memory tool to allow persistence",

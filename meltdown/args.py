@@ -219,7 +219,7 @@ but never produce a dump."""
         self.link_menu = True
         self.path_menu = True
         self.list_menu = True
-        self.file = ""
+        self.files: list[str] = []
         self.image_prompt = "Describe this image"
         self.durations = False
         self.separators = False
@@ -370,6 +370,7 @@ but never produce a dump."""
 
         other_name = [
             ("alias", "aliases"),
+            ("file", "files"),
             ("top_button", "top_buttons"),
             ("script", "scripts"),
             ("trigger", "triggers"),
@@ -572,7 +573,6 @@ but never produce a dump."""
             "scroll_percentage",
             "scroll_percentage_reverse",
             "item_numbers",
-            "file",
             "image_prompt",
             "durations",
             "separators",
@@ -1065,7 +1065,14 @@ but never produce a dump."""
         args_path = str(app.save_temp_file(args))
         internal = config.meta_internal
         tab_id = display.current_tab
-        obj = {"text": text, "internal": internal, "tab_id": tab_id, "file": args_path}
+
+        obj = {
+            "text": text,
+            "internal": internal,
+            "tab_id": tab_id,
+            "files": [args_path],
+        }
+
         models.stream(obj)
 
 

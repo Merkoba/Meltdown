@@ -52,7 +52,7 @@ class ItemOps:
 
         user_text = item.user
         ai_text = item.ai
-        file = item.files
+        files = item.files
 
         both_text = f"User: {user_text}\n\nAI: {ai_text}"
         no_history = history_mode == "no_history"
@@ -62,7 +62,7 @@ class ItemOps:
             if user_text:
                 prompt = {
                     "text": user_text,
-                    "file": file,
+                    "files": files,
                     "no_history": no_history,
                     "history_cutoff": history_cutoff,
                 }

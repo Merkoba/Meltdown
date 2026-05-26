@@ -787,7 +787,8 @@ class ArgSpec:
         self.add_argument(
             "file",
             type=str,
-            info="Path to a file to use at startup",
+            action="append",
+            info="Path to a file to use at startup. Can be used multiple times",
         )
 
         self.add_argument(
