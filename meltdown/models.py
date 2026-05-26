@@ -142,45 +142,50 @@ class Models:
             },
         ]
 
-        self.memory_tool_def = {
-            "name": "memory_tool",
-            "description": "Manage a virtual /memories directory for persistent storage across conversations. Supports create, view, append, str_replace, and delete operations on text files.",
-            "input_schema": {
-                "type": "object",
-                "properties": {
-                    "operation": {
-                        "type": "string",
-                        "enum": [
-                            "create",
-                            "view",
-                            "str_replace",
-                            "list",
-                            "append",
-                            "delete",
-                        ],
-                        "description": "The operation to perform: create (new file), view (read file), str_replace (edit file), list (show all files), append (add to end of file), delete (remove file)",
-                    },
-                    "file_path": {
-                        "type": "string",
-                        "description": "Path to the file in /memories directory (e.g., 'notes.txt', 'projects/todo.md')",
-                    },
-                    "content": {
-                        "type": "string",
-                        "description": "Content to write when creating a file",
-                    },
-                    "old_str": {
-                        "type": "string",
-                        "description": "String to replace when using str_replace operation",
-                    },
-                    "new_str": {
-                        "type": "string",
-                        "description": "Replacement string for str_replace operation",
+        self.memory_tool_def = [
+            {
+                "name": "memory_tool",
+                "type": "function",
+                "function": {
+                    "name": "memory_tool",
+                    "description": "Manage a virtual /memories directory for persistent storage across conversations. Supports create, view, append, str_replace, and delete operations on text files.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "operation": {
+                                "type": "string",
+                                "enum": [
+                                    "create",
+                                    "view",
+                                    "str_replace",
+                                    "list",
+                                    "append",
+                                    "delete",
+                                ],
+                                "description": "The operation to perform: create (new file), view (read file), str_replace (edit file), list (show all files), append (add to end of file), delete (remove file)",
+                            },
+                            "file_path": {
+                                "type": "string",
+                                "description": "Path to the file in /memories directory (e.g., 'notes.txt', 'projects/todo.md')",
+                            },
+                            "content": {
+                                "type": "string",
+                                "description": "Content to write when creating a file",
+                            },
+                            "old_str": {
+                                "type": "string",
+                                "description": "String to replace when using str_replace operation",
+                            },
+                            "new_str": {
+                                "type": "string",
+                                "description": "Replacement string for str_replace operation",
+                            },
+                        },
+                        "required": ["operation"],
                     },
                 },
-                "required": ["operation"],
             },
-            "cache_control": {"type": "ephemeral"},
-        }
+        ]
 
         self.document_tool_def = [
             {
@@ -303,7 +308,6 @@ class Models:
             paths.custom_keys.mkdir(parents=True, exist_ok=True)
             safe_name = api_base.replace("://", "_").replace("/", "_").replace(":", "_")
             key_path = paths.custom_keys / f"{safe_name}.txt"
-
             filesctrl.write(key_path, key)
             self.use_model(job)
 
@@ -725,7 +729,7 @@ class Models:
     ) -> None:
         import litellm
         from litellm import completion
-        from litellm.exceptions import AuthenticationError
+        from litellm.exceptions import AuthenticationError, BadRequestError
 
         litellm.drop_params = True
 
@@ -780,6 +784,46 @@ class Models:
 
             self.stream_loading_tabs.discard(tab_id)
             return
+        except BadRequestError as e:
+            utils.error(e)
+            err_str = str(e).lower()
+
+            if "tool" in err_str or "function" in err_str or "plugin" in err_str:
+                app.root.after(
+                    0,
+                    lambda: display.print(
+                        "(Warning: The model rejected the tool schema. Retrying without tools...)",
+                        tab_id=tab_id,
+                    ),
+                )
+
+                if "tools" in gen_config:
+                    del gen_config["tools"]
+                if "tool_choice" in gen_config:
+                    del gen_config["tool_choice"]
+
+                try:
+                    output = completion(**gen_config, timeout=self.stream_timeout)
+                except BaseException as e2:
+                    utils.error(e2)
+
+                    app.root.after(
+                        0,
+                        lambda: display.print(
+                            "Error: model failed to stream after retrying without tools."
+                        ),
+                    )
+
+                    self.stream_loading_tabs.discard(tab_id)
+                    return
+            else:
+                app.root.after(
+                    0,
+                    lambda: display.print(f"Error: {e}"),
+                )
+
+                self.stream_loading_tabs.discard(tab_id)
+                return
         except BaseException as e:
             utils.error(e)
 
@@ -1274,7 +1318,15 @@ class Models:
                         if "tool_choice" in gen_config:
                             del gen_config["tool_choice"]
 
-                        follow_up = completion(**gen_config, timeout=self.tools_timeout)
+                        try:
+                            follow_up = completion(**gen_config, timeout=self.tools_timeout)
+                        except Exception as e:
+                            utils.error(e)
+                            err_msg = f"\n\nError getting follow-up response: {e}"
+                            display.remove_last_ai(tab_id)
+                            display.prompt("ai", tab_id=tab_id)
+                            display.insert(err_msg, tab_id=tab_id)
+                            return err_msg, 0.0
 
                         if stop_event.is_set():
                             return "", 0.0
@@ -2052,20 +2104,24 @@ class Models:
             if "tool_choice" in gen_config:
                 del gen_config["tool_choice"]
 
-            response = completion(**gen_config, timeout=self.tools_timeout)
-            choices = getattr(response, "choices", None)
+            try:
+                response = completion(**gen_config, timeout=self.tools_timeout)
+                choices = getattr(response, "choices", None)
 
-            if not choices or not choices[0]:
-                return "\n\nError: No choices in response"
+                if not choices or not choices[0]:
+                    return "\n\nError: No choices in response"
 
-            message = choices[0].message
-            content = message.content
+                message = choices[0].message
+                content = message.content
 
-            if hasattr(message, "tool_calls") and message.tool_calls:
-                return f"\n\n(Tool execution successful. The model attempted to run subsequent tools, which is not yet supported in this block. Tool attempted: {message.tool_calls[0].function.name})"
+                if hasattr(message, "tool_calls") and message.tool_calls:
+                    return f"\n\n(Tool execution successful. The model attempted to run subsequent tools, which is not yet supported in this block. Tool attempted: {message.tool_calls[0].function.name})"
 
-            final_content = str(content) if content else ""
-            created_docs = []
+                final_content = str(content) if content else ""
+                created_docs = []
+            except Exception as e:
+                utils.error(e)
+                return f"\n\nError getting follow-up response: {e}"
 
             for tm in tool_messages:
                 if tm[
@@ -2123,7 +2179,7 @@ class Models:
             tools.extend(self.image_tool_def)
 
         if config.memory_tool == "yes":
-            tools.append(self.memory_tool_def)
+            tools.extend(self.memory_tool_def)
 
         if config.document_tool == "yes":
             tools.extend(self.document_tool_def)
