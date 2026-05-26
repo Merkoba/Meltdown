@@ -384,7 +384,7 @@ class Models:
 
             return
 
-        model = prompt["model"]
+        model = prompt.get("model", "")
         all_models = self.get_models()
 
         if not all_models:
