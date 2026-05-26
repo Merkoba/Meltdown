@@ -55,7 +55,8 @@ class Config:
             "Your name is ((name_ai)).\n"
             "You are talking to ((name_user)).\n"
             "No need to introduce yourself.\n"
-            "No need to greet me, just answer."
+            "No need to greet me, just answer.\n"
+            "But elaborate as much as you need."
         )
 
         self.default_fragments = (
