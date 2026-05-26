@@ -1084,6 +1084,12 @@ class Models:
                     if not first_content:
                         display.remove_last_ai(tab_id)
                         display.prompt("ai", tab_id=tab_id)
+                    elif (
+                        content_str
+                        and (not content_str[-1].isspace())
+                        and (not tool_response[0].isspace())
+                    ):
+                        tool_response = " " + tool_response
 
                     tokens.append(tool_response)
 
