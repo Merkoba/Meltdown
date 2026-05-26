@@ -67,6 +67,7 @@ class Models:
         self.google_key_error = f"Error: Google API key not found. {kerr}"
         self.anthropic_key_error = f"Error: Anthropic API key not found. {kerr}"
         self.moonshot_key_error = f"Error: Kimi API key not found. {kerr}"
+        self.doc_creation_timestamps: list[float] = []
 
         self.gpts: list[tuple[str, str]] = [
             ("gpt-5.5", "GPT 5.5"),
@@ -187,7 +188,7 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "create_document",
-                    "description": "Create a document file (e.g., .md, .txt, .html, .csv) and save it in the temp directory. Returns the path of the created file. Prefer this over code snippets for large text, documents, or reports.",
+                    "description": "Create a document file (e.g., .md, .txt, .html, .csv) and save it in the temp directory. Returns the path of the created file. Prefer this over code snippets for large text, documents, or reports. Do not output the path of the file or the content of the document in your response, the function will handle it automatically.",
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -2208,7 +2209,16 @@ class Models:
             return ""
 
     def tool_create_document(self, content: str, extension: str) -> str:
+        import time
+
         try:
+            now = time.time()
+            self.doc_creation_timestamps = [t for t in self.doc_creation_timestamps if now - t < 30]
+
+            if len(self.doc_creation_timestamps) >= 10:
+                return "Error: Document creation rate limit exceeded (max 10 per 30 seconds). Please wait."
+
+            self.doc_creation_timestamps.append(now)
             path = app.save_temp_file(content, extension)
             return f"Document created successfully at: {path}"
         except Exception as e:
