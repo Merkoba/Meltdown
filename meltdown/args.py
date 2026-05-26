@@ -358,6 +358,8 @@ but never produce a dump."""
         self.clear_intro = True
         self.max_output_width = 0
         self.submit_on_write = False
+        self.spellcheck_input = True
+        self.spellcheck_write = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -464,6 +466,8 @@ but never produce a dump."""
             ("no_browse_file_add", "browse_file_add"),
             ("no_clear_files_on_submit", "clear_files_on_submit"),
             ("no_clear_intro", "clear_intro"),
+            ("no_spellcheck_input", "spellcheck_input"),
+            ("no_spellcheck_write", "spellcheck_write"),
         ]
 
         for r_item in other_name:

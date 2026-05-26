@@ -2122,5 +2122,17 @@ class ArgSpec:
             info="Submit the prompt when Ok is pressed on the Write dialog",
         )
 
+        self.add_argument(
+            "no_spellcheck_input",
+            action="store_false",
+            info="Don't use spellchecking on the input",
+        )
+
+        self.add_argument(
+            "no_spellcheck_write",
+            action="store_false",
+            info="Don't use spellchecking on the Write dialog",
+        )
+
 
 argspec = ArgSpec()

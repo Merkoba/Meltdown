@@ -33,7 +33,7 @@ class TextBox(TextInput):
         ok_label: str = "Ok",
     ) -> None:
         super().__init__(dialog.top_frame, undo=False)
-        self.spellcheck = spellcheck
+        self.use_spellcheck = spellcheck
         self.configure(font=app.theme.font("textbox"))
         self.configure(width=app.theme.textbox_width, height=app.theme.textbox_height)
         self.configure(background=app.theme.textbox_background)
@@ -92,16 +92,19 @@ class TextBox(TextInput):
         self.bind("<Prior>", lambda e: self.on_page_up())  # PageUp
         self.bind("<Next>", lambda e: self.on_page_down())  # PageDown
 
-        if self.spellcheck:
-            self.bind("<KeyRelease>", lambda e: spellcheck.check(self))
-            self.bind("<FocusIn>", lambda e: spellcheck.check(self))
-            self.bind("<Map>", lambda e: spellcheck.check(self))
+        if self.use_spellcheck:
+            self.bind("<KeyRelease>", lambda e: self.spellcheck())
+            self.bind("<FocusIn>", lambda e: self.spellcheck())
+            self.bind("<Map>", lambda e: self.spellcheck())
 
         if args.drag_and_drop:
             self.drop_target_register(DND_TEXT, DND_FILES)  # type: ignore
             self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
+
+    def spellcheck(self) -> None:
+        spellcheck.check(self, self.dialog.id)
 
     def on_tab(self) -> str:
         from .autocomplete import autocomplete
@@ -113,7 +116,7 @@ class TextBox(TextInput):
         click_index = self.index(f"@{event.x},{event.y}")
         tags = self.tag_names(click_index)
 
-        if self.spellcheck and ("misspelled" in tags):
+        if self.use_spellcheck and ("misspelled" in tags):
             spellcheck.show_menu(self, event, click_index)
             return
 
@@ -163,7 +166,7 @@ class TextBox(TextInput):
                 ok_label=self.ok_label,
                 commands=self.commands,
                 show_cancel=self.show_cancel,
-                spellcheck=self.spellcheck,
+                spellcheck=self.use_spellcheck,
             )
         else:
             self.maximize()

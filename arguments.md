@@ -3245,3 +3245,19 @@ Submit the prompt when Ok is pressed on the Write dialog
 Default: False
 
 Action: store_true
+
+---
+
+### no-spellcheck-input
+
+Don't use spellchecking on the input
+
+Action: store_false
+
+---
+
+### no-spellcheck-write
+
+Don't use spellchecking on the Write dialog
+
+Action: store_false

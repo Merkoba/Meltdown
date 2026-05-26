@@ -55,7 +55,7 @@ class InputBox(TextInput):
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
         self.bind("<FocusIn>", lambda e: self.on_focus_in())
         self.bind("<FocusOut>", lambda e: self.on_focus_change("out"))
-        self.bind("<Map>", lambda e: spellcheck.check(self))
+        self.bind("<Map>", lambda e: self.spellcheck())
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
         self.bind("<Button-2>", lambda e: self.on_middle_click())
         self.bind("<Control-Button-4>", lambda e: self.increase_font())
@@ -97,7 +97,7 @@ class InputBox(TextInput):
         self.check_placeholder()
 
         if not self.placeholder_active:
-            spellcheck.check(self)
+            self.spellcheck()
             self.changes.on_change()
 
         app.update_input()
@@ -108,7 +108,7 @@ class InputBox(TextInput):
         self.check_placeholder()
 
         if not self.placeholder_active:
-            spellcheck.check(self)
+            self.spellcheck()
 
         app.update_input()
 
@@ -264,11 +264,14 @@ class InputBox(TextInput):
         self.bind("<Button-4>", lambda e: scroll("up"))
         self.bind("<Button-5>", lambda e: scroll("down"))
 
+    def spellcheck(self) -> None:
+        spellcheck.check(self, "input")
+
     def on_focus_in(self) -> None:
         self.on_focus_change("in")
 
         if not self.placeholder_active:
-            spellcheck.check(self)
+            self.spellcheck()
 
     def on_focus_change(self, mode: str) -> None:
         if mode == "out":
@@ -730,7 +733,7 @@ class InputControl:
             text += "\n"
 
         Dialog.show_textbox(
-            "input",
+            "write",
             "Write a Prompt",
             action,
             on_right_click=on_right_click,
