@@ -1070,9 +1070,9 @@ Type: str
 
 ### file
 
-Path to a file to use at startup
+Path to a file to use at startup. Can be used multiple times
 
-Default: [Empty string]
+Action: append
 
 Type: str
 
