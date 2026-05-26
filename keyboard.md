@@ -10,6 +10,10 @@ Autocomplete commands
 
 < RETURN >
 
+---
+
+< RETURN >
+
 Submit prompt
 
 Ctrl: Submit without using history

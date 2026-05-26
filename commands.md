@@ -1411,3 +1411,87 @@ Use the AI to analyse the available commands
 ### metargs
 
 Use the AI to analyse the available arguments
+
+---
+
+### alltools
+
+Enable all tools
+
+---
+
+### notools
+
+Disable all tools
+
+---
+
+### enablesearchtool
+
+Enable the search tool
+
+---
+
+### disablesearchtool
+
+Disable the search tool
+
+---
+
+### togglesearchtool
+
+Toggle the search tool
+
+---
+
+### enableimagetool
+
+Enable the image tool
+
+---
+
+### disableimagetool
+
+Disable the image tool
+
+---
+
+### toggleimagetool
+
+Toggle the image tool
+
+---
+
+### enablememorytool
+
+Enable the memory tool
+
+---
+
+### disablememorytool
+
+Disable the memory tool
+
+---
+
+### togglememorytool
+
+Toggle the memory tool
+
+---
+
+### enabledocumenttool
+
+Enable the document tool
+
+---
+
+### disabledocumenttool
+
+Disable the document tool
+
+---
+
+### toggledocumenttool
+
+Toggle the document tool
