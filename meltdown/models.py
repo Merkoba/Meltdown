@@ -188,7 +188,7 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "create_document",
-                    "description": "Create a document file (e.g., .md, .txt, .html, .csv) and save it in the temp directory. Returns the path of the created file. Prefer this over code snippets for large text, documents, or reports. Do not output the path of the file or the content of the document in your response, the function will handle it automatically.",
+                    "description": "Create a document file (e.g., .md, .txt, .html, .csv) and save it in the temp directory. Prefer this over code snippets for large text, documents, or reports. Do not output the path of the file or the content of the document in your response, the function will handle it automatically.",
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -2061,16 +2061,28 @@ class Models:
             message = choices[0].message
             content = message.content
 
-            # Check if the model is trying to chain another tool call
             if hasattr(message, "tool_calls") and message.tool_calls:
-                # Recursive / chained tool calls logic could go here
-                # For now, we return a message indicating the tool ran, to prevent the error
                 return f"\n\n(Tool execution successful. The model attempted to run subsequent tools, which is not yet supported in this block. Tool attempted: {message.tool_calls[0].function.name})"
 
-            if choices and content:
-                return str(content)
+            final_content = str(content) if content else ""
+            created_docs = []
 
-            # Fallback if content is empty but no error occurred
+            for tm in tool_messages:
+                if tm["name"] == "create_document" and "Document created successfully at: " in str(tm["content"]):
+                    path = str(tm["content"]).replace("Document created successfully at: ", "").strip()
+                    created_docs.append(path)
+
+            if created_docs:
+                docs_text = "\n\n".join([f"Document: {p}" for p in created_docs])
+
+                if final_content:
+                    final_content = f"{docs_text}\n\n{final_content}"
+                else:
+                    final_content = docs_text
+
+            if final_content:
+                return final_content
+
             return "\n\n(Tool execution successful, but the model provided no text response.)"
         except Exception as e:
             utils.error(e)
@@ -2260,32 +2272,13 @@ class Models:
             ]
 
             if len(self.doc_creation_timestamps) >= 10:
-                if tab_id:
-                    app.root.after(
-                        0,
-                        lambda: display.print(
-                            "Error: Document creation rate limit exceeded.",
-                            tab_id=tab_id,
-                        ),
-                    )
                 return "Error: Document creation rate limit exceeded (max 10 per 30 seconds). Please wait."
 
             self.doc_creation_timestamps.append(now)
             path = app.save_temp_file(content, extension)
 
-            if tab_id:
-                app.root.after(
-                    0, lambda: display.print(f"Document: {path}", tab_id=tab_id)
-                )
-
             return f"Document created successfully at: {path}"
         except Exception as e:
-            if tab_id:
-                app.root.after(
-                    0,
-                    lambda: display.print("Error creating document.", tab_id=tab_id),
-                )
-
             return f"Error creating document: {e}"
 
 

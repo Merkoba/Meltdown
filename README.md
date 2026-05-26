@@ -76,6 +76,8 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Drag and Drop](#dragdrop)
 1. [Summarize](#summarize)
 1. [Concurrency](#concurrency)
+1. [Models](#models)
+1. [Documents](#documents)
 
 ### Docs
 
@@ -887,3 +889,21 @@ The content of the tab being summarized is not shown.
 Multiple model tasks can run at the same time.
 
 At the same time if remote, and locked/queued if local.
+
+## Models <a name="models"></a>
+
+There is a widget to list models.
+
+The first model is the one used by default.
+
+Right clicking `Send` shows a menu to use specific models or all of them at once.
+
+## Documents <a name="documents"></a>
+
+There is a tool to instruct the AI to create documents.
+
+It will save them in the temp directory of the system.
+
+The path is printed and they can be opened.
+
+The user is supposed to "save as" them afterwards.
