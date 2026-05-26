@@ -1048,14 +1048,14 @@ class App:
         from .filecontrol import filecontrol
 
         if inputcontrol.input.get():
-            inputcontrol.write_button.set_font(app.theme.font("button_highlight"))
+            inputcontrol.write_button.set_font(app.theme.font("button_highlight"))  # type: ignore
         else:
-            inputcontrol.write_button.set_font(app.theme.font("button"))
+            inputcontrol.write_button.set_font(app.theme.font("button"))  # type: ignore
 
         if filecontrol.get():
-            inputcontrol.files_button.set_font(app.theme.font("button_highlight"))
+            inputcontrol.files_button.set_font(app.theme.font("button_highlight"))  # type: ignore
         else:
-            inputcontrol.files_button.set_font(app.theme.font("button"))
+            inputcontrol.files_button.set_font(app.theme.font("button"))  # type: ignore
 
     def file_dialog(
         self,
