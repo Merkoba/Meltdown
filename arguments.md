@@ -3225,3 +3225,13 @@ Limit the width of the output
 Default: 0
 
 Type: int
+
+---
+
+### submit-on-write
+
+Submit the prompt when Ok is pressed on the Write dialog
+
+Default: False
+
+Action: store_true
