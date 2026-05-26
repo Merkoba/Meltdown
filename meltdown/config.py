@@ -172,6 +172,13 @@ class Config:
             "file",
         ]
 
+        self.tools = [
+            "search_tool",
+            "image_tool",
+            "memory_tool",
+            "document_tool",
+        ]
+
         self.modes = ["text", "image"]
 
         self.validations: dict[str, Callable[..., Any]] = {
