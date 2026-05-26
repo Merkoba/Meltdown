@@ -74,6 +74,7 @@ but never produce a dump."""
         self.shift_f12 = ""
         self.input = ""
         self.aliases: list[str] = []
+        self.top_buttons: list[str] = []
         self.scripts: list[str] = []
         self.triggers: list[str] = []
         self.tasks: list[str] = []
@@ -369,6 +370,7 @@ but never produce a dump."""
 
         other_name = [
             ("alias", "aliases"),
+            ("top_button", "top_buttons"),
             ("script", "scripts"),
             ("trigger", "triggers"),
             ("task", "tasks"),

@@ -156,6 +156,31 @@ class Widgets:
 
         ToolTip(self.more_menu_button, tips["more_menu"])
 
+        self.top_custom_buttons = []
+        from .command_spec import command_spec
+
+        for btn_arg in args.top_buttons:
+            parts = btn_arg.split(" ", 1)
+
+            if len(parts) == 2:
+                label, cmd = parts
+                base_cmd = cmd.split(" ")[0].lstrip(args.command_prefix)
+                info = "Run a command"
+
+                if base_cmd in command_spec.commands:
+                    info = command_spec.commands[base_cmd]["info"]
+
+                tooltip_text = info
+
+                btn = widgetutils.make_button(
+                    frame_data_model,
+                    label,
+                    lambda cmd=cmd: commands.exec(cmd),
+                )
+
+                ToolTip(btn, tooltip_text)
+                self.top_custom_buttons.append(btn)
+
         # Scrollers
         scrollers.add(self, "details_1")
         scrollers.add(self, "details_2")

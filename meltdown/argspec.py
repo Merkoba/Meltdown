@@ -63,6 +63,13 @@ class ArgSpec:
 
     def add_arguments(self) -> None:
         self.add_argument(
+            "top_button",
+            type=str,
+            action="append",
+            info="Add a custom button to the top row. Format: 'Label command'. Can be used multiple times",
+        )
+
+        self.add_argument(
             "version",
             action="version",
             info="Check the version of the program",
