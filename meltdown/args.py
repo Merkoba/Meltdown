@@ -356,6 +356,7 @@ but never produce a dump."""
         self.load_tab_debouncer = 250
         self.clear_intro = True
         self.max_output_width = 0
+        self.submit_on_write = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -703,6 +704,7 @@ but never produce a dump."""
             "locket_prompt",
             "load_tab_debouncer",
             "max_output_width",
+            "submit_on_write",
         ]
 
         for n_item in normals:

@@ -2108,5 +2108,11 @@ class ArgSpec:
             info="Limit the width of the output",
         )
 
+        self.add_argument(
+            "submit_on_write",
+            action="store_true",
+            info="Submit the prompt when Ok is pressed on the Write dialog",
+        )
+
 
 argspec = ArgSpec()

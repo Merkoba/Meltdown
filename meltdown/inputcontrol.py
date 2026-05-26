@@ -724,6 +724,9 @@ class InputControl:
             oktext = utils.remove_multiple_lines(oktext)
             self.set(oktext)
 
+            if args.submit_on_write:
+                self.submit()
+
         if not text:
             text = self.input.get().strip()
 
