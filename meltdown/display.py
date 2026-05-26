@@ -984,6 +984,8 @@ class Display:
             file_text = "\n".join(files_text)
             tab.get_output().print(file_text)
 
+        tab.modified = True
+
         if text or files:
             if who == "user":
                 self.format_text(
@@ -998,8 +1000,6 @@ class Display:
 
         if who == "ai":
             tab.num_user_prompts += 1
-
-        tab.modified = True
 
     def auto_name_tab(self, tab_id: str, text: str) -> None:
         tab = self.get_tab(tab_id)

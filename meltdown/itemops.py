@@ -90,8 +90,9 @@ class ItemOps:
                         text += display.get_prompt("user", put_colons=False)
                         text += f": {user_text}"
 
-                        if file:
-                            text += f"\n\nFile: {file}"
+                        if files:
+                            for file in files:
+                                text += f"\n\nFile: {file}"
 
                         texts.append(text)
 
@@ -249,7 +250,8 @@ class ItemOps:
                 text += f"\nThoughts: {t_w_ai} {t_words} ({len(thoughts)} chars)"
 
         if item.files:
-            text += utils.no_break(f"\n\nFile: {item.files}")
+            for file in item.files:
+                text += utils.no_break(f"\n\nFile: {file}")
 
         if item.seed is not None:
             text += f"\n\nSeed: {item.seed}"
