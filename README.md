@@ -913,4 +913,4 @@ The user is supposed to "save as" them afterwards.
 
 More top buttons can be added with the `--top-button` command.
 
-For example `--top-button "Prev findallprev"
+For example `--top-button "Prev findallprev"`

@@ -1,6 +1,16 @@
 # Arguments
 
-Here are all the available command line arguments:### version
+Here are all the available command line arguments:### top-button
+
+Add a custom button to the top row. Format: 'Label command'. Can be used multiple times
+
+Action: append
+
+Type: str
+
+---
+
+### version
 
 Check the version of the program
 
