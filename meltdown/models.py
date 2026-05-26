@@ -1035,7 +1035,8 @@ class Models:
                     display.remove_last_ai(tab_id)
                     display.prompt("ai", text=desc, tab_id=tab_id)
 
-                tool_response = self.handle_tool_calls(tool_calls_buffer, job)
+                content_str = "".join(tokens)
+                tool_response = self.handle_tool_calls(tool_calls_buffer, job, content=content_str)
 
                 if tool_response:
                     if not first_content:
@@ -1179,6 +1180,8 @@ class Models:
                         continue
 
                     try:
+                        if fn_name == "create_document":
+                            exec_args["tab_id"] = tab_id
                         result = toolfunc(**exec_args)
 
                         tool_messages.append(
@@ -1215,9 +1218,17 @@ class Models:
                         if user_content:
                             messages.append({"role": "user", "content": user_content})
 
-                        messages.append(
-                            {"role": "assistant", "tool_calls": assistant_tool_calls}
-                        )
+                        ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": assistant_tool_calls}
+
+                        if hasattr(message, "content") and message.content:
+                            ast_msg["content"] = message.content
+
+                        if hasattr(message, "reasoning_content") and message.reasoning_content:
+                            ast_msg["reasoning_content"] = message.reasoning_content
+                        elif self.model_is_kimi(model):
+                            ast_msg["reasoning_content"] = ""
+
+                        messages.append(ast_msg)
 
                         messages.extend(tool_messages)
 
@@ -1879,7 +1890,7 @@ class Models:
 
         return self.format_tool_descriptions(descriptions)
 
-    def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, job: Job) -> str:
+    def handle_tool_calls(self, tool_calls_buffer: ToolCallsBuffer, job: Job, content: str = "") -> str:
         from litellm import completion
 
         tab_id = job.tab_id
@@ -1912,7 +1923,9 @@ class Models:
                 try:
                     fn_args = json.loads(fn_args_str) if fn_args_str else {}
 
-                    # toolfunc is guaranteed to be callable here due to the check above
+                    if fn_name == "create_document":
+                        fn_args["tab_id"] = tab_id
+
                     result = toolfunc(**fn_args)
 
                     tool_messages.append(
@@ -1976,7 +1989,19 @@ class Models:
             if user_content:
                 messages.append({"role": "user", "content": user_content})
 
-            messages.append({"role": "assistant", "tool_calls": tool_calls})
+            ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": tool_calls}
+            if content:
+                ast_msg["content"] = content
+                if "<think>" in content and "</think>" in content:
+                    try:
+                        ast_msg["reasoning_content"] = content.split("<think>")[1].split("</think>")[0].strip()
+                    except IndexError:
+                        pass
+
+            if "reasoning_content" not in ast_msg and self.model_is_kimi(model):
+                ast_msg["reasoning_content"] = ""
+
+            messages.append(ast_msg)
             messages.extend(tool_messages)
             original_question = user_content if user_content else "the user's question"
 
@@ -2208,7 +2233,7 @@ class Models:
         except:
             return ""
 
-    def tool_create_document(self, content: str, extension: str) -> str:
+    def tool_create_document(self, content: str, extension: str, tab_id: str = "") -> str:
         import time
 
         try:
@@ -2216,12 +2241,21 @@ class Models:
             self.doc_creation_timestamps = [t for t in self.doc_creation_timestamps if now - t < 30]
 
             if len(self.doc_creation_timestamps) >= 10:
+                if tab_id:
+                    app.root.after(0, lambda: display.print("Error: Document creation rate limit exceeded.", tab_id=tab_id))
                 return "Error: Document creation rate limit exceeded (max 10 per 30 seconds). Please wait."
 
             self.doc_creation_timestamps.append(now)
             path = app.save_temp_file(content, extension)
+
+            if tab_id:
+                app.root.after(0, lambda: display.print(f"Document: {path}", tab_id=tab_id))
+
             return f"Document created successfully at: {path}"
         except Exception as e:
+            if tab_id:
+                app.root.after(0, lambda: display.print(f"Error creating document: {e}", tab_id=tab_id))
+
             return f"Error creating document: {e}"
 
 
