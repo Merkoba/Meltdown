@@ -164,18 +164,22 @@ class Widgets:
 
             if len(parts) == 2:
                 label, cmd = parts
-                base_cmd = cmd.split(" ")[0].lstrip(args.command_prefix)
-                info = "Run a command"
 
+                if not cmd.startswith(args.command_prefix):
+                    cmd = args.command_prefix + cmd
+
+                base_cmd = cmd.split(" ")[0].lstrip(args.command_prefix)
+
+                info = "Run a command"
                 if base_cmd in command_spec.commands:
                     info = command_spec.commands[base_cmd]["info"]
 
-                tooltip_text = info
+                tooltip_text = f"{info} ({cmd})"
 
                 btn = widgetutils.make_button(
                     frame_data_model,
                     label,
-                    lambda cmd=cmd: commands.exec(cmd),
+                    lambda e=None, cmd=cmd: commands.exec(cmd),
                 )
 
                 ToolTip(btn, tooltip_text)

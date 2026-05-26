@@ -78,6 +78,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Concurrency](#concurrency)
 1. [Models](#models)
 1. [Documents](#documents)
+1. [Top Buttons](#topbuttons)
 
 ### Docs
 
@@ -907,3 +908,9 @@ It will save them in the temp directory of the system.
 The path is printed and they can be opened.
 
 The user is supposed to "save as" them afterwards.
+
+## Top Buttons <a name="topbuttons"></a>
+
+More top buttons can be added with the `--top-button` command.
+
+For example `--top-button "Prev findallprev"
