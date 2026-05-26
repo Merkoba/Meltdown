@@ -310,6 +310,8 @@ class Keyboard:
         def on_shift_enter() -> None:
             if widgets.find_focused():
                 findmanager.find_next(reverse=True)
+            else:
+                inputcontrol.write(add_line=True)
 
         def on_ctrl_enter() -> None:
             inputcontrol.submit(no_history=True)
@@ -341,6 +343,15 @@ class Keyboard:
 
         def register_num(num: int) -> None:
             self.register(str(num), on_ctrl=lambda: run_command(f"tab {num}"))
+
+        self.register(
+            "<Return>",
+            lambda: on_enter(),
+            on_shift=lambda: on_shift_enter(),
+            on_ctrl=lambda: on_ctrl_enter(),
+            widget=inputcontrol.input,
+            return_break=True,
+        )
 
         self.register(
             "<Return>",
