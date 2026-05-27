@@ -3261,3 +3261,13 @@ Action: store_false
 Don't use spellchecking on the Write dialog
 
 Action: store_false
+
+---
+
+### full-input-context
+
+Show items in the input context
+
+Default: False
+
+Action: store_true
