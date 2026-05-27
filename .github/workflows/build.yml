@@ -51,6 +51,8 @@ jobs:
             '--collect-all', 'rich',
             '--collect-all', 'pygments',
             '--collect-all', 'tkinterdnd2',
+            '--hidden-import', 'tkinterdnd2',
+            '--collect-all', 'spellchecker',
             f'--add-data', f'meltdown/manifest.json{sep}meltdown',
             f'--add-data', f'meltdown/icon.png{sep}meltdown',
             f'--add-data', f'meltdown/image.jpg{sep}meltdown',
