@@ -97,9 +97,13 @@ class ModelControl:
         def recent_model_cmd(ans: Any = None) -> None:
             self.show_context(ans["event"], mode="items", target=ans["modelbox"])
 
+        def keys_model_cmd(ans: Any = None) -> None:
+            self.show_providers(ans["event"])
+
         cmds = Commands()
         cmds.add("Add", add_model_cmd, no_hide=True)
         cmds.add("Recent", recent_model_cmd, no_hide=True)
+        cmds.add("Keys", keys_model_cmd, no_hide=True)
         model_list = self.get()
 
         d = Dialog.show_modelbox(
@@ -165,6 +169,11 @@ class ModelControl:
             box.clear()  # type: ignore
         else:
             self.set([])
+
+    def show_providers(self, event: Any = None) -> None:
+        from .widgets import widgets
+
+        widgets.show_model_menu(event)
 
 
 modelcontrol = ModelControl()

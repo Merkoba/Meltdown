@@ -626,7 +626,7 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "model", "Show the model menu", lambda a=None: widgets.show_model_menu()
+            "model", "Show the model menu", lambda a=None: modelcontrol.edit_models()
         )
 
         self.add_cmd(

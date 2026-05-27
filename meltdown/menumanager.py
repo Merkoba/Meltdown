@@ -103,32 +103,15 @@ class ModelMenu:
         self.parent = parent
         self.menu = Menu()
 
-    def make(self) -> None:
-
+    def make(self, event: Any = None) -> None:
         self.menu.clear()
-
-        self.menu.add(
-            "Recent",
-            lambda e: modelcontrol.show_recent(
-                e, target=MenuManager.get_model_button()
-            ),
-        )
-
-        self.menu.add(
-            "Recent",
-            lambda e: modelcontrol.show_recent(
-                e, target=MenuManager.get_model_button()
-            ),
-        )
-
-        self.menu.separator()
-        self.menu.add("OpenAI", lambda e: self.parent.openai_menu.show())
-        self.menu.add("Google", lambda e: self.parent.google_menu.show())
-        self.menu.add("Anthropic", lambda e: self.parent.anthropic_menu.show())
-        self.menu.add("Moonshot", lambda e: self.parent.moonshot_menu.show())
+        self.menu.add("OpenAI", lambda e: self.parent.openai_menu.show(event))
+        self.menu.add("Google", lambda e: self.parent.google_menu.show(event))
+        self.menu.add("Anthropic", lambda e: self.parent.anthropic_menu.show(event))
+        self.menu.add("Moonshot", lambda e: self.parent.moonshot_menu.show(event))
 
     def show(self, event: Any = None) -> None:
-        self.make()
+        self.make(event)
 
         if event:
             self.menu.show(event)
