@@ -125,7 +125,7 @@ class ModelBox(tk.Frame):
         for w in (item_frame, lbl):
             w.bind("<B1-Motion>", self.on_drag_motion)
             w.bind("<ButtonPress-1>", self.on_drag_start)
-            w.bind("<ButtonRelease-1>", lambda e, m=model_name: self.on_model_click(m))  # type: ignore
+            w.bind("<ButtonRelease-1>", lambda e, m=model_name: self.on_model_click(e, m))  # type: ignore
             w.bind("<ButtonRelease-1>", self.on_drag_stop, add="+")
             w.bind("<Button-2>", self.on_middle_click)
 
@@ -145,13 +145,16 @@ class ModelBox(tk.Frame):
 
         self.save_models()
 
-    def on_model_click(self, model_name: str) -> None:
+    def on_model_click(self, event: Any, model_name: str) -> None:
         if Menu.current_menu:
             Menu.hide_all()
             return
 
         if self.dragged:
             return
+
+        if hasattr(self, "on_model_click_callback"):
+            self.on_model_click_callback(event, model_name)
 
     def on_middle_click(self, event: Any) -> None:
         if self.dragged:

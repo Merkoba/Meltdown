@@ -787,6 +787,7 @@ class Models:
         except BadRequestError as e:
             utils.error(e)
             err_str = str(e).lower()
+            display.print("Stream Error: Bad Request", tab_id=tab_id)
 
             if "tool" in err_str or "function" in err_str or "plugin" in err_str:
                 app.root.after(
