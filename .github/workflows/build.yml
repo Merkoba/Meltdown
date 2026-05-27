@@ -106,6 +106,7 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          port: 2424
           source: "dist/**/*"
-          target: "var/www/meltdown/bin"
+          target: "/var/www/meltdown/bin"
           strip_components: 2
