@@ -11,3 +11,4 @@ GitPython
 beautifulsoup4
 litellm
 pyspellchecker
+tkinterdnd2
