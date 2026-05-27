@@ -433,7 +433,12 @@ class InputControl:
         if "misspelled" in tags:
             spellcheck.show_menu(self.input, event, click_index)
         else:
-            self.show_context(event)
+            if args.full_input_context:
+                mode = "full"
+            else:
+                mode = "normal"
+
+            self.show_context(event, mode)
 
     def show_context(self, event: Any = None, mode: str = "normal") -> None:
         from .widgets import widgets

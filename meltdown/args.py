@@ -360,6 +360,7 @@ but never produce a dump."""
         self.submit_on_write = False
         self.spellcheck_input = True
         self.spellcheck_write = True
+        self.full_input_context = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -711,6 +712,7 @@ but never produce a dump."""
             "load_tab_debouncer",
             "max_output_width",
             "submit_on_write",
+            "full_input_context",
         ]
 
         for n_item in normals:

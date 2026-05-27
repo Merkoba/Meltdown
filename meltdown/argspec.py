@@ -2134,5 +2134,11 @@ class ArgSpec:
             info="Don't use spellchecking on the Write dialog",
         )
 
+        self.add_argument(
+            "full_input_context",
+            action="store_true",
+            info="Show items in the input context",
+        )
+
 
 argspec = ArgSpec()

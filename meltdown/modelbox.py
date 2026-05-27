@@ -107,7 +107,7 @@ class ModelBox(tk.Frame):
         )
 
         btn_rm.pack(side="right", padx=5)
-        btn_rm.bind("<ButtonRelease-1>", lambda e, f=item_frame: self.remove_item(f))  # type: ignore
+        btn_rm.bind("<ButtonPress-1>", lambda e, f=item_frame: self.remove_item(f))  # type: ignore
 
         lbl = tk.Label(
             item_frame,
@@ -153,6 +153,12 @@ class ModelBox(tk.Frame):
         self.save_models()
 
     def on_model_click(self, event: Any, model_name: str) -> None:
+        clicked = getattr(self, "clicked_item", None)
+        self.clicked_item = None
+
+        if clicked != self.get_item_frame(event.widget):
+            return
+
         if Menu.current_menu:
             Menu.hide_all()
             return
@@ -184,6 +190,7 @@ class ModelBox(tk.Frame):
 
     def on_drag_start(self, event: Any) -> None:
         self.drag_item = self.get_item_frame(event.widget)
+        self.clicked_item = self.drag_item
 
         if self.drag_item:
             self.drag_item.lift()

@@ -150,7 +150,7 @@ class FileBox(tk.Frame):
         )
 
         btn_rm.pack(side="right", padx=5)
-        btn_rm.bind("<ButtonRelease-1>", lambda e, f=item_frame: self.remove_item(f))  # type: ignore
+        btn_rm.bind("<ButtonPress-1>", lambda e, f=item_frame: self.remove_item(f))  # type: ignore
 
         lbl = tk.Label(
             item_frame,
@@ -170,7 +170,7 @@ class FileBox(tk.Frame):
         for w in (item_frame, lbl):
             w.bind("<B1-Motion>", self.on_drag_motion)
             w.bind("<ButtonPress-1>", self.on_drag_start)
-            w.bind("<ButtonRelease-1>", lambda e, p=file_path: self.on_file_click(p))  # type: ignore
+            w.bind("<ButtonRelease-1>", lambda e, p=file_path: self.on_file_click(e, p))  # type: ignore
             w.bind("<ButtonRelease-1>", self.on_drag_stop, add="+")
             w.bind("<Button-2>", self.on_middle_click)
 
@@ -190,8 +190,14 @@ class FileBox(tk.Frame):
 
         self.save_files()
 
-    def on_file_click(self, file_path: str) -> None:
+    def on_file_click(self, event: Any, file_path: str) -> None:
         from .display import display
+
+        clicked = getattr(self, "clicked_item", None)
+        self.clicked_item = None
+
+        if clicked != self.get_item_frame(event.widget):
+            return
 
         if Menu.current_menu:
             Menu.hide_all()
@@ -227,6 +233,7 @@ class FileBox(tk.Frame):
 
     def on_drag_start(self, event: Any) -> None:
         self.drag_item = self.get_item_frame(event.widget)
+        self.clicked_item = self.drag_item
 
         if self.drag_item:
             self.drag_item.lift()
