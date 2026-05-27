@@ -580,9 +580,15 @@ Deselect all text
 
 ---
 
-### model
+### models
 
 Show the model menu
+
+---
+
+### addmodel
+
+Add a new model
 
 ---
 
