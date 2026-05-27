@@ -36,10 +36,30 @@ jobs:
 
     - name: Build with PyInstaller
       run: |
-        pyinstaller --noconfirm --onefile --windowed --name "MyTkApp" main.py
+        python -c "
+        import os
+        sep = ';' if os.name == 'nt' else ':'
+        cmd = [
+            'pyinstaller',
+            '--noconfirm',
+            '--onefile',
+            '--windowed',
+            '--name', 'meltdown',
+            '--collect-all', 'litellm',
+            '--collect-all', 'rich',
+            '--collect-all', 'pygments',
+            f'--add-data', f'meltdown/manifest.json{sep}meltdown',
+            f'--add-data', f'meltdown/icon.png{sep}meltdown',
+            f'--add-data', f'meltdown/image.jpg{sep}meltdown',
+            f'--add-data', f'meltdown/portrait.jpg{sep}meltdown',
+            f'--add-data', f'meltdown/nouns.txt{sep}meltdown',
+            'meltdown/main.py'
+        ]
+        os.system(' '.join(cmd))
+        "
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: MyTkApp-${{ runner.os }}
+        name: Meltdown-${{ runner.os }}
         path: dist/
