@@ -24,6 +24,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 
 1. [Installation](#installation)
 1. [Models](#models)
+1. [Local Models](#localmodels)
 1. [ChatGPT](#chatgpt)
 1. [Gemini](#gemini)
 1. [Claude](#claude)
@@ -141,6 +142,18 @@ nix profile install
 ```
 
 Or add it to your system configuration.
+
+---
+
+## Local Models <a name="localmodels"></a>
+
+Meltdown can connect to any openai-compatible server.
+
+That can be a `llama.cpp` running on your machine or in the network.
+
+You can use something like: `http://localhost:9174::Meta-Llama-3.1-8B-Instruct-Q5_K_M` for the model (omit the extension).
+
+If the server requires an api key it will prompt you so you can add it.
 
 ---
 
@@ -873,6 +886,8 @@ Full drag-and-drop support is provided by `tkinterdnd2`. Drop text into the inpu
 
 If this causes issues, disable it with `--no-drag-and-drop`.
 
+---
+
 ## Summarize <a name="summarize"></a>
 
 Every conversation can be summarized by the current model throug the context menu, or through the `/summarize` command.
@@ -885,11 +900,15 @@ This opens a new tab and starts summarizing the source tab.
 
 The content of the tab being summarized is not shown.
 
+---
+
 ## Concurrency <a name="concurrency"></a>
 
 Multiple model tasks can run at the same time.
 
 At the same time if remote, and locked/queued if local.
+
+---
 
 ## Models <a name="models"></a>
 
@@ -898,6 +917,8 @@ There is a widget to list models.
 The first model is the one used by default.
 
 Right clicking `Send` shows a menu to use specific models or all of them at once.
+
+---
 
 ## Documents <a name="documents"></a>
 
@@ -908,6 +929,8 @@ It will save them in the temp directory of the system.
 The path is printed and they can be opened.
 
 The user is supposed to "save as" them afterwards.
+
+---
 
 ## Top Buttons <a name="topbuttons"></a>
 
