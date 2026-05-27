@@ -458,6 +458,7 @@ class Dialog:
         models: list[str] | None = None,
         commands: Commands | None = None,
         start_maximized: bool = False,
+        auto_run_command: int = 0,
     ) -> Dialog | None:
         from .modelbox import ModelBox
 
@@ -493,6 +494,9 @@ class Dialog:
 
         if start_maximized:
             modelbox.max()
+
+        if auto_run_command:
+            dialog.buttons[auto_run_command - 1].command()
 
         return dialog
 

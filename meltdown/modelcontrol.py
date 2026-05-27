@@ -70,8 +70,11 @@ class ModelControl:
                 self.set([item])
                 return
 
+    def edit_models_add(self, name: str = "") -> None:
+        self.edit_models(auto_run_command=1, add_name=name)
+
     def edit_models(
-        self, maxed: bool = False, text: str | None = None, add_line: bool = False
+        self, maxed: bool = False, text: str | None = None, add_line: bool = False, auto_run_command: int = 0, add_name: str = ""
     ) -> None:
 
         def on_right_click(event: Any, modelbox: ModelBox) -> None:
@@ -92,7 +95,7 @@ class ModelControl:
             def on_ok(name: Any) -> None:
                 self.add_model(name)
 
-            Dialog.show_input("Add Model", on_ok)
+            Dialog.show_input("Add Model", on_ok, value=add_name)
 
         def recent_model_cmd(ans: Any = None) -> None:
             self.show_context(ans["event"], mode="items", target=ans["modelbox"])
@@ -112,6 +115,7 @@ class ModelControl:
             models=model_list,
             commands=cmds,
             start_maximized=maxed,
+            auto_run_command=auto_run_command,
         )
 
         if d:

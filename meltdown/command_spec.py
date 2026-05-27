@@ -626,7 +626,14 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "model", "Show the model menu", lambda a=None: modelcontrol.edit_models()
+            "models", "Show the model menu", lambda a=None: modelcontrol.edit_models()
+        )
+
+        self.add_cmd(
+            "addmodel",
+            "Add a new model",
+            lambda a=None: modelcontrol.edit_models_add(a),
+            type=str,
         )
 
         self.add_cmd(
