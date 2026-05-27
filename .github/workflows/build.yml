@@ -52,7 +52,7 @@ jobs:
             f'--add-data', f'meltdown/image.jpg{sep}meltdown',
             f'--add-data', f'meltdown/portrait.jpg{sep}meltdown',
             f'--add-data', f'meltdown/nouns.txt{sep}meltdown',
-            'meltdown/main.py'
+            'launcher.py'
         ]
         os.system(' '.join(cmd))
         "
