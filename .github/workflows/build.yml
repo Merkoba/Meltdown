@@ -91,12 +91,21 @@ jobs:
         name: ${{ steps.meta.outputs.program }}-${{ steps.meta.outputs.version }}-${{ runner.os }}
         path: dist/
 
-    - name: Deploy to VPS
-      uses: appleboy/scp-action@v0.1.7
-      with:
-        host: ${{ secrets.VPS_HOST }}
-        username: ${{ secrets.VPS_USER }}
-        key: ${{ secrets.VPS_SSH_KEY }}
-        source: "dist/*"
-        target: "var/www/meltdown/bin"
-        strip_components: 1
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Deploy to VPS
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "dist/**/*"
+          target: "var/www/meltdown/bin"
+          strip_components: 2
