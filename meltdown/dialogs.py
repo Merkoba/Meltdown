@@ -496,7 +496,7 @@ class Dialog:
             modelbox.max()
 
         if auto_run_command:
-            dialog.buttons[auto_run_command - 1].command()
+            dialog.buttons[auto_run_command - 1].command()  # type: ignore
 
         return dialog
 

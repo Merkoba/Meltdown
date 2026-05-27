@@ -74,7 +74,12 @@ class ModelControl:
         self.edit_models(auto_run_command=1, add_name=name)
 
     def edit_models(
-        self, maxed: bool = False, text: str | None = None, add_line: bool = False, auto_run_command: int = 0, add_name: str = ""
+        self,
+        maxed: bool = False,
+        text: str | None = None,
+        add_line: bool = False,
+        auto_run_command: int = 0,
+        add_name: str = "",
     ) -> None:
 
         def on_right_click(event: Any, modelbox: ModelBox) -> None:
