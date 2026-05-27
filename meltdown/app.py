@@ -574,7 +574,7 @@ class App:
                 title += f" ({args.profile})"
 
         if config.models:
-            title += f" - {' | '.join(config.models)}"
+            title += f" - {config.models[0]}"
 
         if Tasks.enabled.is_set():
             title += " - Tasks Running"

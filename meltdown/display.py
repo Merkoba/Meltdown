@@ -955,6 +955,9 @@ class Display:
             if args.clear_intro:
                 tab.get_output().reset()
 
+                if args.show_header:
+                    self.show_header(tab_id)
+
         if to_bottom:
             self.to_bottom(tab_id)
 
