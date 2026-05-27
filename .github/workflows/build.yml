@@ -5,6 +5,9 @@ on:
   release:
     types: [published]
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
@@ -47,6 +50,7 @@ jobs:
             '--collect-all', 'litellm',
             '--collect-all', 'rich',
             '--collect-all', 'pygments',
+            '--collect-all', 'tkinterdnd2',
             f'--add-data', f'meltdown/manifest.json{sep}meltdown',
             f'--add-data', f'meltdown/icon.png{sep}meltdown',
             f'--add-data', f'meltdown/image.jpg{sep}meltdown',
