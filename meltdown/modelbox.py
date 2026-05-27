@@ -3,6 +3,7 @@ from __future__ import annotations
 # Standard
 import tkinter as tk
 from typing import Any
+from collections.abc import Callable
 from tkinter import ttk
 
 # Modules
@@ -19,6 +20,7 @@ class ModelBox(tk.Frame):
         self.configure(background=app.theme.dialog_background)
         self.items: list[tk.Frame] = []
         self.dragged = False
+        self.on_model_click_callback: Callable[..., Any] | None = None
 
         self.canvas = tk.Canvas(
             self,
@@ -125,7 +127,12 @@ class ModelBox(tk.Frame):
         for w in (item_frame, lbl):
             w.bind("<B1-Motion>", self.on_drag_motion)
             w.bind("<ButtonPress-1>", self.on_drag_start)
-            w.bind("<ButtonRelease-1>", lambda e, m=model_name: self.on_model_click(e, m))  # type: ignore
+
+            w.bind(
+                "<ButtonRelease-1>",
+                lambda e, m=model_name: self.on_model_click(e, m),  # type: ignore
+            )
+
             w.bind("<ButtonRelease-1>", self.on_drag_stop, add="+")
             w.bind("<Button-2>", self.on_middle_click)
 
@@ -153,7 +160,7 @@ class ModelBox(tk.Frame):
         if self.dragged:
             return
 
-        if hasattr(self, "on_model_click_callback"):
+        if self.on_model_click_callback:
             self.on_model_click_callback(event, model_name)
 
     def on_middle_click(self, event: Any) -> None:

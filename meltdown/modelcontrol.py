@@ -134,17 +134,17 @@ class ModelControl:
                 target_item = modelbox.get_item_frame(event.widget)
 
                 if target_item not in modelbox.items:
-                    target_item = None
+                    target_item = None  # type: ignore
 
                 def on_ok(name: Any) -> None:
                     if target_item:
                         modelbox.add_model(name, replace_item=target_item)  # type: ignore
                     elif name not in modelbox.get_models():
-                        modelbox.add_model(name)  # type: ignore
+                        modelbox.add_model(name)
 
                 Dialog.show_input("Edit Model", on_ok, value=model_name)
 
-            modelbox.on_model_click_callback = on_left_click  # type: ignore
+            modelbox.on_model_click_callback = on_left_click
 
             def bind_rc(w: tk.Widget | tk.Toplevel) -> None:
                 w.bind("<Button-3>", lambda e: on_right_click(e, modelbox))
