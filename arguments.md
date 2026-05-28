@@ -1020,7 +1020,7 @@ Type: str
 
 ### on-log
 
-Command to execute when saving any log file
+Program to execute when saving any log file
 
 Default: [Empty string]
 
@@ -1030,7 +1030,7 @@ Type: str
 
 ### on-log-text
 
-Command to execute when saving a text log file
+Program to execute when saving a text log file
 
 Default: [Empty string]
 
@@ -1040,7 +1040,7 @@ Type: str
 
 ### on-log-json
 
-Command to execute when saving a JSON log file
+Program to execute when saving a JSON log file
 
 Default: [Empty string]
 
@@ -1050,7 +1050,47 @@ Type: str
 
 ### on-log-markdown
 
-Command to execute when saving a markdown log file
+Program to execute when saving a markdown log file
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### log-signal
+
+Signal to run when saving any log file
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### log-signal-text
+
+Signal to run when saving a text log file
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### log-signal-json
+
+Signal to run when saving a json log file
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### log-signal-markdown
+
+Signal to run when saving a markdown log file
 
 Default: [Empty string]
 
@@ -2402,9 +2442,29 @@ Type: str
 
 ---
 
+### media-dir
+
+Where to save media
+
+Default: [Empty string]
+
+Type: str
+
+---
+
 ### logs-dir
 
 Where to save the logs
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### documents-dir
+
+Where to save documents
 
 Default: [Empty string]
 
