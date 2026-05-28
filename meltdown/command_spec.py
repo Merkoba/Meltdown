@@ -75,7 +75,6 @@ class CommandSpec:
         self.upload_info = "Optional 'all' or 'last' argument"
         self.infos: list[str] = []
         self.commands: dict[str, Any] = {}
-
         self.add_commands()
 
     def add_cmd(
@@ -464,6 +463,7 @@ class CommandSpec:
             "reset",
             "Reset all configs",
             lambda a=None: config.reset(force=a),
+            extra=self.force,
             type="force",
         )
 
@@ -542,7 +542,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "left", "Go to the tab on the left", lambda a=None: display.tab_left()
+            "left", "Go to the tab on the left",
+            lambda a=None: display.tab_left(),
         )
 
         self.add_cmd(
@@ -576,7 +577,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "main", "Show the main menu", lambda a=None: widgets.show_main_menu()
+            "main", "Show the main menu",
+            lambda a=None: widgets.show_main_menu(),
         )
 
         self.add_cmd(
@@ -612,11 +614,13 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "copyall", "Copy all the text", lambda a=None: display.copy_output()
+            "copyall", "Copy all the text",
+            lambda a=None: display.copy_output(),
         )
 
         self.add_cmd(
-            "selectall", "Select all text", lambda a=None: display.select_output()
+            "selectall", "Select all text",
+            lambda a=None: display.select_output(),
         )
 
         self.add_cmd(
@@ -626,7 +630,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "models", "Show the model menu", lambda a=None: modelcontrol.edit_models()
+            "models", "Show the model menu",
+            lambda a=None: modelcontrol.edit_models(),
         )
 
         self.add_cmd(
@@ -642,8 +647,11 @@ class CommandSpec:
             lambda a=None: modelcontrol.show_recent(),
         )
 
-        self.add_cmd("files", "Edit files", lambda a=None: filecontrol.edit_files())
-        self.add_cmd("browse", "Browse files", lambda a=None: filecontrol.browse())
+        self.add_cmd("files", "Edit files",
+        lambda a=None: filecontrol.edit_files()),
+
+        self.add_cmd("browse", "Browse files",
+        lambda a=None: filecontrol.browse()),
 
         self.add_cmd(
             "usetab",
@@ -675,6 +683,7 @@ class CommandSpec:
             "Make a new tab and use this prompt",
             lambda a=None: inputcontrol.prompt_command(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -682,6 +691,7 @@ class CommandSpec:
             "Force a new tab and use this prompt",
             lambda a=None: inputcontrol.prompt_command(a, True),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -715,7 +725,8 @@ class CommandSpec:
             skip_palette=True,
         )
 
-        self.add_cmd("hide", "Close dialogs and menus", lambda a=None: app.hide_all())
+        self.add_cmd("hide", "Close dialogs and menus",
+        lambda a=None: app.hide_all()),
 
         self.add_cmd(
             "printconfig",
@@ -749,7 +760,8 @@ class CommandSpec:
             type=str,
         )
 
-        self.add_cmd("resetfont", "Reset the font", lambda a=None: display.reset_font())
+        self.add_cmd("resetfont", "Reset the font",
+        lambda a=None: display.reset_font()),
 
         self.add_cmd(
             "togglescroll",
@@ -758,7 +770,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "stats", "Show some internal information", lambda a=None: app.stats()
+            "stats", "Show some internal information",
+            lambda a=None: app.stats(),
         )
 
         self.add_cmd(
@@ -819,8 +832,7 @@ class CommandSpec:
         self.add_cmd(
             "fragments",
             "Edit the fragments",
-            lambda a=None: fragments_prompt.write(a),
-            type=str,
+            lambda a=None: fragments_prompt.write(),
         )
 
         self.add_cmd(
@@ -928,13 +940,15 @@ class CommandSpec:
             lambda a=None: formats.do_use("markdown"),
         )
 
-        self.add_cmd("submit", "Submit the input", lambda a=None: inputcontrol.submit())
+        self.add_cmd("submit", "Submit the input",
+        lambda a=None: inputcontrol.submit())
 
         self.add_cmd(
             "fresh",
             "Do a prompt without using the history",
             lambda a=None: inputcontrol.submit(text=a, no_history=True, mode="fresh"),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(

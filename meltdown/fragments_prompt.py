@@ -11,11 +11,7 @@ from .textbox import TextBox
 
 
 class FragmentsPrompt:
-    def write(self, text: str | None = None, maxed: bool = False) -> None:
-        if text:
-            config.set("fragments", text)
-            return
-
+    def write(self, maxed: bool = False) -> None:
         cmds = Commands()
         cmds.add("Info", lambda a: self.show_info())
 

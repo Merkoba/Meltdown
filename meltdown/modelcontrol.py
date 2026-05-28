@@ -60,15 +60,38 @@ class ModelControl:
             return
 
         name = name.lower()
-        list = files.get_list("models")
 
-        if not list:
+        def check(models: list[str]) -> bool:
+            if not models:
+                return False
+
+            for item in models:
+                if config.models and (config.models[0] == item):
+                    continue
+
+                if name in item.lower():
+                    self.to_top(item)
+                    return True
+
+            return False
+
+        if check(config.models):
             return
 
-        for item in list:
-            if name in item.lower():
-                self.set([item])
-                return
+        if check(files.get_list("models")):
+            return
+
+    def to_top(self, name: str) -> None:
+        models = config.models.copy()
+
+        if name in models:
+            models.remove(name)
+
+        models.insert(0, name)
+        self.set(models)
+
+        if self.get_modelbox():
+            self.edit_models()
 
     def edit_models_add(self, name: str = "") -> None:
         self.edit_models(auto_run_command=1, add_name=name)
