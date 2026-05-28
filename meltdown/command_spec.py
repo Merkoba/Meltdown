@@ -786,7 +786,7 @@ class CommandSpec:
             "hide",
             "Close dialogs and menus",
             lambda a=None: app.hide_all(),
-        ),
+        )
 
         self.add_cmd(
             "printconfig",
@@ -824,7 +824,7 @@ class CommandSpec:
             "resetfont",
             "Reset the font",
             lambda a=None: display.reset_font(),
-        ),
+        )
 
         self.add_cmd(
             "togglescroll",
