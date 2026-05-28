@@ -757,25 +757,49 @@ class ArgSpec:
         self.add_argument(
             "on_log",
             type=str,
-            info="Command to execute when saving any log file",
+            info="Program to execute when saving any log file",
         )
 
         self.add_argument(
             "on_log_text",
             type=str,
-            info="Command to execute when saving a text log file",
+            info="Program to execute when saving a text log file",
         )
 
         self.add_argument(
             "on_log_json",
             type=str,
-            info="Command to execute when saving a JSON log file",
+            info="Program to execute when saving a JSON log file",
         )
 
         self.add_argument(
             "on_log_markdown",
             type=str,
-            info="Command to execute when saving a markdown log file",
+            info="Program to execute when saving a markdown log file",
+        )
+
+        self.add_argument(
+            "log_signal",
+            type=str,
+            info="Signal to run when saving any log file",
+        )
+
+        self.add_argument(
+            "log_signal_text",
+            type=str,
+            info="Signal to run when saving a text log file",
+        )
+
+        self.add_argument(
+            "log_signal_json",
+            type=str,
+            info="Signal to run when saving a json log file",
+        )
+
+        self.add_argument(
+            "log_signal_markdown",
+            type=str,
+            info="Signal to run when saving a markdown log file",
         )
 
         self.add_argument(

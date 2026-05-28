@@ -47,6 +47,10 @@ but never produce a dump."""
         self.on_log_text = ""
         self.on_log_json = ""
         self.on_log_markdown = ""
+        self.log_signal = ""
+        self.log_signal_text = ""
+        self.log_signal_json = ""
+        self.log_signal_markdown = ""
         self.on_copy = ""
         self.f1 = ""
         self.f2 = ""
@@ -551,6 +555,10 @@ but never produce a dump."""
             "on_log_text",
             "on_log_json",
             "on_log_markdown",
+            "log_signal",
+            "log_signal_text",
+            "log_signal_json",
+            "log_signal_markdown",
             "on_copy",
             "errors",
             "program_text",

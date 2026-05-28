@@ -1,0 +1,15 @@
+{
+    "test": {
+        "url": "http://localhost:9476/submit",
+        "method": "POST",
+        "format": "text",
+        "items": "all",
+        "content": "status",
+        "length": 500,
+        "single": true,
+        "data": {
+            "username": "melt",
+            "key": "someAuthKey"
+        }
+    }
+}

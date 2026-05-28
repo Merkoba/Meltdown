@@ -111,21 +111,34 @@ class Logs:
                 utils.saved_path(file_path)
 
             cmd = ""
+            signal = ""
 
             if args.open_on_log:
                 app.open_generic(str(file_path))
-            else:
-                if (mode == "text") and args.on_log_text:
-                    cmd = args.on_log_text
-                elif (mode == "json") and args.on_log_json:
-                    cmd = args.on_log_json
-                elif (mode == "markdown") and args.on_log_markdown:
-                    cmd = args.on_log_markdown
-                elif args.on_log:
-                    cmd = args.on_log
 
-                if cmd:
-                    app.run_program(cmd, str(file_path))
+            if (mode == "text") and args.on_log_text:
+                cmd = args.on_log_text
+            elif (mode == "json") and args.on_log_json:
+                cmd = args.on_log_json
+            elif (mode == "markdown") and args.on_log_markdown:
+                cmd = args.on_log_markdown
+            elif args.on_log:
+                cmd = args.on_log
+
+            if cmd:
+                app.run_program(cmd, str(file_path))
+
+            if (mode == "text") and args.log_signal_text:
+                signal = args.log_signal_text
+            elif (mode == "json") and args.log_signal_json:
+                signal = args.log_signal_json
+            elif (mode == "markdown") and args.log_signal_markdown:
+                signal = args.log_signal_markdown
+            elif args.log_signal:
+                signal = args.log_signal
+
+            if signal:
+                signals.run(signal)
 
         return str(file_path)
 

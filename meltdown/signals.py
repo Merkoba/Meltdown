@@ -108,6 +108,7 @@ class Signals:
 
         if not res:
             display.print("Signal error.")
+            return
 
         if res.status_code != HTTPStatus.OK:
             display.print("Signal error.")
