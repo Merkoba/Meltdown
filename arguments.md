@@ -1,6 +1,66 @@
 # Arguments
 
-Here are all the available command line arguments:### top-button
+Here are all the available command line arguments:### header-1-effects
+
+Effects to apply to headers (Level 1). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "bold"
+
+Type: str
+
+---
+
+### header-2-effects
+
+Effects to apply to headers (Level 2). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "bold"
+
+Type: str
+
+---
+
+### header-3-effects
+
+Effects to apply to headers (Level 3). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "bold"
+
+Type: str
+
+---
+
+### header-4-effects
+
+Effects to apply to headers (Level 4). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "bold"
+
+Type: str
+
+---
+
+### header-5-effects
+
+Effects to apply to headers (Level 5). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "bold"
+
+Type: str
+
+---
+
+### header-6-effects
+
+Effects to apply to headers (Level 6). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "bold"
+
+Type: str
+
+---
+
+### top-button
 
 Add a custom button to the top row. Format: 'Label command'. Can be used multiple times
 
@@ -2377,36 +2437,6 @@ Type: str
 Effects to apply to path text. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
 
 Default: "underline"
-
-Type: str
-
----
-
-### header-1-effects
-
-Effects to apply to headers (Level 1). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
-
-Default: "bold"
-
-Type: str
-
----
-
-### header-2-effects
-
-Effects to apply to headers (Level 2). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
-
-Default: "bold"
-
-Type: str
-
----
-
-### header-3-effects
-
-Effects to apply to headers (Level 3). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
-
-Default: "bold"
 
 Type: str
 
