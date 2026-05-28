@@ -108,6 +108,8 @@ class Paths:
         else:
             self.logs = Path(self.media_dir, "logs")
 
+        self.logs.mkdir(parents=True, exist_ok=True)
+
         if args.images_dir:
             self.images = Path(args.images_dir)
         else:
