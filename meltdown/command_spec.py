@@ -956,6 +956,7 @@ class CommandSpec:
             "Set a model by its name",
             lambda a=None: modelcontrol.change(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1313,6 +1314,7 @@ class CommandSpec:
             "Run a signal by its name",
             lambda a=None: signals.run(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1327,6 +1329,7 @@ class CommandSpec:
             "Set a variable. For example: /setvar x the world. Then use it with $x",
             lambda a=None: variables.set_variable(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1334,6 +1337,7 @@ class CommandSpec:
             "Unset a variable",
             lambda a=None: variables.unset_variable(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1341,6 +1345,7 @@ class CommandSpec:
             "Read the content of a variable",
             lambda a=None: variables.read_variable(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1354,6 +1359,7 @@ class CommandSpec:
             "Print a message",
             lambda a=None: display.print(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1361,6 +1367,7 @@ class CommandSpec:
             "Print a message and format markdown",
             lambda a=None: display.print(a, do_format=True),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1411,6 +1418,7 @@ class CommandSpec:
             "Set an alias. For example: /setalias pro /loadconfig pro",
             lambda a=None: commands.set_alias(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1418,6 +1426,7 @@ class CommandSpec:
             "Unset an alias",
             lambda a=None: commands.unset_alias(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1425,6 +1434,7 @@ class CommandSpec:
             "Read the content of an alias",
             lambda a=None: commands.read_alias(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1432,6 +1442,7 @@ class CommandSpec:
             "Say something exactly as it is",
             lambda a=None: display.say(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
