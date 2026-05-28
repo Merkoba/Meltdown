@@ -2336,6 +2336,7 @@ class Models:
 
         try:
             now = time.time()
+
             self.doc_creation_timestamps = [
                 t for t in self.doc_creation_timestamps if now - t < 30
             ]
@@ -2345,7 +2346,6 @@ class Models:
 
             self.doc_creation_timestamps.append(now)
             path = app.save_temp_file(content, extension)
-
             return f"Document created successfully at: {path}"
         except Exception as e:
             return f"Error creating document: {e}"
