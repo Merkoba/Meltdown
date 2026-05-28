@@ -68,7 +68,6 @@ class Markdown:
         protocols_list = ["https://", "http://", "www.", "ftp://", "sftp://", "ssh://"]
         protocols_string = Markdown.escape_chars(protocols_list, "|")
         protocols = rf"({protocols_string})"
-
         tick = utils.escape_regex("`")
         hash_ = utils.escape_regex("#")
 
@@ -1031,24 +1030,34 @@ class Markdown:
         for i, line in enumerate(lines):
             if line == config.think_token_start:
                 new_lines.append(f"{Output.marker_thinking}{start}\n")
-                start_index = i
+                start_index = len(new_lines) - 1
                 started = True
             elif line == config.think_token_end:
                 if started and (not content):
                     no_think = True
 
-                token = f"\n{Output.marker_response}{end}"
+                while len(new_lines) > start_index + 1 and new_lines[-1].strip() == "":
+                    new_lines.pop()
+
+                if len(new_lines) > start_index + 1:
+                    new_lines.append("")
+
+                token = f"{Output.marker_response}{end}"
 
                 if ((i + 1) < len(lines)) and lines[i + 1].strip():
                     token += "\n"
 
                 new_lines.append(token)
-                end_index = i
+                end_index = len(new_lines) - 1
                 ended = True
                 marked = True
             else:
-                if started and (not ended) and line.strip():
-                    content = True
+                if started and (not ended):
+                    if not content and line.strip() == "":
+                        continue
+
+                    if line.strip():
+                        content = True
 
                 if started and ended and (not marked):
                     full_line = f"{Output.marker_response}{line}"
