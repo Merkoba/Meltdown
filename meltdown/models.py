@@ -110,12 +110,15 @@ class Models:
                     "parameters": {
                         "type": "object",
                         "properties": {
-                            "query": {
-                                "type": "string",
-                                "description": "The search query to use. Should be specific and keyword-focused for best results. For factual questions like 'capital of Zimbabwe', use clear, direct queries. Include relevant keywords that would help find the information the user is looking for.",
+                            "queries": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "description": "The search queries to use. Provide one or multiple distinct queries to gather comprehensive information from different angles. For example, if searching about a person, you might query their name, their recent news, and their current role.",
                             }
                         },
-                        "required": ["query"],
+                        "required": ["queries"],
                     },
                 },
             },
@@ -1840,9 +1843,17 @@ class Models:
         except Exception as e:
             return {"error": f"Failed to delete file: {e}"}
 
-    def web_search(self, query: str) -> str:
+    def web_search(self, queries: list[str] | str) -> str:
         try:
-            return search.web_search(query)
+            if isinstance(queries, str):
+                queries = [queries]
+
+            results = []
+
+            for q in queries:
+                results.append(search.web_search(q))
+
+            return "\n\n---\n\n".join(results)
         except Exception as e:
             error_msg = f"Error performing web search: {e}"
             utils.error(error_msg)
