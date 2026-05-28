@@ -1477,6 +1477,7 @@ class CommandSpec:
             "Ask about a locket",
             lambda a=None: lockets.ask(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
