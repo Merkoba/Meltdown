@@ -1457,6 +1457,7 @@ class CommandSpec:
             "Show a notification message using notify-send",
             lambda a=None: app.notify(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1464,6 +1465,7 @@ class CommandSpec:
             "Filter the conversation by a specific text",
             lambda a=None: display.filter_text(None, a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1477,6 +1479,7 @@ class CommandSpec:
             "Use a registered script using the current conversation",
             lambda a=None: run.run_script(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1529,6 +1532,7 @@ class CommandSpec:
             "Use the AI to analyse the available commands",
             lambda a=None: commands.meta(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
@@ -1536,6 +1540,7 @@ class CommandSpec:
             "Use the AI to analyse the available arguments",
             lambda a=None: args.meta(a),
             type=str,
+            arg_req=True,
         )
 
         self.add_cmd(
