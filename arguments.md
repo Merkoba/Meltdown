@@ -2494,7 +2494,25 @@ Action: store_true
 
 ### signals
 
-Path to a file that defines the available signals
+Path to a file that defines the available signals.
+
+A signals file can look like this:
+
+{
+    "test": {
+        "url": "https://test.com/submit",
+        "method": "POST",
+        "format": "text",
+        "items": "all",
+        "content": "status",
+        "length": 500,
+        "single": true,
+        "data": {
+            "username": "melt",
+            "key": "someAuthKey"
+        }
+    }
+}
 
 Default: [Empty string]
 

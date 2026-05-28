@@ -390,6 +390,8 @@ Show the session menu
 
 Reset all configs
 
+Use 'force' to force
+
 ---
 
 ### copytext
