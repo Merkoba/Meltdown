@@ -1586,9 +1586,21 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "media_dir",
+            type=str,
+            info="Where to save media",
+        )
+
+        self.add_argument(
             "logs_dir",
             type=str,
             info="Where to save the logs",
+        )
+
+        self.add_argument(
+            "documents_dir",
+            type=str,
+            info="Where to save documents",
         )
 
         self.add_argument(

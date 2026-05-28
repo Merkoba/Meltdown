@@ -265,8 +265,10 @@ but never produce a dump."""
         self.mouse_scroll = False
         self.thinking_text = "Thinking..."
         self.generating_text = "Generating..."
+        self.media_dir = ""
         self.logs_dir = ""
         self.images_dir = ""
+        self.documents_dir = ""
         self.upload_password = ""
         self.log_name_user = ""
         self.log_name_ai = ""
@@ -647,8 +649,10 @@ but never produce a dump."""
             "mouse_scroll",
             "thinking_text",
             "generating_text",
+            "media_dir",
             "logs_dir",
             "images_dir",
+            "documents_dir",
             "upload_password",
             "log_name_user",
             "log_name_ai",

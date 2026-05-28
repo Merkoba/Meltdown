@@ -2332,7 +2332,7 @@ class Models:
     def tool_create_document(
         self, content: str, extension: str, tab_id: str = ""
     ) -> str:
-        import time
+        from .paths import paths
 
         try:
             now = time.time()
@@ -2344,9 +2344,11 @@ class Models:
             if len(self.doc_creation_timestamps) >= 10:
                 return "Error: Document creation rate limit exceeded (max 10 per 30 seconds). Please wait."
 
+            ext = extension
             self.doc_creation_timestamps.append(now)
-            path = app.save_temp_file(content, extension)
-            return f"Document created successfully at: {path}"
+            paths.documents.mkdir(parents=True, exist_ok=True)
+            doc_path = paths.documents / f"gen_{int(time.time() * 1000)}.{ext}"
+            return f"Document created successfully at: {doc_path}"
         except Exception as e:
             return f"Error creating document: {e}"
 

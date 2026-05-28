@@ -32,6 +32,7 @@ class Paths:
         self.nouns: Path
         self.memories: Path
         self.images: Path
+        self.documents: Path
         self.custom_keys: Path
 
     def error(self, what: str) -> None:
@@ -40,6 +41,18 @@ class Paths:
     def setup(self) -> bool:
         program = app.manifest["program"]
         location = Path(program, args.profile)
+
+        try:
+            if args.media_dir:
+                self.media_dir = Path(args.media_dir)
+            else:
+                home_dir = app.manifest["program"]
+                self.media_dir = Path(Path.home(), home_dir)
+
+            self.media_dir.mkdir(parents=True, exist_ok=True)
+        except:
+            self.error("media")
+            return False
 
         # Config
 
@@ -81,23 +94,33 @@ class Paths:
         self.systems = Path(self.data_dir, "systems.json")
         self.memory = Path(self.data_dir, "memory.json")
         self.memories = Path(self.data_dir, "memories")
-
-        if args.logs_dir:
-            self.logs = Path(args.logs_dir)
-        else:
-            self.logs = Path(self.data_dir, "logs")
-
-        if args.images_dir:
-            self.images = Path(args.images_dir)
-        else:
-            self.images = Path(self.data_dir, "images")
-
         self.openai_key = Path(self.data_dir, "openai_key.txt")
         self.google_key = Path(self.data_dir, "google_key.txt")
         self.anthropic_key = Path(self.data_dir, "anthropic_key.txt")
         self.moonshot_key = Path(self.data_dir, "moonshot_key.txt")
         self.custom_keys = Path(self.data_dir, "custom_keys")
         self.errors = Path(self.data_dir, "errors")
+
+        # Media
+
+        if args.logs_dir:
+            self.logs = Path(args.logs_dir)
+        else:
+            self.logs = Path(self.media_dir, "logs")
+
+        if args.images_dir:
+            self.images = Path(args.images_dir)
+        else:
+            self.images = Path(self.media_dir, "images")
+
+        self.images.mkdir(parents=True, exist_ok=True)
+
+        if args.documents_dir:
+            self.documents = Path(args.documents_dir)
+        else:
+            self.documents = Path(self.media_dir, "documents")
+
+        self.documents.mkdir(parents=True, exist_ok=True)
 
         # Assets
 
