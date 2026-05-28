@@ -18,6 +18,7 @@ from .utils import utils
 from .files import files
 from .formats import formats
 from .memory import memory
+from .signals import signals
 
 
 class Logs:
