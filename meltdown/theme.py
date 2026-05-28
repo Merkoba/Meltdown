@@ -198,6 +198,9 @@ class Theme:
         return (ff, f_size, effects)
 
     def get_header_size(self, num: int) -> int:
+        if (num > 4):
+            num = 4
+
         return config.font_size + (4 - num)
 
     def get_separator_font(self) -> tuple[str, int]:
