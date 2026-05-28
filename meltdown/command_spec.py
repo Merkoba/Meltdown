@@ -144,7 +144,11 @@ class CommandSpec:
             "compact", "Toggle compact mode", lambda a=None: app.toggle_compact()
         )
 
-        self.add_cmd("log", "Show the log menu", lambda a=None: logs.menu())
+        self.add_cmd(
+            "log",
+            "Show the log menu",
+            lambda a=None: logs.menu(),
+        )
 
         self.add_cmd(
             "logtext",
@@ -241,14 +245,22 @@ class CommandSpec:
             lambda a=None: app.open_task_manager(),
         )
 
-        self.add_cmd("top", "Scroll to the top", lambda a=None: display.to_top())
-
         self.add_cmd(
-            "bottom", "Scroll to the bottom", lambda a=None: display.to_bottom()
+            "top",
+            "Scroll to the top",
+            lambda a=None: display.to_top(),
         )
 
         self.add_cmd(
-            "maximize", "Maximize the window", lambda a=None: app.toggle_maximize()
+            "bottom",
+            "Scroll to the bottom",
+            lambda a=None: display.to_bottom(),
+        )
+
+        self.add_cmd(
+            "maximize",
+            "Maximize the window",
+            lambda a=None: app.toggle_maximize(),
         )
 
         self.add_cmd(
@@ -373,7 +385,11 @@ class CommandSpec:
             type=str,
         )
 
-        self.add_cmd("about", "Show the about window", lambda a=None: app.show_about())
+        self.add_cmd(
+            "about",
+            "Show the about window",
+            lambda a=None: app.show_about(),
+        )
 
         self.add_cmd(
             "help",
@@ -441,7 +457,9 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "last", "Go to the last tab", lambda a=None: display.select_last_tab()
+            "last",
+            "Go to the last tab",
+            lambda a=None: display.select_last_tab(),
         )
 
         self.add_cmd(
@@ -457,7 +475,11 @@ class CommandSpec:
             type=str,
         )
 
-        self.add_cmd("session", "Show the session menu", lambda a=None: session.menu())
+        self.add_cmd(
+            "session",
+            "Show the session menu",
+            lambda a=None: session.menu(),
+        )
 
         self.add_cmd(
             "reset",
@@ -467,18 +489,40 @@ class CommandSpec:
             type="force",
         )
 
-        self.add_cmd("copytext", "Copy raw text", lambda a=None: formats.copy_text())
-        self.add_cmd("copyjson", "Copy raw JSON", lambda a=None: formats.copy_json())
-
         self.add_cmd(
-            "copymarkdown", "Copy raw Markdown", lambda a=None: formats.copy_markdown()
+            "copytext",
+            "Copy raw text",
+            lambda a=None: formats.copy_text(),
         )
 
-        self.add_cmd("viewtext", "View raw text", lambda a=None: formats.view_text())
-        self.add_cmd("viewjson", "View raw JSON", lambda a=None: formats.view_json())
+        self.add_cmd(
+            "copyjson",
+            "Copy raw JSON",
+            lambda a=None: formats.copy_json(),
+        )
 
         self.add_cmd(
-            "viewmarkdown", "View raw Markdown", lambda a=None: formats.view_markdown()
+            "copymarkdown",
+            "Copy raw Markdown",
+            lambda a=None: formats.copy_markdown(),
+        )
+
+        self.add_cmd(
+            "viewtext",
+            "View raw text",
+            lambda a=None: formats.view_text(),
+        )
+
+        self.add_cmd(
+            "viewjson",
+            "View raw JSON",
+            lambda a=None: formats.view_json(),
+        )
+
+        self.add_cmd(
+            "viewmarkdown",
+            "View raw Markdown",
+            lambda a=None: formats.view_markdown(),
         )
 
         self.add_cmd(
@@ -508,7 +552,9 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "findnext", "Find next text match", lambda a=None: findmanager.find_next()
+            "findnext",
+            "Find next text match",
+            lambda a=None: findmanager.find_next(),
         )
 
         self.add_cmd(
@@ -542,7 +588,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "left", "Go to the tab on the left",
+            "left",
+            "Go to the tab on the left",
             lambda a=None: display.tab_left(),
         )
 
@@ -577,7 +624,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "main", "Show the main menu",
+            "main",
+            "Show the main menu",
             lambda a=None: widgets.show_main_menu(),
         )
 
@@ -614,12 +662,14 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "copyall", "Copy all the text",
+            "copyall",
+            "Copy all the text",
             lambda a=None: display.copy_output(),
         )
 
         self.add_cmd(
-            "selectall", "Select all text",
+            "selectall",
+            "Select all text",
             lambda a=None: display.select_output(),
         )
 
@@ -630,7 +680,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "models", "Show the model menu",
+            "models",
+            "Show the model menu",
             lambda a=None: modelcontrol.edit_models(),
         )
 
@@ -647,11 +698,17 @@ class CommandSpec:
             lambda a=None: modelcontrol.show_recent(),
         )
 
-        self.add_cmd("files", "Edit files",
-        lambda a=None: filecontrol.edit_files()),
+        self.add_cmd(
+            "files",
+            "Edit files",
+            lambda a=None: filecontrol.edit_files(),
+        )
 
-        self.add_cmd("browse", "Browse files",
-        lambda a=None: filecontrol.browse()),
+        self.add_cmd(
+            "browse",
+            "Browse files",
+            lambda a=None: filecontrol.browse(),
+        )
 
         self.add_cmd(
             "usetab",
@@ -725,8 +782,11 @@ class CommandSpec:
             skip_palette=True,
         )
 
-        self.add_cmd("hide", "Close dialogs and menus",
-        lambda a=None: app.hide_all()),
+        self.add_cmd(
+            "hide",
+            "Close dialogs and menus",
+            lambda a=None: app.hide_all(),
+        ),
 
         self.add_cmd(
             "printconfig",
@@ -760,8 +820,11 @@ class CommandSpec:
             type=str,
         )
 
-        self.add_cmd("resetfont", "Reset the font",
-        lambda a=None: display.reset_font()),
+        self.add_cmd(
+            "resetfont",
+            "Reset the font",
+            lambda a=None: display.reset_font(),
+        ),
 
         self.add_cmd(
             "togglescroll",
@@ -770,7 +833,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "stats", "Show some internal information",
+            "stats",
+            "Show some internal information",
             lambda a=None: app.stats(),
         )
 
@@ -940,8 +1004,11 @@ class CommandSpec:
             lambda a=None: formats.do_use("markdown"),
         )
 
-        self.add_cmd("submit", "Submit the input",
-        lambda a=None: inputcontrol.submit())
+        self.add_cmd(
+            "submit",
+            "Submit the input",
+            lambda a=None: inputcontrol.submit(),
+        )
 
         self.add_cmd(
             "fresh",
