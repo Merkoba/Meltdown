@@ -924,11 +924,9 @@ Right clicking `Send` shows a menu to use specific models or all of them at once
 
 There is a tool to instruct the AI to create documents.
 
-It will save them in the temp directory of the system.
+These can be simple text files that don't require special programs to build.
 
 The path is printed and they can be opened.
-
-The user is supposed to "save as" them afterwards.
 
 ---
 
