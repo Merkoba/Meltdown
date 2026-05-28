@@ -61,7 +61,17 @@ class ArgSpec:
 
         self.infos.append(info)
 
+    def add_header(self, num: int) -> None:
+        self.add_argument(
+            f"header_{num}_effects",
+            type=str,
+            info=f"Effects to apply to headers (Level {num}). {self.effects_info}",
+        )
+
     def add_arguments(self) -> None:
+        for i in range(1, 7):
+            self.add_header(i)
+
         self.add_argument(
             "top_button",
             type=str,
@@ -1571,24 +1581,6 @@ class ArgSpec:
             "path_effects",
             type=str,
             info=f"Effects to apply to path text. {self.effects_info}",
-        )
-
-        self.add_argument(
-            "header_1_effects",
-            type=str,
-            info=f"Effects to apply to headers (Level 1). {self.effects_info}",
-        )
-
-        self.add_argument(
-            "header_2_effects",
-            type=str,
-            info=f"Effects to apply to headers (Level 2). {self.effects_info}",
-        )
-
-        self.add_argument(
-            "header_3_effects",
-            type=str,
-            info=f"Effects to apply to headers (Level 3). {self.effects_info}",
         )
 
         self.add_argument(

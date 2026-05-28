@@ -59,6 +59,9 @@ class Markdown:
     pattern_header_1: str
     pattern_header_2: str
     pattern_header_3: str
+    pattern_header_4: str
+    pattern_header_5: str
+    pattern_header_6: str
     pattern_separator: str
     pattern_list_ordered: str
     pattern_list_unordered: str
@@ -180,6 +183,15 @@ class Markdown:
 
         # Header with three hashes
         Markdown.pattern_header_3 = rf"^(?P<all>{hash_}{{3}}\s+(?P<content>.*))$"
+
+        # Header with four hashes
+        Markdown.pattern_header_4 = rf"^(?P<all>{hash_}{{4}}\s+(?P<content>.*))$"
+
+        # Header with five hashes
+        Markdown.pattern_header_5 = rf"^(?P<all>{hash_}{{5}}\s+(?P<content>.*))$"
+
+        # Header with six hashes
+        Markdown.pattern_header_6 = rf"^(?P<all>{hash_}{{6}}\s+(?P<content>.*))$"
 
         # Separator line
         Markdown.pattern_separator = r"^-{3,}$"
@@ -383,6 +395,9 @@ class Markdown:
             self.do_format(start_ln, end_ln, who, Markdown.pattern_header_1, "header_1")
             self.do_format(start_ln, end_ln, who, Markdown.pattern_header_2, "header_2")
             self.do_format(start_ln, end_ln, who, Markdown.pattern_header_3, "header_3")
+            self.do_format(start_ln, end_ln, who, Markdown.pattern_header_4, "header_4")
+            self.do_format(start_ln, end_ln, who, Markdown.pattern_header_5, "header_5")
+            self.do_format(start_ln, end_ln, who, Markdown.pattern_header_6, "header_6")
 
         if self.enabled(who, "separator"):
             self.format_separators(start_ln, end_ln, who)

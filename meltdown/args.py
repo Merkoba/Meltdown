@@ -177,6 +177,9 @@ but never produce a dump."""
         self.header_1_effects = "bold"
         self.header_2_effects = "bold"
         self.header_3_effects = "bold"
+        self.header_4_effects = "bold"
+        self.header_5_effects = "bold"
+        self.header_6_effects = "bold"
         self.errors = False
         self.log_errors = True
         self.program_text = ""
@@ -651,6 +654,9 @@ but never produce a dump."""
             "header_1_effects",
             "header_2_effects",
             "header_3_effects",
+            "header_4_effects",
+            "header_5_effects",
+            "header_6_effects",
             "tab_tooltip_length",
             "ascii_logs",
             "concat_logs",
