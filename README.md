@@ -670,19 +670,15 @@ This is located on the bottom right or with `/files`.
 
 ## Themes <a name="themes"></a>
 
-Three color themes are available: **Dark**, **Light**, and **High Contrast**.
+There are various color themes are available:
 
-### Light
-
-![](img/theme_light.png)
-
----
-
-### High Contrast
-
-![](img/theme_contrast.png)
-
----
+- Grey
+- Red
+- Purple
+- Melt
+- Contrast
+- Light
+- Dark
 
 Switch themes from the main menu or with `/theme`. A restart is required for the change to take effect.
 
