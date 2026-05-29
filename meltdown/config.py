@@ -75,8 +75,8 @@ class Config:
         self.default_avatar_ai = "🫠"
         self.default_name_user = "Joe"
         self.default_name_ai = "Melt"
-        self.default_context = 8192
-        self.default_max_tokens = 8192
+        self.default_context = 32768
+        self.default_max_tokens = 4096
         self.default_temperature = 0.8
         self.default_top_k = 40
         self.default_top_p = 0.95
