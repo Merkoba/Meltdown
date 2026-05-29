@@ -971,7 +971,7 @@ but never produce a dump."""
         if arg == "":
             arg = "[Empty]"
 
-        display.print(f"Arg: `{name}` is set to `{arg}`", do_format=True)
+        display.print(f"Arg: `{name}` is `{arg}`", do_format=True)
 
     def set_command(self, cmd: str) -> None:
         from .utils import utils

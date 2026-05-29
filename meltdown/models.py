@@ -59,7 +59,6 @@ class Models:
         self.tools_timeout = 60
         self.read_file_timeout = 10
         self.stop_stream_timeout = 5
-        self.max_tool_iterations = args.max_tool_iterations
 
         kerr = "Use the model menu to set it."
         self.openai_key_error = f"Error: OpenAI API key not found. {kerr}"
@@ -1353,7 +1352,7 @@ class Models:
                         gen_config = self.get_gen_config(messages, model)
                         iteration = 0
 
-                        while iteration < self.max_tool_iterations:
+                        while iteration < args.max_tool_iterations:
                             if stop_event.is_set():
                                 return "", 0.0
 
@@ -2315,7 +2314,7 @@ class Models:
             final_content = ""
             created_docs = []
 
-            while iteration < self.max_tool_iterations:
+            while iteration < args.max_tool_iterations:
                 try:
                     response = completion(**gen_config, timeout=self.tools_timeout)
                     choices = getattr(response, "choices", None)
@@ -2443,8 +2442,8 @@ class Models:
                     utils.error(e)
                     return f"\n\nError getting follow-up response: {e}"
 
-            if iteration == self.max_tool_iterations and (not final_content):
-                final_content = f"\n\n(Reached maximum tool iterations ({self.max_tool_iterations}) without a final answer.)"
+            if iteration == args.max_tool_iterations and (not final_content):
+                final_content = f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)"
 
             if created_docs:
                 docs_text = "\n\n".join([f"Document: {p}" for p in created_docs])
