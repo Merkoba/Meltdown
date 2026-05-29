@@ -1013,10 +1013,10 @@ class App:
         cmds.add("Grey", lambda a: action("grey"))
         cmds.add("Red", lambda a: action("red"))
         cmds.add("Purple", lambda a: action("purple"))
+        cmds.add("Melt", lambda a: action("melt"))
         cmds.add("Contrast", lambda a: action("contrast"))
         cmds.add("Light", lambda a: action("light"))
         cmds.add("Dark", lambda a: action("dark"))
-
         Dialog.show_dialog("Color Theme", cmds)
 
     def border_effect_on(self) -> None:

@@ -15,7 +15,7 @@ class GreyTheme(Theme):
         self.entry_foreground = "#e0e0e0"
         self.entry_placeholder_color = "#808080"
         self.entry_insert = "#e0e0e0"
-        self.entry_border_width = 1
+        self.entry_border_width = 0
         self.entry_selection_background = "#666666"
         self.entry_selection_foreground = "white"
         self.entry_background_dialog = "#2c2c2c"
@@ -23,10 +23,10 @@ class GreyTheme(Theme):
         self.entry_insert_dialog = "#e0e0e0"
         self.entry_selection_background_dialog = "#666666"
         self.entry_selection_foreground_dialog = "white"
-        self.entry_border_width_dialog = 1
+        self.entry_border_width_dialog = 0
         self.combobox_background = "#2c2c2c"
         self.combobox_foreground = "#e0e0e0"
-        self.combobox_border_width = 1
+        self.combobox_border_width = 0
         self.button_background = "#4d4d4d"
         self.button_foreground = "white"
         self.button_hover_background = "#5e5e5e"

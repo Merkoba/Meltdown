@@ -15,7 +15,7 @@ class PurpleTheme(Theme):
         self.entry_foreground = "#e0d5ee"
         self.entry_placeholder_color = "#7b6b90"
         self.entry_insert = "#e0d5ee"
-        self.entry_border_width = 1
+        self.entry_border_width = 0
         self.entry_selection_background = "#8a2be2"
         self.entry_selection_foreground = "white"
         self.entry_background_dialog = "#2d1e3e"
@@ -23,10 +23,10 @@ class PurpleTheme(Theme):
         self.entry_insert_dialog = "#e0d5ee"
         self.entry_selection_background_dialog = "#8a2be2"
         self.entry_selection_foreground_dialog = "white"
-        self.entry_border_width_dialog = 1
+        self.entry_border_width_dialog = 0
         self.combobox_background = "#2d1e3e"
         self.combobox_foreground = "#e0d5ee"
-        self.combobox_border_width = 1
+        self.combobox_border_width = 0
         self.button_background = "#663399"
         self.button_foreground = "white"
         self.button_hover_background = "#7b4baf"

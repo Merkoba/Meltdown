@@ -15,7 +15,7 @@ class RedTheme(Theme):
         self.entry_foreground = "#ffe5e5"
         self.entry_placeholder_color = "#8a4f4f"
         self.entry_insert = "#ffe5e5"
-        self.entry_border_width = 1
+        self.entry_border_width = 0
         self.entry_selection_background = "#cc0000"
         self.entry_selection_foreground = "white"
         self.entry_background_dialog = "#2d1313"
@@ -23,10 +23,10 @@ class RedTheme(Theme):
         self.entry_insert_dialog = "#ffe5e5"
         self.entry_selection_background_dialog = "#cc0000"
         self.entry_selection_foreground_dialog = "white"
-        self.entry_border_width_dialog = 1
+        self.entry_border_width_dialog = 0
         self.combobox_background = "#2d1313"
         self.combobox_foreground = "#ffe5e5"
-        self.combobox_border_width = 1
+        self.combobox_border_width = 0
         self.button_background = "#8b0000"
         self.button_foreground = "white"
         self.button_hover_background = "#a30000"

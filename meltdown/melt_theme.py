@@ -16,7 +16,7 @@ class MeltTheme(Theme):
         self.entry_foreground = "#f2db48"
         self.entry_placeholder_color = "#777755"
         self.entry_insert = "#f2db48"
-        self.entry_border_width = 1
+        self.entry_border_width = 0
         self.entry_selection_background = "#f2db48"
         self.entry_selection_foreground = "black"
         self.entry_background_dialog = "#2a2a22"
@@ -24,10 +24,10 @@ class MeltTheme(Theme):
         self.entry_insert_dialog = "#f2db48"
         self.entry_selection_background_dialog = "#f2db48"
         self.entry_selection_foreground_dialog = "black"
-        self.entry_border_width_dialog = 1
+        self.entry_border_width_dialog = 0
         self.combobox_background = "#2a2a22"
         self.combobox_foreground = "#f2db48"
-        self.combobox_border_width = 1
+        self.combobox_border_width = 0
         self.button_background = "#f2db48"
         self.button_foreground = "black"
         self.button_hover_background = "#ffe859"
