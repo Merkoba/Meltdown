@@ -62,6 +62,7 @@ class Models:
         self.tools_timeout = 60
         self.read_file_timeout = 10
         self.stop_stream_timeout = 5
+        self.max_tool_iterations = 5
 
         kerr = "Use the model menu to set it."
         self.openai_key_error = f"Error: OpenAI API key not found. {kerr}"
@@ -117,6 +118,24 @@ class Models:
                             }
                         },
                         "required": ["query"],
+                    },
+                },
+            },
+            {
+                "name": "read_url",
+                "type": "function",
+                "function": {
+                    "name": "read_url",
+                    "description": "Read the text content of a specific URL. Use this to visit links found in web_search results to extract more detailed information.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "url": {
+                                "type": "string",
+                                "description": "The URL to visit and read content from.",
+                            }
+                        },
+                        "required": ["url"],
                     },
                 },
             },
@@ -215,6 +234,7 @@ class Models:
 
         self.toolfuncs: dict[str, Callable[..., Any]] = {
             "web_search": self.web_search,
+            "read_url": self.read_url,
             "memory_tool": self.handle_memory_tool,
             "generate_image": self.tool_generate_image,
             "create_document": self.tool_create_document,
@@ -1301,10 +1321,12 @@ class Models:
                                 f"Based on the web search results provided above, please provide a comprehensive and detailed "
                                 f'answer to this question: "{original_question}"\n\nUse the specific information, facts, '
                                 f"and details from the search results to give an accurate, informative, and up-to-date response. "
-                                f"Include relevant details, dates, numbers, and context from the search results in your answer."
+                                f"Include relevant details, dates, numbers, and context from the search results in your answer. "
+                                f"If you need more information, you can perform another search or visit specific URLs. "
+                                f"Otherwise, provide your final answer."
                             )
                         else:
-                            follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}"'
+                            follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}". If you need more information, you can use the tools again.'
 
                         messages.append(
                             {
@@ -1314,39 +1336,102 @@ class Models:
                         )
 
                         gen_config = self.get_gen_config(messages, model)
+                        iteration = 0
 
-                        if "tools" in gen_config:
-                            del gen_config["tools"]
+                        while iteration < self.max_tool_iterations:
+                            if stop_event.is_set():
+                                return "", 0.0
 
-                        if "tool_choice" in gen_config:
-                            del gen_config["tool_choice"]
+                            try:
+                                follow_up = completion(
+                                    **gen_config, timeout=self.tools_timeout
+                                )
+                            except Exception as e:
+                                utils.error(e)
+                                err_msg = f"\n\nError getting follow-up response: {e}"
+                                display.remove_last_ai(tab_id)
+                                display.prompt("ai", tab_id=tab_id)
+                                display.insert(err_msg, tab_id=tab_id)
+                                return err_msg, 0.0
 
-                        try:
-                            follow_up = completion(
-                                **gen_config, timeout=self.tools_timeout
-                            )
-                        except Exception as e:
-                            utils.error(e)
-                            err_msg = f"\n\nError getting follow-up response: {e}"
-                            display.remove_last_ai(tab_id)
-                            display.prompt("ai", tab_id=tab_id)
-                            display.insert(err_msg, tab_id=tab_id)
-                            return err_msg, 0.0
+                            choices = getattr(follow_up, "choices", None)
 
-                        if stop_event.is_set():
-                            return "", 0.0
+                            if not choices or not choices[0]:
+                                return "", 0.0
 
-                        choices = getattr(follow_up, "choices", None)
+                            message = choices[0].message
+                            content = message.content
 
-                        if not choices or not choices[0]:
-                            return "", 0.0
+                            if hasattr(message, "tool_calls") and message.tool_calls:
+                                ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": []}
+                                tool_calls_dict = []
+                                for tc in message.tool_calls:
+                                    tool_calls_dict.append({
+                                        "id": getattr(tc, "id", ""),
+                                        "type": "function",
+                                        "function": {
+                                            "name": getattr(tc.function, "name", ""),
+                                            "arguments": getattr(tc.function, "arguments", "")
+                                        }
+                                    })
+                                ast_msg["tool_calls"] = tool_calls_dict
+                                if content:
+                                    ast_msg["content"] = content
+                                messages.append(ast_msg)
 
-                        if choices and choices[0].message.content:
-                            response = choices[0].message.content.strip()
-                            display.remove_last_ai(tab_id)
-                            display.prompt("ai", tab_id=tab_id)
-                            display.insert(response, tab_id=tab_id)
-                            return str(response), 0.0
+                                new_tool_messages = []
+                                for tc in message.tool_calls:
+                                    fn_name = getattr(tc.function, "name", "")
+                                    fn_args_str = getattr(tc.function, "arguments", "")
+                                    tc_id = getattr(tc, "id", "")
+
+                                    toolfunc = self.toolfuncs.get(fn_name)
+                                    if toolfunc:
+                                        try:
+                                            fn_args = json.loads(fn_args_str) if fn_args_str else {}
+                                            if fn_name == "create_document":
+                                                fn_args["tab_id"] = tab_id
+                                            result = toolfunc(**fn_args)
+                                            new_tool_messages.append({
+                                                "tool_call_id": tc_id,
+                                                "role": "tool",
+                                                "name": fn_name,
+                                                "content": str(result)
+                                            })
+                                        except Exception as e:
+                                            new_tool_messages.append({
+                                                "tool_call_id": tc_id,
+                                                "role": "tool",
+                                                "name": fn_name,
+                                                "content": f"Error: {e}"
+                                            })
+
+                                messages.extend(new_tool_messages)
+
+                                has_new_web_search = any(
+                                    getattr(tc.function, "name", "") == "web_search" for tc in message.tool_calls
+                                )
+                                if has_new_web_search:
+                                    messages.append({
+                                        "role": "user",
+                                        "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer."
+                                    })
+                                else:
+                                    messages.append({
+                                        "role": "user",
+                                        "content": "Here are the results from the new tool execution. If you need more information, you can use the tools again. Otherwise, provide your final answer."
+                                    })
+
+                                gen_config["messages"] = messages
+                                iteration += 1
+                            else:
+                                if content:
+                                    response = content.strip()
+                                    display.remove_last_ai(tab_id)
+                                    display.prompt("ai", tab_id=tab_id)
+                                    display.insert(response, tab_id=tab_id)
+                                    return str(response), 0.0
+                                return "", 0.0
 
                 return "", 0.0
 
@@ -1873,6 +1958,14 @@ class Models:
             utils.error(error_msg)
             return error_msg
 
+    def read_url(self, url: str) -> str:
+        try:
+            return search.read_url(url)
+        except Exception as e:
+            error_msg = f"Error reading URL: {e}"
+            utils.error(error_msg)
+            return error_msg
+
     def parse_tool_arguments(self, raw_args: Any) -> Any:
         if isinstance(raw_args, dict):
             return raw_args
@@ -1931,6 +2024,14 @@ class Models:
                 return f'Using Search tool: searching for "{query}"'
 
             return "Using Search tool: running a web query"
+
+        if name == "read_url":
+            url = str(args.get("url", "")).strip()
+
+            if url:
+                return f'Using Search tool: visiting "{url}"'
+
+            return "Using Search tool: reading a URL"
 
         pretty_name = name.replace("_", " ").title()
         return f"Using {pretty_name} tool"
@@ -2111,11 +2212,12 @@ class Models:
                     f"Based on the web search results provided above, please provide a comprehensive and detailed "
                     f'answer to this question: "{original_question}"\n\nUse the specific information, facts, '
                     f"and details from the search results to give an accurate, informative, and up-to-date response. "
-                    f"Include relevant details, dates, numbers, and context from the search results in your answer."
-                    f"Do not do another web search."
+                    f"Include relevant details, dates, numbers, and context from the search results in your answer. "
+                    f"If you need more information, you can perform another search or visit specific URLs. "
+                    f"Otherwise, provide your final answer."
                 )
             else:
-                follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}"'
+                follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}". If you need more information, you can use the tools again.'
 
             messages.append(
                 {
@@ -2126,45 +2228,98 @@ class Models:
 
             gen_config = self.get_gen_config(messages, model)
             gen_config["stream"] = False
+            iteration = 0
+            final_content = ""
+            created_docs = []
 
-            if "tools" in gen_config:
-                del gen_config["tools"]
+            while iteration < self.max_tool_iterations:
+                try:
+                    response = completion(**gen_config, timeout=self.tools_timeout)
+                    choices = getattr(response, "choices", None)
 
-            if "tool_choice" in gen_config:
-                del gen_config["tool_choice"]
+                    if not choices or not choices[0]:
+                        return "\n\nError: No choices in response"
 
-            try:
-                response = completion(**gen_config, timeout=self.tools_timeout)
-                choices = getattr(response, "choices", None)
+                    message = choices[0].message
+                    content = message.content
 
-                if not choices or not choices[0]:
-                    return "\n\nError: No choices in response"
+                    if hasattr(message, "tool_calls") and message.tool_calls:
+                        ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": []}
+                        tool_calls_dict = []
+                        for tc in message.tool_calls:
+                            tool_calls_dict.append({
+                                "id": getattr(tc, "id", ""),
+                                "type": "function",
+                                "function": {
+                                    "name": getattr(tc.function, "name", ""),
+                                    "arguments": getattr(tc.function, "arguments", "")
+                                }
+                            })
+                        ast_msg["tool_calls"] = tool_calls_dict
+                        if content:
+                            ast_msg["content"] = content
+                        messages.append(ast_msg)
 
-                message = choices[0].message
-                content = message.content
+                        new_tool_messages = []
+                        for tc in message.tool_calls:
+                            fn_name = getattr(tc.function, "name", "")
+                            fn_args_str = getattr(tc.function, "arguments", "")
+                            tc_id = getattr(tc, "id", "")
 
-                if hasattr(message, "tool_calls") and message.tool_calls:
-                    return f"\n\n(Tool execution successful. The model attempted to run subsequent tools, which is not yet supported in this block. Tool attempted: {message.tool_calls[0].function.name})"
+                            toolfunc = self.toolfuncs.get(fn_name)
+                            if toolfunc:
+                                try:
+                                    fn_args = json.loads(fn_args_str) if fn_args_str else {}
+                                    if fn_name == "create_document":
+                                        fn_args["tab_id"] = tab_id
+                                    result = toolfunc(**fn_args)
+                                    new_tool_messages.append({
+                                        "tool_call_id": tc_id,
+                                        "role": "tool",
+                                        "name": fn_name,
+                                        "content": str(result)
+                                    })
+                                except Exception as e:
+                                    new_tool_messages.append({
+                                        "tool_call_id": tc_id,
+                                        "role": "tool",
+                                        "name": fn_name,
+                                        "content": f"Error: {e}"
+                                    })
 
-                final_content = str(content) if content else ""
-                created_docs = []
-            except Exception as e:
-                utils.error(e)
-                return f"\n\nError getting follow-up response: {e}"
+                        messages.extend(new_tool_messages)
 
-            for tm in tool_messages:
-                if tm[
-                    "name"
-                ] == "create_document" and "Document created successfully at: " in str(
-                    tm["content"]
-                ):
-                    path = (
-                        str(tm["content"])
-                        .replace("Document created successfully at: ", "")
-                        .strip()
-                    )
+                        has_new_web_search = any(
+                            getattr(tc.function, "name", "") == "web_search" for tc in message.tool_calls
+                        )
+                        if has_new_web_search:
+                            messages.append({
+                                "role": "user",
+                                "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer."
+                            })
+                        else:
+                            messages.append({
+                                "role": "user",
+                                "content": "Here are the results from the new tool execution. If you need more information, you can use the tools again. Otherwise, provide your final answer."
+                            })
 
-                    created_docs.append(path)
+                        gen_config["messages"] = messages
+                        iteration += 1
+
+                        for tm in new_tool_messages:
+                            if tm["name"] == "create_document" and "Document created successfully at: " in str(tm["content"]):
+                                path = str(tm["content"]).replace("Document created successfully at: ", "").strip()
+                                created_docs.append(path)
+                    else:
+                        final_content = str(content) if content else ""
+                        break
+
+                except Exception as e:
+                    utils.error(e)
+                    return f"\n\nError getting follow-up response: {e}"
+
+            if iteration == self.max_tool_iterations and (not final_content):
+                final_content = "\n\n(Reached maximum tool iterations without a final answer.)"
 
             if created_docs:
                 docs_text = "\n\n".join([f"Document: {p}" for p in created_docs])

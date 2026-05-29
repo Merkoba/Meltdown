@@ -291,6 +291,37 @@ class Search:
         except Exception as e:
             return f"Error performing web search: {e}"
 
+    def read_url(self, url: str) -> str:
+        try:
+            headers = {
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+                "Accept-Language": "en-US,en;q=0.9",
+            }
+            response = requests.get(url, headers=headers, timeout=15)
+            response.raise_for_status()
+
+            soup = BeautifulSoup(response.content, "html.parser")
+
+            for elem in soup(["script", "style", "nav", "footer", "header", "noscript"]):
+                elem.decompose()
+
+            text = soup.get_text(separator=' ', strip=True)
+
+            lines = (line.strip() for line in text.splitlines())
+            chunks = (phrase.strip() for line in lines for phrase in line.split("  "))
+            text = '\n'.join(chunk for chunk in chunks if chunk)
+
+            max_chars = 15000
+            if len(text) > max_chars:
+                text = text[:max_chars] + "\n\n... (content truncated)"
+
+            return text
+        except requests.exceptions.RequestException as e:
+            return f"Error reading URL: Network error - {e}"
+        except Exception as e:
+            return f"Error reading URL: {e}"
+
     def search_wikipedia(self, query: str) -> str:
         """Search Wikipedia for factual information"""
         try:
