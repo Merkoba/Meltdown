@@ -431,7 +431,7 @@ class Commands:
         cmds_path = str(app.save_temp_file(cmds))
         internal = config.meta_internal
         tab_id = display.current_tab
-        obj = {"text": text, "internal": internal, "tab_id": tab_id, "file": cmds_path}
+        obj = {"text": text, "internal": internal, "tab_id": tab_id, "files": [cmds_path]}
         models.stream(obj)
 
 

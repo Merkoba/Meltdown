@@ -1024,7 +1024,7 @@ class ArgSpec:
 
         self.add_argument(
             "gestures_threshold",
-            type=str,
+            type=int,
             info="Threshold in pixels for mouse gestures",
         )
 
@@ -1128,6 +1128,42 @@ class ArgSpec:
             "new_prompt",
             type=str,
             info="What text to use for the new prompt",
+        )
+
+        self.add_argument(
+            "elaborate_prompt",
+            type=str,
+            info="What text to use for the elaborate prompt",
+        )
+
+        self.add_argument(
+            "like_prompt",
+            type=str,
+            info="What text to use for the like reaction prompt",
+        )
+
+        self.add_argument(
+            "dislike_prompt",
+            type=str,
+            info="What text to use for the dislike reaction prompt",
+        )
+
+        self.add_argument(
+            "role_user_text",
+            type=str,
+            info="Text to show for the user role label",
+        )
+
+        self.add_argument(
+            "role_assistant_text",
+            type=str,
+            info="Text to show for the assistant role label",
+        )
+
+        self.add_argument(
+            "role_system_text",
+            type=str,
+            info="Text to show for the system role label",
         )
 
         self.add_argument(
@@ -1513,7 +1549,7 @@ class ArgSpec:
         self.add_argument(
             "theme",
             type=str,
-            choices=["dark", "light", "contrast"],
+            choices=["dark", "light", "contrast", "green", "grey", "melt", "purple", "red"],
             info="What color theme to use",
         )
 
@@ -2110,7 +2146,7 @@ A signals file can look like this:
 
         self.add_argument(
             "snippets_wheel",
-            type=int,
+            action="store_true",
             info="Enable scrollwheel on snippets",
         )
 
@@ -2135,7 +2171,7 @@ A signals file can look like this:
         self.add_argument(
             "locket_prompt",
             type=str,
-            info="The instruction prompt for the locekts",
+            info="The instruction prompt for the lockets",
         )
 
         self.add_argument(
