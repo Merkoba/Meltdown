@@ -668,6 +668,7 @@ There are various color themes are available:
 
 - Grey
 - Red
+- Green
 - Purple
 - Melt
 - Contrast
