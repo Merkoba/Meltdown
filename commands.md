@@ -822,6 +822,12 @@ Show the Moonshot menu
 
 ---
 
+### openrouter
+
+Show the OpenRouter menu
+
+---
+
 ### openaikey
 
 Set the OpenAI API key
@@ -843,6 +849,12 @@ Set the Anthropic API key
 ### moonshotkey
 
 Set the Moonshot API key
+
+---
+
+### openrouterkey
+
+Set the OpenRouter API key
 
 ---
 

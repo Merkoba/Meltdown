@@ -74,7 +74,12 @@ class ModelBox(tk.Frame):
     def on_canvas_configure(self, event: Any) -> None:
         self.canvas.itemconfig(self.canvas_window, width=event.width)
 
-    def add_model(self, model_name: str, replace_item: tk.Frame | None = None, append: bool = False) -> None:
+    def add_model(
+        self,
+        model_name: str,
+        replace_item: tk.Frame | None = None,
+        append: bool = False,
+    ) -> None:
         models = self.get_models()
 
         if model_name in models:

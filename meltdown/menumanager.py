@@ -19,6 +19,7 @@ class MenuManager:
         self.google_menu: Any = None
         self.anthropic_menu: Any = None
         self.moonshot_menu: Any = None
+        self.openrouter_menu: Any = None
         self.more_menu: Any = None
         self.tab_menu: Any = None
         self.font_menu: Any = None
@@ -151,9 +152,7 @@ class GoogleMenu:
         self.menu.separator()
 
         for m in models.geminis:
-            self.menu.add(
-                m[1], lambda e, m=m: widgets.use_model(m[0])
-            )
+            self.menu.add(m[1], lambda e, m=m: widgets.use_model(m[0]))
 
     def show(self, event: Any = None) -> None:
         if event:
@@ -174,9 +173,7 @@ class AnthropicMenu:
         self.menu.separator()
 
         for m in models.claudes:
-            self.menu.add(
-                m[1], lambda e, m=m: widgets.use_model(m[0])
-            )
+            self.menu.add(m[1], lambda e, m=m: widgets.use_model(m[0]))
 
     def show(self, event: Any = None) -> None:
         if event:

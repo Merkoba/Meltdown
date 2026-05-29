@@ -166,7 +166,9 @@ class ModelControl:
             orig_add_model = modelbox.add_model
 
             def new_add_model(
-                model_name: str, replace_item: tk.Frame | None = None
+                model_name: str,
+                replace_item: tk.Frame | None = None,
+                append: bool = False,
             ) -> None:
                 orig_add_model(model_name, replace_item=replace_item)
 
@@ -176,7 +178,7 @@ class ModelControl:
                     for child in item.winfo_children():
                         bind_rc(child)
 
-            modelbox.add_model = new_add_model  # type: ignore[method-assign]
+            modelbox.add_model = new_add_model  # type: ignore
 
             for item in modelbox.items:
                 bind_rc(item)

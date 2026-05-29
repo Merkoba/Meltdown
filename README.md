@@ -29,6 +29,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Gemini](#gemini)
 1. [Claude](#claude)
 1. [Kimi](#kimi)
+1. [OpenRouter](#openrouter)
 1. [Paths](#paths)
 1. [Profiles](#profiles)
 1. [Input](#input)
@@ -188,6 +189,16 @@ Moonshot's Kimi is supported.
 Set your API key through the model menu or with the `/moonshotkey` command, then select a model.
 
 ---
+
+## OpenRouter <a name="openrouter"></a>
+
+OpenRouter models are supported.
+
+Set your API key through the model menu or with the `/openroutertkey` command, then select a model.
+
+Use the format: `openrouter/openai/gpt-latest`
+
+That is: openrouter/provider/model
 
 ## Paths <a name="paths"></a>
 
