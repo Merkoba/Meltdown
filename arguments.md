@@ -3444,7 +3444,7 @@ Action: store_true
 
 ### max-tool-iterations
 
-Max number of tool use iterations before it gets stopped
+Max number of tool calling iterations before it gets stopped
 
 Default: 20
 
