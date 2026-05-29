@@ -125,12 +125,11 @@ class OpenAIMenu:
 
         self.parent = parent
         self.menu = Menu()
-
         self.menu.add("API Key", lambda e: models.set_openai_key())
         self.menu.separator()
 
         for gpt in models.gpts:
-            self.menu.add(gpt[1], lambda e, gpt=gpt: widgets.use_gpt(gpt[0]))
+            self.menu.add(gpt[1], lambda e, gpt=gpt: widgets.use_model(gpt[0]))
 
     def show(self, event: Any = None) -> None:
         if event:
@@ -147,13 +146,12 @@ class GoogleMenu:
 
         self.parent = parent
         self.menu = Menu()
-
         self.menu.add("API Key", lambda e: models.set_google_key())
         self.menu.separator()
 
         for gemini in models.geminis:
             self.menu.add(
-                gemini[1], lambda e, gemini=gemini: widgets.use_gemini(gemini[0])
+                gemini[1], lambda e, gemini=gemini: widgets.use_model(gemini[0])
             )
 
     def show(self, event: Any = None) -> None:
@@ -171,13 +169,12 @@ class AnthropicMenu:
 
         self.parent = parent
         self.menu = Menu()
-
         self.menu.add("API Key", lambda e: models.set_anthropic_key())
         self.menu.separator()
 
         for claude in models.claudes:
             self.menu.add(
-                claude[1], lambda e, claude=claude: widgets.use_claude(claude[0])
+                claude[1], lambda e, claude=claude: widgets.use_model(claude[0])
             )
 
     def show(self, event: Any = None) -> None:
@@ -195,12 +192,32 @@ class MoonshotMenu:
 
         self.parent = parent
         self.menu = Menu()
-
         self.menu.add("API Key", lambda e: models.set_moonshot_key())
         self.menu.separator()
 
         for kimi in models.kimis:
-            self.menu.add(kimi[1], lambda e, kimi=kimi: widgets.use_kimi(kimi[0]))
+            self.menu.add(kimi[1], lambda e, kimi=kimi: widgets.use_model(kimi[0]))
+
+    def show(self, event: Any = None) -> None:
+        if event:
+            self.menu.show(event)
+        else:
+            widget = MenuManager.get_model_button()
+            self.menu.show(widget=widget)
+
+
+class OpenRouterMenu:
+    def __init__(self, parent: MenuManager) -> None:
+        from .models import models
+        from .widgets import widgets
+
+        self.parent = parent
+        self.menu = Menu()
+        self.menu.add("API Key", lambda e: models.set_openrouter_key())
+        self.menu.separator()
+
+        for kimi in models.openrouters:
+            self.menu.add(kimi[1], lambda e, kimi=kimi: widgets.use_model(kimi[0]))
 
     def show(self, event: Any = None) -> None:
         if event:

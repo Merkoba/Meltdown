@@ -82,7 +82,6 @@ class ModelBox(tk.Frame):
 
         text = model_name
         tooltip_text = text
-
         bg_color = app.theme.button_background
         fg_color = app.theme.button_foreground
 
@@ -120,7 +119,6 @@ class ModelBox(tk.Frame):
         )
 
         lbl.pack(side="left", fill="x", expand=True)
-
         ToolTip(item_frame, tooltip_text)
         ToolTip(lbl, tooltip_text)
 
@@ -147,7 +145,7 @@ class ModelBox(tk.Frame):
             self.items.insert(idx, item_frame)
             self.remove_item(replace_item)
         else:
-            self.items.append(item_frame)
+            self.items.insert(0, item_frame)
             self.after(10, lambda: self.canvas.yview_moveto(1.0))
 
         self.save_models()

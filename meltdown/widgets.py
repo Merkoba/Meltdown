@@ -698,18 +698,6 @@ class Widgets:
     def use_model(self, name: str) -> None:
         modelcontrol.add_model(name)
 
-    def use_gpt(self, name: str) -> None:
-        self.use_model(name)
-
-    def use_gemini(self, name: str) -> None:
-        self.use_model(name)
-
-    def use_claude(self, name: str) -> None:
-        self.use_model(name)
-
-    def use_kimi(self, name: str) -> None:
-        self.use_model(name)
-
     def check_move_to_end(self, key: str) -> None:
         if key in ["model"]:
             widget = widgets.get_widget(key)

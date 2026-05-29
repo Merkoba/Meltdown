@@ -69,6 +69,7 @@ class Models:
         self.google_key_error = f"Error: Google API key not found. {kerr}"
         self.anthropic_key_error = f"Error: Anthropic API key not found. {kerr}"
         self.moonshot_key_error = f"Error: Kimi API key not found. {kerr}"
+        self.openrouter_key_error = f"Error: OpenRouter API key not found. {kerr}"
         self.doc_creation_timestamps: list[float] = []
 
         self.gpts: list[tuple[str, str]] = [
@@ -97,10 +98,15 @@ class Models:
             ("moonshot-v1-8k", "Moonshot 8K"),
         ]
 
+        self.openrouters: list[tuple[str, str]] = [
+            ("openai/gpt-latest", "GPT Latest"),
+        ]
+
         self.openai_key = ""
         self.google_key = ""
         self.anthropic_key = ""
         self.moonshot_key = ""
+        self.openrouter_key = ""
 
         self.search_tool_def = [
             {
@@ -266,6 +272,9 @@ class Models:
     def model_is_kimi(self, name: str) -> bool:
         return name.startswith(("kimi-", "moonshot-"))
 
+    def model_is_openrouter(self, name: str) -> bool:
+        return name.startswith("openrouter/")
+
     def model_is_custom(self, name: str) -> bool:
         return name.startswith(("http://", "https://"))
 
@@ -303,6 +312,14 @@ class Models:
             self.moonshot_key = filesctrl.read(paths.moonshot_key)
         except BaseException:
             self.moonshot_key = ""
+
+    def read_openrouter_key(self) -> None:
+        from .paths import paths
+
+        try:
+            self.openrouter_key = filesctrl.read(paths.openrouter_key)
+        except BaseException:
+            self.openrouter_key = ""
 
     def get_custom_key(self, api_base: str) -> str:
         from .paths import paths
@@ -469,6 +486,14 @@ class Models:
                 return False
 
             os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
+        elif self.model_is_openrouter(model):
+            self.read_openrouter_key()
+
+            if not self.openrouter_key:
+                display.print(self.openrouter_key_error, tab_id=tab_id)
+                return False
+
+            os.environ["OPENROUTER_API_KEY"] = self.openrouter_key
         elif self.model_is_custom(model):
             pass
 
@@ -1678,6 +1703,29 @@ class Models:
             value=self.moonshot_key,
         )
 
+    def set_openrouter_key(self) -> None:
+        from .dialogs import Dialog
+        from .paths import paths
+
+        def action(key: str) -> None:
+            path = Path(paths.openrouter_key)
+
+            if (not path.exists()) or not (path.is_file()):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                Path.touch(paths.openrouter_key, exist_ok=True)
+
+            filesctrl.write(path, key)
+            self.read_openrouter_key()
+
+        self.read_openrouter_key()
+
+        Dialog.show_input(
+            "OpenRouter API Key",
+            lambda text: action(text),
+            mode="password",
+            value=self.openrouter_key,
+        )
+
     def check_dot(self, text: str) -> str:
         if not text:
             return ""
@@ -2439,9 +2487,9 @@ class Models:
         if config.max_tokens:
             gen_config["max_tokens"] = config.max_tokens
 
-        if self.model_is_gpt(model):
-            del gen_config["stop"]
-            del gen_config["top_p"]
+        if self.model_is_gpt(model) or self.model_is_openrouter(model):
+            gen_config.pop("stop", None)
+            gen_config.pop("top_p", None)
 
         gen_config["tool_choice"] = "auto"
         tools: list[Any] = []
@@ -2465,7 +2513,9 @@ class Models:
 
         provider = ""
 
-        if self.model_is_gpt(model):
+        if self.model_is_openrouter(model):
+            provider = "openrouter"
+        elif self.model_is_gpt(model):
             provider = "openai"
         elif self.model_is_gemini(model):
             provider = "gemini"
@@ -2478,12 +2528,16 @@ class Models:
         else:
             provider = "custom"
 
-        if self.model_is_custom(model):
+        if self.model_is_openrouter(model):
+            gen_config["model"] = model
+        elif self.model_is_custom(model):
             if "::" in model:
                 base_part, specific_model = model.split("::", 1)
                 api_base = base_part.rstrip("/")
+
                 if not api_base.endswith("/v1"):
                     api_base += "/v1"
+
                 actual_model = specific_model.strip()
                 custom_key = self.get_custom_key(api_base)
             else:
@@ -2520,11 +2574,11 @@ class Models:
             gen_config["api_key"] = custom_key
             gen_config.pop("tools", None)
             gen_config.pop("tool_choice", None)
-        else:
+        elif not self.model_is_openrouter(model):
             gen_config["model"] = f"{provider}/{model}"
 
         if self.model_is_kimi(model):
-            del gen_config["temperature"]
+            gen_config.pop("temperature", None)
 
         return gen_config
 
