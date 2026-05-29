@@ -955,6 +955,24 @@ but never produce a dump."""
 
         Dialog.show_msgbox("Arguments", "\n".join(items))
 
+    def print_arg(self, name: str) -> None:
+        from .display import display
+
+        try:
+            arg = getattr(self, name)
+        except AttributeError:
+            display.print(f"Invalid argument: {name}")
+            return
+
+        if arg is None:
+            display.print("Invalid argument.")
+            return
+
+        if arg == "":
+            arg = "[Empty]"
+
+        display.print(f"Arg: `{name}` is set to `{arg}`", do_format=True)
+
     def set_command(self, cmd: str) -> None:
         from .utils import utils
         from .display import display
@@ -966,6 +984,10 @@ but never produce a dump."""
         name, value = utils.cmd_value(cmd)
 
         if not name:
+            return
+
+        if not value:
+            self.print_arg(name)
             return
 
         value = utils.empty_string(value)
