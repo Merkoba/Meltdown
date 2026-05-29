@@ -75,11 +75,8 @@ class Config:
         self.default_avatar_ai = "🫠"
         self.default_name_user = "Joe"
         self.default_name_ai = "Melt"
-        self.default_context = 32768
         self.default_max_tokens = 4096
         self.default_temperature = 0.8
-        self.default_top_k = 40
-        self.default_top_p = 0.95
         self.default_models: list[str] = []
         self.default_history = 3
         self.default_seed = -1
@@ -98,10 +95,6 @@ class Config:
         self.default_stop = "<|im_start|> ;; <|im_end|>"
         self.default_mode = "text"
         self.default_theme = "dark"
-        self.default_batch_size = 512
-        self.default_ubatch_size = 512
-        self.default_num_gpus = 0
-        self.default_main_gpu = 0
 
         self.models = self.default_models
         self.name_user = self.default_name_user
@@ -109,8 +102,6 @@ class Config:
         self.max_tokens = self.default_max_tokens
         self.temperature = self.default_temperature
         self.system = self.default_system
-        self.top_k = self.default_top_k
-        self.top_p = self.default_top_p
         self.history = self.default_history
         self.seed = self.default_seed
         self.before = self.default_before
@@ -125,16 +116,11 @@ class Config:
         self.document_tool = self.default_document_tool
         self.stream = self.default_stream
         self.theme = self.default_theme
-        self.context = self.default_context
         self.avatar_user = self.default_avatar_user
         self.avatar_ai = self.default_avatar_ai
         self.stop = self.default_stop
         self.mode = self.default_mode
         self.theme = self.default_theme
-        self.batch_size = self.default_batch_size
-        self.ubatch_size = self.default_ubatch_size
-        self.num_gpus = self.default_num_gpus
-        self.main_gpu = self.default_main_gpu
         self.fragments = self.default_fragments
 
         self.locals = [
@@ -621,14 +607,9 @@ class Config:
     def randomize(self) -> None:
         temp = random.uniform(0.0, 1.0)
         temp = round(temp, 2)
-        top_p = random.uniform(0.0, 1.0)
-        top_p = round(top_p, 2)
-        top_k = random.randint(0, 100)
         seed = random.randint(0, 10000)
 
         self.set("temperature", temp, prints=False)
-        self.set("top_p", top_p, prints=False)
-        self.set("top_k", top_k, prints=False)
         self.set("seed", seed, prints=False)
 
 

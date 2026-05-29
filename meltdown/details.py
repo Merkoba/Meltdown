@@ -70,10 +70,6 @@ class Details:
         self.make_label(widgets, data, "history", "History")
         self.make_entry(widgets, data, "history")
 
-    def add_context(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "context", "Context")
-        self.make_entry(widgets, data, "context")
-
     def add_max_tokens(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "max_tokens", "Tokens")
         self.make_entry(widgets, data, "max_tokens")
@@ -132,7 +128,6 @@ class Details:
         data = FrameData(widgets.scroller_details_1)
         self.add_users(widgets, data)
         self.add_history(widgets, data)
-        self.add_context(widgets, data)
         self.add_max_tokens(widgets, data)
         self.add_temperature(widgets, data)
 

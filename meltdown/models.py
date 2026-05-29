@@ -2468,7 +2468,6 @@ class Models:
             "messages": messages,
             "stream": config.stream == "yes",
             "temperature": config.temperature,
-            "top_p": config.top_p,
             "seed": config.seed,
             "stop": self.get_stop_list(),
         }
@@ -2478,7 +2477,6 @@ class Models:
 
         if self.model_is_gpt(model) or self.model_is_openrouter(model):
             gen_config.pop("stop", None)
-            gen_config.pop("top_p", None)
 
         gen_config["tool_choice"] = "auto"
         tools: list[Any] = []

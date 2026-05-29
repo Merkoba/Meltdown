@@ -67,8 +67,6 @@ class Widgets:
         self.name_ai: EntryBox
         self.history_label: tk.Label
         self.history: EntryBox
-        self.context_label: tk.Label
-        self.context: EntryBox
         self.max_tokens_label: tk.Label
         self.max_tokens: EntryBox
         self.search_label: tk.Label
@@ -324,7 +322,6 @@ class Widgets:
         setup_entrybox("avatar_ai", "")
         setup_entrybox("name_ai", "Name")
         setup_entrybox("history", "Int")
-        setup_entrybox("context", "Int")
         setup_entrybox("max_tokens", "Int")
         setup_entrybox("temperature", "Float")
         setup_entrybox("seed", "Int")
@@ -675,12 +672,6 @@ class Widgets:
             return
 
         display.to_bottom()
-
-    def show_context(self) -> None:
-        widget = app.focused()
-
-        if widget == self.input:
-            inputcontrol.show_context()
 
     def use_model(self, name: str) -> None:
         modelcontrol.add_model(name)
