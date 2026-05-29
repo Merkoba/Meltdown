@@ -59,10 +59,6 @@ tips = {
         " also take longer to compute."
         " 0 means no limit"
     ),
-    "format": (
-        "That will format the prompt according to how the model expects it."
-        " Auto is supposed to work with newer models that include the format in the metadata."
-    ),
     "temperature": (
         "The temperature parameter is used to control"
         " the randomness of the output. A higher temperature (~1) results in more randomness"

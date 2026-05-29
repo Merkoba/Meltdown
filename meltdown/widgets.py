@@ -79,8 +79,6 @@ class Widgets:
         self.memory: ttk.Combobox
         self.stream_label: tk.Label
         self.stream: ttk.Combobox
-        self.format_label: tk.Label
-        self.format: ttk.Combobox
         self.temperature_label: tk.Label
         self.temperature: EntryBox
         self.seed_label: tk.Label
@@ -332,7 +330,6 @@ class Widgets:
         setup_entrybox("seed", "Int")
         setup_entrybox("model", "Local path or model name")
 
-        setup_combobox("format")
         setup_combobox("search_tool")
         setup_combobox("image_tool")
         setup_combobox("memory_tool")
@@ -541,16 +538,6 @@ class Widgets:
     def disable_clear_button(self) -> None:
         if app.exists():
             self.clear_button.set_style("disabled")
-
-    def enable_format_select(self) -> None:
-        if app.exists():
-            self.format.configure(style="Normal.TCombobox")
-            self.enable_widget(self.format)
-
-    def disable_format_select(self) -> None:
-        if app.exists():
-            self.format.configure(style="Disabled.TCombobox")
-            self.disable_widget(self.format)
 
     def enable_top_button(self) -> None:
         if app.exists():

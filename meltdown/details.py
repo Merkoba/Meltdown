@@ -116,11 +116,6 @@ class Details:
         self.make_label(widgets, data, "stream", "Stream", padx=(0, app.theme.padx))
         self.make_combobox(widgets, data, "stream", ["yes", "no"], width=self.width_2)
 
-    def add_format(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "format", "Format")
-        values = ["auto"]
-        self.make_combobox(widgets, data, "format", values, width=13)
-
     def add_temperature(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "temperature", "Temp")
         self.make_entry(widgets, data, "temperature")
@@ -148,7 +143,6 @@ class Details:
         self.add_image(widgets, data)
         self.add_memory(widgets, data)
         self.add_document(widgets, data)
-        self.add_format(widgets, data)
         self.add_seed(widgets, data)
 
 

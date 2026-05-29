@@ -600,7 +600,6 @@ class Models:
         log_dict["history"] = config.history
         log_dict["max_tokens"] = config.max_tokens
         log_dict["temperature"] = config.temperature
-        log_dict["format"] = config.format
         log_dict["internal"] = internal
 
         # Temporary
@@ -1608,7 +1607,6 @@ class Models:
             log_dict["history"] = config.history
             log_dict["max_tokens"] = config.max_tokens
             log_dict["temperature"] = config.temperature
-            log_dict["format"] = config.format
             log_dict["files"] = []
             tabconvo.convo.add(log_dict)
             tabconvo.convo.update()

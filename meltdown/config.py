@@ -83,7 +83,6 @@ class Config:
         self.default_models: list[str] = []
         self.default_history = 3
         self.default_seed = -1
-        self.default_format = "auto"
         self.default_before = ""
         self.default_after = ""
         self.default_font_size = 14
@@ -114,7 +113,6 @@ class Config:
         self.top_p = self.default_top_p
         self.history = self.default_history
         self.seed = self.default_seed
-        self.format = self.default_format
         self.before = self.default_before
         self.after = self.default_after
         self.font_size = self.default_font_size
