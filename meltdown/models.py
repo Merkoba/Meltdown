@@ -59,7 +59,7 @@ class Models:
         self.tools_timeout = 60
         self.read_file_timeout = 10
         self.stop_stream_timeout = 5
-        self.max_tool_iterations = 5
+        self.max_tool_iterations = args.max_tool_iterations
 
         kerr = "Use the model menu to set it."
         self.openai_key_error = f"Error: OpenAI API key not found. {kerr}"

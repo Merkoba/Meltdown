@@ -2231,5 +2231,11 @@ A signals file can look like this:
             info="Show items in the input context",
         )
 
+        self.add_argument(
+            "max_tool_iterations",
+            type=int,
+            info="Max number of tool use iterations before it gets stopped",
+        )
+
 
 argspec = ArgSpec()
