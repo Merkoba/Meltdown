@@ -894,7 +894,7 @@ Do a prompt without using the history
 
 ---
 
-### change
+### model
 
 Set a model by its name
 

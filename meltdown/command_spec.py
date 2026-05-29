@@ -1019,7 +1019,7 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "change",
+            "model",
             "Set a model by its name",
             lambda a=None: modelcontrol.change(a),
             type=str,
