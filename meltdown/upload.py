@@ -262,7 +262,7 @@ class Upload:
 
     def after_upload(self, url: str, password: str, tab_id: str) -> None:
         if password:
-            m = f"{url}({password})"
+            m = f"{url} ({password})"
         else:
             m = url
 
