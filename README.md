@@ -1,11 +1,5 @@
 ## An interface to AI
 
-![](img/about.png)
-
-![](img/about_2.png)
-
----
-
 Meltdown is a desktop application for chatting with large language models.
 
 It offers hundreds of arguments and commands, with plenty of features for power users.
