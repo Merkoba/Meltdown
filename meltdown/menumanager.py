@@ -229,9 +229,7 @@ class MoreMenu:
 
         self.menu.add("Find", lambda e: findmanager.toggle())
         self.menu.add("Find All", lambda e: findmanager.find_all(), disabled=single)
-
         self.menu.separator()
-
         self.menu.add("Use Text", lambda e: formats.do_use("text"), disabled=nomsg)
         self.menu.add("Use JSON", lambda e: formats.do_use("json"), disabled=nomsg)
         self.menu.add("Use MrkD", lambda e: formats.do_use("markdown"), disabled=nomsg)
@@ -276,7 +274,6 @@ class TabMenu:
         )
 
         self.menu.add("Last Tab", lambda e: display.select_last_tab(), disabled=single)
-
         self.menu.separator()
 
         self.menu.add(
@@ -297,7 +294,6 @@ class TabMenu:
         )
 
         self.menu.separator()
-
         is_pin = display.is_pin(tab_id=display.tab_menu_id)
         pin_str = "Unpin" if is_pin else "Pin"
 
@@ -329,7 +325,6 @@ class TabMenu:
         )
 
         self.menu.separator()
-
         self.menu.add("Close", lambda e: display.tab_menu_close(), disabled=single)
 
     def show(self, event: Any = None, mode: str = "normal") -> None:
