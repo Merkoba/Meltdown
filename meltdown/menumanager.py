@@ -236,10 +236,6 @@ class MoreMenu:
         self.menu.add("Use JSON", lambda e: formats.do_use("json"), disabled=nomsg)
         self.menu.add("Use MrkD", lambda e: formats.do_use("markdown"), disabled=nomsg)
 
-        self.menu.separator()
-
-        self.menu.add("Upload", lambda e: upload.service_picker(), disabled=nomsg)
-
     def show(self, event: Any = None) -> None:
         self.make()
 

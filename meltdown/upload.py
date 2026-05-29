@@ -64,6 +64,10 @@ class Upload:
         def action(fmt: str) -> None:
             self.title_picker(tab_id=tab_id, mode=mode, fmt=fmt)
 
+        if mode:
+            action(mode)
+            return
+
         if not self.full:
             if args.upload_format == "text":
                 action("text")
@@ -88,9 +92,9 @@ class Upload:
         else:
             cmds = Commands()
             cmds.add("Raw", lambda a: action("raw"))
-            cmds.add("Markdown", lambda a: action("markdown"))
             cmds.add("JSON", lambda a: action("json"))
             cmds.add("Text", lambda a: action("text"))
+            cmds.add("Markdown", lambda a: action("markdown"))
             Dialog.show_dialog("Pick upload format", commands=cmds)
 
     def title_picker(

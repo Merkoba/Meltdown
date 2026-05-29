@@ -32,6 +32,7 @@ from .close import close
 from .scrollers import scrollers
 from .widgetutils import widgetutils
 from .logs import logs
+from .upload import upload
 
 
 ListBox = (FileBox, ModelBox)
@@ -141,6 +142,14 @@ class Widgets:
         )
 
         ToolTip(self.save_button, tips["save_button"])
+
+        self.upload_button = widgetutils.make_button(
+            frame_data_model,
+            "Upload",
+            lambda: upload.service_picker(mode="markdown", service="rentry"),
+        )
+
+        ToolTip(self.upload_button, tips["upload_button"])
 
         self.close_button = widgetutils.make_button(
             frame_data_model, "Close", lambda: close.close()
