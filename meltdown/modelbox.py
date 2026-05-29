@@ -92,7 +92,12 @@ class ModelBox(tk.Frame):
         if replace_item and replace_item in self.items:
             item_frame.pack(before=replace_item, fill="x", padx=2, pady=2)
         else:
-            item_frame.pack(fill="x", padx=2, pady=2)
+            slaves = self.inner_frame.pack_slaves()
+
+            if slaves:
+                item_frame.pack(before=slaves[0], fill="x", padx=2, pady=2)
+            else:
+                item_frame.pack(fill="x", padx=2, pady=2)
 
         item_frame.model_name = text  # type: ignore
 
@@ -146,7 +151,7 @@ class ModelBox(tk.Frame):
             self.remove_item(replace_item)
         else:
             self.items.insert(0, item_frame)
-            self.after(10, lambda: self.canvas.yview_moveto(1.0))
+            self.after(10, lambda: self.canvas.yview_moveto(0.0))
 
         self.save_models()
 

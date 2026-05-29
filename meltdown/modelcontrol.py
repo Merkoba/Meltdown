@@ -70,7 +70,7 @@ class ModelControl:
                     continue
 
                 if name in item.lower():
-                    self.to_top(item)
+                    self.add_model(item)
                     return True
 
             return False
@@ -80,18 +80,6 @@ class ModelControl:
 
         if check(files.get_list("models")):
             return
-
-    def to_top(self, name: str) -> None:
-        models = config.models.copy()
-
-        if name in models:
-            models.remove(name)
-
-        models.insert(0, name)
-        self.set(models)
-
-        if self.get_modelbox():
-            self.edit_models()
 
     def edit_models_add(self, name: str = "") -> None:
         self.edit_models(auto_run_command=1, add_name=name)
@@ -201,6 +189,10 @@ class ModelControl:
 
         if box:
             box.add_model(model)  # type: ignore
+        else:
+            models = config.models
+            models.insert(0, model)
+            config.set("models", models)
 
     def get_modelbox(self) -> tk.Widget | None:
         dialog = Dialog.get_by_id("models")

@@ -99,7 +99,7 @@ class Models:
         ]
 
         self.openrouters: list[tuple[str, str]] = [
-            ("openai/gpt-latest", "GPT Latest"),
+            ("openrouter/openai/gpt-latest", "GPT Latest"),
         ]
 
         self.openai_key = ""
