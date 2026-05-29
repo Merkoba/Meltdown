@@ -1365,6 +1365,7 @@ class Models:
                             if hasattr(message, "tool_calls") and message.tool_calls:
                                 ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": []}
                                 tool_calls_dict = []
+
                                 for tc in message.tool_calls:
                                     tool_calls_dict.append({
                                         "id": getattr(tc, "id", ""),
@@ -1372,26 +1373,37 @@ class Models:
                                         "function": {
                                             "name": getattr(tc.function, "name", ""),
                                             "arguments": getattr(tc.function, "arguments", "")
-                                        }
+                                        },
                                     })
+
                                 ast_msg["tool_calls"] = tool_calls_dict
+
                                 if content:
                                     ast_msg["content"] = content
-                                messages.append(ast_msg)
 
+                                if hasattr(message, "reasoning_content") and message.reasoning_content:
+                                    ast_msg["reasoning_content"] = message.reasoning_content
+                                elif self.model_is_kimi(model):
+                                    ast_msg["reasoning_content"] = ""
+
+                                messages.append(ast_msg)
                                 new_tool_messages = []
+
                                 for tc in message.tool_calls:
                                     fn_name = getattr(tc.function, "name", "")
                                     fn_args_str = getattr(tc.function, "arguments", "")
                                     tc_id = getattr(tc, "id", "")
-
                                     toolfunc = self.toolfuncs.get(fn_name)
+
                                     if toolfunc:
                                         try:
                                             fn_args = json.loads(fn_args_str) if fn_args_str else {}
+
                                             if fn_name == "create_document":
                                                 fn_args["tab_id"] = tab_id
+
                                             result = toolfunc(**fn_args)
+
                                             new_tool_messages.append({
                                                 "tool_call_id": tc_id,
                                                 "role": "tool",
@@ -1411,6 +1423,7 @@ class Models:
                                 has_new_web_search = any(
                                     getattr(tc.function, "name", "") == "web_search" for tc in message.tool_calls
                                 )
+
                                 if has_new_web_search:
                                     messages.append({
                                         "role": "user",
@@ -1431,6 +1444,7 @@ class Models:
                                     display.prompt("ai", tab_id=tab_id)
                                     display.insert(response, tab_id=tab_id)
                                     return str(response), 0.0
+
                                 return "", 0.0
 
                 return "", 0.0
@@ -2246,6 +2260,7 @@ class Models:
                     if hasattr(message, "tool_calls") and message.tool_calls:
                         ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": []}
                         tool_calls_dict = []
+
                         for tc in message.tool_calls:
                             tool_calls_dict.append({
                                 "id": getattr(tc, "id", ""),
@@ -2253,26 +2268,37 @@ class Models:
                                 "function": {
                                     "name": getattr(tc.function, "name", ""),
                                     "arguments": getattr(tc.function, "arguments", "")
-                                }
+                                },
                             })
+
                         ast_msg["tool_calls"] = tool_calls_dict
+
                         if content:
                             ast_msg["content"] = content
-                        messages.append(ast_msg)
 
+                        if hasattr(message, "reasoning_content") and message.reasoning_content:
+                            ast_msg["reasoning_content"] = message.reasoning_content
+                        elif self.model_is_kimi(model):
+                            ast_msg["reasoning_content"] = ""
+
+                        messages.append(ast_msg)
                         new_tool_messages = []
+
                         for tc in message.tool_calls:
                             fn_name = getattr(tc.function, "name", "")
                             fn_args_str = getattr(tc.function, "arguments", "")
                             tc_id = getattr(tc, "id", "")
-
                             toolfunc = self.toolfuncs.get(fn_name)
+
                             if toolfunc:
                                 try:
                                     fn_args = json.loads(fn_args_str) if fn_args_str else {}
+
                                     if fn_name == "create_document":
                                         fn_args["tab_id"] = tab_id
+
                                     result = toolfunc(**fn_args)
+
                                     new_tool_messages.append({
                                         "tool_call_id": tc_id,
                                         "role": "tool",
@@ -2292,6 +2318,7 @@ class Models:
                         has_new_web_search = any(
                             getattr(tc.function, "name", "") == "web_search" for tc in message.tool_calls
                         )
+
                         if has_new_web_search:
                             messages.append({
                                 "role": "user",
