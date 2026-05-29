@@ -636,6 +636,7 @@ class App:
         from .purple_theme import PurpleTheme
         from .red_theme import RedTheme
         from .grey_theme import GreyTheme
+        from .green_theme import GreenTheme
 
         if args.theme:
             config.set_value("theme", args.theme)
@@ -650,6 +651,8 @@ class App:
             self.theme = PurpleTheme()
         elif config.theme == "red":
             self.theme = RedTheme()
+        elif config.theme == "green":
+            self.theme = GreenTheme()
         elif config.theme in ["grey", "gray"]:
             self.theme = GreyTheme()
         else:
@@ -1010,6 +1013,7 @@ class App:
             Dialog.show_message("Reset to apply changes.")
 
         cmds = Commands()
+        cmds.add("Green", lambda a: action("green"))
         cmds.add("Grey", lambda a: action("grey"))
         cmds.add("Red", lambda a: action("red"))
         cmds.add("Purple", lambda a: action("purple"))
