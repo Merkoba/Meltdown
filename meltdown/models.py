@@ -620,7 +620,10 @@ class Models:
                 if self.long_url(user_value) or self.long_url(ai_value):
                     continue
 
-                messages.append({"role": "user", "content": utils.replace_keywords(user_value)})
+                messages.append(
+                    {"role": "user", "content": utils.replace_keywords(user_value)}
+                )
+
                 messages.append({"role": "assistant", "content": ai_value})
 
         prompt_text = utils.replace_keywords(prompt_text)
@@ -1296,7 +1299,8 @@ class Models:
                         )
 
                         has_web_search = any(
-                            tc["function"]["name"] == "web_search" for tc in assistant_tool_calls
+                            tc["function"]["name"] == "web_search"
+                            for tc in assistant_tool_calls
                         )
 
                         if has_web_search:
@@ -1351,23 +1355,17 @@ class Models:
                                     "tool_calls": [],
                                 }
 
-                                tool_calls_dict = []
-
-                                for tc in message.tool_calls:
-                                    tool_calls_dict.append(
-                                        {
-                                            "id": getattr(tc, "id", ""),
-                                            "type": "function",
-                                            "function": {
-                                                "name": getattr(
-                                                    tc.function, "name", ""
-                                                ),
-                                                "arguments": getattr(
-                                                    tc.function, "arguments", ""
-                                                ),
-                                            },
-                                        }
-                                    )
+                                tool_calls_dict = [
+                                    {
+                                        "id": getattr(tc, "id", ""),
+                                        "type": "function",
+                                        "function": {
+                                            "name": getattr(tc.function, "name", ""),
+                                            "arguments": getattr(tc.function, "arguments", ""),
+                                        },
+                                    }
+                                    for tc in message.tool_calls
+                                ]
 
                                 ast_msg["tool_calls"] = tool_calls_dict
 
@@ -2407,9 +2405,7 @@ class Models:
                     return f"\n\nError getting follow-up response: {e}"
 
             if iteration == self.max_tool_iterations and (not final_content):
-                final_content = (
-                    f"\n\n(Reached maximum tool iterations ({self.max_tool_iterations}) without a final answer.)"
-                )
+                final_content = f"\n\n(Reached maximum tool iterations ({self.max_tool_iterations}) without a final answer.)"
 
             if created_docs:
                 docs_text = "\n\n".join([f"Document: {p}" for p in created_docs])
