@@ -1549,7 +1549,16 @@ class ArgSpec:
         self.add_argument(
             "theme",
             type=str,
-            choices=["dark", "light", "contrast", "green", "grey", "melt", "purple", "red"],
+            choices=[
+                "dark",
+                "light",
+                "contrast",
+                "green",
+                "grey",
+                "melt",
+                "purple",
+                "red",
+            ],
             info="What color theme to use",
         )
 
