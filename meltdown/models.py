@@ -96,6 +96,7 @@ class Models:
         ]
 
         self.openrouters: list[tuple[str, str]] = [
+            ("openrouter/openrouter/auto", "Auto"),
             ("openrouter/openrouter/owl-alpha", "Owl Alpha"),
             ("openrouter/nvidia/nemotron-3-super-120b-a12b", "Nemotron 3"),
             ("openrouter/openai/gpt-oss-120b", "GPT OSS"),
