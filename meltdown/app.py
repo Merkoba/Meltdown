@@ -633,6 +633,9 @@ class App:
         from .dark_theme import DarkTheme
         from .contrast_theme import ContrastTheme
         from .melt_theme import MeltTheme
+        from .purple_theme import PurpleTheme
+        from .red_theme import RedTheme
+        from .grey_theme import GreyTheme
 
         if args.theme:
             config.set_value("theme", args.theme)
@@ -643,6 +646,12 @@ class App:
             self.theme = ContrastTheme()
         elif config.theme == "melt":
             self.theme = MeltTheme()
+        elif config.theme == "purple":
+            self.theme = PurpleTheme()
+        elif config.theme == "red":
+            self.theme = RedTheme()
+        elif config.theme in ["grey", "gray"]:
+            self.theme = GreyTheme()
         else:
             self.theme = DarkTheme()
 
@@ -1001,7 +1010,9 @@ class App:
             Dialog.show_message("Reset to apply changes.")
 
         cmds = Commands()
-        cmds.add("Melt", lambda a: action("melt"))
+        cmds.add("Grey", lambda a: action("grey"))
+        cmds.add("Red", lambda a: action("red"))
+        cmds.add("Purple", lambda a: action("purple"))
         cmds.add("Contrast", lambda a: action("contrast"))
         cmds.add("Light", lambda a: action("light"))
         cmds.add("Dark", lambda a: action("dark"))
