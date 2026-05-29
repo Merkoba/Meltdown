@@ -1,6 +1,7 @@
 # Modules
 from .theme import Theme
 
+
 class GreenTheme(Theme):
     def __init__(self) -> None:
         super().__init__()
