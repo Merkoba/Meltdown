@@ -99,7 +99,12 @@ class Models:
         ]
 
         self.openrouters: list[tuple[str, str]] = [
-            ("openrouter/openai/gpt-latest", "GPT Latest"),
+            ("openrouter/openrouter/owl-alpha", "Owl Alpha"),
+            ("openrouter/nvidia/nemotron-3-super-120b-a12b", "Nemotron 3"),
+            ("openrouter/openai/gpt-oss-120b", "GPT OSS"),
+            ("openrouter/deepseek/deepseek-v4-flash", "DeepSeek Flash"),
+            ("openrouter/google/gemma-4-31b-it", "Gemma 4"),
+            ("openrouter/glm-4.5-air", "GLM 4.5"),
         ]
 
         self.openai_key = ""
