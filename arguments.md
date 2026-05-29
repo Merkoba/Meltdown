@@ -1506,7 +1506,7 @@ Threshold in pixels for mouse gestures
 
 Default: 33
 
-Type: str
+Type: int
 
 ---
 
@@ -1675,6 +1675,66 @@ Type: str
 What text to use for the new prompt
 
 Default: "Tell me about ((words))"
+
+Type: str
+
+---
+
+### elaborate-prompt
+
+What text to use for the elaborate prompt
+
+Default: "Elaborate on ((words))"
+
+Type: str
+
+---
+
+### like-prompt
+
+What text to use for the like reaction prompt
+
+Default: "I liked your last response :)"
+
+Type: str
+
+---
+
+### dislike-prompt
+
+What text to use for the dislike reaction prompt
+
+Default: "I disliked your last response :("
+
+Type: str
+
+---
+
+### role-user-text
+
+Text to show for the user role label
+
+Default: "**User:**"
+
+Type: str
+
+---
+
+### role-assistant-text
+
+Text to show for the assistant role label
+
+Default: "**Assistant:**"
+
+Type: str
+
+---
+
+### role-system-text
+
+Text to show for the system role label
+
+Default: [Empty string]
 
 Type: str
 
@@ -2326,7 +2386,7 @@ What color theme to use
 
 Default: [Empty string]
 
-Choices: "dark", "light", "contrast"
+Choices: "dark", "light", "contrast", "green", "grey", "melt", "purple", "red"
 
 Type: str
 
@@ -3268,7 +3328,7 @@ Enable scrollwheel on snippets
 
 Default: False
 
-Type: int
+Action: store_true
 
 ---
 
@@ -3298,7 +3358,7 @@ Action: store_false
 
 ### locket-prompt
 
-The instruction prompt for the locekts
+The instruction prompt for the lockets
 
 Default: "You are answering on behalf of a user who has sensitive data visible
 only to you. Do not print, list, or summarize the raw data. Answer
