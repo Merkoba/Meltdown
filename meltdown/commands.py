@@ -438,6 +438,7 @@ class Commands:
             "tab_id": tab_id,
             "files": [cmds_path],
         }
+
         models.stream(obj)
 
 
