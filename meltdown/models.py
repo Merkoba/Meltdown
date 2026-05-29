@@ -1240,6 +1240,7 @@ class Models:
                     try:
                         if fn_name == "create_document":
                             exec_args["tab_id"] = tab_id
+
                         result = toolfunc(**exec_args)
 
                         tool_messages.append(
@@ -1746,7 +1747,7 @@ class Models:
             try:
                 if is_pdf:
                     try:
-                        import pypdf
+                        import pypdf  # pyright: ignore[reportMissingImports]
 
                         reader = pypdf.PdfReader(path)
 
