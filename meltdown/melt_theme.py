@@ -76,7 +76,7 @@ class MeltTheme(Theme):
         self.effect_color = "#f2db48"
         self.spellcheck_error = "#d1682e"
         self.user_color = "#f2db48"
-        self.ai_color = "#e6e6e6"
+        self.ai_color = "#d1682e"
         self.syntax_style = "monokai"
         self.scrollbar_1 = "#1a1a14"
         self.scrollbar_2 = "#4a4a3e"
