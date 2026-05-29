@@ -6,7 +6,6 @@ from typing import Any
 from .app import app
 from .config import config
 from .menus import Menu
-from .upload import upload
 from .system_prompt import system_prompt
 from .fragments_prompt import fragments_prompt
 from .filecontrol import filecontrol

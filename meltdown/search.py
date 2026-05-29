@@ -303,14 +303,16 @@ class Search:
 
             soup = BeautifulSoup(response.content, "html.parser")
 
-            for elem in soup(["script", "style", "nav", "footer", "header", "noscript"]):
+            for elem in soup(
+                ["script", "style", "nav", "footer", "header", "noscript"]
+            ):
                 elem.decompose()
 
-            text = soup.get_text(separator=' ', strip=True)
+            text = soup.get_text(separator=" ", strip=True)
 
             lines = (line.strip() for line in text.splitlines())
             chunks = (phrase.strip() for line in lines for phrase in line.split("  "))
-            text = '\n'.join(chunk for chunk in chunks if chunk)
+            text = "\n".join(chunk for chunk in chunks if chunk)
 
             max_chars = 15000
             if len(text) > max_chars:

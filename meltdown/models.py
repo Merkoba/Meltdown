@@ -1363,26 +1363,42 @@ class Models:
                             content = message.content
 
                             if hasattr(message, "tool_calls") and message.tool_calls:
-                                ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": []}
+                                ast_msg: dict[str, Any] = {
+                                    "role": "assistant",
+                                    "tool_calls": [],
+                                }
+
                                 tool_calls_dict = []
 
                                 for tc in message.tool_calls:
-                                    tool_calls_dict.append({
-                                        "id": getattr(tc, "id", ""),
-                                        "type": "function",
-                                        "function": {
-                                            "name": getattr(tc.function, "name", ""),
-                                            "arguments": getattr(tc.function, "arguments", "")
-                                        },
-                                    })
+                                    tool_calls_dict.append(
+                                        {
+                                            "id": getattr(tc, "id", ""),
+                                            "type": "function",
+                                            "function": {
+                                                "name": getattr(
+                                                    tc.function, "name", ""
+                                                ),
+                                                "arguments": getattr(
+                                                    tc.function, "arguments", ""
+                                                ),
+                                            },
+                                        }
+                                    )
 
                                 ast_msg["tool_calls"] = tool_calls_dict
 
                                 if content:
                                     ast_msg["content"] = content
 
-                                if hasattr(message, "reasoning_content") and message.reasoning_content:
-                                    ast_msg["reasoning_content"] = message.reasoning_content
+                                if (
+                                    hasattr(message, "reasoning_content")
+                                    and message.reasoning_content
+                                ):
+                                    ast_msg["reasoning_content"] = (
+                                        message.reasoning_content
+                                    )
+
                                 elif self.model_is_kimi(model):
                                     ast_msg["reasoning_content"] = ""
 
@@ -1397,43 +1413,56 @@ class Models:
 
                                     if toolfunc:
                                         try:
-                                            fn_args = json.loads(fn_args_str) if fn_args_str else {}
+                                            fn_args = (
+                                                json.loads(fn_args_str)
+                                                if fn_args_str
+                                                else {}
+                                            )
 
                                             if fn_name == "create_document":
                                                 fn_args["tab_id"] = tab_id
 
                                             result = toolfunc(**fn_args)
 
-                                            new_tool_messages.append({
-                                                "tool_call_id": tc_id,
-                                                "role": "tool",
-                                                "name": fn_name,
-                                                "content": str(result)
-                                            })
+                                            new_tool_messages.append(
+                                                {
+                                                    "tool_call_id": tc_id,
+                                                    "role": "tool",
+                                                    "name": fn_name,
+                                                    "content": str(result),
+                                                }
+                                            )
                                         except Exception as e:
-                                            new_tool_messages.append({
-                                                "tool_call_id": tc_id,
-                                                "role": "tool",
-                                                "name": fn_name,
-                                                "content": f"Error: {e}"
-                                            })
+                                            new_tool_messages.append(
+                                                {
+                                                    "tool_call_id": tc_id,
+                                                    "role": "tool",
+                                                    "name": fn_name,
+                                                    "content": f"Error: {e}",
+                                                }
+                                            )
 
                                 messages.extend(new_tool_messages)
 
                                 has_new_web_search = any(
-                                    getattr(tc.function, "name", "") == "web_search" for tc in message.tool_calls
+                                    getattr(tc.function, "name", "") == "web_search"
+                                    for tc in message.tool_calls
                                 )
 
                                 if has_new_web_search:
-                                    messages.append({
-                                        "role": "user",
-                                        "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer."
-                                    })
+                                    messages.append(
+                                        {
+                                            "role": "user",
+                                            "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer.",
+                                        }
+                                    )
                                 else:
-                                    messages.append({
-                                        "role": "user",
-                                        "content": "Here are the results from the new tool execution. If you need more information, you can use the tools again. Otherwise, provide your final answer."
-                                    })
+                                    messages.append(
+                                        {
+                                            "role": "user",
+                                            "content": "Here are the results from the new tool execution. If you need more information, you can use the tools again. Otherwise, provide your final answer.",
+                                        }
+                                    )
 
                                 gen_config["messages"] = messages
                                 iteration += 1
@@ -1708,7 +1737,11 @@ class Models:
 
                             pdf_file = io.BytesIO(response.content)
                             reader = pypdf.PdfReader(pdf_file)
-                            text = "\n".join(page.extract_text() for page in reader.pages if page.extract_text())
+                            text = "\n".join(
+                                page.extract_text()
+                                for page in reader.pages
+                                if page.extract_text()
+                            )
                         except ImportError:
                             utils.error("pypdf is required to read PDF files")
                         except Exception as e:
@@ -1724,7 +1757,12 @@ class Models:
                         import pypdf
 
                         reader = pypdf.PdfReader(path)
-                        text = "\n".join(page.extract_text() for page in reader.pages if page.extract_text())
+
+                        text = "\n".join(
+                            page.extract_text()
+                            for page in reader.pages
+                            if page.extract_text()
+                        )
                     except ImportError:
                         utils.error("pypdf is required to read PDF files")
                     except Exception as e:
@@ -2258,25 +2296,36 @@ class Models:
                     content = message.content
 
                     if hasattr(message, "tool_calls") and message.tool_calls:
-                        ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": []}
+                        ast_msg: dict[str, Any] = {
+                            "role": "assistant",
+                            "tool_calls": [],
+                        }
+
                         tool_calls_dict = []
 
                         for tc in message.tool_calls:
-                            tool_calls_dict.append({
-                                "id": getattr(tc, "id", ""),
-                                "type": "function",
-                                "function": {
-                                    "name": getattr(tc.function, "name", ""),
-                                    "arguments": getattr(tc.function, "arguments", "")
-                                },
-                            })
+                            tool_calls_dict.append(
+                                {
+                                    "id": getattr(tc, "id", ""),
+                                    "type": "function",
+                                    "function": {
+                                        "name": getattr(tc.function, "name", ""),
+                                        "arguments": getattr(
+                                            tc.function, "arguments", ""
+                                        ),
+                                    },
+                                }
+                            )
 
                         ast_msg["tool_calls"] = tool_calls_dict
 
                         if content:
                             ast_msg["content"] = content
 
-                        if hasattr(message, "reasoning_content") and message.reasoning_content:
+                        if (
+                            hasattr(message, "reasoning_content")
+                            and message.reasoning_content
+                        ):
                             ast_msg["reasoning_content"] = message.reasoning_content
                         elif self.model_is_kimi(model):
                             ast_msg["reasoning_content"] = ""
@@ -2292,50 +2341,70 @@ class Models:
 
                             if toolfunc:
                                 try:
-                                    fn_args = json.loads(fn_args_str) if fn_args_str else {}
+                                    fn_args = (
+                                        json.loads(fn_args_str) if fn_args_str else {}
+                                    )
 
                                     if fn_name == "create_document":
                                         fn_args["tab_id"] = tab_id
 
                                     result = toolfunc(**fn_args)
 
-                                    new_tool_messages.append({
-                                        "tool_call_id": tc_id,
-                                        "role": "tool",
-                                        "name": fn_name,
-                                        "content": str(result)
-                                    })
+                                    new_tool_messages.append(
+                                        {
+                                            "tool_call_id": tc_id,
+                                            "role": "tool",
+                                            "name": fn_name,
+                                            "content": str(result),
+                                        }
+                                    )
                                 except Exception as e:
-                                    new_tool_messages.append({
-                                        "tool_call_id": tc_id,
-                                        "role": "tool",
-                                        "name": fn_name,
-                                        "content": f"Error: {e}"
-                                    })
+                                    new_tool_messages.append(
+                                        {
+                                            "tool_call_id": tc_id,
+                                            "role": "tool",
+                                            "name": fn_name,
+                                            "content": f"Error: {e}",
+                                        }
+                                    )
 
                         messages.extend(new_tool_messages)
 
                         has_new_web_search = any(
-                            getattr(tc.function, "name", "") == "web_search" for tc in message.tool_calls
+                            getattr(tc.function, "name", "") == "web_search"
+                            for tc in message.tool_calls
                         )
 
                         if has_new_web_search:
-                            messages.append({
-                                "role": "user",
-                                "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer."
-                            })
+                            messages.append(
+                                {
+                                    "role": "user",
+                                    "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer.",
+                                }
+                            )
                         else:
-                            messages.append({
-                                "role": "user",
-                                "content": "Here are the results from the new tool execution. If you need more information, you can use the tools again. Otherwise, provide your final answer."
-                            })
+                            messages.append(
+                                {
+                                    "role": "user",
+                                    "content": "Here are the results from the new tool execution. If you need more information, you can use the tools again. Otherwise, provide your final answer.",
+                                }
+                            )
 
                         gen_config["messages"] = messages
                         iteration += 1
 
                         for tm in new_tool_messages:
-                            if tm["name"] == "create_document" and "Document created successfully at: " in str(tm["content"]):
-                                path = str(tm["content"]).replace("Document created successfully at: ", "").strip()
+                            if (
+                                tm["name"] == "create_document"
+                                and "Document created successfully at: "
+                                in str(tm["content"])
+                            ):
+                                path = (
+                                    str(tm["content"])
+                                    .replace("Document created successfully at: ", "")
+                                    .strip()
+                                )
+
                                 created_docs.append(path)
                     else:
                         final_content = str(content) if content else ""
@@ -2346,7 +2415,9 @@ class Models:
                     return f"\n\nError getting follow-up response: {e}"
 
             if iteration == self.max_tool_iterations and (not final_content):
-                final_content = "\n\n(Reached maximum tool iterations without a final answer.)"
+                final_content = (
+                    "\n\n(Reached maximum tool iterations without a final answer.)"
+                )
 
             if created_docs:
                 docs_text = "\n\n".join([f"Document: {p}" for p in created_docs])
