@@ -2572,12 +2572,6 @@ class Models:
     def prompt(self, text: str, tab_id: str | None = None) -> None:
         self.stream({"text": text}, tab_id=tab_id)
 
-    def tensor_split(self) -> list[float] | None:
-        if config.num_gpus <= 0:
-            return None
-
-        return [1.0] * config.num_gpus
-
     def clean_response(self, res: str) -> str:
         res = res.strip()
         tag = "</think>"

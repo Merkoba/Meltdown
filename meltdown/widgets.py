@@ -673,6 +673,12 @@ class Widgets:
 
         display.to_bottom()
 
+    def show_context(self) -> None:
+        widget = app.focused()
+
+        if widget == self.input:
+            inputcontrol.show_context()
+
     def use_model(self, name: str) -> None:
         modelcontrol.add_model(name)
 
