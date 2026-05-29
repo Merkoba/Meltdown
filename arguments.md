@@ -3439,3 +3439,13 @@ Show items in the input context
 Default: False
 
 Action: store_true
+
+---
+
+### max-tool-iterations
+
+Max number of tool use iterations before it gets stopped
+
+Default: 20
+
+Type: int
