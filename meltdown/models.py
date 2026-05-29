@@ -1185,8 +1185,8 @@ class Models:
             message = choices[0].message
 
             if hasattr(message, "tool_calls") and message.tool_calls:
-                tool_messages = []
-                assistant_tool_calls = []
+                tool_messages: list[dict[str, Any]] = []
+                assistant_tool_calls: list[dict[str, Any]] = []
 
                 for tool_call in message.tool_calls:
                     fn_name = getattr(tool_call.function, "name", "")
