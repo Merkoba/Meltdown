@@ -1262,7 +1262,6 @@ class Models:
 
                     if tabconvo and tabconvo.convo.items:
                         messages: list[dict[str, Any]] = []
-
                         last_item = tabconvo.convo.items[-1]
                         user_content = getattr(last_item, "user", "")
 
@@ -1290,7 +1289,6 @@ class Models:
                             ast_msg["reasoning_content"] = ""
 
                         messages.append(ast_msg)
-
                         messages.extend(tool_messages)
 
                         original_question = (
