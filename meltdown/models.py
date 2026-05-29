@@ -620,23 +620,8 @@ class Models:
                 if self.long_url(user_value) or self.long_url(ai_value):
                     continue
 
-                for key in ["user", "ai"]:
-                    if key == "user":
-                        content = user_value
-                    elif key == "ai":
-                        content = ai_value
-                    else:
-                        continue
-
-                    if key == "user":
-                        content = utils.replace_keywords(content)
-                        role = "user"
-                    elif key == "ai":
-                        role = "assistant"
-                    else:
-                        continue
-
-                    messages.append({"role": role, "content": content})
+                messages.append({"role": "user", "content": utils.replace_keywords(user_value)})
+                messages.append({"role": "assistant", "content": ai_value})
 
         prompt_text = utils.replace_keywords(prompt_text)
 
@@ -1313,7 +1298,7 @@ class Models:
                         )
 
                         has_web_search = any(
-                            tc.get("name") == "web_search" for tc in tool_messages
+                            tc["function"]["name"] == "web_search" for tc in assistant_tool_calls
                         )
 
                         if has_web_search:
@@ -1478,6 +1463,9 @@ class Models:
 
                 return "", 0.0
 
+            if not message.content:
+                return "", 0.0
+
             response = message.content.strip()
             response = utils.clean_lines(response)
 
@@ -1514,17 +1502,23 @@ class Models:
 
         def wrapper(job: Job, event: threading.Event) -> None:
             self.streaming_tabs.add(job.tab_id)
-            app.do_checks()
+            app.root.after(0, app.do_checks)
 
             try:
                 self.do_generate_image(job, event)
             finally:
-                if self.stop_events.get(job.tab_id) is event:
-                    self.streaming_tabs.discard(job.tab_id)
-                    self.stream_threads.pop(job.tab_id, None)
-                    self.stop_events.pop(job.tab_id, None)
-                    display.stream_ended(job.tab_id)
-                    app.on_stream_ended(job.tab_id)
+
+                def finalize(
+                    t_id: str = job.tab_id, e: threading.Event = event
+                ) -> None:
+                    if self.stop_events.get(t_id) is e:
+                        self.streaming_tabs.discard(t_id)
+                        self.stream_threads.pop(t_id, None)
+                        self.stop_events.pop(t_id, None)
+                        display.stream_ended(t_id)
+                        app.on_stream_ended(t_id)
+
+                app.root.after(0, finalize)
 
         thread = threading.Thread(target=lambda: wrapper(job, stop_event))
         self.stream_threads[job.tab_id] = thread
@@ -1575,7 +1569,6 @@ class Models:
             time_diff = time_end - time_start
             display.remove_last_ai(tab_id)
             display.prompt("ai", text=img_path, tab_id=tab_id)
-
             log_dict: dict[str, Any] = {}
             log_dict["user"] = prompt
             log_dict["ai"] = img_path
@@ -1588,7 +1581,6 @@ class Models:
             log_dict["temperature"] = config.temperature
             log_dict["format"] = config.format
             log_dict["files"] = []
-
             tabconvo.convo.add(log_dict)
             tabconvo.convo.update()
         except BaseException as e:
@@ -1719,8 +1711,10 @@ class Models:
             return None
 
     def release_lock(self) -> None:
-        if self.lock.locked():
+        try:
             self.lock.release()
+        except RuntimeError:
+            pass
 
     def read_file(self, path: str) -> str:
         text = ""
@@ -2222,7 +2216,7 @@ class Models:
                     memories = self.memory_list_files()
 
                     memory_block = {
-                        "role": "user",
+                        "role": "system",
                         "content": f"Current memory files status: {json.dumps(memories, indent=2)}",
                         "cache_control": {"type": "ephemeral"},
                     }
@@ -2416,7 +2410,7 @@ class Models:
 
             if iteration == self.max_tool_iterations and (not final_content):
                 final_content = (
-                    "\n\n(Reached maximum tool iterations without a final answer.)"
+                    f"\n\n(Reached maximum tool iterations ({self.max_tool_iterations}) without a final answer.)"
                 )
 
             if created_docs:
@@ -2446,6 +2440,9 @@ class Models:
             "seed": config.seed,
             "stop": self.get_stop_list(),
         }
+
+        if config.max_tokens:
+            gen_config["max_tokens"] = config.max_tokens
 
         if self.model_is_gpt(model):
             del gen_config["stop"]
@@ -2604,7 +2601,7 @@ class Models:
             utils.msg(f"Image: {img_path}")
             img_path.write_bytes(base64.b64decode(b64_json))
             return str(img_path)
-        except:
+        except Exception:
             return ""
 
     def tool_create_document(
@@ -2626,6 +2623,7 @@ class Models:
             self.doc_creation_timestamps.append(now)
             paths.documents.mkdir(parents=True, exist_ok=True)
             doc_path = paths.documents / f"gen_{int(time.time() * 1000)}.{ext}"
+            doc_path.write_text(content, encoding="utf-8")
             return f"Document created successfully at: {doc_path}"
         except Exception as e:
             return f"Error creating document: {e}"
