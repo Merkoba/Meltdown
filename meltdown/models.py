@@ -51,9 +51,6 @@ class Models:
         self.stream_threads: dict[str, threading.Thread] = {}
         self.streaming_tabs: set[str] = set()
         self.stream_loading_tabs: set[str] = set()
-        self.loaded_model = ""
-        self.loaded_format = ""
-        self.loaded_type = ""
         self.load_thread = threading.Thread()
         self.stream_date = 0.0
         self.last_response = ""
@@ -1850,17 +1847,6 @@ class Models:
             return len(text.split())
         except BaseException:
             return None
-
-    def show_name(self) -> None:
-        from .dialogs import Dialog
-
-        model = self.loaded_model
-
-        if not model:
-            return
-
-        model = utils.split_long(model)
-        Dialog.show_message(model)
 
     def get_stop_list(self) -> list[str] | None:
         stop_list = config.stop.split(";;") if config.stop else None

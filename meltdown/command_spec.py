@@ -1309,12 +1309,6 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "modelname",
-            "Show the model name",
-            lambda a=None: models.show_name(),
-        )
-
-        self.add_cmd(
             "size",
             "Show size and length information",
             lambda a=None: display.show_size(),
