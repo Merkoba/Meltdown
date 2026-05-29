@@ -942,6 +942,12 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "openrouter",
+            "Show the OpenRouter menu",
+            lambda a=None: menumanager.openrouter_menu.show(),
+        )
+
+        self.add_cmd(
             "openaikey",
             "Set the OpenAI API key",
             lambda a=None: models.set_openai_key(),
@@ -963,6 +969,12 @@ class CommandSpec:
             "moonshotkey",
             "Set the Moonshot API key",
             lambda a=None: models.set_moonshot_key(),
+        )
+
+        self.add_cmd(
+            "openrouterkey",
+            "Set the OpenRouter API key",
+            lambda a=None: models.set_openrouter_key(),
         )
 
         self.add_cmd(
