@@ -1361,7 +1361,9 @@ class Models:
                                         "type": "function",
                                         "function": {
                                             "name": getattr(tc.function, "name", ""),
-                                            "arguments": getattr(tc.function, "arguments", ""),
+                                            "arguments": getattr(
+                                                tc.function, "arguments", ""
+                                            ),
                                         },
                                     }
                                     for tc in message.tool_calls
@@ -2291,21 +2293,17 @@ class Models:
                             "tool_calls": [],
                         }
 
-                        tool_calls_dict = []
-
-                        for tc in message.tool_calls:
-                            tool_calls_dict.append(
-                                {
-                                    "id": getattr(tc, "id", ""),
-                                    "type": "function",
-                                    "function": {
-                                        "name": getattr(tc.function, "name", ""),
-                                        "arguments": getattr(
-                                            tc.function, "arguments", ""
-                                        ),
-                                    },
-                                }
-                            )
+                        tool_calls_dict = [
+                            {
+                                "id": getattr(tc, "id", ""),
+                                "type": "function",
+                                "function": {
+                                    "name": getattr(tc.function, "name", ""),
+                                    "arguments": getattr(tc.function, "arguments", ""),
+                                },
+                            }
+                            for tc in message.tool_calls
+                        ]
 
                         ast_msg["tool_calls"] = tool_calls_dict
 
