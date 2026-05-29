@@ -687,6 +687,8 @@ You can also customize border appearance:
 
 The border effect briefly changes the border color when a response starts streaming, then reverts when finished.
 
+See [screenshots](themes.md)
+
 ---
 
 ## Compact <a name="compact"></a>
