@@ -1164,12 +1164,6 @@ Show the theme menu
 
 ---
 
-### modelname
-
-Show the model name
-
----
-
 ### size
 
 Show size and length information
