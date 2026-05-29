@@ -56,7 +56,8 @@ tips = {
     "max_tokens": (
         "Maximum number of tokens to generate."
         " Higher values will result in longer output, but will"
-        " also take longer to compute"
+        " also take longer to compute."
+        " 0 means no limit"
     ),
     "format": (
         "That will format the prompt according to how the model expects it."
