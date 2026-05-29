@@ -2288,7 +2288,7 @@ class Models:
                     content = message.content
 
                     if hasattr(message, "tool_calls") and message.tool_calls:
-                        ast_msg: dict[str, Any] = {
+                        follow_up_ast_msg: dict[str, Any] = {
                             "role": "assistant",
                             "tool_calls": [],
                         }
@@ -2305,20 +2305,22 @@ class Models:
                             for tc in message.tool_calls
                         ]
 
-                        ast_msg["tool_calls"] = tool_calls_dict
+                        follow_up_ast_msg["tool_calls"] = tool_calls_dict
 
                         if content:
-                            ast_msg["content"] = content
+                            follow_up_ast_msg["content"] = content
 
                         if (
                             hasattr(message, "reasoning_content")
                             and message.reasoning_content
                         ):
-                            ast_msg["reasoning_content"] = message.reasoning_content
+                            follow_up_ast_msg["reasoning_content"] = (
+                                message.reasoning_content
+                            )
                         elif self.model_is_kimi(model):
-                            ast_msg["reasoning_content"] = ""
+                            follow_up_ast_msg["reasoning_content"] = ""
 
-                        messages.append(ast_msg)
+                        messages.append(follow_up_ast_msg)
                         new_tool_messages = []
 
                         for tc in message.tool_calls:
