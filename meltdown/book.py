@@ -618,37 +618,50 @@ class Book(tk.Frame):
             self.dragging = True
             self.drag_page = page
             self.drag_index = self.pages.index(page)
-            self.drag_x = event.x_root
             self.select(page.id, False)
             return
 
         if not self.drag_page:
             return
 
-        x = event.x_root - self.drag_x
+        cursor_x = event.x_root
+        drag_index = self.drag_index
+
+        # Determine swap direction by checking if the cursor has crossed
+        # the center of the neighboring tab. This makes movement proportional
+        # to each tab's actual width, preventing acceleration over long items.
+
         new_page = None
+        direction = ""
 
-        if x >= args.drag_threshold:
-            new_page = self.get_page_by_index(self.drag_index + 1)
-        elif x <= 0 - args.drag_threshold:
-            new_page = self.get_page_by_index(self.drag_index - 1)
+        # Check the tab to the right
+        right_page = self.get_page_by_index(drag_index + 1)
 
-        if not new_page:
+        if right_page:
+            center = self.get_center_x(right_page)
+
+            if cursor_x > center:
+                new_page = right_page
+                direction = "right"
+
+        # Check the tab to the left (only if we didn't already find a right match)
+        if (not new_page):
+            left_page = self.get_page_by_index(drag_index - 1)
+
+            if left_page:
+                center = self.get_center_x(left_page)
+
+                if cursor_x < center:
+                    new_page = left_page
+                    direction = "left"
+
+        if (not new_page) or (not direction):
             return
 
         picked = self.get_picked()
         old_index = self.pages.index(self.drag_page)
         new_index = self.pages.index(new_page)
         difference = abs(new_index - old_index)
-        direction = ""
-
-        if new_index < old_index:
-            direction = "left"
-        elif new_index > old_index:
-            direction = "right"
-
-        if not direction:
-            return
 
         if picked:
             if direction == "left":
@@ -659,7 +672,6 @@ class Book(tk.Frame):
                     return
 
         self.drag_index = new_index
-        self.drag_x = event.x_root
 
         if self.drag_page.picked:
             if direction == "right":
