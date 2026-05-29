@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import io
 import os
 import json
 import base64
@@ -1595,18 +1596,42 @@ class Models:
 
     def read_file(self, path: str) -> str:
         text = ""
+        is_pdf = path.lower().split("?")[0].endswith(".pdf")
 
         if utils.is_url(path):
             try:
                 response = requests.get(path, timeout=self.read_file_timeout)
 
                 if response.status_code == 200:
-                    text = str(response.text)
+                    if is_pdf:
+                        try:
+                            import pypdf
+
+                            pdf_file = io.BytesIO(response.content)
+                            reader = pypdf.PdfReader(pdf_file)
+                            text = "\n".join(page.extract_text() for page in reader.pages if page.extract_text())
+                        except ImportError:
+                            utils.error("pypdf is required to read PDF files")
+                        except Exception as e:
+                            utils.error(e)
+                    else:
+                        text = str(response.text)
             except BaseException as e:
                 utils.error(e)
         else:
             try:
-                text = filesctrl.read(Path(path))
+                if is_pdf:
+                    try:
+                        import pypdf
+
+                        reader = pypdf.PdfReader(path)
+                        text = "\n".join(page.extract_text() for page in reader.pages if page.extract_text())
+                    except ImportError:
+                        utils.error("pypdf is required to read PDF files")
+                    except Exception as e:
+                        utils.error(e)
+                else:
+                    text = filesctrl.read(Path(path))
             except BaseException as e:
                 utils.error(e)
 

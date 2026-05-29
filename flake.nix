@@ -77,6 +77,7 @@
           tkinter
           pyspellchecker
           xlib
+          pypdf
         ]);
 
         # Helper function to build the application
