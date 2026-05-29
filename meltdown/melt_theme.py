@@ -1,6 +1,7 @@
 # Modules
 from .theme import Theme
 
+
 class MeltTheme(Theme):
     def __init__(self) -> None:
         super().__init__()

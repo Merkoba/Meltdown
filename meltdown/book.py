@@ -645,7 +645,7 @@ class Book(tk.Frame):
                 direction = "right"
 
         # Check the tab to the left (only if we didn't already find a right match)
-        if (not new_page):
+        if not new_page:
             left_page = self.get_page_by_index(drag_index - 1)
 
             if left_page:
