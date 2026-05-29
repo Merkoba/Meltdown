@@ -479,7 +479,7 @@ class Dialog:
 
         if models:
             for m in models:
-                modelbox.add_model(m)
+                modelbox.add_model(m, append=True)
 
         dialog.modelbox = modelbox
 

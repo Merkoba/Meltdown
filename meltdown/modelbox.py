@@ -74,7 +74,7 @@ class ModelBox(tk.Frame):
     def on_canvas_configure(self, event: Any) -> None:
         self.canvas.itemconfig(self.canvas_window, width=event.width)
 
-    def add_model(self, model_name: str, replace_item: tk.Frame | None = None) -> None:
+    def add_model(self, model_name: str, replace_item: tk.Frame | None = None, append: bool = False) -> None:
         models = self.get_models()
 
         if model_name in models:
@@ -91,6 +91,8 @@ class ModelBox(tk.Frame):
 
         if replace_item and replace_item in self.items:
             item_frame.pack(before=replace_item, fill="x", padx=2, pady=2)
+        elif append:
+            item_frame.pack(fill="x", padx=2, pady=2)
         else:
             slaves = self.inner_frame.pack_slaves()
 
@@ -149,6 +151,8 @@ class ModelBox(tk.Frame):
             idx = self.items.index(replace_item)
             self.items.insert(idx, item_frame)
             self.remove_item(replace_item)
+        elif append:
+            self.items.append(item_frame)
         else:
             self.items.insert(0, item_frame)
             self.after(10, lambda: self.canvas.yview_moveto(0.0))
