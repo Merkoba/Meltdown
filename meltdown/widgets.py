@@ -71,10 +71,6 @@ class Widgets:
         self.context: EntryBox
         self.max_tokens_label: tk.Label
         self.max_tokens: EntryBox
-        self.threads_label: tk.Label
-        self.threads: EntryBox
-        self.gpu_layers_label: tk.Label
-        self.gpu_layers: EntryBox
         self.search_label: tk.Label
         self.search: ttk.Combobox
         self.image_label: tk.Label
@@ -335,8 +331,6 @@ class Widgets:
         setup_entrybox("temperature", "Float")
         setup_entrybox("seed", "Int")
         setup_entrybox("model", "Local path or model name")
-        setup_entrybox("threads", "Int")
-        setup_entrybox("gpu_layers", "Int")
 
         setup_combobox("format")
         setup_combobox("search_tool")

@@ -58,12 +58,6 @@ tips = {
         " Higher values will result in longer output, but will"
         " also take longer to compute"
     ),
-    "threads": "The number of CPU threads to use",
-    "gpu_layers": (
-        "Number of layers to offload to GPU. If -1, all layers are offloaded."
-        " More layers should speed up response time significantly."
-        " Use enough layers to almost fill the GPU memory but no more"
-    ),
     "format": (
         "That will format the prompt according to how the model expects it."
         " Auto is supposed to work with newer models that include the format in the metadata."
@@ -102,8 +96,6 @@ tips = {
         "A list of strings to stop generation when encountered."
         " Separate each item with ;;"
     ),
-    "mlock": "Keep the model in memory",
-    "logits": "Enable logits for all tokens. This might make it slower but can fix some problems",
     "before": "Add this to the beginning of the prompt",
     "after": "Add this to the end of the prompt",
     "mode": (

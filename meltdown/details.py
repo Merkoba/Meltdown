@@ -78,14 +78,6 @@ class Details:
         self.make_label(widgets, data, "max_tokens", "Tokens")
         self.make_entry(widgets, data, "max_tokens")
 
-    def add_threads(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "threads", "Threads")
-        self.make_entry(widgets, data, "threads")
-
-    def add_gpu_layers(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "gpu_layers", "GPU")
-        self.make_entry(widgets, data, "gpu_layers")
-
     def add_search(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
             widgets, data, "search_tool", "Search", padx=(0, app.theme.padx)
@@ -158,8 +150,6 @@ class Details:
         self.add_document(widgets, data)
         self.add_format(widgets, data)
         self.add_seed(widgets, data)
-        self.add_threads(widgets, data)
-        self.add_gpu_layers(widgets, data)
 
 
 details = Details()
