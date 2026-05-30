@@ -3421,3 +3421,11 @@ Max number of tool use iterations before it gets stopped
 Default: 20
 
 Type: int
+
+---
+
+### no-model-in-input
+
+Don't include the model name in the input's placeholder
+
+Action: store_false

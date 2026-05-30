@@ -327,8 +327,16 @@ class InputBox(TextInput):
         return "break"
 
     def get_placeholder(self) -> str:
-        items = [self.placeholder, *self.placeholder_extra]
-        return " - ".join(items)
+        if args.input_placeholder and self.placeholder_extra:
+            extra = " - ".join(self.placeholder_extra)
+            items = [self.placeholder, extra]
+            return "\n".join(items)
+        elif args.input_placeholder:
+            return args.input_placeholder
+        elif self.placeholder_extra:
+            return "\n".join(self.placeholder_extra)
+        else:
+            return ""
 
     def update_placeholder(self) -> None:
         self.disable_placeholder()
