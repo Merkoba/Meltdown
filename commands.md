@@ -150,12 +150,6 @@ Stop the current stream
 
 ---
 
-### taskmanager
-
-Open the system task manager
-
----
-
 ### top
 
 Scroll to the top

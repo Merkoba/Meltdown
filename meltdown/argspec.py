@@ -1252,24 +1252,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "task_manager",
-            type=str,
-            info="Which task manager to use",
-        )
-
-        self.add_argument(
-            "task_manager_gpu",
-            type=str,
-            info="Which task manager to use on the gpu monitors",
-        )
-
-        self.add_argument(
-            "terminal",
-            type=str,
-            info="Which terminal to use when opening programs",
-        )
-
-        self.add_argument(
             "program_text",
             type=str,
             info="Use this program as default for the prog text command",

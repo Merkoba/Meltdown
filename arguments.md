@@ -1904,16 +1904,6 @@ Type: str
 
 ---
 
-### terminal
-
-Which terminal to use when opening programs
-
-Default: "auto"
-
-Type: str
-
----
-
 ### program-text
 
 Use this program as default for the prog text command

@@ -133,9 +133,6 @@ but never produce a dump."""
         self.file_manager = ""
         self.wrap_textbox = True
         self.font_diff = 0
-        self.task_manager = "auto"
-        self.task_manager_gpu = "auto"
-        self.terminal = "auto"
         self.tabs_wheel = True
         self.display_wheel = True
         self.ordered_char = "."
@@ -552,9 +549,6 @@ but never produce a dump."""
             "browser",
             "file_manager",
             "font_diff",
-            "task_manager",
-            "task_manager_gpu",
-            "terminal",
             "on_log",
             "on_log_text",
             "on_log_json",
