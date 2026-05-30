@@ -240,12 +240,6 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "taskmanager",
-            "Open the system task manager",
-            lambda a=None: app.open_task_manager(),
-        )
-
-        self.add_cmd(
             "top",
             "Scroll to the top",
             lambda a=None: display.to_top(),

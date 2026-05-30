@@ -480,64 +480,6 @@ class App:
         url = base_url + urllib.parse.urlencode(query_params)
         self.open_url(url)
 
-    def get_terminal(self) -> list[str]:
-        from .args import args
-
-        cmd = []
-
-        if args.terminal == "auto":
-            if shutil.which("alacritty"):
-                cmd = ["alacritty", "-e"]
-            elif shutil.which("terminator"):
-                cmd = ["terminator", "-e"]
-            elif shutil.which("konsole"):
-                cmd = ["konsole", "-e"]
-            elif shutil.which("xterm"):
-                cmd = ["urxvt", "-e"]
-            elif shutil.which("xterm"):
-                cmd = ["xterm", "-e"]
-        else:
-            cmd = [args.terminal, "-e"]
-
-        return cmd
-
-    def open_task_manager(self, mode: str = "normal") -> None:
-        from .args import args
-
-        cmd = self.get_terminal()
-
-        if not cmd:
-            return
-
-        if mode == "normal":
-            if args.task_manager == "auto":
-                if shutil.which("btop"):
-                    cmd.extend(["btop"])
-                elif shutil.which("htop"):
-                    cmd.extend(["htop"])
-                elif shutil.which("top"):
-                    cmd.extend(["top"])
-                else:
-                    return
-            else:
-                cmd.extend([args.task_manager])
-        elif mode == "gpu":
-            if args.task_manager_gpu == "auto":
-                if shutil.which("amdgpu_top"):
-                    cmd.extend(["amdgpu_top"])
-                elif shutil.which("btop"):
-                    cmd.extend(["btop"])
-                elif shutil.which("htop"):
-                    cmd.extend(["htop"])
-                elif shutil.which("top"):
-                    cmd.extend(["top"])
-                else:
-                    return
-            else:
-                cmd.extend([args.task_manager_gpu])
-
-        self.run_command(cmd)
-
     def setup_focus(self) -> None:
         self.root.bind("<FocusIn>", lambda e: self.on_focus_in(e))
         self.root.bind("<FocusOut>", lambda e: self.on_focus_out(e))
