@@ -383,7 +383,6 @@ class App:
         from .inputcontrol import inputcontrol
 
         self.update()
-        inputcontrol.focus()
         self.compact_enabled = enabled
         display.update_scroll()
 

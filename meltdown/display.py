@@ -320,7 +320,6 @@ class Display:
 
         autoscroll.stop()
         tab.get_output().reset_drag()
-        inputcontrol.focus()
         self.check_scroll_buttons()
 
     def show_intro(self, tab_id: str) -> None:

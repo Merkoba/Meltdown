@@ -264,14 +264,16 @@ class Widgets:
         self.disable_stop_button()
         scrollers.setup()
 
-        inputcontrol.focus()
-
         if display.num_tabs() == 0:
             display.make_tab()
         else:
             display.select_last_tab()
 
         files.load_list("files")
+
+        self.input.focused = False
+        self.input.check_placeholder()
+        self.input.ready = True
 
     def append_tooltip(self, widget: tk.Widget, text: str) -> None:
         tooltip = ToolTip.get_tooltip(widget)

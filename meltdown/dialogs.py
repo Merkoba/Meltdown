@@ -660,7 +660,6 @@ class Dialog:
                 top.focus()
         else:
             keyboard.block()
-            inputcontrol.focus()
 
     def make_button(
         self,

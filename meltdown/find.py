@@ -280,7 +280,6 @@ class Find:
 
         self.clear()
         self.root.grid_remove()
-        inputcontrol.focus()
         self.visible = False
         self.widget = None
         self.snippet = -1
