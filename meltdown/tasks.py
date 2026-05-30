@@ -95,13 +95,13 @@ class Tasks:
             match = re.match(Task.pattern, task)
 
             if not match:
-                return
+                continue
 
             try:
                 time = float(match.group("time"))
-            except BaseException as e:
+            except Exception as e:
                 utils.error(e)
-                return
+                continue
 
             unit = match.group("unit")
 

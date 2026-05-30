@@ -91,11 +91,15 @@ class FindManager:
 
         query_lower = query.lower()
         is_regex = query.startswith("/") and query.endswith("/")
+        regex_query = ""
 
         if is_regex:
-            regex_query = query[1:-1]
-        else:
-            regex_query = ""
+            try:
+                regex_query = query[1:-1]
+                re.compile(regex_query)
+            except re.error:
+                is_regex = False
+                regex_query = ""
 
         def find(value: str) -> bool:
             if is_regex and re.search(regex_query, value, re.IGNORECASE):

@@ -205,6 +205,7 @@ class Book(tk.Frame):
         self.current_page: Page | None = None
         self.drag_page: Page | None = None
         self.dragging = False
+        self.drag_index = 0
 
         padx = app.theme.padx
         pady = app.theme.pady
@@ -711,10 +712,11 @@ class Book(tk.Frame):
         return None
 
     def end_tab_drag(self) -> None:
+        was_dragging = self.dragging
         self.dragging = False
         self.drag_page = None
 
-        if self.on_reorder:
+        if was_dragging and self.on_reorder:
             self.on_reorder()
 
     def bind_recursive(
@@ -1032,7 +1034,12 @@ class Book(tk.Frame):
             self.on_button_right_click(event)
 
     def has_overflow(self) -> bool:
-        return self.tabs_canvas.bbox("all")[2] > self.tabs_canvas.winfo_width()
+        bbox = self.tabs_canvas.bbox("all")
+
+        if not bbox:
+            return False
+
+        return bbox[2] > self.tabs_canvas.winfo_width()
 
     def scroll_left(self) -> None:
         if self.has_overflow():

@@ -125,16 +125,16 @@ class Signals:
         if not tabconvo.convo.items:
             return None
 
-        text = ""
-
         if format_ == "text":
             text = formats.get_text(tabconvo.convo, mode=mode)
         elif format_ == "json":
             text = formats.get_json(tabconvo.convo, mode=mode)
         elif format_ == "markdown":
             text = formats.get_markdown(tabconvo.convo, mode=mode)
+        else:
+            return None
 
-        return text.strip()
+        return text.strip() or None
 
 
 signals = Signals()
