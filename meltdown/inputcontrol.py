@@ -331,12 +331,14 @@ class InputBox(TextInput):
             extra = " - ".join(self.placeholder_extra)
             items = [self.placeholder, extra]
             return "\n".join(items)
-        elif args.input_placeholder:
+
+        if args.input_placeholder:
             return args.input_placeholder
-        elif self.placeholder_extra:
+
+        if self.placeholder_extra:
             return "\n".join(self.placeholder_extra)
-        else:
-            return ""
+
+        return ""
 
     def update_placeholder(self) -> None:
         self.disable_placeholder()
