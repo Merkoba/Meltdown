@@ -33,6 +33,7 @@ class InputBox(TextInput):
 
         self.key = ""
         self.placeholder = ""
+        self.placeholder_extra: list[str] = []
         self.placeholder_active = False
         self.focused = False
         self.configure(font=app.theme.font("input"))
@@ -287,7 +288,7 @@ class InputBox(TextInput):
             return
 
         self.placeholder_active = True
-        self.set_text(self.placeholder, check_placeholder=False)
+        self.set_text(self.get_placeholder(), check_placeholder=False)
         self.configure(foreground=app.theme.entry_placeholder_color)
         self.tag_remove("misspelled", "1.0", tk.END)
 
@@ -296,19 +297,19 @@ class InputBox(TextInput):
             return
 
         self.placeholder_active = False
-        raw_text = super().get("1.0", "end-1c").strip()
         raw_text = super().get("1.0", "end-1c")
+        full_placeholder = self.get_placeholder()
 
-        if raw_text.strip() == self.placeholder:
+        if raw_text.strip() == full_placeholder:
             self.set_text("", check_placeholder=False)
-        elif self.placeholder in raw_text:
-            new_text = raw_text.replace(self.placeholder, "", 1)
+        elif full_placeholder in raw_text:
+            new_text = raw_text.replace(full_placeholder, "", 1)
             self.set_text(new_text, check_placeholder=False)
 
         self.configure(foreground=app.theme.entry_foreground)
 
     def check_placeholder(self) -> None:
-        if not self.placeholder:
+        if not self.get_placeholder():
             return
 
         raw_text = super().get("1.0", "end-1c").strip()
@@ -316,7 +317,7 @@ class InputBox(TextInput):
         if self.focused:
             self.disable_placeholder()
         elif self.placeholder_active:
-            if raw_text != self.placeholder:
+            if raw_text != self.get_placeholder():
                 self.disable_placeholder()
         elif not raw_text:
             self.enable_placeholder()
@@ -324,6 +325,20 @@ class InputBox(TextInput):
     def on_drop(self, event: Any) -> str:
         self.set_text(event.data)
         return "break"
+
+    def get_placeholder(self) -> str:
+        items = [self.placeholder, *self.placeholder_extra]
+        return " - ".join(items)
+
+    def update_placeholder(self) -> None:
+        self.disable_placeholder()
+        self.placeholder_extra.clear()
+
+        if args.model_in_input:
+            if config.models:
+                self.placeholder_extra.append(config.models[0])
+
+        self.check_placeholder()
 
 
 class InputControl:
@@ -868,6 +883,10 @@ class InputControl:
         word = utils.singular_or_plural(num, "model", "models")
         info = f"{num} {word}"
         Dialog.show_confirm(f"Use all models ?\n{info}", lambda: action())
+
+    def update_placeholder(self) -> None:
+        if self.input:
+            self.input.update_placeholder()
 
 
 inputcontrol = InputControl()

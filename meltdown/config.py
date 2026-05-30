@@ -413,6 +413,7 @@ class Config:
         from .app import app
         from .widgets import widgets
         from .display import display
+        from .inputcontrol import inputcontrol
 
         vtype = self.get_default(key).__class__
 
@@ -470,6 +471,7 @@ class Config:
                 inputcontrol.update_font()
             elif key == "models":
                 app.set_title()
+                inputcontrol.update_placeholder()
 
         return True
 

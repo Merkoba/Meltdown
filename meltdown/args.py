@@ -368,6 +368,7 @@ but never produce a dump."""
         self.spellcheck_write = True
         self.full_input_context = False
         self.max_tool_iterations = 20
+        self.model_in_input = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -476,6 +477,7 @@ but never produce a dump."""
             ("no_clear_intro", "clear_intro"),
             ("no_spellcheck_input", "spellcheck_input"),
             ("no_spellcheck_write", "spellcheck_write"),
+            ("no_model_in_input", "model_in_input"),
         ]
 
         for r_item in other_name:

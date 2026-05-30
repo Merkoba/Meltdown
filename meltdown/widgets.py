@@ -294,7 +294,7 @@ class Widgets:
                 self.append_tooltip(label, key)
 
     def setup_widgets(self) -> None:
-        def setup_entrybox(key: str, placeholder: str) -> None:
+        def setup_text_widget(key: str, placeholder: str) -> None:
             widget = self.get_widget(key)
 
             if not widget:
@@ -308,6 +308,9 @@ class Widgets:
             widget.check_placeholder()
             self.check_move_to_end(key)
 
+            if isinstance(widget, InputBox):
+                widget.update_placeholder()
+
         def setup_combobox(key: str) -> None:
             widget = self.get_widget(key)
 
@@ -316,16 +319,16 @@ class Widgets:
 
             widget.bind("<<ComboboxSelected>>", lambda e: config.update(key))
 
-        setup_entrybox("input", args.input_placeholder)
-        setup_entrybox("avatar_user", "")
-        setup_entrybox("name_user", "Name")
-        setup_entrybox("avatar_ai", "")
-        setup_entrybox("name_ai", "Name")
-        setup_entrybox("history", "Int")
-        setup_entrybox("max_tokens", "Int")
-        setup_entrybox("temperature", "Float")
-        setup_entrybox("seed", "Int")
-        setup_entrybox("model", "Local path or model name")
+        setup_text_widget("input", args.input_placeholder)
+        setup_text_widget("avatar_user", "")
+        setup_text_widget("name_user", "Name")
+        setup_text_widget("avatar_ai", "")
+        setup_text_widget("name_ai", "Name")
+        setup_text_widget("history", "Int")
+        setup_text_widget("max_tokens", "Int")
+        setup_text_widget("temperature", "Float")
+        setup_text_widget("seed", "Int")
+        setup_text_widget("model", "Local path or model name")
 
         setup_combobox("search_tool")
         setup_combobox("image_tool")

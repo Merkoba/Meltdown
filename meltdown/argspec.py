@@ -2219,5 +2219,11 @@ A signals file can look like this:
             info="Max number of tool use iterations before it gets stopped",
         )
 
+        self.add_argument(
+            "no_model_in_input",
+            action="store_false",
+            info="Don't include the model name in the input's placeholder",
+        )
+
 
 argspec = ArgSpec()
