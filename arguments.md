@@ -1884,26 +1884,6 @@ Type: str
 
 ---
 
-### task-manager
-
-Which task manager to use
-
-Default: "auto"
-
-Type: str
-
----
-
-### task-manager-gpu
-
-Which task manager to use on the gpu monitors
-
-Default: "auto"
-
-Type: str
-
----
-
 ### program-text
 
 Use this program as default for the prog text command
