@@ -7,6 +7,7 @@ class RedTheme(Theme):
         super().__init__()
 
         self.background_color = "#1e0b0b"
+        self.fallback_background = "#1e0b0b"
         self.foreground_color = "#ffe5e5"
         self.output_background = "#1e0b0b"
         self.output_foreground = "#ffe5e5"

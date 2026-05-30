@@ -6,6 +6,7 @@ class LightTheme(Theme):
     def __init__(self) -> None:
         super().__init__()
         self.background_color = "white"
+        self.fallback_background = "white"
         self.foreground_color = "#343434"
         self.output_background = "white"
         self.output_foreground = "#343434"

@@ -8,6 +8,7 @@ class MeltTheme(Theme):
 
         # Melt theme - yellow and black / dark grey
         self.background_color = "#1a1a14"
+        self.fallback_background = "#1a1a14"
         self.foreground_color = "#f2db48"
         self.output_background = "#1a1a14"
         self.output_foreground = "#e6e6e6"

@@ -7,6 +7,7 @@ class GreyTheme(Theme):
         super().__init__()
 
         self.background_color = "#202020"
+        self.fallback_background = "#202020"
         self.foreground_color = "#e0e0e0"
         self.output_background = "#202020"
         self.output_foreground = "#e0e0e0"

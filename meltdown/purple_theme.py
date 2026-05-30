@@ -7,6 +7,7 @@ class PurpleTheme(Theme):
         super().__init__()
 
         self.background_color = "#1f152b"
+        self.fallback_background = "#1f152b"
         self.foreground_color = "#e0d5ee"
         self.output_background = "#1f152b"
         self.output_foreground = "#e0d5ee"

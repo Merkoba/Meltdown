@@ -7,6 +7,7 @@ class GreenTheme(Theme):
         super().__init__()
 
         self.background_color = "#0a170a"
+        self.fallback_background = "#0a170a"
         self.foreground_color = "#e5ffe5"
         self.output_background = "#0a170a"
         self.output_foreground = "#e5ffe5"

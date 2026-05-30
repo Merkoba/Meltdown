@@ -28,6 +28,7 @@ class Theme:
         self.ai_color = "#98FB98"
         self.syntax_style = "monokai"
         self.background_color = "#212121"
+        self.fallback_background = "#212121"
         self.foreground_color = "white"
         self.system_normal = "#44B3A1"
         self.system_heavy = "#FF6B6B"
@@ -264,6 +265,7 @@ class Theme:
         bc = abc if abc else self.background_color
         app.root.configure(background=bc)
         app.main_frame.configure(background=self.background_color)
+        app.root.option_add("*background", self.fallback_background)
 
         # padding=[left, top, right, bottom])
 
