@@ -34,6 +34,7 @@ class EntryBox(ttk.Entry):
         self.proc: Callable[..., Any] | None = None
         self.name = ""
         self.last_text = ""
+        self.cleaning = False
         self.do_binds()
         self.changes = Changes(self)
 
@@ -222,7 +223,10 @@ class EntryBox(ttk.Entry):
     def on_write(self, *args: Any) -> None:
         pos = self.index(tk.INSERT)
         self.check_placeholder()
-        self.clean_string()
+
+        if (not self.cleaning):
+            self.clean_string()
+
         self.icursor(pos)
         self.xview(pos - 10)
 
@@ -233,9 +237,14 @@ class EntryBox(ttk.Entry):
         if self.placeholder_active:
             return
 
-        text = self.text_var.get()
-        text = self.get_clean_string(text)
-        self.set_text(text)
+        self.cleaning = True
+
+        try:
+            text = self.text_var.get()
+            text = self.get_clean_string(text)
+            self.set_text(text)
+        finally:
+            self.cleaning = False
 
     def on_left(self) -> str:
         from .keyboard import keyboard

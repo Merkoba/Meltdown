@@ -740,7 +740,7 @@ class Dialog:
         self.highlighted = False
 
     def enter(self) -> None:
-        if self.current_button is not None:
+        if (self.current_button is not None) and (self.current_button >= 0):
             button = self.buttons[self.current_button]
 
             if button and button.command:

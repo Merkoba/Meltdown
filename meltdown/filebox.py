@@ -24,6 +24,7 @@ class FileBox(tk.Frame):
         self.configure(background=app.theme.dialog_background)
         self.items: list[tk.Frame] = []
         self.dragged = False
+        self.clicked_item: tk.Widget | None = None
 
         self.canvas = tk.Canvas(
             self,
@@ -270,6 +271,7 @@ class FileBox(tk.Frame):
         self.drag_item = None
         self.items = [w for w in self.inner_frame.pack_slaves() if w in self.items]  # type: ignore
         self.dragged = False
+        self.save_files()
 
     def get_files(self) -> list[str]:
         return [getattr(item, "file_path", "") for item in self.items]
@@ -351,5 +353,9 @@ class FileBox(tk.Frame):
         filecontrol.set(self.get_files())
 
     def paste(self) -> None:
-        text = utils.get_paste()
+        text = utils.get_paste().strip()
+
+        if not text:
+            return
+
         self.add_file(text)

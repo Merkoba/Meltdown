@@ -20,6 +20,7 @@ class ModelBox(tk.Frame):
         self.configure(background=app.theme.dialog_background)
         self.items: list[tk.Frame] = []
         self.dragged = False
+        self.clicked_item: tk.Widget | None = None
         self.on_model_click_callback: Callable[..., Any] | None = None
 
         self.canvas = tk.Canvas(
@@ -298,5 +299,9 @@ class ModelBox(tk.Frame):
         config.set("models", self.get_models())
 
     def paste(self) -> None:
-        text = utils.get_paste()
+        text = utils.get_paste().strip()
+
+        if not text:
+            return
+
         self.add_model(text)

@@ -235,8 +235,7 @@ class Utils:
 
         if self.get_linux_display() == "wayland" and shutil.which("wl-paste"):
             text = app.exec("wl-paste", timeout=timeout)[0]
-
-        if shutil.which("xclip"):
+        elif shutil.which("xclip"):
             text = app.exec("xclip -o -sel clip", timeout=timeout)[0]
 
         return text.strip()

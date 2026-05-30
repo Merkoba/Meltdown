@@ -170,7 +170,7 @@ class ModelControl:
                 replace_item: tk.Frame | None = None,
                 append: bool = False,
             ) -> None:
-                orig_add_model(model_name, replace_item=replace_item)
+                orig_add_model(model_name, replace_item=replace_item, append=append)
 
                 for item in modelbox.items:
                     bind_rc(item)
