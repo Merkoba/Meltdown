@@ -726,12 +726,39 @@ class Output(tk.Text):
 
         return float(num_lines / lines[0])
 
+    def adjust_smart_scroll(self, direction: str) -> None:
+        if not args.smart_scroll:
+            return
+
+        for _ in range(10):
+            self.update_idletasks()
+            top_index = self.index("@0,0")
+            line = top_index.split(".")[0]
+            
+            if self.dump(f"{line}.0", f"{line}.end", window=True, image=True):
+                break
+
+            text = self.get(f"{line}.0", f"{line}.end").strip()
+            
+            if text:
+                break
+                
+            if direction == "up":
+                if self.yview()[0] == 0.0:
+                    break
+                self.yview_scroll(-1, "units")
+            else:
+                if self.yview()[1] == 1.0:
+                    break
+                self.yview_scroll(1, "units")
+
     def scroll_up(self, check: bool = False, more: bool = False) -> None:
         if args.smart_scroll:
             amount = -3
             if more:
                 amount -= 3
             self.yview_scroll(amount, "units")
+            self.adjust_smart_scroll("up")
         else:
             amount = 0 - args.scroll_pixels
 
@@ -749,6 +776,7 @@ class Output(tk.Text):
             if more:
                 amount += 3
             self.yview_scroll(amount, "units")
+            self.adjust_smart_scroll("down")
         else:
             amount = args.scroll_pixels
 

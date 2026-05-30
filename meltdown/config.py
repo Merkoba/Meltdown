@@ -543,6 +543,7 @@ class Config:
             return
 
         name, value = utils.cmd_value(cmd)
+        name = name.lower()
 
         if not name:
             return

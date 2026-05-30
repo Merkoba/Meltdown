@@ -956,6 +956,8 @@ but never produce a dump."""
     def print_arg(self, name: str) -> None:
         from .display import display
 
+        name = name.lower()
+
         try:
             arg = getattr(self, name)
         except AttributeError:
@@ -980,6 +982,7 @@ but never produce a dump."""
             return
 
         name, value = utils.cmd_value(cmd)
+        name = name.lower()
 
         if not name:
             return
