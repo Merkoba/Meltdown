@@ -1562,6 +1562,16 @@ Type: int
 
 ---
 
+### smart-scroll
+
+Scroll by whole lines instead of pixels for a cleaner view
+
+Default: False
+
+Action: store_true
+
+---
+
 ### auto-name-length
 
 Max char length for auto tab names
