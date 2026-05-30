@@ -91,6 +91,7 @@ jobs:
       with:
         name: ${{steps.meta.outputs.program}}-${{steps.meta.outputs.version}}-${{runner.os}}
         path: dist/
+        retention-days: 1
 
   deploy:
     needs: build
