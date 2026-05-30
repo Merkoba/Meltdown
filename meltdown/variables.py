@@ -85,7 +85,8 @@ class Variables:
     def replace_variables(self, text: str) -> str:
         def replace(match: Any) -> str:
             name = str(match.group(2))
-            key = name[1:]
+            prefix_len = len(args.variable_prefix)
+            key = name[prefix_len:]
 
             if key not in self.variables:
                 return name

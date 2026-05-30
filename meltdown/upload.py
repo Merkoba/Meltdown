@@ -189,12 +189,12 @@ class Upload:
         if (not messages) or ignored:
             return
 
-        def action(priv: bool) -> None:
+        def action(is_public: bool) -> None:
             self.do_upload(
                 tab_id=tab_id,
                 mode=mode,
                 format_=format_,
-                public=priv,
+                public=is_public,
                 title=title,
                 include_thoughts=include_thoughts,
             )
@@ -320,7 +320,7 @@ class Upload:
         if not tabconvo.convo.items:
             return
 
-        text = display.get_selected_text()
+        text = display.get_selected_text(tab_id)
 
         if not text:
             if format_ == "raw":

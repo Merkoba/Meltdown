@@ -13,7 +13,7 @@ class Search:
 
             if ddg_result and "Error" not in ddg_result:
                 return ddg_result
-        except:
+        except Exception:
             pass
 
         try:
@@ -60,17 +60,19 @@ class Search:
             # Check for related topics with more details
             if data.get("RelatedTopics") and len(data["RelatedTopics"]) > 0:
                 result_parts.append("\nRelated information:")
+
                 for i, topic in enumerate(data["RelatedTopics"][:5], 1):
                     if isinstance(topic, dict):
                         if topic.get("Text"):
                             result_parts.append(f"{i}. {topic['Text']}")
+
                             if topic.get("FirstURL"):
                                 result_parts.append(f"   URL: {topic['FirstURL']}")
-                    elif isinstance(topic, list) and len(topic) > 0:
-                        # Sometimes RelatedTopics contains nested lists
-                        for j, subtopic in enumerate(topic[:3]):
+                    elif isinstance(topic, dict) and "Topics" in topic:
+                        for j, subtopic in enumerate(topic["Topics"][:3]):
                             if isinstance(subtopic, dict) and subtopic.get("Text"):
                                 result_parts.append(f"{i}.{j + 1}. {subtopic['Text']}")
+
                                 if subtopic.get("FirstURL"):
                                     result_parts.append(
                                         f"       URL: {subtopic['FirstURL']}"
@@ -301,7 +303,7 @@ class Search:
             response = requests.get(url, headers=headers, timeout=15)
             response.raise_for_status()
 
-            soup = BeautifulSoup(response.content, "html.parser")
+            soup = BeautifulSoup(response.text, "html.parser")
 
             for elem in soup(
                 ["script", "style", "nav", "footer", "header", "noscript"]
@@ -351,7 +353,7 @@ class Search:
                             f"\n\nSource: {data['content_urls']['desktop']['page']}"
                         )
 
-                    return result or ""
+                    return result
 
             # Try search API if direct lookup fails
             search_api_url = "https://en.wikipedia.org/w/api.php"
@@ -396,7 +398,7 @@ class Search:
                             ):
                                 result += f"\n\nSource: {summary_data['content_urls']['desktop']['page']}"
 
-                            return result or ""
+                            return result
 
                     # Fallback to snippet if summary fails
                     snippet = best_match.get("snippet", "")

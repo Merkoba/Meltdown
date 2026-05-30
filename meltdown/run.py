@@ -2,7 +2,6 @@ from __future__ import annotations
 
 # Standard
 import subprocess
-from typing import Any
 
 # Modules
 from .args import args
@@ -44,10 +43,12 @@ class Run:
                     f"Invalid script format: {script}. Expected format is '[name] [path]'."
                 )
 
+                continue
+
             name, path = parts
             self.scripts.append(Script(name, path))
 
-    def run_shell(self, command: str, shell: bool = True) -> None:
+    def run_shell(self, command: str) -> None:
         user_shell = utils.get_shell()
         cmds = [user_shell, "-c", command]
         result = subprocess.run(cmds, capture_output=True, text=True, check=False)
@@ -79,9 +80,6 @@ class Run:
 
         if not message:
             message = "Success"
-
-        def cmd_ok(arg: Any) -> None:
-            pass
 
         Dialog.show_msgbox("Python Output", message)
 

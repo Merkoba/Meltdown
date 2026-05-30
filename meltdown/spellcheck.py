@@ -31,11 +31,13 @@ class Spellcheck:
 
         range_end = range_end_item[1]
         word = widget.get(range_start, range_end)
-        suggestions = self.spell.candidates(word)
+        candidates = self.spell.candidates(word)
         menu = Menu()
 
-        if suggestions:
-            for suggestion in list(suggestions)[:5]:
+        if candidates:
+            suggestions = [s for s in candidates if s.lower() != word.lower()]
+
+            for suggestion in suggestions[:5]:
                 menu.add(
                     suggestion,
                     command=lambda e, start=range_start, end=range_end, s=suggestion: (
