@@ -1065,6 +1065,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "smart_scroll_lines",
+            type=int,
+            info="Number of lines to use for the smart scroll",
+        )
+
+        self.add_argument(
             "auto_name_length",
             type=int,
             info="Max char length for auto tab names",

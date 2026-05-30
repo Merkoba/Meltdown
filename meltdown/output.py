@@ -755,10 +755,10 @@ class Output(tk.Text):
     def scroll_up(self, check: bool = False, more: bool = False) -> None:
         if args.smart_scroll:
             self.yview(self.index("@0,0"))
-            amount = -3
+            amount = -args.smart_scroll_lines
 
             if more:
-                amount -= 3
+                amount -= args.smart_scroll_lines
 
             self.yview_scroll(amount, "units")
             self.adjust_smart_scroll("up")
@@ -776,10 +776,10 @@ class Output(tk.Text):
     def scroll_down(self, check: bool = False, more: bool = False) -> None:
         if args.smart_scroll:
             self.yview(self.index("@0,0"))
-            amount = 3
+            amount = args.smart_scroll_lines
 
             if more:
-                amount += 3
+                amount += args.smart_scroll_lines
 
             self.yview_scroll(amount, "units")
             self.adjust_smart_scroll("down")

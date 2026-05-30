@@ -537,6 +537,7 @@ class Config:
     def set_command(self, cmd: str) -> None:
         from .display import display
         from .args import args
+        from .dialogs import Dialog
 
         if not cmd:
             display.print("Format: [name] [value]")
@@ -561,9 +562,12 @@ class Config:
             if current_value == "":
                 current_value = "[Empty]"
 
-            display.print(
-                f"Config: `{name}` is set to `{current_value}`", do_format=True
-            )
+            if "\n" in current_value:
+                Dialog.show_msgbox(f"Config: {name}", current_value)
+            else:
+                display.print(
+                    f"Config: `{name}` is set to `{current_value}`", do_format=True
+                )
 
             return
 

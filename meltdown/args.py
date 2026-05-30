@@ -197,6 +197,7 @@ but never produce a dump."""
         self.fill_prompt = True
         self.scroll_pixels = 50
         self.smart_scroll = False
+        self.smart_scroll_lines = 3
         self.auto_bottom = True
         self.user_color = "auto"
         self.ai_color = "auto"
@@ -573,6 +574,7 @@ but never produce a dump."""
             "gestures_down",
             "scroll_pixels",
             "smart_scroll",
+            "smart_scroll_lines",
             "user_color",
             "ai_color",
             "confirm_exit",
@@ -955,6 +957,7 @@ but never produce a dump."""
 
     def print_arg(self, name: str) -> None:
         from .display import display
+        from .dialogs import Dialog
 
         name = name.lower()
 
@@ -970,6 +973,9 @@ but never produce a dump."""
 
         if arg == "":
             arg = "[Empty]"
+
+        if "\n" in arg:
+            Dialog.show_msgbox(f"Arg: {name}", arg)
 
         display.print(f"Arg: `{name}` is set to `{arg}`", do_format=True)
 
