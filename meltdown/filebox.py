@@ -50,10 +50,9 @@ class FileBox(tk.Frame):
             (0, 0), window=self.inner_frame, anchor="nw"
         )
 
-        self.canvas.configure(yscrollcommand=self.scrollbar.set)
+        self.canvas.configure(yscrollcommand=self.set_scrollbar)
         self.canvas.bind("<Configure>", self.on_canvas_configure)
         self.canvas.pack(side="left", fill="both", expand=True)
-        self.scrollbar.pack(side="right", fill="y")
         self.drag_item: tk.Widget | None = None
         self.canvas.bind("<Button-1>", self.on_click)
         self.canvas.bind("<Button-4>", self.on_mousewheel)
@@ -76,10 +75,23 @@ class FileBox(tk.Frame):
         Menu.hide_all()
 
     def on_mousewheel(self, event: Any) -> None:
+        if not self.scrollbar.winfo_ismapped():
+            return
+
         if event.num == 4 or getattr(event, "delta", 0) > 0:
             self.canvas.yview_scroll(-1, "units")
         elif event.num == 5 or getattr(event, "delta", 0) < 0:
             self.canvas.yview_scroll(1, "units")
+
+    def set_scrollbar(self, first: str, last: str) -> None:
+        self.scrollbar.set(first, last)
+
+        if float(first) <= 0.0 and float(last) >= 1.0:
+            if self.scrollbar.winfo_ismapped():
+                self.scrollbar.pack_forget()
+        else:
+            if not self.scrollbar.winfo_ismapped():
+                self.scrollbar.pack(side="right", fill="y")
 
     def on_canvas_configure(self, event: Any) -> None:
         self.canvas.itemconfig(self.canvas_window, width=event.width)
