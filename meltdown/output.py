@@ -1465,7 +1465,7 @@ class Output(tk.Text):
         from .keyboard import keyboard
         from .menumanager import menumanager
 
-        if not args.url_menu:
+        if not args.link_menu:
             return
 
         url = self.get_link_url(event)
@@ -1565,8 +1565,8 @@ class Output(tk.Text):
         self.set_text(filtered_text)
 
     def count_snippets(self) -> int:
-        widgets = self.window_names()
-        return len(widgets)
+        window_list = self.window_names()
+        return len(window_list)
 
     def remove_highlights(self) -> None:
         self.tag_remove("highlight_2", "1.0", "end")

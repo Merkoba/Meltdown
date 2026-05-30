@@ -1065,7 +1065,6 @@ class Markdown:
                 new_lines.append(token)
                 end_index = len(new_lines) - 1
                 ended = True
-                marked = True
             else:
                 if started and (not ended):
                     if not content and line.strip() == "":
@@ -1074,13 +1073,7 @@ class Markdown:
                     if line.strip():
                         content = True
 
-                if started and ended and (not marked):
-                    full_line = f"{Output.marker_response}{line}"
-                    marked = True
-                else:
-                    full_line = line
-
-                new_lines.append(full_line)
+                new_lines.append(line)
 
         if (not started) or (not ended):
             return False

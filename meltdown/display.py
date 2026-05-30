@@ -286,9 +286,8 @@ class Display:
         try:
             num = int(what)
             self.select_tab_by_number(num)
-        except BaseException as e:
+        except ValueError:
             self.book.select_by_name(what)
-            utils.error(e)
 
     def update_current_tab(self) -> None:
         tab_id = self.book.current()
@@ -490,8 +489,7 @@ class Display:
             )
 
         selected = 0
-
-        items = self.book.pages if args.reverse_tablist else reversed(self.book.pages)
+        items = self.book.pages if args.reverse_tablist else list(reversed(self.book.pages))
 
         for i, page in enumerate(items):
             if used and page.id in used:
@@ -746,12 +744,12 @@ class Display:
             if args.scroll_percentage:
                 visible_range = yview[1] - yview[0]
                 total_range = 1.0 - visible_range
-                perc = int((yview[0] / total_range) * 100)
+                perc = int((yview[0] / total_range) * 100) if total_range > 0 else 100
                 tab.get_bottom().set_text(f"{perc}%")
             elif args.scroll_percentage_reverse:
                 visible_range = yview[1] - yview[0]
                 total_range = 1.0 - visible_range
-                perc = int((1.0 - yview[1]) / total_range * 100)
+                perc = int((1.0 - yview[1]) / total_range * 100) if total_range > 0 else 0
                 tab.get_bottom().set_text(f"{perc}%")
 
         if args.disable_buttons and (tab_id == self.current_tab):
@@ -1001,7 +999,7 @@ class Display:
             if not has_messages:
                 self.auto_name_tab(tab_id, original)
 
-        if who == "ai":
+        if who == "user":
             tab.num_user_prompts += 1
 
     def auto_name_tab(self, tab_id: str, text: str) -> None:
@@ -1685,6 +1683,10 @@ class Display:
 
     def format_tab_page(self, text: str) -> str:
         split = list(map(str.strip, text.split(":")))
+
+        if len(split) < 2:
+            return "Tab: (invalid)"
+
         tid = split[1]
         ptab = self.get_tab(tid)
 
