@@ -3444,8 +3444,10 @@ Type: int
 
 ---
 
-### no-model-in-input
+### model-in-input
 
-Don't include the model name in the input's placeholder
+Include the model name in the input's placeholder
 
-Action: store_false
+Default: False
+
+Action: store_true
