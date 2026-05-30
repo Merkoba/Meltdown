@@ -2232,9 +2232,9 @@ A signals file can look like this:
         )
 
         self.add_argument(
-            "no_model_in_input",
-            action="store_false",
-            info="Don't include the model name in the input's placeholder",
+            "model_in_input",
+            action="store_true",
+            info="Include the model name in the input's placeholder",
         )
 
 
