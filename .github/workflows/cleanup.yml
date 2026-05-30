@@ -3,6 +3,9 @@ name: cleanup artifacts
 on:
   workflow_dispatch:
 
+permissions:
+  actions: write
+
 jobs:
   delete-old-artifacts:
     runs-on: ubuntu-latest
