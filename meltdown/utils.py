@@ -33,7 +33,6 @@ class Utils:
         self.console = Console()
         self.nouns: list[str] = []
         self.protocols = ("https://", "http://")
-        self.clipboard_timeout = 3
         self.dprint_texts: list[str] = []
         self.last_dprint = 0
 
@@ -193,17 +192,9 @@ class Utils:
         if command and args.on_copy:
             app.file_command(args.on_copy, text)
 
-        system = app.get_system()
-        timeout = self.clipboard_timeout
-
-        if system == "darwin":
-            app.exec("pbcopy", text, timeout=timeout)
-        elif system == "windows":
-            app.exec("clip", text, timeout=timeout)
-        elif self.get_linux_display() == "wayland" and shutil.which("wl-copy"):
-            app.exec("wl-copy", text, timeout=timeout)
-        elif shutil.which("xclip"):
-            app.exec("xclip -sel clip -f", text, timeout=timeout)
+        app.root.clipboard_clear()
+        app.root.clipboard_append(text)
+        app.root.update_idletasks()
 
     def paste(self, widget: tk.Widget) -> None:
         from .entrybox import EntryBox
@@ -223,22 +214,10 @@ class Utils:
     def get_paste(self) -> str:
         from .app import app
 
-        system = app.get_system()
-        timeout = self.clipboard_timeout
-        text = ""
-
-        if system == "darwin":
-            text = app.exec("pbpaste", timeout=timeout)[0]
-
-        if system == "windows":
-            text = app.exec("powershell.exe Get-Clipboard", timeout=timeout)[0]
-
-        if self.get_linux_display() == "wayland" and shutil.which("wl-paste"):
-            text = app.exec("wl-paste", timeout=timeout)[0]
-        elif shutil.which("xclip"):
-            text = app.exec("xclip -o -sel clip", timeout=timeout)[0]
-
-        return text.strip()
+        try:
+            return app.root.clipboard_get().strip()
+        except tk.TclError:
+            return ""
 
     def padnum(self, num: int) -> str:
         return str(num).zfill(3)

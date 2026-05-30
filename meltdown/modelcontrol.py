@@ -193,6 +193,10 @@ class ModelControl:
             box.add_model(model)  # type: ignore
         else:
             models = config.models.copy()
+
+            if model in models:
+                models.remove(model)
+
             models.insert(0, model)
             config.set("models", models)
 
