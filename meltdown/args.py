@@ -838,7 +838,7 @@ but never produce a dump."""
 
         if not filter_text:
             text = "# Arguments\n\n"
-            text += "Here are all the available command line arguments:"
+            text += "Here are all the available command line arguments:\n\n"
         else:
             filter_lower = filter_text.lower()
 

@@ -1,6 +1,8 @@
 # Arguments
 
-Here are all the available command line arguments:### header-1-effects
+Here are all the available command line arguments:
+
+### header-1-effects
 
 Effects to apply to headers (Level 1). bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
 
@@ -3444,7 +3446,7 @@ Action: store_true
 
 ### max-tool-iterations
 
-Max number of tool calling iterations before it gets stopped
+Max number of tool use iterations before it gets stopped
 
 Default: 20
 
