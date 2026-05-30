@@ -224,7 +224,7 @@ class EntryBox(ttk.Entry):
         pos = self.index(tk.INSERT)
         self.check_placeholder()
 
-        if (not self.cleaning):
+        if not self.cleaning:
             self.clean_string()
 
         self.icursor(pos)

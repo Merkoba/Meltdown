@@ -203,7 +203,7 @@ class ModelBox(tk.Frame):
 
     def on_drag_start(self, event: Any) -> None:
         self.drag_item = self.get_item_frame(event.widget)
-        self.clicked_item = self.drag_item  # type: ignore
+        self.clicked_item = self.drag_item
 
         if self.drag_item:
             self.drag_item.lift()
