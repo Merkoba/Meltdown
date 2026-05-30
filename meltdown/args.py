@@ -197,7 +197,7 @@ but never produce a dump."""
         self.fill_prompt = True
         self.scroll_pixels = 50
         self.smart_scroll = False
-        self.smart_scroll_lines = 3
+        self.smart_scroll_lines = 2
         self.auto_bottom = True
         self.user_color = "auto"
         self.ai_color = "auto"
