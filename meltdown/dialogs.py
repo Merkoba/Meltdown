@@ -625,7 +625,6 @@ class Dialog:
 
     def hide(self) -> None:
         from .tooltips import ToolTip
-        from .inputcontrol import inputcontrol
         from .keyboard import keyboard
         from .menus import Menu
 

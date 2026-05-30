@@ -276,8 +276,6 @@ class Find:
             self.find_next()
 
     def hide(self) -> None:
-        from .inputcontrol import inputcontrol
-
         self.clear()
         self.root.grid_remove()
         self.visible = False

@@ -273,7 +273,6 @@ class Widgets:
 
         self.input.focused = False
         self.input.check_placeholder()
-        self.input.ready = True
 
     def append_tooltip(self, widget: tk.Widget, text: str) -> None:
         tooltip = ToolTip.get_tooltip(widget)

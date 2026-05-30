@@ -380,7 +380,6 @@ class App:
 
     def after_compact(self, enabled: bool) -> None:
         from .display import display
-        from .inputcontrol import inputcontrol
 
         self.update()
         self.compact_enabled = enabled

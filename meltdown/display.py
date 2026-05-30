@@ -296,8 +296,6 @@ class Display:
         self.current_tab_object = self.get_tab(tab_id)
 
     def on_tab_change(self) -> None:
-        from .inputcontrol import inputcontrol
-
         self.update_current_tab()
         tab = self.get_current_tab()
 

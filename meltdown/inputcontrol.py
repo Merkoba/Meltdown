@@ -266,6 +266,9 @@ class InputBox(TextInput):
         self.bind("<Button-5>", lambda e: scroll("down"))
 
     def spellcheck(self) -> None:
+        if self.placeholder_active:
+            return
+
         spellcheck.check(self, "input")
 
     def on_focus_in(self) -> None:
