@@ -346,7 +346,7 @@ class Search:
 
                 if data.get("extract") and not data.get("type") == "disambiguation":
                     result = f"Wikipedia information for '{query}':\n\n"
-                    result += data["extract"]
+                    result += str(data["extract"])
 
                     if data.get("content_urls", {}).get("desktop", {}).get("page"):
                         result += (
@@ -389,7 +389,7 @@ class Search:
                         if summary_data.get("extract"):
                             result = f"Wikipedia information for '{query}':\n\n"
                             result += f"Article: {page_title}\n\n"
-                            result += summary_data["extract"]
+                            result += str(summary_data["extract"])
 
                             if (
                                 summary_data.get("content_urls", {})

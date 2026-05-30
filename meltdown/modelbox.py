@@ -47,7 +47,7 @@ class ModelBox(tk.Frame):
             (0, 0), window=self.inner_frame, anchor="nw"
         )
 
-        self.canvas.configure(yscrollcommand=self.set_scrollbar)
+        self.canvas.configure(yscrollcommand=self.set_scrollbar)  # type: ignore
         self.canvas.bind("<Configure>", self.on_canvas_configure)
         self.canvas.pack(side="left", fill="both", expand=True)
         self.drag_item: tk.Widget | None = None
