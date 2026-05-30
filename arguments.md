@@ -1576,7 +1576,7 @@ Action: store_true
 
 Number of lines to use for the smart scroll
 
-Default: 3
+Default: 2
 
 Type: int
 
