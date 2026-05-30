@@ -1040,7 +1040,6 @@ class Markdown:
         end = args.markdown_think_end
         start_index = 0
         end_index = 0
-        marked = False
 
         for i, line in enumerate(lines):
             if line == config.think_token_start:

@@ -489,7 +489,10 @@ class Display:
             )
 
         selected = 0
-        items = self.book.pages if args.reverse_tablist else list(reversed(self.book.pages))
+
+        items = (
+            self.book.pages if args.reverse_tablist else list(reversed(self.book.pages))
+        )
 
         for i, page in enumerate(items):
             if used and page.id in used:
@@ -749,7 +752,11 @@ class Display:
             elif args.scroll_percentage_reverse:
                 visible_range = yview[1] - yview[0]
                 total_range = 1.0 - visible_range
-                perc = int((1.0 - yview[1]) / total_range * 100) if total_range > 0 else 0
+
+                perc = (
+                    int((1.0 - yview[1]) / total_range * 100) if total_range > 0 else 0
+                )
+
                 tab.get_bottom().set_text(f"{perc}%")
 
         if args.disable_buttons and (tab_id == self.current_tab):
