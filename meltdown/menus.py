@@ -167,6 +167,13 @@ class Menu:
         if not self.container:
             return
 
+        def update_index_from_event(event: Any) -> None:
+            if hasattr(event, "widget") and isinstance(event.widget, ttk.Label):
+                for idx, els in self.elements.items():
+                    if els["label"] == event.widget:
+                        self.selected_index = idx
+                        break
+
         def exec(event: Any) -> None:
             if self.selected_index not in self.elements:
                 return
@@ -177,6 +184,8 @@ class Menu:
                 item.command(event)
 
         def cmd(event: Any) -> None:
+            update_index_from_event(event)
+
             if self.selected_index not in self.elements:
                 return
 
@@ -201,6 +210,8 @@ class Menu:
                 item.alt_command(event)
 
         def alt_cmd(event: Any) -> None:
+            update_index_from_event(event)
+
             if self.selected_index not in self.elements:
                 return
 
@@ -530,16 +541,22 @@ class Menu:
         if n == -1:
             n = self.selected_index
 
-        n -= 1
+        start_n = n
 
-        if n < 0:
-            if args.wrap_menus:
-                n = len(self.items) - 1
-            else:
+        while True:
+            n -= 1
+
+            if n < 0:
+                if args.wrap_menus:
+                    n = len(self.items) - 1
+                else:
+                    return
+
+            if n == start_n:
                 return
 
-        if not self.select_item(n):
-            self.arrow_up(n)
+            if self.select_item(n):
+                return
 
     def arrow_down(self, n: int = -1) -> None:
         if self.no_item():
@@ -551,16 +568,22 @@ class Menu:
         if n == -1:
             n = self.selected_index
 
-        n += 1
+        start_n = n
 
-        if n >= len(self.items):
-            if args.wrap_menus:
-                n = 0
-            else:
+        while True:
+            n += 1
+
+            if n >= len(self.items):
+                if args.wrap_menus:
+                    n = 0
+                else:
+                    return
+
+            if n == start_n:
                 return
 
-        if not self.select_item(n):
-            self.arrow_down(n)
+            if self.select_item(n):
+                return
 
     def select_item(self, index: int) -> bool:
         if index not in self.elements:

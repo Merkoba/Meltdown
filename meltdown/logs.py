@@ -200,8 +200,20 @@ class Logs:
             if mode == "text":
                 content = f"\n\n{self.separator}\n\n".join(contents)
             elif mode == "json":
-                cont = "[\n" + ",\n".join(contents) + "\n]"
-                content = json.dumps(json.loads(cont), indent=4)
+                json_list = []
+
+                for c in contents:
+                    if c:
+                        try:
+                            data = json.loads(c)
+
+                            if isinstance(data, list):
+                                json_list.extend(data)
+                            else:
+                                json_list.append(data)
+                        except Exception:
+                            pass
+                content = json.dumps(json_list, indent=4)
             elif mode == "markdown":
                 content = f"\n\n{self.separator}\n\n".join(contents)
             else:

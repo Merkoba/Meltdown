@@ -136,8 +136,13 @@ class Close:
             picked = display.get_picked()
 
             if picked:
-                self.close_picked()
-                return
+                if single:
+                    if any(t.tab_id == tab_id for t in picked):
+                        self.close_picked()
+                        return
+                else:
+                    self.close_picked()
+                    return
 
         tab = display.get_tab(tab_id)
 

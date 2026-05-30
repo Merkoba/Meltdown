@@ -24,7 +24,7 @@ class Item:
     @staticmethod
     def from_dict(data: dict[str, Any]) -> Item:
         return Item(
-            id=data.get("id", "no_id"),
+            id_=data.get("id", "no_id"),
             model=data.get("model", ""),
             user=data.get("user", ""),
             ai=data.get("ai", ""),
@@ -42,7 +42,7 @@ class Item:
 
     def __init__(
         self,
-        id: str,
+        id_: str,
         model: str,
         user: str,
         ai: str,
@@ -57,7 +57,11 @@ class Item:
         internal: str | None,
         tokens_per_second: float | None,
     ) -> None:
-        self.id = self.get_id()
+        if id_ and (id_ != "no_id"):
+            self.id = id_
+        else:
+            self.id = self.get_id()
+
         self.date = date
         self.duration = duration
         self.user = user
@@ -99,13 +103,13 @@ class Item:
 class Conversation:
     def __init__(
         self,
-        _id: str,
+        id_: str,
         name: str,
         created: float = 0.0,
         last_modified: float = 0.0,
         pin: bool = False,
     ) -> None:
-        self.id = _id
+        self.id = id_
         self.name = name
         self.items: list[Item] = []
         self.last_modified = last_modified

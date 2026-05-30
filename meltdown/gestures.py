@@ -20,6 +20,7 @@ class Gestures:
     ) -> None:
         self.on_right_click = on_right_click
         self.text = text
+        self.reset_drag()
 
         def bind_events(wid: tk.Widget | tk.Toplevel) -> None:
             self.bind(wid)
