@@ -619,8 +619,8 @@ class Output(tk.Text):
         self.bind("<KeyPress-Home>", lambda e: home())
         self.bind("<KeyPress-End>", lambda e: end())
         self.bind("<Configure>", lambda e: self.update_size())
-
         self.scrollbar.bind("<Button-1>", lambda e: self.on_scrollbar_click())
+        self.scrollbar.bind("<ButtonRelease-1>", lambda e: self.on_scrollbar_release())
 
         def on_scroll(*args: Any) -> None:
             if self.last_scroll_args == args:
@@ -734,15 +734,15 @@ class Output(tk.Text):
             self.update_idletasks()
             top_index = self.index("@0,0")
             line = top_index.split(".")[0]
-            
+
             if self.dump(f"{line}.0", f"{line}.end", window=True, image=True):
                 break
 
             text = self.get(f"{line}.0", f"{line}.end").strip()
-            
+
             if text:
                 break
-                
+
             if direction == "up":
                 if self.yview()[0] == 0.0:
                     break
@@ -754,9 +754,12 @@ class Output(tk.Text):
 
     def scroll_up(self, check: bool = False, more: bool = False) -> None:
         if args.smart_scroll:
+            self.yview(self.index("@0,0"))
             amount = -3
+
             if more:
                 amount -= 3
+
             self.yview_scroll(amount, "units")
             self.adjust_smart_scroll("up")
         else:
@@ -772,9 +775,12 @@ class Output(tk.Text):
 
     def scroll_down(self, check: bool = False, more: bool = False) -> None:
         if args.smart_scroll:
+            self.yview(self.index("@0,0"))
             amount = 3
+
             if more:
                 amount += 3
+
             self.yview_scroll(amount, "units")
             self.adjust_smart_scroll("down")
         else:
@@ -1479,6 +1485,11 @@ class Output(tk.Text):
     def on_scrollbar_click(self) -> None:
         self.on_click()
         autoscroll.stop(check=True)
+
+    def on_scrollbar_release(self) -> None:
+        if args.smart_scroll:
+            self.yview(self.index("@0,0"))
+            self.adjust_smart_scroll("down")
 
     def get_num_lines(self) -> int:
         return int(self.index("end - 1c").split(".")[0])
