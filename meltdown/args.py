@@ -974,10 +974,10 @@ but never produce a dump."""
         if arg == "":
             arg = "[Empty]"
 
-        if "\n" in arg:
+        if (type(arg) is str) and ("\n" in arg):
             Dialog.show_msgbox(f"Arg: {name}", arg)
-
-        display.print(f"Arg: `{name}` is set to `{arg}`", do_format=True)
+        else:
+            display.print(f"Arg: `{name}` is set to `{arg}`", do_format=True)
 
     def set_command(self, cmd: str) -> None:
         from .utils import utils

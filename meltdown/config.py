@@ -562,7 +562,7 @@ class Config:
             if current_value == "":
                 current_value = "[Empty]"
 
-            if "\n" in current_value:
+            if (type(current_value) is str) and ("\n" in current_value):
                 Dialog.show_msgbox(f"Config: {name}", current_value)
             else:
                 display.print(
