@@ -1059,6 +1059,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "smart_scroll",
+            action="store_true",
+            info="Scroll by whole lines instead of pixels for a cleaner view",
+        )
+
+        self.add_argument(
             "auto_name_length",
             type=int,
             info="Max char length for auto tab names",

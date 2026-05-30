@@ -196,6 +196,7 @@ but never produce a dump."""
         self.confirm_exit = False
         self.fill_prompt = True
         self.scroll_pixels = 50
+        self.smart_scroll = False
         self.auto_bottom = True
         self.user_color = "auto"
         self.ai_color = "auto"
@@ -571,6 +572,7 @@ but never produce a dump."""
             "gestures_up",
             "gestures_down",
             "scroll_pixels",
+            "smart_scroll",
             "user_color",
             "ai_color",
             "confirm_exit",

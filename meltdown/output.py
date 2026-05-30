@@ -727,23 +727,35 @@ class Output(tk.Text):
         return float(num_lines / lines[0])
 
     def scroll_up(self, check: bool = False, more: bool = False) -> None:
-        amount = 0 - args.scroll_pixels
+        if args.smart_scroll:
+            amount = -3
+            if more:
+                amount -= 3
+            self.yview_scroll(amount, "units")
+        else:
+            amount = 0 - args.scroll_pixels
 
-        if more:
-            amount -= args.scroll_pixels
+            if more:
+                amount -= args.scroll_pixels
 
-        self.yview_scroll(amount, "pixels")
+            self.yview_scroll(amount, "pixels")
 
         if check:
             self.check_auto_bottom("up")
 
     def scroll_down(self, check: bool = False, more: bool = False) -> None:
-        amount = args.scroll_pixels
+        if args.smart_scroll:
+            amount = 3
+            if more:
+                amount += 3
+            self.yview_scroll(amount, "units")
+        else:
+            amount = args.scroll_pixels
 
-        if more:
-            amount += args.scroll_pixels
+            if more:
+                amount += args.scroll_pixels
 
-        self.yview_scroll(amount, "pixels")
+            self.yview_scroll(amount, "pixels")
 
         if check:
             self.check_auto_bottom("down")
