@@ -744,12 +744,14 @@ class Output(tk.Text):
                 break
 
             if direction == "up":
-                if self.yview()[0] == 0.0:
+                if self.yview()[0] <= 0.0:
                     break
+
                 self.yview_scroll(-1, "units")
             else:
-                if self.yview()[1] == 1.0:
+                if self.yview()[1] >= 1.0:
                     break
+
                 self.yview_scroll(1, "units")
 
     def scroll_up(self, check: bool = False, more: bool = False) -> None:

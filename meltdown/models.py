@@ -1774,10 +1774,11 @@ class Models:
                 if response.status_code == 200:
                     if is_pdf:
                         try:
-                            import pypdf  # type: ignore
+                            import pypdf
 
                             pdf_file = io.BytesIO(response.content)
                             reader = pypdf.PdfReader(pdf_file)
+
                             text = "\n".join(
                                 page.extract_text()
                                 for page in reader.pages
@@ -1795,7 +1796,7 @@ class Models:
             try:
                 if is_pdf:
                     try:
-                        import pypdf  # pyright: ignore[reportMissingImports]
+                        import pypdf
 
                         reader = pypdf.PdfReader(path)
 
