@@ -1572,6 +1572,16 @@ Action: store_true
 
 ---
 
+### smart-scroll-lines
+
+Number of lines to use for the smart scroll
+
+Default: 3
+
+Type: int
+
+---
+
 ### auto-name-length
 
 Max char length for auto tab names
