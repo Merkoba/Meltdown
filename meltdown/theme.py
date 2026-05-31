@@ -273,14 +273,41 @@ class Theme:
 
         style.map(
             "Normal.TCombobox",
-            fieldbackground=[("readonly", self.combobox_background)],
-            fieldforeground=[("readonly", self.combobox_foreground)],
-        )
-
-        style.map(
-            "Normal.TCombobox",
-            selectbackground=[("readonly", "transparent")],
-            selectforeground=[("readonly", self.combobox_foreground)],
+            fieldbackground=[
+                ("active", self.combobox_background),
+                ("disabled", self.combobox_background),
+                ("focus", self.combobox_background),
+                ("readonly", self.combobox_background),
+                ("!focus", self.combobox_background),
+            ],
+            fieldforeground=[
+                ("active", self.combobox_foreground),
+                ("disabled", self.combobox_foreground),
+                ("focus", self.combobox_foreground),
+                ("readonly", self.combobox_foreground),
+                ("!focus", self.combobox_foreground),
+            ],
+            foreground=[
+                ("active", self.combobox_foreground),
+                ("disabled", self.combobox_foreground),
+                ("focus", self.combobox_foreground),
+                ("readonly", self.combobox_foreground),
+                ("!focus", self.combobox_foreground),
+            ],
+            selectbackground=[
+                ("active", "transparent"),
+                ("disabled", "transparent"),
+                ("focus", "transparent"),
+                ("readonly", "transparent"),
+                ("!focus", "transparent"),
+            ],
+            selectforeground=[
+                ("active", self.combobox_foreground),
+                ("disabled", self.combobox_foreground),
+                ("focus", self.combobox_foreground),
+                ("readonly", self.combobox_foreground),
+                ("!focus", self.combobox_foreground),
+            ],
         )
 
         style.layout(
@@ -342,6 +369,14 @@ class Theme:
 
         # Combobox dropdown Listbox specifically
         app.root.option_add(
+            "*TCombobox*Listbox.background", self.combobox_background
+        )
+
+        app.root.option_add(
+            "*TCombobox*Listbox.foreground", self.combobox_foreground
+        )
+
+        app.root.option_add(
             "*TCombobox*Listbox.selectBackground", self.highlight_background
         )
 
@@ -351,8 +386,41 @@ class Theme:
 
         style.map(
             "Disabled.TCombobox",
-            fieldbackground=[("readonly", self.combobox_background)],
-            fieldforeground=[("readonly", self.combobox_foreground)],
+            fieldbackground=[
+                ("active", self.combobox_background),
+                ("disabled", self.combobox_background),
+                ("focus", self.combobox_background),
+                ("readonly", self.combobox_background),
+                ("!focus", self.combobox_background),
+            ],
+            fieldforeground=[
+                ("active", self.combobox_foreground),
+                ("disabled", self.combobox_foreground),
+                ("focus", self.combobox_foreground),
+                ("readonly", self.combobox_foreground),
+                ("!focus", self.combobox_foreground),
+            ],
+            foreground=[
+                ("active", self.combobox_foreground),
+                ("disabled", self.combobox_foreground),
+                ("focus", self.combobox_foreground),
+                ("readonly", self.combobox_foreground),
+                ("!focus", self.combobox_foreground),
+            ],
+            selectbackground=[
+                ("active", "transparent"),
+                ("disabled", "transparent"),
+                ("focus", "transparent"),
+                ("readonly", "transparent"),
+                ("!focus", "transparent"),
+            ],
+            selectforeground=[
+                ("active", self.combobox_foreground),
+                ("disabled", self.combobox_foreground),
+                ("focus", self.combobox_foreground),
+                ("readonly", self.combobox_foreground),
+                ("!focus", self.combobox_foreground),
+            ],
         )
 
         style.configure("Disabled.TCombobox", padding=[4, 2, 0, 2])
@@ -498,6 +566,7 @@ class Theme:
             style.configure("TCombobox", fieldbackground=self.combobox_background)
             style.configure("TCombobox", background=self.combobox_background)
 
+            style.configure("TCombobox", foreground=self.combobox_foreground)
             style.map(
                 "TCombobox",
                 fieldbackground=[
@@ -507,11 +576,39 @@ class Theme:
                     ("readonly", self.combobox_background),
                     ("!focus", self.combobox_background),
                 ],
+                fieldforeground=[
+                    ("active", self.combobox_foreground),
+                    ("disabled", self.combobox_foreground),
+                    ("focus", self.combobox_foreground),
+                    ("readonly", self.combobox_foreground),
+                    ("!focus", self.combobox_foreground),
+                ],
+                foreground=[
+                    ("active", self.combobox_foreground),
+                    ("disabled", self.combobox_foreground),
+                    ("focus", self.combobox_foreground),
+                    ("readonly", self.combobox_foreground),
+                    ("!focus", self.combobox_foreground),
+                ],
                 background=[
                     ("active", self.combobox_background),
                     ("disabled", self.combobox_background),
                     ("focus", self.combobox_background),
                     ("readonly", self.combobox_background),
                     ("!focus", self.combobox_background),
+                ],
+                selectbackground=[
+                    ("active", "transparent"),
+                    ("disabled", "transparent"),
+                    ("focus", "transparent"),
+                    ("readonly", "transparent"),
+                    ("!focus", "transparent"),
+                ],
+                selectforeground=[
+                    ("active", self.combobox_foreground),
+                    ("disabled", self.combobox_foreground),
+                    ("focus", self.combobox_foreground),
+                    ("readonly", self.combobox_foreground),
+                    ("!focus", self.combobox_foreground),
                 ],
             )
