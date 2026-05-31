@@ -1944,26 +1944,6 @@ Type: str
 
 ---
 
-### user-color
-
-The color of the text for the name of the user
-
-Default: "auto"
-
-Type: str
-
----
-
-### ai-color
-
-The color of the text for the name of the AI
-
-Default: "auto"
-
-Type: str
-
----
-
 ### emoji-storage
 
 Emoji to show when saving a log
@@ -3461,3 +3441,53 @@ Auto close tabs when the tab limit is reached
 Default: False
 
 Action: store_true
+
+---
+
+### theme-effect-color
+
+Override the theme for the color used in text highlights
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### theme-user-color
+
+Override the theme for the color used for the user
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### theme-ai-color
+
+Override the theme for the color used for the ai
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### theme-background
+
+Override the theme for the color used for the output background
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### theme-foreground
+
+Override the theme for the color used for the output foreground
+
+Default: [Empty string]
+
+Type: str
