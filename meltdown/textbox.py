@@ -208,24 +208,30 @@ class TextBox(TextInput):
         s_end = f"{line}.{start + chars}"
         self.delete(s_start, s_end)
 
-    def insert_text(self, text: str, index: int = -1, add_space: bool = False) -> None:
-        insert_index = self.index(tk.INSERT)
-        end_index = self.index(tk.END)
-
+    def insert_text(
+        self,
+        text: str,
+        index: int = -1,
+        add_space: bool = False,
+    ) -> None:
         if index < 0:
-            index = int(insert_index.split(".")[1])
+            insert_index = self.index(tk.INSERT)
+        else:
+            insert_line = self.index(tk.INSERT).split(".")[0]
+            insert_index = f"{insert_line}.{index}"
 
-        at_end = end_index == index
+        end_index = self.index("end-1c")
+        at_end = self.compare(insert_index, "==", end_index)
 
         if at_end:
-            if add_space:
+            if add_space and text:
                 if text[-1] != " ":
                     text += " "
 
-        line = int(insert_index.split(".")[0])
-        s_index = f"{line}.{index}"
-        self.insert(s_index, text)
-        self.changes.on_change()
+        self.insert(insert_index, text)
+
+        if at_end:
+            self.focus_end()
 
     def on_left(self) -> str:
         if keyboard.ctrl or keyboard.shift:
