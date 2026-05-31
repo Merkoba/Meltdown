@@ -199,8 +199,6 @@ but never produce a dump."""
         self.smart_scroll = False
         self.smart_scroll_lines = 2
         self.auto_bottom = True
-        self.user_color = "auto"
-        self.ai_color = "auto"
         self.use_keywords = True
         self.snippets_font = "monospace"
         self.short_labels = False
@@ -372,6 +370,11 @@ but never produce a dump."""
         self.max_tool_iterations = 20
         self.model_in_input = False
         self.auto_close_tabs = False
+        self.theme_effect_color = ""
+        self.theme_user_color = ""
+        self.theme_ai_color = ""
+        self.theme_background = ""
+        self.theme_foreground = ""
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -574,8 +577,6 @@ but never produce a dump."""
             "scroll_pixels",
             "smart_scroll",
             "smart_scroll_lines",
-            "user_color",
-            "ai_color",
             "confirm_exit",
             "snippets_font",
             "short_labels",
@@ -740,6 +741,11 @@ but never produce a dump."""
             "max_tool_iterations",
             "model_in_input",
             "auto_close_tabs",
+            "theme_effect_color",
+            "theme_user_color",
+            "theme_ai_color",
+            "theme_background",
+            "theme_foreground",
         ]
 
         for n_item in normals:

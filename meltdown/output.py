@@ -638,10 +638,12 @@ class Output(tk.Text):
 
         self.scrollbar.configure(command=on_scrollbar_move)
         self.configure(yscrollcommand=on_scroll)
+        obg = args.theme_background or app.theme.output_background
+        ofg = args.theme_foreground or app.theme.output_foreground
 
         self.configure(
-            background=app.theme.output_background,
-            foreground=app.theme.output_foreground,
+            background=obg,
+            foreground=ofg,
         )
 
         self.configure(
@@ -1435,14 +1437,10 @@ class Output(tk.Text):
         self.tag_configure("indent_unordered", lmargin1=ind1, lmargin2=ind2)
 
         if args.colors:
-            if args.user_color == "auto":
-                self.tag_configure("name_user", foreground=app.theme.user_color)
-            else:
-                self.tag_configure("name_user", foreground=args.user_color)
-            if args.ai_color == "auto":
-                self.tag_configure("name_ai", foreground=app.theme.ai_color)
-            else:
-                self.tag_configure("name_ai", foreground=args.ai_color)
+            user_color = args.theme_user_color or app.theme.user_color
+            ai_color = args.theme_ai_color or app.theme.ai_color
+            self.tag_configure("name_user", foreground=user_color)
+            self.tag_configure("name_ai", foreground=ai_color)
 
     def add_effects(self, tag: str, size: int | None = None) -> None:
         effects = getattr(args, f"{tag}_effects").split("_")
@@ -1456,7 +1454,8 @@ class Output(tk.Text):
         )
 
         if "color" in effects:
-            self.tag_configure(tag, foreground=app.theme.effect_color)
+            effect_color = args.theme_effect_color or app.theme.effect_color
+            self.tag_configure(tag, foreground=effect_color)
 
         if "background" in effects:
             self.tag_configure(tag, background=app.theme.find_match_background)

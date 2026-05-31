@@ -1288,18 +1288,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "user_color",
-            type=str,
-            info="The color of the text for the name of the user",
-        )
-
-        self.add_argument(
-            "ai_color",
-            type=str,
-            info="The color of the text for the name of the AI",
-        )
-
-        self.add_argument(
             "emoji_storage",
             type=str,
             info="Emoji to show when saving a log",
@@ -2241,6 +2229,36 @@ A signals file can look like this:
             "auto_close_tabs",
             action="store_true",
             info="Auto close tabs when the tab limit is reached",
+        )
+
+        self.add_argument(
+            "theme_effect_color",
+            type=str,
+            info="Override the theme for the color used in text highlights",
+        )
+
+        self.add_argument(
+            "theme_user_color",
+            type=str,
+            info="Override the theme for the color used for the user",
+        )
+
+        self.add_argument(
+            "theme_ai_color",
+            type=str,
+            info="Override the theme for the color used for the ai",
+        )
+
+        self.add_argument(
+            "theme_background",
+            type=str,
+            info="Override the theme for the color used for the output background",
+        )
+
+        self.add_argument(
+            "theme_foreground",
+            type=str,
+            info="Override the theme for the color used for the output foreground",
         )
 
 
