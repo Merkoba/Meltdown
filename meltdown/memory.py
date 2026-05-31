@@ -31,11 +31,11 @@ class Memory:
         from .paths import paths
         from .files import files
 
-        mem = {}
-
-        for key, value in self.__dict__.items():
-            if key.startswith("last_"):
-                mem[key] = value
+        mem = {
+            key: value
+            for key, value in self.__dict__.items()
+            if key.startswith("last_")
+        }
 
         files.save(paths.memory, mem)
 

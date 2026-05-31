@@ -43,7 +43,6 @@ class SnippetButton(tk.Label):
         super().__init__(parent, text=text)
 
         font = app.theme.get_output_font(True)
-        underline = app.theme.get_output_font(True, True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
 

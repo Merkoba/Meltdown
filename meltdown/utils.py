@@ -601,7 +601,7 @@ class Utils:
         spath = str(path)
 
         if spath.startswith(home):
-            spath = "~" + spath[len(home):]
+            spath = "~" + spath[len(home) :]
 
         return spath
 
