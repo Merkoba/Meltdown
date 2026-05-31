@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import tkinter as tk
 from typing import Any
 
 # Modules
@@ -13,13 +14,36 @@ class Changes:
         self.widget = widget
         self.changes_delay = config.changes_delay
         self.changes_after = ""
-        self.changes: list[str] = [""]
+        self.changes: list[Any] = [("", None)]
         self.changes_index = 0
 
         widget.bind("<Control-KeyPress-z>", lambda e: self.undo())
         widget.bind("<Control-KeyPress-Z>", lambda e: self.undo())
         widget.bind("<Control-Shift-KeyPress-z>", lambda e: self.redo())
         widget.bind("<Control-Shift-KeyPress-Z>", lambda e: self.redo())
+
+    def apply_change(self, item: Any) -> None:
+        if isinstance(item, tuple):
+            text, index = item
+        else:
+            text = item
+            index = None
+
+        self.widget.set_text(text, on_change=False)
+
+        if index is not None:
+            if hasattr(self.widget, "mark_set"):
+                self.widget.mark_set(tk.INSERT, index)
+            elif hasattr(self.widget, "icursor"):
+                self.widget.icursor(index)
+
+        if hasattr(self.widget, "see"):
+            self.widget.see(tk.INSERT)
+        elif hasattr(self.widget, "xview"):
+            try:
+                self.widget.xview(tk.INSERT)
+            except Exception:
+                pass
 
     def undo(self) -> str:
         self.changes_index -= 1
@@ -28,8 +52,7 @@ class Changes:
             self.changes_index = 0
             return "break"
 
-        text = self.changes[self.changes_index]
-        self.widget.set_text(text, on_change=False)
+        self.apply_change(self.changes[self.changes_index])
         return "break"
 
     def redo(self) -> str:
@@ -39,8 +62,7 @@ class Changes:
             self.changes_index = len(self.changes) - 1
             return "break"
 
-        text = self.changes[self.changes_index]
-        self.widget.set_text(text, on_change=False)
+        self.apply_change(self.changes[self.changes_index])
         return "break"
 
     def on_change(self) -> None:
@@ -56,12 +78,19 @@ class Changes:
             return
 
         text = self.widget.change_value()
+        current_item = self.changes[self.changes_index]
+        current_text = current_item[0] if isinstance(current_item, tuple) else current_item
 
-        if self.changes[self.changes_index] == text:
+        if current_text == text:
             return
 
+        try:
+            index = self.widget.index(tk.INSERT)
+        except Exception:
+            index = None
+
         self.changes = self.changes[: self.changes_index + 1]
-        self.changes.append(text)
+        self.changes.append((text, index))
 
         if len(self.changes) > config.max_changes:
             self.changes = self.changes[-config.max_changes :]
