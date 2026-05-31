@@ -658,7 +658,7 @@ class InputControl:
                 "model": model,
             }
 
-            def stream():
+            def stream() -> None:
                 filesctrl.add_system(config.system)
 
                 for model in config.models:
