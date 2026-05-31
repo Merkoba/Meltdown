@@ -40,7 +40,7 @@ but never produce a dump."""
         self.alt_palette = False
         self.width = 0
         self.height = 0
-        self.max_tabs = 200
+        self.max_tabs = 100
         self.config = ""
         self.session = ""
         self.on_log = ""

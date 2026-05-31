@@ -1702,5 +1702,18 @@ class Display:
 
         return ans
 
+    def get_last_tab_convo(self) -> TabConvo | None:
+        from .session import session
 
+        conversation = session.get_last_conversation()
+
+        if not conversation:
+            return None
+
+        tab = self.get_tab_by_conversation_id(conversation.id)
+
+        if not tab:
+            return None
+
+        return TabConvo(tab, conversation)
 display = Display()

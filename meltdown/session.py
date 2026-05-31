@@ -507,5 +507,14 @@ class Session:
         paths.sessions.mkdir(parents=True, exist_ok=True)
         app.open_generic(str(paths.sessions))
 
+    def get_last_conversation(self) -> Conversation | None:
+        if not self.conversations:
+            return None
 
+        valid = [c for c in self.conversations.values() if not c.is_empty()]
+
+        if not valid:
+            return None
+
+        return max(valid, key=lambda c: c.last_modified)
 session = Session()

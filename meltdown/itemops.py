@@ -35,6 +35,12 @@ class ItemOps:
             return
 
         if not tabconvo.convo.items:
+            tabconvo = display.get_last_tab_convo()
+
+        if not tabconvo:
+            return
+
+        if not tabconvo.convo.items:
             return
 
         index = utils.get_index(number, tabconvo.convo.items)
@@ -53,7 +59,6 @@ class ItemOps:
         user_text = item.user
         ai_text = item.ai
         files = item.files
-
         both_text = f"User: {user_text}\n\nAI: {ai_text}"
         no_history = history_mode == "no_history"
         history_cutoff = index if history_mode == "normal" else -1
@@ -67,7 +72,7 @@ class ItemOps:
                     "history_cutoff": history_cutoff,
                 }
 
-                models.stream(prompt, tabconvo.tab.tab_id)
+                models.stream(prompt)
         elif mode == "copy":
             text = ""
             thoughts = utils.get_thoughts(ai_text)

@@ -2629,7 +2629,6 @@ class Models:
         try:
             paths.images.mkdir(parents=True, exist_ok=True)
             img_path = paths.images / f"gen_{int(time.time() * 1000)}.png"
-            utils.msg(f"Image: {img_path}")
             img_path.write_bytes(base64.b64decode(b64_json))
             return str(img_path)
         except Exception:

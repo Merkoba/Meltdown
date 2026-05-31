@@ -1233,7 +1233,6 @@ class CommandSpec:
             "Repeat the specified prompt (considering history up to that point)",
             lambda a=None: itemops.repeat(number=a),
             type=str,
-            arg_req=True,
         )
 
         self.add_cmd(
