@@ -28,7 +28,7 @@ class FileChangeHandler(FileSystemEventHandler):
 
                 if text:
                     files.write(self.path, "")
-                    inputcontrol.submit(text=text)
+                    app.root.after(0, lambda: inputcontrol.submit(text=text))
             except Exception as e:
                 utils.msg(f"Listener error: {e!s}")
 
@@ -57,10 +57,7 @@ class Listener:
         handler = FileChangeHandler(path)
         observer = Observer()
         observer.schedule(handler, str(path.parent), recursive=False)
-
-        thread = threading.Thread(target=observer.start)
-        thread.daemon = True
-        thread.start()
+        observer.start()
 
         try:
             while True:

@@ -33,14 +33,9 @@ class SlashCompleter(Completer):
         if not text:
             return
 
-        if text.startswith(args.command_prefix):
-            for word in words:
-                if word.startswith(text):
-                    yield Completion(word, start_position=-len(text))
-        else:
-            for word in words:
-                if word.startswith(text):
-                    yield Completion(word, start_position=-len(text))
+        for word in words:
+            if word.startswith(text):
+                yield Completion(word, start_position=-len(text))
 
 
 class Console:

@@ -76,13 +76,6 @@ class Delete:
             output.update_idletasks()
             output.yview_moveto(yview[0])
 
-        if not args.confirm_delete:
-            force = True
-
-        if force:
-            action()
-            return
-
         if mode == "normal":
             n = 1
         elif mode == "above":
@@ -92,6 +85,16 @@ class Delete:
         elif mode == "others":
             n = len(tabconvo.convo.items) - 1
         else:
+            return
+
+        if n <= 0:
+            return
+
+        if not args.confirm_delete:
+            force = True
+
+        if force:
+            action()
             return
 
         Dialog.show_confirm(f"Delete items ({n}) ?", lambda: action())

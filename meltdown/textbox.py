@@ -208,11 +208,19 @@ class TextBox(TextInput):
         s_end = f"{line}.{start + chars}"
         self.delete(s_start, s_end)
 
-    def insert_text(self, text: str, index: int = -1) -> None:
+    def insert_text(self, text: str, index: int = -1, add_space: bool = False) -> None:
         insert_index = self.index(tk.INSERT)
+        end_index = self.index(tk.END)
 
         if index < 0:
             index = int(insert_index.split(".")[1])
+
+        at_end = end_index == index
+
+        if at_end:
+            if add_space:
+                if text[-1] != " ":
+                    text += " "
 
         line = int(insert_index.split(".")[0])
         s_index = f"{line}.{index}"

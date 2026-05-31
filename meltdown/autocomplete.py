@@ -59,7 +59,7 @@ class AutoComplete:
             if not self.widget:
                 return
 
-            if not isinstance(self.widget, (EntryBox, InputBox)):
+            if not isinstance(self.widget, (EntryBox, InputBox, TextBox)):
                 return
 
             if self.index >= len(self.matches):
