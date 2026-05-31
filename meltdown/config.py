@@ -54,6 +54,7 @@ class Config:
         self.default_system = (
             "Your name is ((name_ai)).\n"
             "You are talking to ((name_user)).\n"
+            "The current date is ((date)).\n"
             "No need to introduce yourself.\n"
             "No need to greet me, just answer.\n"
             "But elaborate as much as you need."
@@ -258,11 +259,11 @@ class Config:
             utils.saved_path(path)
 
     def load_state(self, name: str | None = None) -> None:
+        from .app import app
         from .args import args
         from .paths import paths
         from .display import display
         from .files import files
-        from .app import app
 
         if name == "last":
             self.load_last()
@@ -295,6 +296,8 @@ class Config:
 
         if not args.quiet:
             utils.loaded_path(path)
+
+        app.set_title()
 
     def after_load(self) -> None:
         from .widgets import widgets

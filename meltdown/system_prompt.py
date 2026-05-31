@@ -8,9 +8,11 @@ from .args import args
 from .config import config
 from .utils import utils
 from .menus import Menu
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .files import files
 from .textbox import TextBox
+from .fragments import fragments
+from .display import display
 
 
 class SystemPrompt:
@@ -19,6 +21,9 @@ class SystemPrompt:
             config.set("system", text)
             return
 
+        cmds = Commands()
+        cmds.add("Show", lambda a: self.show_system())
+
         Dialog.show_textbox(
             "system",
             "System Prompt",
@@ -26,6 +31,7 @@ class SystemPrompt:
             value=config.system,
             start_maximized=maxed,
             on_right_click=self.on_right_click,
+            commands=cmds,
         )
 
     def action(self, ans: dict[str, Any]) -> None:
@@ -68,6 +74,16 @@ class SystemPrompt:
             config.reset_one("system")
 
         textbox.focus_end()
+
+    def show_system(self) -> None:
+        text = config.system
+        text = utils.replace_keywords(text)
+        Dialog.show_msgbox("System Prompt", text)
+
+    def get_system(self, text: str) -> str:
+        frags = fragments.get_fragments(text)
+        items = [config.system, *frags]
+        return "\n\n".join(utils.replace_keywords(x) for x in items)
 
 
 system_prompt = SystemPrompt()

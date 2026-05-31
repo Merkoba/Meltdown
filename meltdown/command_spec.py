@@ -1693,5 +1693,11 @@ class CommandSpec:
             lambda a=None: tools.toggle("document"),
         )
 
+        self.add_cmd(
+            "showsystem",
+            "Show the formatted system prompt",
+            lambda a=None: system_prompt.show_system(),
+        )
+
 
 command_spec = CommandSpec()

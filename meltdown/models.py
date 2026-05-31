@@ -28,8 +28,8 @@ from .search import search
 from .files import files as filesctrl
 from .session import Item
 from .variables import variables
-from .fragments import fragments
 from .filecontrol import filecontrol
+from .system_prompt import system_prompt
 
 PromptArg = dict[str, Any]
 ToolCallsBuffer = dict[str, dict[str, Any]]
@@ -114,7 +114,7 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "web_search",
-                    "description": "Search the internet for up-to-date or verifiable information. Use this when the user asks about recent events, news, current statistics, geography, or anything requiring fact-checking. Run only a small number of focused, high-value searches — avoid broad or repetitive query chains.",
+                    "description": "Search the internet for up-to-date or verifiable information if you need to. Use this when the user asks about recent events, news, current statistics, geography, or anything requiring fact-checking. Run only a small number of focused, high-value searches — avoid broad or repetitive query chains.",
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -605,7 +605,7 @@ class Models:
         messages: list[dict[str, Any]] = []
 
         if config.system:
-            system = self.get_system(prompt_text)
+            system = system_prompt.get_system(prompt_text)
             messages.append({"role": "system", "content": system})
 
         if config.memory_tool == "yes":
@@ -1272,7 +1272,7 @@ class Models:
                         user_content = getattr(last_item, "user", "")
 
                         if config.system:
-                            system = self.get_system(user_content)
+                            system = system_prompt.get_system(user_content)
                             messages.append({"role": "system", "content": system})
 
                         if user_content:
@@ -2221,7 +2221,7 @@ class Models:
             user_content = getattr(last_item, "user", "")
 
             if config.system:
-                system = self.get_system(user_content)
+                system = system_prompt.get_system(user_content)
                 messages.append({"role": "system", "content": system})
 
             if config.memory_tool == "yes":
@@ -2565,11 +2565,6 @@ class Models:
             return f"{before}\n\n{after}"
 
         return before
-
-    def get_system(self, text: str) -> str:
-        frags = fragments.get_fragments(text)
-        items = [config.system, *frags]
-        return "\n\n".join(utils.replace_keywords(x) for x in items)
 
     def tool_generate_image(self, prompt: str) -> str:
         import litellm
