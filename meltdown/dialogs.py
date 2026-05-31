@@ -690,7 +690,7 @@ class Dialog:
         if not len(self.buttons):
             return
 
-        if self.current_button is None:
+        if (self.current_button is None) or (self.current_button < 0):
             new_index = len(self.buttons) - 1
         elif self.current_button > 0:
             new_index = self.current_button - 1
@@ -705,7 +705,7 @@ class Dialog:
         if not len(self.buttons):
             return
 
-        if self.current_button is None:
+        if self.current_button is None or self.current_button < 0:
             new_index = 0
         elif self.current_button < len(self.buttons) - 1:
             new_index = self.current_button + 1
@@ -740,6 +740,11 @@ class Dialog:
     def enter(self) -> None:
         if (self.current_button is not None) and (self.current_button >= 0):
             button = self.buttons[self.current_button]
+
+            if button and button.command:
+                button.command()
+        elif self.buttons:
+            button = self.buttons[-1]
 
             if button and button.command:
                 button.command()
