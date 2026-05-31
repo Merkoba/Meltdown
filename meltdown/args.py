@@ -375,6 +375,7 @@ but never produce a dump."""
         self.theme_ai_color = ""
         self.theme_background = ""
         self.theme_foreground = ""
+        self.confirm_files_prompt = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -746,6 +747,7 @@ but never produce a dump."""
             "theme_ai_color",
             "theme_background",
             "theme_foreground",
+            "confirm_files_prompt",
         ]
 
         for n_item in normals:

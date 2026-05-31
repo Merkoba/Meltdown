@@ -2261,5 +2261,11 @@ A signals file can look like this:
             info="Override the theme for the color used for the output foreground",
         )
 
+        self.add_argument(
+            "confirm_files_prompt",
+            action="store_true",
+            info="Need to confirm when submitting a prompt with files",
+        )
+
 
 argspec = ArgSpec()

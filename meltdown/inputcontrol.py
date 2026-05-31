@@ -663,7 +663,14 @@ class InputControl:
             for model in config.models:
                 filesctrl.add_model(model)
 
-            models.stream(prompt, tab.tab_id)
+            def action() -> None:
+                models.stream(prompt, tab.tab_id)
+
+            if files and args.confirm_files_prompt:
+                num = len(files)
+                Dialog.show_confirm(f"Upload files ({num}) ?", lambda: action())
+            else:
+                action()
 
     def update_font(self) -> None:
         if hasattr(self, "input"):
