@@ -77,7 +77,7 @@ class MeltTheme(Theme):
         self.textbox_border_focus_color = "#f2db48"
         self.effect_color = "#f2db48"
         self.spellcheck_error = "#d1682e"
-        self.user_color = "#f2db48"
+        self.user_color = "#ffe066"
         self.ai_color = "#d1682e"
         self.syntax_style = "monokai"
         self.scrollbar_1 = "#1a1a14"

@@ -76,7 +76,7 @@ class GreenTheme(Theme):
         self.textbox_border_focus_color = "#00b300"
         self.effect_color = "#32cd32"
         self.spellcheck_error = "#ffaa00"
-        self.user_color = "#e5ffe5"
+        self.user_color = "#ccffcc"
         self.ai_color = "#99ff99"
         self.syntax_style = "monokai"
         self.scrollbar_1 = "#0a170a"

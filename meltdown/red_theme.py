@@ -76,7 +76,7 @@ class RedTheme(Theme):
         self.textbox_border_focus_color = "#cc0000"
         self.effect_color = "#ff4d4d"
         self.spellcheck_error = "#ffaa00"
-        self.user_color = "#ffe5e5"
+        self.user_color = "#ffcccc"
         self.ai_color = "#ff9999"
         self.syntax_style = "monokai"
         self.scrollbar_1 = "#1e0b0b"
