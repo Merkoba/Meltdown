@@ -762,7 +762,7 @@ class Models:
     ) -> None:
         import litellm
         from litellm import completion
-        from litellm.exceptions import AuthenticationError, BadRequestError
+        from litellm.exceptions import AuthenticationError
 
         litellm.drop_params = True
 
@@ -808,11 +808,11 @@ class Models:
                 api_base = gen_config.get("api_base", "")
                 app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
             else:
-                app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))
+                app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))  # type: ignore
 
                 app.root.after(
                     0,
-                    lambda t=tab_id: display.print(
+                    lambda t=tab_id: display.print(  # type: ignore
                         "Error: Invalid API Key or Authentication failed.", tab_id=t
                     ),
                 )
