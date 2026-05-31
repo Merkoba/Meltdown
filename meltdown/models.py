@@ -817,22 +817,24 @@ class Models:
 
             self.stream_loading_tabs.discard(tab_id)
             return
-        except BadRequestError as e:
+        except BaseException as e:
             utils.error(e)
-            err_str = str(e).lower()
-            display.print("Stream Error: Bad Request", tab_id=tab_id)
 
-            if "tool" in err_str or "function" in err_str or "plugin" in err_str:
+            if isinstance(e, BadRequestError):
+                display.print("Stream Error: Bad Request", tab_id=tab_id)
+            elif type(e).__name__ == "NotFoundError":
+                display.print("Stream Error: Not Found", tab_id=tab_id)
+
+            if "tools" in gen_config:
                 app.root.after(
                     0,
                     lambda: display.print(
-                        "(Warning: The model rejected the tool schema. Retrying without tools...)",
+                        "(Warning: Request failed. Retrying without tools...)",
                         tab_id=tab_id,
                     ),
                 )
 
-                if "tools" in gen_config:
-                    del gen_config["tools"]
+                del gen_config["tools"]
                 if "tool_choice" in gen_config:
                     del gen_config["tool_choice"]
 
@@ -840,6 +842,11 @@ class Models:
                     output = completion(**gen_config, timeout=args.stream_timeout)
                 except BaseException as e2:
                     utils.error(e2)
+
+                    if isinstance(e2, BadRequestError):
+                        display.print("Stream Error: Bad Request", tab_id=tab_id)
+                    elif type(e2).__name__ == "NotFoundError":
+                        display.print("Stream Error: Not Found", tab_id=tab_id)
 
                     app.root.after(
                         0,
@@ -851,23 +858,19 @@ class Models:
                     self.stream_loading_tabs.discard(tab_id)
                     return
             else:
+                if not isinstance(e, BadRequestError) and type(e).__name__ != "NotFoundError":
+                    app.root.after(
+                        0,
+                        lambda: display.print(
+                            "Error: model failed to stream."
+                            " You might not have access to this particular model,"
+                            " not enough credits, invalid API key,"
+                            " or there is no internet connection."
+                        ),
+                    )
+
                 self.stream_loading_tabs.discard(tab_id)
                 return
-        except BaseException as e:
-            utils.error(e)
-
-            app.root.after(
-                0,
-                lambda: display.print(
-                    "Error: model failed to stream."
-                    " You might not have access to this particular model,"
-                    " not enough credits, invalid API key,"
-                    " or there is no internet connection."
-                ),
-            )
-
-            self.stream_loading_tabs.discard(tab_id)
-            return
 
         self.stream_loading_tabs.discard(tab_id)
 
