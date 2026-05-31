@@ -54,10 +54,10 @@ class SnippetButton(tk.Label):
         self.configure(background=bg_color)
 
         def on_enter(event: Any) -> None:
-            self.configure(font=underline)
+            self.configure(font=app.theme.get_output_font(True, True))
 
         def on_leave(event: Any) -> None:
-            self.configure(font=font)
+            self.configure(font=app.theme.get_output_font(True))
 
         self.bind("<Enter>", on_enter)
         self.bind("<Leave>", on_leave)
@@ -111,7 +111,7 @@ class Snippet(tk.Frame):
             try:
                 if not self.syntax_highlighter():
                     insert()
-            except BaseException as e:
+            except Exception as e:
                 utils.error(e)
                 insert()
         else:
@@ -166,7 +166,7 @@ class Snippet(tk.Frame):
             char_width = self.text.tk.call(
                 "font", "measure", self.text.cget("font"), "0"
             )
-        except BaseException:
+        except tk.TclError:
             return
 
         width_pixels = self.parent.winfo_width() - self.parent.scrollbar.winfo_width()
@@ -233,9 +233,13 @@ class Snippet(tk.Frame):
         bind_scroll_events(self)
 
         self.header_copy.bind("<Button-1>", lambda e: self.copy_all())
-        self.header_explain.bind("<Button-1>", lambda e: self.explain())
-        self.header_run_shell.bind("<Button-1>", lambda e: self.run_shell())
-        self.header_run_python.bind("<Button-1>", lambda e: self.run_python())
+        if hasattr(self, "header_explain"):
+            self.header_explain.bind("<Button-1>", lambda e: self.explain())
+        if hasattr(self, "header_run_shell"):
+            self.header_run_shell.bind("<Button-1>", lambda e: self.run_shell())
+        if hasattr(self, "header_run_python"):
+            self.header_run_python.bind("<Button-1>", lambda e: self.run_python())
+
         self.header_use.bind("<Button-1>", lambda e: self.use_variable())
         self.header_view.bind("<Button-1>", lambda e: self.view_text())
         self.header_select.bind("<Button-1>", lambda e: self.select_all())
@@ -247,9 +251,10 @@ class Snippet(tk.Frame):
         font_header = app.theme.get_output_font(True)
         snippet_font = app.theme.get_snippet_font()
         self.text.configure(font=snippet_font)
-        self.header_text.configure(font=font_header)
-        self.header_copy.configure(font=font_header)
-        self.header_select.configure(font=font_header)
+
+        for child in self.header.winfo_children():
+            if isinstance(child, tk.Label):
+                child.configure(font=font_header)
         self.update_size()
 
     def scroll_left(self) -> str:

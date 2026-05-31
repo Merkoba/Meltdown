@@ -11,9 +11,6 @@ from .display import display
 
 
 class Task:
-    prefix = utils.escape_regex(args.command_prefix)
-    pattern = rf"^((?P<time>\d+(?:\.\d+)?)(?P<unit>s|m|h|d)?\s+(?P<commands>.*?)(?:\s*(?P<now>{prefix}now))?$)"
-
     def __init__(self, seconds: int, cmds: str, now: bool) -> None:
         self.seconds = seconds
         self.cmds = cmds
@@ -88,18 +85,21 @@ class Tasks:
         if not args.start_tasks:
             Tasks.disable(False)
 
+        prefix = utils.escape_regex(args.command_prefix)
+        pattern = rf"^((?P<time>\d+(?:\.\d+)?)(?P<unit>s|m|h|d)?\s+(?P<commands>.*?)(?:\s*(?P<now>{prefix}now))?$)"
+
         for task in args.tasks:
             if not task:
                 continue
 
-            match = re.match(Task.pattern, task)
+            match = re.match(pattern, task)
 
             if not match:
                 continue
 
             try:
                 time = float(match.group("time"))
-            except Exception as e:
+            except ValueError as e:
                 utils.error(e)
                 continue
 

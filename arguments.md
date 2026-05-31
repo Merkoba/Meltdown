@@ -3511,3 +3511,23 @@ Need to confirm when submitting a prompt longer than this
 Default: 2000
 
 Type: int
+
+---
+
+### stream-timeout
+
+How long to wait for streams to respond before closing them
+
+Default: 300
+
+Type: int
+
+---
+
+### tools-timeout
+
+How long to wait for tools to respond before closing them
+
+Default: 120
+
+Type: int

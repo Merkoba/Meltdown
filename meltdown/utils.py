@@ -347,7 +347,7 @@ class Utils:
         else:
             try:
                 index = int(arg) - 1
-            except BaseException:
+            except ValueError:
                 index = -1
 
         return index
@@ -601,7 +601,7 @@ class Utils:
         spath = str(path)
 
         if spath.startswith(home):
-            spath = spath.replace(home, "~")
+            spath = "~" + spath[len(home):]
 
         return spath
 
@@ -653,7 +653,7 @@ class Utils:
 
     def get_list(self, text: str) -> list[str]:
         value = text.split(",")
-        return [item.strip() for item in value]
+        return [item.strip() for item in value if item.strip()]
 
     def empty_string(self, text: str) -> str:
         if re.fullmatch(r"[\"']\s*[\"']", text):
@@ -676,15 +676,8 @@ class Utils:
             return cmd, ""
 
         split = cmd.split(separator, 1)
-        split = list(map(str.strip, split))
-        split = list(filter(None, split))
-
-        if len(split) < 2:
-            return cmd, ""
-
-        key = split[0]
-        value = split[1]
-
+        key = split[0].strip()
+        value = split[1].strip()
         return key, value
 
     def time_in(self, text: str, time_start: float, time_end: float) -> str:

@@ -17,12 +17,15 @@ class Memory:
 
         try:
             mem = files.load(paths.memory)
-        except BaseException:
+        except Exception:
             return
 
-        for key in mem:
+        if not isinstance(mem, dict):
+            return
+
+        for key, value in mem.items():
             if hasattr(self, key):
-                setattr(self, key, mem[key])
+                setattr(self, key, value)
 
     def save(self) -> None:
         from .paths import paths
@@ -30,14 +33,14 @@ class Memory:
 
         mem = {}
 
-        for key in self.__dict__:
+        for key, value in self.__dict__.items():
             if key.startswith("last_"):
-                mem[key] = getattr(self, key)
+                mem[key] = value
 
         files.save(paths.memory, mem)
 
     def set_value(self, key: str, value: Any) -> None:
-        if getattr(self, key) == value:
+        if getattr(self, key, None) == value:
             return
 
         setattr(self, key, value)

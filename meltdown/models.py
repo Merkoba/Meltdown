@@ -55,8 +55,6 @@ class Models:
         self.stream_date = 0.0
         self.last_response = ""
         self.icon_text = ""
-        self.stream_timeout = 180
-        self.tools_timeout = 60
         self.read_file_timeout = 10
         self.stop_stream_timeout = 5
 
@@ -801,7 +799,7 @@ class Models:
         output: ModelResponse | CustomStreamWrapper | Any | None = None
 
         try:
-            output = completion(**gen_config, timeout=self.stream_timeout)
+            output = completion(**gen_config, timeout=args.stream_timeout)
         except AuthenticationError as e:
             utils.error(e)
 
@@ -839,7 +837,7 @@ class Models:
                     del gen_config["tool_choice"]
 
                 try:
-                    output = completion(**gen_config, timeout=self.stream_timeout)
+                    output = completion(**gen_config, timeout=args.stream_timeout)
                 except BaseException as e2:
                     utils.error(e2)
 
@@ -1358,7 +1356,7 @@ class Models:
 
                             try:
                                 follow_up = completion(
-                                    **gen_config, timeout=self.tools_timeout
+                                    **gen_config, timeout=args.tools_timeout
                                 )
                             except Exception as e:
                                 utils.error(e)
@@ -2317,7 +2315,7 @@ class Models:
 
             while iteration < args.max_tool_iterations:
                 try:
-                    response = completion(**gen_config, timeout=self.tools_timeout)
+                    response = completion(**gen_config, timeout=args.tools_timeout)
                     choices = getattr(response, "choices", None)
 
                     if not choices or not choices[0]:

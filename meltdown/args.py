@@ -377,6 +377,8 @@ but never produce a dump."""
         self.theme_foreground = ""
         self.confirm_files_prompt = False
         self.max_prompt_length = 2000
+        self.stream_timeout = 300
+        self.tools_timeout = 120
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -750,6 +752,8 @@ but never produce a dump."""
             "theme_foreground",
             "confirm_files_prompt",
             "max_prompt_length",
+            "stream_timeout",
+            "tools_timeout",
         ]
 
         for n_item in normals:

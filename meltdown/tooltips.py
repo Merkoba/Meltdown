@@ -49,6 +49,7 @@ class ToolTip:
         if bind:
             self.widget.bind("<Enter>", lambda e: self.schedule(), add="+")
             self.widget.bind("<Leave>", lambda e: self.on_leave(), add="+")
+            self.widget.bind("<Destroy>", self.on_destroy, add="+")
 
             def bind_scroll_events(widget: tk.Misc) -> None:
                 widget.bind("<Motion>", lambda e: self.update_event(e), add="+")
@@ -159,3 +160,10 @@ class ToolTip:
     def on_click(self) -> None:
         self.clicked = True
         self.hide()
+
+    def on_destroy(self, event: Any) -> None:
+        if event.widget == self.widget:
+            self.hide()
+
+            if self in ToolTip.tooltips:
+                ToolTip.tooltips.remove(self)

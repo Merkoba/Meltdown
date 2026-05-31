@@ -2273,5 +2273,17 @@ A signals file can look like this:
             info="Need to confirm when submitting a prompt longer than this",
         )
 
+        self.add_argument(
+            "stream_timeout",
+            type=int,
+            info="How long to wait for streams to respond before closing them",
+        )
+
+        self.add_argument(
+            "tools_timeout",
+            type=int,
+            info="How long to wait for tools to respond before closing them",
+        )
+
 
 argspec = ArgSpec()
