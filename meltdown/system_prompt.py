@@ -76,14 +76,17 @@ class SystemPrompt:
         textbox.focus_end()
 
     def show_system(self) -> None:
-        text = config.system
+        text = self.frag_system()
         text = utils.replace_keywords(text)
         Dialog.show_msgbox("System Prompt", text)
 
     def get_system(self, text: str) -> str:
         frags = fragments.get_fragments(text)
-        items = [config.system, *frags]
+        items = [self.frag_system(), *frags]
         return "\n\n".join(utils.replace_keywords(x) for x in items)
+
+    def frag_system(self) -> str:
+        return fragments.replace(config.system)
 
 
 system_prompt = SystemPrompt()
