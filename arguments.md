@@ -3491,3 +3491,23 @@ Override the theme for the color used for the output foreground
 Default: [Empty string]
 
 Type: str
+
+---
+
+### confirm-files-prompt
+
+Need to confirm when submitting a prompt with files
+
+Default: False
+
+Action: store_true
+
+---
+
+### max-prompt-length
+
+Need to confirm when submitting a prompt longer than this
+
+Default: 2000
+
+Type: int
