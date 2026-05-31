@@ -668,7 +668,7 @@ class InputControl:
 
             def action(check_length: bool = True) -> None:
                 if check_length and (len(text) > args.max_prompt_length):
-                    Dialog.show_confirm(f"Submit long prompt ?", lambda: action(False))
+                    Dialog.show_confirm("Submit long prompt ?", lambda: action(False))
                     return
 
                 stream()

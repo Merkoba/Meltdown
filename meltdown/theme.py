@@ -368,13 +368,8 @@ class Theme:
         app.root.option_add("*Listbox.selectForeground", self.highlight_foreground)
 
         # Combobox dropdown Listbox specifically
-        app.root.option_add(
-            "*TCombobox*Listbox.background", self.combobox_background
-        )
-
-        app.root.option_add(
-            "*TCombobox*Listbox.foreground", self.combobox_foreground
-        )
+        app.root.option_add("*TCombobox*Listbox.background", self.combobox_background)
+        app.root.option_add("*TCombobox*Listbox.foreground", self.combobox_foreground)
 
         app.root.option_add(
             "*TCombobox*Listbox.selectBackground", self.highlight_background
