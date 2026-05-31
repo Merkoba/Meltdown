@@ -25,6 +25,7 @@ class Search:
         try:
             # DuckDuckGo instant answer API
             ddg_url = "https://api.duckduckgo.com/"
+
             params = {
                 "q": query,
                 "format": "json",
@@ -36,7 +37,6 @@ class Search:
             response = requests.get(ddg_url, params=params, timeout=10)
             response.raise_for_status()
             data = response.json()
-
             result_parts = []
 
             # Check for instant answer
@@ -81,6 +81,7 @@ class Search:
             # Check for results (sometimes contains additional info)
             if data.get("Results") and len(data["Results"]) > 0:
                 result_parts.append("\nSearch Results:")
+
                 for i, result in enumerate(data["Results"][:3], 1):
                     if isinstance(result, dict):
                         if result.get("Text"):
@@ -98,6 +99,7 @@ class Search:
     def ddg_search(self, query: str) -> str:
         try:
             search_url = "https://html.duckduckgo.com/html/"
+
             params = {
                 "q": query,
                 "kl": "us-en",  # US English
@@ -110,8 +112,8 @@ class Search:
             response = requests.get(
                 search_url, params=params, headers=headers, timeout=10
             )
-            response.raise_for_status()
 
+            response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
             results = []
 
@@ -120,6 +122,7 @@ class Search:
 
             for div in result_divs[:5]:  # Get first 5 results
                 text = div.get_text(strip=True)
+
                 if len(text) > 30 and len(text) < 400:
                     results.append(text)
 
@@ -140,6 +143,7 @@ class Search:
 
                     if meaningful_sentences:
                         clean_text = ". ".join(meaningful_sentences[:2]) + "."
+
                         if clean_text not in results:
                             results.append(clean_text)
 
@@ -148,6 +152,7 @@ class Search:
 
                 for i, result in enumerate(results, 1):
                     formatted_results += f"{i}. {result}\n\n"
+
                 return formatted_results.strip()
 
             return ""
@@ -185,8 +190,8 @@ class Search:
             response = requests.get(
                 search_url, params=params, headers=headers, timeout=10
             )
-            response.raise_for_status()
 
+            response.raise_for_status()
             soup = BeautifulSoup(response.text, "html.parser")
             extracted_info = []
 
@@ -206,6 +211,7 @@ class Search:
 
                 for element in elements:
                     text = element.get_text(strip=True)
+
                     if 20 < len(text) < 300 and text not in extracted_info:
                         extracted_info.append(text)
 
@@ -218,8 +224,10 @@ class Search:
             # If we found structured information, return it
             if extracted_info:
                 result = f"Search results for '{query}':\n\n"
+
                 for i, info in enumerate(extracted_info[:5], 1):
                     result += f"{i}. {info}\n\n"
+
                 return result.strip()
 
             # Try to find regular search result snippets
@@ -235,8 +243,10 @@ class Search:
 
                 for selector in snippet_selectors:
                     snippet_elem = container.select_one(selector)
+
                     if snippet_elem:
                         snippet_text = snippet_elem.get_text(strip=True)
+
                         if len(snippet_text) > 30:
                             break
 
@@ -245,8 +255,10 @@ class Search:
 
             if search_results:
                 result = f'Web search results for "{query}":\n\n'
+
                 for i, snippet in enumerate(search_results, 1):
                     result += f"{i}. {snippet}\n\n"
+
                 return result.strip()
 
             # Final fallback - extract any meaningful text content
@@ -258,7 +270,6 @@ class Search:
             all_text = soup.get_text(separator=" ", strip=True)
             sentences = all_text.split(".")
             relevant_sentences = []
-
             query_words = [word.lower() for word in query.split() if len(word) > 2]
 
             for sntnce in sentences:
@@ -300,9 +311,9 @@ class Search:
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
                 "Accept-Language": "en-US,en;q=0.9",
             }
+
             response = requests.get(url, headers=headers, timeout=15)
             response.raise_for_status()
-
             soup = BeautifulSoup(response.text, "html.parser")
 
             for elem in soup(
@@ -311,12 +322,11 @@ class Search:
                 elem.decompose()
 
             text = soup.get_text(separator=" ", strip=True)
-
             lines = (line.strip() for line in text.splitlines())
             chunks = (phrase.strip() for line in lines for phrase in line.split("  "))
             text = "\n".join(chunk for chunk in chunks if chunk)
-
             max_chars = 15000
+
             if len(text) > max_chars:
                 text = text[:max_chars] + "\n\n... (content truncated)"
 
@@ -357,6 +367,7 @@ class Search:
 
             # Try search API if direct lookup fails
             search_api_url = "https://en.wikipedia.org/w/api.php"
+
             params = {
                 "action": "query",
                 "format": "json",
@@ -380,12 +391,14 @@ class Search:
 
                     # Get the full page summary
                     summary_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{page_title.replace(' ', '_')}"
+
                     summary_response = requests.get(
                         summary_url, headers=headers, timeout=10
                     )
 
                     if summary_response.status_code == 200:
                         summary_data = summary_response.json()
+
                         if summary_data.get("extract"):
                             result = f"Wikipedia information for '{query}':\n\n"
                             result += f"Article: {page_title}\n\n"

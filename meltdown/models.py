@@ -114,13 +114,13 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "web_search",
-                    "description": "Search the internet for current information, recent events, news, facts, or any information that might not be in the training data. This tool searches multiple sources including DuckDuckGo, Wikipedia, and Google to find accurate, up-to-date information. Use this when the user asks about: recent events, current information, specific facts that need verification, geographical information (like capitals of countries), current statistics, news, or anything happening after the model's training cutoff date. The tool returns structured search results with titles, URLs, and content snippets that provide comprehensive and factual information.",
+                    "description": "Search the internet for up-to-date or verifiable information. Use this when the user asks about recent events, news, current statistics, geography, or anything requiring fact-checking. Run only a small number of focused, high-value searches — avoid broad or repetitive query chains.",
                     "parameters": {
                         "type": "object",
                         "properties": {
                             "query": {
                                 "type": "string",
-                                "description": "The search query to use. Should be specific and keyword-focused for best results. For factual questions like 'capital of Zimbabwe', use clear, direct queries. Include relevant keywords that would help find the information the user is looking for.",
+                                "description": "The search query to use. Be specific and keyword-focused. Prefer short, direct terms over full sentences, and target the most relevant keywords for the information needed.",
                             }
                         },
                         "required": ["query"],
