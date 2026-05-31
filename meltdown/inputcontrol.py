@@ -183,6 +183,12 @@ class InputBox(TextInput):
 
         return super().get(*args, **kwargs)
 
+    def get_text(self) -> str:
+        if self.placeholder_active:
+            return ""
+
+        return super().get_text()
+
     def set_text(self, text: str, *args: Any, **kwargs: Any) -> None:
         check_placeholder = kwargs.get("check_placeholder", True)
         on_change = kwargs.get("on_change", True)
