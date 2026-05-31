@@ -658,13 +658,20 @@ class InputControl:
                 "model": model,
             }
 
-            filesctrl.add_system(config.system)
+            def stream():
+                filesctrl.add_system(config.system)
 
-            for model in config.models:
-                filesctrl.add_model(model)
+                for model in config.models:
+                    filesctrl.add_model(model)
 
-            def action() -> None:
                 models.stream(prompt, tab.tab_id)
+
+            def action(check_length: bool = True) -> None:
+                if check_length and (len(text) > args.max_prompt_length):
+                    Dialog.show_confirm(f"Submit long prompt ?", lambda: action(False))
+                    return
+
+                stream()
 
             if files and args.confirm_files_prompt:
                 num = len(files)

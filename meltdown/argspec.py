@@ -2267,5 +2267,11 @@ A signals file can look like this:
             info="Need to confirm when submitting a prompt with files",
         )
 
+        self.add_argument(
+            "max_prompt_length",
+            type=int,
+            info="Need to confirm when submitting a prompt longer than this",
+        )
+
 
 argspec = ArgSpec()
