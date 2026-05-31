@@ -26,6 +26,7 @@ class AutoComplete:
         self.pos = 0
         self.missing = ""
         self.widget: InputWidget
+        self.last_caret_pos: str = ""
 
     def check(self, widget: InputWidget = None) -> None:
         try:
@@ -45,7 +46,7 @@ class AutoComplete:
         s_caret_pos = str(self.widget.index(tk.INSERT))
 
         if hasattr(self, "last_caret_pos"):
-            if self.matches and s_caret_pos != self.last_caret_pos:
+            if self.matches and (s_caret_pos != self.last_caret_pos):
                 self.reset()
 
         if isinstance(self.widget, (TextBox, InputBox)):
