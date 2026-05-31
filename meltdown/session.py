@@ -517,4 +517,6 @@ class Session:
             return None
 
         return max(valid, key=lambda c: c.last_modified)
+
+
 session = Session()
