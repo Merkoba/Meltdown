@@ -797,6 +797,7 @@ class Models:
         self.stream_loading_tabs.add(tab_id)
         gen_config = self.get_gen_config(messages, model)
         output: ModelResponse | CustomStreamWrapper | Any | None = None
+        removed_tools = False
 
         try:
             output = completion(**gen_config, timeout=args.stream_timeout)
@@ -805,13 +806,14 @@ class Models:
 
             if self.model_is_custom(model):
                 api_base = gen_config.get("api_base", "")
-
                 app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
             else:
+                app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))
+
                 app.root.after(
                     0,
-                    lambda: display.print(
-                        "Error: Invalid API Key or Authentication failed."
+                    lambda t=tab_id: display.print(
+                        "Error: Invalid API Key or Authentication failed.", tab_id=t
                     ),
                 )
 
@@ -820,33 +822,17 @@ class Models:
         except BaseException as e:
             utils.error(e)
 
-            if isinstance(e, BadRequestError):
-                display.print("Stream Error: Bad Request", tab_id=tab_id)
-            elif type(e).__name__ == "NotFoundError":
-                display.print("Stream Error: Not Found", tab_id=tab_id)
-
             if "tools" in gen_config:
-                app.root.after(
-                    0,
-                    lambda: display.print(
-                        "(Warning: Request failed. Retrying without tools...)",
-                        tab_id=tab_id,
-                    ),
-                )
-
                 del gen_config["tools"]
+
                 if "tool_choice" in gen_config:
                     del gen_config["tool_choice"]
 
                 try:
                     output = completion(**gen_config, timeout=args.stream_timeout)
+                    removed_tools = True
                 except BaseException as e2:
                     utils.error(e2)
-
-                    if isinstance(e2, BadRequestError):
-                        display.print("Stream Error: Bad Request", tab_id=tab_id)
-                    elif type(e2).__name__ == "NotFoundError":
-                        display.print("Stream Error: Not Found", tab_id=tab_id)
 
                     app.root.after(
                         0,
@@ -857,20 +843,6 @@ class Models:
 
                     self.stream_loading_tabs.discard(tab_id)
                     return
-            else:
-                if not isinstance(e, BadRequestError) and type(e).__name__ != "NotFoundError":
-                    app.root.after(
-                        0,
-                        lambda: display.print(
-                            "Error: model failed to stream."
-                            " You might not have access to this particular model,"
-                            " not enough credits, invalid API key,"
-                            " or there is no internet connection."
-                        ),
-                    )
-
-                self.stream_loading_tabs.discard(tab_id)
-                return
 
         self.stream_loading_tabs.discard(tab_id)
 
@@ -920,6 +892,9 @@ class Models:
             if args.durations:
                 word = utils.singular_or_plural(duration, "second", "seconds")
                 display.print(f"Duration: {duration:.2f} {word}", tab_id=tab_id)
+
+        if removed_tools and args.debug:
+            display.print("(Tools were removed for this to work)", tab_id=tab_id)
 
         self.stream_date = now_2
 
