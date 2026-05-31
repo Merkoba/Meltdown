@@ -202,11 +202,10 @@ class TextBox(TextInput):
             self.changes.on_change()
 
     def delete_text(self, start: int, chars: int) -> None:
-        insert_index = self.index(tk.INSERT)
-        line = int(insert_index.split(".")[0])
-        s_start = f"{line}.{start}"
-        s_end = f"{line}.{start + chars}"
-        self.delete(s_start, s_end)
+        insert_line = self.index(tk.INSERT).split(".")[0]
+        start_index = f"{insert_line}.{start}"
+        end_index = f"{start_index}+{chars}c"
+        self.delete(start_index, end_index)
 
     def insert_text(
         self,
@@ -220,18 +219,25 @@ class TextBox(TextInput):
             insert_line = self.index(tk.INSERT).split(".")[0]
             insert_index = f"{insert_line}.{index}"
 
-        end_index = self.index("end-1c")
-        at_end = self.compare(insert_index, "==", end_index)
+        line_end = self.index(f"{insert_index} lineend")
+        at_end_of_line = self.compare(insert_index, "==", line_end)
 
-        if at_end:
+        if at_end_of_line:
             if add_space and text:
                 if text[-1] != " ":
                     text += " "
 
         self.insert(insert_index, text)
+        new_index = f"{insert_index}+{len(text)}c"
 
-        if at_end:
-            self.focus_end()
+        if add_space and not at_end_of_line:
+            next_char = self.get(new_index, f"{new_index}+1c")
+
+            if next_char == " ":
+                new_index = f"{new_index}+1c"
+
+        self.mark_set(tk.INSERT, new_index)
+        self.see(tk.INSERT)
 
     def on_left(self) -> str:
         if keyboard.ctrl or keyboard.shift:

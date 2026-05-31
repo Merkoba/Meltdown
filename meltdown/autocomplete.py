@@ -42,15 +42,17 @@ class AutoComplete:
         if not self.widget:
             return
 
-        text = self.widget.get_text()
+        s_caret_pos = str(self.widget.index(tk.INSERT))
 
-        if "\n" in text:
-            try:
-                line_idx = int(str(self.widget.index(tk.INSERT)).split(".")[0]) - 1
-                lines = text.split("\n")
-                text = lines[line_idx] if line_idx < len(lines) else lines[-1]
-            except Exception:
-                text = text.split("\n")[-1]
+        if hasattr(self, "last_caret_pos"):
+            if self.matches and s_caret_pos != self.last_caret_pos:
+                self.reset()
+
+        if isinstance(self.widget, (TextBox, InputBox)):
+            insert_line = s_caret_pos.split(".")[0]
+            text = self.widget.get(f"{insert_line}.0", f"{insert_line}.end")
+        else:
+            text = self.widget.get_text()
 
         if not self.matches:
             self.get_matches(text)
@@ -82,10 +84,10 @@ class AutoComplete:
                 self.widget.delete_text(self.pos, len(self.missing))
 
             self.widget.insert_text(missing, index=self.pos, add_space=True)
-
             self.index += 1
             self.match = match
             self.missing = missing
+            self.last_caret_pos = str(self.widget.index(tk.INSERT))
 
         if self.matches:
             action()

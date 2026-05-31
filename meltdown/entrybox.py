@@ -162,9 +162,8 @@ class EntryBox(ttk.Entry):
                     text += " "
 
         self.insert(index, text)
-
-        if at_end:
-            self.move_to_end()
+        self.icursor(index + len(text))
+        self.xview(tk.INSERT)
 
         if check_placeholder:
             self.check_placeholder()
