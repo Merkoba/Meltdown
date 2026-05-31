@@ -3451,3 +3451,13 @@ Include the model name in the input's placeholder
 Default: False
 
 Action: store_true
+
+---
+
+### auto-close-tabs
+
+Auto close tabs when the tab limit is reached
+
+Default: False
+
+Action: store_true

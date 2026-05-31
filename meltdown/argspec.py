@@ -2240,7 +2240,7 @@ A signals file can look like this:
         self.add_argument(
             "auto_close_tabs",
             action="store_true",
-            info="Auto close the oldest tab when the tab limit is reached",
+            info="Auto close tabs when the tab limit is reached",
         )
 
 
