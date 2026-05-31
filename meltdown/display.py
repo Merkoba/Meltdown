@@ -138,21 +138,6 @@ class Display:
         if not position:
             position = "end"
 
-        if args.max_tabs > 0:
-            if self.num_tabs() >= args.max_tabs:
-                if not close_tabs:
-                    return False
-
-                if force_close:
-                    close.close_oldest(force=True)
-                    return True
-
-                cmds = Commands()
-                cmds.add("Close Some Tabs", lambda a: close.close(force=False))
-                cmds.add("Do Nothing", lambda a: None)
-                Dialog.show_dialog(f"Max tabs reached ({args.max_tabs})", cmds)
-                return False
-
         def check_empty(page: Page | None) -> bool:
             if not page:
                 return False
@@ -178,6 +163,20 @@ class Display:
             elif position == "start":
                 if check_empty(self.book.get_first()):
                     return True
+
+        if args.max_tabs > 0:
+            if self.num_tabs() >= args.max_tabs:
+                if not close_tabs:
+                    return False
+
+                if force_close or args.auto_close_tabs:
+                    close.smart_close()
+                else:
+                    cmds = Commands()
+                    cmds.add("Close Some Tabs", lambda a: close.close(force=False))
+                    cmds.add("Do Nothing", lambda a: None)
+                    Dialog.show_dialog(f"Max tabs reached ({args.max_tabs})", cmds)
+                    return False
 
         self.make_tab(name=name, position=position)
         return True

@@ -2237,5 +2237,11 @@ A signals file can look like this:
             info="Include the model name in the input's placeholder",
         )
 
+        self.add_argument(
+            "auto_close_tabs",
+            action="store_true",
+            info="Auto close the oldest tab when the tab limit is reached",
+        )
+
 
 argspec = ArgSpec()

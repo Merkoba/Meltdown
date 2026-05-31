@@ -371,10 +371,10 @@ but never produce a dump."""
         self.full_input_context = False
         self.max_tool_iterations = 20
         self.model_in_input = False
+        self.auto_close_tabs = False
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
-
         self.fill_functions()
         self.fill_gestures()
 
@@ -739,6 +739,7 @@ but never produce a dump."""
             "full_input_context",
             "max_tool_iterations",
             "model_in_input",
+            "auto_close_tabs",
         ]
 
         for n_item in normals:

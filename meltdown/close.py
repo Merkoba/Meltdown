@@ -403,6 +403,26 @@ class Close:
         else:
             Dialog.show_confirm("Close oldest tab ?", lambda: action())
 
+    def smart_close(self) -> None:
+        ids = display.tab_ids()
+
+        if not ids:
+            return
+
+        target_id = None
+
+        for tab_id in ids:
+            tab = display.get_tab(tab_id)
+
+            if tab and not tab.is_pin():
+                target_id = tab_id
+                break
+
+        if not target_id:
+            target_id = ids[0]
+
+        self.close(tab_id=target_id, force=True)
+
     def close_half(self, force: bool = False) -> None:
         tabs = self.get_half_tabs()
 
