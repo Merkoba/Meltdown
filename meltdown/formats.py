@@ -131,6 +131,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
+        include_user: bool = True,
     ) -> str:
         ensure_ascii = args.ascii_logs
 
@@ -140,6 +141,7 @@ class Formats:
             mode=mode,
             name_mode=name_mode,
             include_thoughts=include_thoughts,
+            include_user=include_user,
         )
 
     def to_json(
@@ -149,6 +151,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
+        include_user: bool = True,
     ) -> str:
         obj = conversation.to_dict()
         items = self.get_items(conversation, mode)
@@ -172,9 +175,12 @@ class Formats:
                 if model in ref_map:
                     o["model_ref"] = ref_map[model]
 
+            if not include_user:
+                o.pop("user", None)
+
         name_user, name_ai = self.get_names(name_mode)
 
-        if config.name_user:
+        if config.name_user and include_user:
             obj["name_user"] = name_user
 
         if config.name_ai:
@@ -194,6 +200,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
+        include_user: bool = True,
     ) -> str:
         if mode == "minimal":
             avatars = False
@@ -215,6 +222,7 @@ class Formats:
             mode=mode,
             name_mode=name_mode,
             include_thoughts=include_thoughts,
+            include_user=include_user,
         )
 
     def to_text(
@@ -227,6 +235,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
+        include_user: bool = True,
     ) -> str:
         log = ""
         name_user, base_name_ai = self.get_names(name_mode)
@@ -241,6 +250,9 @@ class Formats:
 
         for i, item in enumerate(items):
             for key in ["user", "ai"]:
+                if key == "user" and (not include_user):
+                    continue
+
                 current_name_ai = base_name_ai
 
                 if use_refs and key == "ai":
@@ -298,6 +310,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
+        include_user: bool = True,
     ) -> str:
         avatars = self.get_avatars(name_mode)
         separate = self.get_separate(name_mode)
@@ -313,6 +326,7 @@ class Formats:
             mode=mode,
             name_mode=name_mode,
             include_thoughts=include_thoughts,
+            include_user=include_user,
         )
 
     def to_markdown(
@@ -325,12 +339,12 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
+        include_user: bool = True,
     ) -> str:
         log = ""
         items = self.get_items(conversation, mode)
         name_user, base_name_ai = self.get_names(name_mode)
         extra_info = self.get_extra_info(name_mode)
-
         header_labels, ref_map = self.build_model_refs(conversation)
         use_refs = False
 
@@ -344,6 +358,9 @@ class Formats:
 
         for i, item in enumerate(items):
             for key in ["user", "ai"]:
+                if key == "user" and (not include_user):
+                    continue
+
                 current_name_ai = base_name_ai
 
                 if use_refs and key == "ai":
@@ -399,12 +416,15 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
+        include_user: bool = True,
     ) -> str:
         items = self.get_items(conversation, "all")
         text = ""
 
         for item in items:
-            text += f"{item.user}\n\n"
+            if item.user and include_user:
+                text += f"{item.user}\n\n"
+
             ai_content = item.ai
             ai_content = self.check_content(ai_content, name_mode, include_thoughts)
             text += f"{ai_content}\n\n"

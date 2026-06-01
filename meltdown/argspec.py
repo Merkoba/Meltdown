@@ -1665,12 +1665,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "upload_password",
-            type=str,
-            info="The password to be able to edit an upload. Else it will use a random word",
-        )
-
-        self.add_argument(
             "log_name_user",
             type=str,
             info="Name to use for the user name in logs",
@@ -1683,6 +1677,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "upload_password",
+            type=str,
+            info="The password to be able to edit an upload. Else it will use a random word",
+        )
+
+        self.add_argument(
             "upload_name_user",
             type=str,
             info="Name to use for the user name on uploads",
@@ -1692,6 +1692,12 @@ class ArgSpec:
             "upload_name_ai",
             type=str,
             info="Name to use for the AI name on uploads",
+        )
+
+        self.add_argument(
+            "no_upload_user",
+            type=str,
+            info="Don't include the user in the uploads",
         )
 
         self.add_argument(

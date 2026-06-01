@@ -330,6 +330,7 @@ class Upload:
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
+                    include_user=args.upload_user,
                 )
             elif format_ == "text":
                 text = formats.get_text(
@@ -337,6 +338,7 @@ class Upload:
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
+                    include_user=args.upload_user,
                 )
 
                 text = logs.text_details(text, tabconvo.convo, include_title=False)
@@ -346,6 +348,7 @@ class Upload:
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
+                    include_user=args.upload_user,
                 )
             elif format_ == "markdown":
                 text = formats.get_markdown(
@@ -353,6 +356,7 @@ class Upload:
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
+                    include_user=args.upload_user,
                 )
 
                 text = logs.markdown_details(text, tabconvo.convo, include_title=False)

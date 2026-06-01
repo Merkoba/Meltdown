@@ -275,11 +275,12 @@ but never produce a dump."""
         self.logs_dir = ""
         self.images_dir = ""
         self.documents_dir = ""
-        self.upload_password = ""
         self.log_name_user = ""
         self.log_name_ai = ""
+        self.upload_password = ""
         self.upload_name_user = ""
         self.upload_name_ai = ""
+        self.upload_user = True
         self.signals = ""
         self.config_dir = ""
         self.data_dir = ""
@@ -489,6 +490,7 @@ but never produce a dump."""
             ("no_clear_intro", "clear_intro"),
             ("no_spellcheck_input", "spellcheck_input"),
             ("no_spellcheck_write", "spellcheck_write"),
+            ("no_upload_user", "upload_user"),
         ]
 
         for r_item in other_name:
@@ -683,9 +685,9 @@ but never produce a dump."""
             "logs_dir",
             "images_dir",
             "documents_dir",
-            "upload_password",
             "log_name_user",
             "log_name_ai",
+            "upload_password",
             "upload_name_user",
             "upload_name_ai",
             "generic_names_logs",

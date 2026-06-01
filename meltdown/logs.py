@@ -377,7 +377,7 @@ class Logs:
                 full_text += f"# {conversation.name}\n\n"
 
             date_created = utils.to_date(conversation.created)
-            full_text += f"**Created:** {date_created}\n"
+            full_text += f"**Created:** {date_created}\n\n"
 
         models = formats.get_models(conversation)
         multi_models = len(models) > 1
@@ -386,9 +386,9 @@ class Logs:
         if models:
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-                full_text += f"**Models**: {', '.join(header_labels)}\n"
+                full_text += f"**Models**: {', '.join(header_labels)}\n\n"
             else:
-                full_text += f"**Models:** {', '.join(models)}\n"
+                full_text += f"**Models:** {', '.join(models)}\n\n"
 
         date_saved = utils.to_date(utils.now())
 
