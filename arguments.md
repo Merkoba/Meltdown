@@ -1988,6 +1988,16 @@ Type: str
 
 ---
 
+### markdown-table
+
+Markdown mode for tables
+
+Default: "ai"
+
+Type: str
+
+---
+
 ### markdown-snippets
 
 Markdown mode for snippets
@@ -2429,6 +2439,16 @@ Type: str
 Effects to apply to quote text. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
 
 Default: "color"
+
+Type: str
+
+---
+
+### table-effects
+
+Effects to apply to tables. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "monospace"
 
 Type: str
 
