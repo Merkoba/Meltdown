@@ -29,7 +29,7 @@ class Search:
         try:
             ddg_html_result = self.duckduckgo_html_search(query)
 
-            if ddg_html_result and "Error" not in ddg_html_result:
+            if ddg_html_result and ("Error" not in ddg_html_result):
                 return ddg_html_result
         except Exception:
             pass
@@ -77,7 +77,7 @@ class Search:
                     result_parts.append(f"Answer Type: {data['AnswerType']}")
 
             # Check for related topics with more details
-            if data.get("RelatedTopics") and len(data["RelatedTopics"]) > 0:
+            if data.get("RelatedTopics") and (len(data["RelatedTopics"]) > 0):
                 result_parts.append("\nRelated information:")
 
                 for i, topic in enumerate(data["RelatedTopics"][:5], 1):
@@ -87,7 +87,7 @@ class Search:
 
                             if topic.get("FirstURL"):
                                 result_parts.append(f"   URL: {topic['FirstURL']}")
-                    elif isinstance(topic, dict) and "Topics" in topic:
+                    elif isinstance(topic, dict) and ("Topics" in topic):
                         for j, subtopic in enumerate(topic["Topics"][:3]):
                             if isinstance(subtopic, dict) and subtopic.get("Text"):
                                 result_parts.append(f"{i}.{j + 1}. {subtopic['Text']}")
@@ -142,7 +142,7 @@ class Search:
             for div in result_divs[:5]:  # Get first 5 results
                 text = div.get_text(strip=True)
 
-                if len(text) > 30 and len(text) < 400:
+                if (len(text) > 30) and (len(text) < 400):
                     results.append(text)
 
             # Also try to find result bodies if snippets aren't found
@@ -157,7 +157,7 @@ class Search:
                     for sntnce in sentences:
                         sentence = sntnce.strip()
 
-                        if 20 < len(sentence) < 200 and len(sentence.split()) > 3:
+                        if (20 < len(sentence) < 200) and (len(sentence.split()) > 3):
                             meaningful_sentences.append(sentence)
 
                     if meaningful_sentences:
@@ -225,7 +225,7 @@ class Search:
                 for element in elements:
                     text = element.get_text(strip=True)
 
-                    if 20 < len(text) < 300 and text not in extracted_info:
+                    if (20 < len(text) < 300) and (text not in extracted_info):
                         extracted_info.append(text)
 
                     if len(extracted_info) >= 5:
@@ -263,7 +263,7 @@ class Search:
                         if len(snippet_text) > 30:
                             break
 
-                if snippet_text and len(snippet_text) > 30:
+                if snippet_text and (len(snippet_text) > 30):
                     search_results.append(snippet_text)
 
             if search_results:
@@ -296,9 +296,10 @@ class Search:
                     )
                     if (
                         word_matches >= min(2, len(query_words))
-                        and len(sentence.split()) > 5
+                        and (len(sentence.split()) > 5)
                     ):
                         relevant_sentences.append(sentence)
+
                         if len(relevant_sentences) >= 5:
                             break
 
