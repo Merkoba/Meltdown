@@ -110,7 +110,6 @@ class Models:
 
         self.search_tool_def = [
             {
-                "name": "web_search",
                 "type": "function",
                 "function": {
                     "name": "web_search",
@@ -128,7 +127,6 @@ class Models:
                 },
             },
             {
-                "name": "read_url",
                 "type": "function",
                 "function": {
                     "name": "read_url",
@@ -149,7 +147,6 @@ class Models:
 
         self.image_tool_def = [
             {
-                "name": "generate_image",
                 "type": "function",
                 "function": {
                     "name": "generate_image",
@@ -170,7 +167,6 @@ class Models:
 
         self.memory_tool_def = [
             {
-                "name": "memory_tool",
                 "type": "function",
                 "function": {
                     "name": "memory_tool",
@@ -215,7 +211,6 @@ class Models:
 
         self.document_tool_def = [
             {
-                "name": "create_document",
                 "type": "function",
                 "function": {
                     "name": "create_document",
