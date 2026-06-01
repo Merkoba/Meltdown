@@ -11,7 +11,7 @@ class Search:
         try:
             ddg_api_result = self.duckduckgo_api_search(query)
 
-            if ddg_api_result and "Error" not in ddg_api_result:
+            if ddg_api_result and ("Error" not in ddg_api_result):
                 return ddg_api_result
         except Exception:
             pass
@@ -20,7 +20,7 @@ class Search:
         try:
             wiki_result = self.search_wikipedia(query)
 
-            if wiki_result and len(wiki_result) > 100:
+            if wiki_result and (len(wiki_result) > 100):
                 return wiki_result
         except Exception:
             pass
