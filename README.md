@@ -75,6 +75,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Models](#models)
 1. [Documents](#documents)
 1. [Top Buttons](#topbuttons)
+1. [Tables](#tables)
 
 ### Docs
 
@@ -947,3 +948,11 @@ The path is printed and they can be opened.
 More top buttons can be added with the `--top-button` command.
 
 For example `--top-button "Prev findallprev"`
+
+---
+
+## Tables <a name="tables"></a>
+
+ASCII tables get formatted to show content correctly.
+
+And they're also dynamic, they resize when the window resizes.
