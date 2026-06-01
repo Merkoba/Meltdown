@@ -53,7 +53,8 @@ class Melt:
                 return
 
             data = res.json()
-            url = data.get("url")
+            doc_id = data.get("id")
+            url = f"{args.melt_site}/{doc_id}" if doc_id else data.get("url")
             password = data.get("password")
 
             if url and password:
