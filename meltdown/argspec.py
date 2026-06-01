@@ -1314,6 +1314,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "markdown_table",
+            type=str,
+            info="Markdown mode for tables",
+        )
+
+        self.add_argument(
             "markdown_snippets",
             type=str,
             choices=self.markdown_choices,
@@ -1584,6 +1590,12 @@ class ArgSpec:
             "quote_effects",
             type=str,
             info=f"Effects to apply to quote text. {self.effects_info}",
+        )
+
+        self.add_argument(
+            "table_effects",
+            type=str,
+            info=f"Effects to apply to tables. {self.effects_info}",
         )
 
         self.add_argument(

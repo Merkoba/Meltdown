@@ -1427,6 +1427,7 @@ class Output(tk.Text):
         self.add_effects("header_4", app.theme.get_header_size(4))
         self.add_effects("header_5", app.theme.get_header_size(5))
         self.add_effects("header_6", app.theme.get_header_size(6))
+        self.add_effects("table")
         self.add_effects("highlight_2")
 
         self.tag_configure("separator", font=app.theme.get_separator_font())

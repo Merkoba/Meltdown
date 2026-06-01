@@ -156,6 +156,7 @@ but never produce a dump."""
         self.markdown_path = "both"
         self.markdown_header = "ai"
         self.markdown_separator = "ai"
+        self.markdown_table = "ai"
         self.markdown_join = "none"
         self.markdown_clean = "none"
         self.markdown_think = "ai"
@@ -177,6 +178,7 @@ but never produce a dump."""
         self.header_4_effects = "bold"
         self.header_5_effects = "bold"
         self.header_6_effects = "bold"
+        self.table_effects = "monospace"
         self.errors = False
         self.log_errors = True
         self.program_text = ""
@@ -616,6 +618,7 @@ but never produce a dump."""
             "markdown_path",
             "markdown_header",
             "markdown_separator",
+            "markdown_table",
             "markdown_join",
             "markdown_clean",
             "markdown_think",
@@ -669,6 +672,7 @@ but never produce a dump."""
             "header_4_effects",
             "header_5_effects",
             "header_6_effects",
+            "table_effects",
             "tab_tooltip_length",
             "ascii_logs",
             "concat_logs",

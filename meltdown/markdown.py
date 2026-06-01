@@ -63,6 +63,7 @@ class Markdown:
     pattern_header_5: str
     pattern_header_6: str
     pattern_separator: str
+    pattern_table: str
     pattern_list_ordered: str
     pattern_list_unordered: str
 
@@ -195,6 +196,9 @@ class Markdown:
 
         # Separator line
         Markdown.pattern_separator = r"^-{3,}$"
+
+        # Table row
+        Markdown.pattern_table = r"^(?P<all>(?P<content>[ \t]*\|.*\|[ \t]*))$"
 
         # Bullet list (ordered)
         Markdown.pattern_list_ordered = (
@@ -401,6 +405,9 @@ class Markdown:
 
         if self.enabled(who, "separator"):
             self.format_separators(start_ln, end_ln, who)
+
+        if self.enabled(who, "table"):
+            self.do_format(start_ln, end_ln, who, Markdown.pattern_table, "table")
 
         self.tag_response_markers(start_ln, end_ln)
         self.tag_thinking_markers(start_ln, end_ln)
