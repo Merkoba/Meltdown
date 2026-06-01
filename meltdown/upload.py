@@ -176,6 +176,10 @@ class Upload:
                 action(False)
                 return
 
+        if not display.has_thoughts(tab_id, mode):
+            action(False)
+            return
+
         cmds = Commands()
         cmds.add("Yes", lambda a: action(True))
         cmds.add("No", lambda a: action(False))

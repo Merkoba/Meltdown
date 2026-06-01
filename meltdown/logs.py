@@ -375,8 +375,9 @@ class Logs:
         if not minimal:
             if include_title:
                 full_text += f"# {conversation.name}\n\n"
+
             date_created = utils.to_date(conversation.created)
-            full_text += f"**Created:** {date_created}\n\n"
+            full_text += f"**Created:** {date_created}\n"
 
         models = formats.get_models(conversation)
         multi_models = len(models) > 1
@@ -385,9 +386,9 @@ class Logs:
         if models:
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-                full_text += f"**Models**: {', '.join(header_labels)}\n\n"
+                full_text += f"**Models**: {', '.join(header_labels)}\n"
             else:
-                full_text += f"**Models:** {', '.join(models)}\n\n"
+                full_text += f"**Models:** {', '.join(models)}\n"
 
         date_saved = utils.to_date(utils.now())
 

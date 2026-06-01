@@ -1726,5 +1726,26 @@ class Display:
 
         self.format_text(mode="all")
 
+    def has_thoughts(self, tab_id: str | None = None, mode: str = "all") -> bool:
+        if not tab_id:
+            tab_id = self.current_tab
+
+        tabconvo = self.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return False
+
+        if mode == "all":
+            for item in tabconvo.convo.items:
+                if utils.get_thoughts(item.ai):
+                    return True
+        elif mode == "last":
+            item = tabconvo.convo.items[-1]
+
+            if utils.get_thoughts(item.ai):
+                return True
+
+        return False
+
 
 display = Display()
