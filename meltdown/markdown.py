@@ -918,8 +918,16 @@ class Markdown:
 
         from .tables import TableFormatter
 
+        if not hasattr(self.widget, "original_tables"):
+            self.widget.original_tables = {}
+
+        if not hasattr(self.widget, "formatted_tables"):
+            self.widget.formatted_tables = {}
+
+        if not hasattr(self.widget, "table_counter"):
+            self.widget.table_counter = 0
+
         for start_line_num, end_line_num, mtch in reversed(matches):
-            formatted_text = TableFormatter.format_table(mtch, max_chars)
             start_line_content = self.widget.get(f"{start_line_num}.0", f"{start_line_num}.end")
             pipe_idx = start_line_content.find("|")
 
@@ -929,10 +937,42 @@ class Markdown:
                 start_index = f"{start_line_num}.0"
 
             end_index = f"{end_line_num}.end"
+            tags = self.widget.tag_names(start_index)
+            table_tag = None
+
+            for tag in tags:
+                if tag.startswith("table_id_"):
+                    table_tag = tag
+                    break
+
+            if table_tag and table_tag in self.widget.original_tables:
+                original_mtch = self.widget.original_tables[table_tag]
+                last_formatted = self.widget.formatted_tables.get(table_tag, "")
+                clean_mtch = mtch.strip()
+                clean_last = last_formatted.strip()
+
+                if last_formatted and clean_mtch.startswith(clean_last):
+                    new_rows = clean_mtch[len(clean_last):]
+
+                    if new_rows:
+                        original_mtch = original_mtch.rstrip() + "\n" + new_rows.lstrip()
+                elif clean_mtch == clean_last:
+                    pass
+                else:
+                    original_mtch = mtch
+            else:
+                original_mtch = mtch
+                table_tag = f"table_id_{self.widget.table_counter}"
+                self.widget.table_counter += 1
+
+            formatted_text = TableFormatter.format_table(original_mtch, max_chars)
+            self.widget.original_tables[table_tag] = original_mtch
+            self.widget.formatted_tables[table_tag] = formatted_text
             self.widget_delete("tables", start_index, end_index)
             self.widget_insert("tables", start_index, formatted_text)
             end_tag_index = f"{start_index} + {len(formatted_text)}c"
             self.widget.tag_add("table", start_index, end_tag_index)
+            self.widget.tag_add(table_tag, start_index, end_tag_index)
 
         return True
 

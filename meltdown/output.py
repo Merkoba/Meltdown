@@ -685,6 +685,9 @@ class Output(tk.Text):
         self.snippets = []
         self.checked_markers_user = []
         self.checked_markers_ai = []
+        self.original_tables = {}
+        self.formatted_tables = {}
+        self.table_counter = 0
 
     def to_top(self) -> None:
         self.auto_bottom = False
