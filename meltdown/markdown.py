@@ -903,64 +903,36 @@ class Markdown:
         if not matches:
             return False
 
+        font_str = self.widget.tag_cget("table", "font")
+
+        if not font_str:
+            font_str = self.widget.cget("font")
+
+        char_width = max(1, int(self.widget.tk.call("font", "measure", font_str, "0")))
+        px_width = self.widget.winfo_width()
+
+        if px_width <= 1:
+            px_width = 800
+
+        max_chars = max(40, (px_width - 50) // char_width)
+
+        from .tables import TableFormatter
+
         for start_line_num, end_line_num, mtch in reversed(matches):
-            raw_lines = mtch.strip().split("\n")
+            formatted_text = TableFormatter.format_table(mtch, max_chars)
+            start_line_content = self.widget.get(f"{start_line_num}.0", f"{start_line_num}.end")
+            pipe_idx = start_line_content.find("|")
 
-            # Parse columns
-            rows = []
+            if pipe_idx != -1:
+                start_index = f"{start_line_num}.{pipe_idx}"
+            else:
+                start_index = f"{start_line_num}.0"
 
-            for row in raw_lines:
-                r = row.strip()
-                if r.startswith("|"): r = r[1:]
-                if r.endswith("|"): r = r[:-1]
-                cols = [c.strip() for c in r.split("|")]
-                rows.append(cols)
-
-            # Find max width of each column
-            col_widths = {}
-
-            for r_idx, cols in enumerate(rows):
-                for i, col in enumerate(cols):
-                    if re.match(r"^:?-+:?$", col):
-                        continue
-                    col_widths[i] = max(col_widths.get(i, 0), len(col))
-
-            # Format rows
-            formatted_lines = []
-
-            for r_idx, cols in enumerate(rows):
-                new_cols = []
-
-                for i, col in enumerate(cols):
-                    w = col_widths.get(i, 3)
-
-                    if re.match(r"^:?-+:?$", col):
-                        if col.startswith(":") and col.endswith(":"):
-                            new_cols.append(":" + "-" * max(1, w - 2) + ":")
-                        elif col.startswith(":"):
-                            new_cols.append(":" + "-" * max(1, w - 1))
-                        elif col.endswith(":"):
-                            new_cols.append("-" * max(1, w - 1) + ":")
-                        else:
-                            new_cols.append("-" * w)
-                    else:
-                        new_cols.append(col.ljust(w))
-
-                formatted_lines.append("| " + " | ".join(new_cols) + " |")
-
-            for i in range(len(formatted_lines)):
-                line_num = start_line_num + i
-                line_content = self.widget.get(f"{line_num}.0", f"{line_num}.end")
-                pipe_idx = line_content.find("|")
-
-                if pipe_idx != -1:
-                    start_index = f"{line_num}.{pipe_idx}"
-                else:
-                    start_index = f"{line_num}.0"
-
-                self.widget_delete("tables", start_index, f"{line_num}.end")
-                self.widget_insert("tables", start_index, formatted_lines[i])
-                self.widget.tag_add("table", start_index, f"{start_index} + {len(formatted_lines[i])}c")
+            end_index = f"{end_line_num}.end"
+            self.widget_delete("tables", start_index, end_index)
+            self.widget_insert("tables", start_index, formatted_text)
+            end_tag_index = f"{start_index} + {len(formatted_text)}c"
+            self.widget.tag_add("table", start_index, end_tag_index)
 
         return True
 
