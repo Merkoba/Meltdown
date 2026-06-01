@@ -179,7 +179,7 @@ class Upload:
         cmds = Commands()
         cmds.add("Yes", lambda a: action(True))
         cmds.add("No", lambda a: action(False))
-        Dialog.show_dialog("Include Thoughts", commands=cmds)
+        Dialog.show_dialog("Include Thoughts ?", commands=cmds)
 
     def privacy_picker(
         self,
@@ -254,18 +254,7 @@ class Upload:
         cmds.add("Last Item", lambda a: action("last"))
         cmds.add("All Of It", lambda a: action("all"))
         fmt = formats.get_name(format_, True)
-        text = "Upload conversation to\n"
-
-        if self.service == "harambe":
-            text += args.harambe_site
-        elif self.service == "rentry":
-            text += args.rentry_site
-        elif self.service == "melt":
-            text += args.melt_site
-        else:
-            return
-
-        text += f"\nFormat: {fmt}"
+        text = f"Whole conversation ?"
 
         Dialog.show_dialog(
             text,
