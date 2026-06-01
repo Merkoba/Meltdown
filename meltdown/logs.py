@@ -301,12 +301,14 @@ class Logs:
         return self.text_details(text, conversation)
 
     def text_details(
-        self, text: str, conversation: Conversation, minimal: bool = False
+        self, text: str, conversation: Conversation, minimal: bool = False, include_title: bool = True
     ) -> str:
         full_text = ""
 
         if not minimal:
-            full_text += f"Name: {conversation.name}\n"
+            if include_title:
+                full_text += f"Name: {conversation.name}\n"
+
             date_created = utils.to_date(conversation.created)
             full_text += f"Created: {date_created}\n"
 
@@ -362,11 +364,13 @@ class Logs:
         text: str,
         conversation: Conversation,
         minimal: bool = False,
+        include_title: bool = True,
     ) -> str:
         full_text = ""
 
         if not minimal:
-            full_text += f"# {conversation.name}\n\n"
+            if include_title:
+                full_text += f"# {conversation.name}\n\n"
             date_created = utils.to_date(conversation.created)
             full_text += f"**Created:** {date_created}\n\n"
 

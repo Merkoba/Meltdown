@@ -346,7 +346,7 @@ class Upload:
                     include_thoughts=include_thoughts,
                 )
 
-                text = logs.text_details(text, tabconvo.convo)
+                text = logs.text_details(text, tabconvo.convo, include_title=False)
             elif format_ == "json":
                 text = formats.get_json(
                     tabconvo.convo,
@@ -362,7 +362,7 @@ class Upload:
                     include_thoughts=include_thoughts,
                 )
 
-                text = logs.markdown_details(text, tabconvo.convo)
+                text = logs.markdown_details(text, tabconvo.convo, include_title=False)
 
         if self.service == "harambe":
             try:
