@@ -7,21 +7,40 @@ from bs4 import BeautifulSoup
 
 class Search:
     def web_search(self, query: str) -> str:
+        # 1. Try DuckDuckGo Instant Answer API (fast, structured)
         try:
-            # First try DuckDuckGo instant answer API (no rate limiting)
-            ddg_result = self.duckduckgo_search(query)
+            ddg_api_result = self.duckduckgo_api_search(query)
 
-            if ddg_result and "Error" not in ddg_result:
-                return ddg_result
+            if ddg_api_result and "Error" not in ddg_api_result:
+                return ddg_api_result
         except Exception:
             pass
 
+        # 2. Try Wikipedia API (fast, reliable for entities)
+        try:
+            wiki_result = self.search_wikipedia(query)
+
+            if wiki_result and len(wiki_result) > 100:
+                return wiki_result
+        except Exception:
+            pass
+
+        # 3. Try DuckDuckGo HTML Scrape
+        try:
+            ddg_html_result = self.duckduckgo_html_search(query)
+
+            if ddg_html_result and "Error" not in ddg_html_result:
+                return ddg_html_result
+        except Exception:
+            pass
+
+        # 4. Try Google Scrape (Final Fallback)
         try:
             return self.google_scrape_search(query)
         except Exception as e:
             return f"Error performing web search: {e}"
 
-    def duckduckgo_search(self, query: str) -> str:
+    def duckduckgo_api_search(self, query: str) -> str:
         try:
             # DuckDuckGo instant answer API
             ddg_url = "https://api.duckduckgo.com/"
@@ -92,11 +111,11 @@ class Search:
             if result_parts:
                 return f"Search results for '{query}':\n\n" + "\n".join(result_parts)
 
-            return self.ddg_search(query)
+            return ""
         except Exception:
-            return ""  # Will trigger fallback
+            return ""
 
-    def ddg_search(self, query: str) -> str:
+    def duckduckgo_html_search(self, query: str) -> str:
         try:
             search_url = "https://html.duckduckgo.com/html/"
 
@@ -161,12 +180,6 @@ class Search:
 
     def google_scrape_search(self, query: str) -> str:
         try:
-            # Try Wikipedia first for factual queries
-            wikipedia_result = self.search_wikipedia(query)
-
-            if wikipedia_result and len(wikipedia_result) > 100:
-                return wikipedia_result
-
             # Fallback to Google search
             search_url = "https://www.google.com/search"
 
