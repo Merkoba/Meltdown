@@ -2564,16 +2564,6 @@ Type: str
 
 ---
 
-### upload-password
-
-The password to be able to edit an upload. Else it will use a random word
-
-Default: [Empty string]
-
-Type: str
-
----
-
 ### log-name-user
 
 Name to use for the user name in logs
@@ -2587,6 +2577,16 @@ Type: str
 ### log-name-ai
 
 Name to use for the AI name in logs
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### upload-password
+
+The password to be able to edit an upload. Else it will use a random word
 
 Default: [Empty string]
 
@@ -2609,6 +2609,14 @@ Type: str
 Name to use for the AI name on uploads
 
 Default: [Empty string]
+
+Type: str
+
+---
+
+### no-upload-user
+
+Don't include the user in the uploads
 
 Type: str
 
