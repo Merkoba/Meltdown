@@ -1503,3 +1503,9 @@ Disable the document tool
 ### toggledocumenttool
 
 Toggle the document tool
+
+---
+
+### showsystem
+
+Show the formatted system prompt
