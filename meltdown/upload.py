@@ -253,7 +253,6 @@ class Upload:
         cmds = Commands()
         cmds.add("Last Item", lambda a: action("last"))
         cmds.add("All Of It", lambda a: action("all"))
-        fmt = formats.get_name(format_, True)
         text = "Whole conversation ?"
 
         Dialog.show_dialog(
