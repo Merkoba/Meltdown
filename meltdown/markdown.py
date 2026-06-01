@@ -407,7 +407,7 @@ class Markdown:
             self.format_separators(start_ln, end_ln, who)
 
         if self.enabled(who, "table"):
-            self.do_format(start_ln, end_ln, who, Markdown.pattern_table, "table")
+            self.format_tables(start_ln, end_ln, who)
 
         self.tag_response_markers(start_ln, end_ln)
         self.tag_thinking_markers(start_ln, end_ln)
@@ -886,6 +886,83 @@ class Markdown:
                 f"{start_ln + i}.0",
                 f"{start_ln + i}.0 + {len(insert_text)}c",
             )
+
+    def format_tables(self, start_ln: int, end_ln: int, who: str) -> bool:
+        lines = self.get_lines(start_ln, end_ln, who)
+        text = "\n".join(lines)
+        matches = []
+        pattern = r"(?:^[ \t]*\|.*\|[ \t]*$\n?)+"
+
+        for match_ in re.finditer(pattern, text, flags=re.MULTILINE):
+            content_start = match_.start(0)
+            line_1 = self.get_line_number(text, content_start)
+            content_end = match_.end(0)
+            line_2 = self.get_line_number(text, content_end - (1 if text[content_end-1] == '\n' else 0))
+            matches.append((start_ln + line_1, start_ln + line_2, match_.group(0)))
+
+        if not matches:
+            return False
+
+        for start_line_num, end_line_num, mtch in reversed(matches):
+            raw_lines = mtch.strip().split("\n")
+
+            # Parse columns
+            rows = []
+
+            for row in raw_lines:
+                r = row.strip()
+                if r.startswith("|"): r = r[1:]
+                if r.endswith("|"): r = r[:-1]
+                cols = [c.strip() for c in r.split("|")]
+                rows.append(cols)
+
+            # Find max width of each column
+            col_widths = {}
+
+            for r_idx, cols in enumerate(rows):
+                for i, col in enumerate(cols):
+                    if re.match(r"^:?-+:?$", col):
+                        continue
+                    col_widths[i] = max(col_widths.get(i, 0), len(col))
+
+            # Format rows
+            formatted_lines = []
+
+            for r_idx, cols in enumerate(rows):
+                new_cols = []
+
+                for i, col in enumerate(cols):
+                    w = col_widths.get(i, 3)
+
+                    if re.match(r"^:?-+:?$", col):
+                        if col.startswith(":") and col.endswith(":"):
+                            new_cols.append(":" + "-" * max(1, w - 2) + ":")
+                        elif col.startswith(":"):
+                            new_cols.append(":" + "-" * max(1, w - 1))
+                        elif col.endswith(":"):
+                            new_cols.append("-" * max(1, w - 1) + ":")
+                        else:
+                            new_cols.append("-" * w)
+                    else:
+                        new_cols.append(col.ljust(w))
+
+                formatted_lines.append("| " + " | ".join(new_cols) + " |")
+
+            for i in range(len(formatted_lines)):
+                line_num = start_line_num + i
+                line_content = self.widget.get(f"{line_num}.0", f"{line_num}.end")
+                pipe_idx = line_content.find("|")
+
+                if pipe_idx != -1:
+                    start_index = f"{line_num}.{pipe_idx}"
+                else:
+                    start_index = f"{line_num}.0"
+
+                self.widget_delete("tables", start_index, f"{line_num}.end")
+                self.widget_insert("tables", start_index, formatted_lines[i])
+                self.widget.tag_add("table", start_index, f"{start_index} + {len(formatted_lines[i])}c")
+
+        return True
 
     def get_lines(self, start_ln: int, end_ln: int, who: str) -> list[str]:
         text = self.widget.get(f"{start_ln}.0", f"{end_ln}.end")
