@@ -22,7 +22,8 @@ class Formats:
     def get_items(self, conversation: Conversation, mode: str) -> list[Any]:
         if mode == "first":
             return conversation.items[:1]
-        elif mode == "last":
+
+        if mode == "last":
             return conversation.items[-1:]
 
         return conversation.items
