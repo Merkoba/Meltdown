@@ -1735,10 +1735,18 @@ class Display:
         if not tabconvo:
             return False
 
+        if not tabconvo.convo.items:
+            return False
+
         if mode == "all":
             for item in tabconvo.convo.items:
                 if utils.get_thoughts(item.ai):
                     return True
+        elif mode == "first":
+            item = tabconvo.convo.items[0]
+
+            if utils.get_thoughts(item.ai):
+                return True
         elif mode == "last":
             item = tabconvo.convo.items[-1]
 

@@ -240,7 +240,7 @@ class Upload:
             fmt = fmt or format_
             self.thoughts_picker(tab_id=tab_id, mode=m, format_=fmt, title=title)
 
-        if mode in ["last", "all"]:
+        if mode in ["first", "last", "all"]:
             procedure(mode)
             return
 
@@ -255,6 +255,7 @@ class Upload:
             return
 
         cmds = Commands()
+        cmds.add("First Item", lambda a: action("first"))
         cmds.add("Last Item", lambda a: action("last"))
         cmds.add("All Of It", lambda a: action("all"))
         text = "Whole conversation ?"

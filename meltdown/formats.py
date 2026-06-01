@@ -20,7 +20,9 @@ from .output import Output
 
 class Formats:
     def get_items(self, conversation: Conversation, mode: str) -> list[Any]:
-        if mode == "last":
+        if mode == "first":
+            return conversation.items[:1]
+        elif mode == "last":
             return conversation.items[-1:]
 
         return conversation.items
