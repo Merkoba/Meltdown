@@ -442,9 +442,11 @@ class Models:
                 job = Job(new_tab_id, prompt.copy(), model)
                 self.use_model(job)
 
-    def get_api_keys(self, job: Job) -> bool:
-        model = job.model
+    def get_api_keys(self, job: Job, model: str = "") -> bool:
         tab_id = job.tab_id
+
+        if not model:
+            model = job.model
 
         if not model:
             return False
@@ -497,6 +499,9 @@ class Models:
     def use_model(self, job: Job) -> None:
         if not self.get_api_keys(job):
             return
+
+        if args.image_model:
+            self.get_api_keys(job, args.image_model)
 
         self.stop_stream(job.tab_id)
         prepared = self.prepare_stream(job)
