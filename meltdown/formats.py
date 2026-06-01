@@ -396,7 +396,7 @@ class Formats:
                     value = value.replace("<think>", f"{thinking}\n")
                     value = value.replace("</think>", "\n---")
 
-                if "```" in value and not extra_info:
+                if value.startswith("```") and (not extra_info):
                     log += "\n\n"
 
                 log += f"{value}\n\n"
