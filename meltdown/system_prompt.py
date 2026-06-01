@@ -12,7 +12,6 @@ from .dialogs import Dialog, Commands
 from .files import files
 from .textbox import TextBox
 from .fragments import fragments
-from .display import display
 
 
 class SystemPrompt:

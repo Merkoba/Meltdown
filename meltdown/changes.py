@@ -79,7 +79,10 @@ class Changes:
 
         text = self.widget.change_value()
         current_item = self.changes[self.changes_index]
-        current_text = current_item[0] if isinstance(current_item, tuple) else current_item
+
+        current_text = (
+            current_item[0] if isinstance(current_item, tuple) else current_item
+        )
 
         if current_text == text:
             return

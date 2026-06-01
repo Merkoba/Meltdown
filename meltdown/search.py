@@ -294,9 +294,8 @@ class Search:
                     word_matches = sum(
                         1 for word in query_words if word in sentence_lower
                     )
-                    if (
-                        word_matches >= min(2, len(query_words))
-                        and (len(sentence.split()) > 5)
+                    if word_matches >= min(2, len(query_words)) and (
+                        len(sentence.split()) > 5
                     ):
                         relevant_sentences.append(sentence)
 
