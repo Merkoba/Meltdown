@@ -48,8 +48,11 @@ class App:
         self.stop_requested = False
         self.checks_delay = 200
         self.autorun_delay = 250
-        self.geometry_delay = 250
+        self.geometry_delay = 500
         self.check_geometry_after = ""
+        self.min_geometry_change = 2
+        self.last_width = 0
+        self.last_height = 0
         self.compact_enabled = False
         self.close_enabled = True
         self.clear_enabled = True
@@ -66,7 +69,17 @@ class App:
             self.root.after_cancel(self.check_geometry_after)
             self.check_geometry_after = ""
 
-    def on_frame_configure(self) -> None:
+    def on_frame_configure(self, event: Any = None) -> None:
+        if event:
+            dw = abs(event.width - self.last_width)
+            dh = abs(event.height - self.last_height)
+
+            if (dw < self.min_geometry_change) and (dh < self.min_geometry_change):
+                return
+
+            self.last_width = event.width
+            self.last_height = event.height
+
         self.clear_geometry_after()
 
         self.check_geometry_after = self.root.after(
@@ -245,10 +258,12 @@ class App:
             self.update_bottom()
 
     def on_geometry_change(self) -> None:
+        from .display import display
         from .scrollers import scrollers
 
         self.clear_geometry_after()
         scrollers.check_all_buttons()
+        display.refresh_format()
 
     def set_geometry(self) -> None:
         from .args import args
@@ -547,13 +562,10 @@ class App:
         self.root.grid_columnconfigure(0, weight=1)
         self.root.grid_rowconfigure(0, weight=1)
         self.root.minsize(100, 100)
-
         self.setup_images()
         self.setup_focus()
         self.setup_binds()
-
-        self.main_frame.bind("<Configure>", lambda e: self.on_frame_configure())
-
+        self.main_frame.bind("<Configure>", lambda e: self.on_frame_configure(e))
         self.set_theme()
         self.set_geometry()
         self.show_window()

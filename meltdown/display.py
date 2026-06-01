@@ -38,6 +38,7 @@ class Tab:
         bottom: Bottom | None = None,
         created: bool = False,
         named: bool = False,
+        needs_format: bool = False,
     ) -> None:
         self.page = page
         self.conversation_id = conversation_id
@@ -113,10 +114,8 @@ class Display:
 
         self.book = Book(widgets.display_frame)
         self.book.on_change = lambda: self.on_tab_change()
-
         self.tabs: dict[str, Tab] = {}
         self.tab_list_menu = Menu()
-
         self.book.on_button_right_click = lambda e: self.on_tab_button_right_click(e)
         self.book.on_tab_right_click = lambda e, id: self.on_tab_right_click(e, id)
         self.book.on_tabs_click = lambda: self.on_tabs_click()
@@ -266,6 +265,10 @@ class Display:
     def select_tab(self, tab_id: str) -> None:
         if self.book.select(tab_id):
             app.update()
+            tab = self.get_tab(tab_id)
+
+            if tab and tab.needs_format:
+                self.format_text(tab_id, mode="all")
 
     def select_tab_by_number(self, num: int) -> None:
         if num < 1 or (num > len(self.book.pages)):
@@ -1715,6 +1718,12 @@ class Display:
             return None
 
         return TabConvo(tab, conversation)
+
+    def refresh_format(self) -> None:
+        for tab in self.tabs:
+            self.needs_format = True
+
+        self.format_text(mode="all")
 
 
 display = Display()
