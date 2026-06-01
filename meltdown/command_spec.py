@@ -1342,6 +1342,13 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "uploadmelt",
+            f"Start a Melt upload. {self.upload_info}",
+            lambda a=None: upload.service_picker(mode=a, service="melt"),
+            type=str,
+        )
+
+        self.add_cmd(
             "uploadmarkdown",
             f"Upload markdown to a hosting service. {self.upload_info}",
             lambda a=None: upload.upload(mode=a, format_="markdown"),

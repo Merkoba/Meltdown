@@ -7,6 +7,7 @@ from .utils import utils
 from .display import display
 from .harambe import Harambe
 from .rentry import Rentry
+from .melt import Melt
 from .dialogs import Dialog, Commands
 from .formats import formats
 from .logs import logs
@@ -49,9 +50,14 @@ class Upload:
                 action("rentry")
                 return
 
+            if args.upload_service == "melt":
+                action("melt")
+                return
+
         cmds = Commands()
         cmds.add("Harambe", lambda a: action("harambe"))
         cmds.add("Rentry", lambda a: action("rentry"))
+        cmds.add("Melt", lambda a: action("melt"))
         Dialog.show_dialog("Pick upload service", commands=cmds)
 
     def upload_picker(self, tab_id: str | None = None, mode: str = "") -> None:
@@ -109,7 +115,7 @@ class Upload:
         def action(title: str) -> None:
             self.upload(tab_id=tab_id, mode=mode, format_=fmt, title=title)
 
-        if self.service not in ["harambe"]:
+        if self.service not in ["harambe", "melt"]:
             action("")
             return
 
@@ -254,6 +260,8 @@ class Upload:
             text += args.harambe_site
         elif self.service == "rentry":
             text += args.rentry_site
+        elif self.service == "melt":
+            text += args.melt_site
         else:
             return
 
@@ -381,6 +389,16 @@ class Upload:
                     text=text,
                     tab_id=tab_id,
                     password=password,
+                    after_upload=self.after_upload,
+                )
+            except Exception as e:
+                utils.error(e)
+        elif self.service == "melt":
+            try:
+                Melt(
+                    text=text,
+                    title=title,
+                    tab_id=tab_id,
                     after_upload=self.after_upload,
                 )
             except Exception as e:

@@ -314,6 +314,7 @@ but never produce a dump."""
         self.font_family_serif = "serif"
         self.font_family_sans = "sans-serif"
         self.font_family_mono = "monospace"
+        self.melt_site = "https://melt.merkoba.com"
         self.rentry_site = "https://rentry.org"
         self.harambe_site = "https://harambe.merkoba.com"
         self.harambe_endpoint = "apiupload"
@@ -716,6 +717,7 @@ but never produce a dump."""
             "font_family_serif",
             "font_family_sans",
             "font_family_mono",
+            "melt_site",
             "rentry_site",
             "harambe_site",
             "harambe_endpoint",

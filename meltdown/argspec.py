@@ -1912,6 +1912,12 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "melt_site",
+            type=str,
+            info="The Melt site to use for uploads",
+        )
+
+        self.add_argument(
             "rentry_site",
             type=str,
             info="The Rentry site to use for uploads",
