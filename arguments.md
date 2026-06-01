@@ -2956,6 +2956,16 @@ Type: str
 
 ---
 
+### melt-site
+
+The Melt site to use for uploads
+
+Default: "https://melt.merkoba.com"
+
+Type: str
+
+---
+
 ### rentry-site
 
 The Rentry site to use for uploads

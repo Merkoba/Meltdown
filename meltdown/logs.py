@@ -301,7 +301,11 @@ class Logs:
         return self.text_details(text, conversation)
 
     def text_details(
-        self, text: str, conversation: Conversation, minimal: bool = False, include_title: bool = True
+        self,
+        text: str,
+        conversation: Conversation,
+        minimal: bool = False,
+        include_title: bool = True,
     ) -> str:
         full_text = ""
 

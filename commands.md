@@ -1194,6 +1194,12 @@ Start a Rentry upload. Optional 'all' or 'last' argument
 
 ---
 
+### uploadmelt
+
+Start a Melt upload. Optional 'all' or 'last' argument
+
+---
+
 ### uploadmarkdown
 
 Upload markdown to a hosting service. Optional 'all' or 'last' argument

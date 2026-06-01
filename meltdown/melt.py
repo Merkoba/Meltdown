@@ -13,6 +13,7 @@ from .utils import utils
 
 Action = Callable[[str, str, str], None]
 
+
 class Melt:
     def __init__(
         self,
