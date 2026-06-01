@@ -379,9 +379,17 @@ Use variations such as `/logtext2` to toggle the inclusion of the AI's thought p
 
 ## Upload <a name="upload"></a>
 
-Conversations can be uploaded to text hosting services. Currently, **rentry.org** is supported.
+Conversations can be uploaded to text hosting services.
 
-Set the edit code with `--upload-password`. If none is set, a random short word is generated automatically.
+Current services are:
+
+- melt (default, it should work without configuration)
+
+- rentry (should work without configuration)
+
+- harambe (needs account info to work)
+
+Check the args for all the upload-related arguments.
 
 After uploading, a message appears with the URL and password for easy copying. Both are also printed in the conversation window.
 
