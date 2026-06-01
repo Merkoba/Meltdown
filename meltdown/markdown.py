@@ -897,7 +897,9 @@ class Markdown:
             content_start = match_.start(0)
             line_1 = self.get_line_number(text, content_start)
             content_end = match_.end(0)
-            line_2 = self.get_line_number(text, content_end - (1 if text[content_end-1] == '\n' else 0))
+            line_2 = self.get_line_number(
+                text, content_end - (1 if text[content_end - 1] == "\n" else 0)
+            )
             matches.append((start_ln + line_1, start_ln + line_2, match_.group(0)))
 
         if not matches:
@@ -928,7 +930,9 @@ class Markdown:
             self.widget.table_counter = 0
 
         for start_line_num, end_line_num, mtch in reversed(matches):
-            start_line_content = self.widget.get(f"{start_line_num}.0", f"{start_line_num}.end")
+            start_line_content = self.widget.get(
+                f"{start_line_num}.0", f"{start_line_num}.end"
+            )
             pipe_idx = start_line_content.find("|")
 
             if pipe_idx != -1:
@@ -952,10 +956,12 @@ class Markdown:
                 clean_last = last_formatted.strip()
 
                 if last_formatted and clean_mtch.startswith(clean_last):
-                    new_rows = clean_mtch[len(clean_last):]
+                    new_rows = clean_mtch[len(clean_last) :]
 
                     if new_rows:
-                        original_mtch = original_mtch.rstrip() + "\n" + new_rows.lstrip()
+                        original_mtch = (
+                            original_mtch.rstrip() + "\n" + new_rows.lstrip()
+                        )
                 elif clean_mtch == clean_last:
                     pass
                 else:

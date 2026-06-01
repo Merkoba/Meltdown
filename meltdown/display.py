@@ -1721,7 +1721,7 @@ class Display:
 
     def refresh_format(self) -> None:
         for tab in self.tabs:
-            self.needs_format = True
+            tab.needs_format = True
 
         self.format_text(mode="all")
 

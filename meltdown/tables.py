@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 import textwrap
 
+
 class TableFormatter:
     @staticmethod
     def calculate_widths(ideal_widths: list[int], available_width: int) -> list[int]:
@@ -42,10 +43,15 @@ class TableFormatter:
         rows = []
         is_separator_row = []
 
-        for r_idx, row in enumerate(raw_lines):
+        for _, row in enumerate(raw_lines):
             r = row.strip()
-            if r.startswith("|"): r = r[1:]
-            if r.endswith("|"): r = r[:-1]
+
+            if r.startswith("|"):
+                r = r[1:]
+
+            if r.endswith("|"):
+                r = r[:-1]
+
             cols = [c.strip() for c in r.split("|")]
             is_sep = True
 
@@ -103,7 +109,10 @@ class TableFormatter:
 
             for i, cell in enumerate(row):
                 w = final_widths[i]
-                if w < 1: w = 1
+
+                if w < 1:
+                    w = 1
+
                 lines = textwrap.wrap(cell, width=w, break_long_words=True)
 
                 if not lines:
