@@ -55,6 +55,7 @@ class Tab:
         self.bottom = bottom
         self.created = created
         self.named = named
+        self.needs_format = needs_format
 
     def create(self) -> None:
         if self.created:
@@ -1720,7 +1721,7 @@ class Display:
         return TabConvo(tab, conversation)
 
     def refresh_format(self) -> None:
-        for tab in self.tabs:
+        for tab in self.tabs.values():
             tab.needs_format = True
 
         self.format_text(mode="all")

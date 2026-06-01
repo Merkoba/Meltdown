@@ -40,11 +40,11 @@ class TableFormatter:
     @staticmethod
     def format_table(raw_text: str, max_chars: int) -> str:
         raw_lines = raw_text.strip().split("\n")
-        rows = []
+        rows: list[list[str]] = []
         is_separator_row = []
 
-        for _, row in enumerate(raw_lines):
-            r = row.strip()
+        for _, raw_row in enumerate(raw_lines):
+            r = raw_row.strip()
 
             if r.startswith("|"):
                 r = r[1:]
