@@ -186,7 +186,7 @@ class Formats:
         if config.name_ai:
             obj["name_ai"] = name_ai
 
-        if config.avatar_user:
+        if config.avatar_user and include_user:
             obj["avatar_user"] = config.avatar_user
 
         if config.avatar_ai:
@@ -241,7 +241,6 @@ class Formats:
         name_user, base_name_ai = self.get_names(name_mode)
         items = self.get_items(conversation, mode)
         extra_info = self.get_extra_info(name_mode)
-
         header_labels, ref_map = self.build_model_refs(conversation)
         use_refs = False
 
@@ -266,23 +265,25 @@ class Formats:
                         else:
                             current_name_ai = f"AI ({ref_num})"
 
-                prompt = display.get_prompt(
-                    key,
-                    show_avatar=avatars,
-                    generic=generic,
-                    name_user=name_user,
-                    name_ai=current_name_ai,
-                )
+                if include_user:
+                    prompt = display.get_prompt(
+                        key,
+                        show_avatar=avatars,
+                        generic=generic,
+                        name_user=name_user,
+                        name_ai=current_name_ai,
+                    )
 
-                marker = Output.get_marker(key)
+                    marker = Output.get_marker(key)
 
-                if prompt.startswith(marker):
-                    prompt = prompt[len(marker) :]
+                    if prompt.startswith(marker):
+                        prompt = prompt[len(marker) :]
 
-                if extra_info and key == "ai":
-                    prompt += f" ({item.model})\n\n"
+                    if extra_info and key == "ai":
+                        prompt += f" ({item.model})\n\n"
 
-                log += prompt
+                    log += prompt
+
                 content = getattr(item, key)
 
                 if key == "ai":
@@ -374,18 +375,20 @@ class Formats:
                         else:
                             current_name_ai = f"AI ({ref_num})"
 
-                prompt = display.get_prompt(
-                    key,
-                    show_avatar=avatars,
-                    generic=generic,
-                    name_user=name_user,
-                    name_ai=current_name_ai,
-                )
+                if include_user:
+                    prompt = display.get_prompt(
+                        key,
+                        show_avatar=avatars,
+                        generic=generic,
+                        name_user=name_user,
+                        name_ai=current_name_ai,
+                    )
 
-                if extra_info and key == "ai":
-                    prompt += f" ({item.model})\n\n"
+                    if extra_info and key == "ai":
+                        prompt += f" ({item.model})\n\n"
 
-                log += prompt
+                    log += prompt
+
                 value = getattr(item, key).strip()
                 value = self.check_content(value, name_mode, include_thoughts)
 
