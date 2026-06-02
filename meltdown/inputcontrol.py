@@ -99,12 +99,25 @@ class InputBox(TextInput):
         if args.arrow_mode != "history":
             return ""
 
-        res = self.count("1.0", tk.INSERT, "displaylines")
+        total_lines = self.count("1.0", "end-1c", "displaylines")
+        is_single_line = not total_lines or total_lines[0] == 0
 
-        if not res or res[0] == 0:
+        if is_single_line:
             from .inputcontrol import inputcontrol
             inputcontrol.history_up()
             return "break"
+        else:
+            if self.compare(tk.INSERT, "==", "1.0"):
+                from .inputcontrol import inputcontrol
+                inputcontrol.history_up()
+                return "break"
+
+            res = self.count("1.0", tk.INSERT, "displaylines")
+
+            if not res or res[0] == 0:
+                self.mark_set(tk.INSERT, "1.0")
+                self.see(tk.INSERT)
+                return "break"
 
         return ""
 
@@ -112,12 +125,25 @@ class InputBox(TextInput):
         if args.arrow_mode != "history":
             return ""
 
-        res = self.count(tk.INSERT, "end-1c", "displaylines")
+        total_lines = self.count("1.0", "end-1c", "displaylines")
+        is_single_line = not total_lines or total_lines[0] == 0
 
-        if not res or res[0] == 0:
+        if is_single_line:
             from .inputcontrol import inputcontrol
             inputcontrol.history_down()
             return "break"
+        else:
+            if self.compare(tk.INSERT, "==", "end-1c"):
+                from .inputcontrol import inputcontrol
+                inputcontrol.history_down()
+                return "break"
+
+            res = self.count(tk.INSERT, "end-1c", "displaylines")
+
+            if not res or res[0] == 0:
+                self.mark_set(tk.INSERT, "end-1c")
+                self.see(tk.INSERT)
+                return "break"
 
         return ""
 
