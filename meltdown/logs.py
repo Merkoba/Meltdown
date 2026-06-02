@@ -387,11 +387,18 @@ class Logs:
             full_text += f"**Saved:** {date_saved}\n\n"
 
         if models:
+            model_lines: list[str] = []
+
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-                full_text += f"**Models**: {', '.join(header_labels)}"
+
+                for h in header_labels:
+                    model_lines.append(f"**Model**: {h}")
             else:
-                full_text += f"**Models:** {', '.join(models)}"
+                for m in models:
+                    model_lines.append(f"**Model**: {m}")
+
+            full_text += "\n\n".join(model_lines)
 
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text

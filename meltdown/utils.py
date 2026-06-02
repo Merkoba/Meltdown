@@ -520,7 +520,8 @@ class Utils:
         text = self.trim_words(text, length)
         return self.remove_trails(text)
 
-    def last_slash(self, text: str) -> str:
+    def model_name(self, text: str) -> str:
+        text = text.split("::")[-1]
         return text.split("/")[-1]
 
     def split_long(self, text: str, length: int = 0) -> str:
