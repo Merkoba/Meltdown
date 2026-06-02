@@ -625,7 +625,7 @@ class App:
         self.main_frame.configure(background=self.theme.background_color)
         self.root.option_add("*background", self.theme.fallback_background)
 
-        def walk(w: tk.Widget) -> None:
+        def walk(w: Any) -> None:
             if hasattr(w, "update_theme") and callable(w.update_theme):
                 w.update_theme()
                 return
@@ -636,8 +636,10 @@ class App:
             if wclass == "Label" and not hasattr(w, "is_custom_label"):
                 try:
                     w.configure(
-                        background=self.theme.background_color,
-                        foreground=self.theme.foreground_color,
+                        {
+                            "background": self.theme.background_color,
+                            "foreground": self.theme.foreground_color,
+                        }
                     )
                 except Exception:
                     pass

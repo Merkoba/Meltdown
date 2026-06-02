@@ -695,6 +695,8 @@ You can also customize border appearance:
 --border-effect-color #00ff00
 ```
 
+And there are other `theme_` args.
+
 The border effect briefly changes the border color when a response starts streaming, then reverts when finished.
 
 See [screenshots](themes.md)

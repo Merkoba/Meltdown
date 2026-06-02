@@ -224,7 +224,7 @@ class FileControl:
     def update_theme(self) -> None:
         box = self.get_filebox()
 
-        if hasattr(box, "update_theme"):
+        if box and hasattr(box, "update_theme"):
             box.update_theme()
 
 

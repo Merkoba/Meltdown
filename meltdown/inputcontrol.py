@@ -721,13 +721,15 @@ class InputControl:
             for child in self.input.master.winfo_children():
                 if child.winfo_class() == "Frame":
                     try:
-                        child.configure(background=app.theme.entry_background)
+                        child.configure({"background": app.theme.entry_background})
                     except Exception:
                         pass
                     for sub in child.winfo_children():
                         if sub.winfo_class() == "Frame":
                             try:
-                                sub.configure(background=app.theme.entry_background)
+                                sub.configure(
+                                    {"background": app.theme.entry_background}
+                                )
                             except Exception:
                                 pass
 

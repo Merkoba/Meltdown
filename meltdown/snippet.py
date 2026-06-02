@@ -211,7 +211,7 @@ class Snippet(tk.Frame):
         else:
             insert()
 
-        self.text.configure(state=state)
+        self.text.configure(state=state)  # type: ignore[call-overload]
 
     def update_size(self) -> None:
         try:

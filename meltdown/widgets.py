@@ -231,8 +231,10 @@ class Widgets:
         for child in self.model_frame.winfo_children():
             if child.winfo_class() == "Label":
                 child.configure(
-                    background=app.theme.background_color,
-                    foreground=app.theme.foreground_color,
+                    {
+                        "background": app.theme.background_color,
+                        "foreground": app.theme.foreground_color,
+                    }
                 )
 
     def get_widget(self, key: str) -> tk.Widget | None:
