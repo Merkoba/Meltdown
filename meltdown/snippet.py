@@ -192,7 +192,7 @@ class Snippet(tk.Frame):
 
         for child in self.header.winfo_children():
             if hasattr(child, "update_theme"):
-                getattr(child, "update_theme")()
+                child.update_theme()  # pyright: ignore[reportAttributeAccessIssue]
 
         # Update syntax highlighting styles
         state = str(self.text.cget("state"))

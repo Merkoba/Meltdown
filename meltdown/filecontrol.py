@@ -225,7 +225,7 @@ class FileControl:
         box = self.get_filebox()
 
         if box and hasattr(box, "update_theme"):
-            getattr(box, "update_theme")()
+            box.update_theme()  # pyright: ignore[reportAttributeAccessIssue]
 
 
 filecontrol = FileControl()

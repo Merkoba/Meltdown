@@ -232,7 +232,7 @@ class ModelControl:
         box = self.get_modelbox()
 
         if box and hasattr(box, "update_theme"):
-            getattr(box, "update_theme")()
+            box.update_theme()  # pyright: ignore[reportAttributeAccessIssue]
 
 
 modelcontrol = ModelControl()

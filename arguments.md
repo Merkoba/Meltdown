@@ -1562,11 +1562,13 @@ Type: int
 
 ---
 
-### no-smart-scroll
+### smart-scroll
 
-Don't scroll by whole lines instead of pixels for a cleaner view
+Scroll by whole lines instead of pixels for a cleaner view
 
-Action: store_false
+Default: True
+
+Action: store_true
 
 ---
 
@@ -3595,3 +3597,21 @@ Type: int
 Disable changing to the last model used in the tab automatically
 
 Action: store_false
+
+---
+
+### no-bottom-magnet
+
+Don't auto drop when close to the bottom
+
+Action: store_false
+
+---
+
+### bottom-magnet-lines
+
+How many lines is the threshold for the bottom magnet
+
+Default: 2
+
+Type: int
