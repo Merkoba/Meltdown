@@ -840,7 +840,7 @@ class Models:
 
                     app.root.after(
                         0,
-                        lambda e=e: display.print(
+                        lambda e=e: display.print(  # type: ignore
                             f"Error: {e}",
                             tab_id=tab_id,
                         ),
@@ -851,7 +851,7 @@ class Models:
             else:
                 app.root.after(
                     0,
-                    lambda e=e: display.print(
+                    lambda e=e: display.print(  # type: ignore
                         f"Error: {e}",
                         tab_id=tab_id,
                     ),
