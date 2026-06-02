@@ -2309,5 +2309,11 @@ A signals file can look like this:
             info="How long to wait for tools to respond before closing them",
         )
 
+        self.add_argument(
+            "highlight_threshold",
+            type=int,
+            info="How much pixels to drag before highlighting starts",
+        )
+
 
 argspec = ArgSpec()

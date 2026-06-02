@@ -404,6 +404,8 @@ class Output(tk.Text):
         self.checked_markers_ai: list[int] = []
         self.last_scroll_args: tuple[str, str] | None = None
         self.parent = parent
+        self.click_x = 0
+        self.click_y = 0
 
         self.word_tags = (
             "bold",
@@ -1220,10 +1222,19 @@ class Output(tk.Text):
         inputcontrol.input.deselect_all()
 
     def on_click_custom(self, event: Any) -> None:
+        self.click_x = event.x
+        self.click_y = event.y
         self.mark_set("sel_anchor", f"@{event.x},{event.y}")
         self.on_click()
 
     def on_drag_custom(self, event: Any) -> str:
+        if not self.tag_ranges("sel"):
+            dx = abs(event.x - self.click_x)
+            dy = abs(event.y - self.click_y)
+
+            if (dx < args.highlight_threshold) and (dy < args.highlight_threshold):
+                return "break"
+
         try:
             anchor = self.index("sel_anchor")
         except tk.TclError:
