@@ -840,13 +840,25 @@ class Models:
 
                     app.root.after(
                         0,
-                        lambda: display.print(
-                            "Error: model failed to stream after retrying without tools."
+                        lambda e=e: display.print(
+                            f"Error: {e}",
+                            tab_id=tab_id,
                         ),
                     )
 
                     self.stream_loading_tabs.discard(tab_id)
                     return
+            else:
+                app.root.after(
+                    0,
+                    lambda e=e: display.print(
+                        f"Error: {e}",
+                        tab_id=tab_id,
+                    ),
+                )
+
+                self.stream_loading_tabs.discard(tab_id)
+                return
 
         self.stream_loading_tabs.discard(tab_id)
 
@@ -1157,7 +1169,7 @@ class Models:
             utils.error(e)
 
             display.print(
-                "Error: Something happened that might interrupt the request.",
+                f"Error: {e}",
                 tab_id=tab_id,
             )
 
@@ -2618,11 +2630,12 @@ class Models:
             now = time.time()
 
             self.doc_creation_timestamps = [
-                t for t in self.doc_creation_timestamps if now - t < 30
+                t for t in self.doc_creation_timestamps if now - t < 60
             ]
 
-            if len(self.doc_creation_timestamps) >= 10:
-                return "Error: Document creation rate limit exceeded (max 10 per 30 seconds). Please wait."
+            # Can only make 100 documents in 60 seconds
+            if len(self.doc_creation_timestamps) >= 100:
+                return "Error: Document creation rate limit exceeded."
 
             ext = extension
             self.doc_creation_timestamps.append(now)
