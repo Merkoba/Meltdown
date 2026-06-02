@@ -329,12 +329,9 @@ class Logs:
 
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-
-                for h in header_labels:
-                    model_lines.append(f"Model: {h}")
+                model_lines.extend(map(lambda h: f"Model: {h}", header_labels))
             else:
-                for m in models:
-                    model_lines.append(f"Model: {m}")
+                model_lines.extend(map(lambda m: f"Model: {m}", models))
 
             full_text += "\n".join(model_lines)
 
@@ -398,12 +395,9 @@ class Logs:
 
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-
-                for h in header_labels:
-                    model_lines.append(f"**Model**: {h}")
+                model_lines.extend(map(lambda h: f"**Model**: {h}", header_labels))
             else:
-                for m in models:
-                    model_lines.append(f"**Model**: {m}")
+                model_lines.extend(map(lambda m: f"**Model**: {m}", models))
 
             full_text += "\n\n".join(model_lines)
 
