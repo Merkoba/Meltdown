@@ -68,6 +68,9 @@ class InputBox(TextInput):
             "<ButtonRelease-2>", lambda e: self.after_idle(self.on_middle_click_release)
         )
 
+        self.bind("<Up>", lambda e: self.on_up_arrow(e))
+        self.bind("<Down>", lambda e: self.on_down_arrow(e))
+
         if args.drag_and_drop:
             self.drop_target_register(DND_TEXT, DND_FILES)  # type: ignore
             self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
@@ -91,6 +94,32 @@ class InputBox(TextInput):
 
         display.decrease_font_input()
         return "break"
+
+    def on_up_arrow(self, event: Any) -> str:
+        if args.arrow_mode != "history":
+            return ""
+
+        res = self.count("1.0", tk.INSERT, "displaylines")
+
+        if not res or res[0] == 0:
+            from .inputcontrol import inputcontrol
+            inputcontrol.history_up()
+            return "break"
+
+        return ""
+
+    def on_down_arrow(self, event: Any) -> str:
+        if args.arrow_mode != "history":
+            return ""
+
+        res = self.count(tk.INSERT, "end-1c", "displaylines")
+
+        if not res or res[0] == 0:
+            from .inputcontrol import inputcontrol
+            inputcontrol.history_down()
+            return "break"
+
+        return ""
 
     def on_middle_click(self) -> None:
         if self.placeholder_active:
@@ -571,13 +600,6 @@ class InputControl:
             self.apply_history(inputs)
         elif self.history_index == 0:
             self.clear()
-
-    def last_history(self) -> None:
-        if self.get():
-            return
-
-        self.reset_history_index()
-        self.history_up()
 
     def set(self, text: str) -> None:
         self.input.set_text(text)

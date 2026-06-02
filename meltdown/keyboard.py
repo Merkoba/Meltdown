@@ -624,7 +624,11 @@ class Keyboard:
 
     def up_arrow(self) -> None:
         if args.arrow_mode == "history":
-            inputcontrol.last_history()
+            if getattr(inputcontrol.input, "focused", False):
+                return
+
+            if not inputcontrol.get() or (inputcontrol.history_index != -1):
+                inputcontrol.history_up()
         elif args.arrow_mode == "scroll":
             commands.run("scrollup")
 
@@ -635,7 +639,13 @@ class Keyboard:
         inputcontrol.history_up()
 
     def down_arrow(self) -> None:
-        if args.arrow_mode == "scroll":
+        if args.arrow_mode == "history":
+            if getattr(inputcontrol.input, "focused", False):
+                return
+
+            if not inputcontrol.get() or (inputcontrol.history_index != -1):
+                inputcontrol.history_down()
+        elif args.arrow_mode == "scroll":
             commands.run("scrolldown")
 
     def shift_down_arrow(self) -> None:
