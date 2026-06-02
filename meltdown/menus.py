@@ -42,6 +42,7 @@ class MenuItem:
 
 class Menu:
     current_menu: Menu | None = None
+    hide_date: int = 0
 
     @staticmethod
     def hide_all() -> None:
@@ -143,6 +144,7 @@ class Menu:
 
                 if not (x1 <= x <= x2 and y1 <= y <= y2):
                     self.hide()
+
             except tk.TclError:
                 pass
 
@@ -524,6 +526,8 @@ class Menu:
 
         if top_dialog:
             top_dialog.root.grab_set()
+
+        Menu.hide_date = utils.now()
 
     def no_item(self) -> bool:
         return self.selected_index not in self.elements

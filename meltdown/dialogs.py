@@ -62,6 +62,7 @@ class Commands:
 
 class Dialog:
     dialog_stack: ClassVar[list[Dialog]] = []
+    hide_date: int = 0
 
     @classmethod
     def current(cls) -> Dialog | None:
@@ -659,6 +660,8 @@ class Dialog:
                 top.focus()
         else:
             keyboard.block()
+
+        Dialog.hide_date = utils.now()
 
     def make_button(
         self,

@@ -384,6 +384,7 @@ but never produce a dump."""
         self.stream_timeout = 300
         self.tools_timeout = 120
         self.highlight_threshold = 3
+        self.highlight_protection = 1
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -764,6 +765,7 @@ but never produce a dump."""
             "stream_timeout",
             "tools_timeout",
             "highlight_threshold",
+            "highlight_protection",
         ]
 
         for n_item in normals:

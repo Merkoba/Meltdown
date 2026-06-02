@@ -141,6 +141,17 @@ class InputBox(TextInput):
         self.on_click()
 
     def on_drag_custom(self, event: Any) -> str:
+        if Menu.hide_date > 0:
+            if (utils.now() - Menu.hide_date) < args.highlight_protection:
+                return "break"
+
+        if Dialog.current():
+            return "break"
+
+        if Dialog.hide_date > 0:
+            if (utils.now() - Dialog.hide_date) < args.highlight_protection:
+                return "break"
+
         if not self.tag_ranges("sel"):
             dx = abs(event.x - self.click_x)
             dy = abs(event.y - self.click_y)

@@ -2315,5 +2315,11 @@ A signals file can look like this:
             info="How much pixels to drag before highlighting starts",
         )
 
+        self.add_argument(
+            "highlight_protection",
+            type=int,
+            info="How many seconds to block highlight after menus or dialogs close",
+        )
+
 
 argspec = ArgSpec()
