@@ -43,6 +43,7 @@ class Page:
         self.mode = mode
         self.tooltip = tooltip
         self.picked = False
+        self.highlighted = False
         self.tab = self.make_tab_widget()
         self.content = self.make_content_widget()
         self.pin = pin
@@ -457,7 +458,9 @@ class Book(tk.Frame):
         for page in self.pages:
             page.tab.frame.configure(background=app.theme.tab_border)
 
-            if page.mode == "ignore":
+            if page.highlighted:
+                font = app.theme.font("tab_highlight")
+            elif page.mode == "ignore":
                 font = app.theme.font("tab_alt")
             else:
                 font = app.theme.font("tab")
@@ -871,18 +874,27 @@ class Book(tk.Frame):
     def highlight(self, id_: str) -> None:
         for page in self.pages:
             if page.id == id_:
+                page.highlighted = True
                 page.tab.label.configure(font=app.theme.font("tab_highlight"))
                 break
 
     def remove_highlight(self, id_: str) -> None:
         for page in self.pages:
             if page.id == id_:
-                page.tab.label.configure(font=app.theme.font("tab"))
+                page.highlighted = False
+                if page.mode == "ignore":
+                    page.tab.label.configure(font=app.theme.font("tab_alt"))
+                else:
+                    page.tab.label.configure(font=app.theme.font("tab"))
                 break
 
     def remove_highlights(self) -> None:
         for page in self.pages:
-            page.tab.label.configure(font=app.theme.font("tab"))
+            page.highlighted = False
+            if page.mode == "ignore":
+                page.tab.label.configure(font=app.theme.font("tab_alt"))
+            else:
+                page.tab.label.configure(font=app.theme.font("tab"))
 
     def check_hide_tabs(self) -> None:
         if self.tabs_manual:
