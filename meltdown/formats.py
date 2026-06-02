@@ -38,9 +38,12 @@ class Formats:
         for it in conversation.items:
             m = getattr(it, "model", None)
 
-            if m and (m not in seen):
-                models.append(utils.model_name(m))
-                seen.add(m)
+            if m:
+                m_name = utils.model_name(m)
+
+                if m_name not in seen:
+                    models.append(m_name)
+                    seen.add(m_name)
 
         return models
 
@@ -172,6 +175,9 @@ class Formats:
             if use_refs:
                 model = o.get("model")
 
+                if model:
+                    model = utils.model_name(model)
+
                 if model in ref_map:
                     o["model_ref"] = ref_map[model]
 
@@ -257,6 +263,9 @@ class Formats:
                 if use_refs and key == "ai":
                     model = getattr(item, "model", None)
 
+                    if model:
+                        model = utils.model_name(model)
+
                     if model in ref_map:
                         ref_num = ref_map[model]
 
@@ -279,7 +288,7 @@ class Formats:
                     if prompt.startswith(marker):
                         prompt = prompt[len(marker) :]
 
-                    if extra_info and key == "ai":
+                    if extra_info and (key == "ai"):
                         prompt += f" ({item.model})\n\n"
 
                     log += prompt
@@ -367,6 +376,9 @@ class Formats:
                 if use_refs and key == "ai":
                     model = getattr(item, "model", None)
 
+                    if model:
+                        model = utils.model_name(model)
+
                     if model in ref_map:
                         ref_num = ref_map[model]
 
@@ -384,7 +396,7 @@ class Formats:
                         name_ai=current_name_ai,
                     )
 
-                    if extra_info and key == "ai":
+                    if extra_info and (key == "ai"):
                         prompt += f" ({item.model})\n\n"
 
                     log += prompt

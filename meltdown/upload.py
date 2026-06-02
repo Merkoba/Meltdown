@@ -287,12 +287,12 @@ class Upload:
             utils.copy(f"{url} ({password})")
 
         cmds = Commands()
-        cmds.add("Open", lambda a: open_url())
 
         if password:
             cmds.add("Copy All", lambda a: copy_all())
 
         cmds.add("Copy URL", lambda a: copy_url())
+        cmds.add("Open", lambda a: open_url())
 
         if password:
             msg = f"Uploaded ({password})"
