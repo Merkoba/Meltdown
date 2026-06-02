@@ -22,7 +22,7 @@ from .filecontrol import filecontrol
 
 
 if TYPE_CHECKING:
-    from .session import Conversation
+    from .session import Conversation, Item
 
 
 class Tab:

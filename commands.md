@@ -1515,3 +1515,9 @@ Toggle the document tool
 ### showsystem
 
 Show the formatted system prompt
+
+---
+
+### lastmodel
+
+Change to the last model used in the conversation
