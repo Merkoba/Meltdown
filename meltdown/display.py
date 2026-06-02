@@ -1755,5 +1755,27 @@ class Display:
 
         return False
 
+    def last_item(self, tab_id: str | None = None) -> Item | None:
+        if not tab_id:
+            tab_id = self.current_tab
+
+        tabconvo = self.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return None
+
+        if not tabconvo.convo.items:
+            return None
+
+        return tabconvo.convo.items[-1]
+
+    def last_model(self, tab_id: str | None = None) -> str | None:
+        item = self.last_item(tab_id)
+
+        if not item:
+            return None
+
+        return item.model
+
 
 display = Display()

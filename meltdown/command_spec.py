@@ -1706,5 +1706,11 @@ class CommandSpec:
             lambda a=None: system_prompt.show_system(),
         )
 
+        self.add_cmd(
+            "lastmodel",
+            "Change to the last model used in the conversation",
+            lambda a=None: modelcontrol.last_model(),
+        )
+
 
 command_spec = CommandSpec()

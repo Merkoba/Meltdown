@@ -10,6 +10,7 @@ from .config import config
 from .files import files
 from .dialogs import Dialog, Commands
 from .modelbox import ModelBox
+from .display import display
 
 
 class ModelControl:
@@ -220,6 +221,12 @@ class ModelControl:
         from .widgets import widgets
 
         widgets.show_model_menu(event)
+
+    def last_model(self) -> None:
+        model = display.last_model()
+
+        if model:
+            self.add_model(model)
 
 
 modelcontrol = ModelControl()
