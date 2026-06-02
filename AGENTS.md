@@ -1,0 +1,1 @@
+To run this project and scripts you will need to run "nix develop" first.
