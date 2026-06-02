@@ -43,8 +43,6 @@ class EntryBox(ttk.Entry):
 
         if self.placeholder_active:
             self.configure(foreground=app.theme.entry_placeholder_color)
-        else:
-            pass
 
     def do_binds(self) -> None:
         self.bind("<FocusIn>", lambda e: self.on_focus_change("in"))

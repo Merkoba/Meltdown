@@ -635,7 +635,10 @@ class App:
 
             if wclass == "Label" and not hasattr(w, "is_custom_label"):
                 try:
-                    w.configure(background=self.theme.background_color, foreground=self.theme.foreground_color)
+                    w.configure(
+                        background=self.theme.background_color,
+                        foreground=self.theme.foreground_color,
+                    )
                 except Exception:
                     pass
 
@@ -1014,7 +1017,6 @@ class App:
             "green",
             "grey",
         ]:
-
             action(name)
             return
 

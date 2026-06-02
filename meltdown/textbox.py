@@ -44,15 +44,6 @@ class TextBox(TextInput):
         self.configure(highlightbackground=app.theme.textbox_border_color)
         self.configure(highlightcolor=app.theme.textbox_border_focus_color)
 
-    def update_theme(self) -> None:
-        self.configure(font=app.theme.font("textbox"))
-        self.configure(background=app.theme.textbox_background)
-        self.configure(foreground=app.theme.textbox_foreground)
-        self.configure(insertbackground=app.theme.textbox_insert)
-        self.configure(highlightthickness=app.theme.textbox_border_width)
-        self.configure(highlightbackground=app.theme.textbox_border_color)
-        self.configure(highlightcolor=app.theme.textbox_border_focus_color)
-
         scrollbar_y = ttk.Scrollbar(
             dialog.top_frame, orient=tk.VERTICAL, style="Dialog.Vertical.TScrollbar"
         )
@@ -87,6 +78,15 @@ class TextBox(TextInput):
 
             if not args.wrap_textbox:
                 scrollbar_x.grid(row=1, column=0, sticky="ew")
+
+    def update_theme(self) -> None:
+        self.configure(font=app.theme.font("textbox"))
+        self.configure(background=app.theme.textbox_background)
+        self.configure(foreground=app.theme.textbox_foreground)
+        self.configure(insertbackground=app.theme.textbox_insert)
+        self.configure(highlightthickness=app.theme.textbox_border_width)
+        self.configure(highlightbackground=app.theme.textbox_border_color)
+        self.configure(highlightcolor=app.theme.textbox_border_focus_color)
 
     def set_binds(self) -> None:
         self.bind("<ButtonRelease-3>", lambda e: self.right_click(e))

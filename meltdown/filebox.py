@@ -385,4 +385,6 @@ class FileBox(tk.Frame):
 
             for child in item.winfo_children():
                 if isinstance(child, tk.Label):
-                    child.configure(background=bg_color, foreground=fg_color, font=app.theme.font())
+                    child.configure(
+                        background=bg_color, foreground=fg_color, font=app.theme.font()
+                    )
