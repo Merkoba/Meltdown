@@ -221,5 +221,11 @@ class FileControl:
     def forget(self, f: str, event: Any) -> None:
         files.remove_file(f)
 
+    def update_theme(self) -> None:
+        box = self.get_filebox()
+
+        if hasattr(box, "update_theme"):
+            box.update_theme()
+
 
 filecontrol = FileControl()

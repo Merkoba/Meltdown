@@ -1298,7 +1298,8 @@ class CommandSpec:
         self.add_cmd(
             "theme",
             "Show the theme menu",
-            lambda a=None: app.pick_theme(),
+            lambda a=None: app.pick_theme(a),
+            type=str,
         )
 
         self.add_cmd(

@@ -38,6 +38,14 @@ class EntryBox(ttk.Entry):
         self.do_binds()
         self.changes = Changes(self)
 
+    def update_theme(self) -> None:
+        self.configure(font=app.theme.font("entry"))
+
+        if self.placeholder_active:
+            self.configure(foreground=app.theme.entry_placeholder_color)
+        else:
+            pass
+
     def do_binds(self) -> None:
         self.bind("<FocusIn>", lambda e: self.on_focus_change("in"))
         self.bind("<FocusOut>", lambda e: self.on_focus_change("out"))

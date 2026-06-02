@@ -455,6 +455,15 @@ class Book(tk.Frame):
             return
 
         for page in self.pages:
+            page.tab.frame.configure(background=app.theme.tab_border)
+
+            if page.mode == "ignore":
+                font = app.theme.font("tab_alt")
+            else:
+                font = app.theme.font("tab")
+
+            page.tab.label.configure(font=font)
+
             if page.id == self.current_page.id:
                 page.tab.inner.configure(background=app.theme.tab_selected_background)
                 page.tab.label.configure(background=app.theme.tab_selected_background)
@@ -463,6 +472,15 @@ class Book(tk.Frame):
                 page.tab.inner.configure(background=app.theme.tab_normal_background)
                 page.tab.label.configure(background=app.theme.tab_normal_background)
                 page.tab.label.configure(foreground=app.theme.tab_normal_foreground)
+
+    def update_theme(self) -> None:
+        self.tabs_canvas.configure(background=app.theme.tabs_container_color)
+        self.tabs_container.configure(background=app.theme.tabs_container_color)
+        self.panel.configure(background=app.theme.tabs_container_color)
+        self.tabs_frame.configure(background=app.theme.tabs_container_color)
+        self.button_left.update_theme()
+        self.button_right.update_theme()
+        self.update_tab_colors()
 
     def hide_all_except(self, id_: str) -> None:
         for page in self.pages:

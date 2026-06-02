@@ -228,5 +228,11 @@ class ModelControl:
         if model:
             self.add_model(model)
 
+    def update_theme(self) -> None:
+        box = self.get_modelbox()
+
+        if hasattr(box, "update_theme"):
+            box.update_theme()
+
 
 modelcontrol = ModelControl()

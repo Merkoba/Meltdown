@@ -209,6 +209,29 @@ class Widgets:
         self.files_menu = Menu()
         self.inputs_menu = Menu()
 
+    def update_theme(self) -> None:
+        self.model_frame.configure(background=app.theme.background_color)
+        self.display_frame.configure(background=app.theme.background_color)
+        self.frame_data_file.frame.configure(background=app.theme.background_color)
+        self.input_frame.configure(background=app.theme.background_color)
+        self.main_menu_button.update_theme()
+        self.model_menu_button.update_theme()
+        self.new_button.update_theme()
+        self.stop_button.update_theme()
+        self.clear_button.update_theme()
+        self.top_button.update_theme()
+        self.save_button.update_theme()
+        self.upload_button.update_theme()
+        self.close_button.update_theme()
+        self.more_menu_button.update_theme()
+
+        for btn in self.top_custom_buttons:
+            btn.update_theme()
+
+        for child in self.model_frame.winfo_children():
+            if child.winfo_class() == "Label":
+                child.configure(background=app.theme.background_color, foreground=app.theme.foreground_color)
+
     def get_widget(self, key: str) -> tk.Widget | None:
         if key == "files":
             return filecontrol.get_filebox()

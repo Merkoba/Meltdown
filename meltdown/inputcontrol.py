@@ -372,6 +372,23 @@ class InputBox(TextInput):
 
         self.check_placeholder()
 
+    def update_theme(self) -> None:
+        self.configure(font=app.theme.font("input"))
+        self.configure(background=app.theme.entry_background)
+        self.configure(foreground=app.theme.entry_foreground)
+        self.configure(insertbackground=app.theme.entry_insert)
+
+        self.configure(
+            selectbackground=app.theme.entry_selection_background,
+            selectforeground=app.theme.entry_selection_foreground,
+        )
+
+        self.configure(highlightbackground=app.theme.entry_background)
+        self.configure(highlightcolor=app.theme.entry_background)
+
+        if self.placeholder_active:
+            self.configure(foreground=app.theme.entry_placeholder_color)
+
 
 class InputControl:
     def __init__(self) -> None:
@@ -696,6 +713,23 @@ class InputControl:
             from .app import app
 
             self.input.configure(font=app.theme.font("input"))
+
+    def update_theme(self) -> None:
+        if hasattr(self, "input"):
+            self.input.update_theme()
+
+            for child in self.input.master.winfo_children():
+                if child.winfo_class() == "Frame":
+                    try:
+                        child.configure(background=app.theme.entry_background)
+                    except Exception:
+                        pass
+                    for sub in child.winfo_children():
+                        if sub.winfo_class() == "Frame":
+                            try:
+                                sub.configure(background=app.theme.entry_background)
+                            except Exception:
+                                pass
 
     def setup(self) -> None:
         path = paths.autocomplete

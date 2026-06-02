@@ -44,6 +44,15 @@ class TextBox(TextInput):
         self.configure(highlightbackground=app.theme.textbox_border_color)
         self.configure(highlightcolor=app.theme.textbox_border_focus_color)
 
+    def update_theme(self) -> None:
+        self.configure(font=app.theme.font("textbox"))
+        self.configure(background=app.theme.textbox_background)
+        self.configure(foreground=app.theme.textbox_foreground)
+        self.configure(insertbackground=app.theme.textbox_insert)
+        self.configure(highlightthickness=app.theme.textbox_border_width)
+        self.configure(highlightbackground=app.theme.textbox_border_color)
+        self.configure(highlightcolor=app.theme.textbox_border_focus_color)
+
         scrollbar_y = ttk.Scrollbar(
             dialog.top_frame, orient=tk.VERTICAL, style="Dialog.Vertical.TScrollbar"
         )
@@ -61,7 +70,6 @@ class TextBox(TextInput):
 
         scrollbar_y.configure(command=self.yview)
         scrollbar_x.configure(command=self.xview)
-
         self.maxed = False
         self.dialog = dialog
         self.cmd_ok = cmd_ok
@@ -72,7 +80,6 @@ class TextBox(TextInput):
         self.show_cancel = show_cancel
         self.ok_label = ok_label
         self.set_binds()
-
         self.grid(row=0, column=0, padx=3, pady=3, sticky="nsew")
 
         if args.scrollbars:

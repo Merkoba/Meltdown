@@ -125,6 +125,17 @@ class Display:
         self.book.on_reorder = lambda: self.update_session()
         self.book.on_num_tabs_change = lambda n: self.on_num_tabs_change(n)
 
+    def update_theme(self) -> None:
+        if hasattr(self.book, "update_theme"):
+            self.book.update_theme()
+        for tab in self.tabs.values():
+            if tab.output:
+                tab.output.update_theme()
+
+            if tab.bottom:
+                if hasattr(tab.bottom, "update_theme"):
+                    tab.bottom.update_theme()
+
     def new_tab(
         self,
         name: str | None = None,

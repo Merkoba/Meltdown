@@ -323,3 +323,19 @@ class ModelBox(tk.Frame):
             return
 
         self.add_model(text)
+
+    def update_theme(self) -> None:
+        from .app import app
+
+        self.configure(background=app.theme.dialog_background)
+        self.canvas.configure(background=app.theme.dialog_background)
+        self.inner_frame.configure(background=app.theme.dialog_background)
+        bg_color = app.theme.button_background
+        fg_color = app.theme.button_foreground
+
+        for item in self.items:
+            item.configure(background=bg_color)
+
+            for child in item.winfo_children():
+                if isinstance(child, tk.Label):
+                    child.configure(background=bg_color, foreground=fg_color, font=app.theme.font())

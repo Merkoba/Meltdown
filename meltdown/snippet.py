@@ -37,6 +37,14 @@ class SnippetLabel(tk.Label):
         self.configure(foreground=fg_color)
         self.configure(background=bg_color)
 
+    def update_theme(self) -> None:
+        font = app.theme.get_output_font(True)
+        fg_color = app.theme.snippet_header_foreground
+        bg_color = app.theme.snippet_header_background
+        self.configure(font=font)
+        self.configure(foreground=fg_color)
+        self.configure(background=bg_color)
+
 
 class SnippetButton(tk.Label):
     def __init__(self, parent: tk.Widget, text: str) -> None:
@@ -60,6 +68,14 @@ class SnippetButton(tk.Label):
 
         self.bind("<Enter>", on_enter)
         self.bind("<Leave>", on_leave)
+
+    def update_theme(self) -> None:
+        font = app.theme.get_output_font(True)
+        fg_color = app.theme.snippet_header_foreground
+        bg_color = app.theme.snippet_header_background
+        self.configure(font=font)
+        self.configure(foreground=fg_color)
+        self.configure(background=bg_color)
 
 
 # Add to your argument parser so it can be configured:
@@ -159,6 +175,43 @@ class Snippet(tk.Frame):
         self.text.configure(font=app.theme.get_snippet_font())
         self.update_size()
         self.setup_bindings()
+
+    def update_theme(self) -> None:
+        self.configure(background=app.theme.snippet_background)
+        self.header.configure(background=app.theme.snippet_header_background)
+        self.text_container.configure(background=app.theme.snippet_background)
+        self.text.configure(background=app.theme.snippet_background)
+        self.text.configure(foreground=app.theme.snippet_foreground)
+        self.text.configure(font=app.theme.get_snippet_font())
+
+        self.text.tag_configure(
+            "sel",
+            background=app.theme.snippet_selection_background,
+            foreground=app.theme.snippet_selection_foreground,
+        )
+
+        for child in self.header.winfo_children():
+            if hasattr(child, "update_theme"):
+                child.update_theme()
+
+        # Update syntax highlighting styles
+        state = str(self.text.cget("state"))
+        self.text.configure(state="normal")
+        self.text.delete("1.0", tk.END)
+
+        def insert() -> None:
+            self.text.insert("1.0", self.content)
+
+        if self.language and args.syntax_highlighting:
+            try:
+                if not self.syntax_highlighter():
+                    insert()
+            except Exception:
+                insert()
+        else:
+            insert()
+
+        self.text.configure(state=state)
 
     def update_size(self) -> None:
         try:

@@ -142,3 +142,7 @@ class ButtonBox(tk.Frame):
 
     def set_font(self, font: tuple[str, int, str]) -> None:
         self.label.configure(font=font)
+
+    def update_theme(self) -> None:
+        self.set_style(self.style)
+        self.label.configure(font=app.theme.font("button"))

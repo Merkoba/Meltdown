@@ -669,6 +669,26 @@ class Output(tk.Text):
         ):
             self.tag_lower(tag)
 
+    def update_theme(self) -> None:
+        from .app import app
+
+        obg = args.theme_background or app.theme.output_background
+        ofg = args.theme_foreground or app.theme.output_foreground
+
+        self.configure(
+            background=obg,
+            foreground=ofg,
+        )
+
+        self.configure_tags()
+
+        try:
+            for snippet in self.snippets:
+                if hasattr(snippet, "update_theme"):
+                    snippet.update_theme()
+        except tk.TclError:
+            pass
+
     def set_text(self, text: str) -> None:
         self.enable()
         self.delete("1.0", tk.END)

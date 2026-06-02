@@ -612,6 +612,46 @@ class App:
 
         self.theme.setup()
 
+    def apply_theme(self) -> None:
+        from .args import args
+        from .widgets import widgets
+        from .display import display
+        from .inputcontrol import inputcontrol
+
+        self.set_theme()
+        abc = args.border_color
+        bc = abc if abc else self.theme.background_color
+        self.root.configure(background=bc)
+        self.main_frame.configure(background=self.theme.background_color)
+        self.root.option_add("*background", self.theme.fallback_background)
+
+        def walk(w: tk.Widget) -> None:
+            if hasattr(w, "update_theme") and callable(w.update_theme):
+                w.update_theme()
+                return
+
+            # Apply some generic updates if safe
+            wclass = w.winfo_class()
+
+            if wclass == "Label" and not hasattr(w, "is_custom_label"):
+                try:
+                    w.configure(background=self.theme.background_color, foreground=self.theme.foreground_color)
+                except Exception:
+                    pass
+
+            for child in w.winfo_children():
+                walk(child)
+
+        walk(self.root)
+
+        # Explicit calls for global controllers if needed
+        if hasattr(display, "update_theme"):
+            display.update_theme()
+        if hasattr(widgets, "update_theme"):
+            widgets.update_theme()
+        if hasattr(inputcontrol, "update_theme"):
+            inputcontrol.update_theme()
+
     def setup_binds(self) -> None:
         self.main_frame.bind("<Button-1>", lambda e: self.on_frame_click())
 
@@ -956,13 +996,27 @@ class App:
 
         self.run_program(args.response_program, text)
 
-    def pick_theme(self) -> None:
+    def pick_theme(self, name: str = "") -> None:
         from .config import config
         from .dialogs import Dialog, Commands
 
         def action(name: str) -> None:
             config.set("theme", name)
-            Dialog.show_message("Reset to apply changes.")
+            self.apply_theme()
+
+        if name and name in [
+            "dark",
+            "light",
+            "contrast",
+            "melt",
+            "purple",
+            "red",
+            "green",
+            "grey",
+        ]:
+
+            action(name)
+            return
 
         cmds = Commands()
         cmds.add("Green", lambda a: action("green"))

@@ -684,7 +684,7 @@ There are various color themes are available:
 - Light
 - Dark
 
-Switch themes from the main menu or with `/theme`. A restart is required for the change to take effect.
+Switch themes from the main menu or with `/theme`.
 
 You can also customize border appearance:
 

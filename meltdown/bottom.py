@@ -212,3 +212,11 @@ class Bottom(tk.Frame):
         button.set_bind("<Button-5>", lambda e: self.scroll_down())
         button.set_bind("<Button-2>", lambda e: self.autoscroll_down())
         button.set_bind("<Button-3>", lambda e: self.to_top())
+
+    def update_theme(self) -> None:
+        self.bottom_button.update_theme()
+        self.up_button.update_theme()
+        self.down_button.update_theme()
+        self.autoscroll_slower_button.update_theme()
+        self.autoscroll_button.update_theme()
+        self.autoscroll_faster_button.update_theme()
