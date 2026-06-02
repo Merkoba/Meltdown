@@ -1059,9 +1059,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "no_smart_scroll",
-            action="store_false",
-            info="Don't scroll by whole lines instead of pixels for a cleaner view",
+            "smart_scroll",
+            action="store_true",
+            info="Scroll by whole lines instead of pixels for a cleaner view",
         )
 
         self.add_argument(
@@ -2325,6 +2325,18 @@ A signals file can look like this:
             "no_auto_last_model",
             action="store_false",
             info="Disable changing to the last model used in the tab automatically",
+        )
+
+        self.add_argument(
+            "no_bottom_magnet",
+            action="store_false",
+            info="Don't auto drop when close to the bottom",
+        )
+
+        self.add_argument(
+            "bottom_magnet_lines",
+            type=int,
+            info="How many lines is the threshold for the bottom magnet",
         )
 
 

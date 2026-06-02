@@ -821,14 +821,16 @@ class Output(tk.Text):
 
             self.yview_scroll(amount, "pixels")
 
-        threshold = 1.0 - self.get_fraction(3)
+        if args.bottom_magnet:
+            threshold = 1.0 - self.get_fraction(args.bottom_magnet_lines)
 
-        if self.yview()[1] >= threshold:
-            self.display.to_bottom(self.tab_id)
+            if self.yview()[1] >= threshold:
+                self.display.to_bottom(self.tab_id)
 
-            if check:
-                self.check_auto_bottom("down")
-            return
+                if check:
+                    self.check_auto_bottom("down")
+
+                return
 
         if check:
             self.check_auto_bottom("down")

@@ -386,6 +386,8 @@ but never produce a dump."""
         self.highlight_threshold = 3
         self.highlight_protection = 1
         self.auto_last_model = True
+        self.bottom_magnet = True
+        self.bottom_magnet_lines = 2
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -494,8 +496,8 @@ but never produce a dump."""
             ("no_spellcheck_input", "spellcheck_input"),
             ("no_spellcheck_write", "spellcheck_write"),
             ("no_upload_user", "upload_user"),
-            ("no_smart_scroll", "smart_scroll"),
             ("no_auto_last_model", "auto_last_model"),
+            ("no_bottom_magnet", "bottom_magnet"),
         ]
 
         for r_item in other_name:
@@ -768,6 +770,8 @@ but never produce a dump."""
             "tools_timeout",
             "highlight_threshold",
             "highlight_protection",
+            "smart_scroll",
+            "bottom_magnet_lines",
         ]
 
         for n_item in normals:
