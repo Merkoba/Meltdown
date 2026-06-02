@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 # Standard
-import io
 import os
+os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
+
+import io
 import json
 import base64
 import threading
@@ -764,6 +766,7 @@ class Models:
         from litellm import completion
         from litellm.exceptions import AuthenticationError
 
+        litellm.telemetry = False
         litellm.drop_params = True
 
         if args.debug:
