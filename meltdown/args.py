@@ -383,7 +383,7 @@ but never produce a dump."""
         self.max_prompt_length = 2000
         self.stream_timeout = 300
         self.tools_timeout = 120
-        self.highlight_threshold = 5
+        self.highlight_threshold = 3
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)

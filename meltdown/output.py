@@ -1235,29 +1235,12 @@ class Output(tk.Text):
             if (dx < args.highlight_threshold) and (dy < args.highlight_threshold):
                 return "break"
 
-        try:
-            anchor = self.index("sel_anchor")
-        except tk.TclError:
-            self.mark_set("sel_anchor", f"@{event.x},{event.y}")
-            anchor = self.index("sel_anchor")
-
-        self.tag_remove("sel", "1.0", tk.END)
-
-        # Real-time boundary auto-scroll
         if event.y < 0:
             self.yview_scroll(-1, "units")
         elif event.y > self.winfo_height():
             self.yview_scroll(1, "units")
 
-        curr = self.index(f"@{event.x},{event.y}")
-
-        if self.compare(curr, "<", anchor):
-            self.tag_add("sel", curr, anchor)
-        else:
-            self.tag_add("sel", anchor, curr)
-
-        self.mark_set(tk.INSERT, curr)
-        return "break"
+        return ""
 
     def on_button_release(self, event: Any) -> None:
         selected = self.get_selected_text()
