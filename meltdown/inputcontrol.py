@@ -104,20 +104,21 @@ class InputBox(TextInput):
 
         if is_single_line:
             from .inputcontrol import inputcontrol
+
             inputcontrol.history_up()
             return "break"
-        else:
-            if self.compare(tk.INSERT, "==", "1.0"):
-                from .inputcontrol import inputcontrol
-                inputcontrol.history_up()
-                return "break"
+        if self.compare(tk.INSERT, "==", "1.0"):
+            from .inputcontrol import inputcontrol
 
-            res = self.count("1.0", tk.INSERT, "displaylines")
+            inputcontrol.history_up()
+            return "break"
 
-            if not res or res[0] == 0:
-                self.mark_set(tk.INSERT, "1.0")
-                self.see(tk.INSERT)
-                return "break"
+        res = self.count("1.0", tk.INSERT, "displaylines")
+
+        if not res or res[0] == 0:
+            self.mark_set(tk.INSERT, "1.0")
+            self.see(tk.INSERT)
+            return "break"
 
         return ""
 
@@ -130,20 +131,21 @@ class InputBox(TextInput):
 
         if is_single_line:
             from .inputcontrol import inputcontrol
+
             inputcontrol.history_down()
             return "break"
-        else:
-            if self.compare(tk.INSERT, "==", "end-1c"):
-                from .inputcontrol import inputcontrol
-                inputcontrol.history_down()
-                return "break"
+        if self.compare(tk.INSERT, "==", "end-1c"):
+            from .inputcontrol import inputcontrol
 
-            res = self.count(tk.INSERT, "end-1c", "displaylines")
+            inputcontrol.history_down()
+            return "break"
 
-            if not res or res[0] == 0:
-                self.mark_set(tk.INSERT, "end-1c")
-                self.see(tk.INSERT)
-                return "break"
+        res = self.count(tk.INSERT, "end-1c", "displaylines")
+
+        if not res or res[0] == 0:
+            self.mark_set(tk.INSERT, "end-1c")
+            self.see(tk.INSERT)
+            return "break"
 
         return ""
 
