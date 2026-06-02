@@ -1059,9 +1059,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "smart_scroll",
-            action="store_true",
-            info="Scroll by whole lines instead of pixels for a cleaner view",
+            "no_smart_scroll",
+            action="store_false",
+            info="Don't scroll by whole lines instead of pixels for a cleaner view",
         )
 
         self.add_argument(
@@ -2319,6 +2319,12 @@ A signals file can look like this:
             "highlight_protection",
             type=int,
             info="How many seconds to block highlight after menus or dialogs close",
+        )
+
+        self.add_argument(
+            "no_auto_last_model",
+            action="store_false",
+            info="Disable changing to the last model used in the tab automatically",
         )
 
 

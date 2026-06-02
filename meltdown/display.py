@@ -299,6 +299,8 @@ class Display:
         self.current_tab_object = self.get_tab(tab_id)
 
     def on_tab_change(self) -> None:
+        from .modelcontrol import modelcontrol
+
         self.update_current_tab()
         tab = self.get_current_tab()
 
@@ -322,6 +324,9 @@ class Display:
         autoscroll.stop()
         tab.get_output().reset_drag()
         self.check_scroll_buttons()
+
+        if args.auto_last_model:
+            modelcontrol.last_model()
 
     def show_intro(self, tab_id: str) -> None:
         if not args.show_intro:

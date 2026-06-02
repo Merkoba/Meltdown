@@ -198,7 +198,7 @@ but never produce a dump."""
         self.confirm_exit = False
         self.fill_prompt = True
         self.scroll_pixels = 50
-        self.smart_scroll = False
+        self.smart_scroll = True
         self.smart_scroll_lines = 2
         self.auto_bottom = True
         self.use_keywords = True
@@ -385,6 +385,7 @@ but never produce a dump."""
         self.tools_timeout = 120
         self.highlight_threshold = 3
         self.highlight_protection = 1
+        self.auto_last_model = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -493,6 +494,8 @@ but never produce a dump."""
             ("no_spellcheck_input", "spellcheck_input"),
             ("no_spellcheck_write", "spellcheck_write"),
             ("no_upload_user", "upload_user"),
+            ("no_smart_scroll", "smart_scroll"),
+            ("no_auto_last_model", "auto_last_model"),
         ]
 
         for r_item in other_name:
@@ -586,7 +589,6 @@ but never produce a dump."""
             "gestures_up",
             "gestures_down",
             "scroll_pixels",
-            "smart_scroll",
             "smart_scroll_lines",
             "confirm_exit",
             "snippets_font",
