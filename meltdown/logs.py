@@ -320,17 +320,16 @@ class Logs:
         multi_models = len(models) > 1
         header_labels: list[str] | None = None
 
+        if not minimal:
+            date_saved = utils.to_date(utils.now())
+            full_text += f"Saved: {date_saved}\n"
+
         if models:
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-                full_text += f"Models: {', '.join(header_labels)}\n"
+                full_text += f"Models: {', '.join(header_labels)}"
             else:
-                full_text += f"Models: {', '.join(models)}\n"
-
-        date_saved = utils.to_date(utils.now())
-
-        if not minimal:
-            full_text += f"Saved: {date_saved}"
+                full_text += f"Models: {', '.join(models)}"
 
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text
@@ -383,17 +382,16 @@ class Logs:
         multi_models = len(models) > 1
         header_labels: list[str] | None = None
 
+        if not minimal:
+            date_saved = utils.to_date(utils.now())
+            full_text += f"**Saved:** {date_saved}\n\n"
+
         if models:
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-                full_text += f"**Models**: {', '.join(header_labels)}\n\n"
+                full_text += f"**Models**: {', '.join(header_labels)}"
             else:
-                full_text += f"**Models:** {', '.join(models)}\n\n"
-
-        date_saved = utils.to_date(utils.now())
-
-        if not minimal:
-            full_text += f"**Saved:** {date_saved}"
+                full_text += f"**Models:** {', '.join(models)}"
 
         full_text += f"\n\n{self.separator}\n\n"
         full_text += text

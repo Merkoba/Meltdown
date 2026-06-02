@@ -39,7 +39,7 @@ class Formats:
             m = getattr(it, "model", None)
 
             if m and (m not in seen):
-                models.append(m)
+                models.append(utils.last_slash(m))
                 seen.add(m)
 
         return models
