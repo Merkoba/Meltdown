@@ -16,16 +16,7 @@ class Search:
         except Exception:
             pass
 
-        # 2. Try Wikipedia API (fast, reliable for entities)
-        try:
-            wiki_result = self.search_wikipedia(query)
-
-            if wiki_result and (len(wiki_result) > 100):
-                return wiki_result
-        except Exception:
-            pass
-
-        # 3. Try DuckDuckGo HTML Scrape
+        # 2. Try DuckDuckGo HTML Scrape
         try:
             ddg_html_result = self.duckduckgo_html_search(query)
 

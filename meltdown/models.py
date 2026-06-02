@@ -146,6 +146,23 @@ class Models:
                     },
                 },
             },
+            {
+                "type": "function",
+                "function": {
+                    "name": "search_wikipedia",
+                    "description": "Search Wikipedia for exact, factual information about entities, historical events, people, places, or concepts. Use this when you need reliable encyclopedia information.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "query": {
+                                "type": "string",
+                                "description": "The Wikipedia search query to use. Use direct names or concepts.",
+                            }
+                        },
+                        "required": ["query"],
+                    },
+                },
+            },
         ]
 
         self.image_tool_def = [
@@ -239,6 +256,7 @@ class Models:
         self.toolfuncs: dict[str, Callable[..., Any]] = {
             "web_search": self.web_search,
             "read_url": self.read_url,
+            "search_wikipedia": self.search_wikipedia,
             "memory_tool": self.handle_memory_tool,
             "generate_image": self.tool_generate_image,
             "create_document": self.tool_create_document,
@@ -2038,6 +2056,14 @@ class Models:
             return search.read_url(url)
         except Exception as e:
             error_msg = f"Error reading URL: {e}"
+            utils.error(error_msg)
+            return error_msg
+
+    def search_wikipedia(self, query: str) -> str:
+        try:
+            return search.search_wikipedia(query)
+        except Exception as e:
+            error_msg = f"Error performing Wikipedia search: {e}"
             utils.error(error_msg)
             return error_msg
 
