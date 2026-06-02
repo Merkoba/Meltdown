@@ -3569,3 +3569,23 @@ How long to wait for tools to respond before closing them
 Default: 120
 
 Type: int
+
+---
+
+### highlight-threshold
+
+How much pixels to drag before highlighting starts
+
+Default: 3
+
+Type: int
+
+---
+
+### highlight-protection
+
+How many seconds to block highlight after menus or dialogs close
+
+Default: 1
+
+Type: int

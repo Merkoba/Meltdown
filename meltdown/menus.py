@@ -42,7 +42,7 @@ class MenuItem:
 
 class Menu:
     current_menu: Menu | None = None
-    hide_date: int = 0
+    hide_date: float = 0
 
     @staticmethod
     def hide_all() -> None:

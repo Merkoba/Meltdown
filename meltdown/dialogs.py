@@ -62,7 +62,7 @@ class Commands:
 
 class Dialog:
     dialog_stack: ClassVar[list[Dialog]] = []
-    hide_date: int = 0
+    hide_date: float = 0
 
     @classmethod
     def current(cls) -> Dialog | None:
