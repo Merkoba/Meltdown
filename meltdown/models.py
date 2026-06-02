@@ -593,7 +593,7 @@ class Models:
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
         log_dict["files"] = original_files
-        log_dict["model"] = utils.last_slash(model)
+        log_dict["model"] = model
         log_dict["seed"] = config.seed
         log_dict["history"] = config.history
         log_dict["max_tokens"] = config.max_tokens
