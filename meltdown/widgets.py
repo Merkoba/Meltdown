@@ -237,6 +237,20 @@ class Widgets:
                     }
                 )
 
+        for name in ["details_1", "details_2"]:
+            main_frame = getattr(self, f"{name}_frame", None)
+            
+            if main_frame:
+                main_frame.configure(background=app.theme.background_color)
+                
+                for child in main_frame.winfo_children():
+                    if child.winfo_class() in ("Frame", "Canvas"):
+                        child.configure(background=app.theme.background_color)
+                        
+                        for grandchild in child.winfo_children():
+                            if grandchild.winfo_class() in ("Frame", "Canvas"):
+                                grandchild.configure(background=app.theme.background_color)
+
     def get_widget(self, key: str) -> tk.Widget | None:
         if key == "files":
             return filecontrol.get_filebox()
