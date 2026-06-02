@@ -1562,13 +1562,11 @@ Type: int
 
 ---
 
-### smart-scroll
+### no-smart-scroll
 
-Scroll by whole lines instead of pixels for a cleaner view
+Don't scroll by whole lines instead of pixels for a cleaner view
 
-Default: False
-
-Action: store_true
+Action: store_false
 
 ---
 
@@ -3589,3 +3587,11 @@ How many seconds to block highlight after menus or dialogs close
 Default: 1
 
 Type: int
+
+---
+
+### no-auto-last-model
+
+Disable changing to the last model used in the tab automatically
+
+Action: store_false
