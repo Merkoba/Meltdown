@@ -280,7 +280,12 @@ but never produce a dump."""
         self.upload_password = ""
         self.upload_name_user = ""
         self.upload_name_ai = ""
-        self.upload_user = True
+        self.upload_title = ""
+        self.upload_service = ""
+        self.upload_format = ""
+        self.upload_privacy = ""
+        self.upload_prompts = True
+        self.upload_thoughts = True
         self.signals = ""
         self.config_dir = ""
         self.data_dir = ""
@@ -323,10 +328,6 @@ but never produce a dump."""
         self.harambe_endpoint = "apiupload"
         self.harambe_username = ""
         self.harambe_password = ""
-        self.upload_service = ""
-        self.upload_format = ""
-        self.upload_privacy = ""
-        self.upload_thoughts = ""
         self.say_user_message = "Say this"
         self.script_format = "text"
         self.task_debounce = True
@@ -341,13 +342,11 @@ but never produce a dump."""
         self.bound_highlights = False
         self.input_placeholder = "Ask something to the AI"
         self.tooltip_count = True
-        self.upload_title = ""
         self.auto_scroll = True
         self.auto_scroll_response = True
         self.show_thinking = True
         self.strip_thoughts = True
         self.strip_thoughts_logs = True
-        self.strip_thoughts_uploads = True
         self.strip_thoughts_copy = True
         self.strip_thoughts_views = False
         self.snippet_button_explain = True
@@ -480,7 +479,6 @@ but never produce a dump."""
             ("no_show_thinking", "show_thinking"),
             ("no_strip_thoughts", "strip_thoughts"),
             ("no_strip_thoughts_logs", "strip_thoughts_logs"),
-            ("no_strip_thoughts_uploads", "strip_thoughts_uploads"),
             ("no_strip_thoughts_copy", "strip_thoughts_copy"),
             ("no_snippet_button_explain", "snippet_button_explain"),
             ("no_snippet_button_shell", "snippet_button_shell"),
@@ -495,7 +493,8 @@ but never produce a dump."""
             ("no_clear_intro", "clear_intro"),
             ("no_spellcheck_input", "spellcheck_input"),
             ("no_spellcheck_write", "spellcheck_write"),
-            ("no_upload_user", "upload_user"),
+            ("no_upload_prompts", "upload_prompts"),
+            ("no_upload_thoughts", "upload_thoughts"),
             ("no_auto_last_model", "auto_last_model"),
             ("no_bottom_magnet", "bottom_magnet"),
         ]
@@ -693,9 +692,6 @@ but never produce a dump."""
             "documents_dir",
             "log_name_user",
             "log_name_ai",
-            "upload_password",
-            "upload_name_user",
-            "upload_name_ai",
             "generic_names_logs",
             "generic_names_uploads",
             "signals",
@@ -735,11 +731,13 @@ but never produce a dump."""
             "harambe_endpoint",
             "harambe_username",
             "harambe_password",
+            "upload_password",
+            "upload_name_user",
+            "upload_name_ai",
             "upload_service",
             "upload_format",
             "upload_title",
             "upload_privacy",
-            "upload_thoughts",
             "say_user_message",
             "script_format",
             "task_debounce_delay",

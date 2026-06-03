@@ -134,7 +134,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
-        include_user: bool = True,
+        include_prompts: bool = True,
     ) -> str:
         ensure_ascii = args.ascii_logs
 
@@ -144,7 +144,7 @@ class Formats:
             mode=mode,
             name_mode=name_mode,
             include_thoughts=include_thoughts,
-            include_user=include_user,
+            include_prompts=include_prompts,
         )
 
     def to_json(
@@ -154,7 +154,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
-        include_user: bool = True,
+        include_prompts: bool = True,
     ) -> str:
         obj = conversation.to_dict()
         items = self.get_items(conversation, mode)
@@ -181,18 +181,18 @@ class Formats:
                 if model in ref_map:
                     o["model_ref"] = ref_map[model]
 
-            if not include_user:
+            if not include_prompts:
                 o.pop("user", None)
 
         name_user, name_ai = self.get_names(name_mode)
 
-        if config.name_user and include_user:
+        if config.name_user and include_prompts:
             obj["name_user"] = name_user
 
         if config.name_ai:
             obj["name_ai"] = name_ai
 
-        if config.avatar_user and include_user:
+        if config.avatar_user and include_prompts:
             obj["avatar_user"] = config.avatar_user
 
         if config.avatar_ai:
@@ -206,7 +206,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
-        include_user: bool = True,
+        include_prompts: bool = True,
     ) -> str:
         if mode == "minimal":
             avatars = False
@@ -228,7 +228,7 @@ class Formats:
             mode=mode,
             name_mode=name_mode,
             include_thoughts=include_thoughts,
-            include_user=include_user,
+            include_prompts=include_prompts,
         )
 
     def to_text(
@@ -241,7 +241,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
-        include_user: bool = True,
+        include_prompts: bool = True,
     ) -> str:
         log = ""
         name_user, base_name_ai = self.get_names(name_mode)
@@ -255,7 +255,7 @@ class Formats:
 
         for i, item in enumerate(items):
             for key in ["user", "ai"]:
-                if key == "user" and (not include_user):
+                if key == "user" and (not include_prompts):
                     continue
 
                 current_name_ai = base_name_ai
@@ -274,7 +274,7 @@ class Formats:
                         else:
                             current_name_ai = f"AI ({ref_num})"
 
-                if include_user:
+                if include_prompts:
                     prompt = display.get_prompt(
                         key,
                         show_avatar=avatars,
@@ -320,7 +320,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
-        include_user: bool = True,
+        include_prompts: bool = True,
     ) -> str:
         avatars = self.get_avatars(name_mode)
         separate = self.get_separate(name_mode)
@@ -336,7 +336,7 @@ class Formats:
             mode=mode,
             name_mode=name_mode,
             include_thoughts=include_thoughts,
-            include_user=include_user,
+            include_prompts=include_prompts,
         )
 
     def to_markdown(
@@ -349,7 +349,7 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
-        include_user: bool = True,
+        include_prompts: bool = True,
     ) -> str:
         log = ""
         items = self.get_items(conversation, mode)
@@ -368,7 +368,7 @@ class Formats:
 
         for i, item in enumerate(items):
             for key in ["user", "ai"]:
-                if key == "user" and (not include_user):
+                if key == "user" and (not include_prompts):
                     continue
 
                 current_name_ai = base_name_ai
@@ -387,7 +387,7 @@ class Formats:
                         else:
                             current_name_ai = f"AI ({ref_num})"
 
-                if include_user:
+                if include_prompts:
                     prompt = display.get_prompt(
                         key,
                         show_avatar=avatars,
@@ -431,13 +431,13 @@ class Formats:
         mode: str = "all",
         name_mode: str = "normal",
         include_thoughts: bool = False,
-        include_user: bool = True,
+        include_prompts: bool = True,
     ) -> str:
         items = self.get_items(conversation, "all")
         text = ""
 
         for item in items:
-            if item.user and include_user:
+            if item.user and include_prompts:
                 text += f"{item.user}\n\n"
 
             ai_content = item.ai

@@ -1695,9 +1695,39 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "no_upload_user",
+            "upload_service",
             type=str,
-            info="Don't include the user in the uploads",
+            info="Default upload service to use directly",
+        )
+
+        self.add_argument(
+            "upload_format",
+            type=str,
+            info=f"Default upload format to use directly {self.formats}",
+        )
+
+        self.add_argument(
+            "upload_title",
+            type=str,
+            info="Default upload title to use directly",
+        )
+
+        self.add_argument(
+            "upload_privacy",
+            type=str,
+            info="Default upload privacy to use directly (public or private)",
+        )
+
+        self.add_argument(
+            "no_upload_prompts",
+            action="store_false",
+            info="Don't include the user prompts in the upload",
+        )
+
+        self.add_argument(
+            "no_upload_thoughts",
+            action="store_false",
+            info="Don't upload the thoughts",
         )
 
         self.add_argument(
@@ -1966,36 +1996,6 @@ A signals file can look like this:
         )
 
         self.add_argument(
-            "upload_service",
-            type=str,
-            info="Default upload service to use directly",
-        )
-
-        self.add_argument(
-            "upload_format",
-            type=str,
-            info=f"Default upload format to use directly {self.formats}",
-        )
-
-        self.add_argument(
-            "upload_title",
-            type=str,
-            info="Default upload title to use directly",
-        )
-
-        self.add_argument(
-            "upload_privacy",
-            type=str,
-            info="Default upload privacy to use directly (public or private)",
-        )
-
-        self.add_argument(
-            "upload_thoughts",
-            type=str,
-            info="Default upload thoughts to use directly (yes or no)",
-        )
-
-        self.add_argument(
             "say_user_message",
             type=str,
             info="Default message to use when saying something as the user",
@@ -2097,12 +2097,6 @@ A signals file can look like this:
             "no_strip_thoughts_logs",
             action="store_false",
             info="Include the thoughts as part of the logs",
-        )
-
-        self.add_argument(
-            "no_strip_thoughts_uploads",
-            action="store_false",
-            info="Include the thoughts as part of the uploads",
         )
 
         self.add_argument(
