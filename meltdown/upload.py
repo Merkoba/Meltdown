@@ -139,13 +139,14 @@ class Upload:
             value=value,
         )
 
-
     def privacy_picker(
         self,
         tab_id: str | None = None,
         mode: str = "",
         format_: str = "text",
         title: str = "",
+        include_prompts: bool | None = None,
+        include_thoughts: bool | None = None,
     ) -> None:
         messages = display.has_messages()
         ignored = display.is_ignored()
@@ -160,8 +161,8 @@ class Upload:
                 format_=format_,
                 public=is_public,
                 title=title,
-                include_thoughts=include_thoughts,
                 include_prompts=include_prompts,
+                include_thoughts=include_thoughts,
             )
 
         if not self.full:
@@ -205,8 +206,8 @@ class Upload:
                     mode=m,
                     format_=fmt,
                     title=title,
-                    include_thoughts=include_thoughts,
                     include_prompts=include_prompts,
+                    include_thoughts=include_thoughts,
                 )
             else:
                 self.do_upload(
@@ -214,8 +215,8 @@ class Upload:
                     mode=m,
                     format_=fmt,
                     title=title,
-                    include_thoughts=include_thoughts,
                     include_prompts=include_prompts,
+                    include_thoughts=include_thoughts,
                 )
 
         if mode in ["first", "last", "all"]:
@@ -227,7 +228,10 @@ class Upload:
             toggles = ans.get("toggles", {})
             include_prompts = toggles.get("Prompts")
             include_thoughts = toggles.get("Thoughts")
-            procedure(m, include_prompts=include_prompts, include_thoughts=include_thoughts)
+
+            procedure(
+                m, include_prompts=include_prompts, include_thoughts=include_thoughts
+            )
 
         text = display.get_selected_text(tab_id)
 
@@ -293,7 +297,7 @@ class Upload:
         public: bool = False,
         title: str = "",
         include_prompts: bool | None = None,
-        include_thoughts: bool = False,
+        include_thoughts: bool | None = None,
     ) -> None:
         if not tab_id:
             tab_id = display.current_tab
