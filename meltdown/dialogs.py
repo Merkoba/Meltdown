@@ -326,6 +326,7 @@ class Dialog:
                     def __call__(self, e: Any = None) -> None:
                         self.v.set(not self.v.get())
                         self.update()
+                        dialog.root.focus_set()
 
                 cmd = ToggleCmd(var, t_name)
                 btn_text = t_name
