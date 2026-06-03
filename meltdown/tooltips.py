@@ -47,18 +47,18 @@ class ToolTip:
         self.clicked: bool = False
 
         if bind:
-            self.widget.bind("<Enter>", lambda e: self.schedule(), add="+")
-            self.widget.bind("<Leave>", lambda e: self.on_leave(), add="+")
             self.widget.bind("<Destroy>", self.on_destroy, add="+")
 
-            def bind_scroll_events(widget: tk.Misc) -> None:
+            def bind_events(widget: tk.Misc) -> None:
+                widget.bind("<Enter>", lambda e: self.schedule(), add="+")
+                widget.bind("<Leave>", lambda e: self.on_leave(), add="+")
                 widget.bind("<Motion>", lambda e: self.update_event(e), add="+")
                 widget.bind("<Button-1>", lambda e: self.on_click(), add="+")
 
                 for child in widget.winfo_children():
-                    bind_scroll_events(child)
+                    bind_events(child)
 
-            bind_scroll_events(self.widget)
+            bind_events(self.widget)
 
         ToolTip.tooltips.append(self)
 

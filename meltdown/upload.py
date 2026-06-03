@@ -14,6 +14,7 @@ from .melt import Melt
 from .dialogs import Dialog, Commands
 from .formats import formats
 from .logs import logs
+from .tips import tips
 
 
 class Upload:
@@ -244,8 +245,11 @@ class Upload:
         cmds.add("Last Item", lambda a: action("last", a))
         cmds.add("All Of It", lambda a: action("all", a))
         text = "Whole conversation ?"
-        toggles = {"Prompts": args.upload_prompts}
-        toggles["Thoughts"] = args.upload_thoughts
+
+        toggles: dict[str, Any] = {
+            "Prompts": (args.upload_prompts, tips["upload_prompts"]),
+            "Thoughts": (args.upload_thoughts, tips["upload_thoughts"]),
+        }
 
         Dialog.show_dialog(
             text,

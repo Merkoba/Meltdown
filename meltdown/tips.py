@@ -23,6 +23,8 @@ tips = {
     "files_button": f"Show the files editor. {clear}",
     "save_button": "Save the conversation to a text file",
     "upload_button": "Upload the conversation",
+    "upload_prompts": "Include the user prompts",
+    "upload_thoughts": "Include the thought process",
     "user": "Personalize yourself",
     "ai": "Personalize the AI",
     "input": (

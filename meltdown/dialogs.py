@@ -144,7 +144,7 @@ class Dialog:
         top_frame: bool = False,
         image_width: int = 270,
         msgbox: str | None = None,
-        toggles: dict[str, bool] | None = None,
+        toggles: dict[str, Any] | None = None,
     ) -> None:
         from .menus import Menu
 
@@ -260,10 +260,18 @@ class Dialog:
             dialog.msgbox.pack(padx=3, pady=3)
 
         if toggles:
+            from .tooltips import ToolTip
+
             dialog.toggles = {}
 
             for i, (t_name, t_val) in enumerate(toggles.items()):
-                var = tk.BooleanVar(value=t_val)
+                if isinstance(t_val, tuple):
+                    val, tip = t_val
+                else:
+                    val = t_val
+                    tip = ""
+
+                var = tk.BooleanVar(value=val)
                 dialog.toggles[t_name] = var
 
                 class ToggleCmd:
@@ -344,6 +352,10 @@ class Dialog:
                 btn.configure(highlightthickness=2)
                 cmd.btn = btn
                 cmd.update()
+
+                if tip:
+                    ToolTip(btn, tip)
+
                 btn.grid(row=0, column=i, padx=6, pady=8)
 
         dialog.build_commands(dialog, commands)
