@@ -532,7 +532,7 @@ class Dialog:
             for curr in Dialog.dialog_stack:
                 if curr.id == id_:
                     if curr.filebox:
-                        curr.filebox.focus_set()
+                        curr.focus()
 
                     return None
 
@@ -578,7 +578,7 @@ class Dialog:
             for curr in Dialog.dialog_stack:
                 if curr.id == id_:
                     if curr.modelbox:
-                        curr.modelbox.focus_set()
+                        curr.focus()
 
                     return None
 
@@ -758,9 +758,9 @@ class Dialog:
             if top.textbox:
                 top.textbox.focus_set()
             elif top.filebox:
-                top.filebox.focus_set()
+                top.focus()
             elif top.modelbox:
-                top.modelbox.focus_set()
+                top.focus()
             elif top.entry:
                 top.entry.focus_end()
             else:

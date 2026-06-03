@@ -387,6 +387,7 @@ but never produce a dump."""
         self.auto_last_model = True
         self.bottom_magnet = True
         self.bottom_magnet_lines = 2
+        self.submit_just_files = True
 
     def parse(self) -> None:
         ap = ArgParser(app.manifest["title"], argspec.arguments, self)
@@ -496,6 +497,7 @@ but never produce a dump."""
             ("no_upload_prompts", "upload_prompts"),
             ("no_auto_last_model", "auto_last_model"),
             ("no_bottom_magnet", "bottom_magnet"),
+            ("no_submit_just_files", "submit_just_files"),
         ]
 
         for r_item in other_name:

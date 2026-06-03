@@ -2333,5 +2333,11 @@ A signals file can look like this:
             info="How many lines is the threshold for the bottom magnet",
         )
 
+        self.add_argument(
+            "no_submit_just_files",
+            action="store_false",
+            info="Don't submit when there is no text in the input but there are files",
+        )
+
 
 argspec = ArgSpec()

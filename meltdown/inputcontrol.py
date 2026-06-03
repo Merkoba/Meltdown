@@ -699,8 +699,15 @@ class InputControl:
         text = variables.replace_variables(text)
         text = utils.replace_keywords(text)
 
-        if not text:
+        if (not text) and (not files):
             return
+
+        if (not text) and (not args.submit_just_files):
+            return
+
+        if not text:
+            fw = utils.singular_or_plural(len(files), "File", "Files")
+            text = f"{fw} attached."
 
         def add_input() -> None:
             if text and (mode == "normal"):
