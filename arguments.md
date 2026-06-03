@@ -2614,11 +2614,59 @@ Type: str
 
 ---
 
-### no-upload-user
+### upload-service
 
-Don't include the user in the uploads
+Default upload service to use directly
+
+Default: [Empty string]
 
 Type: str
+
+---
+
+### upload-format
+
+Default upload format to use directly [text, json, markdown, raw]
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### upload-title
+
+Default upload title to use directly
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### upload-privacy
+
+Default upload privacy to use directly (public or private)
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### no-upload-prompts
+
+Don't include the user prompts in the upload
+
+Action: store_false
+
+---
+
+### no-upload-thoughts
+
+Don't upload the thoughts
+
+Action: store_false
 
 ---
 
@@ -3044,56 +3092,6 @@ Type: str
 
 ---
 
-### upload-service
-
-Default upload service to use directly
-
-Default: [Empty string]
-
-Type: str
-
----
-
-### upload-format
-
-Default upload format to use directly [text, json, markdown, raw]
-
-Default: [Empty string]
-
-Type: str
-
----
-
-### upload-title
-
-Default upload title to use directly
-
-Default: [Empty string]
-
-Type: str
-
----
-
-### upload-privacy
-
-Default upload privacy to use directly (public or private)
-
-Default: [Empty string]
-
-Type: str
-
----
-
-### upload-thoughts
-
-Default upload thoughts to use directly (yes or no)
-
-Default: [Empty string]
-
-Type: str
-
----
-
 ### say-user-message
 
 Default message to use when saying something as the user
@@ -3243,14 +3241,6 @@ Action: store_false
 ### no-strip-thoughts-logs
 
 Include the thoughts as part of the logs
-
-Action: store_false
-
----
-
-### no-strip-thoughts-uploads
-
-Include the thoughts as part of the uploads
 
 Action: store_false
 
