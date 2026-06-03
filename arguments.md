@@ -2656,17 +2656,19 @@ Type: str
 
 ### no-upload-prompts
 
-Don't include the user prompts in the upload
+Don't include the user prompts in the uploads
 
 Action: store_false
 
 ---
 
-### no-upload-thoughts
+### upload-thoughts
 
-Don't upload the thoughts
+Include the thoughts in the uploads
 
-Action: store_false
+Default: False
+
+Action: store_true
 
 ---
 
