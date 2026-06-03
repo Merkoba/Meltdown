@@ -258,6 +258,7 @@ class Dialog:
 
         if toggles:
             dialog.toggles = {}
+
             for i, (t_name, t_val) in enumerate(toggles.items()):
                 var = tk.BooleanVar(value=t_val)
                 dialog.toggles[t_name] = var
@@ -267,14 +268,22 @@ class Dialog:
                         self.v = v
                         self.n = n
                         self.btn: Any = None
+
                     def __call__(self, e: Any = None) -> None:
                         self.v.set(not self.v.get())
+
                         if self.btn:
-                            self.btn.set_text(f"[X] {self.n}" if self.v.get() else f"[ ] {self.n}")
+                            self.btn.set_text(
+                                f"[X] {self.n}" if self.v.get() else f"[ ] {self.n}"
+                            )
 
                 cmd = ToggleCmd(var, t_name)
                 btn_text = f"[X] {t_name}" if t_val else f"[ ] {t_name}"
-                btn = widgetutils.get_button(dialog.toggles_frame, btn_text, command=cmd)
+
+                btn = widgetutils.get_button(
+                    dialog.toggles_frame, btn_text, command=cmd
+                )
+
                 cmd.btn = btn
                 btn.grid(row=0, column=i, padx=6, pady=8)
 

@@ -246,7 +246,14 @@ class Upload:
 
         def procedure(m: str, fmt: str = "", include_user: bool | None = None) -> None:
             fmt = fmt or format_
-            self.thoughts_picker(tab_id=tab_id, mode=m, format_=fmt, title=title, include_user=include_user)
+
+            self.thoughts_picker(
+                tab_id=tab_id,
+                mode=m,
+                format_=fmt,
+                title=title,
+                include_user=include_user,
+            )
 
         if mode in ["first", "last", "all"]:
             procedure(mode)
