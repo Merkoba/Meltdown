@@ -84,6 +84,7 @@ class Dialog:
     @staticmethod
     def get_entry() -> str:
         curr = Dialog.current()
+
         if curr and curr.entry:
             return curr.entry.get()
 
@@ -92,6 +93,7 @@ class Dialog:
     @staticmethod
     def get_msgbox() -> str:
         curr = Dialog.current()
+
         if curr and curr.msgbox:
             return curr.msgbox.get("1.0", tk.END)
 
@@ -100,6 +102,7 @@ class Dialog:
     @staticmethod
     def get_textbox() -> str:
         curr = Dialog.current()
+
         if curr and curr.textbox:
             return str(curr.textbox.get("1.0", tk.END))  # type: ignore
 
@@ -108,6 +111,7 @@ class Dialog:
     @staticmethod
     def get_toggles() -> dict[str, bool]:
         curr = Dialog.current()
+
         if curr and curr.toggles:
             return {name: var.get() for name, var in curr.toggles.items()}
 
@@ -253,7 +257,6 @@ class Dialog:
             dialog.msgbox.configure(yscrollcommand=mbox_scrollbar_y.set)
             mbox_scrollbar_y.configure(command=dialog.msgbox.yview)
             mbox_scrollbar_y.pack(side=tk.RIGHT, fill=tk.Y)
-
             dialog.msgbox.pack(padx=3, pady=3)
 
         if toggles:
@@ -269,26 +272,74 @@ class Dialog:
                         self.n = n
                         self.btn: Any = None
 
-                    def __call__(self, e: Any = None) -> None:
-                        self.v.set(not self.v.get())
+                    def update(self) -> None:
+                        if not self.btn:
+                            return
 
-                        if self.btn:
-                            self.btn.set_text(
-                                f"[X] {self.n}" if self.v.get() else f"[ ] {self.n}"
+                        if self.v.get():
+                            self.btn.set_background(app.theme.button_background)
+
+                            self.btn.configure(
+                                highlightbackground=app.theme.button_background,
+                                highlightcolor=app.theme.button_background,
                             )
 
+                            self.btn.label.configure(foreground=app.theme.button_foreground)
+
+                            def on_enter_active() -> None:
+                                self.btn.set_background(app.theme.button_hover_background)
+
+                                self.btn.configure(
+                                    highlightbackground=app.theme.button_hover_background,
+                                    highlightcolor=app.theme.button_hover_background,
+                                )
+
+                            def on_leave_active() -> None:
+                                self.btn.set_background(app.theme.button_background)
+
+                                self.btn.configure(
+                                    highlightbackground=app.theme.button_background,
+                                    highlightcolor=app.theme.button_background,
+                                )
+
+                            self.btn.on_enter = on_enter_active
+                            self.btn.on_leave = on_leave_active
+                        else:
+                            self.btn.set_background(app.theme.dialog_background)
+
+                            self.btn.configure(
+                                highlightbackground=app.theme.dialog_border,
+                                highlightcolor=app.theme.dialog_border,
+                            )
+
+                            self.btn.label.configure(foreground=app.theme.dialog_foreground)
+
+                            def on_enter_inactive() -> None:
+                                self.btn.set_background(app.theme.dialog_top_frame)
+
+                            def on_leave_inactive() -> None:
+                                self.btn.set_background(app.theme.dialog_background)
+
+                            self.btn.on_enter = on_enter_inactive
+                            self.btn.on_leave = on_leave_inactive
+
+                    def __call__(self, e: Any = None) -> None:
+                        self.v.set(not self.v.get())
+                        self.update()
+
                 cmd = ToggleCmd(var, t_name)
-                btn_text = f"[X] {t_name}" if t_val else f"[ ] {t_name}"
+                btn_text = t_name
 
                 btn = widgetutils.get_button(
                     dialog.toggles_frame, btn_text, command=cmd
                 )
 
+                btn.configure(highlightthickness=2)
                 cmd.btn = btn
+                cmd.update()
                 btn.grid(row=0, column=i, padx=6, pady=8)
 
         dialog.build_commands(dialog, commands)
-
         dialog.show()
         app.update()
 
@@ -558,9 +609,7 @@ class Dialog:
         self.toggles: dict[str, tk.BooleanVar] | None = None
         self.commands: Commands | None = None
         self.max_buttons = 8
-
         self.make(text, with_top_frame=top_frame)
-
         self.highlighted = False
         self.current_button: int | None = None
         self.entry: EntryBox | None = None
@@ -568,7 +617,6 @@ class Dialog:
         self.textbox: tk.Widget | None = None
         self.filebox: tk.Widget | None = None
         self.modelbox: tk.Widget | None = None
-
         self.root.bind("<Left>", lambda e: self.left())
         self.root.bind("<Right>", lambda e: self.right())
         self.root.bind("<Return>", lambda e: self.enter())
@@ -607,16 +655,13 @@ class Dialog:
         background = app.theme.dialog_background
         foreground = app.theme.dialog_foreground
         border = app.theme.dialog_border
-
         self.root = tk.Frame(app.main_frame, background=border)
         self.main = tk.Frame(self.root, background=background)
         bwidth = app.theme.dialog_border_width
         self.main.grid(row=0, column=0, padx=bwidth, pady=bwidth, sticky="nsew")
         self.root.lift()
-
         self.container = tk.Frame(self.main, padx=10, pady=4, background=background)
         self.container.grid(row=0, column=0, sticky="nsew")
-
         text_label = tk.Label(self.container, text=text, font=app.theme.font())
 
         text_label.configure(
