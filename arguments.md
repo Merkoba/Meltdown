@@ -3607,3 +3607,11 @@ How many lines is the threshold for the bottom magnet
 Default: 2
 
 Type: int
+
+---
+
+### no-submit-just-files
+
+Don't submit when there is no text in the input but there are files
+
+Action: store_false

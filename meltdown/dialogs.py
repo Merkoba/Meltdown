@@ -757,9 +757,7 @@ class Dialog:
 
             if top.textbox:
                 top.textbox.focus_set()
-            elif top.filebox:
-                top.focus()
-            elif top.modelbox:
+            elif top.filebox or top.modelbox:
                 top.focus()
             elif top.entry:
                 top.entry.focus_end()
