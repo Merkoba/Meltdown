@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+# Standard
+from typing import Any
+
 # Modules
 from .app import app
 from .args import args
@@ -142,6 +145,7 @@ class Upload:
         mode: str = "",
         format_: str = "markdown",
         title: str = "",
+        include_user: bool | None = None,
     ) -> None:
         messages = display.has_messages()
         ignored = display.is_ignored()
@@ -157,6 +161,7 @@ class Upload:
                     format_=format_,
                     title=title,
                     include_thoughts=include,
+                    include_user=include_user,
                 )
             else:
                 self.do_upload(
@@ -165,6 +170,7 @@ class Upload:
                     format_=format_,
                     title=title,
                     include_thoughts=include,
+                    include_user=include_user,
                 )
 
         if not self.full:
@@ -192,6 +198,7 @@ class Upload:
         format_: str = "text",
         title: str = "",
         include_thoughts: bool = False,
+        include_user: bool | None = None,
     ) -> None:
         messages = display.has_messages()
         ignored = display.is_ignored()
@@ -207,6 +214,7 @@ class Upload:
                 public=is_public,
                 title=title,
                 include_thoughts=include_thoughts,
+                include_user=include_user,
             )
 
         if not self.full:
@@ -236,17 +244,19 @@ class Upload:
         if (not messages) or ignored:
             return
 
-        def procedure(m: str, fmt: str = "") -> None:
+        def procedure(m: str, fmt: str = "", include_user: bool | None = None) -> None:
             fmt = fmt or format_
-            self.thoughts_picker(tab_id=tab_id, mode=m, format_=fmt, title=title)
+            self.thoughts_picker(tab_id=tab_id, mode=m, format_=fmt, title=title, include_user=include_user)
 
         if mode in ["first", "last", "all"]:
             procedure(mode)
             return
 
-        def action(m: str) -> None:
+        def action(m: str, ans: dict[str, Any]) -> None:
             Dialog.hide_all()
-            procedure(m)
+            toggles = ans.get("toggles", {})
+            include_user = toggles.get("Include User")
+            procedure(m, include_user=include_user)
 
         text = display.get_selected_text(tab_id)
 
@@ -255,14 +265,17 @@ class Upload:
             return
 
         cmds = Commands()
-        cmds.add("First Item", lambda a: action("first"))
-        cmds.add("Last Item", lambda a: action("last"))
-        cmds.add("All Of It", lambda a: action("all"))
+        cmds.add("First Item", lambda a: action("first", a))
+        cmds.add("Last Item", lambda a: action("last", a))
+        cmds.add("All Of It", lambda a: action("all", a))
         text = "Whole conversation ?"
+
+        toggles = {"Include User": args.upload_user}
 
         Dialog.show_dialog(
             text,
             commands=cmds,
+            toggles=toggles,
         )
 
     def after_upload(self, url: str, password: str, tab_id: str) -> None:
@@ -309,6 +322,7 @@ class Upload:
         public: bool = False,
         title: str = "",
         include_thoughts: bool = False,
+        include_user: bool | None = None,
     ) -> None:
         if not tab_id:
             tab_id = display.current_tab
@@ -323,6 +337,9 @@ class Upload:
 
         text = display.get_selected_text(tab_id)
 
+        if include_user is None:
+            include_user = args.upload_user
+
         if not text:
             if format_ == "raw":
                 text = formats.get_raw(
@@ -330,7 +347,7 @@ class Upload:
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
-                    include_user=args.upload_user,
+                    include_user=include_user,
                 )
             elif format_ == "text":
                 text = formats.get_text(
@@ -338,7 +355,7 @@ class Upload:
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
-                    include_user=args.upload_user,
+                    include_user=include_user,
                 )
 
                 text = logs.text_details(text, tabconvo.convo, include_title=False)
@@ -348,7 +365,7 @@ class Upload:
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
-                    include_user=args.upload_user,
+                    include_user=include_user,
                 )
             elif format_ == "markdown":
                 text = formats.get_markdown(
@@ -356,7 +373,7 @@ class Upload:
                     mode=mode,
                     name_mode="upload",
                     include_thoughts=include_thoughts,
-                    include_user=args.upload_user,
+                    include_user=include_user,
                 )
 
                 text = logs.markdown_details(text, tabconvo.convo, include_title=False)

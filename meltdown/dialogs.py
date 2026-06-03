@@ -36,6 +36,7 @@ class Command:
                 "textbox": Dialog.get_textbox(),
                 "filebox": Dialog.get_filebox(),
                 "modelbox": Dialog.get_modelbox(),
+                "toggles": Dialog.get_toggles(),
             }
 
             if not self.no_hide:
@@ -105,6 +106,14 @@ class Dialog:
         return ""
 
     @staticmethod
+    def get_toggles() -> dict[str, bool]:
+        curr = Dialog.current()
+        if curr and curr.toggles:
+            return {name: var.get() for name, var in curr.toggles.items()}
+
+        return {}
+
+    @staticmethod
     def get_filebox() -> list[str]:
         curr = Dialog.current()
         if curr and curr.filebox:
@@ -131,6 +140,7 @@ class Dialog:
         top_frame: bool = False,
         image_width: int = 270,
         msgbox: str | None = None,
+        toggles: dict[str, bool] | None = None,
     ) -> None:
         from .menus import Menu
 
@@ -245,6 +255,28 @@ class Dialog:
             mbox_scrollbar_y.pack(side=tk.RIGHT, fill=tk.Y)
 
             dialog.msgbox.pack(padx=3, pady=3)
+
+        if toggles:
+            dialog.toggles = {}
+            for i, (t_name, t_val) in enumerate(toggles.items()):
+                var = tk.BooleanVar(value=t_val)
+                dialog.toggles[t_name] = var
+
+                class ToggleCmd:
+                    def __init__(self, v: tk.BooleanVar, n: str):
+                        self.v = v
+                        self.n = n
+                        self.btn: Any = None
+                    def __call__(self, e: Any = None) -> None:
+                        self.v.set(not self.v.get())
+                        if self.btn:
+                            self.btn.set_text(f"[X] {self.n}" if self.v.get() else f"[ ] {self.n}")
+
+                cmd = ToggleCmd(var, t_name)
+                btn_text = f"[X] {t_name}" if t_val else f"[ ] {t_name}"
+                btn = widgetutils.get_button(dialog.toggles_frame, btn_text, command=cmd)
+                cmd.btn = btn
+                btn.grid(row=0, column=i, padx=6, pady=8)
 
         dialog.build_commands(dialog, commands)
 
@@ -514,6 +546,7 @@ class Dialog:
     def __init__(self, text: str, top_frame: bool = False, id_: str = "") -> None:
         self.id = id_
         self.buttons: list[ButtonBox] = []
+        self.toggles: dict[str, tk.BooleanVar] | None = None
         self.commands: Commands | None = None
         self.max_buttons = 8
 
@@ -590,9 +623,10 @@ class Dialog:
 
         self.image_frame = tk.Frame(self.container, background=background)
         self.image_frame.grid(row=2, column=0)
-
+        self.toggles_frame = tk.Frame(self.container, background=background)
+        self.toggles_frame.grid(row=3, column=0)
         self.buttons_frame = tk.Frame(self.container, background=background)
-        self.buttons_frame.grid(row=3, column=0)
+        self.buttons_frame.grid(row=4, column=0)
 
         def bind(widget: tk.Widget | tk.Toplevel) -> None:
             widget.bind("<Escape>", lambda e: self.hide())

@@ -62,7 +62,7 @@ class Config:
 
         self.default_fragments = (
             "[[code]]\n"
-            "Use python for scripts."
+            "Use python for scripts.\n"
             "Use snake case.\n"
             "Don't add semicolons.\n"
             "\n"

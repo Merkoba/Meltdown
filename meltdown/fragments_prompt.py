@@ -62,7 +62,9 @@ For instance a prompt can look like:
 
 This will use the default system prompt but will append what you defined under [[code]] in the Fragments editor.
 
-You can inject multiple fragments in the same prompt."""
+You can inject multiple fragments in the same prompt.
+
+Fragments can also be added to the System Prompt."""
 
         Dialog.show_msgbox("Fragments Info", info)
 
