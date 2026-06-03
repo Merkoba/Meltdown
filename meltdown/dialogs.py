@@ -284,10 +284,14 @@ class Dialog:
                                 highlightcolor=app.theme.button_background,
                             )
 
-                            self.btn.label.configure(foreground=app.theme.button_foreground)
+                            self.btn.label.configure(
+                                foreground=app.theme.button_foreground
+                            )
 
                             def on_enter_active() -> None:
-                                self.btn.set_background(app.theme.button_hover_background)
+                                self.btn.set_background(
+                                    app.theme.button_hover_background
+                                )
 
                                 self.btn.configure(
                                     highlightbackground=app.theme.button_hover_background,
@@ -312,7 +316,9 @@ class Dialog:
                                 highlightcolor=app.theme.dialog_border,
                             )
 
-                            self.btn.label.configure(foreground=app.theme.dialog_foreground)
+                            self.btn.label.configure(
+                                foreground=app.theme.dialog_foreground
+                            )
 
                             def on_enter_inactive() -> None:
                                 self.btn.set_background(app.theme.dialog_top_frame)
