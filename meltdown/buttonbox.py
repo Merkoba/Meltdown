@@ -86,11 +86,9 @@ class ButtonBox(tk.Frame):
         # Check if press/release happens on top of the button
         def on_top(event: Any) -> bool:
             widget = event.widget
-            x = widget.winfo_x()
-            y = widget.winfo_y()
             width = widget.winfo_width()
             height = widget.winfo_height()
-            return bool((x <= event.x <= x + width) and (y <= event.y <= y + height))
+            return bool((0 <= event.x <= width) and (0 <= event.y <= height))
 
         def cmd(event: Any) -> None:
             if self.style == "disabled":
