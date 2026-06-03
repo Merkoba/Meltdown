@@ -1721,13 +1721,13 @@ class ArgSpec:
         self.add_argument(
             "no_upload_prompts",
             action="store_false",
-            info="Don't include the user prompts in the upload",
+            info="Don't include the user prompts in the uploads",
         )
 
         self.add_argument(
-            "no_upload_thoughts",
-            action="store_false",
-            info="Don't upload the thoughts",
+            "upload_thoughts",
+            action="store_true",
+            info="Include the thoughts in the uploads",
         )
 
         self.add_argument(

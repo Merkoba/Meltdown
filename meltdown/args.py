@@ -285,7 +285,7 @@ but never produce a dump."""
         self.upload_format = ""
         self.upload_privacy = ""
         self.upload_prompts = True
-        self.upload_thoughts = True
+        self.upload_thoughts = False
         self.signals = ""
         self.config_dir = ""
         self.data_dir = ""
@@ -494,7 +494,6 @@ but never produce a dump."""
             ("no_spellcheck_input", "spellcheck_input"),
             ("no_spellcheck_write", "spellcheck_write"),
             ("no_upload_prompts", "upload_prompts"),
-            ("no_upload_thoughts", "upload_thoughts"),
             ("no_auto_last_model", "auto_last_model"),
             ("no_bottom_magnet", "bottom_magnet"),
         ]
@@ -770,6 +769,7 @@ but never produce a dump."""
             "highlight_protection",
             "smart_scroll",
             "bottom_magnet_lines",
+            "upload_thoughts",
         ]
 
         for n_item in normals:
