@@ -100,11 +100,11 @@ class Upload:
             action("text")
         else:
             cmds = Commands()
-            cmds.add("Raw", lambda a: action("raw"))
-            cmds.add("JSON", lambda a: action("json"))
-            cmds.add("Text", lambda a: action("text"))
-            cmds.add("Markdown", lambda a: action("markdown"))
-            Dialog.show_dialog("Pick upload format", commands=cmds)
+            cmds.add(app.lang("upload_raw"), lambda a: action("raw"))
+            cmds.add(app.lang("upload_json"), lambda a: action("json"))
+            cmds.add(app.lang("upload_text"), lambda a: action("text"))
+            cmds.add(app.lang("upload_markdown"), lambda a: action("markdown"))
+            Dialog.show_dialog(app.lang("upload_format"), commands=cmds)
 
     def title_picker(
         self, tab_id: str | None = None, mode: str = "", fmt: str = ""
@@ -175,9 +175,9 @@ class Upload:
                 return
 
         cmds = Commands()
-        cmds.add("Public", lambda a: action(True))
-        cmds.add("Private", lambda a: action(False))
-        Dialog.show_dialog("Pick privacy", commands=cmds)
+        cmds.add(app.lang("upload_public"), lambda a: action(True))
+        cmds.add(app.lang("upload_private"), lambda a: action(False))
+        Dialog.show_dialog(app.lang("upload_privacy"), commands=cmds)
 
     def upload(
         self,
@@ -226,8 +226,8 @@ class Upload:
         def action(m: str, ans: dict[str, Any]) -> None:
             Dialog.hide_all()
             toggles = ans.get("toggles", {})
-            include_prompts = toggles.get("Prompts")
-            include_thoughts = toggles.get("Thoughts")
+            include_prompts = toggles.get(app.lang("upload_prompts"))
+            include_thoughts = toggles.get(app.lang("upload_thoughts"))
 
             procedure(
                 m, include_prompts=include_prompts, include_thoughts=include_thoughts
@@ -240,14 +240,14 @@ class Upload:
             return
 
         cmds = Commands()
-        cmds.add("First Item", lambda a: action("first", a))
-        cmds.add("Last Item", lambda a: action("last", a))
-        cmds.add("All Of It", lambda a: action("all", a))
-        text = "Whole conversation ?"
+        cmds.add(app.lang("upload_first"), lambda a: action("first", a))
+        cmds.add(app.lang("upload_last"), lambda a: action("last", a))
+        cmds.add(app.lang("upload_all"), lambda a: action("all", a))
+        text = app.lang("upload_parts")
 
         toggles: dict[str, Any] = {
-            "Prompts": (args.upload_prompts, app.lang("tip_upload_prompts")),
-            "Thoughts": (args.upload_thoughts, app.lang("tip_upload_thoughts")),
+            app.lang("upload_prompts"): (args.upload_prompts, app.lang("tip_upload_prompts")),
+            app.lang("upload_thoughts"): (args.upload_thoughts, app.lang("tip_upload_thoughts")),
         }
 
         Dialog.show_dialog(
@@ -280,10 +280,10 @@ class Upload:
         cmds = Commands()
 
         if password:
-            cmds.add("Copy All", lambda a: copy_all())
+            cmds.add(app.lang("cmd_copy_all"), lambda a: copy_all())
 
-        cmds.add("Copy URL", lambda a: copy_url())
-        cmds.add("Open", lambda a: open_url())
+        cmds.add(app.lang("cmd_copy_url"), lambda a: copy_url())
+        cmds.add(app.lang("cmd_open"), lambda a: open_url())
 
         if password:
             msg = f"Uploaded ({password})"

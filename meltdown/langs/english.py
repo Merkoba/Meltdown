@@ -11,7 +11,6 @@ class LanguageEnglish(Language):
             "No need to greet me, just answer.\n"
             "But elaborate as much as you need."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Use python for scripts.\n"
@@ -23,13 +22,11 @@ class LanguageEnglish(Language):
             "Avoid paywalled sites.\n"
             "News in spanish is ok.\n"
         )
-
         self.arg_locket_prompt = """You are answering on behalf of a user who has sensitive data visible
 only to you. Do not print, list, or summarize the raw data. Answer
 the user's specific question using the data, but treat the raw values
 as invisible to anyone reading the screen. Be direct and helpful,
 but never produce a dump."""
-
         self.arg_image_prompt = "Describe this image"
         self.arg_help_prompt = "I need help!"
         self.arg_explain_prompt = "Explain ((words))"
@@ -174,6 +171,8 @@ but never produce a dump."""
         self.cmd_add = "Add"
         self.cmd_keys = "Keys"
         self.cmd_copy = "Copy"
+        self.cmd_copy_all = "Copy All"
+        self.cmd_copy_url = "Copy URL"
         self.cmd_reveal = "Reveal"
         self.cmd_reset = "Reset"
         self.cmd_load = "Load"
@@ -232,14 +231,22 @@ but never produce a dump."""
         self.bottom_button_down = "Down"
         self.autoscroll = "Autoscroll"
         self.msg_thinking = "Thinking..."
-
-        # ToolTips
-
+        self.upload_parts = "Which parts ?"
+        self.upload_first = "First Item"
+        self.upload_last = "Last Item"
+        self.upload_all = "All Of It"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Text"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Pick upload format"
+        self.upload_privacy = "Pick privacy"
+        self.upload_public = "Public"
+        self.upload_private = "Private"
         middleprev = "Middle click to find previous"
         scroll = "Right click to scroll one step. Wheel to scroll. Middle click to autoscroll"
         tab_btns = "Shift click to scroll. Ctrl click to move"
         clear = "Middle click to clear"
-
         self.tip_main_menu = "Open the main menu"
         self.tip_models_menu = "Open the model menu"
         self.tip_tab_menu = "Show the tabs menu\nMiddle click to show the tab list"
@@ -265,13 +272,11 @@ but never produce a dump."""
         self.tip_upload_thoughts = "Include the thought process"
         self.tip_user = "Personalize yourself"
         self.tip_ai = "Personalize the AI"
-
         self.tip_input = (
             "Write a message that the AI will respond to."
             " Use ctrl + shift + up/down arrows or shift + wheel to cycle input history."
             " You can also use commands here. See /commands"
         )
-
         self.tip_compact_button = "Toggle compact mode"
         self.tip_system_cpu = "Current CPU usage"
         self.tip_system_ram = "Current RAM usage"
@@ -284,25 +289,21 @@ but never produce a dump."""
         self.tip_name_user = "The name of the user (You)"
         self.tip_avatar_ai = "The avatar of the AI"
         self.tip_name_ai = "The name of the AI"
-
         self.tip_history = (
             "The number of previous messages to include in the prompt."
             " The computation will take longer with more history."
             " 0 means history is not used at all"
         )
-
         self.tip_context = (
             "The context size is the maximum number of tokens that the model can account for"
             " when processing a response. This includes the prompt, and the response itself"
         )
-
         self.tip_max_tokens = (
             "Maximum number of tokens to generate."
             " Higher values will result in longer output, but will"
             " also take longer to compute."
             " 0 means no limit"
         )
-
         self.tip_temperature = (
             "The temperature parameter is used to control"
             " the randomness of the output. A higher temperature (~1) results in more randomness"
@@ -311,13 +312,11 @@ but never produce a dump."""
             " (<1) produces more focused and deterministic output, emphasizing the"
             " most probable tokens"
         )
-
         self.tip_seed = (
             "The seed to use for sampling."
             " The same seed should generate the same or similar results."
             " -1 means no seed is used"
         )
-
         self.tip_top_p = (
             "Top-p, also known as nucleus sampling, controls"
             " the cumulative probability of the generated tokens."
@@ -327,7 +326,6 @@ but never produce a dump."""
             " and encourages diversity in the output by including less"
             " probable tokens when necessary"
         )
-
         self.tip_top_k = (
             "(Only for local models) The Top-k parameter limits the model's"
             " predictions to the top k most probable tokens at each step"
@@ -336,12 +334,10 @@ but never produce a dump."""
             " This can help in fine-tuning the generated output and"
             " ensuring it adheres to specific patterns or constraints"
         )
-
         self.tip_stop = (
             "A list of strings to stop generation when encountered."
             " Separate each item with ;;"
         )
-
         self.tip_before = "Add this to the beginning of the prompt"
         self.tip_after = "Add this to the end of the prompt"
 
@@ -349,7 +345,6 @@ but never produce a dump."""
             "The mode of the model. Either text or image."
             " On image mode, the model is able to analyze image paths you give it"
         )
-
         self.tip_search_tool = "Enable the search tool, which means the AI might do web searches to get information"
         self.tip_image_tool = "Enable the image tool, which means the AI can produce images when prompted in a certain way"
         self.tip_memory_tool = "Enable or disable the memory tool to allow persistence"
