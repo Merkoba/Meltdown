@@ -158,6 +158,14 @@ class Utils:
         time_now = datetime.now()
         return time_now.strftime("%Y-%m-%d %H:%M:%S")
 
+    def get_time(self) -> str:
+        time_now = datetime.now()
+        return time_now.strftime("%I:%M:%S %p")
+
+    def get_time_24(self) -> str:
+        time_now = datetime.now()
+        return time_now.strftime("%H:%M:%S")
+
     def to_date(self, timestamp: float, minimal: bool = False) -> str:
         dt_object = datetime.fromtimestamp(timestamp)
         hour = dt_object.strftime("%I").lstrip("0")
@@ -269,6 +277,21 @@ class Utils:
             if what == "date":
                 return self.today()
 
+            if what == "year":
+                return datetime.now().strftime("%Y")
+
+            if what == "month":
+                return datetime.now().strftime("%B")
+
+            if what == "day":
+                return datetime.now().strftime("%d")
+
+            if what == "time":
+                return self.get_time()
+
+            if what == "time24":
+                return self.get_time_24()
+
             if what == "now":
                 return str(self.now_int())
 
@@ -290,6 +313,21 @@ class Utils:
 
         pattern = re.compile(f"{c1}date{c2}")
         content = pattern.sub(lambda m: replace("date"), content)
+
+        pattern = re.compile(f"{c1}year{c2}")
+        content = pattern.sub(lambda m: replace("year"), content)
+
+        pattern = re.compile(f"{c1}month{c2}")
+        content = pattern.sub(lambda m: replace("month"), content)
+
+        pattern = re.compile(f"{c1}day{c2}")
+        content = pattern.sub(lambda m: replace("day"), content)
+
+        pattern = re.compile(f"{c1}time{c2}")
+        content = pattern.sub(lambda m: replace("time"), content)
+
+        pattern = re.compile(f"{c1}time24{c2}")
+        content = pattern.sub(lambda m: replace("time24"), content)
 
         pattern = re.compile(f"{c1}now{c2}")
         content = pattern.sub(lambda m: replace("now"), content)

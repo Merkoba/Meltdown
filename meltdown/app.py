@@ -238,8 +238,8 @@ class App:
 
         lines = [
             f"{title} v{version}",
-            f"Developed by {author}",
-            "All Rights Reserved",
+            f"{app.lang('about_developed')} {author}",
+            app.lang("about_license"),
         ]
 
         cmds = Commands()
