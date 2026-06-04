@@ -134,7 +134,10 @@ class LanguageRussian(Language):
         self.ctx_clear = "Очистить"
         self.ctx_copy = "Копировать"
         self.ctx_paste = "Вставить"
+        self.ctx_reset = "Сброс"
         self.ctx_recent = "-- Недавние --"
+        self.ctx_half = "Половина"
+        self.ctx_double = "Двойной"
         self.title_models = "Активные модели"
         self.title_write = "Написать промпт"
         self.title_files = "Файлы или вкладки для контекста"
@@ -177,6 +180,8 @@ class LanguageRussian(Language):
         self.cmd_save = "Сохранить"
         self.cmd_open = "Открыть"
         self.cmd_last = "Последний"
+        self.cmd_view = "Просмотр"
+        self.cmd_upload = "Загрузить"
         self.cmd_describe = "Описать"
         self.info_portrait = "Портрет"
         self.info_count = "Количество"
@@ -224,6 +229,7 @@ class LanguageRussian(Language):
         self.bottom_button_up = "Вверх"
         self.bottom_button_down = "Вниз"
         self.autoscroll = "Автопрокрутка"
+        self.msg_thinking = "Думаю..."
 
         # ToolTips
 

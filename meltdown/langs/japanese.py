@@ -133,7 +133,10 @@ class LanguageJapanese(Language):
         self.ctx_clear = "クリア"
         self.ctx_copy = "コピー"
         self.ctx_paste = "貼り付け"
+        self.ctx_reset = "リセット"
         self.ctx_recent = "-- 最近 --"
+        self.ctx_half = "半分"
+        self.ctx_double = "2倍"
         self.title_models = "アクティブなモデル"
         self.title_write = "プロンプトを書く"
         self.title_files = "コンテキスト用のファイルまたはタブ"
@@ -176,6 +179,8 @@ class LanguageJapanese(Language):
         self.cmd_save = "保存"
         self.cmd_open = "開く"
         self.cmd_last = "最後"
+        self.cmd_view = "表示"
+        self.cmd_upload = "アップロード"
         self.cmd_describe = "説明"
         self.info_portrait = "ポートレイト"
         self.info_count = "カウント"
@@ -229,6 +234,7 @@ class LanguageJapanese(Language):
         self.bottom_button_up = "上へ"
         self.bottom_button_down = "下へ"
         self.autoscroll = "自動スクロール"
+        self.msg_thinking = "考え中..."
 
         # ToolTips
 

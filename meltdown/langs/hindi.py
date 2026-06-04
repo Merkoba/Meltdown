@@ -134,7 +134,10 @@ class LanguageHindi(Language):
         self.ctx_clear = "साफ़ करें"
         self.ctx_copy = "कॉपी"
         self.ctx_paste = "पेस्ट"
+        self.ctx_reset = "रीसेट"
         self.ctx_recent = "-- हाल ही में --"
+        self.ctx_half = "आधा"
+        self.ctx_double = "दोहरा"
         self.title_models = "सक्रिय मॉडल"
         self.title_write = "एक प्रॉम्प्ट लिखें"
         self.title_files = "संदर्भ के लिए फ़ाइलें या टैब"
@@ -177,6 +180,8 @@ class LanguageHindi(Language):
         self.cmd_save = "सहेजें"
         self.cmd_open = "खोलें"
         self.cmd_last = "अंतिम"
+        self.cmd_view = "देखें"
+        self.cmd_upload = "अपलोड"
         self.cmd_describe = "वर्णन करें"
         self.info_portrait = "चित्र"
         self.info_count = "गिनती"
@@ -222,6 +227,7 @@ class LanguageHindi(Language):
         self.bottom_button_up = "ऊपर"
         self.bottom_button_down = "नीचे"
         self.autoscroll = "स्वतः स्क्रॉल"
+        self.msg_thinking = "सोच रहा हूँ..."
 
         # ToolTips
 

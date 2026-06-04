@@ -133,7 +133,10 @@ class LanguageKorean(Language):
         self.ctx_clear = "지우기"
         self.ctx_copy = "복사"
         self.ctx_paste = "붙여넣기"
+        self.ctx_reset = "초기화"
         self.ctx_recent = "-- 최근 --"
+        self.ctx_half = "절반"
+        self.ctx_double = "두 배"
         self.title_models = "활성 모델"
         self.title_write = "프롬프트 작성"
         self.title_files = "컨텍스트용 파일 또는 탭"
@@ -176,6 +179,8 @@ class LanguageKorean(Language):
         self.cmd_save = "저장"
         self.cmd_open = "열기"
         self.cmd_last = "마지막"
+        self.cmd_view = "보기"
+        self.cmd_upload = "업로드"
         self.cmd_describe = "설명"
         self.info_portrait = "초상화"
         self.info_count = "개수"
@@ -227,6 +232,7 @@ class LanguageKorean(Language):
         self.bottom_button_up = "위로"
         self.bottom_button_down = "아래로"
         self.autoscroll = "자동 스크롤"
+        self.msg_thinking = "생각 중..."
 
         # ToolTips
 

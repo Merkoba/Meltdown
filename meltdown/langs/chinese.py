@@ -135,7 +135,10 @@ class LanguageChinese(Language):
         self.ctx_clear = "清除"
         self.ctx_copy = "复制"
         self.ctx_paste = "粘贴"
+        self.ctx_reset = "重置"
         self.ctx_recent = "-- 最近 --"
+        self.ctx_half = "一半"
+        self.ctx_double = "双倍"
         self.title_models = "活跃模型"
         self.title_write = "编写提示词"
         self.title_files = "用于上下文的文件或标签"
@@ -178,6 +181,8 @@ class LanguageChinese(Language):
         self.cmd_save = "保存"
         self.cmd_open = "打开"
         self.cmd_last = "最后一个"
+        self.cmd_view = "查看"
+        self.cmd_upload = "上传"
         self.cmd_describe = "描述"
         self.info_portrait = "肖像"
         self.info_count = "计数"
@@ -223,6 +228,7 @@ class LanguageChinese(Language):
         self.bottom_button_up = "向上"
         self.bottom_button_down = "向下"
         self.autoscroll = "自动滚动"
+        self.msg_thinking = "思考中..."
 
         # ToolTips
 
