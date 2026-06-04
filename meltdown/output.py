@@ -1477,8 +1477,23 @@ class Output(tk.Text):
 
         ind1 = "0c"
         ind2 = "0.33c"
-        self.tag_configure("indent_ordered", lmargin1=ind1, lmargin2=ind2)
-        self.tag_configure("indent_unordered", lmargin1=ind1, lmargin2=ind2)
+
+        try:
+            self.tag_configure(
+                "indent_ordered",
+                lmargin1=ind1,
+                lmargin2=ind2,
+                lmargincolor=app.theme.output_background,
+            )
+            self.tag_configure(
+                "indent_unordered",
+                lmargin1=ind1,
+                lmargin2=ind2,
+                lmargincolor=app.theme.output_background,
+            )
+        except tk.TclError:
+            self.tag_configure("indent_ordered", lmargin1=ind1, lmargin2=ind2)
+            self.tag_configure("indent_unordered", lmargin1=ind1, lmargin2=ind2)
 
         if args.colors:
             user_color = args.theme_user_color or app.theme.user_color
