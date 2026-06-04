@@ -362,9 +362,9 @@ class Formats:
             use_refs = True
 
         if args.emojis:
-            thinking = "🧠 Thinking..."
+            thinking = f"🧠 {app.lang("msg_thinking")}"
         else:
-            thinking = "Thinking..."
+            thinking = f"{app.lang("msg_thinking")}"
 
         for i, item in enumerate(items):
             for key in ["user", "ai"]:
@@ -611,10 +611,10 @@ class Formats:
         from .upload import upload
 
         cmds = Commands()
-        cmds.add("Open", lambda a: self.do_open(mode))
-        cmds.add("View", lambda a: self.do_view(mode))
-        cmds.add("Copy", lambda a: self.do_copy(mode))
-        cmds.add("Upload", lambda a: upload.upload(format_=mode))
+        cmds.add(app.lang("cmd_open"), lambda a: self.do_open(mode))
+        cmds.add(app.lang("cmd_view"), lambda a: self.do_view(mode))
+        cmds.add(app.lang("cmd_copy"), lambda a: self.do_copy(mode))
+        cmds.add(app.lang("cmd_upload"), lambda a: upload.upload(format_=mode))
         name = self.get_name(mode, True)
         Dialog.show_dialog(f"Use {name}", cmds)
 

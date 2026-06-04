@@ -419,16 +419,16 @@ class Widgets:
                     if maybesel:
                         selected = maybesel
 
-                menu.add(text="Copy", command=lambda e: self.copy(key, text=selected))
+                menu.add(text=app.lang("ctx_copy"), command=lambda e: self.copy(key, text=selected))
 
             if isinstance(widget, TextWidget):
-                menu.add(text="Paste", command=lambda e: self.paste(key))
+                menu.add(text=app.lang("ctx_paste"), command=lambda e: self.paste(key))
 
             if value and (key in config.clearables):
-                menu.add(text="Clear", command=lambda e: self.clear(key))
+                menu.add(text=app.lang("ctx_clear"), command=lambda e: self.clear(key))
         elif is_box:
-            menu.add(text="Paste", command=lambda e: self.paste(key))
-            menu.add(text="Clear", command=lambda e: self.clear(key))
+            menu.add(text=app.lang("ctx_paste"), command=lambda e: self.paste(key))
+            menu.add(text=app.lang("ctx_clear"), command=lambda e: self.clear(key))
             return
 
         conf_value = config.get(key)
@@ -479,11 +479,11 @@ class Widgets:
 
             # Keep prior empty-string default guard
             if (defvalue != "") and show_reset:
-                menu.add(text="Reset", command=lambda e: config.reset_one(key))
+                menu.add(text=app.lang("ctx_reset"), command=lambda e: config.reset_one(key))
 
             if isinstance(defvalue, (int, float)):
-                menu.add(text="Half", command=lambda e: self.half_number(key))
-                menu.add(text="Double", command=lambda e: self.double_number(key))
+                menu.add(text=app.lang("ctx_half"), command=lambda e: self.half_number(key))
+                menu.add(text=app.lang("ctx_double"), command=lambda e: self.double_number(key))
 
     def show_menu_items(
         self,

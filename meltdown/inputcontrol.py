@@ -867,12 +867,12 @@ class InputControl:
         def on_right_click(event: Any, textbox: TextBox) -> None:
             menu = Menu()
             text = textbox.get_text()
-            menu.add(text="Copy", command=lambda e: textbox.copy())
-            menu.add(text="Paste", command=lambda e: textbox.paste())
+            menu.add(text=app.lang("ctx_copy"), command=lambda e: textbox.copy())
+            menu.add(text=app.lang("ctx_paste"), command=lambda e: textbox.paste())
             text = textbox.get_text()
 
             if text:
-                menu.add(text="Clear", command=lambda e: textbox.clear())
+                menu.add(text=app.lang("ctx_clear"), command=lambda e: textbox.clear())
 
             menu.show(event)
 

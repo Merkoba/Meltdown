@@ -39,14 +39,14 @@ class SystemPrompt:
     def on_right_click(self, event: Any, textbox: TextBox) -> None:
         menu = Menu()
         text = textbox.get_text()
-        menu.add(text="Copy", command=lambda e: textbox.copy())
-        menu.add(text="Paste", command=lambda e: textbox.paste())
+        menu.add(text=app.lang("ctx_copy"), command=lambda e: textbox.copy())
+        menu.add(text=app.lang("ctx_paste"), command=lambda e: textbox.paste())
 
         if text:
-            menu.add(text="Clear", command=lambda e: textbox.clear())
+            menu.add(text=app.lang("ctx_clear"), command=lambda e: textbox.clear())
 
         if text != config.get_default("system"):
-            menu.add(text="Reset", command=lambda e: self.reset(textbox))
+            menu.add(text=app.lang("ctx_reset"), command=lambda e: self.reset(textbox))
 
         items = files.get_list("systems")[: args.max_list_items]
 
