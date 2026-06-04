@@ -47,6 +47,7 @@ class App:
         self.arguments = ArgParser(self.manifest, self.argspec.arguments)
         self.english: Language
         self.language: Language
+        self.language_str: str
         self.set_language()
         self.root: tk.Tk
         self.main_frame: tk.Frame
@@ -637,8 +638,10 @@ class App:
             module = importlib.import_module(f".langs.{language}", package=__package__)
             language_class = getattr(module, class_name)
             self.language = language_class()
+            self.language_str = language
         except (ImportError, AttributeError):
             self.language = LanguageEnglish()
+            self.language_str = "english"
 
     def lang(self, text: str) -> str:
         value = getattr(self.language, text, "")

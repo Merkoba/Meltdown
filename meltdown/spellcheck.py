@@ -15,9 +15,39 @@ from .menus import Menu
 
 class Spellcheck:
     def __init__(self) -> None:
-        self.spell = SpellChecker()
+        self.language = ""
+        self.spell = None
+
+        self.language_map = {
+            "english": "en",
+            "spanish": "es",
+            "russian": "ru",
+            "italian": "it",
+            "french": "fr",
+            "german": "de",
+            "portuguese": "pt",
+        }
+
+    def setup(self) -> None:
+        lang_str = app.language_str
+
+        if self.language == lang_str:
+            return
+
+        self.language = lang_str
+        lang_code = self.language_map.get(self.language)
+
+        if lang_code:
+            self.spell = SpellChecker(language=lang_code)
+        else:
+            self.spell = None
 
     def show_menu(self, widget: Any, event: Any, index: str) -> None:
+        self.setup()
+
+        if not self.spell:
+            return
+
         range_start_item = widget.tag_prevrange("misspelled", f"{index}+1c")
 
         if not range_start_item:
@@ -50,6 +80,11 @@ class Spellcheck:
         menu.show(event)
 
     def check(self, widget: Any, mode: str = "normal") -> None:
+        self.setup()
+
+        if not self.spell:
+            return
+
         if mode == "input":
             if not args.spellcheck_input:
                 return

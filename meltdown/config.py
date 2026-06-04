@@ -598,7 +598,6 @@ class Config:
         temp = random.uniform(0.0, 1.0)
         temp = round(temp, 2)
         seed = random.randint(0, 10000)
-
         self.set("temperature", temp, prints=False)
         self.set("seed", seed, prints=False)
 
