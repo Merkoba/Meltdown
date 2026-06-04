@@ -23,7 +23,6 @@ from .modelbox import ModelBox
 from .display import display
 from .commands import commands
 from .framedata import FrameData
-from .tips import tips
 from .files import files
 from .utils import utils
 from .models import models
@@ -95,7 +94,7 @@ class Widgets:
             frame_data_model, app.language.btn_main_menu, lambda e: self.show_main_menu(e)
         )
 
-        ToolTip(self.main_menu_button, tips["main_menu"])
+        ToolTip(self.main_menu_button, app.language.tip_main_menu)
 
         self.models_menu_button = widgetutils.make_button(
             frame_data_model,
@@ -103,37 +102,37 @@ class Widgets:
             lambda e: modelcontrol.edit_models(),
         )
 
-        ToolTip(self.models_menu_button, tips["models_menu"])
+        ToolTip(self.models_menu_button, app.language.tip_models_menu)
 
         self.new_button = widgetutils.make_button(
             frame_data_model, app.language.btn_new_tab, lambda: display.new_tab()
         )
 
-        ToolTip(self.new_button, tips["new_button"])
+        ToolTip(self.new_button, app.language.tip_new_button)
 
         self.stop_button = widgetutils.make_button(
             frame_data_model, app.language.btn_stop, lambda: self.stop_stream()
         )
 
-        ToolTip(self.stop_button, tips["stop_button"])
+        ToolTip(self.stop_button, app.language.tip_stop_button)
 
         self.clear_button = widgetutils.make_button(
             frame_data_model, app.language.btn_clear, lambda: display.clear()
         )
 
-        ToolTip(self.clear_button, tips["clear_button"])
+        ToolTip(self.clear_button, app.language.tip_clear_button)
 
         self.top_button = widgetutils.make_button(
             frame_data_model, app.language.btn_top, lambda: display.to_top()
         )
 
-        ToolTip(self.top_button, tips["top_button"])
+        ToolTip(self.top_button, app.language.tip_top_button)
 
         self.save_button = widgetutils.make_button(
             frame_data_model, app.language.btn_save, lambda: logs.to_text()
         )
 
-        ToolTip(self.save_button, tips["save_button"])
+        ToolTip(self.save_button, app.language.tip_save_button)
 
         self.upload_button = widgetutils.make_button(
             frame_data_model,
@@ -141,13 +140,13 @@ class Widgets:
             lambda: upload.service_picker(mode="markdown", service="melt"),
         )
 
-        ToolTip(self.upload_button, tips["upload_button"])
+        ToolTip(self.upload_button, app.language.tip_upload_button)
 
         self.close_button = widgetutils.make_button(
             frame_data_model, app.language.btn_close, lambda: close.close()
         )
 
-        ToolTip(self.close_button, tips["close_button"])
+        ToolTip(self.close_button, app.language.tip_close_button)
 
         self.more_menu_button = widgetutils.make_button(
             frame_data_model,
@@ -155,7 +154,7 @@ class Widgets:
             lambda e: self.show_more_menu(e),
         )
 
-        ToolTip(self.more_menu_button, tips["more_menu"])
+        ToolTip(self.more_menu_button, app.language.tip_more_menu)
 
         self.top_custom_buttons = []
         from .command_spec import command_spec

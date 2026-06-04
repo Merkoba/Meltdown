@@ -12,7 +12,6 @@ from .args import args
 from .utils import utils
 from .tooltips import ToolTip
 from .widgetutils import widgetutils
-from .tips import tips
 
 
 @dataclass
@@ -144,12 +143,12 @@ class Book(tk.Frame):
             self.panel, self.right_icon, self.button_right_click, style="alt"
         )
 
-        ToolTip(self.button_left, text=tips["tabs_left"])
+        ToolTip(self.button_left, text=app.language.tip_tabs_left)
         self.button_left.set_bind("<Button-2>", lambda e: self.select_first())
         self.button_left.set_bind("<Button-3>", lambda e: self.btn_right_click(e))
         self.bind_tab_mousewheel(self.button_left)
 
-        ToolTip(self.button_right, text=tips["tabs_right"])
+        ToolTip(self.button_right, text=app.language.tip_tabs_right)
         self.button_right.set_bind("<Button-2>", lambda e: self.select_last())
         self.button_right.set_bind("<Button-3>", lambda e: self.btn_right_click(e))
         self.bind_tab_mousewheel(self.button_right)

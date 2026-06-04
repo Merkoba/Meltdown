@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 # Modules
 from .app import app
 from .tooltips import ToolTip
-from .tips import tips
 from .widgetutils import widgetutils
 
 
@@ -30,7 +29,7 @@ class Details:
     ) -> None:
         label_wid = widgetutils.make_label(data, label, padx=padx)
         setattr(widgets, f"{key}_label", label_wid)
-        ToolTip(label_wid, tips[key])
+        ToolTip(label_wid, getattr(app.language, f"tip_{key}"))
 
     def make_entry(
         self,

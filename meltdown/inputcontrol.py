@@ -15,7 +15,6 @@ from .config import config
 from .args import args
 from .paths import paths
 from .dialogs import Dialog
-from .tips import tips
 from .utils import utils
 from .files import files as filesctrl
 from .menus import Menu
@@ -469,7 +468,7 @@ class InputControl:
         frame_data.do_expand(0)
         widgets.input = self.input
         widgets.input_frame = frame_data.frame
-        ToolTip(self.input, tips["input"])
+        ToolTip(self.input, app.language.tip_input)
 
         btn_box = tk.Frame(frame_data.frame, bg=app.theme.entry_background)
         btn_box.grid(row=0, column=1, sticky="ns", padx=(0, 3), pady=0)
@@ -488,7 +487,7 @@ class InputControl:
 
         self.write_button.grid(sticky="ew")
 
-        ToolTip(self.write_button, tips["write_button"])
+        ToolTip(self.write_button, app.language.tip_write_button)
 
         self.files_button = widgetutils.make_button(
             top_fd, "Files", lambda: filecontrol.edit_files()
@@ -496,7 +495,7 @@ class InputControl:
 
         self.files_button.grid(sticky="ew")
 
-        ToolTip(self.files_button, tips["files_button"])
+        ToolTip(self.files_button, app.language.tip_files_button)
 
         # Bottom row
 
@@ -511,7 +510,7 @@ class InputControl:
         )
 
         recent_button.grid(sticky="ew")
-        ToolTip(recent_button, tips["recent_button"])
+        ToolTip(recent_button, app.language.tip_recent_button)
 
         submit_button = widgetutils.make_button(
             bot_fd,
@@ -522,7 +521,7 @@ class InputControl:
         submit_button.grid(sticky="ew")
         submit_button.set_bind("<Button-2>", lambda e: self.show_send_menu(e))
         submit_button.set_bind("<Button-3>", lambda e: self.show_send_menu(e))
-        ToolTip(submit_button, tips["submit_button"])
+        ToolTip(submit_button, app.language.tip_submit_button)
         self.input.bind_mousewheel()
 
         for trigger in args.triggers:
