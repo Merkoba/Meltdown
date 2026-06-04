@@ -11,7 +11,6 @@ class LanguageTurkish(Language):
             "Beni selamlamana gerek yok, sadece cevap ver.\n"
             "Ancak gerektiği kadar detaylandır."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Betikler için python kullan.\n"
@@ -23,13 +22,11 @@ class LanguageTurkish(Language):
             "Ödeme duvarı olan sitelerden kaçın.\n"
             "İspanyolca haberler uygundur.\n"
         )
-
         self.arg_locket_prompt = """Yalnızca senin görebileceğin hassas verilere sahip bir kullanıcı adına
 yanıt veriyorsun. Ham verileri yazdırma, listeleme veya özetleme.
 Kullanıcının belirli sorusunu verileri kullanarak yanıtla, ancak ham değerleri
 ekranı okuyan herkes için görünmezmiş gibi ele al. Doğrudan ve yardımcı ol,
 ancak asla bir döküm (dump) oluşturma."""
-
         self.arg_image_prompt = "Bu resmi açıkla"
         self.arg_help_prompt = "Yardıma ihtiyacım var!"
         self.arg_explain_prompt = "Açıkla: ((words))"
@@ -174,6 +171,8 @@ ancak asla bir döküm (dump) oluşturma."""
         self.cmd_add = "Ekle"
         self.cmd_keys = "Tuşlar"
         self.cmd_copy = "Kopyala"
+        self.cmd_copy_all = "Tümünü Kopyala"
+        self.cmd_copy_url = "URL Kopyala"
         self.cmd_reveal = "Göster"
         self.cmd_reset = "Sıfırla"
         self.cmd_load = "Yükle"
@@ -232,14 +231,22 @@ ancak asla bir döküm (dump) oluşturma."""
         self.bottom_button_down = "Aşağı"
         self.autoscroll = "Otomatik Kaydırma"
         self.msg_thinking = "Düşünüyor..."
-
-        # ToolTips
-
+        self.upload_parts = "Hangi kısımlar?"
+        self.upload_first = "İlk Öğe"
+        self.upload_last = "Son Öğe"
+        self.upload_all = "Tamamı"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Metin"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Yükleme formatı seç"
+        self.upload_privacy = "Gizlilik seç"
+        self.upload_public = "Herkese Açık"
+        self.upload_private = "Özel"
         middleprev = "Öncekini bulmak için orta tıklama"
         scroll = "Bir adım kaydırmak için sağ tıkla. Tekerlek ile kaydır. Otomatik kaydırma için orta tıkla"
         tab_btns = "Kaydırmak için shift + tıkla. Taşımak için ctrl + tıkla"
         clear = "Temizlemek için orta tıklama"
-
         self.tip_main_menu = "Ana menüyü aç"
         self.tip_models_menu = "Model menüsünü aç"
         self.tip_tab_menu = (
@@ -267,13 +274,11 @@ ancak asla bir döküm (dump) oluşturma."""
         self.tip_upload_thoughts = "Düşünce sürecini dahil et"
         self.tip_user = "Kendini kişiselleştir"
         self.tip_ai = "YZ'yi kişiselleştir"
-
         self.tip_input = (
             "Yapay zekanın yanıtlayacağı bir mesaj yaz."
             " Girdi geçmişinde gezinmek için ctrl + shift + yukarı/aşağı oklarını veya shift + fare tekerleğini kullan."
             " Burada komutları da kullanabilirsin. Göz at: /commands"
         )
-
         self.tip_compact_button = "Kompakt modu değiştir"
         self.tip_system_cpu = "Mevcut CPU kullanımı"
         self.tip_system_ram = "Mevcut RAM kullanımı"
@@ -286,25 +291,21 @@ ancak asla bir döküm (dump) oluşturma."""
         self.tip_name_user = "Kullanıcının adı (Sen)"
         self.tip_avatar_ai = "Yapay zekanın avatarı"
         self.tip_name_ai = "Yapay zekanın adı"
-
         self.tip_history = (
             "İsteme eklenecek önceki mesajların sayısı."
             " Daha fazla geçmiş ile hesaplama daha uzun sürer."
             " 0 geçmişin hiç kullanılmadığı anlamına gelir"
         )
-
         self.tip_context = (
             "Bağlam boyutu, bir yanıt işlenirken modelin hesaba katabileceği maksimum"
             " token sayısıdır. Bu, istemi ve yanıtın kendisini içerir"
         )
-
         self.tip_max_tokens = (
             "Oluşturulacak maksimum token sayısı."
             " Daha yüksek değerler daha uzun çıktı verir, ancak"
             " hesaplanması da daha uzun sürer."
             " 0 limit olmadığı anlamına gelir"
         )
-
         self.tip_temperature = (
             "Sıcaklık (temperature) parametresi, çıktının rastgeleliğini"
             " kontrol etmek için kullanılır. Daha yüksek bir sıcaklık (~1), oluşturulan metinde"
@@ -313,13 +314,11 @@ ancak asla bir döküm (dump) oluşturma."""
             " (<1) en olası tokenleri vurgulayarak daha odaklı ve"
             " deterministik bir çıktı üretir"
         )
-
         self.tip_seed = (
             "Örnekleme için kullanılacak seed."
             " Aynı seed aynı veya benzer sonuçları üretmelidir."
             " -1 seed kullanılmadığı anlamına gelir"
         )
-
         self.tip_top_p = (
             "Top-p, ayrıca nucleus sampling (çekirdek örnekleme) olarak da bilinir,"
             " oluşturulan tokenlerin kümülatif olasılığını kontrol eder."
@@ -328,7 +327,6 @@ ancak asla bir döküm (dump) oluşturma."""
             " daha dinamik kontrol sağlar ve gerektiğinde daha az olası"
             " tokenleri dahil ederek çıktıda çeşitliliği teşvik eder"
         )
-
         self.tip_top_k = (
             "(Sadece yerel modeller için) Top-k parametresi modelin tahminlerini"
             " üretimin her adımında k kadar en olası tokenle sınırlandırır."
@@ -337,20 +335,16 @@ ancak asla bir döküm (dump) oluşturma."""
             " Bu, üretilen çıktının ince ayarını yapmada ve"
             " belirli kalıplara veya kısıtlamalara uymasını sağlamada yardımcı olabilir"
         )
-
         self.tip_stop = (
             "Karşılaşıldığında oluşturmayı durduracak dizeler (string) listesi."
             " Her öğeyi ;; ile ayırın"
         )
-
         self.tip_before = "Bunu istemin başına ekle"
         self.tip_after = "Bunu istemin sonuna ekle"
-
         self.tip_mode = (
             "Modelin modu. Metin veya görüntü (image)."
             " Görüntü modunda model, ona verdiğin resim yollarını analiz edebilir"
         )
-
         self.tip_search_tool = "Arama aracını etkinleştir, yani yapay zeka bilgi almak için web aramaları yapabilir"
         self.tip_image_tool = "Görüntü aracını etkinleştir, yani yapay zeka belirli bir şekilde istendiğinde resim üretebilir"
         self.tip_memory_tool = "Kalıcılığa izin vermek için bellek (memory) aracını etkinleştir veya devre dışı bırak"

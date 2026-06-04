@@ -11,7 +11,6 @@ class LanguageIndonesian(Language):
             "Tidak perlu menyapa saya, cukup jawab.\n"
             "Tapi jelaskan sebanyak yang Anda butuhkan."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Gunakan python untuk skrip.\n"
@@ -23,13 +22,11 @@ class LanguageIndonesian(Language):
             "Hindari situs berbayar.\n"
             "Berita dalam bahasa Spanyol tidak masalah.\n"
         )
-
         self.arg_locket_prompt = """Anda menjawab atas nama pengguna yang memiliki data sensitif yang terlihat
 hanya untuk Anda. Jangan mencetak, mendaftar, atau meringkas data mentah. Jawab
 pertanyaan spesifik pengguna menggunakan data tersebut, tetapi perlakukan nilai mentah
 seolah tidak terlihat oleh siapa pun yang membaca layar. Langsung dan membantu,
 tetapi jangan pernah menghasilkan dump."""
-
         self.arg_image_prompt = "Jelaskan gambar ini"
         self.arg_help_prompt = "Saya butuh bantuan!"
         self.arg_explain_prompt = "Jelaskan ((words))"
@@ -174,6 +171,8 @@ tetapi jangan pernah menghasilkan dump."""
         self.cmd_add = "Tambah"
         self.cmd_keys = "Tombol"
         self.cmd_copy = "Salin"
+        self.cmd_copy_all = "Salin Semua"
+        self.cmd_copy_url = "Salin URL"
         self.cmd_reveal = "Tampilkan"
         self.cmd_reset = "Atur ulang"
         self.cmd_load = "Muat"
@@ -232,14 +231,22 @@ tetapi jangan pernah menghasilkan dump."""
         self.bottom_button_down = "Bawah"
         self.autoscroll = "Gulir Otomatis"
         self.msg_thinking = "Berpikir..."
-
-        # ToolTips
-
+        self.upload_parts = "Bagian mana?"
+        self.upload_first = "Item Pertama"
+        self.upload_last = "Item Terakhir"
+        self.upload_all = "Semuanya"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Teks"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Pilih format unggah"
+        self.upload_privacy = "Pilih privasi"
+        self.upload_public = "Publik"
+        self.upload_private = "Privat"
         middleprev = "Klik tengah untuk menemukan sebelumnya"
         scroll = "Klik kanan untuk menggulir satu langkah. Roda untuk menggulir. Klik tengah untuk gulir otomatis"
         tab_btns = "Shift klik untuk menggulir. Ctrl klik untuk memindahkan"
         clear = "Klik tengah untuk menghapus"
-
         self.tip_main_menu = "Buka menu utama"
         self.tip_models_menu = "Buka menu model"
         self.tip_tab_menu = (
@@ -267,13 +274,11 @@ tetapi jangan pernah menghasilkan dump."""
         self.tip_upload_thoughts = "Sertakan proses pemikiran"
         self.tip_user = "Personalisasikan diri Anda"
         self.tip_ai = "Personalisasikan AI"
-
         self.tip_input = (
             "Tulis pesan yang akan dijawab oleh AI."
             " Gunakan ctrl + shift + panah atas/bawah atau shift + roda untuk memutar riwayat input."
             " Anda juga dapat menggunakan perintah di sini. Lihat /commands"
         )
-
         self.tip_compact_button = "Beralih mode ringkas"
         self.tip_system_cpu = "Penggunaan CPU saat ini"
         self.tip_system_ram = "Penggunaan RAM saat ini"
@@ -286,25 +291,21 @@ tetapi jangan pernah menghasilkan dump."""
         self.tip_name_user = "Nama pengguna (Anda)"
         self.tip_avatar_ai = "Avatar AI"
         self.tip_name_ai = "Nama AI"
-
         self.tip_history = (
             "Jumlah pesan sebelumnya yang akan disertakan dalam prompt."
             " Perhitungan akan memakan waktu lebih lama dengan lebih banyak riwayat."
             " 0 berarti riwayat tidak digunakan sama sekali"
         )
-
         self.tip_context = (
             "Ukuran konteks adalah jumlah maksimum token yang dapat dihitung oleh model"
             " saat memproses respons. Ini termasuk prompt, dan respons itu sendiri"
         )
-
         self.tip_max_tokens = (
             "Jumlah maksimum token untuk dihasilkan."
             " Nilai yang lebih tinggi akan menghasilkan output yang lebih panjang, tetapi"
             " juga akan memakan waktu lebih lama untuk dihitung."
             " 0 berarti tidak ada batas"
         )
-
         self.tip_temperature = (
             "Parameter suhu digunakan untuk mengontrol"
             " keacakan output. Suhu yang lebih tinggi (~1) menghasilkan lebih banyak keacakan"
@@ -313,13 +314,11 @@ tetapi jangan pernah menghasilkan dump."""
             " (<1) menghasilkan output yang lebih terfokus dan deterministik, menekankan"
             " token yang paling mungkin"
         )
-
         self.tip_seed = (
             "Benih yang digunakan untuk pengambilan sampel."
             " Benih yang sama harus menghasilkan hasil yang sama atau serupa."
             " -1 berarti tidak ada benih yang digunakan"
         )
-
         self.tip_top_p = (
             "Top-p, juga dikenal sebagai pengambilan sampel nukleus, mengontrol"
             " probabilitas kumulatif dari token yang dihasilkan."
@@ -329,7 +328,6 @@ tetapi jangan pernah menghasilkan dump."""
             " dan mendorong keragaman dalam output dengan menyertakan"
             " token yang kurang mungkin bila perlu"
         )
-
         self.tip_top_k = (
             "(Hanya untuk model lokal) Parameter Top-k membatasi prediksi model"
             " pada k token yang paling mungkin pada setiap langkah"
@@ -338,20 +336,16 @@ tetapi jangan pernah menghasilkan dump."""
             " Ini dapat membantu dalam menyempurnakan output yang dihasilkan dan"
             " memastikannya mematuhi pola atau batasan tertentu"
         )
-
         self.tip_stop = (
             "Daftar string untuk menghentikan pembuatan saat ditemui."
             " Pisahkan setiap item dengan ;;"
         )
-
         self.tip_before = "Tambahkan ini ke awal prompt"
         self.tip_after = "Tambahkan ini ke akhir prompt"
-
         self.tip_mode = (
             "Mode model. Teks atau gambar."
             " Pada mode gambar, model dapat menganalisis jalur gambar yang Anda berikan"
         )
-
         self.tip_search_tool = "Aktifkan alat pencarian, yang berarti AI mungkin melakukan pencarian web untuk mendapatkan informasi"
         self.tip_image_tool = "Aktifkan alat gambar, yang berarti AI dapat menghasilkan gambar saat diminta dengan cara tertentu"
         self.tip_memory_tool = (

@@ -11,7 +11,6 @@ class LanguageSpanish(Language):
             "No necesitas saludarme, solo responde.\n"
             "Pero detalla tanto como necesites."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Usa python para scripts.\n"
@@ -23,13 +22,11 @@ class LanguageSpanish(Language):
             "Evita sitios con muro de pago.\n"
             "Noticias en español están bien.\n"
         )
-
         self.arg_locket_prompt = """Estás respondiendo en nombre de un usuario que tiene datos sensibles visibles
 solo para ti. No imprimas, listes ni resumas los datos sin procesar. Responde
 a la pregunta específica del usuario utilizando los datos, pero trata los valores
 en bruto como invisibles para cualquiera que lea la pantalla. Sé directo y útil,
 pero nunca produzcas un volcado."""
-
         self.arg_image_prompt = "Describe esta imagen"
         self.arg_help_prompt = "¡Necesito ayuda!"
         self.arg_explain_prompt = "Explica ((words))"
@@ -174,6 +171,8 @@ pero nunca produzcas un volcado."""
         self.cmd_add = "Añadir"
         self.cmd_keys = "Teclas"
         self.cmd_copy = "Copiar"
+        self.cmd_copy_all = "Copiar Todo"
+        self.cmd_copy_url = "Copiar URL"
         self.cmd_reveal = "Revelar"
         self.cmd_reset = "Reiniciar"
         self.cmd_load = "Cargar"
@@ -230,14 +229,22 @@ pero nunca produzcas un volcado."""
         self.bottom_button_down = "Abajo"
         self.autoscroll = "Auto-scroll"
         self.msg_thinking = "Pensando..."
-
-        # ToolTips
-
+        self.upload_parts = "¿Qué partes?"
+        self.upload_first = "Primer Elemento"
+        self.upload_last = "Último Elemento"
+        self.upload_all = "Todo"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Texto"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Elige formato de subida"
+        self.upload_privacy = "Elige privacidad"
+        self.upload_public = "Público"
+        self.upload_private = "Privado"
         middleprev = "Clic central para encontrar el anterior"
         scroll = "Clic derecho para desplazarse un paso. Rueda para desplazarse. Clic central para desplazamiento automático"
         tab_btns = "Shift clic para desplazarse. Ctrl clic para mover"
         clear = "Clic central para limpiar"
-
         self.tip_main_menu = "Abrir el menú principal"
         self.tip_models_menu = "Abrir el menú de modelos"
         self.tip_tab_menu = "Mostrar el menú de pestañas\nClic central para mostrar la lista de pestañas"
@@ -265,13 +272,11 @@ pero nunca produzcas un volcado."""
         self.tip_upload_thoughts = "Incluir el proceso de pensamiento"
         self.tip_user = "Personalizarte a ti mismo"
         self.tip_ai = "Personalizar a la IA"
-
         self.tip_input = (
             "Escribe un mensaje al que responderá la IA."
             " Usa ctrl + shift + flechas arriba/abajo o shift + rueda para recorrer el historial de entrada."
             " También puedes usar comandos aquí. Ver /commands"
         )
-
         self.tip_compact_button = "Alternar modo compacto"
         self.tip_system_cpu = "Uso actual de CPU"
         self.tip_system_ram = "Uso actual de RAM"
@@ -284,25 +289,21 @@ pero nunca produzcas un volcado."""
         self.tip_name_user = "El nombre del usuario (Tú)"
         self.tip_avatar_ai = "El avatar de la IA"
         self.tip_name_ai = "El nombre de la IA"
-
         self.tip_history = (
             "El número de mensajes anteriores a incluir en el prompt."
             " El cálculo tomará más tiempo con más historial."
             " 0 significa que no se usa el historial en absoluto"
         )
-
         self.tip_context = (
             "El tamaño del contexto es el número máximo de tokens que el modelo puede tener en cuenta"
             " al procesar una respuesta. Esto incluye el prompt y la respuesta en sí"
         )
-
         self.tip_max_tokens = (
             "Número máximo de tokens a generar."
             " Valores más altos resultarán en una salida más larga, pero también"
             " tomará más tiempo para calcular."
             " 0 significa sin límite"
         )
-
         self.tip_temperature = (
             "El parámetro de temperatura se usa para controlar"
             " la aleatoriedad de la salida. Una temperatura más alta (~1) resulta en más aleatoriedad"
@@ -311,13 +312,11 @@ pero nunca produzcas un volcado."""
             " (<1) produce una salida más enfocada y determinista, enfatizando los"
             " tokens más probables"
         )
-
         self.tip_seed = (
             "La semilla a usar para el muestreo."
             " La misma semilla debería generar resultados iguales o similares."
             " -1 significa que no se usa semilla"
         )
-
         self.tip_top_p = (
             "Top-p, también conocido como muestreo de núcleo, controla"
             " la probabilidad acumulativa de los tokens generados."
@@ -327,7 +326,6 @@ pero nunca produzcas un volcado."""
             " y fomenta la diversidad en la salida al incluir tokens menos"
             " probables cuando es necesario"
         )
-
         self.tip_top_k = (
             "(Solo para modelos locales) El parámetro Top-k limita las predicciones del modelo"
             " a los k tokens más probables en cada paso"
@@ -336,20 +334,16 @@ pero nunca produzcas un volcado."""
             " Esto puede ayudar a refinar la salida generada y"
             " asegurar que se adhiera a patrones o restricciones específicas"
         )
-
         self.tip_stop = (
             "Una lista de cadenas para detener la generación cuando se encuentren."
             " Separa cada elemento con ;;"
         )
-
         self.tip_before = "Añade esto al principio del prompt"
         self.tip_after = "Añade esto al final del prompt"
-
         self.tip_mode = (
             "El modo del modelo. Ya sea texto o imagen."
             " En el modo de imagen, el modelo puede analizar las rutas de las imágenes que le des"
         )
-
         self.tip_search_tool = "Habilitar la herramienta de búsqueda, lo que significa que la IA podría hacer búsquedas en la web para obtener información"
         self.tip_image_tool = "Habilitar la herramienta de imagen, lo que significa que la IA puede producir imágenes cuando se le solicita de cierta manera"
         self.tip_memory_tool = "Habilitar o deshabilitar la herramienta de memoria para permitir la persistencia"

@@ -11,7 +11,6 @@ class LanguageVietnamese(Language):
             "Không cần chào tôi, chỉ cần trả lời.\n"
             "Nhưng hãy giải thích chi tiết nhất có thể."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Sử dụng python cho các tập lệnh.\n"
@@ -23,13 +22,11 @@ class LanguageVietnamese(Language):
             "Tránh các trang web có tường phí.\n"
             "Tin tức bằng tiếng Tây Ban Nha cũng được.\n"
         )
-
         self.arg_locket_prompt = """Bạn đang trả lời thay cho một người dùng có dữ liệu nhạy cảm chỉ hiển thị
 với bạn. Không in, liệt kê hoặc tóm tắt dữ liệu thô. Trả lời
 câu hỏi cụ thể của người dùng bằng cách sử dụng dữ liệu, nhưng hãy xử lý các giá trị thô
 như thể chúng không thể nhìn thấy đối với bất kỳ ai đọc màn hình. Trực tiếp và hữu ích,
 nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
-
         self.arg_image_prompt = "Mô tả hình ảnh này"
         self.arg_help_prompt = "Tôi cần giúp đỡ!"
         self.arg_explain_prompt = "Giải thích ((words))"
@@ -174,6 +171,8 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.cmd_add = "Thêm"
         self.cmd_keys = "Phím"
         self.cmd_copy = "Sao chép"
+        self.cmd_copy_all = "Sao chép tất cả"
+        self.cmd_copy_url = "Sao chép URL"
         self.cmd_reveal = "Tiết lộ"
         self.cmd_reset = "Đặt lại"
         self.cmd_load = "Tải"
@@ -232,14 +231,22 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.bottom_button_down = "Xuống"
         self.autoscroll = "Tự động cuộn"
         self.msg_thinking = "Đang nghĩ..."
-
-        # ToolTips
-
+        self.upload_parts = "Phần nào?"
+        self.upload_first = "Mục đầu tiên"
+        self.upload_last = "Mục cuối cùng"
+        self.upload_all = "Tất cả"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Văn bản"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Chọn định dạng tải lên"
+        self.upload_privacy = "Chọn quyền riêng tư"
+        self.upload_public = "Công khai"
+        self.upload_private = "Riêng tư"
         middleprev = "Nhấp chuột giữa để tìm cái trước"
         scroll = "Nhấp chuột phải để cuộn một bước. Cuộn chuột để cuộn. Nhấp chuột giữa để tự động cuộn"
         tab_btns = "Shift + nhấp để cuộn. Ctrl + nhấp để di chuyển"
         clear = "Nhấp chuột giữa để xóa"
-
         self.tip_main_menu = "Mở menu chính"
         self.tip_models_menu = "Mở menu mô hình"
         self.tip_tab_menu = (
@@ -269,13 +276,11 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.tip_upload_thoughts = "Bao gồm quá trình suy nghĩ"
         self.tip_user = "Cá nhân hóa bản thân"
         self.tip_ai = "Cá nhân hóa AI"
-
         self.tip_input = (
             "Viết tin nhắn mà AI sẽ phản hồi."
             " Sử dụng ctrl + shift + mũi tên lên/xuống hoặc shift + cuộn chuột để duyệt qua lịch sử đầu vào."
             " Bạn cũng có thể sử dụng các lệnh ở đây. Xem /commands"
         )
-
         self.tip_compact_button = "Chuyển đổi chế độ nhỏ gọn"
         self.tip_system_cpu = "Sử dụng CPU hiện tại"
         self.tip_system_ram = "Sử dụng RAM hiện tại"
@@ -288,25 +293,21 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.tip_name_user = "Tên của người dùng (Bạn)"
         self.tip_avatar_ai = "Ảnh đại diện của AI"
         self.tip_name_ai = "Tên của AI"
-
         self.tip_history = (
             "Số lượng tin nhắn trước đó để đưa vào lời nhắc."
             " Tính toán sẽ mất nhiều thời gian hơn nếu có nhiều lịch sử hơn."
             " 0 có nghĩa là không sử dụng lịch sử nào cả"
         )
-
         self.tip_context = (
             "Kích thước ngữ cảnh là số lượng token tối đa mà mô hình có thể tính đến"
             " khi xử lý một phản hồi. Điều này bao gồm lời nhắc và bản thân phản hồi"
         )
-
         self.tip_max_tokens = (
             "Số lượng token tối đa cần tạo."
             " Các giá trị cao hơn sẽ dẫn đến đầu ra dài hơn, nhưng"
             " cũng sẽ mất nhiều thời gian hơn để tính toán."
             " 0 có nghĩa là không có giới hạn"
         )
-
         self.tip_temperature = (
             "Tham số nhiệt độ được sử dụng để kiểm soát"
             " tính ngẫu nhiên của đầu ra. Nhiệt độ cao hơn (~1) dẫn đến nhiều tính ngẫu nhiên hơn"
@@ -315,13 +316,11 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
             " (<1) tạo ra một đầu ra tập trung và xác định hơn, nhấn mạnh"
             " các token có xác suất cao nhất"
         )
-
         self.tip_seed = (
             "Hạt giống để sử dụng cho việc lấy mẫu."
             " Cùng một hạt giống sẽ tạo ra các kết quả giống hoặc tương tự nhau."
             " -1 có nghĩa là không sử dụng hạt giống nào"
         )
-
         self.tip_top_p = (
             "Top-p, còn được gọi là lấy mẫu hạt nhân, kiểm soát"
             " xác suất tích lũy của các token được tạo."
@@ -331,7 +330,6 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
             " và khuyến khích sự đa dạng trong đầu ra bằng cách đưa vào"
             " các token ít có khả năng xảy ra hơn khi cần thiết"
         )
-
         self.tip_top_k = (
             "(Chỉ dành cho các mô hình cục bộ) Tham số Top-k giới hạn dự đoán của mô hình"
             " vào k token có xác suất cao nhất ở mỗi bước"
@@ -340,20 +338,16 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
             " Điều này có thể giúp tinh chỉnh đầu ra được tạo và"
             " đảm bảo nó tuân thủ các mô hình hoặc hạn chế cụ thể"
         )
-
         self.tip_stop = (
             "Một danh sách các chuỗi để dừng tạo khi gặp phải."
             " Phân tách mỗi mục bằng ;;"
         )
-
         self.tip_before = "Thêm phần này vào đầu lời nhắc"
         self.tip_after = "Thêm phần này vào cuối lời nhắc"
-
         self.tip_mode = (
             "Chế độ của mô hình. Văn bản hoặc hình ảnh."
             " Ở chế độ hình ảnh, mô hình có thể phân tích các đường dẫn hình ảnh bạn cung cấp cho nó"
         )
-
         self.tip_search_tool = "Bật công cụ tìm kiếm, có nghĩa là AI có thể thực hiện tìm kiếm trên web để lấy thông tin"
         self.tip_image_tool = "Bật công cụ hình ảnh, có nghĩa là AI có thể tạo ra hình ảnh khi được nhắc theo một cách nhất định"
         self.tip_memory_tool = (

@@ -11,7 +11,6 @@ class LanguageJapanese(Language):
             "挨拶は不要です、ただ答えてください。\n"
             "ただし、必要なだけ詳しく説明してください。"
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "スクリプトには python を使用してください。\n"
@@ -23,12 +22,10 @@ class LanguageJapanese(Language):
             "ペイウォールのあるサイトは避けてください。\n"
             "スペイン語のニュースでも構いません。\n"
         )
-
         self.arg_locket_prompt = """あなたは、あなたにしか見えない機密データを持つユーザーの代理として回答しています。
 生データを印刷、リスト化、または要約しないでください。データを使用してユーザーの特定の質問に答えますが、
 生の値は画面を読む誰にも見えないものとして扱ってください。直接的で役立つようにしますが、
 決してダンプを生成しないでください。"""
-
         self.arg_image_prompt = "この画像を説明してください"
         self.arg_help_prompt = "助けが必要です！"
         self.arg_explain_prompt = "((words))を説明してください"
@@ -173,6 +170,8 @@ class LanguageJapanese(Language):
         self.cmd_add = "追加"
         self.cmd_keys = "キー"
         self.cmd_copy = "コピー"
+        self.cmd_copy_all = "すべてコピー"
+        self.cmd_copy_url = "URLをコピー"
         self.cmd_reveal = "表示"
         self.cmd_reset = "リセット"
         self.cmd_load = "ロード"
@@ -235,14 +234,22 @@ class LanguageJapanese(Language):
         self.bottom_button_down = "下へ"
         self.autoscroll = "自動スクロール"
         self.msg_thinking = "考え中..."
-
-        # ToolTips
-
+        self.upload_parts = "どの部分？"
+        self.upload_first = "最初の項目"
+        self.upload_last = "最後の項目"
+        self.upload_all = "すべて"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "テキスト"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "アップロード形式を選択"
+        self.upload_privacy = "公開設定を選択"
+        self.upload_public = "公開"
+        self.upload_private = "非公開"
         middleprev = "ミドルクリックで前を検索"
         scroll = "右クリックで1ステップスクロール。ホイールでスクロール。ミドルクリックで自動スクロール"
         tab_btns = "Shiftクリックでスクロール。Ctrlクリックで移動"
         clear = "ミドルクリックでクリア"
-
         self.tip_main_menu = "メインメニューを開く"
         self.tip_models_menu = "モデルメニューを開く"
         self.tip_tab_menu = "タブメニューを表示\nミドルクリックでタブリストを表示"
@@ -266,13 +273,11 @@ class LanguageJapanese(Language):
         self.tip_upload_thoughts = "思考プロセスを含める"
         self.tip_user = "自分をパーソナライズする"
         self.tip_ai = "AIをパーソナライズする"
-
         self.tip_input = (
             "AIが応答するメッセージを書きます。"
             " 入力履歴を切り替えるには、ctrl + shift + 上/下矢印または shift + ホイールを使用します。"
             " ここでコマンドを使用することもできます。/commandsを参照してください"
         )
-
         self.tip_compact_button = "コンパクトモードの切り替え"
         self.tip_system_cpu = "現在のCPU使用率"
         self.tip_system_ram = "現在のRAM使用率"
@@ -285,25 +290,21 @@ class LanguageJapanese(Language):
         self.tip_name_user = "ユーザーの名前（あなた）"
         self.tip_avatar_ai = "AIのアバター"
         self.tip_name_ai = "AIの名前"
-
         self.tip_history = (
             "プロンプトに含める過去のメッセージの数。"
             " 履歴が多いほど計算に時間がかかります。"
             " 0 は履歴をまったく使用しないことを意味します"
         )
-
         self.tip_context = (
             "コンテキストサイズは、応答を処理する際にモデルが考慮できるトークンの"
             " 最大数です。これにはプロンプトと応答自体が含まれます"
         )
-
         self.tip_max_tokens = (
             "生成するトークンの最大数。"
             " 値を高くすると出力が長くなりますが、計算にも"
             " 時間がかかります。"
             " 0 は制限なしを意味します"
         )
-
         self.tip_temperature = (
             "温度パラメータは、出力のランダム性を制御するために"
             " 使用されます。温度が高い（~1）と、モデルが"
@@ -312,13 +313,11 @@ class LanguageJapanese(Language):
             " （<1）と、より焦点が絞られ決定論的な出力が生成され、"
             " 最も可能性の高いトークンが強調されます"
         )
-
         self.tip_seed = (
             "サンプリングに使用するシード。"
             " 同じシードは同じか類似の結果を生成するはずです。"
             " -1 はシードが使用されないことを意味します"
         )
-
         self.tip_top_p = (
             "Top-p、または核サンプリングとも呼ばれ、生成されたトークンの"
             " 累積確率を制御します。"
@@ -328,7 +327,6 @@ class LanguageJapanese(Language):
             " 必要に応じて可能性の低いトークンを"
             " 含めることで出力の多様性を促進します"
         )
-
         self.tip_top_k = (
             "（ローカルモデルのみ）Top-k パラメータは、モデルの予測を"
             " 生成の各ステップで最も可能性の高い k 個のトークンに制限します。"
@@ -337,19 +335,15 @@ class LanguageJapanese(Language):
             " これにより、生成された出力の微調整が可能になり、"
             " 特定のパターンや制約に従うようにすることができます"
         )
-
         self.tip_stop = (
             "遭遇したときに生成を停止する文字列のリスト。 各項目を ;; で区切ります"
         )
-
         self.tip_before = "これをプロンプトの先頭に追加"
         self.tip_after = "これをプロンプトの末尾に追加"
-
         self.tip_mode = (
             "モデルのモード。テキストまたは画像。"
             " 画像モードでは、モデルはあなたが与えた画像パスを分析できます"
         )
-
         self.tip_search_tool = "検索ツールを有効にする。つまり、AIが情報を得るためにウェブ検索を行う可能性があります"
         self.tip_image_tool = "画像ツールを有効にする。つまり、AIが特定の方法で促されたときに画像を生成できます"
         self.tip_memory_tool = (

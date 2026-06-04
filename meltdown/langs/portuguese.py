@@ -11,7 +11,6 @@ class LanguagePortuguese(Language):
             "Não precisa me cumprimentar, apenas responda.\n"
             "Mas elabore o quanto precisar."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Use python para scripts.\n"
@@ -23,13 +22,11 @@ class LanguagePortuguese(Language):
             "Evite sites com paywall.\n"
             "Notícias em espanhol estão ok.\n"
         )
-
         self.arg_locket_prompt = """Você está respondendo em nome de um usuário que possui dados sensíveis visíveis
 apenas para você. Não imprima, liste ou resuma os dados brutos. Responda
 à pergunta específica do usuário usando os dados, mas trate os valores brutos
 como invisíveis para qualquer um lendo a tela. Seja direto e prestativo,
 mas nunca produza um dump."""
-
         self.arg_image_prompt = "Descreva esta imagem"
         self.arg_help_prompt = "Preciso de ajuda!"
         self.arg_explain_prompt = "Explique ((words))"
@@ -174,6 +171,8 @@ mas nunca produza um dump."""
         self.cmd_add = "Adicionar"
         self.cmd_keys = "Teclas"
         self.cmd_copy = "Copiar"
+        self.cmd_copy_all = "Copiar Tudo"
+        self.cmd_copy_url = "Copiar URL"
         self.cmd_reveal = "Revelar"
         self.cmd_reset = "Redefinir"
         self.cmd_load = "Carregar"
@@ -228,14 +227,22 @@ mas nunca produza um dump."""
         self.bottom_button_down = "Baixo"
         self.autoscroll = "Rolagem auto"
         self.msg_thinking = "Pensando..."
-
-        # ToolTips
-
+        self.upload_parts = "Quais partes?"
+        self.upload_first = "Primeiro Item"
+        self.upload_last = "Último Item"
+        self.upload_all = "Tudo"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Texto"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Escolha o formato"
+        self.upload_privacy = "Escolha a privacidade"
+        self.upload_public = "Público"
+        self.upload_private = "Privado"
         middleprev = "Clique do meio para encontrar anterior"
         scroll = "Clique direito para rolar um passo. Roda para rolar. Clique do meio para rolagem automática"
         tab_btns = "Shift clique para rolar. Ctrl clique para mover"
         clear = "Clique do meio para limpar"
-
         self.tip_main_menu = "Abra o menu principal"
         self.tip_models_menu = "Abra o menu de modelos"
         self.tip_tab_menu = (
@@ -265,13 +272,11 @@ mas nunca produza um dump."""
         self.tip_upload_thoughts = "Incluir o processo de pensamento"
         self.tip_user = "Personalize a si mesmo"
         self.tip_ai = "Personalize a IA"
-
         self.tip_input = (
             "Escreva uma mensagem à qual a IA responderá."
             " Use ctrl + shift + setas para cima/baixo ou shift + roda para ciclar o histórico de entradas."
             " Você também pode usar comandos aqui. Veja /commands"
         )
-
         self.tip_compact_button = "Alternar modo compacto"
         self.tip_system_cpu = "Uso atual da CPU"
         self.tip_system_ram = "Uso atual da RAM"
@@ -284,25 +289,21 @@ mas nunca produza um dump."""
         self.tip_name_user = "O nome do usuário (Você)"
         self.tip_avatar_ai = "O avatar da IA"
         self.tip_name_ai = "O nome da IA"
-
         self.tip_history = (
             "O número de mensagens anteriores a incluir no prompt."
             " O cálculo demorará mais com mais histórico."
             " 0 significa que o histórico não é usado"
         )
-
         self.tip_context = (
             "O tamanho do contexto é o número máximo de tokens que o modelo pode contabilizar"
             " ao processar uma resposta. Isso inclui o prompt e a própria resposta"
         )
-
         self.tip_max_tokens = (
             "Número máximo de tokens para gerar."
             " Valores mais altos resultarão em saídas mais longas, mas"
             " também demorarão mais para calcular."
             " 0 significa sem limite"
         )
-
         self.tip_temperature = (
             "O parâmetro de temperatura é usado para controlar"
             " a aleatoriedade da saída. Uma temperatura mais alta (~1) resulta em mais aleatoriedade"
@@ -311,13 +312,11 @@ mas nunca produza um dump."""
             " (<1) produz uma saída mais focada e determinística, enfatizando os"
             " tokens mais prováveis"
         )
-
         self.tip_seed = (
             "O seed para usar para amostragem."
             " O mesmo seed deve gerar resultados iguais ou semelhantes."
             " -1 significa que nenhum seed é usado"
         )
-
         self.tip_top_p = (
             "Top-p, também conhecido como nucleus sampling, controla"
             " a probabilidade cumulativa dos tokens gerados."
@@ -327,7 +326,6 @@ mas nunca produza um dump."""
             " e incentiva a diversidade na saída incluindo tokens menos"
             " prováveis quando necessário"
         )
-
         self.tip_top_k = (
             "(Apenas para modelos locais) O parâmetro Top-k limita as previsões do modelo"
             " aos k tokens mais prováveis em cada etapa"
@@ -336,20 +334,16 @@ mas nunca produza um dump."""
             " Isso pode ajudar no ajuste fino da saída gerada e"
             " garantir que ela cumpra padrões ou restrições específicos"
         )
-
         self.tip_stop = (
             "Uma lista de strings para parar a geração quando encontradas."
             " Separe cada item com ;;"
         )
-
         self.tip_before = "Adicione isso ao início do prompt"
         self.tip_after = "Adicione isso ao fim do prompt"
-
         self.tip_mode = (
             "O modo do modelo. Seja texto ou imagem."
             " No modo imagem, o modelo é capaz de analisar os caminhos de imagem que você fornece"
         )
-
         self.tip_search_tool = "Ativar a ferramenta de busca, o que significa que a IA pode fazer buscas na web para obter informações"
         self.tip_image_tool = "Ativar a ferramenta de imagem, o que significa que a IA pode produzir imagens quando solicitada de uma certa forma"
         self.tip_memory_tool = (

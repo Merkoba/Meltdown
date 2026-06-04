@@ -11,7 +11,6 @@ class LanguagePolish(Language):
             "Nie musisz się witać, po prostu odpowiedz.\n"
             "Ale rozwiń tak bardzo, jak potrzebujesz."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Używaj pythona do skryptów.\n"
@@ -23,13 +22,11 @@ class LanguagePolish(Language):
             "Unikaj płatnych stron.\n"
             "Wiadomości po hiszpańsku są w porządku.\n"
         )
-
         self.arg_locket_prompt = """Odpowiadasz w imieniu użytkownika, który ma wrażliwe dane widoczne
 tylko dla Ciebie. Nie drukuj, nie wymieniaj i nie podsumowuj surowych danych. Odpowiedz
 na konkretne pytanie użytkownika przy użyciu danych, ale traktuj surowe wartości
 jako niewidoczne dla nikogo czytającego ekran. Bądź bezpośredni i pomocny,
 ale nigdy nie wykonuj pełnego zrzutu danych."""
-
         self.arg_image_prompt = "Opisz ten obraz"
         self.arg_help_prompt = "Potrzebuję pomocy!"
         self.arg_explain_prompt = "Wyjaśnij ((words))"
@@ -174,6 +171,8 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.cmd_add = "Dodaj"
         self.cmd_keys = "Klawisze"
         self.cmd_copy = "Kopiuj"
+        self.cmd_copy_all = "Kopiuj Wszystko"
+        self.cmd_copy_url = "Kopiuj URL"
         self.cmd_reveal = "Ujawnij"
         self.cmd_reset = "Resetuj"
         self.cmd_load = "Załaduj"
@@ -230,14 +229,22 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.bottom_button_down = "W dół"
         self.autoscroll = "Autoprzewijanie"
         self.msg_thinking = "Myślę..."
-
-        # ToolTips
-
+        self.upload_parts = "Które części?"
+        self.upload_first = "Pierwszy Element"
+        self.upload_last = "Ostatni Element"
+        self.upload_all = "Wszystko"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Tekst"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Wybierz format"
+        self.upload_privacy = "Wybierz prywatność"
+        self.upload_public = "Publiczny"
+        self.upload_private = "Prywatny"
         middleprev = "Kliknij środkowym, aby znaleźć poprzedni"
         scroll = "Kliknij prawym, aby przewinąć o krok. Kółko, aby przewinąć. Środkowy przycisk, aby przewijać automatycznie"
         tab_btns = "Shift + klik, aby przewinąć. Ctrl + klik, aby przenieść"
         clear = "Kliknij środkowym, aby wyczyścić"
-
         self.tip_main_menu = "Otwórz menu główne"
         self.tip_models_menu = "Otwórz menu modeli"
         self.tip_tab_menu = "Pokaż menu kart\nŚrodkowy przycisk, aby pokazać listę kart"
@@ -271,13 +278,11 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.tip_upload_thoughts = "Dołącz proces myślowy"
         self.tip_user = "Spersonalizuj siebie"
         self.tip_ai = "Spersonalizuj AI"
-
         self.tip_input = (
             "Napisz wiadomość, na którą odpowie AI."
             " Użyj ctrl + shift + strzałki w górę/dół lub shift + kółko, aby przeglądać historię."
             " Możesz też używać poleceń. Zobacz /commands"
         )
-
         self.tip_compact_button = "Przełącz tryb kompaktowy"
         self.tip_system_cpu = "Aktualne zużycie procesora"
         self.tip_system_ram = "Aktualne zużycie pamięci RAM"
@@ -290,25 +295,21 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.tip_name_user = "Nazwa użytkownika (Ty)"
         self.tip_avatar_ai = "Awatar AI"
         self.tip_name_ai = "Nazwa AI"
-
         self.tip_history = (
             "Liczba poprzednich wiadomości do uwzględnienia w zapytaniu."
             " Obliczenia potrwają dłużej z dłuższą historią."
             " 0 oznacza brak historii"
         )
-
         self.tip_context = (
             "Rozmiar kontekstu to maksymalna liczba tokenów, które model może uwzględnić"
             " podczas przetwarzania odpowiedzi. Obejmuje to zapytanie oraz samą odpowiedź"
         )
-
         self.tip_max_tokens = (
             "Maksymalna liczba tokenów do wygenerowania."
             " Wyższe wartości oznaczają dłuższy wynik, ale także"
             " zajmą więcej czasu na obliczenia."
             " 0 oznacza brak limitu"
         )
-
         self.tip_temperature = (
             "Parametr temperatury używany do kontrolowania"
             " losowości wyjścia. Wyższa temperatura (~1) daje większą losowość"
@@ -317,13 +318,11 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
             " (<1) generuje bardziej przewidywalne odpowiedzi, kładąc nacisk na"
             " najbardziej prawdopodobne tokeny"
         )
-
         self.tip_seed = (
             "Seed używany do próbkowania."
             " Ten sam seed powinien generować te same lub podobne wyniki."
             " -1 oznacza brak seeda"
         )
-
         self.tip_top_p = (
             "Top-p, znane również jako nucleus sampling, kontroluje"
             " skumulowane prawdopodobieństwo generowanych tokenów."
@@ -333,7 +332,6 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
             " oraz zachęca do różnorodności, dodając mniej"
             " prawdopodobne tokeny, kiedy jest to potrzebne"
         )
-
         self.tip_top_k = (
             "(Tylko dla modeli lokalnych) Parametr Top-k ogranicza przewidywania modelu"
             " do k najbardziej prawdopodobnych tokenów na każdym kroku."
@@ -342,20 +340,16 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
             " To pomaga w doprecyzowaniu wyjścia i"
             " pozwala utrzymać określone ograniczenia"
         )
-
         self.tip_stop = (
             "Lista ciągów znaków, przy których zatrzyma się generowanie."
             " Oddzielaj elementy za pomocą ;;"
         )
-
         self.tip_before = "Dodaj to na początek promptu"
         self.tip_after = "Dodaj to na koniec promptu"
-
         self.tip_mode = (
             "Tryb modelu. Tekst lub obraz."
             " W trybie obrazu model może analizować podane ścieżki obrazów"
         )
-
         self.tip_search_tool = "Włącz narzędzie wyszukiwania. Oznacza to, że AI może przeszukiwać Internet, aby uzyskać informacje"
         self.tip_image_tool = "Włącz narzędzie obrazu. Oznacza to, że AI może tworzyć obrazy po odpowiednim wywołaniu"
         self.tip_memory_tool = "Włącz narzędzie pamięci dla persystencji danych"

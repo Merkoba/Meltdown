@@ -11,7 +11,6 @@ class LanguageGerman(Language):
             "Du musst mich nicht begrüßen, antworte einfach.\n"
             "Aber führe so viel aus, wie du musst."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Verwende Python für Skripte.\n"
@@ -23,13 +22,11 @@ class LanguageGerman(Language):
             "Vermeide kostenpflichtige Seiten.\n"
             "Nachrichten auf Spanisch sind in Ordnung.\n"
         )
-
         self.arg_locket_prompt = """Sie antworten im Namen eines Benutzers, der sensible Daten hat, die nur für Sie sichtbar sind.
 Geben Sie die Rohdaten nicht aus, listen Sie sie nicht auf und fassen Sie sie nicht zusammen. Beantworten
 Sie die spezifische Frage des Benutzers mithilfe der Daten, aber behandeln Sie die Rohwerte
 als unsichtbar für jeden, der den Bildschirm liest. Seien Sie direkt und hilfreich,
 aber produzieren Sie niemals einen Dump."""
-
         self.arg_image_prompt = "Beschreibe dieses Bild"
         self.arg_help_prompt = "Ich brauche Hilfe!"
         self.arg_explain_prompt = "Erkläre ((words))"
@@ -174,6 +171,8 @@ aber produzieren Sie niemals einen Dump."""
         self.cmd_add = "Hinzufügen"
         self.cmd_keys = "Tasten"
         self.cmd_copy = "Kopieren"
+        self.cmd_copy_all = "Alles Kopieren"
+        self.cmd_copy_url = "URL Kopieren"
         self.cmd_reveal = "Aufdecken"
         self.cmd_reset = "Zurücksetzen"
         self.cmd_load = "Laden"
@@ -230,14 +229,22 @@ aber produzieren Sie niemals einen Dump."""
         self.bottom_button_down = "Runter"
         self.autoscroll = "Auto-Scroll"
         self.msg_thinking = "Denke nach..."
-
-        # ToolTips
-
+        self.upload_parts = "Welche Teile?"
+        self.upload_first = "Erstes Element"
+        self.upload_last = "Letztes Element"
+        self.upload_all = "Alles"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Text"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Upload-Format wählen"
+        self.upload_privacy = "Privatsphäre wählen"
+        self.upload_public = "Öffentlich"
+        self.upload_private = "Privat"
         middleprev = "Mittelklick, um vorheriges zu finden"
         scroll = "Rechtsklick, um einen Schritt zu scrollen. Mausrad zum Scrollen. Mittelklick für automatisches Scrollen"
         tab_btns = "Umschalttaste + Klick zum Scrollen. Strg + Klick zum Verschieben"
         clear = "Mittelklick zum Löschen"
-
         self.tip_main_menu = "Das Hauptmenü öffnen"
         self.tip_models_menu = "Das Modellmenü öffnen"
         self.tip_tab_menu = (
@@ -273,13 +280,11 @@ aber produzieren Sie niemals einen Dump."""
         self.tip_upload_thoughts = "Den Denkprozess einschließen"
         self.tip_user = "Passe dich selbst an"
         self.tip_ai = "Passe die KI an"
-
         self.tip_input = (
             "Schreibe eine Nachricht, auf die die KI antworten wird."
             " Verwende Strg + Umschalt + Pfeiltasten auf/ab oder Umschalt + Mausrad, um den Eingabeverlauf durchzugehen."
             " Du kannst hier auch Befehle verwenden. Siehe /commands"
         )
-
         self.tip_compact_button = "Kompaktmodus umschalten"
         self.tip_system_cpu = "Aktuelle CPU-Auslastung"
         self.tip_system_ram = "Aktuelle RAM-Auslastung"
@@ -292,25 +297,21 @@ aber produzieren Sie niemals einen Dump."""
         self.tip_name_user = "Der Name des Benutzers (Du)"
         self.tip_avatar_ai = "Der Avatar der KI"
         self.tip_name_ai = "Der Name der KI"
-
         self.tip_history = (
             "Die Anzahl der vorherigen Nachrichten, die in den Prompt einbezogen werden sollen."
             " Die Berechnung dauert mit mehr Verlauf länger."
             " 0 bedeutet, dass der Verlauf überhaupt nicht verwendet wird"
         )
-
         self.tip_context = (
             "Die Kontextgröße ist die maximale Anzahl an Tokens, die das Modell berücksichtigen kann,"
             " wenn es eine Antwort verarbeitet. Dies schließt den Prompt und die Antwort selbst ein"
         )
-
         self.tip_max_tokens = (
             "Maximale Anzahl der zu generierenden Tokens."
             " Höhere Werte führen zu längeren Ausgaben, dauern aber"
             " auch länger in der Berechnung."
             " 0 bedeutet keine Begrenzung"
         )
-
         self.tip_temperature = (
             "Der Temperaturparameter wird verwendet, um"
             " die Zufälligkeit der Ausgabe zu steuern. Eine höhere Temperatur (~1) führt zu mehr Zufälligkeit"
@@ -319,13 +320,11 @@ aber produzieren Sie niemals einen Dump."""
             " (<1) eine fokussiertere und deterministischere Ausgabe, wobei die"
             " wahrscheinlichsten Tokens betont werden"
         )
-
         self.tip_seed = (
             "Der Seed, der für das Sampling verwendet wird."
             " Der gleiche Seed sollte die gleichen oder ähnliche Ergebnisse generieren."
             " -1 bedeutet, dass kein Seed verwendet wird"
         )
-
         self.tip_top_p = (
             "Top-p, auch bekannt als Nucleus-Sampling, steuert"
             " die kumulative Wahrscheinlichkeit der generierten Tokens."
@@ -335,7 +334,6 @@ aber produzieren Sie niemals einen Dump."""
             " und fördert die Vielfalt in der Ausgabe, indem er bei Bedarf weniger"
             " wahrscheinliche Tokens einschließt"
         )
-
         self.tip_top_k = (
             "(Nur für lokale Modelle) Der Top-k-Parameter beschränkt die Vorhersagen des Modells"
             " bei jedem Generierungsschritt auf die k wahrscheinlichsten Tokens."
@@ -344,20 +342,16 @@ aber produzieren Sie niemals einen Dump."""
             " Dies kann helfen, die generierte Ausgabe feinzutunen und"
             " sicherzustellen, dass sie sich an bestimmte Muster oder Einschränkungen hält"
         )
-
         self.tip_stop = (
             "Eine Liste von Zeichenfolgen, um die Generierung beim Auftreten zu stoppen."
             " Trenne jedes Element mit ;;"
         )
-
         self.tip_before = "Füge dies an den Anfang des Prompts hinzu"
         self.tip_after = "Füge dies an das Ende des Prompts hinzu"
-
         self.tip_mode = (
             "Der Modus des Modells. Entweder Text oder Bild."
             " Im Bildmodus kann das Modell Bildpfade analysieren, die du ihm gibst"
         )
-
         self.tip_search_tool = "Suchtool aktivieren, was bedeutet, dass die KI Websuchen durchführen könnte, um Informationen zu erhalten"
         self.tip_image_tool = "Bildtool aktivieren, was bedeutet, dass die KI Bilder erzeugen kann, wenn sie auf eine bestimmte Weise dazu aufgefordert wird"
         self.tip_memory_tool = (

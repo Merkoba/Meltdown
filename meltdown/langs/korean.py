@@ -11,7 +11,6 @@ class LanguageKorean(Language):
             "인사할 필요 없이 답변만 하세요.\n"
             "하지만 필요한 만큼 자세히 설명하세요."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "스크립트에는 python을 사용하세요.\n"
@@ -23,12 +22,10 @@ class LanguageKorean(Language):
             "유료 사이트는 피하세요.\n"
             "스페인어 뉴스도 괜찮습니다.\n"
         )
-
         self.arg_locket_prompt = """당신은 당신에게만 보이는 민감한 데이터를 가진 사용자를 대신하여 답변하고 있습니다.
 원본 데이터를 인쇄하거나 나열하거나 요약하지 마십시오. 데이터를 사용하여
 사용자의 특정 질문에 답변하되, 원본 값은 화면을 읽는 모든 사람에게 보이지 않는 것처럼
 취급하십시오. 직접적이고 유용하게 답변하되 덤프를 생성해서는 안 됩니다."""
-
         self.arg_image_prompt = "이 이미지 설명해줘"
         self.arg_help_prompt = "도움이 필요해!"
         self.arg_explain_prompt = "설명해줘: ((words))"
@@ -173,6 +170,8 @@ class LanguageKorean(Language):
         self.cmd_add = "추가"
         self.cmd_keys = "키"
         self.cmd_copy = "복사"
+        self.cmd_copy_all = "전체 복사"
+        self.cmd_copy_url = "URL 복사"
         self.cmd_reveal = "표시"
         self.cmd_reset = "초기화"
         self.cmd_load = "불러오기"
@@ -233,14 +232,22 @@ class LanguageKorean(Language):
         self.bottom_button_down = "아래로"
         self.autoscroll = "자동 스크롤"
         self.msg_thinking = "생각 중..."
-
-        # ToolTips
-
+        self.upload_parts = "어떤 부분?"
+        self.upload_first = "첫 번째 항목"
+        self.upload_last = "마지막 항목"
+        self.upload_all = "전체"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "텍스트"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "업로드 형식 선택"
+        self.upload_privacy = "공개 설정 선택"
+        self.upload_public = "공개"
+        self.upload_private = "비공개"
         middleprev = "가운데 클릭하여 이전 항목 찾기"
         scroll = "우클릭하여 한 단계 스크롤. 휠을 사용하여 스크롤. 가운데 클릭하여 자동 스크롤"
         tab_btns = "Shift 클릭하여 스크롤. Ctrl 클릭하여 이동"
         clear = "가운데 클릭하여 지우기"
-
         self.tip_main_menu = "메인 메뉴 열기"
         self.tip_models_menu = "모델 메뉴 열기"
         self.tip_tab_menu = "탭 메뉴 표시\n가운데 클릭하여 탭 목록 표시"
@@ -264,13 +271,11 @@ class LanguageKorean(Language):
         self.tip_upload_thoughts = "생각 과정 포함"
         self.tip_user = "자신을 개인화하십시오"
         self.tip_ai = "AI를 개인화하십시오"
-
         self.tip_input = (
             "AI가 응답할 메시지를 작성하십시오."
             " 입력 기록을 순환하려면 ctrl + shift + 위/아래 화살표 또는 shift + 휠을 사용하십시오."
             " 여기에서 명령을 사용할 수도 있습니다. /commands 참조"
         )
-
         self.tip_compact_button = "콤팩트 모드 전환"
         self.tip_system_cpu = "현재 CPU 사용량"
         self.tip_system_ram = "현재 RAM 사용량"
@@ -283,25 +288,21 @@ class LanguageKorean(Language):
         self.tip_name_user = "사용자의 이름 (당신)"
         self.tip_avatar_ai = "AI의 아바타"
         self.tip_name_ai = "AI의 이름"
-
         self.tip_history = (
             "프롬프트에 포함할 이전 메시지의 수입니다."
             " 기록이 많을수록 계산하는 데 시간이 더 오래 걸립니다."
             " 0은 기록을 전혀 사용하지 않음을 의미합니다"
         )
-
         self.tip_context = (
             "컨텍스트 크기는 모델이 응답을 처리할 때 설명할 수 있는 최대"
             " 토큰 수입니다. 여기에는 프롬프트와 응답 자체가 포함됩니다"
         )
-
         self.tip_max_tokens = (
             "생성할 최대 토큰 수입니다."
             " 값이 높을수록 출력이 길어지지만"
             " 계산하는 데 더 오래 걸립니다."
             " 0은 제한 없음을 의미합니다"
         )
-
         self.tip_temperature = (
             "온도 매개변수는 출력의 무작위성을 제어하는 데"
             " 사용됩니다. 온도가 높을수록 (~1) 모델이 더 넓은 범위의 가능한 토큰을 탐색할 가능성이 높기 때문에 생성된 텍스트에 더 많은 무작위성과 다양성이"
@@ -309,13 +310,11 @@ class LanguageKorean(Language):
             " (<1) 가장 가능성 있는 토큰을 강조하여 더 집중되고 결정론적인 출력이"
             " 생성됩니다"
         )
-
         self.tip_seed = (
             "샘플링에 사용할 시드입니다."
             " 동일한 시드는 동일하거나 유사한 결과를 생성해야 합니다."
             " -1은 시드가 사용되지 않음을 의미합니다"
         )
-
         self.tip_top_p = (
             "뉴클리어스 샘플링이라고도 하는 Top-p는"
             " 생성된 토큰의 누적 확률을 제어합니다."
@@ -325,7 +324,6 @@ class LanguageKorean(Language):
             " 필요한 경우 가능성이 낮은 토큰을 포함하여"
             " 출력의 다양성을 장려합니다"
         )
-
         self.tip_top_k = (
             "(로컬 모델의 경우에만) Top-k 매개변수는 모델의 예측을"
             " 생성의 각 단계에서 가장 가능성 있는 k개의 토큰으로 제한합니다."
@@ -334,19 +332,15 @@ class LanguageKorean(Language):
             " 이는 생성된 출력을 미세 조정하고 특정 패턴이나 제약 조건을"
             " 준수하도록 보장하는 데 도움이 될 수 있습니다"
         )
-
         self.tip_stop = (
             "발견 시 생성을 중지할 문자열 목록입니다. 각 항목을 ;; 로 구분하십시오"
         )
-
         self.tip_before = "프롬프트의 시작 부분에 이것을 추가하십시오"
         self.tip_after = "프롬프트의 끝 부분에 이것을 추가하십시오"
-
         self.tip_mode = (
             "모델의 모드. 텍스트 또는 이미지."
             " 이미지 모드에서 모델은 제공한 이미지 경로를 분석할 수 있습니다"
         )
-
         self.tip_search_tool = "검색 도구를 활성화합니다. 즉, AI가 정보를 얻기 위해 웹 검색을 할 수 있습니다"
         self.tip_image_tool = "이미지 도구를 활성화합니다. 즉, 특정 방식으로 요청될 때 AI가 이미지를 생성할 수 있습니다"
         self.tip_memory_tool = (

@@ -11,7 +11,6 @@ class LanguageChinese(Language):
             "无需向我问好，直接回答即可。\n"
             "但请尽可能详细说明。"
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "使用 python 编写脚本。\n"
@@ -23,12 +22,10 @@ class LanguageChinese(Language):
             "避免付费网站。\n"
             "西班牙语新闻也可以。\n"
         )
-
         self.arg_locket_prompt = """你正在代表一个拥有仅对你可见的敏感数据的用户进行回答。
 请勿打印、列出或总结原始数据。使用这些数据回答用户的特定问题，
 但要将原始值视为对任何阅读屏幕的人不可见。直接提供帮助，
 但切勿生成数据转储。"""
-
         self.arg_image_prompt = "描述这张图片"
         self.arg_help_prompt = "我需要帮助！"
         self.arg_explain_prompt = "解释 ((words))"
@@ -175,6 +172,8 @@ class LanguageChinese(Language):
         self.cmd_add = "添加"
         self.cmd_keys = "按键"
         self.cmd_copy = "复制"
+        self.cmd_copy_all = "复制全部"
+        self.cmd_copy_url = "复制链接"
         self.cmd_reveal = "显示"
         self.cmd_reset = "重置"
         self.cmd_load = "加载"
@@ -229,14 +228,22 @@ class LanguageChinese(Language):
         self.bottom_button_down = "向下"
         self.autoscroll = "自动滚动"
         self.msg_thinking = "思考中..."
-
-        # ToolTips
-
+        self.upload_parts = "选择部分"
+        self.upload_first = "第一项"
+        self.upload_last = "最后一项"
+        self.upload_all = "全部"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "文本"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "选择上传格式"
+        self.upload_privacy = "选择隐私"
+        self.upload_public = "公开"
+        self.upload_private = "私密"
         middleprev = "中键点击查找上一个"
         scroll = "右键点击滚动一步。滚轮滚动。中键点击自动滚动"
         tab_btns = "Shift点击滚动。Ctrl点击移动"
         clear = "中键点击清空"
-
         self.tip_main_menu = "打开主菜单"
         self.tip_models_menu = "打开模型菜单"
         self.tip_tab_menu = "显示标签页菜单\n中键点击显示标签页列表"
@@ -262,13 +269,11 @@ class LanguageChinese(Language):
         self.tip_upload_thoughts = "包含思考过程"
         self.tip_user = "个性化你自己"
         self.tip_ai = "个性化AI"
-
         self.tip_input = (
             "写一条AI将回复的消息。"
             " 使用 ctrl + shift + 上/下方向键或 shift + 滚轮来循环输入历史。"
             " 你也可以在这里使用命令。参见 /commands"
         )
-
         self.tip_compact_button = "切换紧凑模式"
         self.tip_system_cpu = "当前CPU使用率"
         self.tip_system_ram = "当前RAM使用率"
@@ -281,24 +286,20 @@ class LanguageChinese(Language):
         self.tip_name_user = "用户的名字 (你)"
         self.tip_avatar_ai = "AI的头像"
         self.tip_name_ai = "AI的名字"
-
         self.tip_history = (
             "提示中要包含的先前消息的数量。"
             " 包含的历史越多，计算需要的时间就越长。"
             " 0 表示完全不使用历史"
         )
-
         self.tip_context = (
             "上下文大小是模型在处理响应时能够考虑的 最大token数。这包括提示和响应本身"
         )
-
         self.tip_max_tokens = (
             "要生成的最大token数。"
             " 较高的值将导致输出更长，但同时"
             " 计算也会花费更长时间。"
             " 0 表示没有限制"
         )
-
         self.tip_temperature = (
             "温度参数用于控制"
             " 输出的随机性。较高的温度 (~1) 会产生更多的随机性"
@@ -307,11 +308,9 @@ class LanguageChinese(Language):
             " (<1) 会产生更集中和确定性的输出，强调"
             " 最可能的token"
         )
-
         self.tip_seed = (
             "用于采样的种子。 相同的种子应该生成相同或相似的结果。 -1 表示不使用种子"
         )
-
         self.tip_top_p = (
             "Top-p，也被称为核采样，控制"
             " 生成token的累积概率。"
@@ -321,7 +320,6 @@ class LanguageChinese(Language):
             " 并在必要时包含不太可能出现的"
             " token，从而鼓励输出的多样性"
         )
-
         self.tip_top_k = (
             "(仅针对本地模型) Top-k 参数限制模型在每一步生成时的"
             " 预测在最可能的 k 个 token 之内。"
@@ -330,16 +328,12 @@ class LanguageChinese(Language):
             " 这有助于微调生成的输出并"
             " 确保它符合特定的模式或约束"
         )
-
         self.tip_stop = "遇到时停止生成的字符串列表。 用 ;; 分隔每个项目"
-
         self.tip_before = "将其添加到提示的开头"
         self.tip_after = "将其添加到提示的末尾"
-
         self.tip_mode = (
             "模型的模式。文本或图像。 在图像模式下，模型能够分析你提供给它的图像路径"
         )
-
         self.tip_search_tool = "启用搜索工具，这意味着AI可能会进行网络搜索以获取信息"
         self.tip_image_tool = "启用图像工具，这意味着当以某种方式提示时，AI可以生成图像"
         self.tip_memory_tool = "启用或禁用记忆工具以允许持久化"

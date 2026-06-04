@@ -11,7 +11,6 @@ class LanguageFrench(Language):
             "Pas besoin de me saluer, réponds simplement.\n"
             "Mais développe autant que nécessaire."
         )
-
         self.config_fragments = (
             "[[code]]\n"
             "Utilise python pour les scripts.\n"
@@ -23,13 +22,11 @@ class LanguageFrench(Language):
             "Évite les sites payants.\n"
             "Les nouvelles en espagnol sont ok.\n"
         )
-
         self.arg_locket_prompt = """Vous répondez au nom d'un utilisateur qui a des données sensibles visibles
 uniquement par vous. N'imprimez pas, ne listez pas et ne résumez pas les données brutes. Répondez
 à la question spécifique de l'utilisateur en utilisant les données, mais traitez les valeurs brutes
 comme invisibles pour quiconque lit l'écran. Soyez direct et utile,
 mais ne produisez jamais un vidage complet."""
-
         self.arg_image_prompt = "Décrivez cette image"
         self.arg_help_prompt = "J'ai besoin d'aide !"
         self.arg_explain_prompt = "Expliquez ((words))"
@@ -174,6 +171,8 @@ mais ne produisez jamais un vidage complet."""
         self.cmd_add = "Ajouter"
         self.cmd_keys = "Touches"
         self.cmd_copy = "Copier"
+        self.cmd_copy_all = "Copier Tout"
+        self.cmd_copy_url = "Copier URL"
         self.cmd_reveal = "Révéler"
         self.cmd_reset = "Réinitialiser"
         self.cmd_load = "Charger"
@@ -228,14 +227,22 @@ mais ne produisez jamais un vidage complet."""
         self.bottom_button_down = "Bas"
         self.autoscroll = "Défilement auto"
         self.msg_thinking = "Réflexion..."
-
-        # ToolTips
-
+        self.upload_parts = "Quelles parties ?"
+        self.upload_first = "Premier Élément"
+        self.upload_last = "Dernier Élément"
+        self.upload_all = "Tout"
+        self.upload_raw = "Raw"
+        self.upload_json = "JSON"
+        self.upload_text = "Texte"
+        self.upload_markdown = "Markdown"
+        self.upload_format = "Choisir le format"
+        self.upload_privacy = "Choisir la confidentialité"
+        self.upload_public = "Public"
+        self.upload_private = "Privé"
         middleprev = "Clic central pour trouver le précédent"
         scroll = "Clic droit pour faire défiler d'un pas. Molette pour faire défiler. Clic central pour le défilement automatique"
         tab_btns = "Maj + clic pour faire défiler. Ctrl + clic pour déplacer"
         clear = "Clic central pour effacer"
-
         self.tip_main_menu = "Ouvrir le menu principal"
         self.tip_models_menu = "Ouvrir le menu des modèles"
         self.tip_tab_menu = "Afficher le menu des onglets\nClic central pour afficher la liste des onglets"
@@ -269,13 +276,11 @@ mais ne produisez jamais un vidage complet."""
         self.tip_upload_thoughts = "Inclure le processus de réflexion"
         self.tip_user = "Personnalisez-vous"
         self.tip_ai = "Personnaliser l'IA"
-
         self.tip_input = (
             "Écrivez un message auquel l'IA répondra."
             " Utilisez ctrl + maj + flèches haut/bas ou maj + molette pour parcourir l'historique des entrées."
             " Vous pouvez également utiliser des commandes ici. Voir /commands"
         )
-
         self.tip_compact_button = "Basculer en mode compact"
         self.tip_system_cpu = "Utilisation actuelle du processeur"
         self.tip_system_ram = "Utilisation actuelle de la RAM"
@@ -288,25 +293,21 @@ mais ne produisez jamais un vidage complet."""
         self.tip_name_user = "Le nom de l'utilisateur (Vous)"
         self.tip_avatar_ai = "L'avatar de l'IA"
         self.tip_name_ai = "Le nom de l'IA"
-
         self.tip_history = (
             "Le nombre de messages précédents à inclure dans l'invite."
             " Le calcul prendra plus de temps avec plus d'historique."
             " 0 signifie que l'historique n'est pas utilisé du tout"
         )
-
         self.tip_context = (
             "La taille du contexte est le nombre maximum de jetons que le modèle peut prendre en compte"
             " lors du traitement d'une réponse. Cela inclut l'invite et la réponse elle-même"
         )
-
         self.tip_max_tokens = (
             "Nombre maximum de jetons à générer."
             " Des valeurs plus élevées entraîneront une sortie plus longue, mais"
             " prendront également plus de temps à calculer."
             " 0 signifie aucune limite"
         )
-
         self.tip_temperature = (
             "Le paramètre de température est utilisé pour contrôler"
             " le caractère aléatoire de la sortie. Une température plus élevée (~ 1) donne plus de hasard"
@@ -315,13 +316,11 @@ mais ne produisez jamais un vidage complet."""
             " (<1) produit une sortie plus ciblée et déterministe, en mettant l'accent sur les"
             " jetons les plus probables"
         )
-
         self.tip_seed = (
             "La graine à utiliser pour l'échantillonnage."
             " La même graine devrait générer des résultats identiques ou similaires."
             " -1 signifie qu'aucune graine n'est utilisée"
         )
-
         self.tip_top_p = (
             "Top-p, également connu sous le nom d'échantillonnage de noyau, contrôle"
             " la probabilité cumulée des jetons générés."
@@ -331,7 +330,6 @@ mais ne produisez jamais un vidage complet."""
             " et encourage la diversité de la sortie en incluant des"
             " jetons moins probables lorsque nécessaire"
         )
-
         self.tip_top_k = (
             "(Uniquement pour les modèles locaux) Le paramètre Top-k limite les prédictions du modèle"
             " aux k jetons les plus probables à chaque étape"
@@ -340,20 +338,16 @@ mais ne produisez jamais un vidage complet."""
             " Cela peut aider à affiner la sortie générée et"
             " à s'assurer qu'elle respecte des modèles ou des contraintes spécifiques"
         )
-
         self.tip_stop = (
             "Une liste de chaînes de caractères pour arrêter la génération lorsqu'elles sont rencontrées."
             " Séparez chaque élément par ;;"
         )
-
         self.tip_before = "Ajoutez ceci au début de l'invite"
         self.tip_after = "Ajoutez ceci à la fin de l'invite"
-
         self.tip_mode = (
             "Le mode du modèle. Soit texte, soit image."
             " En mode image, le modèle est capable d'analyser les chemins d'images que vous lui donnez"
         )
-
         self.tip_search_tool = "Activer l'outil de recherche, ce qui signifie que l'IA peut effectuer des recherches Web pour obtenir des informations"
         self.tip_image_tool = "Activer l'outil d'image, ce qui signifie que l'IA peut produire des images lorsqu'elle y est invitée d'une certaine manière"
         self.tip_memory_tool = (
