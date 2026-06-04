@@ -46,3 +46,136 @@ but never produce a dump."""
         self.detail_memory = "Memory"
         self.detail_document = "Document"
         self.detail_seed = "Seed"
+
+        # ToolTips
+
+        middleprev = "Middle click to find previous"
+        scroll = "Right click to scroll one step. Wheel to scroll. Middle click to autoscroll"
+        tab_btns = "Shift click to scroll. Ctrl click to move"
+        clear = "Middle click to clear"
+
+        self.tip_main_menu = "Open the main menu"
+        self.tip_models_menu = "Open the model menu"
+        self.tip_tab_menu = "Show the tabs menu\nMiddle click to show the tab list"
+        self.tip_more_menu = "Show more options\nMiddle click to upload"
+        self.tip_scroller_button = "Scroll this row. Middle click for instant"
+        self.tip_stop_button = "Stop generating the current response"
+        self.tip_new_button = "Make a new tab. Middle click to insert at the start"
+        self.tip_clear_button = "Clear the conversation"
+        self.tip_close_button = "Close tabs. Middle click to close all. Shift click to close empty. Ctrl click to close old"
+        self.tip_top_button = f"Scroll to the top. {scroll}"
+        self.tip_bottom_button = f"Scroll to the bottom. {scroll}. Right click to go to the top"
+        self.tip_bottom_button_up = "Go to the next prompt or response above"
+        self.tip_bottom_button_down = "Go to the next prompt or response below"
+        self.tip_write_button = f"Write an elaborate input. {clear}"
+        self.tip_submit_button = "Submit the input. Right click to show a menu"
+        self.tip_recent_button = "Show recent inputs"
+        self.tip_files_button = f"Show the files editor. {clear}"
+        self.tip_save_button = "Save the conversation to a text file"
+        self.tip_upload_button = "Upload the conversation"
+        self.tip_upload_prompts = "Include the user prompts"
+        self.tip_upload_thoughts = "Include the thought process"
+        self.tip_user = "Personalize yourself"
+        self.tip_ai = "Personalize the AI"
+
+        self.tip_input = (
+            "Write a message that the AI will respond to."
+            " Use ctrl + shift + up/down arrows or shift + wheel to cycle input history."
+            " You can also use commands here. See /commands"
+        )
+
+        self.tip_compact_button = "Toggle compact mode"
+        self.tip_system_cpu = "Current CPU usage"
+        self.tip_system_ram = "Current RAM usage"
+        self.tip_system_temp = "Current CPU temperature"
+        self.tip_system_gpu = "Current GPU usage"
+        self.tip_system_gpu_ram = "Current GPU RAM usage"
+        self.tip_system_gpu_temp = "Current GPU temperature"
+        self.tip_model = ("Name of a remote model"),
+        self.tip_avatar_user = "The avatar of the user (You)"
+        self.tip_name_user = "The name of the user (You)"
+        self.tip_avatar_ai = "The avatar of the AI"
+        self.tip_name_ai = "The name of the AI"
+
+        self.tip_history = (
+            "The number of previous messages to include in the prompt."
+            " The computation will take longer with more history."
+            " 0 means history is not used at all"
+        )
+
+        self.tip_context = (
+            "The context size is the maximum number of tokens that the model can account for"
+            " when processing a response. This includes the prompt, and the response itself"
+        )
+
+        self.tip_max_tokens = (
+            "Maximum number of tokens to generate."
+            " Higher values will result in longer output, but will"
+            " also take longer to compute."
+            " 0 means no limit"
+        )
+
+        self.tip_temperature = (
+            "The temperature parameter is used to control"
+            " the randomness of the output. A higher temperature (~1) results in more randomness"
+            " and diversity in the generated text, as the model is more likely to"
+            " explore a wider range of possible tokens. Conversely, a lower temperature"
+            " (<1) produces more focused and deterministic output, emphasizing the"
+            " most probable tokens"
+        )
+
+        self.tip_seed = (
+            "The seed to use for sampling."
+            " The same seed should generate the same or similar results."
+            " -1 means no seed is used"
+        )
+
+        self.tip_top_p = (
+            "Top-p, also known as nucleus sampling, controls"
+            " the cumulative probability of the generated tokens."
+            " The model generates tokens until the cumulative probability"
+            " exceeds the chosen threshold (p). This approach allows for"
+            " more dynamic control over the length of the generated text"
+            " and encourages diversity in the output by including less"
+            " probable tokens when necessary"
+        )
+
+        self.tip_top_k = (
+            "(Only for local models) The Top-k parameter limits the model's"
+            " predictions to the top k most probable tokens at each step"
+            " of generation. By setting a value for k, you are instructing"
+            " the model to consider only the k most likely tokens."
+            " This can help in fine-tuning the generated output and"
+            " ensuring it adheres to specific patterns or constraints"
+        )
+
+        self.tip_stop = (
+            "A list of strings to stop generation when encountered."
+            " Separate each item with ;;"
+        )
+
+        self.tip_before = "Add this to the beginning of the prompt"
+        self.tip_after = "Add this to the end of the prompt"
+
+        self.tip_mode = (
+            "The mode of the model. Either text or image."
+            " On image mode, the model is able to analyze image paths you give it"
+        )
+
+        self.tip_search_tool = "Enable the search tool, which means the AI might do web searches to get information"
+        self.tip_image_tool = "Enable the image tool, which means the AI can produce images when prompted in a certain way"
+        self.tip_memory_tool = "Enable or disable the memory tool to allow persistence"
+        self.tip_document_tool = "Enable or disable the document tool to allow creating local text files"
+        self.tip_stream = "Enable response streaming instead of waiting for the full response"
+        self.tip_batch_size = "Batch size for prompt processing. Higher values can speed up initial prompt evaluation but use more memory"
+        self.tip_ubatch_size = "Physical batch size for token generation. Higher values can improve generation speed but use more memory"
+        self.tip_find_next_i = f"Find next match (case insensitive). {middleprev}"
+        self.tip_find_next = f"Find next match (case sensitive). {middleprev}"
+        self.tip_find_bound_i = f"Find next word-bound match (case insensitive). {middleprev}"
+        self.tip_find_bound = f"Find next word-bound match (case sensitive). {middleprev}"
+        self.tip_find_hide = "Hide the find bar (Esc)"
+        self.tip_autoscroll_slower = "Decrease autoscroll speed. Middle click for min speed"
+        self.tip_autoscroll = "Toggle autoscroll. Middle click to reset delay. Right click to autoscroll up"
+        self.tip_autoscroll_faster = "Increase autoscroll speed. Middle click for max speed"
+        self.tip_tabs_left = f"Go to the tab on the left. Middle click to go to the first tab. {tab_btns}"
+        self.tip_tabs_right = f"Go to the tab on the right. Middle click to go to the last tab. {tab_btns}"
