@@ -14,7 +14,7 @@ from .textbox import TextBox
 class FragmentsPrompt:
     def write(self, maxed: bool = False) -> None:
         cmds = Commands()
-        cmds.add("Info", lambda a: self.show_info())
+        cmds.add(app.lang("cmd_info"), lambda a: self.show_info())
 
         Dialog.show_textbox(
             "fragments",

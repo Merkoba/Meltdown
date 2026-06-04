@@ -946,10 +946,9 @@ class App:
         def show_data() -> None:
             self.open_generic(str(paths.data_dir))
 
-        cmds.add("Config", lambda a: show_config())
-        cmds.add("Data", lambda a: show_data())
-
-        Dialog.show_dialog(f"Profile: {args.profile}", cmds)
+        cmds.add(app.lang("cmd_config"), lambda a: show_config())
+        cmds.add(app.lang("cmd_data"), lambda a: show_data())
+        Dialog.show_dialog(f"{app.lang('profile')}: {args.profile}", cmds)
 
     def show_info(self) -> None:
         from .dialogs import Dialog, Commands

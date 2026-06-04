@@ -164,11 +164,11 @@ class ItemOps:
             formats.do_open(mode, text=text)
 
         cmds = Commands()
-        cmds.add("File", lambda a: self.make_file(text))
-        cmds.add("Program", lambda a: self.run_program(text))
-        cmds.add("Markdown", lambda a: action("markdown"))
-        cmds.add("Text", lambda a: action("text"))
-        Dialog.show_dialog("Use Item", cmds)
+        cmds.add(app.lang("cmd_file"), lambda a: self.make_file(text))
+        cmds.add(app.lang("cmd_program"), lambda a: self.run_program(text))
+        cmds.add(app.lang("cmd_markdown"), lambda a: action("markdown"))
+        cmds.add(app.lang("cmd_text"), lambda a: action("text"))
+        Dialog.show_dialog(app.lang("title_use_item"), cmds)
 
     def run_program(
         self, text: str | None = None, program: str | None = None, auto: bool = False

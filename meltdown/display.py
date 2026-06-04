@@ -184,9 +184,9 @@ class Display:
                     close.smart_close()
                 else:
                     cmds = Commands()
-                    cmds.add("Close Some Tabs", lambda a: close.close(force=False))
-                    cmds.add("Do Nothing", lambda a: None)
-                    Dialog.show_dialog(f"Max tabs reached ({args.max_tabs})", cmds)
+                    cmds.add(app.lang("cmd_close_some_tabs"), lambda a: close.close(force=False))
+                    cmds.add(app.lang("cmd_do_nothing"), lambda a: None)
+                    Dialog.show_dialog(f"{app.lang("max_tabs_reached")} ({args.max_tabs})", cmds)
                     return False
 
         self.make_tab(name=name, position=position)
@@ -1111,16 +1111,16 @@ class Display:
             tab_id = self.current_tab
 
         cmds = Commands()
-        cmds.add("To Start", lambda a: self.move_tab_to_start(tab_id))
-        cmds.add("To End", lambda a: self.move_tab_to_end(tab_id))
+        cmds.add(app.lang("cmd_to_start"), lambda a: self.move_tab_to_start(tab_id))
+        cmds.add(app.lang("cmd_to_end"), lambda a: self.move_tab_to_end(tab_id))
 
         picked = self.get_picked()
 
         if picked:
             n = len(picked)
-            Dialog.show_dialog(f"Move tabs? ({n})", cmds)
+            Dialog.show_dialog(f"{app.lang("move_tabs")} ({n})", cmds)
         else:
-            Dialog.show_dialog("Move tab?", cmds)
+            Dialog.show_dialog(app.lang("move_tab"), cmds)
 
     def move_tab_to_start(self, tab_id: str | None = None) -> None:
         if not tab_id:

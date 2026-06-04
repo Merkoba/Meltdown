@@ -40,6 +40,7 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_markdown"),
+
             lambda a: self.thoughts_menu(
                 lambda t: self.to_markdown(tab_id=tab_id, thoughts=t)
             ),
@@ -47,6 +48,7 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_json"),
+
             lambda a: self.thoughts_menu(
                 lambda t: self.to_json(tab_id=tab_id, thoughts=t)
             ),
@@ -54,6 +56,7 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_text"),
+
             lambda a: self.thoughts_menu(
                 lambda t: self.to_text(tab_id=tab_id, thoughts=t)
             ),
@@ -66,6 +69,7 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_markdown"),
+
             lambda a: self.thoughts_menu(
                 lambda t: self.to_markdown(save_all=True, thoughts=t)
             ),
@@ -73,6 +77,7 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_json"),
+
             lambda a: self.thoughts_menu(
                 lambda t: self.to_json(save_all=True, thoughts=t)
             ),
@@ -80,6 +85,7 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_text"),
+
             lambda a: self.thoughts_menu(
                 lambda t: self.to_text(save_all=True, thoughts=t)
             ),
@@ -443,10 +449,10 @@ class Logs:
 
     def thoughts_menu(self, callback: Any) -> None:
         cmds = Commands()
-        cmds.add("Yes", lambda a: callback("on"))
-        cmds.add("No", lambda a: callback("off"))
-        cmds.add("Auto", lambda a: callback("auto"))
-        Dialog.show_dialog("Include thoughts?", cmds)
+        cmds.add(app.lang("cmd_yes"), lambda a: callback("on"))
+        cmds.add(app.lang("cmd_no"), lambda a: callback("off"))
+        cmds.add(app.lang("cmd_auto"), lambda a: callback("auto"))
+        Dialog.show_dialog(app.lang("include_thoughts"), cmds)
 
 
 logs = Logs()
