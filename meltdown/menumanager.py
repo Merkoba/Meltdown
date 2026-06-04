@@ -265,40 +265,40 @@ class TabMenu:
         single = num_tabs == 1
         num_pins = display.num_pins()
 
-        self.menu.add("Tab List", lambda e: display.show_tab_list(e), disabled=single)
+        self.menu.add(app.lang("menu_tab_list"), lambda e: display.show_tab_list(e), disabled=single)
 
         if (num_tabs > 1) and (num_pins > 0):
-            self.menu.add("Pin List", lambda e: display.show_tab_list(e, mode="pins"))
+            self.menu.add(app.lang("menu_pin_list"), lambda e: display.show_tab_list(e, mode="pins"))
 
         self.menu.separator()
 
         self.menu.add(
-            "First Tab", lambda e: display.select_first_tab(), disabled=single
+            app.lang("menu_first_tab"), lambda e: display.select_first_tab(), disabled=single
         )
 
-        self.menu.add("Last Tab", lambda e: display.select_last_tab(), disabled=single)
+        self.menu.add(app.lang("menu_last_tab"), lambda e: display.select_last_tab(), disabled=single)
         self.menu.separator()
 
         self.menu.add(
-            "Copy All",
+            app.lang("menu_copy_all"),
             lambda e: display.copy_items_or_all(),
         )
 
         self.menu.add(
-            "Save Log",
+            app.lang("menu_save_log"),
             lambda e: logs.save_menu(full=False, tab_id=display.tab_menu_id),
             disabled=unmod,
         )
 
         self.menu.add(
-            "Summarize",
+            app.lang("menu_summarize"),
             lambda e: summarize.summarize(tab_id=display.tab_menu_id),
             disabled=unmod,
         )
 
         self.menu.separator()
         is_pin = display.is_pin(tab_id=display.tab_menu_id)
-        pin_str = "Unpin" if is_pin else "Pin"
+        pin_str = app.lang("menu_unpin") if is_pin else app.lang("menu_pin")
 
         self.menu.add(
             pin_str,
@@ -306,29 +306,29 @@ class TabMenu:
         )
 
         self.menu.add(
-            "Rename", lambda e: display.rename_tab(tab_id=display.tab_menu_id)
+            app.lang("menu_rename"), lambda e: display.rename_tab(tab_id=display.tab_menu_id)
         )
 
         self.menu.add(
-            "Move",
+            app.lang("menu_move"),
             lambda e: display.move_tab(tab_id=display.tab_menu_id),
             disabled=single,
         )
 
         self.menu.add(
-            "Clear",
+            app.lang("menu_clear"),
             lambda e: display.clear(tab_id=display.tab_menu_id),
             disabled=unmod,
         )
 
         self.menu.add(
-            "Use",
+            app.lang("menu_use"),
             lambda e: filecontrol.tab_picked(display.tab_menu_id),
             disabled=unmod,
         )
 
         self.menu.separator()
-        self.menu.add("Close", lambda e: display.tab_menu_close(), disabled=single)
+        self.menu.add(app.lang("menu_close"), lambda e: display.tab_menu_close(), disabled=single)
 
     def show(self, event: Any = None, mode: str = "normal") -> None:
         from .display import display
@@ -372,12 +372,12 @@ class FontMenu:
 
         self.menu = Menu()
 
-        self.menu.add("Set Font", lambda e: set_font())
-        self.menu.add("Bigger Font", lambda e: display.increase_font())
-        self.menu.add("Smaller Font", lambda e: display.decrease_font())
-        self.menu.add("Font Family", lambda e: display.pick_font_family())
+        self.menu.add(app.lang("menu_set_font"), lambda e: set_font())
+        self.menu.add(app.lang("menu_bigger_font"), lambda e: display.increase_font())
+        self.menu.add(app.lang("menu_smaller_font"), lambda e: display.decrease_font())
+        self.menu.add(app.lang("menu_font_family"), lambda e: display.pick_font_family())
         self.menu.separator()
-        self.menu.add("Reset Font", lambda e: display.reset_font())
+        self.menu.add(app.lang("menu_reset_font"), lambda e: display.reset_font())
 
     def show(self, event: Any = None) -> None:
         if event:
@@ -398,38 +398,38 @@ class ItemMenu:
 
         self.menu.clear()
         num_items = display.get_num_items()
-        self.menu.add(text="Copy", command=lambda e: self.parent.copy_menu.show(e))
-        self.menu.add(text="Select", command=lambda e: Output.select_item())
-        self.menu.add(text="Information", command=lambda e: Output.show_info())
-        self.menu.add(text="Use", command=lambda e: Output.use_item())
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: self.parent.copy_menu.show(e))
+        self.menu.add(text=app.lang("menu_select"), command=lambda e: Output.select_item())
+        self.menu.add(text=app.lang("menu_information_full"), command=lambda e: Output.show_info())
+        self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_item())
         self.menu.separator()
-        self.menu.add(text="Delete", command=lambda e: Output.delete_items())
+        self.menu.add(text=app.lang("menu_delete"), command=lambda e: Output.delete_items())
 
         if num_items > 1:
             if Output.clicked_number > 1:
                 self.menu.add(
-                    text="Delete Above", command=lambda e: Output.delete_items("above")
+                    text=app.lang("menu_delete_above"), command=lambda e: Output.delete_items("above")
                 )
 
             if Output.clicked_number < num_items:
                 self.menu.add(
-                    text="Delete Below", command=lambda e: Output.delete_items("below")
+                    text=app.lang("menu_delete_below"), command=lambda e: Output.delete_items("below")
                 )
 
             self.menu.add(
-                text="Delete Others", command=lambda e: Output.delete_items("others")
+                text=app.lang("menu_delete_others"), command=lambda e: Output.delete_items("others")
             )
 
         self.menu.separator()
-        self.menu.add(text="Repeat Prompt", command=lambda e: Output.repeat_prompt())
+        self.menu.add(text=app.lang("menu_repeat_prompt"), command=lambda e: Output.repeat_prompt())
 
         self.menu.add(
-            text="Repeat (No History)",
+            text=app.lang("menu_repeat_prompt_no_history"),
             command=lambda e: Output.repeat_prompt("no_history"),
         )
 
         self.menu.add(
-            text="Repeat (All History)",
+            text=app.lang("menu_repeat_prompt_all_history"),
             command=lambda e: Output.repeat_prompt("all_history"),
         )
 
@@ -449,19 +449,18 @@ class WordMenu:
 
         self.parent = parent
         self.menu = Menu()
-
-        self.menu.add(text="Copy", command=lambda e: Output.copy_words())
-        self.menu.add(text="Explain", command=lambda e: Output.explain_words())
-        self.menu.add(text="Elaborate", command=lambda e: Output.elaborate_words())
-        self.menu.add(text="Prompt", command=lambda e: Output.prompt_words())
-        self.menu.add(text="Search", command=lambda e: Output.search_words())
-        self.menu.add(text="Highlight", command=lambda e: Output.highlight_words())
-        self.menu.add(text="New", command=lambda e: Output.new_tab())
-        self.menu.add(text="Use", command=lambda e: Output.use_words())
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_words())
+        self.menu.add(text=app.lang("menu_explain"), command=lambda e: Output.explain_words())
+        self.menu.add(text=app.lang("menu_elaborate"), command=lambda e: Output.elaborate_words())
+        self.menu.add(text=app.lang("menu_prompt"), command=lambda e: Output.prompt_words())
+        self.menu.add(text=app.lang("menu_search"), command=lambda e: Output.search_words())
+        self.menu.add(text=app.lang("menu_highlight"), command=lambda e: Output.highlight_words())
+        self.menu.add(text=app.lang("menu_new"), command=lambda e: Output.new_tab())
+        self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_words())
 
         if args.custom_prompts:
             self.menu.separator()
-            self.menu.add(text="Custom", command=lambda e: Output.custom_menu(e))
+            self.menu.add(text=app.lang("menu_custom"), command=lambda e: Output.custom_menu(e))
 
     def show(self, event: Any = None) -> None:
         if event:
@@ -519,11 +518,10 @@ class UrlMenu:
 
         self.parent = parent
         self.menu = Menu()
-
-        self.menu.add(text="Open", command=lambda e: Output.open_url())
-        self.menu.add(text="Copy", command=lambda e: Output.copy_url())
-        self.menu.add(text="Use", command=lambda e: Output.use_url())
-        self.menu.add(text="Add", command=lambda e: Output.use_url("add"))
+        self.menu.add(text=app.lang("menu_open"), command=lambda e: Output.open_url())
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_url())
+        self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_url())
+        self.menu.add(text=app.lang("menu_add"), command=lambda e: Output.use_url("add"))
 
     def show(self, event: Any = None) -> None:
         if event:
@@ -538,19 +536,18 @@ class LinkMenu:
 
         self.parent = parent
         self.menu = Menu()
-
-        self.menu.add(text="Open", command=lambda e: Output.open_url())
-        self.menu.add(text="Copy", command=lambda e: Output.copy_url())
-        self.menu.add(text="Use", command=lambda e: Output.use_url())
-        self.menu.add(text="Add", command=lambda e: Output.use_url("add"))
+        self.menu.add(text=app.lang("menu_open"), command=lambda e: Output.open_url())
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_url())
+        self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_url())
+        self.menu.add(text=app.lang("menu_add"), command=lambda e: Output.use_url("add"))
         self.menu.separator()
-        self.menu.add(text="Copy", command=lambda e: Output.copy_words())
-        self.menu.add(text="Explain", command=lambda e: Output.explain_words())
-        self.menu.add(text="Elaborate", command=lambda e: Output.elaborate_words())
-        self.menu.add(text="Prompt", command=lambda e: Output.prompt_words())
-        self.menu.add(text="Search", command=lambda e: Output.search_words())
-        self.menu.add(text="New", command=lambda e: Output.new_tab())
-        self.menu.add(text="Use", command=lambda e: Output.use_words())
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_words())
+        self.menu.add(text=app.lang("menu_explain"), command=lambda e: Output.explain_words())
+        self.menu.add(text=app.lang("menu_elaborate"), command=lambda e: Output.elaborate_words())
+        self.menu.add(text=app.lang("menu_prompt"), command=lambda e: Output.prompt_words())
+        self.menu.add(text=app.lang("menu_search"), command=lambda e: Output.search_words())
+        self.menu.add(text=app.lang("menu_highlight"), command=lambda e: Output.new_tab())
+        self.menu.add(text=app.lang("menu_new"), command=lambda e: Output.use_words())
 
     def show(self, event: Any = None) -> None:
         if event:
@@ -574,19 +571,19 @@ class CopyMenu:
         unmod = (not messages) or ignored
 
         self.menu.add(
-            text="Copy All", command=lambda e: Output.copy_item(), disabled=unmod
+            text=app.lang("menu_copy_all"), command=lambda e: Output.copy_item(), disabled=unmod
         )
 
         self.menu.add(
-            text="Copy User", command=lambda e: Output.copy_item("user"), disabled=unmod
+            text=app.lang("menu_copy_user"), command=lambda e: Output.copy_item("user"), disabled=unmod
         )
 
         self.menu.add(
-            text="Copy AI", command=lambda e: Output.copy_item("ai"), disabled=unmod
+            text=app.lang("menu_copy_ai"), command=lambda e: Output.copy_item("ai"), disabled=unmod
         )
 
         self.menu.add(
-            text="Copy Thoughts",
+            text=app.lang("menu_copy_thoughts"),
             command=lambda e: Output.copy_item("thoughts"),
             disabled=unmod,
         )

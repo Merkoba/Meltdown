@@ -273,7 +273,7 @@ class ItemOps:
         if item.tokens_per_second is not None:
             text += f"\nTPS: {item.tokens_per_second}"
 
-        Dialog.show_msgbox("Information", text)
+        Dialog.show_msgbox(app.lang("title_information"), text)
 
     def last_item(self) -> Item | None:
         from .display import display

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Modules
+from .app import app
 from .args import args
 from .utils import utils
 from .dialogs import Dialog
@@ -97,7 +98,7 @@ class Delete:
             action()
             return
 
-        Dialog.show_confirm(f"Delete items ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("action_delete")} items ({n}) ?", lambda: action())
 
 
 delete = Delete()

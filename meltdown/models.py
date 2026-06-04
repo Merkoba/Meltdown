@@ -390,7 +390,7 @@ class Models:
 
         if thread and thread.is_alive():
             if args.model_feedback and (not args.quiet):
-                display.print("< Interrupted >")
+                display.print(app.lang("model_interrupted"))
 
             app.on_stop_requested()
 
@@ -405,7 +405,7 @@ class Models:
             event.set()
 
         if self.stream_threads and args.model_feedback and (not args.quiet):
-            display.print("< Interrupted >")
+            display.print(app.lang("model_interrupted"))
             app.on_stop_requested()
 
         for tab_id in list(self.streaming_tabs):
@@ -432,7 +432,7 @@ class Models:
 
         if num_items >= args.max_items:
             display.print(
-                "Limit: Max items reached. Make a new tab or clear the conversation.",
+                app.lang("tab_limit"),
                 tab_id=tab_id,
             )
 
@@ -585,7 +585,7 @@ class Models:
                 continue
 
             if (not utils.is_url(pf)) and (not Path(pf).exists()):
-                display.print(f"Error: File not found: {pf}")
+                display.print(f"{app.lang("file_not_found")}: {pf}")
                 return None
 
         original_text = prompt_text
@@ -835,7 +835,7 @@ class Models:
                 app.root.after(
                     0,
                     lambda t=tab_id: display.print(  # type: ignore
-                        "Error: Invalid API Key or Authentication failed.", tab_id=t
+                        app.lang("model_auth_error"), tab_id=t
                     ),
                 )
 
@@ -924,8 +924,8 @@ class Models:
             self.last_response = res
 
             if args.durations:
-                word = utils.singular_or_plural(duration, "second", "seconds")
-                display.print(f"Duration: {duration:.2f} {word}", tab_id=tab_id)
+                word = utils.singular_or_plural(duration, app.lang("time_second"), app.lang("time_seconds"))
+                display.print(f"{app.lang("duration")}: {duration:.2f} {word}", tab_id=tab_id)
 
         if removed_tools and args.debug:
             display.print("(Tools were removed for this to work)", tab_id=tab_id)
@@ -1151,7 +1151,7 @@ class Models:
             utils.error(e)
 
             display.print(
-                "Error: The model is overloaded. Please try again later.",
+                app.lang("model_overloaded"),
                 tab_id=tab_id,
             )
 
@@ -1160,7 +1160,7 @@ class Models:
             utils.error(e)
 
             display.print(
-                "Error: The model was not found. Check the path.",
+                app.lang("model_not_found"),
                 tab_id=tab_id,
             )
 
@@ -1169,7 +1169,7 @@ class Models:
             utils.error(e)
 
             display.print(
-                "Error: Rate Limit or Quota exceeded.",
+                app.lang("model_rate_limit"),
                 tab_id=tab_id,
             )
 
@@ -1178,7 +1178,7 @@ class Models:
             utils.error(e)
 
             display.print(
-                "Error: The request timed out.",
+                app.lang("model_timeout"),
                 tab_id=tab_id,
             )
 
@@ -1591,7 +1591,7 @@ class Models:
             b64_json = getattr(img_obj, "b64_json", None)
 
             if not b64_json:
-                display.print("Error: No image data received.")
+                display.print(app.lang("model_no_image"))
                 return
 
             img_path = self.save_image(b64_json)
@@ -1618,7 +1618,7 @@ class Models:
             tabconvo.convo.add(log_dict)
             tabconvo.convo.update()
         except BaseException as e:
-            display.print("Error generating the image.")
+            display.print(app.lang("model_image_error"))
             utils.error(e)
 
     def set_openai_key(self) -> None:

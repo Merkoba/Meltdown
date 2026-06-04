@@ -119,18 +119,18 @@ class App:
 
         if not uselinks:
             uselinks = [
-                "How are you?",
-                "What are you doing?",
-                "List 5 interesting things",
+                app.lang("uselink_1"),
+                app.lang("uselink_2"),
+                app.lang("uselink_3"),
             ]
 
         ul = args.uselink
         uselinks = [f"{ul}{prompt}{ul}" for prompt in uselinks]
 
         self.intro = [
-            f"Welcome to {title}.",
-            "Write a `prompt` and press Enter.",
-            "Type /about to learn more.",
+            f"{app.lang("intro_welcome")} {title}.",
+            app.lang("intro_write"),
+            app.lang("intro_about"),
         ]
 
         if uselinks:
