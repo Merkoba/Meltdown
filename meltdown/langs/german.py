@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageGerman(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Dein Name ist ((name_ai)).\n"
+            "Du sprichst mit ((name_user)).\n"
+            "Das aktuelle Datum ist ((date)).\n"
+            "Du musst dich nicht vorstellen.\n"
+            "Du musst mich nicht begrüßen, antworte einfach.\n"
+            "Aber führe so viel aus, wie du musst."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Verwende Python für Skripte.\n"
+            "Verwende snake_case.\n"
+            "Füge keine Semikolons hinzu.\n"
+            "\n"
+            "[[news]]\n"
+            "Hole Nachrichten von der BBC.\n"
+            "Vermeide kostenpflichtige Seiten.\n"
+            "Nachrichten auf Spanisch sind in Ordnung.\n"
+        )
+
         self.arg_locket_prompt = """Sie antworten im Namen eines Benutzers, der sensible Daten hat, die nur für Sie sichtbar sind.
 Geben Sie die Rohdaten nicht aus, listen Sie sie nicht auf und fassen Sie sie nicht zusammen. Beantworten
 Sie die spezifische Frage des Benutzers mithilfe der Daten, aber behandeln Sie die Rohwerte
@@ -72,12 +93,14 @@ aber produzieren Sie niemals einen Dump."""
         self.ctx_clear = "Löschen"
         self.ctx_copy = "Kopieren"
         self.ctx_paste = "Einfügen"
+        self.ctx_recent = "-- Kürzlich --"
         self.title_models = "Aktive Modelle"
         self.title_write = "Prompt schreiben"
         self.title_files = "Dateien oder Tabs für Kontext"
         self.title_close_multi = "Tabs schließen ?"
         self.title_close_single = "Tab schließen ?"
         self.title_add_model = "Modell Hinzufügen"
+        self.title_information = "Information"
         self.close_empty = "Leere"
         self.close_old = "Alte"
         self.close_half = "Hälfte"
@@ -108,6 +131,20 @@ aber produzieren Sie niemals einen Dump."""
         self.cmd_keys = "Tasten"
         self.cmd_copy = "Kopieren"
         self.cmd_reveal = "Aufdecken"
+        self.cmd_reset = "Zurücksetzen"
+        self.cmd_load = "Laden"
+        self.cmd_save = "Speichern"
+        self.cmd_open = "Öffnen"
+        self.cmd_last = "Letzte"
+        self.cmd_describe = "Beschreiben"
+        self.info_portrait = "Porträt"
+        self.info_count = "Anzahl"
+        self.info_stats = "Statistiken"
+        self.info_size = "Größe"
+        self.info_date = "Datum"
+        self.info_started = "Gestartet"
+        self.info_memory = "Speicher"
+        self.meta_internal = "Schlage vor, welche Argument(e) funktionieren, erkläre ihre Infos, für die folgende Abfrage:"
 
         # ToolTips
 

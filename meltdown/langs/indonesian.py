@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageIndonesian(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Nama Anda adalah ((name_ai)).\n"
+            "Anda sedang berbicara dengan ((name_user)).\n"
+            "Tanggal saat ini adalah ((date)).\n"
+            "Tidak perlu memperkenalkan diri.\n"
+            "Tidak perlu menyapa saya, cukup jawab.\n"
+            "Tapi jelaskan sebanyak yang Anda butuhkan."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Gunakan python untuk skrip.\n"
+            "Gunakan snake case.\n"
+            "Jangan tambahkan titik koma.\n"
+            "\n"
+            "[[news]]\n"
+            "Ambil berita dari BBC.\n"
+            "Hindari situs berbayar.\n"
+            "Berita dalam bahasa Spanyol tidak masalah.\n"
+        )
+
         self.arg_locket_prompt = """Anda menjawab atas nama pengguna yang memiliki data sensitif yang terlihat
 hanya untuk Anda. Jangan mencetak, mendaftar, atau meringkas data mentah. Jawab
 pertanyaan spesifik pengguna menggunakan data tersebut, tetapi perlakukan nilai mentah
@@ -72,12 +93,14 @@ tetapi jangan pernah menghasilkan dump."""
         self.ctx_clear = "Bersihkan"
         self.ctx_copy = "Salin"
         self.ctx_paste = "Tempel"
+        self.ctx_recent = "-- Terbaru --"
         self.title_models = "Model Aktif"
         self.title_write = "Tulis Perintah"
         self.title_files = "File atau Tab untuk Konteks"
         self.title_close_multi = "Tutup tab?"
         self.title_close_single = "Tutup tab?"
         self.title_add_model = "Tambah Model"
+        self.title_information = "Informasi"
         self.close_empty = "Kosong"
         self.close_old = "Lama"
         self.close_half = "Setengah"
@@ -108,6 +131,20 @@ tetapi jangan pernah menghasilkan dump."""
         self.cmd_keys = "Tombol"
         self.cmd_copy = "Salin"
         self.cmd_reveal = "Tampilkan"
+        self.cmd_reset = "Atur ulang"
+        self.cmd_load = "Muat"
+        self.cmd_save = "Simpan"
+        self.cmd_open = "Buka"
+        self.cmd_last = "Terakhir"
+        self.cmd_describe = "Jelaskan"
+        self.info_portrait = "Potret"
+        self.info_count = "Hitungan"
+        self.info_stats = "Statistik"
+        self.info_size = "Ukuran"
+        self.info_date = "Tanggal"
+        self.info_started = "Dimulai"
+        self.info_memory = "Memori"
+        self.meta_internal = "Sarankan argumen mana yang berfungsi, jelaskan infonya, untuk kueri berikut:"
 
         # ToolTips
 

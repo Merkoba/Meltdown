@@ -2,6 +2,6 @@
 from .theme import Theme
 
 
-class DarkTheme(Theme):
+class BlueTheme(Theme):
     def __init__(self) -> None:
         super().__init__()

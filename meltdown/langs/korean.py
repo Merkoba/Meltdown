@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageKorean(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "당신의 이름은 ((name_ai))입니다.\n"
+            "당신은 ((name_user))와(과) 대화 중입니다.\n"
+            "현재 날짜는 ((date))입니다.\n"
+            "자기소개는 필요 없습니다.\n"
+            "인사할 필요 없이 답변만 하세요.\n"
+            "하지만 필요한 만큼 자세히 설명하세요."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "스크립트에는 python을 사용하세요.\n"
+            "snake case를 사용하세요.\n"
+            "세미콜론을 추가하지 마세요.\n"
+            "\n"
+            "[[news]]\n"
+            "BBC에서 뉴스를 가져오세요.\n"
+            "유료 사이트는 피하세요.\n"
+            "스페인어 뉴스도 괜찮습니다.\n"
+        )
+
         self.arg_locket_prompt = """당신은 당신에게만 보이는 민감한 데이터를 가진 사용자를 대신하여 답변하고 있습니다.
 원본 데이터를 인쇄하거나 나열하거나 요약하지 마십시오. 데이터를 사용하여
 사용자의 특정 질문에 답변하되, 원본 값은 화면을 읽는 모든 사람에게 보이지 않는 것처럼
@@ -71,12 +92,14 @@ class LanguageKorean(Language):
         self.ctx_clear = "지우기"
         self.ctx_copy = "복사"
         self.ctx_paste = "붙여넣기"
+        self.ctx_recent = "-- 최근 --"
         self.title_models = "활성 모델"
         self.title_write = "프롬프트 작성"
         self.title_files = "컨텍스트용 파일 또는 탭"
         self.title_close_multi = "탭들을 닫으시겠습니까?"
         self.title_close_single = "탭을 닫으시겠습니까?"
         self.title_add_model = "모델 추가"
+        self.title_information = "정보"
         self.close_empty = "빈 탭"
         self.close_old = "오래된 탭"
         self.close_half = "절반"
@@ -107,6 +130,20 @@ class LanguageKorean(Language):
         self.cmd_keys = "키"
         self.cmd_copy = "복사"
         self.cmd_reveal = "표시"
+        self.cmd_reset = "초기화"
+        self.cmd_load = "불러오기"
+        self.cmd_save = "저장"
+        self.cmd_open = "열기"
+        self.cmd_last = "마지막"
+        self.cmd_describe = "설명"
+        self.info_portrait = "초상화"
+        self.info_count = "개수"
+        self.info_stats = "통계"
+        self.info_size = "크기"
+        self.info_date = "날짜"
+        self.info_started = "시작됨"
+        self.info_memory = "메모리"
+        self.meta_internal = "다음 쿼리에 대해 작동하는 인수를 제안하고, 해당 정보를 설명하세요:"
 
         # ToolTips
 

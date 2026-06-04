@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageItalian(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Il tuo nome è ((name_ai)).\n"
+            "Stai parlando con ((name_user)).\n"
+            "La data attuale è ((date)).\n"
+            "Non c'è bisogno di presentarti.\n"
+            "Non c'è bisogno di salutarmi, rispondi e basta.\n"
+            "Ma elabora quanto ti serve."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Usa python per gli script.\n"
+            "Usa snake case.\n"
+            "Non aggiungere punti e virgola.\n"
+            "\n"
+            "[[news]]\n"
+            "Ottieni notizie dalla BBC.\n"
+            "Evita i siti a pagamento.\n"
+            "Le notizie in spagnolo vanno bene.\n"
+        )
+
         self.arg_locket_prompt = """Stai rispondendo per conto di un utente che ha dati sensibili visibili
 solo a te. Non stampare, elencare o riassumere i dati grezzi. Rispondi
 alla domanda specifica dell'utente utilizzando i dati, ma tratta i valori grezzi
@@ -72,12 +93,14 @@ ma non produrre mai un dump completo."""
         self.ctx_clear = "Pulisci"
         self.ctx_copy = "Copia"
         self.ctx_paste = "Incolla"
+        self.ctx_recent = "-- Recenti --"
         self.title_models = "Modelli Attivi"
         self.title_write = "Scrivi un Prompt"
         self.title_files = "File o Schede per Contesto"
         self.title_close_multi = "Chiudere le schede?"
         self.title_close_single = "Chiudere la scheda?"
         self.title_add_model = "Aggiungi Modello"
+        self.title_information = "Informazioni"
         self.close_empty = "Vuote"
         self.close_old = "Vecchie"
         self.close_half = "Metà"
@@ -108,6 +131,20 @@ ma non produrre mai un dump completo."""
         self.cmd_keys = "Tasti"
         self.cmd_copy = "Copia"
         self.cmd_reveal = "Rivela"
+        self.cmd_reset = "Reimposta"
+        self.cmd_load = "Carica"
+        self.cmd_save = "Salva"
+        self.cmd_open = "Apri"
+        self.cmd_last = "Ultimo"
+        self.cmd_describe = "Descrivi"
+        self.info_portrait = "Ritratto"
+        self.info_count = "Conteggio"
+        self.info_stats = "Statistiche"
+        self.info_size = "Dimensione"
+        self.info_date = "Data"
+        self.info_started = "Iniziato"
+        self.info_memory = "Memoria"
+        self.meta_internal = "Suggerisci quali argomenti funzionano, spiega le loro info, per la seguente query:"
 
         # ToolTips
 

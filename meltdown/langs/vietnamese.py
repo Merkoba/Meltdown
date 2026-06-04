@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageVietnamese(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Tên của bạn là ((name_ai)).\n"
+            "Bạn đang nói chuyện với ((name_user)).\n"
+            "Ngày hiện tại là ((date)).\n"
+            "Không cần giới thiệu bản thân.\n"
+            "Không cần chào tôi, chỉ cần trả lời.\n"
+            "Nhưng hãy giải thích chi tiết nhất có thể."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Sử dụng python cho các tập lệnh.\n"
+            "Sử dụng snake case.\n"
+            "Không thêm dấu chấm phẩy.\n"
+            "\n"
+            "[[news]]\n"
+            "Lấy tin tức từ BBC.\n"
+            "Tránh các trang web có tường phí.\n"
+            "Tin tức bằng tiếng Tây Ban Nha cũng được.\n"
+        )
+
         self.arg_locket_prompt = """Bạn đang trả lời thay cho một người dùng có dữ liệu nhạy cảm chỉ hiển thị
 với bạn. Không in, liệt kê hoặc tóm tắt dữ liệu thô. Trả lời
 câu hỏi cụ thể của người dùng bằng cách sử dụng dữ liệu, nhưng hãy xử lý các giá trị thô
@@ -72,12 +93,14 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.ctx_clear = "Xóa"
         self.ctx_copy = "Sao chép"
         self.ctx_paste = "Dán"
+        self.ctx_recent = "-- Gần đây --"
         self.title_models = "Mô hình đang hoạt động"
         self.title_write = "Viết Lời nhắc"
         self.title_files = "Tệp hoặc Tab để làm Ngữ cảnh"
         self.title_close_multi = "Đóng các tab?"
         self.title_close_single = "Đóng tab?"
         self.title_add_model = "Thêm mô hình"
+        self.title_information = "Thông tin"
         self.close_empty = "Trống"
         self.close_old = "Cũ"
         self.close_half = "Một nửa"
@@ -108,6 +131,20 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.cmd_keys = "Phím"
         self.cmd_copy = "Sao chép"
         self.cmd_reveal = "Tiết lộ"
+        self.cmd_reset = "Đặt lại"
+        self.cmd_load = "Tải"
+        self.cmd_save = "Lưu"
+        self.cmd_open = "Mở"
+        self.cmd_last = "Cuối cùng"
+        self.cmd_describe = "Mô tả"
+        self.info_portrait = "Chân dung"
+        self.info_count = "Số lượng"
+        self.info_stats = "Số liệu thống kê"
+        self.info_size = "Kích thước"
+        self.info_date = "Ngày"
+        self.info_started = "Đã bắt đầu"
+        self.info_memory = "Bộ nhớ"
+        self.meta_internal = "Đề xuất các đối số nào hoạt động, giải thích thông tin của chúng, cho truy vấn sau:"
 
         # ToolTips
 

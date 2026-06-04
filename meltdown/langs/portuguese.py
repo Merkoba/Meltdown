@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguagePortuguese(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Seu nome é ((name_ai)).\n"
+            "Você está falando com ((name_user)).\n"
+            "A data atual é ((date)).\n"
+            "Não precisa se apresentar.\n"
+            "Não precisa me cumprimentar, apenas responda.\n"
+            "Mas elabore o quanto precisar."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Use python para scripts.\n"
+            "Use snake case.\n"
+            "Não adicione ponto e vírgula.\n"
+            "\n"
+            "[[news]]\n"
+            "Busque notícias da BBC.\n"
+            "Evite sites com paywall.\n"
+            "Notícias em espanhol estão ok.\n"
+        )
+
         self.arg_locket_prompt = """Você está respondendo em nome de um usuário que possui dados sensíveis visíveis
 apenas para você. Não imprima, liste ou resuma os dados brutos. Responda
 à pergunta específica do usuário usando os dados, mas trate os valores brutos
@@ -72,12 +93,14 @@ mas nunca produza um dump."""
         self.ctx_clear = "Limpar"
         self.ctx_copy = "Copiar"
         self.ctx_paste = "Colar"
+        self.ctx_recent = "-- Recentes --"
         self.title_models = "Modelos Ativos"
         self.title_write = "Escrever um Prompt"
         self.title_files = "Arquivos ou Guias para Contexto"
         self.title_close_multi = "Fechar guias?"
         self.title_close_single = "Fechar guia?"
         self.title_add_model = "Adicionar Modelo"
+        self.title_information = "Informação"
         self.close_empty = "Vazias"
         self.close_old = "Antigas"
         self.close_half = "Metade"
@@ -108,6 +131,20 @@ mas nunca produza um dump."""
         self.cmd_keys = "Teclas"
         self.cmd_copy = "Copiar"
         self.cmd_reveal = "Revelar"
+        self.cmd_reset = "Redefinir"
+        self.cmd_load = "Carregar"
+        self.cmd_save = "Salvar"
+        self.cmd_open = "Abrir"
+        self.cmd_last = "Último"
+        self.cmd_describe = "Descrever"
+        self.info_portrait = "Retrato"
+        self.info_count = "Contagem"
+        self.info_stats = "Estatísticas"
+        self.info_size = "Tamanho"
+        self.info_date = "Data"
+        self.info_started = "Iniciado"
+        self.info_memory = "Memória"
+        self.meta_internal = "Sugira qual(is) argumento(s) funciona(m), explique suas informações, para a seguinte consulta:"
 
         # ToolTips
 

@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageRussian(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Тебя зовут ((name_ai)).\n"
+            "Ты говоришь с ((name_user)).\n"
+            "Текущая дата ((date)).\n"
+            "Нет необходимости представляться.\n"
+            "Нет необходимости здороваться, просто отвечай.\n"
+            "Но расписывай так подробно, как нужно."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Используй python для скриптов.\n"
+            "Используй snake case.\n"
+            "Не добавляй точки с запятой.\n"
+            "\n"
+            "[[news]]\n"
+            "Получай новости от BBC.\n"
+            "Избегай платных сайтов.\n"
+            "Новости на испанском подойдут.\n"
+        )
+
         self.arg_locket_prompt = """Вы отвечаете от имени пользователя, у которого есть конфиденциальные данные, видимые
 только вам. Не печатайте, не перечисляйте и не суммируйте необработанные данные. Ответьте
 на конкретный вопрос пользователя, используя эти данные, но относитесь к необработанным значениям
@@ -72,12 +93,14 @@ class LanguageRussian(Language):
         self.ctx_clear = "Очистить"
         self.ctx_copy = "Копировать"
         self.ctx_paste = "Вставить"
+        self.ctx_recent = "-- Недавние --"
         self.title_models = "Активные модели"
         self.title_write = "Написать промпт"
         self.title_files = "Файлы или вкладки для контекста"
         self.title_close_multi = "Закрыть вкладки?"
         self.title_close_single = "Закрыть вкладку?"
         self.title_add_model = "Добавить модель"
+        self.title_information = "Информация"
         self.close_empty = "Пустые"
         self.close_old = "Старые"
         self.close_half = "Половину"
@@ -108,6 +131,20 @@ class LanguageRussian(Language):
         self.cmd_keys = "Клавиши"
         self.cmd_copy = "Копировать"
         self.cmd_reveal = "Показать"
+        self.cmd_reset = "Сброс"
+        self.cmd_load = "Загрузить"
+        self.cmd_save = "Сохранить"
+        self.cmd_open = "Открыть"
+        self.cmd_last = "Последний"
+        self.cmd_describe = "Описать"
+        self.info_portrait = "Портрет"
+        self.info_count = "Количество"
+        self.info_stats = "Статистика"
+        self.info_size = "Размер"
+        self.info_date = "Дата"
+        self.info_started = "Запущено"
+        self.info_memory = "Память"
+        self.meta_internal = "Предложи, какие аргументы работают, объясни их информацию, для следующего запроса:"
 
         # ToolTips
 

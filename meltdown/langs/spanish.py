@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageSpanish(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Tu nombre es ((name_ai)).\n"
+            "Estás hablando con ((name_user)).\n"
+            "La fecha actual es ((date)).\n"
+            "No necesitas presentarte.\n"
+            "No necesitas saludarme, solo responde.\n"
+            "Pero detalla tanto como necesites."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Usa python para scripts.\n"
+            "Usa snake case.\n"
+            "No añadas punto y coma.\n"
+            "\n"
+            "[[news]]\n"
+            "Obtén noticias de la BBC.\n"
+            "Evita sitios con muro de pago.\n"
+            "Noticias en español están bien.\n"
+        )
+
         self.arg_locket_prompt = """Estás respondiendo en nombre de un usuario que tiene datos sensibles visibles
 solo para ti. No imprimas, listes ni resumas los datos sin procesar. Responde
 a la pregunta específica del usuario utilizando los datos, pero trata los valores
@@ -72,12 +93,14 @@ pero nunca produzcas un volcado."""
         self.ctx_clear = "Limpiar"
         self.ctx_copy = "Copiar"
         self.ctx_paste = "Pegar"
+        self.ctx_recent = "-- Recientes --"
         self.title_models = "Modelos Activos"
         self.title_write = "Escribir un Prompt"
         self.title_files = "Archivos o Pestañas para Contexto"
         self.title_close_multi = "¿Cerrar pestañas?"
         self.title_close_single = "¿Cerrar pestaña?"
         self.title_add_model = "Añadir Modelo"
+        self.title_information = "Información"
         self.close_empty = "Vacias"
         self.close_old = "Antiguas"
         self.close_half = "Mitad"
@@ -108,6 +131,20 @@ pero nunca produzcas un volcado."""
         self.cmd_keys = "Teclas"
         self.cmd_copy = "Copiar"
         self.cmd_reveal = "Revelar"
+        self.cmd_reset = "Reiniciar"
+        self.cmd_load = "Cargar"
+        self.cmd_save = "Guardar"
+        self.cmd_open = "Abrir"
+        self.cmd_last = "Último"
+        self.cmd_describe = "Describir"
+        self.info_portrait = "Retrato"
+        self.info_count = "Conteo"
+        self.info_stats = "Estadísticas"
+        self.info_size = "Tamaño"
+        self.info_date = "Fecha"
+        self.info_started = "Iniciado"
+        self.info_memory = "Memoria"
+        self.meta_internal = "Sugiere qué argumento(s) funciona(n), explica su información, para la siguiente consulta:"
 
         # ToolTips
 

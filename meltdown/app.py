@@ -591,9 +591,9 @@ class App:
         from .args import args
         from .config import config
         from .light_theme import LightTheme
-        from .dark_theme import DarkTheme
+        from .blue_theme import BlueTheme
         from .contrast_theme import ContrastTheme
-        from .melt_theme import MeltTheme
+        from .yellow_theme import YellowTheme
         from .purple_theme import PurpleTheme
         from .red_theme import RedTheme
         from .grey_theme import GreyTheme
@@ -606,8 +606,8 @@ class App:
             self.theme = LightTheme()
         elif config.theme == "contrast":
             self.theme = ContrastTheme()
-        elif config.theme == "melt":
-            self.theme = MeltTheme()
+        elif config.theme == "yellow":
+            self.theme = YellowTheme()
         elif config.theme == "purple":
             self.theme = PurpleTheme()
         elif config.theme == "red":
@@ -617,7 +617,7 @@ class App:
         elif config.theme in ["grey", "gray"]:
             self.theme = GreyTheme()
         else:
-            self.theme = DarkTheme()
+            self.theme = BlueTheme()
 
         self.theme.setup()
 
@@ -1046,27 +1046,27 @@ class App:
             self.apply_theme()
 
         if name and name in [
-            "dark",
-            "light",
-            "contrast",
-            "melt",
-            "purple",
+            "blue",
             "red",
             "green",
+            "purple",
+            "yellow",
             "grey",
+            "contrast",
+            "light",
         ]:
             action(name)
             return
 
         cmds = Commands()
-        cmds.add("Green", lambda a: action("green"))
-        cmds.add("Grey", lambda a: action("grey"))
-        cmds.add("Red", lambda a: action("red"))
-        cmds.add("Purple", lambda a: action("purple"))
-        cmds.add("Melt", lambda a: action("melt"))
-        cmds.add("Contrast", lambda a: action("contrast"))
         cmds.add("Light", lambda a: action("light"))
-        cmds.add("Dark", lambda a: action("dark"))
+        cmds.add("Contrast", lambda a: action("contrast"))
+        cmds.add("Grey", lambda a: action("grey"))
+        cmds.add("Yellow", lambda a: action("yellow"))
+        cmds.add("Purple", lambda a: action("purple"))
+        cmds.add("Green", lambda a: action("green"))
+        cmds.add("Red", lambda a: action("red"))
+        cmds.add("Blue", lambda a: action("blue"))
         Dialog.show_dialog("Color Theme", cmds)
 
     def border_effect_on(self) -> None:

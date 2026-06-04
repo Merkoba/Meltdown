@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageTurkish(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Adın ((name_ai)).\n"
+            "((name_user)) ile konuşuyorsun.\n"
+            "Geçerli tarih ((date)).\n"
+            "Kendini tanıtmana gerek yok.\n"
+            "Beni selamlamana gerek yok, sadece cevap ver.\n"
+            "Ancak gerektiği kadar detaylandır."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Betikler için python kullan.\n"
+            "Snake case kullan.\n"
+            "Noktalı virgül ekleme.\n"
+            "\n"
+            "[[news]]\n"
+            "Haberleri BBC'den al.\n"
+            "Ödeme duvarı olan sitelerden kaçın.\n"
+            "İspanyolca haberler uygundur.\n"
+        )
+
         self.arg_locket_prompt = """Yalnızca senin görebileceğin hassas verilere sahip bir kullanıcı adına
 yanıt veriyorsun. Ham verileri yazdırma, listeleme veya özetleme.
 Kullanıcının belirli sorusunu verileri kullanarak yanıtla, ancak ham değerleri
@@ -72,12 +93,14 @@ ancak asla bir döküm (dump) oluşturma."""
         self.ctx_clear = "Temizle"
         self.ctx_copy = "Kopyala"
         self.ctx_paste = "Yapıştır"
+        self.ctx_recent = "-- Son --"
         self.title_models = "Aktif Modeller"
         self.title_write = "Bir Prompt Yaz"
         self.title_files = "Bağlam için Dosyalar veya Sekmeler"
         self.title_close_multi = "Sekmeler kapatılsın mı?"
         self.title_close_single = "Sekme kapatılsın mı?"
         self.title_add_model = "Model Ekle"
+        self.title_information = "Bilgi"
         self.close_empty = "Boş"
         self.close_old = "Eski"
         self.close_half = "Yarısı"
@@ -108,6 +131,20 @@ ancak asla bir döküm (dump) oluşturma."""
         self.cmd_keys = "Tuşlar"
         self.cmd_copy = "Kopyala"
         self.cmd_reveal = "Göster"
+        self.cmd_reset = "Sıfırla"
+        self.cmd_load = "Yükle"
+        self.cmd_save = "Kaydet"
+        self.cmd_open = "Aç"
+        self.cmd_last = "Son"
+        self.cmd_describe = "Açıkla"
+        self.info_portrait = "Portre"
+        self.info_count = "Sayı"
+        self.info_stats = "İstatistikler"
+        self.info_size = "Boyut"
+        self.info_date = "Tarih"
+        self.info_started = "Başladı"
+        self.info_memory = "Bellek"
+        self.meta_internal = "Aşağıdaki sorgu için hangi argüman(lar)ın çalıştığını önerin, bilgilerini açıklayın:"
 
         # ToolTips
 

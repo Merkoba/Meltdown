@@ -145,6 +145,14 @@ but never produce a dump."""
         self.info_started = "Started"
         self.info_memory = "Memory"
         self.meta_internal = "Suggest which argument(s) work, explain their info, for the following query:"
+        self.color_grey = "Grey"
+        self.color_red = "Red"
+        self.color_green = "Green"
+        self.color_yellow = "Yellow"
+        self.color_white = "White"
+        self.color_blue = "Blue"
+        self.color_purple = "Purple"
+        self.color_contrast = "Contrast"
 
         # ToolTips
 

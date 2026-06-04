@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageChinese(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "你的名字是 ((name_ai))。\n"
+            "你正在和 ((name_user)) 说话。\n"
+            "当前日期是 ((date))。\n"
+            "无需自我介绍。\n"
+            "无需向我问好，直接回答即可。\n"
+            "但请尽可能详细说明。"
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "使用 python 编写脚本。\n"
+            "使用 snake case。\n"
+            "不要添加分号。\n"
+            "\n"
+            "[[news]]\n"
+            "从 BBC 获取新闻。\n"
+            "避免付费网站。\n"
+            "西班牙语新闻也可以。\n"
+        )
+
         self.arg_locket_prompt = """你正在代表一个拥有仅对你可见的敏感数据的用户进行回答。
 请勿打印、列出或总结原始数据。使用这些数据回答用户的特定问题，
 但要将原始值视为对任何阅读屏幕的人不可见。直接提供帮助，
@@ -71,12 +92,14 @@ class LanguageChinese(Language):
         self.ctx_clear = "清除"
         self.ctx_copy = "复制"
         self.ctx_paste = "粘贴"
+        self.ctx_recent = "-- 最近 --"
         self.title_models = "活跃模型"
         self.title_write = "编写提示词"
         self.title_files = "用于上下文的文件或标签"
         self.title_close_multi = "关闭标签页？"
         self.title_close_single = "关闭标签页？"
         self.title_add_model = "添加模型"
+        self.title_information = "信息"
         self.close_empty = "空标签"
         self.close_old = "旧标签"
         self.close_half = "一半"
@@ -107,6 +130,20 @@ class LanguageChinese(Language):
         self.cmd_keys = "按键"
         self.cmd_copy = "复制"
         self.cmd_reveal = "显示"
+        self.cmd_reset = "重置"
+        self.cmd_load = "加载"
+        self.cmd_save = "保存"
+        self.cmd_open = "打开"
+        self.cmd_last = "最后一个"
+        self.cmd_describe = "描述"
+        self.info_portrait = "肖像"
+        self.info_count = "计数"
+        self.info_stats = "统计"
+        self.info_size = "大小"
+        self.info_date = "日期"
+        self.info_started = "已启动"
+        self.info_memory = "内存"
+        self.meta_internal = "建议哪些参数有效，解释它们的信息，针对以下查询："
 
         # ToolTips
 

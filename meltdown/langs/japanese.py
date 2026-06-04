@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageJapanese(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "あなたの名前は ((name_ai)) です。\n"
+            "あなたは ((name_user)) と話しています。\n"
+            "現在の日付は ((date)) です。\n"
+            "自己紹介は必要ありません。\n"
+            "挨拶は不要です、ただ答えてください。\n"
+            "ただし、必要なだけ詳しく説明してください。"
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "スクリプトには python を使用してください。\n"
+            "snake case を使用してください。\n"
+            "セミコロンを追加しないでください。\n"
+            "\n"
+            "[[news]]\n"
+            "BBC からニュースを取得してください。\n"
+            "ペイウォールのあるサイトは避けてください。\n"
+            "スペイン語のニュースでも構いません。\n"
+        )
+
         self.arg_locket_prompt = """あなたは、あなたにしか見えない機密データを持つユーザーの代理として回答しています。
 生データを印刷、リスト化、または要約しないでください。データを使用してユーザーの特定の質問に答えますが、
 生の値は画面を読む誰にも見えないものとして扱ってください。直接的で役立つようにしますが、
@@ -71,12 +92,14 @@ class LanguageJapanese(Language):
         self.ctx_clear = "クリア"
         self.ctx_copy = "コピー"
         self.ctx_paste = "貼り付け"
+        self.ctx_recent = "-- 最近 --"
         self.title_models = "アクティブなモデル"
         self.title_write = "プロンプトを書く"
         self.title_files = "コンテキスト用のファイルまたはタブ"
         self.title_close_multi = "タブを閉じますか？"
         self.title_close_single = "タブを閉じますか？"
         self.title_add_model = "モデルを追加"
+        self.title_information = "情報"
         self.close_empty = "空"
         self.close_old = "古い"
         self.close_half = "半分"
@@ -107,6 +130,20 @@ class LanguageJapanese(Language):
         self.cmd_keys = "キー"
         self.cmd_copy = "コピー"
         self.cmd_reveal = "表示"
+        self.cmd_reset = "リセット"
+        self.cmd_load = "ロード"
+        self.cmd_save = "保存"
+        self.cmd_open = "開く"
+        self.cmd_last = "最後"
+        self.cmd_describe = "説明"
+        self.info_portrait = "ポートレイト"
+        self.info_count = "カウント"
+        self.info_stats = "統計"
+        self.info_size = "サイズ"
+        self.info_date = "日付"
+        self.info_started = "開始"
+        self.info_memory = "メモリ"
+        self.meta_internal = "次のクエリに対して、機能する引数を提案し、その情報を説明してください:"
 
         # ToolTips
 

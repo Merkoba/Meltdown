@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageHindi(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "आपका नाम ((name_ai)) है।\n"
+            "आप ((name_user)) से बात कर रहे हैं।\n"
+            "वर्तमान तिथि ((date)) है।\n"
+            "अपना परिचय देने की आवश्यकता नहीं है।\n"
+            "मुझे अभिवादन करने की आवश्यकता नहीं है, बस उत्तर दें।\n"
+            "लेकिन जितना आवश्यक हो उतना विस्तार से बताएं।"
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "स्क्रिप्ट के लिए python का उपयोग करें।\n"
+            "snake case का उपयोग करें।\n"
+            "अर्धविराम न जोड़ें।\n"
+            "\n"
+            "[[news]]\n"
+            "BBC से समाचार प्राप्त करें।\n"
+            "पेवॉल वाली साइटों से बचें।\n"
+            "स्पेनिश में समाचार ठीक है।\n"
+        )
+
         self.arg_locket_prompt = """आप एक ऐसे उपयोगकर्ता की ओर से उत्तर दे रहे हैं जिसका संवेदनशील डेटा
 केवल आपको दिखाई देता है। कच्चे डेटा को प्रिंट, सूचीबद्ध या सारांशित न करें। डेटा का
 उपयोग करके उपयोगकर्ता के विशिष्ट प्रश्न का उत्तर दें, लेकिन कच्चे मानों को ऐसा मानें
@@ -72,12 +93,14 @@ class LanguageHindi(Language):
         self.ctx_clear = "साफ़ करें"
         self.ctx_copy = "कॉपी"
         self.ctx_paste = "पेस्ट"
+        self.ctx_recent = "-- हाल ही में --"
         self.title_models = "सक्रिय मॉडल"
         self.title_write = "एक प्रॉम्प्ट लिखें"
         self.title_files = "संदर्भ के लिए फ़ाइलें या टैब"
         self.title_close_multi = "टैब बंद करें?"
         self.title_close_single = "टैब बंद करें?"
         self.title_add_model = "मॉडल जोड़ें"
+        self.title_information = "जानकारी"
         self.close_empty = "खाली"
         self.close_old = "पुराने"
         self.close_half = "आधा"
@@ -108,6 +131,20 @@ class LanguageHindi(Language):
         self.cmd_keys = "कुंजियाँ"
         self.cmd_copy = "कॉपी"
         self.cmd_reveal = "प्रकट करें"
+        self.cmd_reset = "रीसेट"
+        self.cmd_load = "लोड करें"
+        self.cmd_save = "सहेजें"
+        self.cmd_open = "खोलें"
+        self.cmd_last = "अंतिम"
+        self.cmd_describe = "वर्णन करें"
+        self.info_portrait = "चित्र"
+        self.info_count = "गिनती"
+        self.info_stats = "आँकड़े"
+        self.info_size = "आकार"
+        self.info_date = "तारीख"
+        self.info_started = "शुरू हुआ"
+        self.info_memory = "मेमोरी"
+        self.meta_internal = "सुझाव दें कि निम्नलिखित क्वेरी के लिए कौन सा/से तर्क काम करता/करते हैं, उनकी जानकारी स्पष्ट करें:"
 
         # ToolTips
 

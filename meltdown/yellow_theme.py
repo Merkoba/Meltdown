@@ -2,7 +2,7 @@
 from .theme import Theme
 
 
-class MeltTheme(Theme):
+class YellowTheme(Theme):
     def __init__(self) -> None:
         super().__init__()
 

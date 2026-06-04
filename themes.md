@@ -1,4 +1,4 @@
-## Dark
+## Blue
 
 ![](img/themes/dark.png)
 
@@ -18,7 +18,7 @@
 
 ![](img/themes/grey.png)
 
-## Melt
+## Yellow
 
 ![](img/themes/melt.png)
 

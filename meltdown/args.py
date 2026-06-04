@@ -12,9 +12,7 @@ from .app import app
 class Args:
     def __init__(self) -> None:
         app.arguments.obj = self
-
         self.locket_prompt = app.lang("arg_locket_prompt")
-
         self.force = False
         self.tooltips = True
         self.scrollbars = True

@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguagePolish(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Twoje imię to ((name_ai)).\n"
+            "Rozmawiasz z ((name_user)).\n"
+            "Aktualna data to ((date)).\n"
+            "Nie musisz się przedstawiać.\n"
+            "Nie musisz się witać, po prostu odpowiedz.\n"
+            "Ale rozwiń tak bardzo, jak potrzebujesz."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Używaj pythona do skryptów.\n"
+            "Używaj snake case.\n"
+            "Nie dodawaj średników.\n"
+            "\n"
+            "[[news]]\n"
+            "Pobieraj wiadomości z BBC.\n"
+            "Unikaj płatnych stron.\n"
+            "Wiadomości po hiszpańsku są w porządku.\n"
+        )
+
         self.arg_locket_prompt = """Odpowiadasz w imieniu użytkownika, który ma wrażliwe dane widoczne
 tylko dla Ciebie. Nie drukuj, nie wymieniaj i nie podsumowuj surowych danych. Odpowiedz
 na konkretne pytanie użytkownika przy użyciu danych, ale traktuj surowe wartości
@@ -72,12 +93,14 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.ctx_clear = "Wyczyść"
         self.ctx_copy = "Kopiuj"
         self.ctx_paste = "Wklej"
+        self.ctx_recent = "-- Ostatnie --"
         self.title_models = "Aktywne modele"
         self.title_write = "Napisz Prompt"
         self.title_files = "Pliki lub Karty dla Kontekstu"
         self.title_close_multi = "Zamknąć karty?"
         self.title_close_single = "Zamknąć kartę?"
         self.title_add_model = "Dodaj Model"
+        self.title_information = "Informacje"
         self.close_empty = "Puste"
         self.close_old = "Stare"
         self.close_half = "Połowa"
@@ -108,6 +131,20 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.cmd_keys = "Klawisze"
         self.cmd_copy = "Kopiuj"
         self.cmd_reveal = "Ujawnij"
+        self.cmd_reset = "Resetuj"
+        self.cmd_load = "Załaduj"
+        self.cmd_save = "Zapisz"
+        self.cmd_open = "Otwórz"
+        self.cmd_last = "Ostatni"
+        self.cmd_describe = "Opisz"
+        self.info_portrait = "Portret"
+        self.info_count = "Liczba"
+        self.info_stats = "Statystyki"
+        self.info_size = "Rozmiar"
+        self.info_date = "Data"
+        self.info_started = "Uruchomiono"
+        self.info_memory = "Pamięć"
+        self.meta_internal = "Zasugeruj, które argumenty działają, wyjaśnij ich informacje, dla następującego zapytania:"
 
         # ToolTips
 

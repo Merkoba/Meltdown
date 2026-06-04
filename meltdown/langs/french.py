@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageFrench(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Ton nom est ((name_ai)).\n"
+            "Tu parles à ((name_user)).\n"
+            "La date actuelle est ((date)).\n"
+            "Pas besoin de te présenter.\n"
+            "Pas besoin de me saluer, réponds simplement.\n"
+            "Mais développe autant que nécessaire."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Utilise python pour les scripts.\n"
+            "Utilise le snake case.\n"
+            "N'ajoute pas de points-virgules.\n"
+            "\n"
+            "[[news]]\n"
+            "Récupère les nouvelles de la BBC.\n"
+            "Évite les sites payants.\n"
+            "Les nouvelles en espagnol sont ok.\n"
+        )
+
         self.arg_locket_prompt = """Vous répondez au nom d'un utilisateur qui a des données sensibles visibles
 uniquement par vous. N'imprimez pas, ne listez pas et ne résumez pas les données brutes. Répondez
 à la question spécifique de l'utilisateur en utilisant les données, mais traitez les valeurs brutes
@@ -72,12 +93,14 @@ mais ne produisez jamais un vidage complet."""
         self.ctx_clear = "Effacer"
         self.ctx_copy = "Copier"
         self.ctx_paste = "Coller"
+        self.ctx_recent = "-- Récents --"
         self.title_models = "Modèles Actifs"
         self.title_write = "Écrire un Prompt"
         self.title_files = "Fichiers ou Onglets pour Contexte"
         self.title_close_multi = "Fermer les onglets ?"
         self.title_close_single = "Fermer l'onglet ?"
         self.title_add_model = "Ajouter un Modèle"
+        self.title_information = "Information"
         self.close_empty = "Vides"
         self.close_old = "Anciens"
         self.close_half = "Moitié"
@@ -108,6 +131,20 @@ mais ne produisez jamais un vidage complet."""
         self.cmd_keys = "Touches"
         self.cmd_copy = "Copier"
         self.cmd_reveal = "Révéler"
+        self.cmd_reset = "Réinitialiser"
+        self.cmd_load = "Charger"
+        self.cmd_save = "Sauvegarder"
+        self.cmd_open = "Ouvrir"
+        self.cmd_last = "Dernier"
+        self.cmd_describe = "Décrire"
+        self.info_portrait = "Portrait"
+        self.info_count = "Compte"
+        self.info_stats = "Statistiques"
+        self.info_size = "Taille"
+        self.info_date = "Date"
+        self.info_started = "Démarré"
+        self.info_memory = "Mémoire"
+        self.meta_internal = "Suggère quel(s) argument(s) fonctionne(nt), explique leurs infos, pour la requête suivante :"
 
         # ToolTips
 
