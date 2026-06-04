@@ -28,7 +28,10 @@ class Task:
 
     def check(self) -> None:
         if not args.quiet:
-            msg = f"{app.lang('task_running')} {self.seconds} {app.lang('time_seconds')}"
+            msg = (
+                f"{app.lang('task_running')} {self.seconds} {app.lang('time_seconds')}"
+            )
+
             utils.msg(msg)
 
         utils.sleep(1)

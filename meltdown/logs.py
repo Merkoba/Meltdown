@@ -40,7 +40,6 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_markdown"),
-
             lambda a: self.thoughts_menu(
                 lambda t: self.to_markdown(tab_id=tab_id, thoughts=t)
             ),
@@ -48,7 +47,6 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_json"),
-
             lambda a: self.thoughts_menu(
                 lambda t: self.to_json(tab_id=tab_id, thoughts=t)
             ),
@@ -56,7 +54,6 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_text"),
-
             lambda a: self.thoughts_menu(
                 lambda t: self.to_text(tab_id=tab_id, thoughts=t)
             ),
@@ -69,7 +66,6 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_markdown"),
-
             lambda a: self.thoughts_menu(
                 lambda t: self.to_markdown(save_all=True, thoughts=t)
             ),
@@ -77,7 +73,6 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_json"),
-
             lambda a: self.thoughts_menu(
                 lambda t: self.to_json(save_all=True, thoughts=t)
             ),
@@ -85,7 +80,6 @@ class Logs:
 
         cmds.add(
             app.lang("cmd_text"),
-
             lambda a: self.thoughts_menu(
                 lambda t: self.to_text(save_all=True, thoughts=t)
             ),
@@ -401,7 +395,10 @@ class Logs:
 
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-                model_lines.extend(f"**{app.lang('model')}:** {h}" for h in header_labels)
+
+                model_lines.extend(
+                    f"**{app.lang('model')}:** {h}" for h in header_labels
+                )
             else:
                 model_lines.extend(f"**{app.lang('model')}:** {m}" for m in models)
 

@@ -184,9 +184,18 @@ class Display:
                     close.smart_close()
                 else:
                     cmds = Commands()
-                    cmds.add(app.lang("cmd_close_some_tabs"), lambda a: close.close(force=False))
+
+                    cmds.add(
+                        app.lang("cmd_close_some_tabs"),
+                        lambda a: close.close(force=False),
+                    )
+
                     cmds.add(app.lang("cmd_do_nothing"), lambda a: None)
-                    Dialog.show_dialog(f"{app.lang("max_tabs_reached")} ({args.max_tabs})", cmds)
+
+                    Dialog.show_dialog(
+                        f"{app.lang('max_tabs_reached')} ({args.max_tabs})", cmds
+                    )
+
                     return False
 
         self.make_tab(name=name, position=position)
@@ -1003,7 +1012,7 @@ class Display:
                 if utils.is_tab_page(f):
                     files_text.append(self.format_tab_page(f))
                 else:
-                    files_text.append(f"{app.lang("file")}: {f}")
+                    files_text.append(f"{app.lang('file')}: {f}")
 
             file_text = "\n".join(files_text)
             tab.get_output().print(file_text)
@@ -1118,7 +1127,7 @@ class Display:
 
         if picked:
             n = len(picked)
-            Dialog.show_dialog(f"{app.lang("move_tabs")} ({n})", cmds)
+            Dialog.show_dialog(f"{app.lang('move_tabs')} ({n})", cmds)
         else:
             Dialog.show_dialog(app.lang("move_tab"), cmds)
 
