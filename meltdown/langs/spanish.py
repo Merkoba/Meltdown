@@ -204,7 +204,9 @@ pero nunca produzcas un volcado."""
         self.tab_limit = "Límite: Se alcanzó el máximo de elementos. Abre una nueva pestaña o limpia la conversación."
         self.file_not_found = "Error: Archivo no encontrado"
         self.model_auth_error = "Error: Clave API inválida o fallo de autenticación."
-        self.model_overloaded = "Error: El modelo está sobrecargado. Inténtalo más tarde."
+        self.model_overloaded = (
+            "Error: El modelo está sobrecargado. Inténtalo más tarde."
+        )
         self.model_not_found = "Error: Modelo no encontrado. Verifica la ruta."
         self.model_rate_limit = "Error: Límite de tasa o cuota excedida."
         self.model_timeout = "Error: La solicitud ha caducado."
@@ -236,11 +238,15 @@ pero nunca produzcas un volcado."""
         self.tip_more_menu = "Mostrar más opciones\nClic central para subir"
         self.tip_scroller_button = "Desplazar esta fila. Clic central para instante"
         self.tip_stop_button = "Detener la generación de la respuesta actual"
-        self.tip_new_button = "Abrir una nueva pestaña. Clic central para insertar al principio"
+        self.tip_new_button = (
+            "Abrir una nueva pestaña. Clic central para insertar al principio"
+        )
         self.tip_clear_button = "Limpiar la conversación"
         self.tip_close_button = "Cerrar pestañas. Clic central para cerrar todas. Shift clic para cerrar vacías. Ctrl clic para cerrar antiguas"
         self.tip_top_button = f"Desplazarse hacia arriba. {scroll}"
-        self.tip_bottom_button = f"Desplazarse hacia abajo. {scroll}. Clic derecho para ir arriba"
+        self.tip_bottom_button = (
+            f"Desplazarse hacia abajo. {scroll}. Clic derecho para ir arriba"
+        )
         self.tip_bottom_button_up = "Ir a la siguiente pregunta o respuesta arriba"
         self.tip_bottom_button_down = "Ir a la siguiente pregunta o respuesta abajo"
         self.tip_write_button = f"Escribir una entrada detallada. {clear}"
@@ -267,7 +273,7 @@ pero nunca produzcas un volcado."""
         self.tip_system_gpu = "Uso actual de GPU"
         self.tip_system_gpu_ram = "Uso actual de RAM de GPU"
         self.tip_system_gpu_temp = "Temperatura actual de GPU"
-        self.tip_model = ("Nombre de un modelo remoto"),
+        self.tip_model = (("Nombre de un modelo remoto"),)
         self.tip_avatar_user = "El avatar del usuario (Tú)"
         self.tip_name_user = "El nombre del usuario (Tú)"
         self.tip_avatar_ai = "El avatar de la IA"
@@ -345,9 +351,15 @@ pero nunca produzcas un volcado."""
         self.tip_stream = "Habilitar la transmisión de respuestas en lugar de esperar la respuesta completa"
         self.tip_batch_size = "Tamaño del lote para el procesamiento del prompt. Valores más altos pueden acelerar la evaluación inicial del prompt pero usar más memoria"
         self.tip_ubatch_size = "Tamaño del lote físico para la generación de tokens. Valores más altos pueden mejorar la velocidad de generación pero usar más memoria"
-        self.tip_find_next_i = f"Encontrar siguiente coincidencia (ignorar mayúsculas). {middleprev}"
-        self.tip_find_next = f"Encontrar siguiente coincidencia (distinguir mayúsculas). {middleprev}"
-        self.tip_find_bound_i = f"Encontrar siguiente límite de palabra (ignorar mayúsculas). {middleprev}"
+        self.tip_find_next_i = (
+            f"Encontrar siguiente coincidencia (ignorar mayúsculas). {middleprev}"
+        )
+        self.tip_find_next = (
+            f"Encontrar siguiente coincidencia (distinguir mayúsculas). {middleprev}"
+        )
+        self.tip_find_bound_i = (
+            f"Encontrar siguiente límite de palabra (ignorar mayúsculas). {middleprev}"
+        )
         self.tip_find_bound = f"Encontrar siguiente límite de palabra (distinguir mayúsculas). {middleprev}"
         self.tip_find_hide = "Ocultar la barra de búsqueda (Esc)"
         self.tip_autoscroll_slower = "Disminuir la velocidad de desplazamiento automático. Clic central para velocidad mínima"

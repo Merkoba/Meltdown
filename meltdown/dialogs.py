@@ -216,7 +216,9 @@ class Dialog:
                 selected = dialog.entry.get_selected()
 
                 if text:
-                    menu.add(text=app.lang("ctx_copy"), command=lambda e: copy(selected))
+                    menu.add(
+                        text=app.lang("ctx_copy"), command=lambda e: copy(selected)
+                    )
 
                 menu.add(text=app.lange("ctx_paste"), command=lambda e: paste())
 

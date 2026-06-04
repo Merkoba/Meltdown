@@ -201,10 +201,14 @@ but never produce a dump."""
         self.uselink_2 = "What are you doing?"
         self.uselink_3 = "List 5 interesting things"
         self.model_interrupted = "< Interrupted >"
-        self.tab_limit = "Limit: Max items reached. Make a new tab or clear the conversation."
+        self.tab_limit = (
+            "Limit: Max items reached. Make a new tab or clear the conversation."
+        )
         self.file_not_found = "Error: File not found"
         self.model_auth_error = "Error: Invalid API Key or Authentication failed."
-        self.model_overloaded = "Error: The model is overloaded. Please try again later."
+        self.model_overloaded = (
+            "Error: The model is overloaded. Please try again later."
+        )
         self.model_not_found = "Error: The model was not found. Check the path."
         self.model_rate_limit = "Error: Rate Limit or Quota exceeded."
         self.model_timeout = "Error: The request timed out."
@@ -240,7 +244,9 @@ but never produce a dump."""
         self.tip_clear_button = "Clear the conversation"
         self.tip_close_button = "Close tabs. Middle click to close all. Shift click to close empty. Ctrl click to close old"
         self.tip_top_button = f"Scroll to the top. {scroll}"
-        self.tip_bottom_button = f"Scroll to the bottom. {scroll}. Right click to go to the top"
+        self.tip_bottom_button = (
+            f"Scroll to the bottom. {scroll}. Right click to go to the top"
+        )
         self.tip_bottom_button_up = "Go to the next prompt or response above"
         self.tip_bottom_button_down = "Go to the next prompt or response below"
         self.tip_write_button = f"Write an elaborate input. {clear}"
@@ -267,7 +273,7 @@ but never produce a dump."""
         self.tip_system_gpu = "Current GPU usage"
         self.tip_system_gpu_ram = "Current GPU RAM usage"
         self.tip_system_gpu_temp = "Current GPU temperature"
-        self.tip_model = ("Name of a remote model"),
+        self.tip_model = (("Name of a remote model"),)
         self.tip_avatar_user = "The avatar of the user (You)"
         self.tip_name_user = "The name of the user (You)"
         self.tip_avatar_ai = "The avatar of the AI"
@@ -341,17 +347,29 @@ but never produce a dump."""
         self.tip_search_tool = "Enable the search tool, which means the AI might do web searches to get information"
         self.tip_image_tool = "Enable the image tool, which means the AI can produce images when prompted in a certain way"
         self.tip_memory_tool = "Enable or disable the memory tool to allow persistence"
-        self.tip_document_tool = "Enable or disable the document tool to allow creating local text files"
-        self.tip_stream = "Enable response streaming instead of waiting for the full response"
+        self.tip_document_tool = (
+            "Enable or disable the document tool to allow creating local text files"
+        )
+        self.tip_stream = (
+            "Enable response streaming instead of waiting for the full response"
+        )
         self.tip_batch_size = "Batch size for prompt processing. Higher values can speed up initial prompt evaluation but use more memory"
         self.tip_ubatch_size = "Physical batch size for token generation. Higher values can improve generation speed but use more memory"
         self.tip_find_next_i = f"Find next match (case insensitive). {middleprev}"
         self.tip_find_next = f"Find next match (case sensitive). {middleprev}"
-        self.tip_find_bound_i = f"Find next word-bound match (case insensitive). {middleprev}"
-        self.tip_find_bound = f"Find next word-bound match (case sensitive). {middleprev}"
+        self.tip_find_bound_i = (
+            f"Find next word-bound match (case insensitive). {middleprev}"
+        )
+        self.tip_find_bound = (
+            f"Find next word-bound match (case sensitive). {middleprev}"
+        )
         self.tip_find_hide = "Hide the find bar (Esc)"
-        self.tip_autoscroll_slower = "Decrease autoscroll speed. Middle click for min speed"
+        self.tip_autoscroll_slower = (
+            "Decrease autoscroll speed. Middle click for min speed"
+        )
         self.tip_autoscroll = "Toggle autoscroll. Middle click to reset delay. Right click to autoscroll up"
-        self.tip_autoscroll_faster = "Increase autoscroll speed. Middle click for max speed"
+        self.tip_autoscroll_faster = (
+            "Increase autoscroll speed. Middle click for max speed"
+        )
         self.tip_tabs_left = f"Go to the tab on the left. Middle click to go to the first tab. {tab_btns}"
         self.tip_tabs_right = f"Go to the tab on the right. Middle click to go to the last tab. {tab_btns}"

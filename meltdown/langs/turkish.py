@@ -203,8 +203,12 @@ ancak asla bir döküm (dump) oluşturma."""
         self.model_interrupted = "< Kesildi >"
         self.tab_limit = "Sınır: Maksimum öğeye ulaşıldı. Yeni bir sekme açın veya sohbeti temizleyin."
         self.file_not_found = "Hata: Dosya bulunamadı"
-        self.model_auth_error = "Hata: Geçersiz API Anahtarı veya Kimlik Doğrulama başarısız."
-        self.model_overloaded = "Hata: Model aşırı yüklü. Lütfen daha sonra tekrar deneyin."
+        self.model_auth_error = (
+            "Hata: Geçersiz API Anahtarı veya Kimlik Doğrulama başarısız."
+        )
+        self.model_overloaded = (
+            "Hata: Model aşırı yüklü. Lütfen daha sonra tekrar deneyin."
+        )
         self.model_not_found = "Hata: Model bulunamadı. Yolu kontrol edin."
         self.model_rate_limit = "Hata: Oran Sınırı veya Kota aşıldı."
         self.model_timeout = "Hata: İstek zaman aşımına uğradı."
@@ -232,7 +236,9 @@ ancak asla bir döküm (dump) oluşturma."""
 
         self.tip_main_menu = "Ana menüyü aç"
         self.tip_models_menu = "Model menüsünü aç"
-        self.tip_tab_menu = "Sekme menüsünü göster\nSekme listesini göstermek için orta tıkla"
+        self.tip_tab_menu = (
+            "Sekme menüsünü göster\nSekme listesini göstermek için orta tıkla"
+        )
         self.tip_more_menu = "Daha fazla seçenek göster\nYüklemek için orta tıkla"
         self.tip_scroller_button = "Bu satırı kaydır. Anında kaydırmak için orta tıkla"
         self.tip_stop_button = "Mevcut yanıtı oluşturmayı durdur"
@@ -240,7 +246,9 @@ ancak asla bir döküm (dump) oluşturma."""
         self.tip_clear_button = "Sohbeti temizle"
         self.tip_close_button = "Sekmeleri kapat. Tümünü kapatmak için orta tıkla. Boş olanları kapatmak için shift + tıkla. Eskileri kapatmak için ctrl + tıkla"
         self.tip_top_button = f"En üste kaydır. {scroll}"
-        self.tip_bottom_button = f"En alta kaydır. {scroll}. En üste gitmek için sağ tıkla"
+        self.tip_bottom_button = (
+            f"En alta kaydır. {scroll}. En üste gitmek için sağ tıkla"
+        )
         self.tip_bottom_button_up = "Yukarıdaki önceki isteme veya yanıta git"
         self.tip_bottom_button_down = "Aşağıdaki sonraki isteme veya yanıta git"
         self.tip_write_button = f"Ayrıntılı bir girdi yaz. {clear}"
@@ -267,7 +275,7 @@ ancak asla bir döküm (dump) oluşturma."""
         self.tip_system_gpu = "Mevcut GPU kullanımı"
         self.tip_system_gpu_ram = "Mevcut GPU RAM kullanımı"
         self.tip_system_gpu_temp = "Mevcut GPU sıcaklığı"
-        self.tip_model = ("Uzak bir modelin adı"),
+        self.tip_model = (("Uzak bir modelin adı"),)
         self.tip_avatar_user = "Kullanıcının avatarı (Sen)"
         self.tip_name_user = "Kullanıcının adı (Sen)"
         self.tip_avatar_ai = "Yapay zekanın avatarı"
@@ -341,16 +349,30 @@ ancak asla bir döküm (dump) oluşturma."""
         self.tip_image_tool = "Görüntü aracını etkinleştir, yani yapay zeka belirli bir şekilde istendiğinde resim üretebilir"
         self.tip_memory_tool = "Kalıcılığa izin vermek için bellek (memory) aracını etkinleştir veya devre dışı bırak"
         self.tip_document_tool = "Yerel metin dosyaları oluşturmaya izin vermek için belge (document) aracını etkinleştir veya devre dışı bırak"
-        self.tip_stream = "Tam yanıtı beklemek yerine yanıt akışını (stream) etkinleştir"
+        self.tip_stream = (
+            "Tam yanıtı beklemek yerine yanıt akışını (stream) etkinleştir"
+        )
         self.tip_batch_size = "İstem işleme için parti boyutu. Yüksek değerler ilk istem değerlendirmesini hızlandırabilir ancak daha fazla bellek kullanır"
         self.tip_ubatch_size = "Token üretimi için fiziksel parti boyutu. Yüksek değerler üretim hızını artırabilir ancak daha fazla bellek kullanır"
-        self.tip_find_next_i = f"Sonraki eşleşmeyi bul (büyük/küçük harfe duyarsız). {middleprev}"
-        self.tip_find_next = f"Sonraki eşleşmeyi bul (büyük/küçük harfe duyarlı). {middleprev}"
+        self.tip_find_next_i = (
+            f"Sonraki eşleşmeyi bul (büyük/küçük harfe duyarsız). {middleprev}"
+        )
+        self.tip_find_next = (
+            f"Sonraki eşleşmeyi bul (büyük/küçük harfe duyarlı). {middleprev}"
+        )
         self.tip_find_bound_i = f"Sonraki kelime sınırı eşleşmesini bul (büyük/küçük harfe duyarsız). {middleprev}"
         self.tip_find_bound = f"Sonraki kelime sınırı eşleşmesini bul (büyük/küçük harfe duyarlı). {middleprev}"
         self.tip_find_hide = "Arama çubuğunu gizle (Esc)"
-        self.tip_autoscroll_slower = "Otomatik kaydırma hızını azalt. Min hız için orta tıkla"
+        self.tip_autoscroll_slower = (
+            "Otomatik kaydırma hızını azalt. Min hız için orta tıkla"
+        )
         self.tip_autoscroll = "Otomatik kaydırmayı değiştir. Gecikmeyi sıfırlamak için orta tıkla. Yukarı kaydırmak için sağ tıkla"
-        self.tip_autoscroll_faster = "Otomatik kaydırma hızını artır. Maks hız için orta tıkla"
-        self.tip_tabs_left = f"Soldaki sekmeye git. İlk sekmeye gitmek için orta tıkla. {tab_btns}"
-        self.tip_tabs_right = f"Sağdaki sekmeye git. Son sekmeye gitmek için orta tıkla. {tab_btns}"
+        self.tip_autoscroll_faster = (
+            "Otomatik kaydırma hızını artır. Maks hız için orta tıkla"
+        )
+        self.tip_tabs_left = (
+            f"Soldaki sekmeye git. İlk sekmeye gitmek için orta tıkla. {tab_btns}"
+        )
+        self.tip_tabs_right = (
+            f"Sağdaki sekmeye git. Son sekmeye gitmek için orta tıkla. {tab_btns}"
+        )

@@ -585,7 +585,7 @@ class Models:
                 continue
 
             if (not utils.is_url(pf)) and (not Path(pf).exists()):
-                display.print(f"{app.lang("file_not_found")}: {pf}")
+                display.print(f"{app.lang('file_not_found')}: {pf}")
                 return None
 
         original_text = prompt_text
@@ -924,8 +924,13 @@ class Models:
             self.last_response = res
 
             if args.durations:
-                word = utils.singular_or_plural(duration, app.lang("time_second"), app.lang("time_seconds"))
-                display.print(f"{app.lang("duration")}: {duration:.2f} {word}", tab_id=tab_id)
+                word = utils.singular_or_plural(
+                    duration, app.lang("time_second"), app.lang("time_seconds")
+                )
+
+                display.print(
+                    f"{app.lang('duration')}: {duration:.2f} {word}", tab_id=tab_id
+                )
 
         if removed_tools and args.debug:
             display.print("(Tools were removed for this to work)", tab_id=tab_id)

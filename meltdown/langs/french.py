@@ -234,15 +234,25 @@ mais ne produisez jamais un vidage complet."""
         self.tip_models_menu = "Ouvrir le menu des modèles"
         self.tip_tab_menu = "Afficher le menu des onglets\nClic central pour afficher la liste des onglets"
         self.tip_more_menu = "Afficher plus d'options\nClic central pour téléverser"
-        self.tip_scroller_button = "Faire défiler cette ligne. Clic central pour un défilement instantané"
+        self.tip_scroller_button = (
+            "Faire défiler cette ligne. Clic central pour un défilement instantané"
+        )
         self.tip_stop_button = "Arrêter de générer la réponse actuelle"
-        self.tip_new_button = "Ouvrir un nouvel onglet. Clic central pour insérer au début"
+        self.tip_new_button = (
+            "Ouvrir un nouvel onglet. Clic central pour insérer au début"
+        )
         self.tip_clear_button = "Effacer la conversation"
         self.tip_close_button = "Fermer les onglets. Clic central pour tout fermer. Maj + clic pour fermer les vides. Ctrl + clic pour fermer les anciens"
         self.tip_top_button = f"Faire défiler vers le haut. {scroll}"
-        self.tip_bottom_button = f"Faire défiler vers le bas. {scroll}. Clic droit pour aller en haut"
-        self.tip_bottom_button_up = "Aller à l'invite ou à la réponse précédente ci-dessus"
-        self.tip_bottom_button_down = "Aller à l'invite ou à la réponse suivante ci-dessous"
+        self.tip_bottom_button = (
+            f"Faire défiler vers le bas. {scroll}. Clic droit pour aller en haut"
+        )
+        self.tip_bottom_button_up = (
+            "Aller à l'invite ou à la réponse précédente ci-dessus"
+        )
+        self.tip_bottom_button_down = (
+            "Aller à l'invite ou à la réponse suivante ci-dessous"
+        )
         self.tip_write_button = f"Écrire une entrée élaborée. {clear}"
         self.tip_submit_button = "Soumettre l'entrée. Clic droit pour afficher un menu"
         self.tip_recent_button = "Afficher les entrées récentes"
@@ -267,7 +277,7 @@ mais ne produisez jamais un vidage complet."""
         self.tip_system_gpu = "Utilisation actuelle du GPU"
         self.tip_system_gpu_ram = "Utilisation actuelle de la RAM du GPU"
         self.tip_system_gpu_temp = "Température actuelle du GPU"
-        self.tip_model = ("Nom d'un modèle distant"),
+        self.tip_model = (("Nom d'un modèle distant"),)
         self.tip_avatar_user = "L'avatar de l'utilisateur (Vous)"
         self.tip_name_user = "Le nom de l'utilisateur (Vous)"
         self.tip_avatar_ai = "L'avatar de l'IA"
@@ -340,15 +350,23 @@ mais ne produisez jamais un vidage complet."""
 
         self.tip_search_tool = "Activer l'outil de recherche, ce qui signifie que l'IA peut effectuer des recherches Web pour obtenir des informations"
         self.tip_image_tool = "Activer l'outil d'image, ce qui signifie que l'IA peut produire des images lorsqu'elle y est invitée d'une certaine manière"
-        self.tip_memory_tool = "Activer ou désactiver l'outil de mémoire pour permettre la persistance"
+        self.tip_memory_tool = (
+            "Activer ou désactiver l'outil de mémoire pour permettre la persistance"
+        )
         self.tip_document_tool = "Activer ou désactiver l'outil de document pour permettre la création de fichiers texte locaux"
-        self.tip_stream = "Activer la diffusion des réponses au lieu d'attendre la réponse complète"
+        self.tip_stream = (
+            "Activer la diffusion des réponses au lieu d'attendre la réponse complète"
+        )
         self.tip_batch_size = "Taille du lot pour le traitement des invites. Des valeurs plus élevées peuvent accélérer l'évaluation initiale des invites mais utiliser plus de mémoire"
         self.tip_ubatch_size = "Taille de lot physique pour la génération de jetons. Des valeurs plus élevées peuvent améliorer la vitesse de génération mais utiliser plus de mémoire"
         self.tip_find_next_i = f"Rechercher la correspondance suivante (insensible à la casse). {middleprev}"
-        self.tip_find_next = f"Rechercher la correspondance suivante (sensible à la casse). {middleprev}"
+        self.tip_find_next = (
+            f"Rechercher la correspondance suivante (sensible à la casse). {middleprev}"
+        )
         self.tip_find_bound_i = f"Rechercher la prochaine limite de mot (insensible à la casse). {middleprev}"
-        self.tip_find_bound = f"Rechercher la prochaine limite de mot (sensible à la casse). {middleprev}"
+        self.tip_find_bound = (
+            f"Rechercher la prochaine limite de mot (sensible à la casse). {middleprev}"
+        )
         self.tip_find_hide = "Masquer la barre de recherche (Esc)"
         self.tip_autoscroll_slower = "Diminuer la vitesse de défilement automatique. Clic central pour la vitesse min"
         self.tip_autoscroll = "Basculer le défilement automatique. Clic central pour réinitialiser le délai. Clic droit pour défiler vers le haut"

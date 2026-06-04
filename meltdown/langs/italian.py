@@ -203,7 +203,9 @@ ma non produrre mai un dump completo."""
         self.model_interrupted = "< Interrotto >"
         self.tab_limit = "Limite: Elementi massimi raggiunti. Nuova scheda o pulisci."
         self.file_not_found = "Errore: File non trovato"
-        self.model_auth_error = "Errore: Chiave API non valida o autenticazione fallita."
+        self.model_auth_error = (
+            "Errore: Chiave API non valida o autenticazione fallita."
+        )
         self.model_overloaded = "Errore: Modello sovraccarico. Riprova più tardi."
         self.model_not_found = "Errore: Modello non trovato. Controlla il percorso."
         self.model_rate_limit = "Errore: Limite di velocità o quota superata."
@@ -236,13 +238,19 @@ ma non produrre mai un dump completo."""
         self.tip_more_menu = "Mostra altre opzioni\nClic centrale per caricare"
         self.tip_scroller_button = "Scorri questa riga. Clic centrale per istantaneo"
         self.tip_stop_button = "Interrompi la generazione della risposta corrente"
-        self.tip_new_button = "Apri una nuova scheda. Clic centrale per inserirla all'inizio"
+        self.tip_new_button = (
+            "Apri una nuova scheda. Clic centrale per inserirla all'inizio"
+        )
         self.tip_clear_button = "Pulisci la conversazione"
         self.tip_close_button = "Chiudi schede. Clic centrale per chiuderle tutte. Maiusc + clic per chiudere quelle vuote. Ctrl + clic per chiudere le vecchie"
         self.tip_top_button = f"Scorri verso l'alto. {scroll}"
-        self.tip_bottom_button = f"Scorri verso il basso. {scroll}. Clic destro per andare in cima"
+        self.tip_bottom_button = (
+            f"Scorri verso il basso. {scroll}. Clic destro per andare in cima"
+        )
         self.tip_bottom_button_up = "Vai alla richiesta o risposta precedente in alto"
-        self.tip_bottom_button_down = "Vai alla richiesta o risposta successiva in basso"
+        self.tip_bottom_button_down = (
+            "Vai alla richiesta o risposta successiva in basso"
+        )
         self.tip_write_button = f"Scrivi un input elaborato. {clear}"
         self.tip_submit_button = "Invia l'input. Clic destro per mostrare un menu"
         self.tip_recent_button = "Mostra input recenti"
@@ -267,7 +275,7 @@ ma non produrre mai un dump completo."""
         self.tip_system_gpu = "Utilizzo attuale della GPU"
         self.tip_system_gpu_ram = "Utilizzo attuale della RAM della GPU"
         self.tip_system_gpu_temp = "Temperatura attuale della GPU"
-        self.tip_model = ("Nome di un modello remoto"),
+        self.tip_model = (("Nome di un modello remoto"),)
         self.tip_avatar_user = "L'avatar dell'utente (Tu)"
         self.tip_name_user = "Il nome dell'utente (Tu)"
         self.tip_avatar_ai = "L'avatar dell'IA"
@@ -340,7 +348,9 @@ ma non produrre mai un dump completo."""
 
         self.tip_search_tool = "Abilita lo strumento di ricerca, il che significa che l'IA potrebbe fare ricerche sul web per ottenere informazioni"
         self.tip_image_tool = "Abilita lo strumento immagine, il che significa che l'IA può produrre immagini quando le viene richiesto in un certo modo"
-        self.tip_memory_tool = "Abilita o disabilita lo strumento memoria per consentire la persistenza"
+        self.tip_memory_tool = (
+            "Abilita o disabilita lo strumento memoria per consentire la persistenza"
+        )
         self.tip_document_tool = "Abilita o disabilita lo strumento documento per consentire la creazione di file di testo locali"
         self.tip_stream = "Abilita lo streaming della risposta invece di attendere la risposta completa"
         self.tip_batch_size = "Dimensione del batch per l'elaborazione del prompt. Valori più alti possono accelerare la valutazione iniziale del prompt ma usano più memoria"

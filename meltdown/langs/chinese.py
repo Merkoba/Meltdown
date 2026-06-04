@@ -34,7 +34,9 @@ class LanguageChinese(Language):
         self.arg_explain_prompt = "解释 ((words))"
         self.arg_elaborate_prompt = "详细说明 ((words))"
         self.arg_new_prompt = "告诉我关于 ((words))"
-        self.arg_summarize_prompt = "总结这段内容，不要称呼我。请考虑整段文本，而不仅仅是最后一部分。"
+        self.arg_summarize_prompt = (
+            "总结这段内容，不要称呼我。请考虑整段文本，而不仅仅是最后一部分。"
+        )
         self.arg_thinking_text = "思考中..."
         self.arg_generating_text = "生成中..."
         self.arg_markdown_think_start = "思考中..."
@@ -237,7 +239,9 @@ class LanguageChinese(Language):
         self.tip_stop_button = "停止生成当前回复"
         self.tip_new_button = "打开新标签页。中键点击插入在最前面"
         self.tip_clear_button = "清空对话"
-        self.tip_close_button = "关闭标签页。中键点击全部关闭。Shift点击关闭空标签页。Ctrl点击关闭旧标签页"
+        self.tip_close_button = (
+            "关闭标签页。中键点击全部关闭。Shift点击关闭空标签页。Ctrl点击关闭旧标签页"
+        )
         self.tip_top_button = f"滚动到顶部。{scroll}"
         self.tip_bottom_button = f"滚动到底部。{scroll}。右键点击回到顶部"
         self.tip_bottom_button_up = "转到上方的上一个提示或回复"
@@ -266,7 +270,7 @@ class LanguageChinese(Language):
         self.tip_system_gpu = "当前GPU使用率"
         self.tip_system_gpu_ram = "当前GPU RAM使用率"
         self.tip_system_gpu_temp = "当前GPU温度"
-        self.tip_model = ("远程模型的名称"),
+        self.tip_model = (("远程模型的名称"),)
         self.tip_avatar_user = "用户的头像 (你)"
         self.tip_name_user = "用户的名字 (你)"
         self.tip_avatar_ai = "AI的头像"
@@ -279,8 +283,7 @@ class LanguageChinese(Language):
         )
 
         self.tip_context = (
-            "上下文大小是模型在处理响应时能够考虑的"
-            " 最大token数。这包括提示和响应本身"
+            "上下文大小是模型在处理响应时能够考虑的 最大token数。这包括提示和响应本身"
         )
 
         self.tip_max_tokens = (
@@ -300,9 +303,7 @@ class LanguageChinese(Language):
         )
 
         self.tip_seed = (
-            "用于采样的种子。"
-            " 相同的种子应该生成相同或相似的结果。"
-            " -1 表示不使用种子"
+            "用于采样的种子。 相同的种子应该生成相同或相似的结果。 -1 表示不使用种子"
         )
 
         self.tip_top_p = (
@@ -324,17 +325,13 @@ class LanguageChinese(Language):
             " 确保它符合特定的模式或约束"
         )
 
-        self.tip_stop = (
-            "遇到时停止生成的字符串列表。"
-            " 用 ;; 分隔每个项目"
-        )
+        self.tip_stop = "遇到时停止生成的字符串列表。 用 ;; 分隔每个项目"
 
         self.tip_before = "将其添加到提示的开头"
         self.tip_after = "将其添加到提示的末尾"
 
         self.tip_mode = (
-            "模型的模式。文本或图像。"
-            " 在图像模式下，模型能够分析你提供给它的图像路径"
+            "模型的模式。文本或图像。 在图像模式下，模型能够分析你提供给它的图像路径"
         )
 
         self.tip_search_tool = "启用搜索工具，这意味着AI可能会进行网络搜索以获取信息"
@@ -342,8 +339,12 @@ class LanguageChinese(Language):
         self.tip_memory_tool = "启用或禁用记忆工具以允许持久化"
         self.tip_document_tool = "启用或禁用文档工具以允许创建本地文本文件"
         self.tip_stream = "启用流式响应，而不是等待完整的响应"
-        self.tip_batch_size = "提示处理的批次大小。较高的值可以加快初始提示评估，但会使用更多内存"
-        self.tip_ubatch_size = "token生成的物理批次大小。较高的值可以提高生成速度，但会使用更多内存"
+        self.tip_batch_size = (
+            "提示处理的批次大小。较高的值可以加快初始提示评估，但会使用更多内存"
+        )
+        self.tip_ubatch_size = (
+            "token生成的物理批次大小。较高的值可以提高生成速度，但会使用更多内存"
+        )
         self.tip_find_next_i = f"查找下一个 (不区分大小写)。{middleprev}"
         self.tip_find_next = f"查找下一个 (区分大小写)。{middleprev}"
         self.tip_find_bound_i = f"查找下一个词边界匹配 (不区分大小写)。{middleprev}"

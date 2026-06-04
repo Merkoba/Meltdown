@@ -552,7 +552,6 @@ class Utils:
     ) -> None:
         from .app import app
         from .args import args
-        from .config import config
 
         if not items:
             return

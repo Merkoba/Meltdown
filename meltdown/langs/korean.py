@@ -184,7 +184,9 @@ class LanguageKorean(Language):
         self.info_date = "날짜"
         self.info_started = "시작됨"
         self.info_memory = "메모리"
-        self.meta_internal = "다음 쿼리에 대해 작동하는 인수를 제안하고, 해당 정보를 설명하세요:"
+        self.meta_internal = (
+            "다음 쿼리에 대해 작동하는 인수를 제안하고, 해당 정보를 설명하세요:"
+        )
         self.color_grey = "회색"
         self.color_red = "빨간색"
         self.color_green = "초록색"
@@ -200,10 +202,14 @@ class LanguageKorean(Language):
         self.uselink_2 = "뭐 하고 있어요?"
         self.uselink_3 = "흥미로운 것 5가지 나열해줘"
         self.model_interrupted = "< 중단됨 >"
-        self.tab_limit = "제한: 최대 항목에 도달했습니다. 새 탭을 열거나 대화를 지우세요."
+        self.tab_limit = (
+            "제한: 최대 항목에 도달했습니다. 새 탭을 열거나 대화를 지우세요."
+        )
         self.file_not_found = "오류: 파일을 찾을 수 없습니다"
         self.model_auth_error = "오류: 잘못된 API 키 또는 인증 실패."
-        self.model_overloaded = "오류: 모델이 과부하 상태입니다. 나중에 다시 시도하세요."
+        self.model_overloaded = (
+            "오류: 모델이 과부하 상태입니다. 나중에 다시 시도하세요."
+        )
         self.model_not_found = "오류: 모델을 찾을 수 없습니다. 경로를 확인하세요."
         self.model_rate_limit = "오류: 요청 한도 또는 할당량 초과."
         self.model_timeout = "오류: 요청 시간이 초과되었습니다."
@@ -266,7 +272,7 @@ class LanguageKorean(Language):
         self.tip_system_gpu = "현재 GPU 사용량"
         self.tip_system_gpu_ram = "현재 GPU RAM 사용량"
         self.tip_system_gpu_temp = "현재 GPU 온도"
-        self.tip_model = ("원격 모델의 이름"),
+        self.tip_model = (("원격 모델의 이름"),)
         self.tip_avatar_user = "사용자의 아바타 (당신)"
         self.tip_name_user = "사용자의 이름 (당신)"
         self.tip_avatar_ai = "AI의 아바타"
@@ -324,8 +330,7 @@ class LanguageKorean(Language):
         )
 
         self.tip_stop = (
-            "발견 시 생성을 중지할 문자열 목록입니다."
-            " 각 항목을 ;; 로 구분하십시오"
+            "발견 시 생성을 중지할 문자열 목록입니다. 각 항목을 ;; 로 구분하십시오"
         )
 
         self.tip_before = "프롬프트의 시작 부분에 이것을 추가하십시오"
@@ -338,18 +343,28 @@ class LanguageKorean(Language):
 
         self.tip_search_tool = "검색 도구를 활성화합니다. 즉, AI가 정보를 얻기 위해 웹 검색을 할 수 있습니다"
         self.tip_image_tool = "이미지 도구를 활성화합니다. 즉, 특정 방식으로 요청될 때 AI가 이미지를 생성할 수 있습니다"
-        self.tip_memory_tool = "영속성을 허용하도록 메모리 도구를 활성화하거나 비활성화합니다"
-        self.tip_document_tool = "로컬 텍스트 파일을 만들 수 있도록 문서 도구를 활성화하거나 비활성화합니다"
+        self.tip_memory_tool = (
+            "영속성을 허용하도록 메모리 도구를 활성화하거나 비활성화합니다"
+        )
+        self.tip_document_tool = (
+            "로컬 텍스트 파일을 만들 수 있도록 문서 도구를 활성화하거나 비활성화합니다"
+        )
         self.tip_stream = "전체 응답을 기다리지 않고 응답 스트리밍을 활성화합니다"
         self.tip_batch_size = "프롬프트 처리 배치 크기. 값이 클수록 초기 프롬프트 평가 속도를 높일 수 있지만 메모리를 더 많이 사용합니다"
         self.tip_ubatch_size = "토큰 생성 물리적 배치 크기. 값이 클수록 생성 속도를 높일 수 있지만 메모리를 더 많이 사용합니다"
         self.tip_find_next_i = f"다음 찾기 (대소문자 구분 안 함). {middleprev}"
         self.tip_find_next = f"다음 찾기 (대소문자 구분). {middleprev}"
-        self.tip_find_bound_i = f"다음 단어 경계 찾기 (대소문자 구분 안 함). {middleprev}"
+        self.tip_find_bound_i = (
+            f"다음 단어 경계 찾기 (대소문자 구분 안 함). {middleprev}"
+        )
         self.tip_find_bound = f"다음 단어 경계 찾기 (대소문자 구분). {middleprev}"
         self.tip_find_hide = "찾기 표시줄 숨기기 (Esc)"
         self.tip_autoscroll_slower = "자동 스크롤 속도 감소. 최소 속도는 가운데 클릭"
         self.tip_autoscroll = "자동 스크롤 켜기/끄기. 지연을 재설정하려면 가운데 클릭. 위로 스크롤하려면 우클릭"
         self.tip_autoscroll_faster = "자동 스크롤 속도 증가. 최대 속도는 가운데 클릭"
-        self.tip_tabs_left = f"왼쪽 탭으로 이동. 첫 번째 탭으로 이동하려면 가운데 클릭. {tab_btns}"
-        self.tip_tabs_right = f"오른쪽 탭으로 이동. 마지막 탭으로 이동하려면 가운데 클릭. {tab_btns}"
+        self.tip_tabs_left = (
+            f"왼쪽 탭으로 이동. 첫 번째 탭으로 이동하려면 가운데 클릭. {tab_btns}"
+        )
+        self.tip_tabs_right = (
+            f"오른쪽 탭으로 이동. 마지막 탭으로 이동하려면 가운데 클릭. {tab_btns}"
+        )

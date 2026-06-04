@@ -201,9 +201,13 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.uselink_2 = "Bạn đang làm gì?"
         self.uselink_3 = "Liệt kê 5 điều thú vị"
         self.model_interrupted = "< Đã bị gián đoạn >"
-        self.tab_limit = "Giới hạn: Đã đạt số lượng tối đa. Tạo tab mới hoặc xóa cuộc trò chuyện."
+        self.tab_limit = (
+            "Giới hạn: Đã đạt số lượng tối đa. Tạo tab mới hoặc xóa cuộc trò chuyện."
+        )
         self.file_not_found = "Lỗi: Không tìm thấy tệp"
-        self.model_auth_error = "Lỗi: Khóa API không hợp lệ hoặc Xác thực không thành công."
+        self.model_auth_error = (
+            "Lỗi: Khóa API không hợp lệ hoặc Xác thực không thành công."
+        )
         self.model_overloaded = "Lỗi: Mô hình quá tải. Vui lòng thử lại sau."
         self.model_not_found = "Lỗi: Không tìm thấy mô hình. Kiểm tra đường dẫn."
         self.model_rate_limit = "Lỗi: Đạt giới hạn Tốc độ hoặc Hạn ngạch."
@@ -232,7 +236,9 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
 
         self.tip_main_menu = "Mở menu chính"
         self.tip_models_menu = "Mở menu mô hình"
-        self.tip_tab_menu = "Hiển thị menu tab\nNhấp chuột giữa để hiển thị danh sách tab"
+        self.tip_tab_menu = (
+            "Hiển thị menu tab\nNhấp chuột giữa để hiển thị danh sách tab"
+        )
         self.tip_more_menu = "Hiển thị thêm tùy chọn\nNhấp chuột giữa để tải lên"
         self.tip_scroller_button = "Cuộn dòng này. Nhấp chuột giữa để tức thì"
         self.tip_stop_button = "Dừng tạo phản hồi hiện tại"
@@ -240,9 +246,13 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.tip_clear_button = "Xóa cuộc trò chuyện"
         self.tip_close_button = "Đóng các tab. Nhấp chuột giữa để đóng tất cả. Shift + nhấp để đóng tab trống. Ctrl + nhấp để đóng tab cũ"
         self.tip_top_button = f"Cuộn lên trên cùng. {scroll}"
-        self.tip_bottom_button = f"Cuộn xuống dưới cùng. {scroll}. Nhấp chuột phải để lên đầu"
+        self.tip_bottom_button = (
+            f"Cuộn xuống dưới cùng. {scroll}. Nhấp chuột phải để lên đầu"
+        )
         self.tip_bottom_button_up = "Chuyển đến lời nhắc hoặc phản hồi trước đó ở trên"
-        self.tip_bottom_button_down = "Chuyển đến lời nhắc hoặc phản hồi tiếp theo ở dưới"
+        self.tip_bottom_button_down = (
+            "Chuyển đến lời nhắc hoặc phản hồi tiếp theo ở dưới"
+        )
         self.tip_write_button = f"Viết một đầu vào chi tiết. {clear}"
         self.tip_submit_button = "Gửi đầu vào. Nhấp chuột phải để hiển thị menu"
         self.tip_recent_button = "Hiển thị các đầu vào gần đây"
@@ -267,7 +277,7 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.tip_system_gpu = "Sử dụng GPU hiện tại"
         self.tip_system_gpu_ram = "Sử dụng RAM GPU hiện tại"
         self.tip_system_gpu_temp = "Nhiệt độ GPU hiện tại"
-        self.tip_model = ("Tên của một mô hình từ xa"),
+        self.tip_model = (("Tên của một mô hình từ xa"),)
         self.tip_avatar_user = "Ảnh đại diện của người dùng (Bạn)"
         self.tip_name_user = "Tên của người dùng (Bạn)"
         self.tip_avatar_ai = "Ảnh đại diện của AI"
@@ -340,18 +350,36 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
 
         self.tip_search_tool = "Bật công cụ tìm kiếm, có nghĩa là AI có thể thực hiện tìm kiếm trên web để lấy thông tin"
         self.tip_image_tool = "Bật công cụ hình ảnh, có nghĩa là AI có thể tạo ra hình ảnh khi được nhắc theo một cách nhất định"
-        self.tip_memory_tool = "Bật hoặc tắt công cụ bộ nhớ để cho phép lưu trữ vĩnh viễn"
-        self.tip_document_tool = "Bật hoặc tắt công cụ tài liệu để cho phép tạo tệp văn bản cục bộ"
+        self.tip_memory_tool = (
+            "Bật hoặc tắt công cụ bộ nhớ để cho phép lưu trữ vĩnh viễn"
+        )
+        self.tip_document_tool = (
+            "Bật hoặc tắt công cụ tài liệu để cho phép tạo tệp văn bản cục bộ"
+        )
         self.tip_stream = "Bật phản hồi theo luồng thay vì đợi toàn bộ phản hồi"
         self.tip_batch_size = "Kích thước lô cho việc xử lý lời nhắc. Giá trị cao hơn có thể tăng tốc độ đánh giá lời nhắc ban đầu nhưng sử dụng nhiều bộ nhớ hơn"
         self.tip_ubatch_size = "Kích thước lô vật lý cho việc tạo token. Giá trị cao hơn có thể cải thiện tốc độ tạo nhưng sử dụng nhiều bộ nhớ hơn"
-        self.tip_find_next_i = f"Tìm kết quả tiếp theo (không phân biệt hoa thường). {middleprev}"
-        self.tip_find_next = f"Tìm kết quả tiếp theo (phân biệt hoa thường). {middleprev}"
+        self.tip_find_next_i = (
+            f"Tìm kết quả tiếp theo (không phân biệt hoa thường). {middleprev}"
+        )
+        self.tip_find_next = (
+            f"Tìm kết quả tiếp theo (phân biệt hoa thường). {middleprev}"
+        )
         self.tip_find_bound_i = f"Tìm kết quả ranh giới từ tiếp theo (không phân biệt hoa thường). {middleprev}"
-        self.tip_find_bound = f"Tìm kết quả ranh giới từ tiếp theo (phân biệt hoa thường). {middleprev}"
+        self.tip_find_bound = (
+            f"Tìm kết quả ranh giới từ tiếp theo (phân biệt hoa thường). {middleprev}"
+        )
         self.tip_find_hide = "Ẩn thanh tìm kiếm (Esc)"
-        self.tip_autoscroll_slower = "Giảm tốc độ tự động cuộn. Nhấp chuột giữa để có tốc độ tối thiểu"
+        self.tip_autoscroll_slower = (
+            "Giảm tốc độ tự động cuộn. Nhấp chuột giữa để có tốc độ tối thiểu"
+        )
         self.tip_autoscroll = "Bật/tắt tự động cuộn. Nhấp chuột giữa để đặt lại độ trễ. Nhấp chuột phải để cuộn lên"
-        self.tip_autoscroll_faster = "Tăng tốc độ tự động cuộn. Nhấp chuột giữa để có tốc độ tối đa"
-        self.tip_tabs_left = f"Chuyển đến tab bên trái. Nhấp chuột giữa để đến tab đầu tiên. {tab_btns}"
-        self.tip_tabs_right = f"Chuyển đến tab bên phải. Nhấp chuột giữa để đến tab cuối cùng. {tab_btns}"
+        self.tip_autoscroll_faster = (
+            "Tăng tốc độ tự động cuộn. Nhấp chuột giữa để có tốc độ tối đa"
+        )
+        self.tip_tabs_left = (
+            f"Chuyển đến tab bên trái. Nhấp chuột giữa để đến tab đầu tiên. {tab_btns}"
+        )
+        self.tip_tabs_right = (
+            f"Chuyển đến tab bên phải. Nhấp chuột giữa để đến tab cuối cùng. {tab_btns}"
+        )

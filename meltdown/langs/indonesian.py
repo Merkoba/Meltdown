@@ -201,9 +201,13 @@ tetapi jangan pernah menghasilkan dump."""
         self.uselink_2 = "Apa yang sedang kamu lakukan?"
         self.uselink_3 = "Sebutkan 5 hal menarik"
         self.model_interrupted = "< Terputus >"
-        self.tab_limit = "Batas: Maksimal item tercapai. Buat tab baru atau bersihkan percakapan."
+        self.tab_limit = (
+            "Batas: Maksimal item tercapai. Buat tab baru atau bersihkan percakapan."
+        )
         self.file_not_found = "Kesalahan: File tidak ditemukan"
-        self.model_auth_error = "Kesalahan: Kunci API tidak valid atau Autentikasi gagal."
+        self.model_auth_error = (
+            "Kesalahan: Kunci API tidak valid atau Autentikasi gagal."
+        )
         self.model_overloaded = "Kesalahan: Model kelebihan beban. Coba lagi nanti."
         self.model_not_found = "Kesalahan: Model tidak ditemukan. Periksa jalurnya."
         self.model_rate_limit = "Kesalahan: Batas Laju atau Kuota terlampaui."
@@ -232,7 +236,9 @@ tetapi jangan pernah menghasilkan dump."""
 
         self.tip_main_menu = "Buka menu utama"
         self.tip_models_menu = "Buka menu model"
-        self.tip_tab_menu = "Tampilkan menu tab\nKlik tengah untuk menampilkan daftar tab"
+        self.tip_tab_menu = (
+            "Tampilkan menu tab\nKlik tengah untuk menampilkan daftar tab"
+        )
         self.tip_more_menu = "Tampilkan opsi lain\nKlik tengah untuk mengunggah"
         self.tip_scroller_button = "Gulir baris ini. Klik tengah untuk instan"
         self.tip_stop_button = "Berhenti menghasilkan respons saat ini"
@@ -242,7 +248,9 @@ tetapi jangan pernah menghasilkan dump."""
         self.tip_top_button = f"Gulir ke atas. {scroll}"
         self.tip_bottom_button = f"Gulir ke bawah. {scroll}. Klik kanan untuk ke atas"
         self.tip_bottom_button_up = "Pergi ke perintah atau respons sebelumnya di atas"
-        self.tip_bottom_button_down = "Pergi ke perintah atau respons berikutnya di bawah"
+        self.tip_bottom_button_down = (
+            "Pergi ke perintah atau respons berikutnya di bawah"
+        )
         self.tip_write_button = f"Tulis input yang rumit. {clear}"
         self.tip_submit_button = "Kirim input. Klik kanan untuk menampilkan menu"
         self.tip_recent_button = "Tampilkan input terbaru"
@@ -267,7 +275,7 @@ tetapi jangan pernah menghasilkan dump."""
         self.tip_system_gpu = "Penggunaan GPU saat ini"
         self.tip_system_gpu_ram = "Penggunaan RAM GPU saat ini"
         self.tip_system_gpu_temp = "Suhu GPU saat ini"
-        self.tip_model = ("Nama model jarak jauh"),
+        self.tip_model = (("Nama model jarak jauh"),)
         self.tip_avatar_user = "Avatar pengguna (Anda)"
         self.tip_name_user = "Nama pengguna (Anda)"
         self.tip_avatar_ai = "Avatar AI"
@@ -340,18 +348,28 @@ tetapi jangan pernah menghasilkan dump."""
 
         self.tip_search_tool = "Aktifkan alat pencarian, yang berarti AI mungkin melakukan pencarian web untuk mendapatkan informasi"
         self.tip_image_tool = "Aktifkan alat gambar, yang berarti AI dapat menghasilkan gambar saat diminta dengan cara tertentu"
-        self.tip_memory_tool = "Aktifkan atau nonaktifkan alat memori untuk mengizinkan persistensi"
+        self.tip_memory_tool = (
+            "Aktifkan atau nonaktifkan alat memori untuk mengizinkan persistensi"
+        )
         self.tip_document_tool = "Aktifkan atau nonaktifkan alat dokumen untuk mengizinkan pembuatan file teks lokal"
         self.tip_stream = "Aktifkan streaming respons daripada menunggu respons penuh"
         self.tip_batch_size = "Ukuran batch untuk pemrosesan prompt. Nilai yang lebih tinggi dapat mempercepat evaluasi awal tetapi menggunakan lebih banyak memori"
         self.tip_ubatch_size = "Ukuran batch fisik untuk pembuatan token. Nilai yang lebih tinggi dapat meningkatkan kecepatan tetapi menggunakan lebih banyak memori"
-        self.tip_find_next_i = f"Temukan kecocokan berikutnya (abaikan kapitalisasi). {middleprev}"
-        self.tip_find_next = f"Temukan kecocokan berikutnya (sesuaikan kapitalisasi). {middleprev}"
+        self.tip_find_next_i = (
+            f"Temukan kecocokan berikutnya (abaikan kapitalisasi). {middleprev}"
+        )
+        self.tip_find_next = (
+            f"Temukan kecocokan berikutnya (sesuaikan kapitalisasi). {middleprev}"
+        )
         self.tip_find_bound_i = f"Temukan kecocokan batas kata berikutnya (abaikan kapitalisasi). {middleprev}"
         self.tip_find_bound = f"Temukan kecocokan batas kata berikutnya (sesuaikan kapitalisasi). {middleprev}"
         self.tip_find_hide = "Sembunyikan bilah pencarian (Esc)"
-        self.tip_autoscroll_slower = "Turunkan kecepatan gulir otomatis. Klik tengah untuk kecepatan minimum"
+        self.tip_autoscroll_slower = (
+            "Turunkan kecepatan gulir otomatis. Klik tengah untuk kecepatan minimum"
+        )
         self.tip_autoscroll = "Alihkan gulir otomatis. Klik tengah untuk menyetel ulang penundaan. Klik kanan untuk gulir ke atas"
-        self.tip_autoscroll_faster = "Tingkatkan kecepatan gulir otomatis. Klik tengah untuk kecepatan maksimal"
+        self.tip_autoscroll_faster = (
+            "Tingkatkan kecepatan gulir otomatis. Klik tengah untuk kecepatan maksimal"
+        )
         self.tip_tabs_left = f"Pergi ke tab di sebelah kiri. Klik tengah untuk pergi ke tab pertama. {tab_btns}"
         self.tip_tabs_right = f"Pergi ke tab di sebelah kanan. Klik tengah untuk pergi ke tab terakhir. {tab_btns}"

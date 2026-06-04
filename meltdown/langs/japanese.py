@@ -184,7 +184,9 @@ class LanguageJapanese(Language):
         self.info_date = "日付"
         self.info_started = "開始"
         self.info_memory = "メモリ"
-        self.meta_internal = "次のクエリに対して、機能する引数を提案し、その情報を説明してください:"
+        self.meta_internal = (
+            "次のクエリに対して、機能する引数を提案し、その情報を説明してください:"
+        )
         self.color_grey = "グレー"
         self.color_red = "レッド"
         self.color_green = "グリーン"
@@ -200,11 +202,17 @@ class LanguageJapanese(Language):
         self.uselink_2 = "何をしていますか？"
         self.uselink_3 = "面白いことを5つ挙げて"
         self.model_interrupted = "< 中断されました >"
-        self.tab_limit = "制限：最大項目に達しました。新しいタブを作るか会話をクリアしてください。"
+        self.tab_limit = (
+            "制限：最大項目に達しました。新しいタブを作るか会話をクリアしてください。"
+        )
         self.file_not_found = "エラー：ファイルが見つかりません"
         self.model_auth_error = "エラー：無効なAPIキー、または認証に失敗しました。"
-        self.model_overloaded = "エラー：モデルが過負荷状態です。後でもう一度お試しください。"
-        self.model_not_found = "エラー：モデルが見つかりません。パスを確認してください。"
+        self.model_overloaded = (
+            "エラー：モデルが過負荷状態です。後でもう一度お試しください。"
+        )
+        self.model_not_found = (
+            "エラー：モデルが見つかりません。パスを確認してください。"
+        )
         self.model_rate_limit = "エラー：レート制限またはクォータを超過しました。"
         self.model_timeout = "エラー：リクエストがタイムアウトしました。"
         self.model_no_image = "エラー：画像データを受信しませんでした。"
@@ -266,7 +274,7 @@ class LanguageJapanese(Language):
         self.tip_system_gpu = "現在のGPU使用率"
         self.tip_system_gpu_ram = "現在のGPU RAM使用率"
         self.tip_system_gpu_temp = "現在のGPU温度"
-        self.tip_model = ("リモートモデルの名前"),
+        self.tip_model = (("リモートモデルの名前"),)
         self.tip_avatar_user = "ユーザーのアバター（あなた）"
         self.tip_name_user = "ユーザーの名前（あなた）"
         self.tip_avatar_ai = "AIのアバター"
@@ -325,8 +333,7 @@ class LanguageJapanese(Language):
         )
 
         self.tip_stop = (
-            "遭遇したときに生成を停止する文字列のリスト。"
-            " 各項目を ;; で区切ります"
+            "遭遇したときに生成を停止する文字列のリスト。 各項目を ;; で区切ります"
         )
 
         self.tip_before = "これをプロンプトの先頭に追加"
@@ -339,18 +346,32 @@ class LanguageJapanese(Language):
 
         self.tip_search_tool = "検索ツールを有効にする。つまり、AIが情報を得るためにウェブ検索を行う可能性があります"
         self.tip_image_tool = "画像ツールを有効にする。つまり、AIが特定の方法で促されたときに画像を生成できます"
-        self.tip_memory_tool = "永続性を可能にするためにメモリツールを有効または無効にする"
+        self.tip_memory_tool = (
+            "永続性を可能にするためにメモリツールを有効または無効にする"
+        )
         self.tip_document_tool = "ローカルテキストファイルの作成を可能にするためにドキュメントツールを有効または無効にする"
         self.tip_stream = "完全な応答を待つ代わりに、応答のストリーミングを有効にする"
         self.tip_batch_size = "プロンプト処理のバッチサイズ。値を高くすると初期のプロンプト評価を高速化できますが、より多くのメモリを使用します"
         self.tip_ubatch_size = "トークン生成の物理的バッチサイズ。値を高くすると生成速度が向上しますが、より多くのメモリを使用します"
         self.tip_find_next_i = f"次を検索（大文字小文字を区別しない）。{middleprev}"
         self.tip_find_next = f"次を検索（大文字小文字を区別する）。{middleprev}"
-        self.tip_find_bound_i = f"次の単語境界を検索（大文字小文字を区別しない）。{middleprev}"
-        self.tip_find_bound = f"次の単語境界を検索（大文字小文字を区別する）。{middleprev}"
+        self.tip_find_bound_i = (
+            f"次の単語境界を検索（大文字小文字を区別しない）。{middleprev}"
+        )
+        self.tip_find_bound = (
+            f"次の単語境界を検索（大文字小文字を区別する）。{middleprev}"
+        )
         self.tip_find_hide = "検索バーを非表示にする (Esc)"
-        self.tip_autoscroll_slower = "自動スクロール速度を下げる。ミドルクリックで最小速度"
+        self.tip_autoscroll_slower = (
+            "自動スクロール速度を下げる。ミドルクリックで最小速度"
+        )
         self.tip_autoscroll = "自動スクロールの切り替え。ミドルクリックで遅延をリセット。右クリックで上にスクロール"
-        self.tip_autoscroll_faster = "自動スクロール速度を上げる。ミドルクリックで最大速度"
-        self.tip_tabs_left = f"左のタブに移動。ミドルクリックで最初のタブに移動。{tab_btns}"
-        self.tip_tabs_right = f"右のタブに移動。ミドルクリックで最後のタブに移動。{tab_btns}"
+        self.tip_autoscroll_faster = (
+            "自動スクロール速度を上げる。ミドルクリックで最大速度"
+        )
+        self.tip_tabs_left = (
+            f"左のタブに移動。ミドルクリックで最初のタブに移動。{tab_btns}"
+        )
+        self.tip_tabs_right = (
+            f"右のタブに移動。ミドルクリックで最後のタブに移動。{tab_btns}"
+        )

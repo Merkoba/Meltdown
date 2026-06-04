@@ -232,15 +232,21 @@ mas nunca produza um dump."""
 
         self.tip_main_menu = "Abra o menu principal"
         self.tip_models_menu = "Abra o menu de modelos"
-        self.tip_tab_menu = "Mostre o menu de guias\nClique do meio para mostrar a lista de guias"
+        self.tip_tab_menu = (
+            "Mostre o menu de guias\nClique do meio para mostrar a lista de guias"
+        )
         self.tip_more_menu = "Mostre mais opções\nClique do meio para fazer upload"
         self.tip_scroller_button = "Role esta linha. Clique do meio para instantâneo"
         self.tip_stop_button = "Pare de gerar a resposta atual"
-        self.tip_new_button = "Abra uma nova guia. Clique do meio para inserir no início"
+        self.tip_new_button = (
+            "Abra uma nova guia. Clique do meio para inserir no início"
+        )
         self.tip_clear_button = "Limpar a conversa"
         self.tip_close_button = "Fechar guias. Clique do meio para fechar todas. Shift clique para fechar vazias. Ctrl clique para fechar antigas"
         self.tip_top_button = f"Rolar para o topo. {scroll}"
-        self.tip_bottom_button = f"Rolar para baixo. {scroll}. Clique direito para ir ao topo"
+        self.tip_bottom_button = (
+            f"Rolar para baixo. {scroll}. Clique direito para ir ao topo"
+        )
         self.tip_bottom_button_up = "Vá para o próximo prompt ou resposta acima"
         self.tip_bottom_button_down = "Vá para o próximo prompt ou resposta abaixo"
         self.tip_write_button = f"Escreva uma entrada elaborada. {clear}"
@@ -267,7 +273,7 @@ mas nunca produza um dump."""
         self.tip_system_gpu = "Uso atual da GPU"
         self.tip_system_gpu_ram = "Uso atual da RAM da GPU"
         self.tip_system_gpu_temp = "Temperatura atual da GPU"
-        self.tip_model = ("Nome de um modelo remoto"),
+        self.tip_model = (("Nome de um modelo remoto"),)
         self.tip_avatar_user = "O avatar do usuário (Você)"
         self.tip_name_user = "O nome do usuário (Você)"
         self.tip_avatar_ai = "O avatar da IA"
@@ -340,9 +346,13 @@ mas nunca produza um dump."""
 
         self.tip_search_tool = "Ativar a ferramenta de busca, o que significa que a IA pode fazer buscas na web para obter informações"
         self.tip_image_tool = "Ativar a ferramenta de imagem, o que significa que a IA pode produzir imagens quando solicitada de uma certa forma"
-        self.tip_memory_tool = "Ativar ou desativar a ferramenta de memória para permitir persistência"
+        self.tip_memory_tool = (
+            "Ativar ou desativar a ferramenta de memória para permitir persistência"
+        )
         self.tip_document_tool = "Ativar ou desativar a ferramenta de documento para permitir a criação de arquivos de texto locais"
-        self.tip_stream = "Ativar o streaming de resposta em vez de aguardar a resposta completa"
+        self.tip_stream = (
+            "Ativar o streaming de resposta em vez de aguardar a resposta completa"
+        )
         self.tip_batch_size = "Tamanho do lote para o processamento de prompts. Valores mais altos podem acelerar a avaliação inicial mas usar mais memória"
         self.tip_ubatch_size = "Tamanho de lote físico para geração de tokens. Valores mais altos podem melhorar a velocidade de geração mas usar mais memória"
         self.tip_find_next_i = f"Encontrar próxima correspondência (ignorar maiúsculas/minúsculas). {middleprev}"

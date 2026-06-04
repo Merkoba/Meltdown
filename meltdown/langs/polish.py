@@ -201,7 +201,9 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.uselink_2 = "Co robisz?"
         self.uselink_3 = "Wymień 5 interesujących rzeczy"
         self.model_interrupted = "< Przerwano >"
-        self.tab_limit = "Limit: Osiągnięto maksimum. Otwórz nową kartę lub wyczyść rozmowę."
+        self.tab_limit = (
+            "Limit: Osiągnięto maksimum. Otwórz nową kartę lub wyczyść rozmowę."
+        )
         self.file_not_found = "Błąd: Nie znaleziono pliku"
         self.model_auth_error = "Błąd: Nieprawidłowy klucz API lub błąd autoryzacji."
         self.model_overloaded = "Błąd: Model przeciążony. Spróbuj ponownie później."
@@ -234,15 +236,25 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.tip_models_menu = "Otwórz menu modeli"
         self.tip_tab_menu = "Pokaż menu kart\nŚrodkowy przycisk, aby pokazać listę kart"
         self.tip_more_menu = "Pokaż więcej opcji\nŚrodkowy przycisk, aby przesłać"
-        self.tip_scroller_button = "Przewiń ten wiersz. Środkowy przycisk, aby przewinąć natychmiast"
+        self.tip_scroller_button = (
+            "Przewiń ten wiersz. Środkowy przycisk, aby przewinąć natychmiast"
+        )
         self.tip_stop_button = "Zatrzymaj generowanie bieżącej odpowiedzi"
-        self.tip_new_button = "Utwórz nową kartę. Środkowy przycisk, aby wstawić na początku"
+        self.tip_new_button = (
+            "Utwórz nową kartę. Środkowy przycisk, aby wstawić na początku"
+        )
         self.tip_clear_button = "Wyczyść konwersację"
         self.tip_close_button = "Zamknij karty. Środkowy przycisk zamyka wszystkie. Shift + klik zamyka puste. Ctrl + klik zamyka stare"
         self.tip_top_button = f"Przewiń na górę. {scroll}"
-        self.tip_bottom_button = f"Przewiń w dół. {scroll}. Kliknij prawym, aby przejść na górę"
-        self.tip_bottom_button_up = "Przejdź do poprzedniego promptu lub odpowiedzi wyżej"
-        self.tip_bottom_button_down = "Przejdź do następnego promptu lub odpowiedzi niżej"
+        self.tip_bottom_button = (
+            f"Przewiń w dół. {scroll}. Kliknij prawym, aby przejść na górę"
+        )
+        self.tip_bottom_button_up = (
+            "Przejdź do poprzedniego promptu lub odpowiedzi wyżej"
+        )
+        self.tip_bottom_button_down = (
+            "Przejdź do następnego promptu lub odpowiedzi niżej"
+        )
         self.tip_write_button = f"Napisz rozbudowane wejście. {clear}"
         self.tip_submit_button = "Prześlij wejście. Kliknij prawym, aby pokazać menu"
         self.tip_recent_button = "Pokaż ostatnie wpisy"
@@ -267,7 +279,7 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.tip_system_gpu = "Aktualne zużycie karty graficznej"
         self.tip_system_gpu_ram = "Aktualne zużycie pamięci karty graficznej"
         self.tip_system_gpu_temp = "Aktualna temperatura karty graficznej"
-        self.tip_model = ("Nazwa zdalnego modelu"),
+        self.tip_model = (("Nazwa zdalnego modelu"),)
         self.tip_avatar_user = "Awatar użytkownika (Ty)"
         self.tip_name_user = "Nazwa użytkownika (Ty)"
         self.tip_avatar_ai = "Awatar AI"
@@ -341,17 +353,29 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.tip_search_tool = "Włącz narzędzie wyszukiwania. Oznacza to, że AI może przeszukiwać Internet, aby uzyskać informacje"
         self.tip_image_tool = "Włącz narzędzie obrazu. Oznacza to, że AI może tworzyć obrazy po odpowiednim wywołaniu"
         self.tip_memory_tool = "Włącz narzędzie pamięci dla persystencji danych"
-        self.tip_document_tool = "Włącz narzędzie dokumentów, aby pozwolić na tworzenie plików tekstowych"
-        self.tip_stream = "Włącz strumieniowanie odpowiedzi zamiast czekania na całą wiadomość"
+        self.tip_document_tool = (
+            "Włącz narzędzie dokumentów, aby pozwolić na tworzenie plików tekstowych"
+        )
+        self.tip_stream = (
+            "Włącz strumieniowanie odpowiedzi zamiast czekania na całą wiadomość"
+        )
         self.tip_batch_size = "Rozmiar partii (batch) przy przetwarzaniu. Większe wartości mogą przyspieszyć przetwarzanie, ale użyją więcej pamięci"
         self.tip_ubatch_size = "Fizyczny rozmiar partii dla generowania. Większe wartości mogą poprawić szybkość, ale użyją więcej pamięci"
         self.tip_find_next_i = f"Znajdź następne (ignoruj wielkość liter). {middleprev}"
-        self.tip_find_next = f"Znajdź następne (uwzględniaj wielkość liter). {middleprev}"
-        self.tip_find_bound_i = f"Znajdź kolejne słowo (ignoruj wielkość liter). {middleprev}"
-        self.tip_find_bound = f"Znajdź kolejne słowo (uwzględniaj wielkość liter). {middleprev}"
+        self.tip_find_next = (
+            f"Znajdź następne (uwzględniaj wielkość liter). {middleprev}"
+        )
+        self.tip_find_bound_i = (
+            f"Znajdź kolejne słowo (ignoruj wielkość liter). {middleprev}"
+        )
+        self.tip_find_bound = (
+            f"Znajdź kolejne słowo (uwzględniaj wielkość liter). {middleprev}"
+        )
         self.tip_find_hide = "Ukryj pasek wyszukiwania (Esc)"
         self.tip_autoscroll_slower = "Zmniejsz prędkość automatycznego przewijania. Kliknij środkowym dla min prędkości"
         self.tip_autoscroll = "Przełącz automatyczne przewijanie. Kliknij środkowym, aby zresetować. Kliknij prawym, aby przewijać w górę"
-        self.tip_autoscroll_faster = "Zwiększ prędkość przewijania. Kliknij środkowym dla max prędkości"
+        self.tip_autoscroll_faster = (
+            "Zwiększ prędkość przewijania. Kliknij środkowym dla max prędkości"
+        )
         self.tip_tabs_left = f"Przejdź do karty po lewej. Kliknij środkowym, aby przejść do pierwszej. {tab_btns}"
         self.tip_tabs_right = f"Przejdź do karty po prawej. Kliknij środkowym, aby przejść do ostatniej. {tab_btns}"

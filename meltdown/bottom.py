@@ -27,12 +27,18 @@ class Bottom(tk.Frame):
         self.bottom_button.grid(row=0, column=0, sticky="nsew")
         self.bind_wheel(self.bottom_button)
 
-        self.up_button = ButtonBox(self, text=app.lang("bottom_button_up"), command=self.on_up)
+        self.up_button = ButtonBox(
+            self, text=app.lang("bottom_button_up"), command=self.on_up
+        )
+
         self.up_button.grid(row=0, column=1, sticky="nsew")
         self.bind_wheel(self.up_button)
         ToolTip(self.up_button, app.lang("tip_bottom_button_up"))
 
-        self.down_button = ButtonBox(self, text=app.lang("bottom_button_down"), command=self.on_down)
+        self.down_button = ButtonBox(
+            self, text=app.lang("bottom_button_down"), command=self.on_down
+        )
+
         self.down_button.grid(row=0, column=2, sticky="nsew")
         self.bind_wheel(self.down_button)
         ToolTip(self.down_button, app.lang("tip_bottom_button_down"))
@@ -76,10 +82,8 @@ class Bottom(tk.Frame):
         autoscroll_wheel(self.autoscroll_slower_button)
         autoscroll_wheel(self.autoscroll_button)
         autoscroll_wheel(self.autoscroll_faster_button)
-
         self.grid_rowconfigure(0, weight=1)
         self.grid_columnconfigure(0, weight=1)
-
         self.parent = parent
         self.tab_id = tab_id
         self.visible = True

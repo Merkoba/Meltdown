@@ -27,7 +27,7 @@ class Logs:
 
     def menu(self) -> None:
         cmds = Commands()
-        cmds.add(app.lang("cmd_open"    ), lambda a: self.open_directory())
+        cmds.add(app.lang("cmd_open"), lambda a: self.open_directory())
         cmds.add(app.lang("cmd_last"), lambda a: self.open_last_log())
         cmds.add(app.lang("cmd_save"), lambda a: self.save_menu())
 

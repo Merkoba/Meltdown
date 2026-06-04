@@ -57,7 +57,10 @@ class Details:
         ToolTip(combo_wid, app.lang(f"tip_{key}"))
 
     def add_users(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "user", app.lang("detail_user"), padx=(0, app.theme.padx))
+        self.make_label(
+            widgets, data, "user", app.lang("detail_user"), padx=(0, app.theme.padx)
+        )
+
         self.make_entry(widgets, data, "avatar_user", width=4)
         self.make_entry(widgets, data, "name_user", width=self.width_1)
 
@@ -75,7 +78,11 @@ class Details:
 
     def add_search(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "search_tool", app.lang("detail_search"), padx=(0, app.theme.padx)
+            widgets,
+            data,
+            "search_tool",
+            app.lang("detail_search"),
+            padx=(0, app.theme.padx),
         )
 
         self.make_combobox(
@@ -83,7 +90,13 @@ class Details:
         )
 
     def add_image(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "image_tool", app.lang("detail_image"), padx=(0, app.theme.padx))
+        self.make_label(
+            widgets,
+            data,
+            "image_tool",
+            app.lang("detail_image"),
+            padx=(0, app.theme.padx),
+        )
 
         self.make_combobox(
             widgets, data, "image_tool", ["yes", "no"], width=self.width_2
@@ -91,7 +104,11 @@ class Details:
 
     def add_memory(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "memory_tool", app.lang("detail_memory"), padx=(0, app.theme.padx)
+            widgets,
+            data,
+            "memory_tool",
+            app.lang("detail_memory"),
+            padx=(0, app.theme.padx),
         )
 
         self.make_combobox(
@@ -100,7 +117,11 @@ class Details:
 
     def add_document(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "document_tool", app.lang("detail_document"), padx=(0, app.theme.padx)
+            widgets,
+            data,
+            "document_tool",
+            app.lang("detail_document"),
+            padx=(0, app.theme.padx),
         )
 
         self.make_combobox(
@@ -108,7 +129,10 @@ class Details:
         )
 
     def add_stream(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "stream", app.lang("detail_stream"), padx=(0, app.theme.padx))
+        self.make_label(
+            widgets, data, "stream", app.lang("detail_stream"), padx=(0, app.theme.padx)
+        )
+
         self.make_combobox(widgets, data, "stream", ["yes", "no"], width=self.width_2)
 
     def add_temperature(self, widgets: Widgets, data: FrameData) -> None:

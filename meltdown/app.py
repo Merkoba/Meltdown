@@ -128,7 +128,7 @@ class App:
         uselinks = [f"{ul}{prompt}{ul}" for prompt in uselinks]
 
         self.intro = [
-            f"{app.lang("intro_welcome")} {title}.",
+            f"{app.lang('intro_welcome')} {title}.",
             app.lang("intro_write"),
             app.lang("intro_about"),
         ]
@@ -646,7 +646,6 @@ class App:
             value = getattr(self.english, text, "???")
 
         return value
-
 
     def apply_theme(self) -> None:
         from .args import args

@@ -39,7 +39,10 @@ class Find:
         self.snippet_focused = False
         self.snippet_index = "1.0"
         padx_button = 4
-        self.next_i_button = ButtonBox(self.inner, f"{app.lang("find_next")} (i)", lambda: self.find_next())
+
+        self.next_i_button = ButtonBox(
+            self.inner, f"{app.lang('find_next')} (i)", lambda: self.find_next()
+        )
 
         self.next_i_button.set_bind(
             "<Button-2>", lambda _: self.find_next(reverse=True)
@@ -47,7 +50,10 @@ class Find:
 
         ToolTip(self.next_i_button, app.lang("tip_find_next_i"))
         self.next_i_button.grid(row=0, column=1, sticky="ew", padx=padx_button)
-        self.next_button = ButtonBox(self.inner, f"{app.lang("find_next")}", lambda: self.find_next(False))
+
+        self.next_button = ButtonBox(
+            self.inner, f"{app.lang('find_next')}", lambda: self.find_next(False)
+        )
 
         self.next_button.set_bind(
             "<Button-2>", lambda _: self.find_next(False, reverse=True)
@@ -57,7 +63,9 @@ class Find:
         self.next_button.grid(row=0, column=2, sticky="ew", padx=padx_button)
 
         self.bound_i_button = ButtonBox(
-            self.inner, f"{app.lang("find_bound")} (i)", lambda: self.find_next(bound=True)
+            self.inner,
+            f"{app.lang('find_bound')} (i)",
+            lambda: self.find_next(bound=True),
         )
 
         self.bound_i_button.set_bind(
@@ -68,7 +76,9 @@ class Find:
         self.bound_i_button.grid(row=0, column=3, sticky="ew", padx=padx_button)
 
         self.bound_button = ButtonBox(
-            self.inner, f"{app.lang("find_bound")}", lambda: self.find_next(False, bound=True)
+            self.inner,
+            f"{app.lang('find_bound')}",
+            lambda: self.find_next(False, bound=True),
         )
 
         self.bound_button.set_bind(
@@ -77,7 +87,11 @@ class Find:
 
         ToolTip(self.bound_button, app.lang("tip_find_bound"))
         self.bound_button.grid(row=0, column=4, sticky="ew", padx=padx_button)
-        self.hide_button = ButtonBox(self.inner, f"{app.lang("find_hide")}", lambda: self.hide())
+
+        self.hide_button = ButtonBox(
+            self.inner, f"{app.lang('find_hide')}", lambda: self.hide()
+        )
+
         ToolTip(self.hide_button, app.lang("tip_find_hide"))
         self.hide_button.grid(row=0, column=5, sticky="ew", padx=padx_button)
         self.inner.grid(row=0, column=0, sticky="ew", padx=4, pady=4)

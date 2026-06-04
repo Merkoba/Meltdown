@@ -203,7 +203,9 @@ aber produzieren Sie niemals einen Dump."""
         self.model_interrupted = "< Unterbrochen >"
         self.tab_limit = "Limit: Max. Elemente erreicht. Neuen Tab öffnen oder leeren."
         self.file_not_found = "Fehler: Datei nicht gefunden"
-        self.model_auth_error = "Fehler: Ungültiger API-Key oder Authentifizierung fehlgeschlagen."
+        self.model_auth_error = (
+            "Fehler: Ungültiger API-Key oder Authentifizierung fehlgeschlagen."
+        )
         self.model_overloaded = "Fehler: Modell überlastet. Später erneut versuchen."
         self.model_not_found = "Fehler: Modell nicht gefunden. Pfad prüfen."
         self.model_rate_limit = "Fehler: Ratenlimit oder Kontingent überschritten."
@@ -232,19 +234,31 @@ aber produzieren Sie niemals einen Dump."""
 
         self.tip_main_menu = "Das Hauptmenü öffnen"
         self.tip_models_menu = "Das Modellmenü öffnen"
-        self.tip_tab_menu = "Das Tab-Menü anzeigen\nMittelklick, um die Tab-Liste anzuzeigen"
+        self.tip_tab_menu = (
+            "Das Tab-Menü anzeigen\nMittelklick, um die Tab-Liste anzuzeigen"
+        )
         self.tip_more_menu = "Weitere Optionen anzeigen\nMittelklick zum Hochladen"
         self.tip_scroller_button = "Diese Zeile scrollen. Mittelklick für sofortig"
         self.tip_stop_button = "Generierung der aktuellen Antwort stoppen"
-        self.tip_new_button = "Einen neuen Tab öffnen. Mittelklick, um ihn am Anfang einzufügen"
+        self.tip_new_button = (
+            "Einen neuen Tab öffnen. Mittelklick, um ihn am Anfang einzufügen"
+        )
         self.tip_clear_button = "Die Unterhaltung löschen"
         self.tip_close_button = "Tabs schließen. Mittelklick, um alle zu schließen. Umschalttaste + Klick für leere. Strg + Klick für alte"
         self.tip_top_button = f"Nach oben scrollen. {scroll}"
-        self.tip_bottom_button = f"Nach unten scrollen. {scroll}. Rechtsklick, um nach oben zu gehen"
-        self.tip_bottom_button_up = "Zur vorherigen Eingabe oder Antwort nach oben gehen"
-        self.tip_bottom_button_down = "Zur nächsten Eingabe oder Antwort nach unten gehen"
+        self.tip_bottom_button = (
+            f"Nach unten scrollen. {scroll}. Rechtsklick, um nach oben zu gehen"
+        )
+        self.tip_bottom_button_up = (
+            "Zur vorherigen Eingabe oder Antwort nach oben gehen"
+        )
+        self.tip_bottom_button_down = (
+            "Zur nächsten Eingabe oder Antwort nach unten gehen"
+        )
         self.tip_write_button = f"Eine ausführliche Eingabe schreiben. {clear}"
-        self.tip_submit_button = "Die Eingabe senden. Rechtsklick, um ein Menü anzuzeigen"
+        self.tip_submit_button = (
+            "Die Eingabe senden. Rechtsklick, um ein Menü anzuzeigen"
+        )
         self.tip_recent_button = "Aktuelle Eingaben anzeigen"
         self.tip_files_button = f"Den Datei-Editor anzeigen. {clear}"
         self.tip_save_button = "Die Unterhaltung in einer Textdatei speichern"
@@ -267,7 +281,7 @@ aber produzieren Sie niemals einen Dump."""
         self.tip_system_gpu = "Aktuelle GPU-Auslastung"
         self.tip_system_gpu_ram = "Aktuelle GPU-RAM-Auslastung"
         self.tip_system_gpu_temp = "Aktuelle GPU-Temperatur"
-        self.tip_model = ("Name eines Remote-Modells"),
+        self.tip_model = (("Name eines Remote-Modells"),)
         self.tip_avatar_user = "Der Avatar des Benutzers (Du)"
         self.tip_name_user = "Der Name des Benutzers (Du)"
         self.tip_avatar_ai = "Der Avatar der KI"
@@ -340,7 +354,9 @@ aber produzieren Sie niemals einen Dump."""
 
         self.tip_search_tool = "Suchtool aktivieren, was bedeutet, dass die KI Websuchen durchführen könnte, um Informationen zu erhalten"
         self.tip_image_tool = "Bildtool aktivieren, was bedeutet, dass die KI Bilder erzeugen kann, wenn sie auf eine bestimmte Weise dazu aufgefordert wird"
-        self.tip_memory_tool = "Speichertool aktivieren oder deaktivieren, um Persistenz zu ermöglichen"
+        self.tip_memory_tool = (
+            "Speichertool aktivieren oder deaktivieren, um Persistenz zu ermöglichen"
+        )
         self.tip_document_tool = "Dokumententool aktivieren oder deaktivieren, um die Erstellung lokaler Textdateien zu ermöglichen"
         self.tip_stream = "Antwort-Streaming aktivieren, anstatt auf die vollständige Antwort zu warten"
         self.tip_batch_size = "Stapelgröße für die Prompt-Verarbeitung. Höhere Werte können die anfängliche Prompt-Auswertung beschleunigen, verbrauchen aber mehr Speicher"
@@ -352,6 +368,8 @@ aber produzieren Sie niemals einen Dump."""
         self.tip_find_hide = "Suchleiste ausblenden (Esc)"
         self.tip_autoscroll_slower = "Auto-Scroll-Geschwindigkeit verringern. Mittelklick für min Geschwindigkeit"
         self.tip_autoscroll = "Auto-Scroll umschalten. Mittelklick zum Zurücksetzen der Verzögerung. Rechtsklick zum Hochscrollen"
-        self.tip_autoscroll_faster = "Auto-Scroll-Geschwindigkeit erhöhen. Mittelklick für max Geschwindigkeit"
+        self.tip_autoscroll_faster = (
+            "Auto-Scroll-Geschwindigkeit erhöhen. Mittelklick für max Geschwindigkeit"
+        )
         self.tip_tabs_left = f"Gehe zum Tab auf der linken Seite. Mittelklick, um zum ersten Tab zu gehen. {tab_btns}"
         self.tip_tabs_right = f"Gehe zum Tab auf der rechten Seite. Mittelklick, um zum letzten Tab zu gehen. {tab_btns}"

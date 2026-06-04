@@ -1143,7 +1143,6 @@ class Args:
         return items
 
     def meta(self, text: str) -> None:
-        from .config import config
         from .models import models
         from .display import display
 

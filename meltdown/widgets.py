@@ -91,7 +91,9 @@ class Widgets:
         self.model_frame = frame_data_model.frame
 
         self.main_menu_button = widgetutils.make_button(
-            frame_data_model, app.lang("btn_main_menu"), lambda e: self.show_main_menu(e)
+            frame_data_model,
+            app.lang("btn_main_menu"),
+            lambda e: self.show_main_menu(e),
         )
 
         ToolTip(self.main_menu_button, app.lang("tip_main_menu"))
