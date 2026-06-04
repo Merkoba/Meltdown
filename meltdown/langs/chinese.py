@@ -240,6 +240,8 @@ class LanguageChinese(Language):
         self.upload_privacy = "选择隐私"
         self.upload_public = "公开"
         self.upload_private = "私密"
+        self.upload_prompts = "提示词"
+        self.upload_thoughts = "思考过程"
         middleprev = "中键点击查找上一个"
         scroll = "右键点击滚动一步。滚轮滚动。中键点击自动滚动"
         tab_btns = "Shift点击滚动。Ctrl点击移动"

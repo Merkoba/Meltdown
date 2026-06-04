@@ -241,6 +241,8 @@ class LanguageRussian(Language):
         self.upload_privacy = "Выберите приватность"
         self.upload_public = "Публичный"
         self.upload_private = "Приватный"
+        self.upload_prompts = "Промпты"
+        self.upload_thoughts = "Мысли"
         middleprev = "Средний клик для поиска предыдущего"
         scroll = "Правый клик для прокрутки на шаг. Колесико для прокрутки. Средний клик для автопрокрутки"
         tab_btns = "Shift клик для прокрутки. Ctrl клик для перемещения"
