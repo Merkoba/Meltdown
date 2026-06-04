@@ -95,7 +95,6 @@ class Config:
         self.default_theme = "dark"
         self.default_stop = "<|im_start|> ;; <|im_end|>"
         self.default_mode = "text"
-        self.default_theme = "dark"
 
         self.models = self.default_models
         self.name_user = self.default_name_user
@@ -121,7 +120,6 @@ class Config:
         self.avatar_ai = self.default_avatar_ai
         self.stop = self.default_stop
         self.mode = self.default_mode
-        self.theme = self.default_theme
         self.fragments = self.default_fragments
 
         self.locals = [
