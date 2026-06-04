@@ -955,15 +955,14 @@ class App:
         from .display import display
 
         cmds = Commands()
-        cmds.add("Portrait", lambda a: self.show_portrait())
-        cmds.add("Count", lambda a: app.count())
-        cmds.add("Stats", lambda a: app.stats())
-        cmds.add("Size", lambda a: display.show_size())
-        cmds.add("Date", lambda a: self.show_date())
-        cmds.add("Started", lambda a: self.show_started())
-        cmds.add("Memory", lambda a: self.show_memory())
-
-        Dialog.show_dialog("Information", cmds)
+        cmds.add(app.lang("info_portrait"), lambda a: self.show_portrait())
+        cmds.add(app.lang("info_count"), lambda a: app.count())
+        cmds.add(app.lang("info_stats"), lambda a: app.stats())
+        cmds.add(app.lang("info_size"), lambda a: display.show_size())
+        cmds.add(app.lang("info_date"), lambda a: self.show_date())
+        cmds.add(app.lang("info_started"), lambda a: self.show_started())
+        cmds.add(app.lang("info_memory"), lambda a: self.show_memory())
+        Dialog.show_dialog(app.lang("title_information"), cmds)
 
     def get_name(self) -> str:
         from .config import config
@@ -983,8 +982,8 @@ class App:
             return
 
         cmds = Commands()
-        cmds.add("Describe", lambda a: self.describe())
-        cmds.add("Ok", lambda a: None)
+        cmds.add(app.lang("cmd_describe"), lambda a: self.describe())
+        cmds.add(app.lang("cmd_ok"), lambda a: None)
 
         Dialog.show_dialog(
             self.get_name(), image=image_path, image_width=350, commands=cmds

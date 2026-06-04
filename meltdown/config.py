@@ -52,7 +52,6 @@ class Config:
 
         self.default_system = app.lang("config_system")
         self.default_fragments = app.lang("config_fragments")
-
         self.default_avatar_user = "🥶"
         self.default_avatar_ai = "🫠"
         self.default_name_user = "Joe"
@@ -509,11 +508,10 @@ class Config:
         from .dialogs import Dialog, Commands
 
         cmds = Commands()
-        cmds.add("Open", lambda a: self.open_directory())
-        cmds.add("Load", lambda a: self.load_state())
-        cmds.add("Reset", lambda a: self.reset())
-        cmds.add("Save", lambda a: self.save_state())
-
+        cmds.add(app.lang("cmd_open"), lambda a: self.open_directory())
+        cmds.add(app.lang("cmd_load"), lambda a: self.load_state())
+        cmds.add(app.lang("cmd_reset"), lambda a: self.reset())
+        cmds.add(app.lang("cmd_save"), lambda a: self.save_state())
         Dialog.show_dialog("Config Menu", commands=cmds)
 
     def set_command(self, cmd: str) -> None:

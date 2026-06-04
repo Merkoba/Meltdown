@@ -38,7 +38,7 @@ class FragmentsPrompt:
             menu.add(text="Clear", command=lambda e: textbox.clear())
 
         if text != config.get_default("fragments"):
-            menu.add(text="Reset", command=lambda e: self.reset(textbox))
+            menu.add(text=app.lang("cmd_reset"), command=lambda e: self.reset(textbox))
 
         menu.show(event)
 
