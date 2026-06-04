@@ -362,9 +362,9 @@ class Formats:
             use_refs = True
 
         if args.emojis:
-            thinking = f"🧠 {app.lang("msg_thinking")}"
+            thinking = f"🧠 {app.lang('msg_thinking')}"
         else:
-            thinking = f"{app.lang("msg_thinking")}"
+            thinking = f"{app.lang('msg_thinking')}"
 
         for i, item in enumerate(items):
             for key in ["user", "ai"]:

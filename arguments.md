@@ -62,6 +62,22 @@ Type: str
 
 ---
 
+### version
+
+Check the version of the program
+
+Action: version
+
+---
+
+### language
+
+Set the language of the interface: english, spanish, russian, japanese, italian, french, german, chinese, vietnamese, korean, portuguese, turkish, hindi, polish, indonesian
+
+Type: str
+
+---
+
 ### top-button
 
 Add a custom button to the top row. Format: 'Label command'. Can be used multiple times
@@ -69,14 +85,6 @@ Add a custom button to the top row. Format: 'Label command'. Can be used multipl
 Action: append
 
 Type: str
-
----
-
-### version
-
-Check the version of the program
-
-Action: version
 
 ---
 
@@ -2368,7 +2376,7 @@ What color theme to use
 
 Default: [Empty string]
 
-Choices: "dark", "light", "contrast", "green", "grey", "melt", "purple", "red"
+Choices: "blue", "red", "green", "purple", "yellow", "grey", "contrast", "light"
 
 Type: str
 

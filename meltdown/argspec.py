@@ -41,6 +41,25 @@ class ArgSpec:
         self.effects_info = 'bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"'
         self.zero = "0 to disable"
         self.formats = "[text, json, markdown, raw]"
+
+        self.languages = [
+            "english",
+            "spanish",
+            "russian",
+            "japanese",
+            "italian",
+            "french",
+            "german",
+            "chinese",
+            "vietnamese",
+            "korean",
+            "portuguese",
+            "turkish",
+            "hindi",
+            "polish",
+            "indonesian",
+        ]
+
         self.add_arguments()
 
     def add_argument(self, key: str, info: str, **kwargs: Any) -> None:
@@ -81,7 +100,7 @@ class ArgSpec:
         self.add_argument(
             "language",
             type=str,
-            info="Set the language of the interface (English, Spanish, Japanese)",
+            info=f"Set the language of the interface: {', '.join(self.languages)}",
         )
 
         self.add_argument(
