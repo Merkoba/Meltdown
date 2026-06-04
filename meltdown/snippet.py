@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import re
 import tkinter as tk
 from tkinter import ttk
 from typing import Any
@@ -406,20 +407,46 @@ class Snippet(tk.Frame):
     def select_next(self, event: Any = None) -> str:
         try:
             ranges = self.text.tag_ranges("sel")
+
             if not ranges:
                 return ""
 
-            text_to_search = self.text.get(ranges[0], ranges[1])
-            start_idx = ranges[-1]
-            pos = self.text.search(text_to_search, start_idx, stopindex=tk.END, nocase=False)
+            if len(ranges) == 2:
+                self.initial_sel = (ranges[0], ranges[1])
+                self.last_search_pos = ranges[1]
+
+            if getattr(self, "initial_sel", None) is None:
+                self.initial_sel = (ranges[0], ranges[1])
+
+            if getattr(self, "last_search_pos", None) is None:
+                self.last_search_pos = ranges[-1]
+
+            text_to_search = self.text.get(self.initial_sel[0], self.initial_sel[1])
+
+            def find_next_unselected(start_pos: str, stop_pos: str) -> str | None:
+                curr = start_pos
+
+                while True:
+                    match_pos = self.text.search(text_to_search, curr, stopindex=stop_pos, nocase=False)
+
+                    if not match_pos:
+                        return None
+
+                    if "sel" not in self.text.tag_names(match_pos):
+                        return match_pos
+
+                    curr = f"{match_pos}+{len(text_to_search)}c"
+
+            pos = find_next_unselected(self.last_search_pos, tk.END)
 
             if not pos:
-                pos = self.text.search(text_to_search, "1.0", stopindex=ranges[0], nocase=False)
+                pos = find_next_unselected("1.0", self.initial_sel[0])
 
             if pos:
                 end_pos = f"{pos}+{len(text_to_search)}c"
                 self.text.tag_add("sel", pos, end_pos)
                 self.text.see(pos)
+                self.last_search_pos = end_pos
 
             return "break"
         except tk.TclError:
@@ -460,8 +487,6 @@ class Snippet(tk.Frame):
         self.parent.display.unpick()
 
     def on_double_click(self, event: Any) -> str:
-        import re
-
         index = self.text.index(f"@{event.x},{event.y}")
         line_num = index.split(".")[0]
         tk_col = int(index.split(".")[1])
@@ -473,11 +498,14 @@ class Snippet(tk.Frame):
         def from_tk_col(tk_c: int) -> int:
             py_col = 0
             curr_tk = 0
+
             for c in line_text:
                 if curr_tk >= tk_c:
                     break
+
                 curr_tk += 2 if ord(c) > 0xFFFF else 1
                 py_col += 1
+
             return py_col
 
         py_col = from_tk_col(tk_col)

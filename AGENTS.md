@@ -1,8 +1,8 @@
 To run this project and scripts you will need to run "nix develop" first.
 
-Try to follow the formatting and spacing conventions I force on the code.
+FOLLOW the formatting and spacing conventions I force on the code:
 
-I lump together all lines, and separate chunks. For instance:
+I lump together all LINES, and separate CHUNKS. For instance:
 
 some_action()
 a = 5

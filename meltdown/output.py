@@ -1059,17 +1059,42 @@ class Output(tk.Text):
             if not ranges:
                 return ""
 
-            text_to_search = self.get(ranges[0], ranges[1])
-            start_idx = ranges[-1]
-            pos = self.search(text_to_search, start_idx, stopindex=tk.END, nocase=False)
+            if len(ranges) == 2:
+                self.initial_sel = (ranges[0], ranges[1])
+                self.last_search_pos = ranges[1]
+
+            if getattr(self, "initial_sel", None) is None:
+                self.initial_sel = (ranges[0], ranges[1])
+
+            if getattr(self, "last_search_pos", None) is None:
+                self.last_search_pos = ranges[-1]
+
+            text_to_search = self.get(self.initial_sel[0], self.initial_sel[1])
+
+            def find_next_unselected(start_pos: str, stop_pos: str) -> str | None:
+                curr = start_pos
+
+                while True:
+                    match_pos = self.search(text_to_search, curr, stopindex=stop_pos, nocase=False)
+
+                    if not match_pos:
+                        return None
+
+                    if "sel" not in self.tag_names(match_pos):
+                        return match_pos
+
+                    curr = f"{match_pos}+{len(text_to_search)}c"
+
+            pos = find_next_unselected(self.last_search_pos, tk.END)
 
             if not pos:
-                pos = self.search(text_to_search, "1.0", stopindex=ranges[0], nocase=False)
+                pos = find_next_unselected("1.0", self.initial_sel[0])
 
             if pos:
                 end_pos = f"{pos}+{len(text_to_search)}c"
                 self.tag_add("sel", pos, end_pos)
                 self.see(pos)
+                self.last_search_pos = end_pos
 
             return "break"
         except tk.TclError:
