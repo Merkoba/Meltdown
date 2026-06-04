@@ -1189,24 +1189,18 @@ class Output(tk.Text):
         if tags:
             if all(tag in exclude for tag in tags):
                 self.configure(cursor="xterm")
-            elif any(tag in self.word_tags for tag in tags):
-                if args.word_menu:
-                    self.configure(cursor="hand2")
-            elif any(tag in ["url"] for tag in tags):
-                if args.url_menu:
-                    self.configure(cursor="hand2")
-            elif any(tag in ["link"] for tag in tags):
-                if args.link_menu:
-                    self.configure(cursor="hand2")
-            elif any(tag in ["path"] for tag in tags):
-                if args.path_menu:
-                    self.configure(cursor="hand2")
-            elif any(tag in ["name_user", "name_ai"] for tag in tags):
-                if args.name_menu:
-                    self.configure(cursor="hand2")
-            elif any(tag in ["list"] for tag in tags):
-                if args.list_menu:
-                    self.configure(cursor="hand2")
+            elif args.word_menu and any(tag in self.word_tags for tag in tags):
+                self.configure(cursor="hand2")
+            elif args.url_menu and any(tag in ["url"] for tag in tags):
+                self.configure(cursor="hand2")
+            elif args.link_menu and any(tag in ["link"] for tag in tags):
+                self.configure(cursor="hand2")
+            elif args.path_menu and any(tag in ["path"] for tag in tags):
+                self.configure(cursor="hand2")
+            elif args.name_menu and any(tag in ["name_user", "name_ai"] for tag in tags):
+                self.configure(cursor="hand2")
+            elif args.list_menu and any(tag in ["list"] for tag in tags):
+                self.configure(cursor="hand2")
             elif any(
                 tag
                 in ["uselink", "tablink", "response_delimiter", "thinking_delimeter"]
