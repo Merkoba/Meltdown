@@ -92,21 +92,21 @@ class Widgets:
         self.model_frame = frame_data_model.frame
 
         self.main_menu_button = widgetutils.make_button(
-            frame_data_model, "Menu", lambda e: self.show_main_menu(e)
+            frame_data_model, app.language.btn_main_menu, lambda e: self.show_main_menu(e)
         )
 
         ToolTip(self.main_menu_button, tips["main_menu"])
 
-        self.model_menu_button = widgetutils.make_button(
+        self.models_menu_button = widgetutils.make_button(
             frame_data_model,
-            "Models",
+            app.language.btn_models_menu,
             lambda e: modelcontrol.edit_models(),
         )
 
-        ToolTip(self.model_menu_button, tips["model_menu"])
+        ToolTip(self.models_menu_button, tips["models_menu"])
 
         self.new_button = widgetutils.make_button(
-            frame_data_model, "New", lambda: display.new_tab()
+            frame_data_model, app.language.btn_new_tab, lambda: display.new_tab()
         )
 
         ToolTip(self.new_button, tips["new_button"])
@@ -215,7 +215,7 @@ class Widgets:
         self.frame_data_file.frame.configure(background=app.theme.background_color)
         self.input_frame.configure(background=app.theme.background_color)
         self.main_menu_button.update_theme()
-        self.model_menu_button.update_theme()
+        self.models_menu_button.update_theme()
         self.new_button.update_theme()
         self.stop_button.update_theme()
         self.clear_button.update_theme()
@@ -747,10 +747,10 @@ class Widgets:
 
         menumanager.main_menu.show(event)
 
-    def show_model_menu(self, event: Any = None) -> None:
+    def show_models_menu(self, event: Any = None) -> None:
         from .menumanager import menumanager
 
-        menumanager.model_menu.show(event)
+        menumanager.models_menu.show(event)
 
     def show_tab_menu(self, event: Any = None) -> None:
         from .menumanager import menumanager

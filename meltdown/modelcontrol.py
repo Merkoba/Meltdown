@@ -220,7 +220,7 @@ class ModelControl:
     def show_providers(self, event: Any = None) -> None:
         from .widgets import widgets
 
-        widgets.show_model_menu(event)
+        widgets.show_models_menu(event)
 
     def last_model(self) -> None:
         model = display.last_model()

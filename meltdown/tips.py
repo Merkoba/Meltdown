@@ -5,7 +5,7 @@ clear = "Middle click to clear"
 
 tips = {
     "main_menu": "Open the main menu",
-    "model_menu": "Open the model menu",
+    "models_menu": "Open the model menu",
     "tab_menu": "Show the tabs menu\nMiddle click to show the tab list",
     "more_menu": "Show more options\nMiddle click to upload",
     "scroller_button": "Scroll this row. Middle click for instant",

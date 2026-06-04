@@ -14,7 +14,7 @@ from .filecontrol import filecontrol
 class MenuManager:
     def __init__(self) -> None:
         self.main_menu: Any = None
-        self.model_menu: Any = None
+        self.models_menu: Any = None
         self.openai_menu: Any = None
         self.google_menu: Any = None
         self.anthropic_menu: Any = None
@@ -41,7 +41,7 @@ class MenuManager:
     def get_model_button() -> tk.Widget:
         from .widgets import widgets
 
-        return widgets.model_menu_button
+        return widgets.models_menu_button
 
     @staticmethod
     def get_more_button() -> tk.Widget:
@@ -620,7 +620,7 @@ class CopyMenu:
 
 menumanager = MenuManager()
 menumanager.main_menu = MainMenu(menumanager)
-menumanager.model_menu = ModelMenu(menumanager)
+menumanager.models_menu = ModelMenu(menumanager)
 menumanager.openai_menu = OpenAIMenu(menumanager)
 menumanager.google_menu = GoogleMenu(menumanager)
 menumanager.anthropic_menu = AnthropicMenu(menumanager)
