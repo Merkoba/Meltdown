@@ -42,6 +42,7 @@ class App:
 
         self.argspec = ArgSpec(self.manifest)
         self.arguments = ArgParser(self.manifest, self.argspec.arguments)
+        self.english: Language
         self.language: Language
         self.set_language()
         self.root: tk.Tk
@@ -620,6 +621,7 @@ class App:
 
     def set_language(self) -> None:
         import importlib
+        from .language_english import LanguageEnglish
 
         language = self.arguments.args.language
 
@@ -628,17 +630,23 @@ class App:
 
         module_name = f".language_{language}"
         class_name = f"Language{language.capitalize()}"
+        self.english = LanguageEnglish()
 
         try:
             module = importlib.import_module(module_name, package=__package__)
             language_class = getattr(module, class_name)
             self.language = language_class()
         except (ImportError, AttributeError):
-            from .language_english import LanguageEnglish
             self.language = LanguageEnglish()
 
     def lang(self, text: str) -> str:
-        return self.langu
+        value = getattr(self.language, text)
+
+        if not value:
+            value = getattr(self.english, text, "???")
+
+        return value
+
 
     def apply_theme(self) -> None:
         from .args import args

@@ -29,7 +29,7 @@ class Details:
     ) -> None:
         label_wid = widgetutils.make_label(data, label, padx=padx)
         setattr(widgets, f"{key}_label", label_wid)
-        ToolTip(label_wid, getattr(app.language, f"tip_{key}"))
+        ToolTip(label_wid, app.lang(f"tip_{key}"))
 
     def make_entry(
         self,
@@ -41,7 +41,7 @@ class Details:
         width = width or app.theme.entry_width_small
         entry_wid = widgetutils.make_entry(data, width=width)
         setattr(widgets, key, entry_wid)
-        ToolTip(entry_wid, getattr(app.language, f"tip_{key}"))
+        ToolTip(entry_wid, app.lang(f"tip_{key}"))
 
     def make_combobox(
         self,
@@ -54,28 +54,28 @@ class Details:
         width = width or 15
         combo_wid = widgetutils.make_combobox(data, values=values, width=width)
         setattr(widgets, key, combo_wid)
-        ToolTip(combo_wid, getattr(app.language, f"tip_{key}"))
+        ToolTip(combo_wid, app.lang(f"tip_{key}"))
 
     def add_users(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "user", app.language.detail_user, padx=(0, app.theme.padx))
+        self.make_label(widgets, data, "user", app.lang("detail_user"), padx=(0, app.theme.padx))
         self.make_entry(widgets, data, "avatar_user", width=4)
         self.make_entry(widgets, data, "name_user", width=self.width_1)
 
-        self.make_label(widgets, data, "ai", app.language.detail_ai)
+        self.make_label(widgets, data, "ai", app.lang("detail_ai"))
         self.make_entry(widgets, data, "avatar_ai", width=4)
         self.make_entry(widgets, data, "name_ai", width=self.width_1)
 
     def add_history(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "history", app.language.detail_history)
+        self.make_label(widgets, data, "history", app.lang("detail_history"))
         self.make_entry(widgets, data, "history")
 
     def add_max_tokens(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "max_tokens", app.language.detail_tokens)
+        self.make_label(widgets, data, "max_tokens", app.lang("detail_tokens"))
         self.make_entry(widgets, data, "max_tokens")
 
     def add_search(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "search_tool", app.language.detail_search, padx=(0, app.theme.padx)
+            widgets, data, "search_tool", app.lang("detail_search"), padx=(0, app.theme.padx)
         )
 
         self.make_combobox(
@@ -83,7 +83,7 @@ class Details:
         )
 
     def add_image(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "image_tool", app.language.detail_image, padx=(0, app.theme.padx))
+        self.make_label(widgets, data, "image_tool", app.lang("detail_image"), padx=(0, app.theme.padx))
 
         self.make_combobox(
             widgets, data, "image_tool", ["yes", "no"], width=self.width_2
@@ -91,7 +91,7 @@ class Details:
 
     def add_memory(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "memory_tool", app.language.detail_memory, padx=(0, app.theme.padx)
+            widgets, data, "memory_tool", app.lang("detail_memory"), padx=(0, app.theme.padx)
         )
 
         self.make_combobox(
@@ -100,7 +100,7 @@ class Details:
 
     def add_document(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "document_tool", app.language.detail_document, padx=(0, app.theme.padx)
+            widgets, data, "document_tool", app.lang("detail_document"), padx=(0, app.theme.padx)
         )
 
         self.make_combobox(
@@ -108,15 +108,15 @@ class Details:
         )
 
     def add_stream(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "stream", app.language.detail_stream, padx=(0, app.theme.padx))
+        self.make_label(widgets, data, "stream", app.lang("detail_stream"), padx=(0, app.theme.padx))
         self.make_combobox(widgets, data, "stream", ["yes", "no"], width=self.width_2)
 
     def add_temperature(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "temperature", app.language.detail_temperature)
+        self.make_label(widgets, data, "temperature", app.lang("detail_temperature"))
         self.make_entry(widgets, data, "temperature")
 
     def add_seed(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "seed", app.language.detail_seed)
+        self.make_label(widgets, data, "seed", app.lang("detail_seed"))
         self.make_entry(widgets, data, "seed")
 
     def add_items(self) -> None:

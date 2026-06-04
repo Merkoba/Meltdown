@@ -468,7 +468,7 @@ class InputControl:
         frame_data.do_expand(0)
         widgets.input = self.input
         widgets.input_frame = frame_data.frame
-        ToolTip(self.input, app.language.tip_input)
+        ToolTip(self.input, app.lang("tip_input"))
 
         btn_box = tk.Frame(frame_data.frame, bg=app.theme.entry_background)
         btn_box.grid(row=0, column=1, sticky="ns", padx=(0, 3), pady=0)
@@ -482,20 +482,20 @@ class InputControl:
         top_fd = FrameData(top_frm)
 
         self.write_button = widgetutils.make_button(
-            top_fd, app.language.btn_write, lambda e: self.write()
+            top_fd, app.lang("btn_write"), lambda e: self.write()
         )
 
         self.write_button.grid(sticky="ew")
 
-        ToolTip(self.write_button, app.language.tip_write_button)
+        ToolTip(self.write_button, app.lang("tip_write_button"))
 
         self.files_button = widgetutils.make_button(
-            top_fd, app.language.btn_files, lambda: filecontrol.edit_files()
+            top_fd, app.lang("btn_files"), lambda: filecontrol.edit_files()
         )
 
         self.files_button.grid(sticky="ew")
 
-        ToolTip(self.files_button, app.language.tip_files_button)
+        ToolTip(self.files_button, app.lang("tip_files_button"))
 
         # Bottom row
 
@@ -506,22 +506,22 @@ class InputControl:
         bot_fd = FrameData(bot_frm)
 
         recent_button = widgetutils.make_button(
-            bot_fd, app.language.btn_recent, lambda e: self.show_context(e, "items")
+            bot_fd, app.lang("btn_recent"), lambda e: self.show_context(e, "items")
         )
 
         recent_button.grid(sticky="ew")
-        ToolTip(recent_button, app.language.tip_recent_button)
+        ToolTip(recent_button, app.lang("tip_recent_button"))
 
         submit_button = widgetutils.make_button(
             bot_fd,
-            app.language.btn_send,
+            app.lang("btn_send"),
             lambda: self.submit(),
         )
 
         submit_button.grid(sticky="ew")
         submit_button.set_bind("<Button-2>", lambda e: self.show_send_menu(e))
         submit_button.set_bind("<Button-3>", lambda e: self.show_send_menu(e))
-        ToolTip(submit_button, app.language.tip_submit_button)
+        ToolTip(submit_button, app.lang("tip_submit_button"))
         self.input.bind_mousewheel()
 
         for trigger in args.triggers:
@@ -892,7 +892,7 @@ class InputControl:
 
         Dialog.show_textbox(
             "write",
-            app.language.title_write,
+            app.lang("title_write"),
             action,
             on_right_click=on_right_click,
             value=text,

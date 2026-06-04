@@ -246,8 +246,8 @@ class Upload:
         text = "Whole conversation ?"
 
         toggles: dict[str, Any] = {
-            "Prompts": (args.upload_prompts, app.language.tip_upload_prompts),
-            "Thoughts": (args.upload_thoughts, app.language.tip_upload_thoughts),
+            "Prompts": (args.upload_prompts, app.lang("tip_upload_prompts")),
+            "Thoughts": (args.upload_thoughts, app.lang("tip_upload_thoughts")),
         }
 
         Dialog.show_dialog(

@@ -124,7 +124,7 @@ class Scrollers:
         )
 
         setattr(widgets, f"scroller_button_left_{name}", left_button)
-        ToolTip(left_button, app.language.tip_scroller_button)
+        ToolTip(left_button, app.lang("tip_scroller_button"))
         scroller_frame, canvas = widgetutils.make_scrollable_frame(frame_data.frame, 1)
 
         setattr(widgets, f"scroller_{name}", scroller_frame)
@@ -140,7 +140,7 @@ class Scrollers:
         )
 
         setattr(widgets, f"scroller_button_right_{name}", right_button)
-        ToolTip(right_button, app.language.tip_scroller_button)
+        ToolTip(right_button, app.lang("tip_scroller_button"))
 
         if not args.scroller_buttons:
             left_button.grid_remove()

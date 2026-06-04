@@ -58,25 +58,25 @@ class MainMenu:
 
         self.parent = parent
         self.menu = Menu()
-        self.menu.add(app.language.menu_system, lambda e: system_prompt.write())
-        self.menu.add(app.language.menu_fragments, lambda e: fragments_prompt.write())
+        self.menu.add(app.lang("menu_system"), lambda e: system_prompt.write())
+        self.menu.add(app.lang("menu_fragments"), lambda e: fragments_prompt.write())
         self.menu.separator()
-        self.menu.add(app.language.menu_configs, lambda e: config.menu())
-        self.menu.add(app.language.menu_sessions, lambda e: session.menu())
-        self.menu.add(app.language.menu_logs, lambda e: logs.menu())
+        self.menu.add(app.lang("menu_configs"), lambda e: config.menu())
+        self.menu.add(app.lang("menu_sessions"), lambda e: session.menu())
+        self.menu.add(app.lang("menu_logs"), lambda e: logs.menu())
         self.menu.separator()
-        self.menu.add(app.language.menu_commands, lambda e: commands.show_palette())
-        self.menu.add(app.language.menu_profile, lambda e: app.open_profile())
-        self.menu.add(app.language.menu_information, lambda e: app.show_info())
+        self.menu.add(app.lang("menu_commands"), lambda e: commands.show_palette())
+        self.menu.add(app.lang("menu_profile"), lambda e: app.open_profile())
+        self.menu.add(app.lang("menu_information"), lambda e: app.show_info())
         self.menu.separator()
-        self.menu.add(app.language.menu_theme, lambda e: app.pick_theme())
-        self.menu.add(app.language.menu_font, lambda e: self.parent.font_menu.show(e))
+        self.menu.add(app.lang("menu_theme"), lambda e: app.pick_theme())
+        self.menu.add(app.lang("menu_font"), lambda e: self.parent.font_menu.show(e))
         self.menu.separator()
-        self.menu.add(app.language.menu_compact, lambda e: app.toggle_compact())
-        self.menu.add(app.language.menu_resize, lambda e: app.resize())
-        self.menu.add(app.language.menu_about, lambda e: app.show_about())
+        self.menu.add(app.lang("menu_compact"), lambda e: app.toggle_compact())
+        self.menu.add(app.lang("menu_resize"), lambda e: app.resize())
+        self.menu.add(app.lang("menu_about"), lambda e: app.show_about())
         self.menu.separator()
-        self.menu.add(app.language.menu_exit, lambda e: app.exit())
+        self.menu.add(app.lang("menu_exit"), lambda e: app.exit())
 
     def show(self, event: Any = None) -> None:
         if event:
@@ -230,12 +230,12 @@ class MoreMenu:
         nomsg = not messages
         single = num_tabs == 1
 
-        self.menu.add(app.language.menu_find, lambda e: findmanager.toggle())
-        self.menu.add(app.language.menu_find_all, lambda e: findmanager.find_all(), disabled=single)
+        self.menu.add(app.lang("menu_find"), lambda e: findmanager.toggle())
+        self.menu.add(app.lang("menu_find_all"), lambda e: findmanager.find_all(), disabled=single)
         self.menu.separator()
-        self.menu.add(app.language.menu_use_text, lambda e: formats.do_use("text"), disabled=nomsg)
-        self.menu.add(app.language.menu_use_json, lambda e: formats.do_use("json"), disabled=nomsg)
-        self.menu.add(app.language.menu_use_markdown, lambda e: formats.do_use("markdown"), disabled=nomsg)
+        self.menu.add(app.lang("menu_use_text"), lambda e: formats.do_use("text"), disabled=nomsg)
+        self.menu.add(app.lang("menu_use_json"), lambda e: formats.do_use("json"), disabled=nomsg)
+        self.menu.add(app.lang("menu_use_markdown"), lambda e: formats.do_use("markdown"), disabled=nomsg)
 
     def show(self, event: Any = None) -> None:
         self.make()

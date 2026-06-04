@@ -188,34 +188,34 @@ class Close:
         cmds = Commands()
 
         if full and empty_tabs:
-            cmds.add(app.language.close_empty, lambda a: self.close_empty())
+            cmds.add(app.lang("close_empty"), lambda a: self.close_empty())
 
         if full and old_tabs:
-            cmds.add(app.language.close_old, lambda a: self.close_old())
+            cmds.add(app.lang("close_old"), lambda a: self.close_old())
 
         if full and (num_tabs > 1):
-            cmds.add(app.language.close_half, lambda a: self.close_half())
+            cmds.add(app.lang("close_half"), lambda a: self.close_half())
 
         if full and self.get_pin_tabs():
-            cmds.add(app.language.close_normal, lambda a: self.close_normal())
+            cmds.add(app.lang("close_normal"), lambda a: self.close_normal())
 
         if self.get_other_tabs(tab_id):
-            cmds.add(app.language.close_others, lambda a: self.close_others(tab_id=tab_id))
+            cmds.add(app.lang("close_others"), lambda a: self.close_others(tab_id=tab_id))
 
         if self.get_left_tabs(tab_id):
-            cmds.add(app.language.close_left, lambda a: self.close_left(tab_id=tab_id))
+            cmds.add(app.lang("close_left"), lambda a: self.close_left(tab_id=tab_id))
 
         if self.get_right_tabs(tab_id):
-            cmds.add(app.language.close_right, lambda a: self.close_right(tab_id=tab_id))
+            cmds.add(app.lang("close_right"), lambda a: self.close_right(tab_id=tab_id))
 
         if full:
-            cmds.add(app.language.close_all, lambda a: self.close_all())
+            cmds.add(app.lang("close_all"), lambda a: self.close_all())
 
         if not cmds:
             return
 
-        cmds.add(app.language.cmd_ok if single else app.language.close_one, lambda a: action())
-        msg = app.language.title_close_single if single else app.language.title_close_multi
+        cmds.add(app.lang("cmd_ok") if single else app.lang("close_one"), lambda a: action())
+        msg = app.lang("title_close_single") if single else app.lang("title_close_multi")
         Dialog.show_dialog(msg, cmds)
 
     def close_all(self, force: bool = False, make_empty: bool = True) -> None:
@@ -228,7 +228,7 @@ class Close:
             return
 
         n = display.num_tabs()
-        Dialog.show_confirm(f"{app.language.close_msg_all} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_all")} ({n}) ?", lambda: action())
 
     def close_old(self, force: bool = False) -> None:
         ids = display.tab_ids()
@@ -250,7 +250,7 @@ class Close:
             return
 
         n = len(tabs)
-        Dialog.show_confirm(f"{app.language.close_msg_old} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_old")} ({n}) ?", lambda: action())
 
     def close_others(self, force: bool = False, tab_id: str | None = None) -> None:
         if not tab_id:
@@ -267,7 +267,7 @@ class Close:
             return
 
         n = len(tab_ids)
-        Dialog.show_confirm(f"{app.language.close_msg_others} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_others")} ({n}) ?", lambda: action())
 
     def close_pins(self, force: bool = False, tab_id: str | None = None) -> None:
         if not tab_id:
@@ -287,7 +287,7 @@ class Close:
             return
 
         n = len(tab_ids)
-        Dialog.show_confirm(f"{app.language.close_msg_pins} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_pins")} ({n}) ?", lambda: action())
 
     def close_normal(self, force: bool = False, tab_id: str | None = None) -> None:
         if not tab_id:
@@ -307,7 +307,7 @@ class Close:
             return
 
         n = len(tab_ids)
-        Dialog.show_confirm(f"{app.language.close_msg_normal} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_normal")} ({n}) ?", lambda: action())
 
     def close_left(self, force: bool = False, tab_id: str | None = None) -> None:
         if not tab_id:
@@ -327,7 +327,7 @@ class Close:
             return
 
         n = len(tab_ids)
-        Dialog.show_confirm(f"{app.language.close_msg_left} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_left")} ({n}) ?", lambda: action())
 
     def close_right(self, force: bool = False, tab_id: str | None = None) -> None:
         if not tab_id:
@@ -347,7 +347,7 @@ class Close:
             return
 
         n = len(tab_ids)
-        Dialog.show_confirm(f"{app.language.close_msg_right} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_right")} ({n}) ?", lambda: action())
 
     def close_empty(self, force: bool = False) -> None:
         ids = display.tab_ids()
@@ -369,7 +369,7 @@ class Close:
             return
 
         n = len(tabs)
-        Dialog.show_confirm(f"{app.language.close_msg_empty} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_empty")} ({n}) ?", lambda: action())
 
     def close_picked(self, force: bool = False) -> None:
         tabs = display.get_picked()
@@ -388,7 +388,7 @@ class Close:
             return
 
         n = len(tabs)
-        Dialog.show_confirm(f"{app.language.close_msg_picked} ({n}) ?", lambda: action())
+        Dialog.show_confirm(f"{app.lang("close_msg_picked")} ({n}) ?", lambda: action())
 
     def close_oldest(self, force: bool = False) -> None:
         tab = self.get_oldest_tab()
@@ -402,7 +402,7 @@ class Close:
         if force:
             action()
         else:
-            Dialog.show_confirm(f"{app.language.close_msg_oldest} ?", lambda: action())
+            Dialog.show_confirm(f"{app.lang("close_msg_oldest")} ?", lambda: action())
 
     def smart_close(self) -> None:
         ids = display.tab_ids()
@@ -438,7 +438,7 @@ class Close:
             action()
         else:
             n = len(tabs)
-            Dialog.show_confirm(f"{app.language.close_msg_half} ({n}) ?", lambda: action())
+            Dialog.show_confirm(f"{app.lang("close_msg_half")} ({n}) ?", lambda: action())
 
 
 close = Close()

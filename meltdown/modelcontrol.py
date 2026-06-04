@@ -129,7 +129,7 @@ class ModelControl:
 
         d = Dialog.show_modelbox(
             "models",
-            app.language.title_models,
+            app.lang("title_models"),
             models=model_list,
             commands=cmds,
             start_maximized=maxed,
