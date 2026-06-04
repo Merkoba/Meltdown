@@ -148,7 +148,7 @@ class LanguageChinese(Language):
         self.color_red = "红色"
         self.color_green = "绿色"
         self.color_yellow = "黄色"
-        self.color_light = "白色"
+        self.color_light = "浅色"
         self.color_blue = "蓝色"
         self.color_purple = "紫色"
         self.color_contrast = "对比度"

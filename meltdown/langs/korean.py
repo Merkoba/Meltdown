@@ -148,7 +148,7 @@ class LanguageKorean(Language):
         self.color_red = "빨간색"
         self.color_green = "초록색"
         self.color_yellow = "노란색"
-        self.color_light = "흰색"
+        self.color_light = "라이트"
         self.color_blue = "파란색"
         self.color_purple = "보라색"
         self.color_contrast = "대비"

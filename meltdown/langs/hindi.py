@@ -149,7 +149,7 @@ class LanguageHindi(Language):
         self.color_red = "लाल"
         self.color_green = "हरा"
         self.color_yellow = "पीला"
-        self.color_light = "सफेद"
+        self.color_light = "लाइट"
         self.color_blue = "नीला"
         self.color_purple = "बैंगनी"
         self.color_contrast = "कंट्रास्ट"

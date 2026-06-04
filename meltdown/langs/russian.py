@@ -149,7 +149,7 @@ class LanguageRussian(Language):
         self.color_red = "Красный"
         self.color_green = "Зеленый"
         self.color_yellow = "Желтый"
-        self.color_light = "Белый"
+        self.color_light = "Светлый"
         self.color_blue = "Синий"
         self.color_purple = "Фиолетовый"
         self.color_contrast = "Контраст"

@@ -148,7 +148,7 @@ class LanguageJapanese(Language):
         self.color_red = "レッド"
         self.color_green = "グリーン"
         self.color_yellow = "イエロー"
-        self.color_light = "ホワイト"
+        self.color_light = "ライト"
         self.color_blue = "ブルー"
         self.color_purple = "パープル"
         self.color_contrast = "コントラスト"
