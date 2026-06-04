@@ -77,6 +77,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Top Buttons](#topbuttons)
 1. [Tables](#tables)
 1. [Languages](#languages)
+1. [Select Next](#selectnext)
 
 ### Docs
 
@@ -960,6 +961,8 @@ ASCII tables get formatted to show content correctly.
 
 And they're also dynamic, they resize when the window resizes.
 
+---
+
 ## Language <a name="languages"></a>
 
 There are 15 languages supported:
@@ -973,3 +976,9 @@ To switch to one you must do it at startup:
 This changes the text of the interface as the messages as much as possible.
 
 The translations might not be perfect, but they can help, and be perfected over time.
+
+---
+
+## Select Next <a name="selectnext"></a>
+
+When a word is highlighted, doing `ctrl+d` highlights the next occurences.

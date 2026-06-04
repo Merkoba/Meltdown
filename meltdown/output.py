@@ -1059,14 +1059,14 @@ class Output(tk.Text):
                 return ""
 
             if len(ranges) == 2:
-                self.initial_sel = (ranges[0], ranges[1])
-                self.last_search_pos = ranges[1]
+                self.initial_sel = (str(ranges[0]), str(ranges[1]))
+                self.last_search_pos = str(ranges[1])
 
             if getattr(self, "initial_sel", None) is None:
-                self.initial_sel = (ranges[0], ranges[1])
+                self.initial_sel = (str(ranges[0]), str(ranges[1]))
 
             if getattr(self, "last_search_pos", None) is None:
-                self.last_search_pos = ranges[-1]
+                self.last_search_pos = str(ranges[-1])
 
             text_to_search = self.get(self.initial_sel[0], self.initial_sel[1])
 
