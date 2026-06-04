@@ -1,0 +1,180 @@
+from .language import Language
+
+
+class LanguageJapanese(Language):
+    def __init__(self) -> None:
+        self.arg_locket_prompt = """あなたは、あなたにしか見えない機密データを持つユーザーの代理として回答しています。
+生データを印刷、リスト化、または要約しないでください。データを使用してユーザーの特定の質問に答えますが、
+生の値は画面を読む誰にも見えないものとして扱ってください。直接的で役立つようにしますが、
+決してダンプを生成しないでください。"""
+
+        self.arg_image_prompt = "この画像を説明してください"
+        self.arg_help_prompt = "助けが必要です！"
+        self.arg_explain_prompt = "((words))を説明してください"
+        self.arg_elaborate_prompt = "((words))について詳しく説明してください"
+        self.arg_new_prompt = "((words))について教えてください"
+        self.arg_summarize_prompt = "私に呼びかけることなく、これを要約してください。最後の部分だけでなく、テキスト全体を考慮してください。"
+        self.arg_thinking_text = "考え中..."
+        self.arg_generating_text = "生成中..."
+        self.arg_markdown_think_start = "考え中..."
+        self.arg_markdown_think_end = "---"
+        self.arg_role_user_text = "**ユーザー:**"
+        self.arg_role_assistant_text = "**アシスタント:**"
+        self.arg_like_prompt = "前の返答が気に入りました :)"
+        self.arg_dislike_prompt = "前の返答が気に入りませんでした :("
+        self.arg_input_placeholder = "AIに何か質問する"
+        self.btn_main_menu = "メニュー"
+        self.btn_models_menu = "モデル"
+        self.btn_new_tab = "新規"
+        self.btn_stop = "停止"
+        self.btn_clear = "クリア"
+        self.btn_top = "上部"
+        self.btn_save = "保存"
+        self.btn_upload = "アップロード"
+        self.btn_close = "閉じる"
+        self.btn_more = "詳細"
+        self.btn_run_cmd = "コマンドを実行"
+        self.detail_user = "ユーザー"
+        self.detail_ai = "AI"
+        self.detail_temperature = "温度"
+        self.detail_history = "履歴"
+        self.detail_tokens = "トークン"
+        self.detail_stream = "ストリーム"
+        self.detail_search = "検索"
+        self.detail_image = "画像"
+        self.detail_memory = "メモリ"
+        self.detail_document = "ドキュメント"
+        self.detail_seed = "シード"
+
+        # ToolTips
+
+        middleprev = "ミドルクリックで前を検索"
+        scroll = "右クリックで1ステップスクロール。ホイールでスクロール。ミドルクリックで自動スクロール"
+        tab_btns = "Shiftクリックでスクロール。Ctrlクリックで移動"
+        clear = "ミドルクリックでクリア"
+
+        self.tip_main_menu = "メインメニューを開く"
+        self.tip_models_menu = "モデルメニューを開く"
+        self.tip_tab_menu = "タブメニューを表示\nミドルクリックでタブリストを表示"
+        self.tip_more_menu = "その他のオプションを表示\nミドルクリックでアップロード"
+        self.tip_scroller_button = "この行をスクロール。ミドルクリックで瞬時に移動"
+        self.tip_stop_button = "現在の応答の生成を停止する"
+        self.tip_new_button = "新しいタブを開く。ミドルクリックで先頭に挿入"
+        self.tip_clear_button = "会話をクリアする"
+        self.tip_close_button = "タブを閉じる。ミドルクリックですべて閉じる。Shiftクリックで空のタブを閉じる。Ctrlクリックで古いタブを閉じる"
+        self.tip_top_button = f"上部にスクロール。{scroll}"
+        self.tip_bottom_button = f"下部にスクロール。{scroll}。右クリックで上部に移動"
+        self.tip_bottom_button_up = "上の前のプロンプトまたは応答に移動"
+        self.tip_bottom_button_down = "下の次のプロンプトまたは応答に移動"
+        self.tip_write_button = f"詳細な入力を記述する。{clear}"
+        self.tip_submit_button = "入力を送信する。右クリックでメニューを表示"
+        self.tip_recent_button = "最近の入力を表示する"
+        self.tip_files_button = f"ファイルエディタを表示する。{clear}"
+        self.tip_save_button = "会話をテキストファイルに保存する"
+        self.tip_upload_button = "会話をアップロードする"
+        self.tip_upload_prompts = "ユーザーのプロンプトを含める"
+        self.tip_upload_thoughts = "思考プロセスを含める"
+        self.tip_user = "自分をパーソナライズする"
+        self.tip_ai = "AIをパーソナライズする"
+
+        self.tip_input = (
+            "AIが応答するメッセージを書きます。"
+            " 入力履歴を切り替えるには、ctrl + shift + 上/下矢印または shift + ホイールを使用します。"
+            " ここでコマンドを使用することもできます。/commandsを参照してください"
+        )
+
+        self.tip_compact_button = "コンパクトモードの切り替え"
+        self.tip_system_cpu = "現在のCPU使用率"
+        self.tip_system_ram = "現在のRAM使用率"
+        self.tip_system_temp = "現在のCPU温度"
+        self.tip_system_gpu = "現在のGPU使用率"
+        self.tip_system_gpu_ram = "現在のGPU RAM使用率"
+        self.tip_system_gpu_temp = "現在のGPU温度"
+        self.tip_model = ("リモートモデルの名前"),
+        self.tip_avatar_user = "ユーザーのアバター（あなた）"
+        self.tip_name_user = "ユーザーの名前（あなた）"
+        self.tip_avatar_ai = "AIのアバター"
+        self.tip_name_ai = "AIの名前"
+
+        self.tip_history = (
+            "プロンプトに含める過去のメッセージの数。"
+            " 履歴が多いほど計算に時間がかかります。"
+            " 0 は履歴をまったく使用しないことを意味します"
+        )
+
+        self.tip_context = (
+            "コンテキストサイズは、応答を処理する際にモデルが考慮できるトークンの"
+            " 最大数です。これにはプロンプトと応答自体が含まれます"
+        )
+
+        self.tip_max_tokens = (
+            "生成するトークンの最大数。"
+            " 値を高くすると出力が長くなりますが、計算にも"
+            " 時間がかかります。"
+            " 0 は制限なしを意味します"
+        )
+
+        self.tip_temperature = (
+            "温度パラメータは、出力のランダム性を制御するために"
+            " 使用されます。温度が高い（~1）と、モデルが"
+            " 可能性のあるトークンのより広い範囲を探索する可能性が高くなるため、生成されるテキストのランダム性と"
+            " 多様性が高まります。逆に、温度が低い"
+            " （<1）と、より焦点が絞られ決定論的な出力が生成され、"
+            " 最も可能性の高いトークンが強調されます"
+        )
+
+        self.tip_seed = (
+            "サンプリングに使用するシード。"
+            " 同じシードは同じか類似の結果を生成するはずです。"
+            " -1 はシードが使用されないことを意味します"
+        )
+
+        self.tip_top_p = (
+            "Top-p、または核サンプリングとも呼ばれ、生成されたトークンの"
+            " 累積確率を制御します。"
+            " モデルは、累積確率が"
+            " 選択したしきい値（p）を超えるまでトークンを生成します。このアプローチにより、"
+            " 生成されたテキストの長さをより動的に制御でき、"
+            " 必要に応じて可能性の低いトークンを"
+            " 含めることで出力の多様性を促進します"
+        )
+
+        self.tip_top_k = (
+            "（ローカルモデルのみ）Top-k パラメータは、モデルの予測を"
+            " 生成の各ステップで最も可能性の高い k 個のトークンに制限します。"
+            " k の値を設定することで、モデルに最も可能性の高い k 個のトークンのみを"
+            " 考慮するように指示します。"
+            " これにより、生成された出力の微調整が可能になり、"
+            " 特定のパターンや制約に従うようにすることができます"
+        )
+
+        self.tip_stop = (
+            "遭遇したときに生成を停止する文字列のリスト。"
+            " 各項目を ;; で区切ります"
+        )
+
+        self.tip_before = "これをプロンプトの先頭に追加"
+        self.tip_after = "これをプロンプトの末尾に追加"
+
+        self.tip_mode = (
+            "モデルのモード。テキストまたは画像。"
+            " 画像モードでは、モデルはあなたが与えた画像パスを分析できます"
+        )
+
+        self.tip_search_tool = "検索ツールを有効にする。つまり、AIが情報を得るためにウェブ検索を行う可能性があります"
+        self.tip_image_tool = "画像ツールを有効にする。つまり、AIが特定の方法で促されたときに画像を生成できます"
+        self.tip_memory_tool = "永続性を可能にするためにメモリツールを有効または無効にする"
+        self.tip_document_tool = "ローカルテキストファイルの作成を可能にするためにドキュメントツールを有効または無効にする"
+        self.tip_stream = "完全な応答を待つ代わりに、応答のストリーミングを有効にする"
+        self.tip_batch_size = "プロンプト処理のバッチサイズ。値を高くすると初期のプロンプト評価を高速化できますが、より多くのメモリを使用します"
+        self.tip_ubatch_size = "トークン生成の物理的バッチサイズ。値を高くすると生成速度が向上しますが、より多くのメモリを使用します"
+        self.tip_find_next_i = f"次を検索（大文字小文字を区別しない）。{middleprev}"
+        self.tip_find_next = f"次を検索（大文字小文字を区別する）。{middleprev}"
+        self.tip_find_bound_i = f"次の単語境界を検索（大文字小文字を区別しない）。{middleprev}"
+        self.tip_find_bound = f"次の単語境界を検索（大文字小文字を区別する）。{middleprev}"
+        self.tip_find_hide = "検索バーを非表示にする (Esc)"
+        self.tip_autoscroll_slower = "自動スクロール速度を下げる。ミドルクリックで最小速度"
+        self.tip_autoscroll = "自動スクロールの切り替え。ミドルクリックで遅延をリセット。右クリックで上にスクロール"
+        self.tip_autoscroll_faster = "自動スクロール速度を上げる。ミドルクリックで最大速度"
+        self.tip_tabs_left = f"左のタブに移動。ミドルクリックで最初のタブに移動。{tab_btns}"
+        self.tip_tabs_right = f"右のタブに移動。ミドルクリックで最後のタブに移動。{tab_btns}"

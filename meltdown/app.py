@@ -619,14 +619,22 @@ class App:
         self.theme.setup()
 
     def set_language(self) -> None:
-        from .language_english import LanguageEnglish
+        import importlib
 
         language = self.arguments.args.language
 
         if not language:
             language = "english"
 
-        if language == "english":
+        module_name = f".language_{language}"
+        class_name = f"Language{language.capitalize()}"
+
+        try:
+            module = importlib.import_module(module_name, package=__package__)
+            language_class = getattr(module, class_name)
+            self.language = language_class()
+        except (ImportError, AttributeError):
+            from .language_english import LanguageEnglish
             self.language = LanguageEnglish()
 
     def apply_theme(self) -> None:
