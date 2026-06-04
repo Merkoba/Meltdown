@@ -298,6 +298,7 @@ class Snippet(tk.Frame):
         self.header_find.bind("<Button-1>", lambda e: self.find())
         self.text.bind("<Motion>", lambda e: self.on_motion(e))
         self.text.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
+        self.text.bind("<Control-d>", lambda e: self.select_next())
         self.gestures = Gestures(self, self.text, self.on_right_click)
 
     def update_font(self) -> None:
@@ -388,11 +389,37 @@ class Snippet(tk.Frame):
 
     def get_selected_text(self) -> str:
         try:
-            start = self.text.index(tk.SEL_FIRST)
-            end = self.text.index(tk.SEL_LAST)
-            return self.text.get(start, end)
+            ranges = self.text.tag_ranges(tk.SEL)
+            if not ranges:
+                return ""
+            
+            texts = []
+            for i in range(0, len(ranges), 2):
+                texts.append(self.text.get(ranges[i], ranges[i+1]))
+            
+            return "\n".join(texts)
         except tk.TclError:
             return ""
+
+    def select_next(self, event: Any = None) -> str:
+        try:
+            ranges = self.text.tag_ranges("sel")
+            if not ranges:
+                return ""
+            
+            text_to_search = self.text.get(ranges[0], ranges[1])
+            start_idx = ranges[-1]
+            
+            pos = self.text.search(text_to_search, start_idx, stopindex=tk.END, nocase=False)
+            if pos:
+                end_pos = f"{pos}+{len(text_to_search)}c"
+                self.text.tag_add("sel", pos, end_pos)
+                self.text.see(pos)
+                
+            return "break"
+        except tk.TclError:
+            return ""
+
 
     def syntax_highlighter(self) -> bool:
         try:

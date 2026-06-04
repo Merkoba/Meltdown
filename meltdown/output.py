@@ -617,6 +617,7 @@ class Output(tk.Text):
         self.bind("<Control-Prior>", lambda e: scroll_up(True))
         self.bind("<Shift-Prior>", lambda e: scroll_item_up())
         self.bind("<Control-KeyRelease-a>", lambda e: self.select_all())
+        self.bind("<Control-d>", lambda e: self.select_next())
         self.bind("<Next>", lambda e: scroll_down())
         self.bind("<Control-Next>", lambda e: scroll_down(True))
         self.bind("<Shift-Next>", lambda e: scroll_item_down())
@@ -1037,9 +1038,37 @@ class Output(tk.Text):
             widget = self
 
         try:
-            start = widget.index(tk.SEL_FIRST)
-            end = widget.index(tk.SEL_LAST)
-            return widget.get(start, end)
+            ranges = widget.tag_ranges(tk.SEL)
+
+            if not ranges:
+                return ""
+
+            texts = []
+
+            for i in range(0, len(ranges), 2):
+                texts.append(widget.get(ranges[i], ranges[i+1]))
+
+            return "\n".join(texts)
+        except tk.TclError:
+            return ""
+
+    def select_next(self, event: Any = None) -> str:
+        try:
+            ranges = self.tag_ranges("sel")
+
+            if not ranges:
+                return ""
+
+            text_to_search = self.get(ranges[0], ranges[1])
+            start_idx = ranges[-1]
+            pos = self.search(text_to_search, start_idx, stopindex=tk.END, nocase=False)
+
+            if pos:
+                end_pos = f"{pos}+{len(text_to_search)}c"
+                self.tag_add("sel", pos, end_pos)
+                self.see(pos)
+
+            return "break"
         except tk.TclError:
             return ""
 
@@ -1156,6 +1185,8 @@ class Output(tk.Text):
                 for tag in tags
             ):
                 self.configure(cursor="hand2")
+            else:
+                self.configure(cursor="xterm")
         else:
             self.configure(cursor="xterm")
 
