@@ -76,6 +76,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Documents](#documents)
 1. [Top Buttons](#topbuttons)
 1. [Tables](#tables)
+1. [Languages](#languages)
 
 ### Docs
 
@@ -958,3 +959,17 @@ For example `--top-button "Prev findallprev"`
 ASCII tables get formatted to show content correctly.
 
 And they're also dynamic, they resize when the window resizes.
+
+## Language <a name="languages"></a>
+
+There are 15 languages supported:
+
+english, spanish, russian, japanese, italian, french, german, chinese, vietnamese, korean, portuguese, turkish, hindi, polish, indonesian
+
+To switch to one you must do it at startup:
+
+`--language japanese`
+
+This changes the text of the interface as the messages as much as possible.
+
+The translations might not be perfect, but they can help, and be perfected over time.
