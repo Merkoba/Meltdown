@@ -482,7 +482,7 @@ class InputControl:
         top_fd = FrameData(top_frm)
 
         self.write_button = widgetutils.make_button(
-            top_fd, "Write", lambda e: self.write()
+            top_fd, app.language.btn_write, lambda e: self.write()
         )
 
         self.write_button.grid(sticky="ew")
@@ -490,7 +490,7 @@ class InputControl:
         ToolTip(self.write_button, app.language.tip_write_button)
 
         self.files_button = widgetutils.make_button(
-            top_fd, "Files", lambda: filecontrol.edit_files()
+            top_fd, app.language.btn_files, lambda: filecontrol.edit_files()
         )
 
         self.files_button.grid(sticky="ew")
@@ -506,7 +506,7 @@ class InputControl:
         bot_fd = FrameData(bot_frm)
 
         recent_button = widgetutils.make_button(
-            bot_fd, "Recent", lambda e: self.show_context(e, "items")
+            bot_fd, app.language.btn_recent, lambda e: self.show_context(e, "items")
         )
 
         recent_button.grid(sticky="ew")
@@ -514,7 +514,7 @@ class InputControl:
 
         submit_button = widgetutils.make_button(
             bot_fd,
-            "Send",
+            app.language.btn_send,
             lambda: self.submit(),
         )
 
@@ -892,7 +892,7 @@ class InputControl:
 
         Dialog.show_textbox(
             "write",
-            "Write a Prompt",
+            app.language.title_write,
             action,
             on_right_click=on_right_click,
             value=text,

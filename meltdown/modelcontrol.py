@@ -6,6 +6,7 @@ from typing import Any
 from collections.abc import Callable
 
 # Modules
+from .app import app
 from .config import config
 from .files import files
 from .dialogs import Dialog, Commands
@@ -128,7 +129,7 @@ class ModelControl:
 
         d = Dialog.show_modelbox(
             "models",
-            "Active Models",
+            app.language.title_models,
             models=model_list,
             commands=cmds,
             start_maximized=maxed,

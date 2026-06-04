@@ -74,7 +74,7 @@ class FileControl:
 
         d = Dialog.show_filebox(
             "files",
-            "Files or Tabs for Context",
+            app.language.title_files,
             files=file_list,
             commands=cmds,
             start_maximized=maxed,
