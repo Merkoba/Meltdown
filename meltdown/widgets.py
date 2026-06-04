@@ -112,46 +112,46 @@ class Widgets:
         ToolTip(self.new_button, tips["new_button"])
 
         self.stop_button = widgetutils.make_button(
-            frame_data_model, "Stop", lambda: self.stop_stream()
+            frame_data_model, app.language.btn_stop, lambda: self.stop_stream()
         )
 
         ToolTip(self.stop_button, tips["stop_button"])
 
         self.clear_button = widgetutils.make_button(
-            frame_data_model, "Clear", lambda: display.clear()
+            frame_data_model, app.language.btn_clear, lambda: display.clear()
         )
 
         ToolTip(self.clear_button, tips["clear_button"])
 
         self.top_button = widgetutils.make_button(
-            frame_data_model, "Top", lambda: display.to_top()
+            frame_data_model, app.language.btn_top, lambda: display.to_top()
         )
 
         ToolTip(self.top_button, tips["top_button"])
 
         self.save_button = widgetutils.make_button(
-            frame_data_model, "Save", lambda: logs.to_text()
+            frame_data_model, app.language.btn_save, lambda: logs.to_text()
         )
 
         ToolTip(self.save_button, tips["save_button"])
 
         self.upload_button = widgetutils.make_button(
             frame_data_model,
-            "Upload",
+            app.language.btn_upload,
             lambda: upload.service_picker(mode="markdown", service="melt"),
         )
 
         ToolTip(self.upload_button, tips["upload_button"])
 
         self.close_button = widgetutils.make_button(
-            frame_data_model, "Close", lambda: close.close()
+            frame_data_model, app.language.btn_close, lambda: close.close()
         )
 
         ToolTip(self.close_button, tips["close_button"])
 
         self.more_menu_button = widgetutils.make_button(
             frame_data_model,
-            "More",
+            app.language.btn_more,
             lambda e: self.show_more_menu(e),
         )
 
@@ -170,8 +170,8 @@ class Widgets:
                     cmd = args.command_prefix + cmd
 
                 base_cmd = cmd.split(" ")[0].lstrip(args.command_prefix)
+                info =app.language.btn_run_cmd
 
-                info = "Run a command"
                 if base_cmd in command_spec.commands:
                     info = command_spec.commands[base_cmd]["info"]
 

@@ -13,7 +13,7 @@ class Args:
     def __init__(self) -> None:
         app.arguments.obj = self
 
-        self.locket_prompt = app.language.args_locket_prompt
+        self.locket_prompt = app.language.arg_locket_prompt
 
         self.force = False
         self.tooltips = True
@@ -222,14 +222,14 @@ class Args:
         self.path_menu = True
         self.list_menu = True
         self.files: list[str] = []
-        self.image_prompt = app.language.args_image_prompt
+        self.image_prompt = app.language.arg_image_prompt
         self.durations = False
         self.separators = False
-        self.help_prompt = app.language.args_help_prompt
-        self.explain_prompt = app.language.args_explain_prompt
-        self.elaborate_prompt = app.language.args_elaborate_prompt
-        self.new_prompt = app.language.args_new_prompt
-        self.summarize_prompt = app.language.args_summarize_prompt
+        self.help_prompt = app.language.arg_help_prompt
+        self.explain_prompt = app.language.arg_explain_prompt
+        self.elaborate_prompt = app.language.arg_elaborate_prompt
+        self.new_prompt = app.language.arg_new_prompt
+        self.summarize_prompt = app.language.arg_summarize_prompt
         self.custom_prompts: list[str] = []
         self.on_shift_middle_click = ""
         self.on_ctrl_middle_click = ""
@@ -265,8 +265,8 @@ class Args:
         self.uselinks: list[str] = []
         self.concat_logs = False
         self.mouse_scroll = False
-        self.thinking_text = app.language.args_thinking_text
-        self.generating_text = app.language.args_generating_text
+        self.thinking_text = app.language.arg_thinking_text
+        self.generating_text = app.language.arg_generating_text
         self.media_dir = ""
         self.logs_dir = ""
         self.images_dir = ""
@@ -303,10 +303,10 @@ class Args:
         self.auto_program = False
         self.crop_user = 0
         self.explain_sample = 250
-        self.markdown_think_start = app.language.args_markdown_think_start
-        self.markdown_think_end = app.language.args_markdown_think_end
-        self.role_user_text = app.language.args_role_user_text
-        self.role_assistant_text = app.language.args_role_assistant_text
+        self.markdown_think_start = app.language.arg_markdown_think_start
+        self.markdown_think_end = app.language.arg_markdown_think_end
+        self.role_user_text = app.language.arg_role_user_text
+        self.role_assistant_text = app.language.arg_role_assistant_text
         self.role_system_text = ""
         self.reverse_tablist = False
         self.extra_info_logs = False
@@ -330,13 +330,13 @@ class Args:
         self.task_debounce_delay = 5
         self.rich_console = True
         self.debug = False
-        self.like_prompt = app.language.args_like_prompt
-        self.dislike_prompt = app.language.args_dislike_prompt
+        self.like_prompt = app.language.arg_like_prompt
+        self.dislike_prompt = app.language.arg_dislike_prompt
         self.lockets: list[str] = []
         self.log_references = True
         self.case_insensitive_highlights = False
         self.bound_highlights = False
-        self.input_placeholder = app.language.args_input_placeholder
+        self.input_placeholder = app.language.arg_input_placeholder
         self.tooltip_count = True
         self.auto_scroll = True
         self.auto_scroll_response = True

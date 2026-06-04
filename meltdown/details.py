@@ -58,25 +58,25 @@ class Details:
         ToolTip(combo_wid, tips[key])
 
     def add_users(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "user", "User", padx=(0, app.theme.padx))
+        self.make_label(widgets, data, "user", app.language.detail_user, padx=(0, app.theme.padx))
         self.make_entry(widgets, data, "avatar_user", width=4)
         self.make_entry(widgets, data, "name_user", width=self.width_1)
 
-        self.make_label(widgets, data, "ai", "AI")
+        self.make_label(widgets, data, "ai", app.language.detail_ai)
         self.make_entry(widgets, data, "avatar_ai", width=4)
         self.make_entry(widgets, data, "name_ai", width=self.width_1)
 
     def add_history(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "history", "History")
+        self.make_label(widgets, data, "history", app.language.detail_history)
         self.make_entry(widgets, data, "history")
 
     def add_max_tokens(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "max_tokens", "Tokens")
+        self.make_label(widgets, data, "max_tokens", app.language.detail_tokens)
         self.make_entry(widgets, data, "max_tokens")
 
     def add_search(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "search_tool", "Search", padx=(0, app.theme.padx)
+            widgets, data, "search_tool", app.language.detail_search, padx=(0, app.theme.padx)
         )
 
         self.make_combobox(
@@ -84,7 +84,7 @@ class Details:
         )
 
     def add_image(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "image_tool", "Image", padx=(0, app.theme.padx))
+        self.make_label(widgets, data, "image_tool", app.language.detail_image, padx=(0, app.theme.padx))
 
         self.make_combobox(
             widgets, data, "image_tool", ["yes", "no"], width=self.width_2
@@ -92,7 +92,7 @@ class Details:
 
     def add_memory(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "memory_tool", "Memory", padx=(0, app.theme.padx)
+            widgets, data, "memory_tool", app.language.detail_memory, padx=(0, app.theme.padx)
         )
 
         self.make_combobox(
@@ -101,7 +101,7 @@ class Details:
 
     def add_document(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
-            widgets, data, "document_tool", "Document", padx=(0, app.theme.padx)
+            widgets, data, "document_tool", app.language.detail_document, padx=(0, app.theme.padx)
         )
 
         self.make_combobox(
