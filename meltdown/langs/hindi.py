@@ -214,6 +214,14 @@ class LanguageHindi(Language):
         self.time_second = "सेकंड"
         self.time_seconds = "सेकंड"
         self.action_delete = "हटाएं"
+        self.find_placeholder = "खोजें..."
+        self.find_next = "अगला"
+        self.find_bound = "सीमा"
+        self.find_hide = "छिपाएं"
+        self.bottom_button = "सबसे नीचे जाएं"
+        self.bottom_button_up = "ऊपर"
+        self.bottom_button_down = "नीचे"
+        self.autoscroll = "स्वतः स्क्रॉल"
 
         # ToolTips
 

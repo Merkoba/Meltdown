@@ -214,6 +214,14 @@ tetapi jangan pernah menghasilkan dump."""
         self.time_second = "detik"
         self.time_seconds = "detik"
         self.action_delete = "Hapus"
+        self.find_placeholder = "Cari..."
+        self.find_next = "Berikutnya"
+        self.find_bound = "Batas"
+        self.find_hide = "Sembunyikan"
+        self.bottom_button = "Ke Bawah"
+        self.bottom_button_up = "Atas"
+        self.bottom_button_down = "Bawah"
+        self.autoscroll = "Gulir Otomatis"
 
         # ToolTips
 

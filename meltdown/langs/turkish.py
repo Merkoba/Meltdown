@@ -214,6 +214,14 @@ ancak asla bir döküm (dump) oluşturma."""
         self.time_second = "saniye"
         self.time_seconds = "saniye"
         self.action_delete = "Sil"
+        self.find_placeholder = "Bul..."
+        self.find_next = "Sonraki"
+        self.find_bound = "Sınır"
+        self.find_hide = "Gizle"
+        self.bottom_button = "En Alta Git"
+        self.bottom_button_up = "Yukarı"
+        self.bottom_button_down = "Aşağı"
+        self.autoscroll = "Otomatik Kaydırma"
 
         # ToolTips
 

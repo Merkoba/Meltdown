@@ -214,6 +214,14 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.time_second = "giây"
         self.time_seconds = "giây"
         self.action_delete = "Xóa"
+        self.find_placeholder = "Tìm..."
+        self.find_next = "Tiếp"
+        self.find_bound = "Ranh giới"
+        self.find_hide = "Ẩn"
+        self.bottom_button = "Đi xuống dưới"
+        self.bottom_button_up = "Lên"
+        self.bottom_button_down = "Xuống"
+        self.autoscroll = "Tự động cuộn"
 
         # ToolTips
 

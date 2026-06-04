@@ -214,6 +214,14 @@ mais ne produisez jamais un vidage complet."""
         self.time_second = "seconde"
         self.time_seconds = "secondes"
         self.action_delete = "Supprimer"
+        self.find_placeholder = "Chercher..."
+        self.find_next = "Suivant"
+        self.find_bound = "Limite"
+        self.find_hide = "Masquer"
+        self.bottom_button = "Aller en bas"
+        self.bottom_button_up = "Haut"
+        self.bottom_button_down = "Bas"
+        self.autoscroll = "Défilement auto"
 
         # ToolTips
 

@@ -213,6 +213,14 @@ class LanguageJapanese(Language):
         self.time_second = "秒"
         self.time_seconds = "秒"
         self.action_delete = "削除"
+        self.find_placeholder = "検索..."
+        self.find_next = "次へ"
+        self.find_bound = "境界"
+        self.find_hide = "隠す"
+        self.bottom_button = "一番下へ"
+        self.bottom_button_up = "上へ"
+        self.bottom_button_down = "下へ"
+        self.autoscroll = "自動スクロール"
 
         # ToolTips
 

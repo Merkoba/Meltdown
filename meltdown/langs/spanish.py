@@ -214,6 +214,14 @@ pero nunca produzcas un volcado."""
         self.time_second = "segundo"
         self.time_seconds = "segundos"
         self.action_delete = "Eliminar"
+        self.find_placeholder = "Buscar..."
+        self.find_next = "Siguiente"
+        self.find_bound = "Límite"
+        self.find_hide = "Ocultar"
+        self.bottom_button = "Ir Abajo"
+        self.bottom_button_up = "Arriba"
+        self.bottom_button_down = "Abajo"
+        self.autoscroll = "Desplazamiento automático"
 
         # ToolTips
 

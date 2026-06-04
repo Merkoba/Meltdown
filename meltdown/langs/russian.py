@@ -214,6 +214,14 @@ class LanguageRussian(Language):
         self.time_second = "секунда"
         self.time_seconds = "секунд"
         self.action_delete = "Удалить"
+        self.find_placeholder = "Найти..."
+        self.find_next = "Далее"
+        self.find_bound = "Граница"
+        self.find_hide = "Скрыть"
+        self.bottom_button = "Вниз"
+        self.bottom_button_up = "Вверх"
+        self.bottom_button_down = "Вниз"
+        self.autoscroll = "Автопрокрутка"
 
         # ToolTips
 

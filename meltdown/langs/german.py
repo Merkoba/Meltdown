@@ -214,6 +214,14 @@ aber produzieren Sie niemals einen Dump."""
         self.time_second = "Sekunde"
         self.time_seconds = "Sekunden"
         self.action_delete = "Löschen"
+        self.find_placeholder = "Suchen..."
+        self.find_next = "Weiter"
+        self.find_bound = "Grenze"
+        self.find_hide = "Verbergen"
+        self.bottom_button = "Nach unten"
+        self.bottom_button_up = "Hoch"
+        self.bottom_button_down = "Runter"
+        self.autoscroll = "Auto-Scroll"
 
         # ToolTips
 

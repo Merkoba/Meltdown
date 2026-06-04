@@ -213,6 +213,14 @@ class LanguageKorean(Language):
         self.time_second = "초"
         self.time_seconds = "초"
         self.action_delete = "삭제"
+        self.find_placeholder = "찾기..."
+        self.find_next = "다음"
+        self.find_bound = "경계"
+        self.find_hide = "숨기기"
+        self.bottom_button = "맨 아래로"
+        self.bottom_button_up = "위로"
+        self.bottom_button_down = "아래로"
+        self.autoscroll = "자동 스크롤"
 
         # ToolTips
 

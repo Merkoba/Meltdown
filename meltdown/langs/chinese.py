@@ -213,6 +213,14 @@ class LanguageChinese(Language):
         self.time_second = "秒"
         self.time_seconds = "秒"
         self.action_delete = "删除"
+        self.find_placeholder = "查找..."
+        self.find_next = "下一个"
+        self.find_bound = "边界"
+        self.find_hide = "隐藏"
+        self.bottom_button = "到底部"
+        self.bottom_button_up = "向上"
+        self.bottom_button_down = "向下"
+        self.autoscroll = "自动滚动"
 
         # ToolTips
 

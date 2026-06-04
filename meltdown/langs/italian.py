@@ -214,6 +214,14 @@ ma non produrre mai un dump completo."""
         self.time_second = "secondo"
         self.time_seconds = "secondi"
         self.action_delete = "Elimina"
+        self.find_placeholder = "Cerca..."
+        self.find_next = "Successivo"
+        self.find_bound = "Limite"
+        self.find_hide = "Nascondi"
+        self.bottom_button = "Vai in fondo"
+        self.bottom_button_up = "Su"
+        self.bottom_button_down = "Giù"
+        self.autoscroll = "Scorrimento auto"
 
         # ToolTips
 

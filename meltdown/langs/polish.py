@@ -214,6 +214,14 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.time_second = "sekunda"
         self.time_seconds = "sekund"
         self.action_delete = "Usuń"
+        self.find_placeholder = "Szukaj..."
+        self.find_next = "Następny"
+        self.find_bound = "Granica"
+        self.find_hide = "Ukryj"
+        self.bottom_button = "Idź na dół"
+        self.bottom_button_up = "W górę"
+        self.bottom_button_down = "W dół"
+        self.autoscroll = "Autoprzewijanie"
 
         # ToolTips
 
