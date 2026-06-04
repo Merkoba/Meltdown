@@ -555,6 +555,7 @@ class Output(tk.Text):
         self.bind("<Button-1>", lambda e: self.on_click_custom(e))
         self.bind("<B1-Motion>", lambda e: self.on_drag_custom(e))
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
+        self.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
         self.bind("<Button-2>", lambda e: self.on_middle_click(False, False))
         self.bind("<Control-Button-2>", lambda e: self.on_middle_click(True, False))
         self.bind("<Shift-Button-2>", lambda e: self.on_middle_click(False, True))
@@ -1284,6 +1285,43 @@ class Output(tk.Text):
 
         if selected and not selected.strip():
             self.deselect_all()
+
+    def on_double_click(self, event: Any) -> str:
+        import re
+
+        index = self.index(f"@{event.x},{event.y}")
+        line_num = index.split(".")[0]
+        tk_col = int(index.split(".")[1])
+        line_text = self.get(f"{line_num}.0", f"{line_num}.end")
+
+        def to_tk_col(py_col: int) -> int:
+            return py_col + sum(1 for c in line_text[:py_col] if ord(c) > 0xFFFF)
+
+        def from_tk_col(tk_c: int) -> int:
+            py_col = 0
+            curr_tk = 0
+
+            for c in line_text:
+                if curr_tk >= tk_c:
+                    break
+
+                curr_tk += 2 if ord(c) > 0xFFFF else 1
+                py_col += 1
+
+            return py_col
+
+        py_col = from_tk_col(tk_col)
+
+        for match in re.finditer(r"\w+", line_text):
+            if match.start() <= py_col <= match.end():
+                tk_start = to_tk_col(match.start())
+                tk_end = to_tk_col(match.end())
+                self.deselect_all()
+                self.tag_add("sel", f"{line_num}.{tk_start}", f"{line_num}.{tk_end}")
+                self.mark_set("sel_anchor", f"{line_num}.{tk_start}")
+                return "break"
+
+        return ""
 
     def on_middle_click(self, ctrl: bool = False, shift: bool = False) -> str:
         from .commands import commands

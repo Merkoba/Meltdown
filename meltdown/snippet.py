@@ -297,6 +297,7 @@ class Snippet(tk.Frame):
         self.header_select.bind("<Button-1>", lambda e: self.select_all())
         self.header_find.bind("<Button-1>", lambda e: self.find())
         self.text.bind("<Motion>", lambda e: self.on_motion(e))
+        self.text.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
         self.gestures = Gestures(self, self.text, self.on_right_click)
 
     def update_font(self) -> None:
@@ -426,6 +427,41 @@ class Snippet(tk.Frame):
         app.hide_all()
         self.parent.deselect_all()
         self.parent.display.unpick()
+
+    def on_double_click(self, event: Any) -> str:
+        import re
+
+        index = self.text.index(f"@{event.x},{event.y}")
+        line_num = index.split(".")[0]
+        tk_col = int(index.split(".")[1])
+        line_text = self.text.get(f"{line_num}.0", f"{line_num}.end")
+
+        def to_tk_col(py_col: int) -> int:
+            return py_col + sum(1 for c in line_text[:py_col] if ord(c) > 0xFFFF)
+
+        def from_tk_col(tk_c: int) -> int:
+            py_col = 0
+            curr_tk = 0
+            for c in line_text:
+                if curr_tk >= tk_c:
+                    break
+                curr_tk += 2 if ord(c) > 0xFFFF else 1
+                py_col += 1
+            return py_col
+
+        py_col = from_tk_col(tk_col)
+
+        for match in re.finditer(r"\w+", line_text):
+            if match.start() <= py_col <= match.end():
+                tk_start = to_tk_col(match.start())
+                tk_end = to_tk_col(match.end())
+
+                self.deselect_all()
+                self.text.tag_add("sel", f"{line_num}.{tk_start}", f"{line_num}.{tk_end}")
+                self.text.mark_set("sel_anchor", f"{line_num}.{tk_start}")
+                return "break"
+
+        return ""
 
     def find(self) -> None:
         from .findmanager import findmanager
