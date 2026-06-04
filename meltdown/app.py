@@ -27,6 +27,7 @@ from .argparser import ArgParser
 
 if TYPE_CHECKING:
     from .theme import Theme
+    from .langs.language import Language
 
 
 class App:

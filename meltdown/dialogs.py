@@ -220,7 +220,7 @@ class Dialog:
                         text=app.lang("ctx_copy"), command=lambda e: copy(selected)
                     )
 
-                menu.add(text=app.lange("ctx_paste"), command=lambda e: paste())
+                menu.add(text=app.lang("ctx_paste"), command=lambda e: paste())
 
                 if text:
                     menu.add(text=app.lang("ctx_clear"), command=lambda e: clear())
@@ -448,7 +448,7 @@ class Dialog:
 
         if mode == "password":
             cmds.add(app.lang("cmd_cancel"), cancel)
-            cmds.add(app.lange("cmd_reveal"), reveal, True)
+            cmds.add(app.lang("cmd_reveal"), reveal, True)
             cmds.add(app.lang("cmd_ok"), ok)
         else:
             cmds.add(app.lang("cmd_cancel"), cancel)

@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 # Modules
+from .app import app
 from .config import config
 from .menus import Menu
 from .dialogs import Dialog, Commands

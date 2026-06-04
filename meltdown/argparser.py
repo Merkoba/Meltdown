@@ -24,6 +24,7 @@ class ArgParser:
 
         self.parser = parser
         self.args = parser.parse_args()
+        self.obj: Any
 
     def string_arg(self) -> str:
         return " ".join(self.args.string_arg)
