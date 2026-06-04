@@ -429,7 +429,7 @@ class Commands:
         items = self.filter_commands(text)
         cmds = "\n\n".join(items)
         cmds_path = str(app.save_temp_file(cmds))
-        internal = config.meta_internal
+        internal = app.lang("meta_internal")
         tab_id = display.current_tab
 
         obj = {

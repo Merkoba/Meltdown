@@ -1152,7 +1152,7 @@ class Args:
         items = self.filter_args(text)
         args = "\n\n".join(items)
         args_path = str(app.save_temp_file(args))
-        internal = config.meta_internal
+        internal = self.lang("meta_internal")
         tab_id = display.current_tab
 
         obj = {

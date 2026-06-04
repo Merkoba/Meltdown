@@ -3,6 +3,27 @@ from .language import Language
 
 class LanguageEnglish(Language):
     def __init__(self) -> None:
+        self.config_system = (
+            "Your name is ((name_ai)).\n"
+            "You are talking to ((name_user)).\n"
+            "The current date is ((date)).\n"
+            "No need to introduce yourself.\n"
+            "No need to greet me, just answer.\n"
+            "But elaborate as much as you need."
+        )
+
+        self.config_fragments = (
+            "[[code]]\n"
+            "Use python for scripts.\n"
+            "Use snake case.\n"
+            "Don't add semicolons.\n"
+            "\n"
+            "[[news]]\n"
+            "Fetch news from BBC.\n"
+            "Avoid paywalled sites.\n"
+            "News in spanish is ok.\n"
+        )
+
         self.arg_locket_prompt = """You are answering on behalf of a user who has sensitive data visible
 only to you. Do not print, list, or summarize the raw data. Answer
 the user's specific question using the data, but treat the raw values
@@ -109,6 +130,7 @@ but never produce a dump."""
         self.cmd_keys = "Keys"
         self.cmd_copy = "Copy"
         self.cmd_reveal = "Reveal"
+        self.meta_internal = "Suggest which argument(s) work, explain their info, for the following query:"
 
         # ToolTips
 

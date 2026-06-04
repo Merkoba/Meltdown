@@ -34,7 +34,6 @@ class Config:
         self.role_system_token = "</|system|>"
         self.spellcheck_min_length = 5
         self.meta_min_length = 3
-        self.meta_internal = "Suggest which argument(s) work, explain their info, for the following query:"
 
         self.meta_exclude = [
             "what",
@@ -50,26 +49,8 @@ class Config:
             "was",
         ]
 
-        self.default_system = (
-            "Your name is ((name_ai)).\n"
-            "You are talking to ((name_user)).\n"
-            "The current date is ((date)).\n"
-            "No need to introduce yourself.\n"
-            "No need to greet me, just answer.\n"
-            "But elaborate as much as you need."
-        )
-
-        self.default_fragments = (
-            "[[code]]\n"
-            "Use python for scripts.\n"
-            "Use snake case.\n"
-            "Don't add semicolons.\n"
-            "\n"
-            "[[news]]\n"
-            "Fetch news from BBC.\n"
-            "Avoid paywalled sites.\n"
-            "News in spanish is ok.\n"
-        )
+        self.default_system = self.lang("config_system")
+        self.default_fragments = self.lang("config_fragments")
 
         self.default_avatar_user = "🥶"
         self.default_avatar_ai = "🫠"
