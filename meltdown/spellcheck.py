@@ -77,7 +77,7 @@ class Spellcheck:
 
         menu.show(event)
 
-    def check(self, widget: Any, mode: str = "normal") -> None:
+    def check(self, widget: Any, mode: str = "other") -> None:
         if not self.spell:
             return
 
@@ -86,6 +86,9 @@ class Spellcheck:
                 return
         elif mode == "write":
             if not args.spellcheck_write:
+                return
+        elif mode == "other":
+            if not args.spellcheck_other:
                 return
 
         widget.tag_remove("misspelled", "1.0", tk.END)

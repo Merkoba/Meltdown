@@ -2250,6 +2250,12 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "no_spellcheck_other",
+            action="store_false",
+            info="Don't use spellchecking on other dialogs",
+        )
+
+        self.add_argument(
             "full_input_context",
             action="store_true",
             info="Show items in the input context",

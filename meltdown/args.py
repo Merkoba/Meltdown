@@ -363,6 +363,7 @@ class Args:
         self.submit_on_write = False
         self.spellcheck_input = True
         self.spellcheck_write = True
+        self.spellcheck_other = True
         self.full_input_context = False
         self.max_tool_iterations = 20
         self.model_in_input = False
@@ -487,6 +488,7 @@ class Args:
             ("no_clear_intro", "clear_intro"),
             ("no_spellcheck_input", "spellcheck_input"),
             ("no_spellcheck_write", "spellcheck_write"),
+            ("no_spellcheck_other", "spellcheck_other"),
             ("no_upload_prompts", "upload_prompts"),
             ("no_auto_last_model", "auto_last_model"),
             ("no_bottom_magnet", "bottom_magnet"),
