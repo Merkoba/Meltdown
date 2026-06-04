@@ -395,10 +395,10 @@ class Snippet(tk.Frame):
             if not ranges:
                 return ""
 
-            texts = []
-
-            for i in range(0, len(ranges), 2):
-                texts.append(self.text.get(ranges[i], ranges[i+1]))
+            texts = [
+                self.text.get(ranges[i], ranges[i + 1])
+                for i in range(0, len(ranges), 2)
+            ]
 
             return "\n".join(texts)
         except tk.TclError:
@@ -427,7 +427,9 @@ class Snippet(tk.Frame):
                 curr = start_pos
 
                 while True:
-                    match_pos = self.text.search(text_to_search, curr, stopindex=stop_pos, nocase=False)
+                    match_pos = self.text.search(
+                        text_to_search, curr, stopindex=stop_pos, nocase=False
+                    )
 
                     if not match_pos:
                         return None
@@ -514,9 +516,12 @@ class Snippet(tk.Frame):
             if match.start() <= py_col <= match.end():
                 tk_start = to_tk_col(match.start())
                 tk_end = to_tk_col(match.end())
-
                 self.deselect_all()
-                self.text.tag_add("sel", f"{line_num}.{tk_start}", f"{line_num}.{tk_end}")
+
+                self.text.tag_add(
+                    "sel", f"{line_num}.{tk_start}", f"{line_num}.{tk_end}"
+                )
+
                 self.text.mark_set("sel_anchor", f"{line_num}.{tk_start}")
                 return "break"
 

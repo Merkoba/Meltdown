@@ -1043,10 +1043,9 @@ class Output(tk.Text):
             if not ranges:
                 return ""
 
-            texts = []
-
-            for i in range(0, len(ranges), 2):
-                texts.append(widget.get(ranges[i], ranges[i+1]))
+            texts = [
+                widget.get(ranges[i], ranges[i + 1]) for i in range(0, len(ranges), 2)
+            ]
 
             return "\n".join(texts)
         except tk.TclError:
@@ -1075,7 +1074,9 @@ class Output(tk.Text):
                 curr = start_pos
 
                 while True:
-                    match_pos = self.search(text_to_search, curr, stopindex=stop_pos, nocase=False)
+                    match_pos = self.search(
+                        text_to_search, curr, stopindex=stop_pos, nocase=False
+                    )
 
                     if not match_pos:
                         return None
@@ -1189,22 +1190,26 @@ class Output(tk.Text):
         if tags:
             if all(tag in exclude for tag in tags):
                 self.configure(cursor="xterm")
-            elif args.word_menu and any(tag in self.word_tags for tag in tags):
-                self.configure(cursor="hand2")
-            elif args.url_menu and any(tag in ["url"] for tag in tags):
-                self.configure(cursor="hand2")
-            elif args.link_menu and any(tag in ["link"] for tag in tags):
-                self.configure(cursor="hand2")
-            elif args.path_menu and any(tag in ["path"] for tag in tags):
-                self.configure(cursor="hand2")
-            elif args.name_menu and any(tag in ["name_user", "name_ai"] for tag in tags):
-                self.configure(cursor="hand2")
-            elif args.list_menu and any(tag in ["list"] for tag in tags):
-                self.configure(cursor="hand2")
-            elif any(
-                tag
-                in ["uselink", "tablink", "response_delimiter", "thinking_delimeter"]
-                for tag in tags
+            elif (
+                (args.word_menu and any(tag in self.word_tags for tag in tags))
+                or (args.url_menu and any(tag in ["url"] for tag in tags))
+                or (args.link_menu and any(tag in ["link"] for tag in tags))
+                or (args.path_menu and any(tag in ["path"] for tag in tags))
+                or (
+                    args.name_menu
+                    and any(tag in ["name_user", "name_ai"] for tag in tags)
+                )
+                or (args.list_menu and any(tag in ["list"] for tag in tags))
+                or any(
+                    tag
+                    in [
+                        "uselink",
+                        "tablink",
+                        "response_delimiter",
+                        "thinking_delimeter",
+                    ]
+                    for tag in tags
+                )
             ):
                 self.configure(cursor="hand2")
             else:
