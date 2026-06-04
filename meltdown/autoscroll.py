@@ -129,7 +129,7 @@ class AutoScroll:
         a = self.delay - self.min_delay
         b = self.max_delay - self.min_delay
         perc = 100 - int((a / b) * 100)
-        return f"Autoscroll ({perc})"
+        return f"{app.lang("autoscroll")} ({perc})"
 
     def reset(self) -> None:
         self.setup()

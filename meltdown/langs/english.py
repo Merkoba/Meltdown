@@ -214,6 +214,14 @@ but never produce a dump."""
         self.time_second = "second"
         self.time_seconds = "seconds"
         self.action_delete = "Delete"
+        self.find_placeholder = "Find..."
+        self.find_next = "Next"
+        self.find_bound = "Bound"
+        self.find_hide = "Hide"
+        self.bottom_button = "Go To Bottom"
+        self.bottom_button_up = "Up"
+        self.bottom_button_down = "Down"
+        self.autoscroll = "Autoscroll"
 
         # ToolTips
 
