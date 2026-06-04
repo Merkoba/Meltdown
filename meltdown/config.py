@@ -8,6 +8,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 # Modules
+from .app import app
 from .utils import utils
 from .memory import memory
 
@@ -49,8 +50,8 @@ class Config:
             "was",
         ]
 
-        self.default_system = self.lang("config_system")
-        self.default_fragments = self.lang("config_fragments")
+        self.default_system = app.lang("config_system")
+        self.default_fragments = app.lang("config_fragments")
 
         self.default_avatar_user = "🥶"
         self.default_avatar_ai = "🫠"

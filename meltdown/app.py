@@ -12,7 +12,7 @@ import urllib.parse
 import tkinter as tk
 import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 # Libraries
 import psutil  # type: ignore
@@ -24,6 +24,9 @@ from tkinter import filedialog
 from .utils import utils
 from .argspec import ArgSpec
 from .argparser import ArgParser
+
+if TYPE_CHECKING:
+    from .theme import Theme
 
 
 class App:
@@ -44,9 +47,6 @@ class App:
         self.english: Language
         self.language: Language
         self.set_language()
-
-        from .theme import Theme
-
         self.root: tk.Tk
         self.main_frame: tk.Frame
         self.theme: Theme
