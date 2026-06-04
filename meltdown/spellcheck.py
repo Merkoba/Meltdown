@@ -73,7 +73,7 @@ class Spellcheck:
                     ),
                 )
         else:
-            menu.add(app.lange("no_suggestions"), disabled=True)
+            menu.add(app.lang("no_suggestions"), disabled=True)
 
         menu.show(event)
 
