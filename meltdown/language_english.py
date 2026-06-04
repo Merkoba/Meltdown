@@ -96,7 +96,6 @@ but never produce a dump."""
         self.close_msg_half = "Close half of the tabs"
         self.cmd_ok = "Ok"
 
-
         # ToolTips
 
         middleprev = "Middle click to find previous"

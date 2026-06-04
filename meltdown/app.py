@@ -637,6 +637,9 @@ class App:
             from .language_english import LanguageEnglish
             self.language = LanguageEnglish()
 
+    def lang(self, text: str) -> str:
+        return self.langu
+
     def apply_theme(self) -> None:
         from .args import args
         from .widgets import widgets
