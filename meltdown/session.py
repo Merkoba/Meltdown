@@ -482,9 +482,9 @@ class Session:
 
     def menu(self) -> None:
         cmds = Commands()
-        cmds.add("Open", lambda a: self.open_directory())
-        cmds.add("Load", lambda a: self.load_state())
-        cmds.add("Save", lambda a: self.save_state())
+        cmds.add(app.lang("cmd_open"), lambda a: self.open_directory())
+        cmds.add(app.lang("cmd_load"), lambda a: self.load_state())
+        cmds.add(app.lang("cmd_save"), lambda a: self.save_state())
         Dialog.show_dialog(app.lang("title_sessions_menu"), commands=cmds)
 
     def save_last(self) -> None:

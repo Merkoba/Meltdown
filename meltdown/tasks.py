@@ -28,7 +28,7 @@ class Task:
 
     def check(self) -> None:
         if not args.quiet:
-            msg = f"Running a task every {self.seconds} seconds"
+            msg = f"{app.lang('task_running')} {self.seconds} {app.lang('time_seconds')}"
             utils.msg(msg)
 
         utils.sleep(1)
@@ -65,7 +65,7 @@ class Tasks:
             return
 
         if feedback:
-            display.print("On: Automatic tasks resumed.")
+            display.print(app.lang("tasks_enabled"))
 
         Tasks.enabled.set()
         app.set_title()
@@ -76,7 +76,7 @@ class Tasks:
             return
 
         if feedback:
-            display.print("Off: Automatic tasks paused.")
+            display.print(app.lang("tasks_disabled"))
 
         Tasks.enabled.clear()
         app.set_title()

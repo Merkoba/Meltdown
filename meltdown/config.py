@@ -223,7 +223,7 @@ class Config:
             file_path = str(Path(paths.configs, f"{name}.json"))
         else:
             initial_dir = paths.configs
-            file_path = app.save_file("Save Config", initial_dir)
+            file_path = app.save_file(app.lang("save_config"), initial_dir)
 
         if not file_path:
             return
@@ -255,7 +255,7 @@ class Config:
             path = Path(paths.configs, fname)
         else:
             initial_dir = paths.configs
-            file_path = app.pick_file("Load State", initial_dir)
+            file_path = app.pick_file(app.lang("load_config"), initial_dir)
 
             if not file_path:
                 return
@@ -264,7 +264,7 @@ class Config:
 
         if (not path.exists()) or (not path.is_file()):
             if not args.quiet:
-                display.print("Config file not found.")
+                display.print(app.lang("config_not_found"))
 
             return
 
@@ -512,7 +512,7 @@ class Config:
         cmds.add(app.lang("cmd_load"), lambda a: self.load_state())
         cmds.add(app.lang("cmd_reset"), lambda a: self.reset())
         cmds.add(app.lang("cmd_save"), lambda a: self.save_state())
-        Dialog.show_dialog("Config Menu", commands=cmds)
+        Dialog.show_dialog(app.lang("title_config_menu"), commands=cmds)
 
     def set_command(self, cmd: str) -> None:
         from .display import display
