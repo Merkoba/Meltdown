@@ -12,6 +12,7 @@ from .utils import utils
 from .args import args
 from .entrybox import EntryBox
 from .buttonbox import ButtonBox
+from .combobux import ComboBux
 from .framedata import FrameData
 
 Command = Callable[..., Any] | None
@@ -176,13 +177,43 @@ class WidgetUtils:
         widget.bind_class("TCombobox", "<Button-4>", lambda e: "break")
         widget.bind_class("TCombobox", "<Button-5>", lambda e: "break")
         widget.configure(cursor="hand2")
+        self.do_grid(widget, col=frame_data.col)
+        frame_data.col += 1
+        return widget
 
+    def make_combobux(
+        self,
+        frame_data: FrameData,
+        items: list[tuple[str, str]] | None = None,
+        width: int | None = None,
+    ) -> ComboBux:
+        w = width if width else app.theme.combobox_width
+
+        widget = ComboBux(
+            frame_data.frame,
+            state="readonly",
+            font=app.theme.font("combobox"),
+            style="Normal.TCombobox",
+            width=w,
+        )
+
+        if items:
+            widget.register_items(items)
+
+        # Remove mousewheel events
+        widget.bind_class("TCombobox", "<MouseWheel>", lambda e: "break")
+        widget.bind_class("TCombobox", "<Button-4>", lambda e: "break")
+        widget.bind_class("TCombobox", "<Button-5>", lambda e: "break")
+        widget.configure(cursor="hand2")
         self.do_grid(widget, col=frame_data.col)
         frame_data.col += 1
         return widget
 
     def set_select(self, widget: ttk.Combobox, value: str | float) -> None:
-        widget.set(str(value))
+        if isinstance(widget, ComboBux):
+            widget.set_value(str(value))
+        else:
+            widget.set(str(value))
 
 
 widgetutils = WidgetUtils()

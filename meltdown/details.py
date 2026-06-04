@@ -19,6 +19,9 @@ class Details:
         self.width_1 = 10
         self.width_2 = 7
 
+    def yes_no_items(self) -> list[tuple[str, str]]:
+        return [("yes", app.lang("cmd_yes")), ("no", app.lang("cmd_no"))]
+
     def make_label(
         self,
         widgets: Widgets,
@@ -43,16 +46,16 @@ class Details:
         setattr(widgets, key, entry_wid)
         ToolTip(entry_wid, app.lang(f"tip_{key}"))
 
-    def make_combobox(
+    def make_combobux(
         self,
         widgets: Widgets,
         data: FrameData,
         key: str,
-        values: list[str],
+        items: list[tuple[str, str]],
         width: int | None = None,
     ) -> None:
         width = width or 15
-        combo_wid = widgetutils.make_combobox(data, values=values, width=width)
+        combo_wid = widgetutils.make_combobux(data, items=items, width=width)
         setattr(widgets, key, combo_wid)
         ToolTip(combo_wid, app.lang(f"tip_{key}"))
 
@@ -63,7 +66,6 @@ class Details:
 
         self.make_entry(widgets, data, "avatar_user", width=4)
         self.make_entry(widgets, data, "name_user", width=self.width_1)
-
         self.make_label(widgets, data, "ai", app.lang("detail_ai"))
         self.make_entry(widgets, data, "avatar_ai", width=4)
         self.make_entry(widgets, data, "name_ai", width=self.width_1)
@@ -85,8 +87,8 @@ class Details:
             padx=(0, app.theme.padx),
         )
 
-        self.make_combobox(
-            widgets, data, "search_tool", ["yes", "no"], width=self.width_2
+        self.make_combobux(
+            widgets, data, "search_tool", self.yes_no_items(), width=self.width_2
         )
 
     def add_image(self, widgets: Widgets, data: FrameData) -> None:
@@ -98,8 +100,8 @@ class Details:
             padx=(0, app.theme.padx),
         )
 
-        self.make_combobox(
-            widgets, data, "image_tool", ["yes", "no"], width=self.width_2
+        self.make_combobux(
+            widgets, data, "image_tool", self.yes_no_items(), width=self.width_2
         )
 
     def add_memory(self, widgets: Widgets, data: FrameData) -> None:
@@ -111,8 +113,8 @@ class Details:
             padx=(0, app.theme.padx),
         )
 
-        self.make_combobox(
-            widgets, data, "memory_tool", ["yes", "no"], width=self.width_2
+        self.make_combobux(
+            widgets, data, "memory_tool", self.yes_no_items(), width=self.width_2
         )
 
     def add_document(self, widgets: Widgets, data: FrameData) -> None:
@@ -124,8 +126,8 @@ class Details:
             padx=(0, app.theme.padx),
         )
 
-        self.make_combobox(
-            widgets, data, "document_tool", ["yes", "no"], width=self.width_2
+        self.make_combobux(
+            widgets, data, "document_tool", self.yes_no_items(), width=self.width_2
         )
 
     def add_stream(self, widgets: Widgets, data: FrameData) -> None:
@@ -133,7 +135,7 @@ class Details:
             widgets, data, "stream", app.lang("detail_stream"), padx=(0, app.theme.padx)
         )
 
-        self.make_combobox(widgets, data, "stream", ["yes", "no"], width=self.width_2)
+        self.make_combobux(widgets, data, "stream", self.yes_no_items(), width=self.width_2)
 
     def add_temperature(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "temperature", app.lang("detail_temperature"))

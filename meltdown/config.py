@@ -365,6 +365,7 @@ class Config:
     def update(self, key: str) -> bool:
         from .widgets import widgets
         from .files import files
+        from .combobux import ComboBux
 
         if not hasattr(self, key):
             return False
@@ -372,7 +373,10 @@ class Config:
         widget = getattr(widgets, key)
 
         if widget:
-            value = widget.get()
+            if isinstance(widget, ComboBux):
+                value = widget.get_value()
+            else:
+                value = widget.get()
 
             if key in self.path_keys:
                 value = files.clean_path(value)

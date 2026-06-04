@@ -30,6 +30,7 @@ from .autoscroll import autoscroll
 from .close import close
 from .scrollers import scrollers
 from .widgetutils import widgetutils
+from .combobux import ComboBux
 from .logs import logs
 from .upload import upload
 
@@ -69,13 +70,14 @@ class Widgets:
         self.max_tokens_label: tk.Label
         self.max_tokens: EntryBox
         self.search_label: tk.Label
-        self.search: ttk.Combobox
+        self.search_tool: ComboBux
         self.image_label: tk.Label
-        self.image: ttk.Combobox
+        self.image_tool: ComboBux
         self.memory_label: tk.Label
-        self.memory: ttk.Combobox
+        self.memory_tool: ComboBux
+        self.document_tool: ComboBux
         self.stream_label: tk.Label
-        self.stream: ttk.Combobox
+        self.stream: ComboBux
         self.temperature_label: tk.Label
         self.temperature: EntryBox
         self.seed_label: tk.Label
