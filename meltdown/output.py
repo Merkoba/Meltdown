@@ -1365,7 +1365,7 @@ class Output(tk.Text):
 
         py_col = from_tk_col(tk_col)
 
-        for match in re.finditer(r"\w+", line_text):
+        for match in re.finditer(r"\w+|[^\w\s]+", line_text):
             if match.start() <= py_col <= match.end():
                 tk_start = to_tk_col(match.start())
                 tk_end = to_tk_col(match.end())
@@ -1374,7 +1374,7 @@ class Output(tk.Text):
                 self.mark_set("sel_anchor", f"{line_num}.{tk_start}")
                 return "break"
 
-        return ""
+        return "break"
 
     def on_middle_click(self, ctrl: bool = False, shift: bool = False) -> str:
         from .commands import commands
