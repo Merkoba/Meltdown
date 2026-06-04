@@ -1493,9 +1493,10 @@ class Output(tk.Text):
         s_effects = " ".join(list(set(l_effects)))
         font_family = "monospace" if "monospace" in effects else "normal"
 
-        self.tag_configure(
-            tag, font=app.theme.get_custom_font(font_family, s_effects, size)
-        )
+        if s_effects or (font_family == "monospace") or (size is not None) or ("normal" in effects):
+            self.tag_configure(
+                tag, font=app.theme.get_custom_font(font_family, s_effects, size)
+            )
 
         if "color" in effects:
             effect_color = args.theme_effect_color or app.theme.effect_color
