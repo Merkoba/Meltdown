@@ -27,7 +27,6 @@ class Config:
         self.trim_threshold = 15
         self.split_long_length = 35
         self.say_limit = 2000
-        self.recent_label = "--- Recent ---"
         self.think_token_start = "<think>"
         self.think_token_end = "</think>"
         self.role_user_token = "<|user|>"
@@ -77,7 +76,7 @@ class Config:
         self.default_name_user = "Joe"
         self.default_name_ai = "Melt"
         self.default_max_tokens = 4096
-        self.default_temperature = 0.8
+        self.default_temperature = 1.0
         self.default_models: list[str] = []
         self.default_history = 3
         self.default_seed = -1

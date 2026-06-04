@@ -21,7 +21,6 @@ from tkinterdnd2 import TkinterDnD  # type: ignore
 from tkinter import filedialog
 
 # Modules
-from .theme import Theme
 from .utils import utils
 from .argspec import ArgSpec
 from .argparser import ArgParser
@@ -45,6 +44,9 @@ class App:
         self.english: Language
         self.language: Language
         self.set_language()
+
+        from .theme import Theme
+
         self.root: tk.Tk
         self.main_frame: tk.Frame
         self.theme: Theme
@@ -621,26 +623,25 @@ class App:
 
     def set_language(self) -> None:
         import importlib
-        from .language_english import LanguageEnglish
+        from .langs.english import LanguageEnglish
 
         language = self.arguments.args.language
 
         if not language:
             language = "english"
 
-        module_name = f".language_{language}"
         class_name = f"Language{language.capitalize()}"
         self.english = LanguageEnglish()
 
         try:
-            module = importlib.import_module(module_name, package=__package__)
+            module = importlib.import_module(f".langs.{language}", package=__package__)
             language_class = getattr(module, class_name)
             self.language = language_class()
         except (ImportError, AttributeError):
             self.language = LanguageEnglish()
 
     def lang(self, text: str) -> str:
-        value = getattr(self.language, text)
+        value = getattr(self.language, text, "")
 
         if not value:
             value = getattr(self.english, text, "???")

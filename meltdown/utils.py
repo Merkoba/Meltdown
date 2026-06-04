@@ -550,6 +550,7 @@ class Utils:
         alt_cmd: Callable[..., Any] | None = None,
         ignore: list[str] | None = None,
     ) -> None:
+        from .app import app
         from .args import args
         from .config import config
 
@@ -557,7 +558,7 @@ class Utils:
             return
 
         if label:
-            menu.add(text=config.recent_label, disabled=True)
+            menu.add(text=app.lang("ctx_recent"), disabled=True)
 
         def forget(item: str) -> None:
             if alt_cmd:
