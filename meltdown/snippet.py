@@ -390,13 +390,15 @@ class Snippet(tk.Frame):
     def get_selected_text(self) -> str:
         try:
             ranges = self.text.tag_ranges(tk.SEL)
+
             if not ranges:
                 return ""
-            
+
             texts = []
+
             for i in range(0, len(ranges), 2):
                 texts.append(self.text.get(ranges[i], ranges[i+1]))
-            
+
             return "\n".join(texts)
         except tk.TclError:
             return ""
@@ -406,20 +408,22 @@ class Snippet(tk.Frame):
             ranges = self.text.tag_ranges("sel")
             if not ranges:
                 return ""
-            
+
             text_to_search = self.text.get(ranges[0], ranges[1])
             start_idx = ranges[-1]
-            
             pos = self.text.search(text_to_search, start_idx, stopindex=tk.END, nocase=False)
+
+            if not pos:
+                pos = self.text.search(text_to_search, "1.0", stopindex=ranges[0], nocase=False)
+
             if pos:
                 end_pos = f"{pos}+{len(text_to_search)}c"
                 self.text.tag_add("sel", pos, end_pos)
                 self.text.see(pos)
-                
+
             return "break"
         except tk.TclError:
             return ""
-
 
     def syntax_highlighter(self) -> bool:
         try:

@@ -1063,6 +1063,9 @@ class Output(tk.Text):
             start_idx = ranges[-1]
             pos = self.search(text_to_search, start_idx, stopindex=tk.END, nocase=False)
 
+            if not pos:
+                pos = self.search(text_to_search, "1.0", stopindex=ranges[0], nocase=False)
+
             if pos:
                 end_pos = f"{pos}+{len(text_to_search)}c"
                 self.tag_add("sel", pos, end_pos)
