@@ -113,7 +113,7 @@ class ModelControl:
             def on_ok(name: Any) -> None:
                 self.add_model(name)
 
-            Dialog.show_input("Add Model", on_ok, value=add_name)
+            Dialog.show_input(app.lang("title_add_model"), on_ok, value=add_name)
 
         def recent_model_cmd(ans: Any = None) -> None:
             self.show_context(ans["event"], mode="items", target=ans["modelbox"])
@@ -122,9 +122,9 @@ class ModelControl:
             self.show_providers(ans["event"])
 
         cmds = Commands()
-        cmds.add("Add", add_model_cmd, no_hide=True)
-        cmds.add("Recent", recent_model_cmd, no_hide=True)
-        cmds.add("Keys", keys_model_cmd, no_hide=True)
+        cmds.add(app.lang("cmd_add"), add_model_cmd, no_hide=True)
+        cmds.add(app.lang("cmd_recent"), recent_model_cmd, no_hide=True)
+        cmds.add(app.lang("cmd_keys"), keys_model_cmd, no_hide=True)
         model_list = self.get()
 
         d = Dialog.show_modelbox(

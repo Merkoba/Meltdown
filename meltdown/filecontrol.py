@@ -67,9 +67,9 @@ class FileControl:
             self.show_context(ans["event"], mode="items", target=ans["modelbox"])
 
         cmds = Commands()
-        cmds.add("Browse", lambda e: self.browse(), no_hide=True)
-        cmds.add("Tab", self.pick_tab, no_hide=True)
-        cmds.add("Recent", recent_model_cmd, no_hide=True)
+        cmds.add(app.lang("cmd_browse"), lambda e: self.browse(), no_hide=True)
+        cmds.add(app.lang("cmd_tab"), self.pick_tab, no_hide=True)
+        cmds.add(app.lang("cmd_recent"), recent_model_cmd, no_hide=True)
         file_list = self.get()
 
         d = Dialog.show_filebox(

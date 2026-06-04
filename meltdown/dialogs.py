@@ -216,12 +216,12 @@ class Dialog:
                 selected = dialog.entry.get_selected()
 
                 if text:
-                    menu.add(text="Copy", command=lambda e: copy(selected))
+                    menu.add(text=app.lang("ctx_copy"), command=lambda e: copy(selected))
 
-                menu.add(text="Paste", command=lambda e: paste())
+                menu.add(text=app.lange("ctx_paste"), command=lambda e: paste())
 
                 if text:
-                    menu.add(text="Clear", command=lambda e: clear())
+                    menu.add(text=app.lang("ctx_clear"), command=lambda e: clear())
 
                 menu.show(event)
 
@@ -384,8 +384,8 @@ class Dialog:
                 cmd_cancel()
 
         cmds = Commands()
-        cmds.add("Cancel", cancel)
-        cmds.add("Ok", ok)
+        cmds.add(app.lang("cmd_cancel"), cancel)
+        cmds.add(app.lang("cmd_ok"), ok)
         Dialog.show_dialog(text, cmds)
 
     @staticmethod
@@ -398,8 +398,8 @@ class Dialog:
             utils.copy(ctext)
 
         cmds = Commands()
-        cmds.add("Copy", copy)
-        cmds.add("Ok", ok)
+        cmds.add(app.lang("cmd_copy"), copy)
+        cmds.add(app.lang("cmd_ok"), ok)
         Dialog.show_dialog(text, cmds)
 
     @staticmethod
@@ -411,8 +411,8 @@ class Dialog:
             utils.copy(ans["msgbox"])
 
         cmds = Commands()
-        cmds.add("Copy", copy)
-        cmds.add("Ok", ok)
+        cmds.add(app.lang("cmd_copy"), copy)
+        cmds.add(app.lang("cmd_ok"), ok)
         Dialog.show_dialog(title, commands=cmds, msgbox=text)
 
     @staticmethod
@@ -445,12 +445,12 @@ class Dialog:
         cmds = Commands()
 
         if mode == "password":
-            cmds.add("Cancel", cancel)
-            cmds.add("Reveal", reveal, True)
-            cmds.add("Ok", ok)
+            cmds.add(app.lang("cmd_cancel"), cancel)
+            cmds.add(app.lange("cmd_reveal"), reveal, True)
+            cmds.add(app.lang("cmd_ok"), ok)
         else:
-            cmds.add("Cancel", cancel)
-            cmds.add("Ok", ok)
+            cmds.add(app.lang("cmd_cancel"), cancel)
+            cmds.add(app.lang("cmd_ok"), ok)
 
         Dialog.show_dialog(
             text,
@@ -469,7 +469,7 @@ class Dialog:
         value: str = "",
         start_maximized: bool = False,
         on_right_click: Action | None = None,
-        ok_label: str = "Ok",
+        ok_label: str = app.lang("cmd_ok"),
         commands: Commands | None = None,
         show_cancel: bool = True,
         spellcheck: bool = True,
@@ -502,10 +502,10 @@ class Dialog:
             textbox.max()
 
         dialog.build_commands(dialog, commands)
-        dialog.make_button("Max", lambda: do_max())
+        dialog.make_button(app.lang("cmd_max"), lambda: do_max())
 
         if show_cancel:
-            dialog.make_button("Cancel", textbox.cancel)
+            dialog.make_button(app.lang("cmd_cancel"), textbox.cancel)
 
         dialog.make_button(ok_label, textbox.ok, alt_cmd=textbox.ok_alt)
         dialog.show()
@@ -553,8 +553,8 @@ class Dialog:
             filebox.max()
 
         dialog.build_commands(dialog, commands)
-        dialog.make_button("Max", lambda: do_max())
-        dialog.make_button("Ok", lambda: dialog.hide())
+        dialog.make_button(app.lang("cmd_max"), lambda: do_max())
+        dialog.make_button(app.lang("cmd_ok"), lambda: dialog.hide())
         dialog.show()
         dialog.highlight_no_button()
 
@@ -599,8 +599,8 @@ class Dialog:
             modelbox.max()
 
         dialog.build_commands(dialog, commands)
-        dialog.make_button("Max", lambda: do_max())
-        dialog.make_button("Ok", lambda: dialog.hide())
+        dialog.make_button(app.lang("cmd_max"), lambda: do_max())
+        dialog.make_button(app.lang("cmd_ok"), lambda: dialog.hide())
         dialog.show()
         dialog.highlight_no_button()
 
