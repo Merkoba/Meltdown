@@ -439,8 +439,8 @@ class Output(tk.Text):
         self.markdown = Markdown(self)
 
         def on_tag_click(event: Any) -> None:
-            self.deselect_all()
-            self.show_word_menu(event)
+            if self.show_word_menu(event):
+                self.deselect_all()
 
         if args.word_menu:
             for tag in self.word_tags:
