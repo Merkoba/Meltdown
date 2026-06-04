@@ -130,15 +130,6 @@ class Bottom(tk.Frame):
 
     def hide(self) -> None:
         if not args.bottom_autohide:
-            self.bottom_button.set_style("disabled")
-            self.bottom_button.set_text("")
-            self.up_button.set_style("disabled")
-            self.up_button.set_text("")
-            self.down_button.set_style("disabled")
-            self.down_button.set_text("")
-            self.autoscroll_button.set_style("disabled")
-            self.autoscroll_button.set_text("")
-            self.buttons_enabled = False
             return
 
         if (not self.visible) or (not app.exists()):
