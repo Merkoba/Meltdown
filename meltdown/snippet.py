@@ -449,6 +449,8 @@ class Snippet(tk.Frame):
                 self.text.tag_add("sel", pos, end_pos)
                 self.text.see(pos)
                 self.last_search_pos = end_pos
+            else:
+                self.text.see(self.initial_sel[0])
 
             return "break"
         except tk.TclError:

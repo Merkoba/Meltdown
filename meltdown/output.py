@@ -1096,6 +1096,8 @@ class Output(tk.Text):
                 self.tag_add("sel", pos, end_pos)
                 self.see(pos)
                 self.last_search_pos = end_pos
+            else:
+                self.see(self.initial_sel[0])
 
             return "break"
         except tk.TclError:
