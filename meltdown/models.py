@@ -787,6 +787,7 @@ class Models:
 
         litellm.telemetry = False
         litellm.drop_params = True
+        litellm.suppress_debug_info = not args.debug
 
         if args.debug:
             litellm._turn_on_debug()  # type: ignore
@@ -2615,6 +2616,8 @@ class Models:
 
     def tool_generate_image(self, prompt: str) -> str:
         import litellm
+
+        litellm.suppress_debug_info = not args.debug
 
         try:
             response = litellm.image_generation(
