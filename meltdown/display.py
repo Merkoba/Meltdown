@@ -344,7 +344,7 @@ class Display:
             return
 
         text = "\n".join(app.intro)
-        display.print(text, tab_id=tab_id, modified=False)
+        self.print(text, tab_id=tab_id, modified=False)
         self.format_text(tab_id, mode="all", force=True)
 
     def load_tab(self, tab_id: str) -> None:
@@ -798,7 +798,7 @@ class Display:
             return
 
         if text in ["default", "reset"]:
-            display.reset_font()
+            self.reset_font()
             return
 
         try:
