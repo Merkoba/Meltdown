@@ -145,6 +145,14 @@ mais ne produisez jamais un vidage complet."""
         self.info_started = "Démarré"
         self.info_memory = "Mémoire"
         self.meta_internal = "Suggère quel(s) argument(s) fonctionne(nt), explique leurs infos, pour la requête suivante :"
+        self.color_grey = "Gris"
+        self.color_red = "Rouge"
+        self.color_green = "Vert"
+        self.color_yellow = "Jaune"
+        self.color_light = "Blanc"
+        self.color_blue = "Bleu"
+        self.color_purple = "Violet"
+        self.color_contrast = "Contraste"
 
         # ToolTips
 

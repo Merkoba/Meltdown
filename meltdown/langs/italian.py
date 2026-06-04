@@ -145,6 +145,14 @@ ma non produrre mai un dump completo."""
         self.info_started = "Iniziato"
         self.info_memory = "Memoria"
         self.meta_internal = "Suggerisci quali argomenti funzionano, spiega le loro info, per la seguente query:"
+        self.color_grey = "Grigio"
+        self.color_red = "Rosso"
+        self.color_green = "Verde"
+        self.color_yellow = "Giallo"
+        self.color_light = "Bianco"
+        self.color_blue = "Blu"
+        self.color_purple = "Viola"
+        self.color_contrast = "Contrasto"
 
         # ToolTips
 

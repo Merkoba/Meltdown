@@ -584,7 +584,6 @@ class App:
 
         padx = args.border_size
         pady = args.border_size
-
         self.main_frame.grid(row=0, column=0, sticky="nsew", padx=padx, pady=pady)
 
     def set_theme(self) -> None:
@@ -1059,14 +1058,14 @@ class App:
             return
 
         cmds = Commands()
-        cmds.add("Light", lambda a: action("light"))
-        cmds.add("Contrast", lambda a: action("contrast"))
-        cmds.add("Grey", lambda a: action("grey"))
-        cmds.add("Yellow", lambda a: action("yellow"))
-        cmds.add("Purple", lambda a: action("purple"))
-        cmds.add("Green", lambda a: action("green"))
-        cmds.add("Red", lambda a: action("red"))
-        cmds.add("Blue", lambda a: action("blue"))
+        cmds.add(app.lang("color_light"), lambda a: action("light"))
+        cmds.add(app.lang("color_contrast"), lambda a: action("contrast"))
+        cmds.add(app.lang("color_grey"), lambda a: action("grey"))
+        cmds.add(app.lang("color_yellow"), lambda a: action("yellow"))
+        cmds.add(app.lang("color_purple"), lambda a: action("purple"))
+        cmds.add(app.lang("color_green"), lambda a: action("green"))
+        cmds.add(app.lang("color_red"), lambda a: action("red"))
+        cmds.add(app.lang("color_blue"), lambda a: action("blue"))
         Dialog.show_dialog("Color Theme", cmds)
 
     def border_effect_on(self) -> None:

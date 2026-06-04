@@ -145,6 +145,14 @@ aber produzieren Sie niemals einen Dump."""
         self.info_started = "Gestartet"
         self.info_memory = "Speicher"
         self.meta_internal = "Schlage vor, welche Argument(e) funktionieren, erkläre ihre Infos, für die folgende Abfrage:"
+        self.color_grey = "Grau"
+        self.color_red = "Rot"
+        self.color_green = "Grün"
+        self.color_yellow = "Gelb"
+        self.color_light = "Weiß"
+        self.color_blue = "Blau"
+        self.color_purple = "Lila"
+        self.color_contrast = "Kontrast"
 
         # ToolTips
 

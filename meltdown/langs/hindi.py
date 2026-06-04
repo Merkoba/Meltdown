@@ -145,6 +145,14 @@ class LanguageHindi(Language):
         self.info_started = "शुरू हुआ"
         self.info_memory = "मेमोरी"
         self.meta_internal = "सुझाव दें कि निम्नलिखित क्वेरी के लिए कौन सा/से तर्क काम करता/करते हैं, उनकी जानकारी स्पष्ट करें:"
+        self.color_grey = "धूसर"
+        self.color_red = "लाल"
+        self.color_green = "हरा"
+        self.color_yellow = "पीला"
+        self.color_light = "सफेद"
+        self.color_blue = "नीला"
+        self.color_purple = "बैंगनी"
+        self.color_contrast = "कंट्रास्ट"
 
         # ToolTips
 

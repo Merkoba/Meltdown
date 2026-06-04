@@ -144,6 +144,14 @@ class LanguageKorean(Language):
         self.info_started = "시작됨"
         self.info_memory = "메모리"
         self.meta_internal = "다음 쿼리에 대해 작동하는 인수를 제안하고, 해당 정보를 설명하세요:"
+        self.color_grey = "회색"
+        self.color_red = "빨간색"
+        self.color_green = "초록색"
+        self.color_yellow = "노란색"
+        self.color_light = "흰색"
+        self.color_blue = "파란색"
+        self.color_purple = "보라색"
+        self.color_contrast = "대비"
 
         # ToolTips
 

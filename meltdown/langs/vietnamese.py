@@ -145,6 +145,14 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.info_started = "Đã bắt đầu"
         self.info_memory = "Bộ nhớ"
         self.meta_internal = "Đề xuất các đối số nào hoạt động, giải thích thông tin của chúng, cho truy vấn sau:"
+        self.color_grey = "Xám"
+        self.color_red = "Đỏ"
+        self.color_green = "Xanh lá"
+        self.color_yellow = "Vàng"
+        self.color_light = "Trắng"
+        self.color_blue = "Xanh lam"
+        self.color_purple = "Tím"
+        self.color_contrast = "Tương phản"
 
         # ToolTips
 

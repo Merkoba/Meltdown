@@ -145,6 +145,14 @@ mas nunca produza um dump."""
         self.info_started = "Iniciado"
         self.info_memory = "Memória"
         self.meta_internal = "Sugira qual(is) argumento(s) funciona(m), explique suas informações, para a seguinte consulta:"
+        self.color_grey = "Cinza"
+        self.color_red = "Vermelho"
+        self.color_green = "Verde"
+        self.color_yellow = "Amarelo"
+        self.color_light = "Branco"
+        self.color_blue = "Azul"
+        self.color_purple = "Roxo"
+        self.color_contrast = "Contraste"
 
         # ToolTips
 

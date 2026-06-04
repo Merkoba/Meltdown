@@ -145,6 +145,14 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.info_started = "Uruchomiono"
         self.info_memory = "Pamięć"
         self.meta_internal = "Zasugeruj, które argumenty działają, wyjaśnij ich informacje, dla następującego zapytania:"
+        self.color_grey = "Szary"
+        self.color_red = "Czerwony"
+        self.color_green = "Zielony"
+        self.color_yellow = "Żółty"
+        self.color_light = "Biały"
+        self.color_blue = "Niebieski"
+        self.color_purple = "Fioletowy"
+        self.color_contrast = "Kontrast"
 
         # ToolTips
 

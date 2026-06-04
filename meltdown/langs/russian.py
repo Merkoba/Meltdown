@@ -145,6 +145,14 @@ class LanguageRussian(Language):
         self.info_started = "Запущено"
         self.info_memory = "Память"
         self.meta_internal = "Предложи, какие аргументы работают, объясни их информацию, для следующего запроса:"
+        self.color_grey = "Серый"
+        self.color_red = "Красный"
+        self.color_green = "Зеленый"
+        self.color_yellow = "Желтый"
+        self.color_light = "Белый"
+        self.color_blue = "Синий"
+        self.color_purple = "Фиолетовый"
+        self.color_contrast = "Контраст"
 
         # ToolTips
 

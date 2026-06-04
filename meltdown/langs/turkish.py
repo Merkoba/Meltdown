@@ -145,6 +145,14 @@ ancak asla bir döküm (dump) oluşturma."""
         self.info_started = "Başladı"
         self.info_memory = "Bellek"
         self.meta_internal = "Aşağıdaki sorgu için hangi argüman(lar)ın çalıştığını önerin, bilgilerini açıklayın:"
+        self.color_grey = "Gri"
+        self.color_red = "Kırmızı"
+        self.color_green = "Yeşil"
+        self.color_yellow = "Sarı"
+        self.color_light = "Beyaz"
+        self.color_blue = "Mavi"
+        self.color_purple = "Mor"
+        self.color_contrast = "Kontrast"
 
         # ToolTips
 

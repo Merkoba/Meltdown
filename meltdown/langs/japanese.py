@@ -144,6 +144,14 @@ class LanguageJapanese(Language):
         self.info_started = "開始"
         self.info_memory = "メモリ"
         self.meta_internal = "次のクエリに対して、機能する引数を提案し、その情報を説明してください:"
+        self.color_grey = "グレー"
+        self.color_red = "レッド"
+        self.color_green = "グリーン"
+        self.color_yellow = "イエロー"
+        self.color_light = "ホワイト"
+        self.color_blue = "ブルー"
+        self.color_purple = "パープル"
+        self.color_contrast = "コントラスト"
 
         # ToolTips
 

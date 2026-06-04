@@ -144,6 +144,14 @@ class LanguageChinese(Language):
         self.info_started = "已启动"
         self.info_memory = "内存"
         self.meta_internal = "建议哪些参数有效，解释它们的信息，针对以下查询："
+        self.color_grey = "灰色"
+        self.color_red = "红色"
+        self.color_green = "绿色"
+        self.color_yellow = "黄色"
+        self.color_light = "白色"
+        self.color_blue = "蓝色"
+        self.color_purple = "紫色"
+        self.color_contrast = "对比度"
 
         # ToolTips
 

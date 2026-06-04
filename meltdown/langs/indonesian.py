@@ -145,6 +145,14 @@ tetapi jangan pernah menghasilkan dump."""
         self.info_started = "Dimulai"
         self.info_memory = "Memori"
         self.meta_internal = "Sarankan argumen mana yang berfungsi, jelaskan infonya, untuk kueri berikut:"
+        self.color_grey = "Abu-abu"
+        self.color_red = "Merah"
+        self.color_green = "Hijau"
+        self.color_yellow = "Kuning"
+        self.color_light = "Putih"
+        self.color_blue = "Biru"
+        self.color_purple = "Ungu"
+        self.color_contrast = "Kontras"
 
         # ToolTips
 

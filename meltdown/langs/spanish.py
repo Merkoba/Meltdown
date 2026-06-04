@@ -145,6 +145,14 @@ pero nunca produzcas un volcado."""
         self.info_started = "Iniciado"
         self.info_memory = "Memoria"
         self.meta_internal = "Sugiere qué argumento(s) funciona(n), explica su información, para la siguiente consulta:"
+        self.color_grey = "Gris"
+        self.color_red = "Rojo"
+        self.color_green = "Verde"
+        self.color_yellow = "Amarillo"
+        self.color_light = "Blanco"
+        self.color_blue = "Azul"
+        self.color_purple = "Morado"
+        self.color_contrast = "Contraste"
 
         # ToolTips
 
