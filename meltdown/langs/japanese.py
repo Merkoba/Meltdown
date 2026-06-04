@@ -251,6 +251,7 @@ class LanguageJapanese(Language):
         self.upload_private = "非公開"
         self.upload_prompts = "プロンプト"
         self.upload_thoughts = "思考"
+        self.no_suggestions = "提案なし"
         middleprev = "ミドルクリックで前を検索"
         scroll = "右クリックで1ステップスクロール。ホイールでスクロール。ミドルクリックで自動スクロール"
         tab_btns = "Shiftクリックでスクロール。Ctrlクリックで移動"

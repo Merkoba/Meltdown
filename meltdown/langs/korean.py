@@ -249,6 +249,7 @@ class LanguageKorean(Language):
         self.upload_private = "비공개"
         self.upload_prompts = "프롬프트"
         self.upload_thoughts = "생각"
+        self.no_suggestions = "제안 없음"
         middleprev = "가운데 클릭하여 이전 항목 찾기"
         scroll = "우클릭하여 한 단계 스크롤. 휠을 사용하여 스크롤. 가운데 클릭하여 자동 스크롤"
         tab_btns = "Shift 클릭하여 스크롤. Ctrl 클릭하여 이동"
