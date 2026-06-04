@@ -109,15 +109,15 @@ class Details:
         )
 
     def add_stream(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "stream", "Stream", padx=(0, app.theme.padx))
+        self.make_label(widgets, data, "stream", app.language.detail_stream, padx=(0, app.theme.padx))
         self.make_combobox(widgets, data, "stream", ["yes", "no"], width=self.width_2)
 
     def add_temperature(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "temperature", "Temp")
+        self.make_label(widgets, data, "temperature", app.language.detail_temperature)
         self.make_entry(widgets, data, "temperature")
 
     def add_seed(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(widgets, data, "seed", "Seed")
+        self.make_label(widgets, data, "seed", app.language.detail_seed)
         self.make_entry(widgets, data, "seed")
 
     def add_items(self) -> None:
