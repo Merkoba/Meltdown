@@ -41,7 +41,7 @@ class Details:
         width = width or app.theme.entry_width_small
         entry_wid = widgetutils.make_entry(data, width=width)
         setattr(widgets, key, entry_wid)
-        ToolTip(entry_wid, tips[key])
+        ToolTip(entry_wid, getattr(app.language, f"tip_{key}"))
 
     def make_combobox(
         self,
@@ -54,7 +54,7 @@ class Details:
         width = width or 15
         combo_wid = widgetutils.make_combobox(data, values=values, width=width)
         setattr(widgets, key, combo_wid)
-        ToolTip(combo_wid, tips[key])
+        ToolTip(combo_wid, getattr(app.language, f"tip_{key}"))
 
     def add_users(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "user", app.language.detail_user, padx=(0, app.theme.padx))

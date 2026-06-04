@@ -22,7 +22,7 @@ class Bottom(tk.Frame):
             self, text=self.bottom_text, command=self.to_bottom
         )
 
-        ToolTip(self.bottom_button, self.language.tip_bottom_button)
+        ToolTip(self.bottom_button, app.language.tip_bottom_button)
 
         self.bottom_button.grid(row=0, column=0, sticky="nsew")
         self.bind_wheel(self.bottom_button)
@@ -30,12 +30,12 @@ class Bottom(tk.Frame):
         self.up_button = ButtonBox(self, text="Up", command=self.on_up)
         self.up_button.grid(row=0, column=1, sticky="nsew")
         self.bind_wheel(self.up_button)
-        ToolTip(self.up_button, self.language.tip_bottom_button_up)
+        ToolTip(self.up_button, app.language.tip_bottom_button_up)
 
         self.down_button = ButtonBox(self, text="Down", command=self.on_down)
         self.down_button.grid(row=0, column=2, sticky="nsew")
         self.bind_wheel(self.down_button)
-        ToolTip(self.down_button, self.language.tip_bottom_button_down)
+        ToolTip(self.down_button, app.language.tip_bottom_button_down)
 
         self.autoscroll_slower_button = ButtonBox(
             self, text="-", command=autoscroll.slower, style="alt"
@@ -57,9 +57,9 @@ class Bottom(tk.Frame):
             "<Button-2>", lambda e: autoscroll.fastest()
         )
 
-        ToolTip(self.autoscroll_slower_button, self.language.tip_autoscroll_slower)
-        ToolTip(self.autoscroll_button, self.language.tip_autoscroll)
-        ToolTip(self.autoscroll_faster_button, self.language.tip_autoscroll_faster)
+        ToolTip(self.autoscroll_slower_button, app.language.tip_autoscroll_slower)
+        ToolTip(self.autoscroll_button, app.language.tip_autoscroll)
+        ToolTip(self.autoscroll_faster_button, app.language.tip_autoscroll_faster)
 
         if args.show_autoscroll:
             self.autoscroll_slower_button.grid(row=0, column=4, sticky="nsew")
