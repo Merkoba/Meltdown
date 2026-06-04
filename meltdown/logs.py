@@ -311,10 +311,10 @@ class Logs:
 
         if not minimal:
             if include_title:
-                full_text += f"Name: {conversation.name}\n"
+                full_text += f"{app.lang('name')}: {conversation.name}\n"
 
             date_created = utils.to_date(conversation.created)
-            full_text += f"Created: {date_created}\n"
+            full_text += f"{app.lang('created')}: {date_created}\n"
 
         models = formats.get_models(conversation)
         multi_models = len(models) > 1
@@ -322,16 +322,16 @@ class Logs:
 
         if not minimal:
             date_saved = utils.to_date(utils.now())
-            full_text += f"Saved: {date_saved}\n"
+            full_text += f"{app.lang('saved')}: {date_saved}\n"
 
         if models:
             model_lines: list[str] = []
 
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-                model_lines.extend(f"Model: {h}" for h in header_labels)
+                model_lines.extend(f"{app.lang('model')}: {h}" for h in header_labels)
             else:
-                model_lines.extend(f"Model: {m}" for m in models)
+                model_lines.extend(f"{app.lang('model')}: {m}" for m in models)
 
             full_text += "\n".join(model_lines)
 
@@ -380,7 +380,7 @@ class Logs:
                 full_text += f"# {conversation.name}\n\n"
 
             date_created = utils.to_date(conversation.created)
-            full_text += f"**Created:** {date_created}\n\n"
+            full_text += f"**{app.lang('created')}:** {date_created}\n\n"
 
         models = formats.get_models(conversation)
         multi_models = len(models) > 1
@@ -388,16 +388,16 @@ class Logs:
 
         if not minimal:
             date_saved = utils.to_date(utils.now())
-            full_text += f"**Saved:** {date_saved}\n\n"
+            full_text += f"**{app.lang('saved')}:** {date_saved}\n\n"
 
         if models:
             model_lines: list[str] = []
 
             if multi_models and args.log_references:
                 header_labels, _ = formats.build_model_refs(conversation)
-                model_lines.extend(f"**Model**: {h}" for h in header_labels)
+                model_lines.extend(f"**{app.lang('model')}:** {h}" for h in header_labels)
             else:
-                model_lines.extend(f"Model: {m}" for m in models)
+                model_lines.extend(f"**{app.lang('model')}:** {m}" for m in models)
 
             full_text += "\n\n".join(model_lines)
 

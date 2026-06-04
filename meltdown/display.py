@@ -1003,7 +1003,7 @@ class Display:
                 if utils.is_tab_page(f):
                     files_text.append(self.format_tab_page(f))
                 else:
-                    files_text.append(f"File: {f}")
+                    files_text.append(f"{app.lang("file")}: {f}")
 
             file_text = "\n".join(files_text)
             tab.get_output().print(file_text)
