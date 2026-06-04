@@ -3442,6 +3442,14 @@ Action: store_false
 
 ---
 
+### no-spellcheck-other
+
+Don't use spellchecking on other dialogs
+
+Action: store_false
+
+---
+
 ### full-input-context
 
 Show items in the input context
