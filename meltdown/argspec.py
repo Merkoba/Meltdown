@@ -1,9 +1,6 @@
 # Standard
 from typing import Any
 
-# Modules
-from .app import app
-
 
 class DuplicateArgumentError(Exception):
     def __init__(self, key: str) -> None:
@@ -30,9 +27,9 @@ class DuplicateInfoError(Exception):
 
 
 class ArgSpec:
-    def __init__(self) -> None:
-        self.title = app.manifest["title"]
-        self.version = app.manifest["version"]
+    def __init__(self, manifest: dict[str, Any]) -> None:
+        self.title = manifest["title"]
+        self.version = manifest["version"]
         self.vinfo = f"{self.title} {self.version}"
         self.defaults: dict[str, Any] = {}
         self.arguments: dict[str, Any] = {}
@@ -73,17 +70,23 @@ class ArgSpec:
             self.add_header(i)
 
         self.add_argument(
-            "top_button",
-            type=str,
-            action="append",
-            info="Add a custom button to the top row. Format: 'Label command'. Can be used multiple times",
-        )
-
-        self.add_argument(
             "version",
             action="version",
             info="Check the version of the program",
             version=self.vinfo,
+        )
+
+        self.add_argument(
+            "language",
+            type=str,
+            info="Set the language of the interface (English, Spanish, Japanese)",
+        )
+
+        self.add_argument(
+            "top_button",
+            type=str,
+            action="append",
+            info="Add a custom button to the top row. Format: 'Label command'. Can be used multiple times",
         )
 
         self.add_argument(
@@ -2338,6 +2341,3 @@ A signals file can look like this:
             action="store_false",
             info="Don't submit when there is no text in the input but there are files",
         )
-
-
-argspec = ArgSpec()

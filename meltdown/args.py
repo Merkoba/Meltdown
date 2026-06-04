@@ -7,17 +7,13 @@ from typing import Any
 
 # Modules
 from .app import app
-from .argparser import ArgParser
-from .argspec import argspec
 
 
 class Args:
     def __init__(self) -> None:
-        self.locket_prompt = """You are answering on behalf of a user who has sensitive data visible
-only to you. Do not print, list, or summarize the raw data. Answer
-the user's specific question using the data, but treat the raw values
-as invisible to anyone reading the screen. Be direct and helpful,
-but never produce a dump."""
+        app.arguments.obj = self
+
+        self.locket_prompt = app.language.args_locket_prompt
 
         self.force = False
         self.tooltips = True
@@ -390,12 +386,11 @@ but never produce a dump."""
         self.submit_just_files = True
 
     def parse(self) -> None:
-        ap = ArgParser(app.manifest["title"], argspec.arguments, self)
         self.fill_functions()
         self.fill_gestures()
 
         for attr_name, attr_value in vars(self).items():
-            argspec.defaults[attr_name] = attr_value
+            app.argspec.defaults[attr_name] = attr_value
 
         other_name = [
             ("alias", "aliases"),
@@ -501,7 +496,7 @@ but never produce a dump."""
         ]
 
         for r_item in other_name:
-            ap.get_value(*r_item)
+            app.arguments.get_value(*r_item)
 
         normals = [
             "debug",
@@ -775,7 +770,7 @@ but never produce a dump."""
         ]
 
         for n_item in normals:
-            ap.get_value(n_item)
+            app.arguments.get_value(n_item)
 
         no_strip = [
             "ordered_char",
@@ -783,7 +778,7 @@ but never produce a dump."""
         ]
 
         for ns_item in no_strip:
-            ap.get_value(ns_item, no_strip=True)
+            app.arguments.get_value(ns_item, no_strip=True)
 
         if self.argfile:
             self.load_argfile()
@@ -791,7 +786,7 @@ but never produce a dump."""
         if not sys.stdin.isatty():
             self.input = sys.stdin.read()
         else:
-            string_arg = ap.string_arg()
+            string_arg = app.arguments.string_arg()
 
             if string_arg:
                 self.input = string_arg[:2000]
@@ -806,7 +801,7 @@ but never produce a dump."""
             self.show_intro = False
             self.show_header = False
 
-        self.parser = ap.parser
+        self.parser = app.arguments.parser
 
     def fill_functions(self) -> None:
         def add(num: int, func: str, shift: bool = False) -> None:
@@ -877,11 +872,11 @@ but never produce a dump."""
 
         first_item = True
 
-        for key in argspec.arguments:
+        for key in app.argspec.arguments:
             if key == "string_arg":
                 continue
 
-            arg = argspec.arguments[key]
+            arg = app.argspec.arguments[key]
             info = arg.get("help", "")
 
             if filter_text:
@@ -901,7 +896,7 @@ but never produce a dump."""
                 text += "\n\n"
                 text += info
 
-            defvalue = argspec.defaults.get(key)
+            defvalue = app.argspec.defaults.get(key)
 
             if defvalue is not None:
                 if isinstance(defvalue, str):
@@ -968,10 +963,10 @@ but never produce a dump."""
         items = []
 
         for attr_name, attr_value in vars(self).items():
-            if attr_name not in argspec.defaults:
+            if attr_name not in app.argspec.defaults:
                 continue
 
-            if argspec.defaults[attr_name] != attr_value:
+            if app.argspec.defaults[attr_name] != attr_value:
                 value = attr_value
 
                 if isinstance(attr_value, str):
@@ -1119,7 +1114,7 @@ but never produce a dump."""
             if key == "string_arg":
                 return False
 
-            arg = argspec.arguments[key]
+            arg = app.argspec.arguments[key]
             info = arg["help"].lower()
             kl = key.lower()
 
@@ -1135,7 +1130,7 @@ but never produce a dump."""
 
             return False
 
-        matches = [k for k in argspec.arguments if check_key(k)]
+        matches = [k for k in app.argspec.arguments if check_key(k)]
 
         if not matches:
             return []
@@ -1143,7 +1138,7 @@ but never produce a dump."""
         items = []
 
         for key in matches:
-            arg = argspec.arguments[key]
+            arg = app.argspec.arguments[key]
             item = f"Argument: {key}\nInfo: {arg['help']}"
             items.append(item)
 

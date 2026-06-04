@@ -6,8 +6,8 @@ from typing import Any
 
 
 class ArgParser:
-    def __init__(self, title: str, argdefs: dict[str, Any], obj: Any):
-        parser = argparse.ArgumentParser(description=title)
+    def __init__(self, manifest: dict[str, Any], argdefs: dict[str, Any]):
+        parser = argparse.ArgumentParser(description=manifest["title"])
         argdefs["string_arg"] = {"nargs": "*"}
 
         for key in argdefs:
@@ -24,7 +24,6 @@ class ArgParser:
 
         self.parser = parser
         self.args = parser.parse_args()
-        self.obj = obj
 
     def string_arg(self) -> str:
         return " ".join(self.args.string_arg)

@@ -23,6 +23,8 @@ from tkinter import filedialog
 # Modules
 from .theme import Theme
 from .utils import utils
+from .argspec import ArgSpec
+from .argparser import ArgParser
 
 
 class App:
@@ -38,6 +40,10 @@ class App:
             console.print("Error parsing manifest.json")
             sys.exit(1)
 
+        self.argspec = ArgSpec(self.manifest)
+        self.arguments = ArgParser(self.manifest, self.argspec.arguments)
+        self.language: Language
+        self.set_language()
         self.root: tk.Tk
         self.main_frame: tk.Frame
         self.theme: Theme
@@ -612,6 +618,17 @@ class App:
 
         self.theme.setup()
 
+    def set_language(self) -> None:
+        from .language_english import LanguageEnglish
+
+        language = self.arguments.args.language
+
+        if not language:
+            language = "english"
+
+        if language == "english":
+            self.language = LanguageEnglish()
+
     def apply_theme(self) -> None:
         from .args import args
         from .widgets import widgets
@@ -1077,14 +1094,14 @@ class App:
         from .filecontrol import filecontrol
 
         if inputcontrol.input.get():
-            inputcontrol.write_button.set_font(app.theme.font("button_highlight"))  # type: ignore
+            inputcontrol.write_button.set_font(self.theme.font("button_highlight"))  # type: ignore
         else:
-            inputcontrol.write_button.set_font(app.theme.font("button"))  # type: ignore
+            inputcontrol.write_button.set_font(self.theme.font("button"))  # type: ignore
 
         if filecontrol.get():
-            inputcontrol.files_button.set_font(app.theme.font("button_highlight"))  # type: ignore
+            inputcontrol.files_button.set_font(self.theme.font("button_highlight"))  # type: ignore
         else:
-            inputcontrol.files_button.set_font(app.theme.font("button"))  # type: ignore
+            inputcontrol.files_button.set_font(self.theme.font("button"))  # type: ignore
 
     def file_dialog(
         self,
