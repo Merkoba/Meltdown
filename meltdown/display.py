@@ -536,7 +536,7 @@ class Display:
         name = self.get_tab_name(tab_id)
 
         Dialog.show_input(
-            "Pick a name", lambda s: self.do_rename_tab(tab_id, s), value=name
+            app.lang("pick_name"), lambda s: self.do_rename_tab(tab_id, s), value=name
         )
 
     def do_rename_tab(self, tab_id: str, name: str) -> None:

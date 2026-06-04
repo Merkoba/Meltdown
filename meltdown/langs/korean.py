@@ -255,6 +255,7 @@ class LanguageKorean(Language):
         self.no_suggestions = "제안 없음"
         self.about_developed = "개발"
         self.about_license = "모든 권리 보유"
+        self.pick_name = "이름 선택"
         middleprev = "가운데 클릭하여 이전 항목 찾기"
         scroll = "우클릭하여 한 단계 스크롤. 휠을 사용하여 스크롤. 가운데 클릭하여 자동 스크롤"
         tab_btns = "Shift 클릭하여 스크롤. Ctrl 클릭하여 이동"

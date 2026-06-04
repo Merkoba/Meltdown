@@ -252,6 +252,7 @@ class LanguageRussian(Language):
         self.no_suggestions = "Нет предложений"
         self.about_developed = "Разработано"
         self.about_license = "Все права защищены"
+        self.pick_name = "Выберите имя"
         middleprev = "Средний клик для поиска предыдущего"
         scroll = "Правый клик для прокрутки на шаг. Колесико для прокрутки. Средний клик для автопрокрутки"
         tab_btns = "Shift клик для прокрутки. Ctrl клик для перемещения"

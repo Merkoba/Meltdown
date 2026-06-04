@@ -250,6 +250,7 @@ class LanguageHindi(Language):
         self.no_suggestions = "कोई सुझाव नहीं"
         self.about_developed = "द्वारा विकसित"
         self.about_license = "सर्वाधिकार सुरक्षित"
+        self.pick_name = "एक नाम चुनें"
         middleprev = "पिछला खोजने के लिए मध्य क्लिक"
         scroll = "एक कदम स्क्रॉल करने के लिए राइट क्लिक। स्क्रॉल करने के लिए व्हील। ऑटोज़्क्रोल के लिए मध्य क्लिक"
         tab_btns = "स्क्रॉल करने के लिए शिफ्ट क्लिक। स्थानांतरित करने के लिए Ctrl क्लिक"

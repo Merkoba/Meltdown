@@ -30,62 +30,62 @@ class Logs:
         cmds.add(app.lang("cmd_open"), lambda a: self.open_directory())
         cmds.add(app.lang("cmd_last"), lambda a: self.open_last_log())
         cmds.add(app.lang("cmd_save"), lambda a: self.save_menu())
-
-        Dialog.show_dialog("Logs Menu", commands=cmds)
+        Dialog.show_dialog(app.lang("title_logs_menu"), commands=cmds)
 
     def save_menu(self, full: bool = True, tab_id: str | None = None) -> None:
         cmds = Commands()
 
         if full:
-            cmds.add("Save All", lambda a: self.save_all())
+            cmds.add(app.lang("cmd_save_all"), lambda a: self.save_all())
 
         cmds.add(
-            "Markdown",
+            app.lang("cmd_markdown"),
             lambda a: self.thoughts_menu(
                 lambda t: self.to_markdown(tab_id=tab_id, thoughts=t)
             ),
         )
 
         cmds.add(
-            "JSON",
+            app.lang("cmd_json"),
             lambda a: self.thoughts_menu(
                 lambda t: self.to_json(tab_id=tab_id, thoughts=t)
             ),
         )
 
         cmds.add(
-            "Text",
+            app.lang("cmd_text"),
             lambda a: self.thoughts_menu(
                 lambda t: self.to_text(tab_id=tab_id, thoughts=t)
             ),
         )
 
-        Dialog.show_dialog("Save conversation to a file?", cmds)
+        Dialog.show_dialog(app.lang("save_conversation"), cmds)
 
     def save_all(self) -> None:
         cmds = Commands()
+
         cmds.add(
-            "Markdown",
+            app.lang("cmd_markdown"),
             lambda a: self.thoughts_menu(
                 lambda t: self.to_markdown(save_all=True, thoughts=t)
             ),
         )
 
         cmds.add(
-            "JSON",
+            app.lang("cmd_json"),
             lambda a: self.thoughts_menu(
                 lambda t: self.to_json(save_all=True, thoughts=t)
             ),
         )
 
         cmds.add(
-            "Text",
+            app.lang("cmd_text"),
             lambda a: self.thoughts_menu(
                 lambda t: self.to_text(save_all=True, thoughts=t)
             ),
         )
 
-        Dialog.show_dialog("Save all conversations?", cmds)
+        Dialog.show_dialog(app.lang("save_all_conversations"), cmds)
 
     def save_file(
         self, text: str, name: str, ext: str, save_all: bool, overwrite: bool, mode: str

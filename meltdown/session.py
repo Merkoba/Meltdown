@@ -391,7 +391,7 @@ class Session:
             file_path = str(Path(paths.sessions, f"{name}.json"))
         else:
             initial_dir = paths.sessions
-            file_path = app.save_file("Save Session", initial_dir)
+            file_path = app.save_file(app.lang("save_session"), initial_dir)
 
         if not file_path:
             return
@@ -420,7 +420,7 @@ class Session:
             path = Path(paths.sessions, fname)
         else:
             initial_dir = paths.sessions
-            file_path = app.pick_file("Load Session", initial_dir)
+            file_path = app.pick_file(app.lang("load_session"), initial_dir)
 
             if not file_path:
                 return
@@ -429,7 +429,7 @@ class Session:
 
         if (not path.exists()) or (not path.is_file()):
             if not args.quiet:
-                display.print("Session file not found.")
+                display.print(app.lang("session_not_found"))
 
             return
 
@@ -485,8 +485,7 @@ class Session:
         cmds.add("Open", lambda a: self.open_directory())
         cmds.add("Load", lambda a: self.load_state())
         cmds.add("Save", lambda a: self.save_state())
-
-        Dialog.show_dialog("Session Menu", commands=cmds)
+        Dialog.show_dialog(app.lang("title_sessions_menu"), commands=cmds)
 
     def save_last(self) -> None:
         if not memory.last_session:

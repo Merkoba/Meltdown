@@ -257,6 +257,7 @@ class LanguageJapanese(Language):
         self.no_suggestions = "提案なし"
         self.about_developed = "開発"
         self.about_license = "無断転載を禁じます"
+        self.pick_name = "名前を選択"
         middleprev = "ミドルクリックで前を検索"
         scroll = "右クリックで1ステップスクロール。ホイールでスクロール。ミドルクリックで自動スクロール"
         tab_btns = "Shiftクリックでスクロール。Ctrlクリックで移動"

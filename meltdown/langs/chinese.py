@@ -251,6 +251,7 @@ class LanguageChinese(Language):
         self.no_suggestions = "无建议"
         self.about_developed = "开发者"
         self.about_license = "保留所有权利"
+        self.pick_name = "选择一个名字"
         middleprev = "中键点击查找上一个"
         scroll = "右键点击滚动一步。滚轮滚动。中键点击自动滚动"
         tab_btns = "Shift点击滚动。Ctrl点击移动"
