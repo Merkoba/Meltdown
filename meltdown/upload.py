@@ -246,8 +246,14 @@ class Upload:
         text = app.lang("upload_parts")
 
         toggles: dict[str, Any] = {
-            app.lang("upload_prompts"): (args.upload_prompts, app.lang("tip_upload_prompts")),
-            app.lang("upload_thoughts"): (args.upload_thoughts, app.lang("tip_upload_thoughts")),
+            app.lang("upload_prompts"): (
+                args.upload_prompts,
+                app.lang("tip_upload_prompts"),
+            ),
+            app.lang("upload_thoughts"): (
+                args.upload_thoughts,
+                app.lang("tip_upload_thoughts"),
+            ),
         }
 
         Dialog.show_dialog(

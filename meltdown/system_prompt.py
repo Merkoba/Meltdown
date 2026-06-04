@@ -22,11 +22,11 @@ class SystemPrompt:
             return
 
         cmds = Commands()
-        cmds.add("Show", lambda a: self.show_system())
+        cmds.add(app.lang("cmd_show"), lambda a: self.show_system())
 
         Dialog.show_textbox(
             "system",
-            "System Prompt",
+            app.lang("title_system_prompt"),
             lambda a: self.action(a),
             value=config.system,
             start_maximized=maxed,

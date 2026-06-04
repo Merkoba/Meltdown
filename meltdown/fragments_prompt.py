@@ -18,7 +18,7 @@ class FragmentsPrompt:
 
         Dialog.show_textbox(
             "fragments",
-            "Fragments",
+            app.lang("title_fragments"),
             lambda a: self.action(a),
             value=config.fragments,
             start_maximized=maxed,
