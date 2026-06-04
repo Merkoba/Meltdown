@@ -16,7 +16,7 @@ from .menus import Menu
 class Spellcheck:
     def __init__(self) -> None:
         self.language = ""
-        self.spell = None
+        self.spell: SpellChecker | None = None
 
         self.language_map = {
             "english": "en",
@@ -43,8 +43,6 @@ class Spellcheck:
             self.spell = None
 
     def show_menu(self, widget: Any, event: Any, index: str) -> None:
-        self.setup()
-
         if not self.spell:
             return
 
@@ -75,13 +73,11 @@ class Spellcheck:
                     ),
                 )
         else:
-            menu.add("No suggestions", disabled=True)
+            menu.add(app.lange("no_suggestions"), disabled=True)
 
         menu.show(event)
 
     def check(self, widget: Any, mode: str = "normal") -> None:
-        self.setup()
-
         if not self.spell:
             return
 

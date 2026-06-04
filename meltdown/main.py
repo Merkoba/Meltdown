@@ -35,6 +35,7 @@ from .autoscroll import autoscroll
 from .variables import variables
 from .run import run
 from .lockets import lockets
+from .spellcheck import spellcheck
 
 
 def main() -> None:
@@ -77,6 +78,7 @@ def main() -> None:
     commands.setup()
     variables.setup()
     inputcontrol.setup()
+    spellcheck.setup()
     lockets.setup()
     run.setup()
     app.setup(now)
