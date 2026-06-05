@@ -1584,25 +1584,15 @@ class Display:
                 name = "User"
             elif who == "ai":
                 name = "AI"
-        elif args.model_as_name and data:
-            if who == "user":
-                if name_user:
-                    name = name_user
-            elif who == "ai":
-                name = ""
-                model = data.get("model", "")
-
-                if model:
-                    name = utils.model_name(model)
-
-                if not name:
-                    name = name_ai or "AI"
         else:
             if who == "user":
-                if name_user:
-                    name = name_user
+                name = name_user
             elif who == "ai":
-                if name_ai:
+                if args.model_as_name and data:
+                    model = data.get("model", "")
+                    if model:
+                        name = utils.model_name(model)
+                if not name:
                     name = name_ai
 
             if not name:
