@@ -28,14 +28,14 @@ class SystemPrompt:
             "system",
             app.lang("title_system_prompt"),
             lambda a: self.action(a),
-            value=config.system,
+            value=config.get_auto("system"),
             start_maximized=maxed,
             on_right_click=self.on_right_click,
             commands=cmds,
         )
 
     def action(self, ans: dict[str, Any]) -> None:
-        config.set("system", ans["text"])
+        config.set("system", ans["text"].strip())
 
     def on_right_click(self, event: Any, textbox: TextBox) -> None:
         menu = Menu()
@@ -67,12 +67,9 @@ class SystemPrompt:
         menu.show(event)
 
     def reset(self, textbox: TextBox) -> None:
+        config.set("system", "auto")
         value = config.get_default("system")
-
-        if value:
-            textbox.set_text(value)
-            config.reset_one("system")
-
+        textbox.set_text(value)
         textbox.focus_end()
 
     def show_system(self) -> None:
@@ -86,7 +83,7 @@ class SystemPrompt:
         return "\n\n".join(utils.replace_keywords(x) for x in items)
 
     def frag_system(self) -> str:
-        return fragments.replace(config.system)
+        return fragments.replace(config.get_auto("system"))
 
 
 system_prompt = SystemPrompt()

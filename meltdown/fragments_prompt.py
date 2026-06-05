@@ -20,14 +20,14 @@ class FragmentsPrompt:
             "fragments",
             app.lang("title_fragments"),
             lambda a: self.action(a),
-            value=config.fragments,
+            value=config.get_auto("fragments"),
             start_maximized=maxed,
             on_right_click=self.on_right_click,
             commands=cmds,
         )
 
     def action(self, ans: dict[str, Any]) -> None:
-        config.set("fragments", ans["text"])
+        config.set("fragments", ans["text"].strip())
 
     def on_right_click(self, event: Any, textbox: TextBox) -> None:
         menu = Menu()
@@ -44,12 +44,9 @@ class FragmentsPrompt:
         menu.show(event)
 
     def reset(self, textbox: TextBox) -> None:
+        config.set("fragments", "auto")
         value = config.get_default("fragments")
-
-        if value:
-            textbox.set_text(value)
-            config.reset_one("fragments")
-
+        textbox.set_text(value)
         textbox.focus_end()
 
     def show_info(self) -> None:

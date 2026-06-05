@@ -76,12 +76,13 @@ class Config:
         self.default_stop = "<|im_start|> ;; <|im_end|>"
         self.default_mode = "text"
 
+        self.system = "auto"
+        self.fragments = "auto"
         self.models = self.default_models
         self.name_user = self.default_name_user
         self.name_ai = self.default_name_ai
         self.max_tokens = self.default_max_tokens
         self.temperature = self.default_temperature
-        self.system = self.default_system
         self.history = self.default_history
         self.seed = self.default_seed
         self.before = self.default_before
@@ -100,7 +101,6 @@ class Config:
         self.avatar_ai = self.default_avatar_ai
         self.stop = self.default_stop
         self.mode = self.default_mode
-        self.fragments = self.default_fragments
 
         self.locals = [
             "theme",
@@ -126,6 +126,11 @@ class Config:
         self.path_keys = [
             "model",
             "file",
+        ]
+
+        self.auto_keys = [
+            "system",
+            "fragments",
         ]
 
         self.tools = [
@@ -400,7 +405,12 @@ class Config:
         from .display import display
         from .inputcontrol import inputcontrol
 
-        vtype = self.get_default(key).__class__
+        default = self.get_default(key)
+        vtype = default.__class__
+
+        if key in self.auto_keys:
+            if value == default:
+                value = "auto"
 
         if vtype is str:
             value = str(value)
@@ -408,7 +418,7 @@ class Config:
             try:
                 value = int(value)
             except BaseException:
-                widgets.fill_widget(key, self.get_default(key))
+                widgets.fill_widget(key, default)
 
                 if prints:
                     display.print("Invalid value.")
@@ -418,7 +428,7 @@ class Config:
             try:
                 value = float(value)
             except BaseException:
-                widgets.fill_widget(key, self.get_default(key))
+                widgets.fill_widget(key, default)
 
                 if prints:
                     display.print("Invalid value.")
@@ -604,6 +614,14 @@ class Config:
         seed = random.randint(0, 10000)
         self.set("temperature", temp, prints=False)
         self.set("seed", seed, prints=False)
+
+    def get_auto(self, key: str) -> Any:
+        value = getattr(self, key)
+
+        if value == "auto":
+            return self.get_default(key)
+
+        return value
 
 
 config = Config()

@@ -63,6 +63,9 @@ class Files:
         self.remove_from_list("inputs", text)
 
     def add_system(self, text: str) -> None:
+        if text == "auto":
+            return
+
         if text == config.default_system:
             return
 

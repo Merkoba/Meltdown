@@ -14,11 +14,12 @@ class Fragments:
 
     def parse_fragments(self) -> dict[str, str]:
         fragment_dict: dict[str, str] = {}
+        fragments = config.get_auto("fragments")
 
-        if not config.fragments:
+        if not fragments:
             return fragment_dict
 
-        lines = config.fragments.split("\n")
+        lines = fragments.split("\n")
         current_key = None
         current_value: list[str] = []
 
