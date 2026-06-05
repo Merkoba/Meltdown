@@ -427,6 +427,10 @@ class Display:
             if tab.conversation_id == conversation_id:
                 return tab
 
+        for tab in self.tabs.values():
+            if tab.conversation_id.endswith(f"_{conversation_id}"):
+                return tab
+
         return None
 
     def get_output(self, tab_id: str) -> Output | None:
@@ -1751,19 +1755,25 @@ class Display:
             self.load_tab(tab_id)
 
     def format_tab_page(self, text: str) -> str:
-        split = list(map(str.strip, text.split(":")))
+        split = list(map(str.strip, text.split(":", 1)))
 
         if len(split) < 2:
             return "Tab: (invalid)"
 
         tid = split[1]
-        ptab = self.get_tab(tid)
+        ptab = self.get_tab_by_conversation_id(tid)
+        short_id = tid
+
+        if "_" in tid:
+            parts = tid.split("_")
+            if len(parts) >= 2:
+                short_id = "_".join(parts[1:])
 
         if ptab:
             pname = ptab.page.name
-            ans = f"Tab: {args.tablink}{tid}{args.tablink} {pname}"
+            ans = f"Tab: {args.tablink}{short_id}{args.tablink} {pname}"
         else:
-            ans = f"Tab: {tid} (Not found)"
+            ans = f"Tab: {short_id} (Not found)"
 
         return ans
 
