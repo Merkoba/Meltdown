@@ -2374,3 +2374,9 @@ A signals file can look like this:
             action="store_true",
             info="Enable model fallbacks using all configured models via litellm",
         )
+
+        self.add_argument(
+            "model_as_name",
+            action="store_true",
+            info="Use the model name as the name for the AI",
+        )

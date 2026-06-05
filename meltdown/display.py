@@ -970,6 +970,7 @@ class Display:
         to_bottom: bool = True,
         original: str | None = None,
         files: list[str] | None = None,
+        model: str | None = None,
     ) -> None:
         if not tab_id:
             tab_id = self.current_tab
@@ -995,7 +996,8 @@ class Display:
             if tab.modified:
                 tab.get_output().separate()
 
-        tab.get_output().prompt(who)
+        data = {"tab_id": tab_id, "model": model}
+        tab.get_output().prompt(who, data)
 
         if text:
             if who == "user":
@@ -1555,6 +1557,7 @@ class Display:
         log_dict["ai"] = ai_text
         log_dict["date"] = utils.now()
         log_dict["model"] = "Say"
+
         tabconvo.convo.add(log_dict)
 
         self.prompt("user", user_text, tab_id=tab_id)
@@ -1572,6 +1575,7 @@ class Display:
         generic: bool = False,
         name_user: str = "",
         name_ai: str = "",
+        data: dict[str, Any] | None = None,
     ) -> str:
         name = ""
 
@@ -1580,6 +1584,19 @@ class Display:
                 name = "User"
             elif who == "ai":
                 name = "AI"
+        elif args.model_as_name and data:
+            if who == "user":
+                if name_user:
+                    name = name_user
+            elif who == "ai":
+                name = ""
+                model = data.get("model", "")
+
+                if model:
+                    name = utils.model_name(model)
+
+                if not name:
+                    name = name_ai or "AI"
         else:
             if who == "user":
                 if name_user:

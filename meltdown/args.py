@@ -384,6 +384,7 @@ class Args:
         self.bottom_magnet_lines = 2
         self.submit_just_files = True
         self.model_fallbacks = False
+        self.model_as_name = False
 
     def parse(self) -> None:
         self.fill_functions()
@@ -769,6 +770,7 @@ class Args:
             "bottom_magnet_lines",
             "upload_thoughts",
             "model_fallbacks",
+            "model_as_name",
         ]
 
         for n_item in normals:

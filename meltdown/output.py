@@ -953,11 +953,10 @@ class Output(tk.Text):
         else:
             self.copy_all()
 
-    def prompt(self, who: str) -> None:
+    def prompt(self, who: str, data: dict[str, Any] | None = None) -> None:
         from .display import display
 
-        prompt = display.get_prompt(who)
-        self.print(prompt)
+        prompt = display.get_prompt(who, data=data)
         start_index = self.index(f"end - {len(prompt) + 1}c")
         d = utils.delimiter()
         n = len(d) + 2

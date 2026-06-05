@@ -775,12 +775,14 @@ class Models:
             tab_id=tab_id,
             original=o_text,
             files=original_files,
+            model=model,
         )
 
         display.prompt(
             "ai",
             text=args.thinking_text,
             tab_id=tab_id,
+            model=model,
         )
 
         convo_item = tabconvo.convo.add(log_dict)
@@ -1149,7 +1151,7 @@ class Models:
                     if token:
                         if not first_content:
                             display.remove_last_ai(tab_id)
-                            display.prompt("ai", tab_id=tab_id)
+                            display.prompt("ai", tab_id=tab_id, model=job.model)
                             first_content = True
                             first_token_time = utils.now()
 
@@ -1187,7 +1189,7 @@ class Models:
                         desc = "Using tools..."
 
                     display.remove_last_ai(tab_id)
-                    display.prompt("ai", text=desc, tab_id=tab_id)
+                    display.prompt("ai", text=desc, tab_id=tab_id, model=job.model)
 
                 content_str = "".join(tokens)
 
@@ -1198,7 +1200,7 @@ class Models:
                 if tool_response:
                     if not first_content:
                         display.remove_last_ai(tab_id)
-                        display.prompt("ai", tab_id=tab_id)
+                        display.prompt("ai", tab_id=tab_id, model=job.model)
                     elif (
                         content_str
                         and (not content_str[-1].isspace())
@@ -1463,7 +1465,7 @@ class Models:
                                 utils.error(e)
                                 err_msg = f"\n\nError getting follow-up response: {e}"
                                 display.remove_last_ai(tab_id)
-                                display.prompt("ai", tab_id=tab_id)
+                                display.prompt("ai", tab_id=tab_id, model=job.model)
                                 display.insert(err_msg, tab_id=tab_id)
                                 return err_msg, 0.0, response_models
 
@@ -1584,7 +1586,7 @@ class Models:
                                 if content:
                                     response = content.strip()
                                     display.remove_last_ai(tab_id)
-                                    display.prompt("ai", tab_id=tab_id)
+                                    display.prompt("ai", tab_id=tab_id, model=job.model)
                                     display.insert(response, tab_id=tab_id)
                                     return str(response), 0.0, response_models
 
@@ -1600,7 +1602,7 @@ class Models:
 
             if response:
                 display.remove_last_ai(tab_id)
-                display.prompt("ai", tab_id=tab_id)
+                display.prompt("ai", tab_id=tab_id, model=job.model)
                 display.insert(response, tab_id=tab_id)
                 return str(response), 0.0, response_models
         except BaseException as e:
@@ -1663,8 +1665,8 @@ class Models:
 
         try:
             display.stream_started(tab_id)
-            display.prompt("user", text=prompt, tab_id=tab_id, original=prompt)
-            display.prompt("ai", text=args.generating_text, tab_id=tab_id)
+            display.prompt("user", text=prompt, tab_id=tab_id, original=prompt, model=job.model)
+            display.prompt("ai", text=args.generating_text, tab_id=tab_id, model=job.model)
             time_start = utils.now()
 
             response = image_generation(
@@ -1697,7 +1699,7 @@ class Models:
             time_end = utils.now()
             time_diff = time_end - time_start
             display.remove_last_ai(tab_id)
-            display.prompt("ai", text=img_path, tab_id=tab_id)
+            display.prompt("ai", text=img_path, tab_id=tab_id, model=job.model)
             log_dict: dict[str, Any] = {}
             log_dict["user"] = prompt
             log_dict["ai"] = img_path
