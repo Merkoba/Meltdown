@@ -860,11 +860,13 @@ class Models:
                     timeout=args.stream_timeout,
                 )
             except AuthenticationError as e:
-                utils.error(e)
                 last_error = e
+
+                if current_model == models_to_try[-1]:
+                    utils.error(e)
+
                 continue
             except BaseException as e:
-                utils.error(e)
                 last_error = e
 
                 if "tools" in gen_config:
@@ -881,10 +883,16 @@ class Models:
 
                         removed_tools = True
                     except BaseException as e2:
-                        utils.error(e2)
                         last_error = e2
+
+                        if current_model == models_to_try[-1]:
+                            utils.error(e2)
+
                         continue
                 else:
+                    if current_model == models_to_try[-1]:
+                        utils.error(e)
+
                     continue
 
             if stop_event.is_set():
@@ -903,8 +911,10 @@ class Models:
                         output, job, stop_event
                     )
             except BaseException as e:
-                utils.error(e)
                 last_error = e
+
+                if current_model == models_to_try[-1]:
+                    utils.error(e)
                 continue
 
             break
