@@ -717,6 +717,8 @@ class Models:
             else:
                 text_files.append(pf)
 
+        combined_tab_text = ""
+
         for tbf in tab_files:
             ref_tab_id = tbf.split(":", 1)[1].strip()
 
@@ -728,9 +730,15 @@ class Models:
             if ref_tabconvo and ref_tabconvo.convo:
                 tb_items = ref_tabconvo.convo.items
 
-                for rfi in tb_items:
-                    messages.append({"role": "user", "content": rfi.user})
-                    messages.append({"role": "assistant", "content": rfi.ai})
+                if tb_items:
+                    combined_tab_text += "The following is a past conversation provided to you as context:\n\n"
+
+                    for rfi in tb_items:
+                        combined_tab_text += f"User: {rfi.user}\n\n"
+                        combined_tab_text += f"AI: {rfi.ai}\n\n"
+
+        if combined_tab_text:
+            messages.append({"role": "user", "content": combined_tab_text.strip()})
 
         for tf in text_files:
             file_text = self.read_file(tf)
