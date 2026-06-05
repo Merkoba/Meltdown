@@ -1,5 +1,6 @@
 # Standard
-from typing import TYPE_CHECKING
+import tkinter as tk
+from typing import Any, TYPE_CHECKING
 
 # Modules
 from .app import app
@@ -34,21 +35,21 @@ class Scrollers:
         canvas.configure(height=scroller.winfo_reqheight())
         left = getattr(widgets, f"scroller_button_left_{name}")
         right = getattr(widgets, f"scroller_button_right_{name}")
-
         left.set_bind("<Button-4>", lambda e: self.to_left(name))
         left.set_bind("<Button-5>", lambda e: self.to_right(name))
         left.set_bind("<Button-2>", lambda e: self.to_start(name))
-
         right.set_bind("<Button-4>", lambda e: self.to_left(name))
         right.set_bind("<Button-5>", lambda e: self.to_right(name))
         right.set_bind("<Button-2>", lambda e: self.to_end(name))
 
-        scroller.bind("<Button-4>", lambda e: self.to_left(name))
-        scroller.bind("<Button-5>", lambda e: self.to_right(name))
+        def bind_scroll(widget: Any) -> None:
+            widget.bind("<Button-4>", lambda e: self.to_left(name))
+            widget.bind("<Button-5>", lambda e: self.to_right(name))
 
-        for child in scroller.winfo_children():
-            child.bind("<Button-4>", lambda e: self.to_left(name))
-            child.bind("<Button-5>", lambda e: self.to_right(name))
+            for child in widget.winfo_children():
+                bind_scroll(child)
+
+        bind_scroll(scroller)
 
     def to_left(self, name: str) -> None:
         from .widgets import widgets
@@ -96,7 +97,6 @@ class Scrollers:
         scroll_pos_left = canvas.xview()[0]
         scroll_pos_right = canvas.xview()[1]
         ToolTip.hide_all()
-
         left = getattr(widgets, f"scroller_button_left_{name}")
         right = getattr(widgets, f"scroller_button_right_{name}")
 
@@ -128,7 +128,6 @@ class Scrollers:
         setattr(widgets, f"scroller_button_left_{name}", left_button)
         ToolTip(left_button, app.lang("tip_scroller_button"))
         scroller_frame, canvas = widgetutils.make_scrollable_frame(frame_data.frame, 1)
-
         setattr(widgets, f"scroller_{name}", scroller_frame)
         setattr(widgets, f"scroller_canvas_{name}", canvas)
         right_frame = widgetutils.make_frame(frame_data.frame, col=2, row=0)
