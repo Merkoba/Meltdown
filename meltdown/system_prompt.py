@@ -78,7 +78,7 @@ class SystemPrompt:
     def show_system(self) -> None:
         text = self.frag_system()
         text = utils.replace_keywords(text)
-        Dialog.show_msgbox("System Prompt", text)
+        Dialog.show_msgbox(app.lang("title_system_prompt"), text)
 
     def get_system(self, text: str) -> str:
         frags = fragments.get_fragments(text)

@@ -851,8 +851,7 @@ class Display:
         cmds.add("Mono", lambda a: action("monospace"))
         cmds.add("Serif", lambda a: action("serif"))
         cmds.add("Sans", lambda a: action("sans-serif"))
-
-        Dialog.show_dialog("Font Family", cmds)
+        Dialog.show_dialog(app.lang("menu_font_family"), cmds)
 
     def set_font_family(self, name: str | None = None) -> None:
         if name not in ["sans-serif", "sans", "monospace", "mono", "serif"]:
@@ -1551,15 +1550,12 @@ class Display:
 
         user_text = args.say_user_message
         ai_text = text[: config.say_limit].strip()
-
         log_dict: dict[str, Any] = {}
         log_dict["user"] = user_text
         log_dict["ai"] = ai_text
         log_dict["date"] = utils.now()
         log_dict["model"] = "Say"
-
         tabconvo.convo.add(log_dict)
-
         self.prompt("user", user_text, tab_id=tab_id)
         self.prompt("ai", ai_text, tab_id=tab_id)
         self.format_text(tab_id)
