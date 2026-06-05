@@ -269,12 +269,15 @@ class Formats:
                     if model in ref_map:
                         ref_num = ref_map[model]
 
-                        if current_name_ai:
-                            current_name_ai = f"{current_name_ai} ({ref_num})"
+                        if not include_prompts:
+                            current_name_ai = f"{model} ({ref_num})"
                         else:
-                            current_name_ai = f"AI ({ref_num})"
+                            if current_name_ai:
+                                current_name_ai = f"{current_name_ai} ({ref_num})"
+                            else:
+                                current_name_ai = f"AI ({ref_num})"
 
-                if include_prompts:
+                if include_prompts or (use_refs and key == "ai"):
                     prompt = display.get_prompt(
                         key,
                         show_avatar=avatars,
@@ -289,7 +292,7 @@ class Formats:
                         prompt = prompt[len(marker) :]
 
                     if extra_info and (key == "ai"):
-                        prompt += f" ({item.model})\n\n"
+                        prompt += f" ({getattr(item, 'model', '')})\n\n"
 
                     log += prompt
 
@@ -382,12 +385,15 @@ class Formats:
                     if model in ref_map:
                         ref_num = ref_map[model]
 
-                        if current_name_ai:
-                            current_name_ai = f"{current_name_ai} ({ref_num})"
+                        if not include_prompts:
+                            current_name_ai = f"{model} ({ref_num})"
                         else:
-                            current_name_ai = f"AI ({ref_num})"
+                            if current_name_ai:
+                                current_name_ai = f"{current_name_ai} ({ref_num})"
+                            else:
+                                current_name_ai = f"AI ({ref_num})"
 
-                if include_prompts:
+                if include_prompts or (use_refs and key == "ai"):
                     prompt = display.get_prompt(
                         key,
                         show_avatar=avatars,
@@ -397,7 +403,7 @@ class Formats:
                     )
 
                     if extra_info and (key == "ai"):
-                        prompt += f" ({item.model})\n\n"
+                        prompt += f" ({getattr(item, 'model', '')})\n\n"
 
                     log += prompt
 
