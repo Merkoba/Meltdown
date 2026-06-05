@@ -40,7 +40,9 @@ ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
 class Job:
-    def __init__(self, tab_id: str, prompt: PromptArg, model: str = "", multiple: bool = False) -> None:
+    def __init__(
+        self, tab_id: str, prompt: PromptArg, model: str = "", multiple: bool = False
+    ) -> None:
         self.tab_id = tab_id
         self.prompt = prompt
         self.model = model
@@ -1665,8 +1667,15 @@ class Models:
 
         try:
             display.stream_started(tab_id)
-            display.prompt("user", text=prompt, tab_id=tab_id, original=prompt, model=job.model)
-            display.prompt("ai", text=args.generating_text, tab_id=tab_id, model=job.model)
+
+            display.prompt(
+                "user", text=prompt, tab_id=tab_id, original=prompt, model=job.model
+            )
+
+            display.prompt(
+                "ai", text=args.generating_text, tab_id=tab_id, model=job.model
+            )
+
             time_start = utils.now()
 
             response = image_generation(

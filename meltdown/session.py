@@ -176,7 +176,9 @@ class Conversation:
             if replay:
                 display.format_text(tab.tab_id)
 
-            display.prompt("ai", item.ai, tab_id=tab.tab_id, to_bottom=False, model=item.model)
+            display.prompt(
+                "ai", item.ai, tab_id=tab.tab_id, to_bottom=False, model=item.model
+            )
 
             if replay:
                 display.format_text(tab.tab_id)

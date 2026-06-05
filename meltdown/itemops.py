@@ -92,7 +92,11 @@ class ItemOps:
 
                     if user_text:
                         text = ""
-                        text += display.get_prompt("user", put_colons=False, data={"model": item.model})
+
+                        text += display.get_prompt(
+                            "user", put_colons=False, data={"model": item.model}
+                        )
+
                         text += f": {user_text}"
 
                         if files:
@@ -103,7 +107,11 @@ class ItemOps:
 
                     if ai_text:
                         text = ""
-                        text += display.get_prompt("ai", put_colons=False, data={"model": item.model})
+
+                        text += display.get_prompt(
+                            "ai", put_colons=False, data={"model": item.model}
+                        )
+
                         text += f": {ai_text}"
                         texts.append(text)
 
