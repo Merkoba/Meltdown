@@ -124,7 +124,7 @@ class ModelControl:
         cmds = Commands()
         cmds.add(app.lang("cmd_add"), add_model_cmd, no_hide=True)
         cmds.add(app.lang("cmd_recent"), recent_model_cmd, no_hide=True)
-        cmds.add(app.lang("cmd_keys"), keys_model_cmd, no_hide=True)
+        cmds.add("API", keys_model_cmd, no_hide=True)
         model_list = self.get()
 
         d = Dialog.show_modelbox(
