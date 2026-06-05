@@ -271,11 +271,10 @@ class Formats:
 
                         if not include_prompts:
                             current_name_ai = f"{model} ({ref_num})"
+                        elif current_name_ai:
+                            current_name_ai = f"{current_name_ai} ({ref_num})"
                         else:
-                            if current_name_ai:
-                                current_name_ai = f"{current_name_ai} ({ref_num})"
-                            else:
-                                current_name_ai = f"AI ({ref_num})"
+                            current_name_ai = f"AI ({ref_num})"
 
                 if include_prompts or (use_refs and key == "ai"):
                     prompt = display.get_prompt(
@@ -387,11 +386,10 @@ class Formats:
 
                         if not include_prompts:
                             current_name_ai = f"{model} ({ref_num})"
+                        elif current_name_ai:
+                            current_name_ai = f"{current_name_ai} ({ref_num})"
                         else:
-                            if current_name_ai:
-                                current_name_ai = f"{current_name_ai} ({ref_num})"
-                            else:
-                                current_name_ai = f"AI ({ref_num})"
+                            current_name_ai = f"AI ({ref_num})"
 
                 if include_prompts or (use_refs and key == "ai"):
                     prompt = display.get_prompt(
