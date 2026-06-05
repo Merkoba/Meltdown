@@ -61,7 +61,7 @@ class Upload:
         cmds.add("Harambe", lambda a: action("harambe"))
         cmds.add("Rentry", lambda a: action("rentry"))
         cmds.add("Melt", lambda a: action("melt"))
-        Dialog.show_dialog("Pick upload service", commands=cmds)
+        Dialog.show_dialog(app.lang("title_upload_service"), commands=cmds)
 
     def upload_picker(self, tab_id: str | None = None, mode: str = "") -> None:
         messages = display.has_messages()

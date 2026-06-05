@@ -80,7 +80,7 @@ class FindManager:
         if query:
             self.find_all_text(query, reverse=reverse)
         else:
-            Dialog.show_input("Find text in all tabs", lambda s: self.find_all_text(s))
+            Dialog.show_input(app.lang("find_all"), lambda s: self.find_all_text(s))
 
     def find_all_text(self, query: str, reverse: bool = False) -> None:
         from .session import session

@@ -400,11 +400,10 @@ class FontMenu:
 
         def set_font() -> None:
             Dialog.show_input(
-                "Set Font Size", lambda a: action(a), value=str(config.font_size)
+                app.lang("title_set_font"), lambda a: action(a), value=str(config.font_size)
             )
 
         self.menu = Menu()
-
         self.menu.add(app.lang("menu_set_font"), lambda e: set_font())
         self.menu.add(app.lang("menu_bigger_font"), lambda e: display.increase_font())
         self.menu.add(app.lang("menu_smaller_font"), lambda e: display.decrease_font())

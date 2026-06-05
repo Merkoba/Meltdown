@@ -1067,7 +1067,7 @@ class App:
         cmds.add(app.lang("color_green"), lambda a: action("green"))
         cmds.add(app.lang("color_red"), lambda a: action("red"))
         cmds.add(app.lang("color_blue"), lambda a: action("blue"))
-        Dialog.show_dialog("Color Theme", cmds)
+        Dialog.show_dialog(app.lang("title_color_theme"), cmds)
 
     def border_effect_on(self) -> None:
         from .args import args
