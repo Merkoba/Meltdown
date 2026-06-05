@@ -409,7 +409,7 @@ class Config:
         vtype = default.__class__
 
         if key in self.auto_keys:
-            if value == default:
+            if value.strip() == default.strip():
                 value = "auto"
 
         if vtype is str:
