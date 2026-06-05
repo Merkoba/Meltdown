@@ -808,9 +808,9 @@ Action: store_true
 
 ---
 
-### compact-model
+### compact-top
 
-Hide the model frame in compact mode
+Hide the top frame in compact mode
 
 Default: False
 
@@ -3651,3 +3651,13 @@ Use the model name as the name for the AI
 Default: False
 
 Action: store_true
+
+---
+
+### back-delay
+
+How long to wait for consecutive back actions before resetting the back index (ms)
+
+Default: 350
+
+Type: int

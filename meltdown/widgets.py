@@ -80,6 +80,8 @@ class Widgets:
         self.seed_label: tk.Label
         self.seed: EntryBox
         self.scroller_buttons: tk.Frame
+        self.buttons_frame: tk.Frame
+        self.top_frame: tk.Frame
         self.scroller_details_1: tk.Frame
         self.scroller_details_2: tk.Frame
 
