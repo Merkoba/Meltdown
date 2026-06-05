@@ -400,7 +400,9 @@ class FontMenu:
 
         def set_font() -> None:
             Dialog.show_input(
-                app.lang("title_set_font"), lambda a: action(a), value=str(config.font_size)
+                app.lang("title_set_font"),
+                lambda a: action(a),
+                value=str(config.font_size),
             )
 
         self.menu = Menu()

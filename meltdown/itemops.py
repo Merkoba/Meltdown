@@ -217,7 +217,11 @@ class ItemOps:
             action(args.use_program)
             return
 
-        Dialog.show_input(app.lang("title_run_program"), lambda a: action(a), value=memory.last_program)
+        Dialog.show_input(
+            app.lang("title_run_program"),
+            lambda a: action(a),
+            value=memory.last_program,
+        )
 
     def show_info(self, number: str) -> None:
         if not number:

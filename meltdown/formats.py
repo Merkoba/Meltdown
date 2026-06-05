@@ -620,7 +620,7 @@ class Formats:
         cmds.add(app.lang("cmd_copy"), lambda a: self.do_copy(mode))
         cmds.add(app.lang("cmd_upload"), lambda a: upload.upload(format_=mode))
         name = self.get_name(mode, True)
-        Dialog.show_dialog(f"{app.lang("to_use")} {name}", cmds)
+        Dialog.show_dialog(f"{app.lang('to_use')} {name}", cmds)
 
     def get_name(self, mode: str, capitalize: bool = False) -> str:
         name = ""
