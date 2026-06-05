@@ -1,5 +1,4 @@
 # Standard
-import tkinter as tk
 from typing import Any, TYPE_CHECKING
 
 # Modules
