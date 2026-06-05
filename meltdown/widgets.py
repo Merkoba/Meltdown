@@ -217,7 +217,7 @@ class Widgets:
         self.inputs_menu = Menu()
 
     def update_theme(self) -> None:
-        self.top_frame.configure(background=app.theme.background_color)
+        self.buttons_frame.configure(background=app.theme.background_color)
         self.display_frame.configure(background=app.theme.background_color)
         self.frame_data_file.frame.configure(background=app.theme.background_color)
         self.input_frame.configure(background=app.theme.background_color)
