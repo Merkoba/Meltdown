@@ -80,6 +80,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Select Next](#selectnext)
 1. [Model Fallbacks](#modelfallbacks)
 1. [Model Names](#modelnames)
+1. [Back Button](#backbutton)
 
 ### Docs
 
@@ -1003,3 +1004,15 @@ instead of using the `ai name`.
 For instance:
 
 🫠 grok-4.20 : ¡Hola!
+
+---
+
+## Back Button <a name="backbutton"></a>
+
+There is a `Back` button to go back to recently visited tabs.
+
+So you can view some conversation and press it to go back to where you were.
+
+If you press it multiple times it keeps going back in history.
+
+To adjust the debouncer delay for this you can use `--back-delay`.
