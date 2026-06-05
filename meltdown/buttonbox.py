@@ -23,6 +23,7 @@ class ButtonBox(tk.Frame):
     ) -> None:
         super().__init__(parent)
         self.text = text
+        self.custom_color = ""
         style = style if style else "normal"
         when = when if when else "<ButtonRelease-1>"
         self.custom_width = width is not None
@@ -57,6 +58,9 @@ class ButtonBox(tk.Frame):
         self.label.bind("<Leave>", lambda e: self.on_leave(), add="+")
 
     def on_enter(self) -> None:
+        if self.custom_color:
+            return
+
         if self.style == "normal":
             self.set_background(app.theme.button_hover_background)
         elif self.style == "highlight":
@@ -67,6 +71,10 @@ class ButtonBox(tk.Frame):
             self.set_background(app.theme.button_alt_hover_background)
 
     def on_leave(self) -> None:
+        if self.custom_color:
+            self.set_background(self.custom_color)
+            return
+
         if self.style == "normal":
             self.set_background(app.theme.button_background)
         elif self.style == "highlight":
@@ -110,22 +118,33 @@ class ButtonBox(tk.Frame):
         self.label.bind(when, lambda e: cmd(e), add="+")
 
     def set_style(self, style: str) -> None:
-        self.label.configure(foreground=app.theme.button_foreground)
+        if not self.custom_color:
+            self.label.configure(foreground=app.theme.button_foreground)
 
         if style == "normal":
-            self.set_background(app.theme.button_background)
+            if not self.custom_color:
+                self.set_background(app.theme.button_background)
+
             self.configure(cursor="hand2")
         elif style == "highlight":
-            self.set_background(app.theme.button_highlight_background)
+            if not self.custom_color:
+                self.set_background(app.theme.button_highlight_background)
+
             self.configure(cursor="hand2")
         elif style == "active":
-            self.set_background(app.theme.button_active_background)
+            if not self.custom_color:
+                self.set_background(app.theme.button_active_background)
+
             self.configure(cursor="hand2")
         elif style == "disabled":
-            self.set_background(app.theme.button_disabled_background)
+            if not self.custom_color:
+                self.set_background(app.theme.button_disabled_background)
+
             self.configure(cursor="arrow")
         elif style == "alt":
-            self.set_background(app.theme.button_alt_background)
+            if not self.custom_color:
+                self.set_background(app.theme.button_alt_background)
+
             self.configure(cursor="hand2")
 
         self.style = style
@@ -141,6 +160,19 @@ class ButtonBox(tk.Frame):
     def set_font(self, font: tuple[str, int, str]) -> None:
         self.label.configure(font=font)
 
+    def set_custom_color(self, color: str) -> None:
+        from .utils import utils
+        self.custom_color = color
+        self.set_background(color)
+        font_color = utils.get_text_color(color)
+        self.label.configure(foreground=font_color)
+
     def update_theme(self) -> None:
         self.set_style(self.style)
         self.label.configure(font=app.theme.font("button"))
+
+        if self.custom_color:
+            from .utils import utils
+            self.set_background(self.custom_color)
+            font_color = utils.get_text_color(self.custom_color)
+            self.label.configure(foreground=font_color)

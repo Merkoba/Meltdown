@@ -784,5 +784,35 @@ class Utils:
     def get_tab_id(self, text: str) -> str:
         return text.split(":", 1)[1].strip()
 
+    def is_color(self, text: str) -> bool:
+        from .app import app
+
+        if not text:
+            return False
+
+        if text.startswith("#"):
+            return len(text) in (4, 7, 9)
+
+        try:
+            app.root.winfo_rgb(text)
+            return True
+        except tk.TclError:
+            return False
+
+    def get_text_color(self, color: str) -> str:
+        from .app import app
+
+        try:
+            rgb = app.root.winfo_rgb(color)
+            r, g, b = rgb[0] // 256, rgb[1] // 256, rgb[2] // 256
+            luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+
+            if luminance > 0.5:
+                return "#000000"
+
+            return "#ffffff"
+        except tk.TclError:
+            return "#ffffff"
+
 
 utils = Utils()

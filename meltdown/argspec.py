@@ -107,7 +107,7 @@ class ArgSpec:
             "top_button",
             type=str,
             action="append",
-            info="Add a custom button to the top row. Format: 'Label command'. Can be used multiple times",
+            info="Add a custom button to the top row. Format: 'Label command [color]'. Can be used multiple times",
         )
 
         self.add_argument(

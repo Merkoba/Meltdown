@@ -86,6 +86,8 @@ class Widgets:
         self.scroller_details_2: tk.Frame
 
     def make(self) -> None:
+        from .command_spec import command_spec
+
         # Buttons
         app.main_frame.grid_columnconfigure(FrameData.frame_number, weight=1)
         scrollers.add(self, "buttons")
@@ -165,15 +167,24 @@ class Widgets:
         )
 
         ToolTip(self.more_menu_button, app.lang("tip_more_menu"))
-
         self.top_custom_buttons = []
-        from .command_spec import command_spec
 
         for btn_arg in args.top_buttons:
             parts = btn_arg.split(" ", 1)
 
             if len(parts) == 2:
-                label, cmd = parts
+                label = parts[0]
+                rest = parts[1]
+                cmd = rest
+                color = ""
+                rest_parts = rest.rsplit(" ", 1)
+
+                if len(rest_parts) == 2:
+                    possible_color = rest_parts[1]
+
+                    if utils.is_color(possible_color):
+                        color = possible_color
+                        cmd = rest_parts[0]
 
                 if not cmd.startswith(args.command_prefix):
                     cmd = args.command_prefix + cmd
@@ -191,6 +202,9 @@ class Widgets:
                     label,
                     lambda e=None, cmd=cmd: commands.exec(cmd),
                 )
+
+                if color:
+                    btn.set_custom_color(color)
 
                 ToolTip(btn, tooltip_text)
                 self.top_custom_buttons.append(btn)
