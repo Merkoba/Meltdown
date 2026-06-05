@@ -826,9 +826,9 @@ class Models:
         models_to_try = [model]
 
         if args.model_fallbacks:
-            for fb_model in self.get_models():
-                if fb_model != model:
-                    models_to_try.append(fb_model)
+            models_to_try.extend(
+                fb_model for fb_model in self.get_models() if fb_model != model
+            )
 
         output: ModelResponse | CustomStreamWrapper | Any | None = None
         removed_tools = False
@@ -1197,7 +1197,7 @@ class Models:
 
         except InternalServerError as e:
             if not tokens and not tool_calls_buffer:
-                raise e
+                raise
 
             utils.error(e)
 
@@ -1209,7 +1209,7 @@ class Models:
             broken = True
         except NotFoundError as e:
             if not tokens and not tool_calls_buffer:
-                raise e
+                raise
 
             utils.error(e)
 
@@ -1221,7 +1221,7 @@ class Models:
             broken = True
         except RateLimitError as e:
             if not tokens and not tool_calls_buffer:
-                raise e
+                raise
 
             utils.error(e)
 
@@ -1233,7 +1233,7 @@ class Models:
             broken = True
         except Timeout as e:
             if not tokens and not tool_calls_buffer:
-                raise e
+                raise
 
             utils.error(e)
 
@@ -1245,7 +1245,7 @@ class Models:
             broken = True
         except BaseException as e:
             if not tokens and not tool_calls_buffer:
-                raise e
+                raise
 
             utils.error(e)
 

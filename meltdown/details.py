@@ -135,7 +135,9 @@ class Details:
             widgets, data, "stream", app.lang("detail_stream"), padx=(0, app.theme.padx)
         )
 
-        self.make_combobux(widgets, data, "stream", self.yes_no_items(), width=self.width_2)
+        self.make_combobux(
+            widgets, data, "stream", self.yes_no_items(), width=self.width_2
+        )
 
     def add_temperature(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "temperature", app.lang("detail_temperature"))
