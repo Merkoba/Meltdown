@@ -87,7 +87,7 @@ class Widgets:
         # Buttons
         app.main_frame.grid_columnconfigure(FrameData.frame_number, weight=1)
         scrollers.add(self, "buttons")
-        self.model_frame = self.buttons_frame
+        self.top_frame = self.buttons_frame
         frame_data_buttons = FrameData(self.scroller_buttons)
 
         self.main_menu_button = widgetutils.make_button(
@@ -217,7 +217,7 @@ class Widgets:
         self.inputs_menu = Menu()
 
     def update_theme(self) -> None:
-        self.model_frame.configure(background=app.theme.background_color)
+        self.top_frame.configure(background=app.theme.background_color)
         self.display_frame.configure(background=app.theme.background_color)
         self.frame_data_file.frame.configure(background=app.theme.background_color)
         self.input_frame.configure(background=app.theme.background_color)
@@ -235,15 +235,6 @@ class Widgets:
 
         for btn in self.top_custom_buttons:
             btn.update_theme()
-
-        for child in self.model_frame.winfo_children():
-            if child.winfo_class() == "Label":
-                child.configure(
-                    {
-                        "background": app.theme.background_color,
-                        "foreground": app.theme.foreground_color,
-                    }
-                )
 
         for name in ["buttons", "details_1", "details_2"]:
             main_frame = getattr(self, f"{name}_frame", None)

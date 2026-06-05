@@ -68,7 +68,7 @@ class App:
         self.close_enabled = True
         self.clear_enabled = True
         self.time_started = 0.0
-        self.model_frame_enabled = True
+        self.top_frame_enabled = True
         self.details_1_frame_enabled = True
         self.details_2_frame_enabled = True
         self.file_frame_enabled = True
@@ -380,7 +380,7 @@ class App:
 
         if custom:
             if args.compact_model:
-                self.hide_frame("model")
+                self.hide_frame("top")
 
             if args.compact_details_1:
                 self.hide_frame("details_1")
@@ -397,7 +397,7 @@ class App:
         self.after_compact(True)
 
     def disable_compact(self) -> None:
-        self.show_frame("model")
+        self.show_frame("top")
         self.show_frame("details_1")
         self.show_frame("details_2")
         self.show_frame("input")
