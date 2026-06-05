@@ -385,6 +385,7 @@ class Args:
         self.submit_just_files = True
         self.model_fallbacks = False
         self.model_as_name = False
+        self.back_delay = 350
 
     def parse(self) -> None:
         self.fill_functions()
@@ -771,6 +772,7 @@ class Args:
             "upload_thoughts",
             "model_fallbacks",
             "model_as_name",
+            "back_delay",
         ]
 
         for n_item in normals:

@@ -56,6 +56,7 @@ class Tab:
         self.created = created
         self.named = named
         self.needs_format = needs_format
+        self.last_visit = utils.now()
 
     def create(self) -> None:
         if self.created:
@@ -109,6 +110,9 @@ class Display:
         self.tab_number = 1
         self.max_old_tabs = 5
         self.load_after = ""
+        self.last_back_time = 0.0
+        self.back_index = 0
+        self.back_history: list[Tab] = []
 
     def make(self) -> None:
         from .widgets import widgets
@@ -318,6 +322,9 @@ class Display:
         self.current_tab = tab_id
         self.current_tab_object = self.get_tab(tab_id)
 
+        if self.current_tab_object:
+            self.current_tab_object.last_visit = utils.now()
+
     def on_tab_change(self) -> None:
         from .modelcontrol import modelcontrol
 
@@ -445,6 +452,29 @@ class Display:
             return tab.get_bottom()
 
         return None
+
+    def go_back(self) -> None:
+        if not self.tabs:
+            return
+
+        now = utils.now()
+        delay = args.back_delay / 1000.0
+
+        if now - self.last_back_time < delay:
+            self.back_index += 1
+        else:
+            self.back_index = 1
+            self.back_history = sorted(self.tabs.values(), key=lambda t: t.last_visit, reverse=True)
+
+        self.last_back_time = now
+
+        if len(self.back_history) > 1:
+            valid_history = [t for t in self.back_history if t.tab_id in self.tabs]
+
+            if len(valid_history) > 1:
+                idx = self.back_index % len(valid_history)
+                tab_to_go = valid_history[idx]
+                self.select_tab(tab_to_go.tab_id)
 
     def on_tab_button_right_click(self, event: Any) -> None:
         from .menumanager import menumanager

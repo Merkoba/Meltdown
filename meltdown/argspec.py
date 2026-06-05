@@ -2380,3 +2380,9 @@ A signals file can look like this:
             action="store_true",
             info="Use the model name as the name for the AI",
         )
+
+        self.add_argument(
+            "back_delay",
+            type=int,
+            info="How long to wait for consecutive back actions before resetting the back index (ms)",
+        )

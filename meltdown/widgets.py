@@ -126,6 +126,12 @@ class Widgets:
 
         ToolTip(self.clear_button, app.lang("tip_clear_button"))
 
+        self.back_button = widgetutils.make_button(
+            frame_data_model, app.lang("btn_go_back"), lambda: display.go_back()
+        )
+
+        ToolTip(self.back_button, app.lang("tip_go_back_button"))
+
         self.top_button = widgetutils.make_button(
             frame_data_model, app.lang("btn_top"), lambda: display.to_top()
         )
@@ -222,6 +228,7 @@ class Widgets:
         self.new_button.update_theme()
         self.stop_button.update_theme()
         self.clear_button.update_theme()
+        self.back_button.update_theme()
         self.top_button.update_theme()
         self.save_button.update_theme()
         self.upload_button.update_theme()
