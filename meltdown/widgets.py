@@ -183,7 +183,7 @@ class Widgets:
                     possible_color = rest_parts[1]
 
                     if utils.is_color(possible_color):
-                        color = possible_color
+                        color = utils.clean_color(possible_color)
                         cmd = rest_parts[0]
 
                 if not cmd.startswith(args.command_prefix):

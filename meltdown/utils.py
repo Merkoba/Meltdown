@@ -784,14 +784,19 @@ class Utils:
     def get_tab_id(self, text: str) -> str:
         return text.split(":", 1)[1].strip()
 
+    def clean_color(self, text: str) -> str:
+        if text.startswith("#") and len(text) == 9:
+            return text[:7]
+
+        return text
+
     def is_color(self, text: str) -> bool:
         from .app import app
 
         if not text:
             return False
 
-        if text.startswith("#"):
-            return len(text) in (4, 7, 9)
+        text = self.clean_color(text)
 
         try:
             app.root.winfo_rgb(text)
