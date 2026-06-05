@@ -836,6 +836,7 @@ class Models:
         start_gen = 0.0
         response_models: set[str] = set()
         last_error: BaseException | None = None
+        current_model = model
 
         for current_model in models_to_try:
             if stop_event.is_set():
