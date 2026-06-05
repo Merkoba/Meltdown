@@ -154,7 +154,12 @@ class FileControl:
         if not tab_id:
             tab_id = display.current_tab
 
-        text = f"Tab: {tab_id}"
+        tab = display.get_tab(tab_id)
+
+        if not tab:
+            return
+
+        text = f"Tab: {tab.conversation_id}"
         self.edit_files()
 
         if args.browse_file_add:

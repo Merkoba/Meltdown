@@ -1727,8 +1727,11 @@ class Output(tk.Text):
     def tablink_click(self, event: Any) -> None:
         from .display import display
 
-        tab_id = self.get_tagwords("tablink", event)
-        display.select_tab(tab_id)
+        convo_id = self.get_tagwords("tablink", event)
+        tab = display.get_tab_by_conversation_id(convo_id)
+
+        if tab:
+            display.select_tab(tab.tab_id)
 
     # Remove lines with only whitespace
     # They mess with the markdown regex

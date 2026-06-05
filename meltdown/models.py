@@ -720,15 +720,17 @@ class Models:
         combined_tab_text = ""
 
         for tbf in tab_files:
-            ref_tab_id = tbf.split(":", 1)[1].strip()
+            ref_conv_id = tbf.split(":", 1)[1].strip()
 
-            if not ref_tab_id:
+            if not ref_conv_id:
                 continue
 
-            ref_tabconvo = display.get_tab_convo(ref_tab_id)
+            from .session import session
 
-            if ref_tabconvo and ref_tabconvo.convo:
-                tb_items = ref_tabconvo.convo.items
+            convo = session.get_conversation(ref_conv_id)
+
+            if convo:
+                tb_items = convo.items
 
                 if tb_items:
                     combined_tab_text += "The following is a past conversation provided to you as context:\n\n"

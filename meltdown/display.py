@@ -550,8 +550,11 @@ class Display:
         )
 
         for i, page in enumerate(items):
-            if used and page.id in used:
-                continue
+            if used:
+                tab = self.get_tab(page.id)
+
+                if tab and tab.conversation_id in used:
+                    continue
 
             if mode == "pins":
                 if not page.pin:
