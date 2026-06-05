@@ -429,4 +429,4 @@ class LanguageJapanese(Language):
         self.tip_tabs_right = (
             f"右のタブに移動。ミドルクリックで最後のタブに移動。{tab_btns}"
         )
-        self.tip_go_back = "前のタブに戻る"
+        self.tip_go_back_button = "前のタブに戻る"

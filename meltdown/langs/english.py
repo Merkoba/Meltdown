@@ -428,4 +428,4 @@ but never produce a dump."""
         )
         self.tip_tabs_left = f"Go to the tab on the left. Middle click to go to the first tab. {tab_btns}"
         self.tip_tabs_right = f"Go to the tab on the right. Middle click to go to the last tab. {tab_btns}"
-        self.tip_go_back = "Go back to previous tabs"
+        self.tip_go_back_button = "Go back to previous tabs"

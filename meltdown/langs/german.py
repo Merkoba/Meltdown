@@ -427,4 +427,4 @@ aber produzieren Sie niemals einen Dump."""
         )
         self.tip_tabs_left = f"Gehe zum Tab auf der linken Seite. Mittelklick, um zum ersten Tab zu gehen. {tab_btns}"
         self.tip_tabs_right = f"Gehe zum Tab auf der rechten Seite. Mittelklick, um zum letzten Tab zu gehen. {tab_btns}"
-        self.tip_go_back = "Zurück zu vorherigen Tabs"
+        self.tip_go_back_button = "Zurück zu vorherigen Tabs"

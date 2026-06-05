@@ -430,4 +430,4 @@ ancak asla bir döküm (dump) oluşturma."""
         self.tip_tabs_right = (
             f"Sağdaki sekmeye git. Son sekmeye gitmek için orta tıkla. {tab_btns}"
         )
-        self.tip_go_back = "Önceki sekmelere geri dön"
+        self.tip_go_back_button = "Önceki sekmelere geri dön"

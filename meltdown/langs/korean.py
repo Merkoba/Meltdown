@@ -422,4 +422,4 @@ class LanguageKorean(Language):
         self.tip_tabs_right = (
             f"오른쪽 탭으로 이동. 마지막 탭으로 이동하려면 가운데 클릭. {tab_btns}"
         )
-        self.tip_go_back = "이전 탭으로 돌아가기"
+        self.tip_go_back_button = "이전 탭으로 돌아가기"

@@ -409,4 +409,4 @@ class LanguageChinese(Language):
         self.tip_autoscroll_faster = "加快自动滚动速度。中键点击设为最大速度"
         self.tip_tabs_left = f"转到左侧标签页。中键点击转到第一个标签页。{tab_btns}"
         self.tip_tabs_right = f"转到右侧标签页。中键点击转到最后一个标签页。{tab_btns}"
-        self.tip_go_back = "返回上一个标签页"
+        self.tip_go_back_button = "返回上一个标签页"
