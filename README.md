@@ -78,6 +78,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Tables](#tables)
 1. [Languages](#languages)
 1. [Select Next](#selectnext)
+1. [Model Fallbacks](#modelfallbacks)
 
 ### Docs
 
@@ -982,3 +983,11 @@ The translations might not be perfect, but they can help, and be perfected over 
 ## Select Next <a name="selectnext"></a>
 
 When a word is highlighted, doing `ctrl+d` highlights the next occurences.
+
+---
+
+## Model Fallbacks <a name="modelfallbacks"></a>
+
+if `--model-fallbacks` is used, then the whole model list is considered if the first model fails.
+
+For instance if the first model fails for some reason, the second model is used, and so on.
