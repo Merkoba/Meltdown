@@ -103,7 +103,7 @@ class Upload:
             cmds.add(app.lang("cmd_raw"), lambda a: action("raw"))
             cmds.add(app.lang("cmd_json"), lambda a: action("json"))
             cmds.add(app.lang("cmd_text"), lambda a: action("text"))
-            cmds.add(app.lang("upload_markdown"), lambda a: action("markdown"))
+            cmds.add(app.lang("cmd_markdown"), lambda a: action("markdown"))
             Dialog.show_dialog(app.lang("upload_format"), commands=cmds)
 
     def title_picker(
