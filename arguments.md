@@ -3631,3 +3631,13 @@ Type: int
 Don't submit when there is no text in the input but there are files
 
 Action: store_false
+
+---
+
+### model-fallbacks
+
+Enable model fallbacks using all configured models via litellm
+
+Default: False
+
+Action: store_true
