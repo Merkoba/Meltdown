@@ -2368,3 +2368,9 @@ A signals file can look like this:
             action="store_false",
             info="Don't submit when there is no text in the input but there are files",
         )
+
+        self.add_argument(
+            "model_fallbacks",
+            action="store_true",
+            info="Enable model fallbacks using all configured models via litellm",
+        )

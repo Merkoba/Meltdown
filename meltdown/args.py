@@ -383,6 +383,7 @@ class Args:
         self.bottom_magnet = True
         self.bottom_magnet_lines = 2
         self.submit_just_files = True
+        self.model_fallbacks = False
 
     def parse(self) -> None:
         self.fill_functions()
@@ -767,6 +768,7 @@ class Args:
             "smart_scroll",
             "bottom_magnet_lines",
             "upload_thoughts",
+            "model_fallbacks",
         ]
 
         for n_item in normals:

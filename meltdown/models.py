@@ -524,6 +524,11 @@ class Models:
         if args.image_model:
             self.get_api_keys(job, args.image_model)
 
+        if args.model_fallbacks:
+            for fb_model in self.get_models():
+                if fb_model != job.model:
+                    self.get_api_keys(job, fb_model)
+
         self.stop_stream(job.tab_id)
         prepared = self.prepare_stream(job)
 
@@ -818,88 +823,119 @@ class Models:
         now = utils.now()
         messages, convo_item = prepared
         self.stream_loading_tabs.add(tab_id)
-        gen_config = self.get_gen_config(messages, model)
+        models_to_try = [model]
+
+        if args.model_fallbacks:
+            for fb_model in self.get_models():
+                if fb_model != model:
+                    models_to_try.append(fb_model)
+
         output: ModelResponse | CustomStreamWrapper | Any | None = None
         removed_tools = False
+        ans = ""
+        start_gen = 0.0
+        response_models: set[str] = set()
+        last_error: BaseException | None = None
 
-        try:
-            output = completion(**gen_config, timeout=args.stream_timeout)
-        except AuthenticationError as e:
-            utils.error(e)
+        for current_model in models_to_try:
+            if stop_event.is_set():
+                break
 
-            if self.model_is_custom(model):
-                api_base = gen_config.get("api_base", "")
-                app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
-            else:
-                app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))  # type: ignore
+            job.model = current_model
+            gen_config = self.get_gen_config(messages, current_model)
+            removed_tools = False
+            last_error = None
 
-                app.root.after(
-                    0,
-                    lambda t=tab_id: display.print(  # type: ignore
-                        app.lang("model_auth_error"), tab_id=t
-                    ),
+            try:
+                output = completion(
+                    **gen_config,
+                    timeout=args.stream_timeout,
                 )
+            except AuthenticationError as e:
+                utils.error(e)
+                last_error = e
+                continue
+            except BaseException as e:
+                utils.error(e)
+                last_error = e
 
-            self.stream_loading_tabs.discard(tab_id)
-            return
-        except BaseException as e:
-            utils.error(e)
+                if "tools" in gen_config:
+                    del gen_config["tools"]
 
-            if "tools" in gen_config:
-                del gen_config["tools"]
+                    if "tool_choice" in gen_config:
+                        del gen_config["tool_choice"]
 
-                if "tool_choice" in gen_config:
-                    del gen_config["tool_choice"]
+                    try:
+                        output = completion(
+                            **gen_config,
+                            timeout=args.stream_timeout,
+                        )
 
-                try:
-                    output = completion(**gen_config, timeout=args.stream_timeout)
-                    removed_tools = True
-                except BaseException as e2:
-                    utils.error(e2)
+                        removed_tools = True
+                    except BaseException as e2:
+                        utils.error(e2)
+                        last_error = e2
+                        continue
+                else:
+                    continue
 
-                    app.root.after(
-                        0,
-                        lambda e=e: display.print(  # type: ignore
-                            f"Error: {e}",
-                            tab_id=tab_id,
-                        ),
+            if stop_event.is_set():
+                break
+
+            if not output:
+                continue
+
+            try:
+                if config.stream == "yes":
+                    ans, start_gen, response_models = self.process_stream(
+                        output, job, stop_event
                     )
+                else:
+                    ans, start_gen, response_models = self.process_instant(
+                        output, job, stop_event
+                    )
+            except BaseException as e:
+                utils.error(e)
+                last_error = e
+                continue
 
-                    self.stream_loading_tabs.discard(tab_id)
-                    return
-            else:
-                app.root.after(
-                    0,
-                    lambda e=e: display.print(  # type: ignore
-                        f"Error: {e}",
-                        tab_id=tab_id,
-                    ),
-                )
-
-                self.stream_loading_tabs.discard(tab_id)
-                return
+            break
 
         self.stream_loading_tabs.discard(tab_id)
 
-        if stop_event.is_set():  # <-- local event
-            return
+        if last_error and (not ans) and (not response_models):
+            if isinstance(last_error, AuthenticationError):
+                if self.model_is_custom(model):
+                    api_base = self.get_gen_config(messages, model).get("api_base", "")
+                    app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
+                else:
+                    app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))  # type: ignore
 
-        if not output:
-            return
-
-        try:
-            if config.stream == "yes":
-                ans, start_gen = self.process_stream(output, job, stop_event)
+                    app.root.after(
+                        0,
+                        lambda t=tab_id: display.print(  # type: ignore
+                            app.lang("model_auth_error"), tab_id=t
+                        ),
+                    )
             else:
-                ans, start_gen = self.process_instant(output, job, stop_event)
-        except BaseException as e:
-            utils.error(e)
+                app.root.after(
+                    0,
+                    lambda e=last_error, t=tab_id: display.print(  # type: ignore
+                        f"Error: {e}",
+                        tab_id=t,
+                    ),
+                )
+
+            return
+
+        if stop_event.is_set():  # <-- local event
             return
 
         res = self.clean_response(ans)
         now_2 = utils.now()
 
         if res:
+            convo_item.model = current_model
             duration = now_2 - now
             convo_item.ai = res
             convo_item.duration = duration
@@ -943,7 +979,7 @@ class Models:
         output: ModelResponse | CustomStreamWrapper,
         job: Job,
         stop_event: threading.Event,
-    ) -> tuple[str, float]:
+    ) -> tuple[str, float, set[str]]:
         from litellm.exceptions import (
             InternalServerError,
             NotFoundError,
@@ -963,6 +999,7 @@ class Models:
         buffer: list[str] = []
         tool_calls_buffer: ToolCallsBuffer = {}
         has_tool_calls = False
+        response_models: set[str] = set()
 
         def print_buffer() -> None:
             if not len(buffer):
@@ -998,6 +1035,11 @@ class Models:
 
                 if not chunk:
                     continue
+
+                chunk_model = getattr(chunk, "model", None)
+
+                if chunk_model:
+                    response_models.add(chunk_model)
 
                 tokens_to_process: list[str] = []
                 choices = getattr(chunk, "choices", None)
@@ -1154,6 +1196,9 @@ class Models:
                     display.remove_last_ai(tab_id)
 
         except InternalServerError as e:
+            if not tokens and not tool_calls_buffer:
+                raise e
+
             utils.error(e)
 
             display.print(
@@ -1163,6 +1208,9 @@ class Models:
 
             broken = True
         except NotFoundError as e:
+            if not tokens and not tool_calls_buffer:
+                raise e
+
             utils.error(e)
 
             display.print(
@@ -1172,6 +1220,9 @@ class Models:
 
             broken = True
         except RateLimitError as e:
+            if not tokens and not tool_calls_buffer:
+                raise e
+
             utils.error(e)
 
             display.print(
@@ -1181,6 +1232,9 @@ class Models:
 
             broken = True
         except Timeout as e:
+            if not tokens and not tool_calls_buffer:
+                raise e
+
             utils.error(e)
 
             display.print(
@@ -1190,6 +1244,9 @@ class Models:
 
             broken = True
         except BaseException as e:
+            if not tokens and not tool_calls_buffer:
+                raise e
+
             utils.error(e)
 
             display.print(
@@ -1202,27 +1259,32 @@ class Models:
         if not broken:
             print_buffer()
 
-        return "".join(tokens), first_token_time
+        return "".join(tokens), first_token_time, response_models
 
     def process_instant(
         self,
         output: ModelResponse | Any | CustomStreamWrapper,
         job: Job,
         stop_event: threading.Event,
-    ) -> tuple[str, float]:
+    ) -> tuple[str, float, set[str]]:
         from litellm import completion
 
         tab_id = job.tab_id
         model = job.model
+        response_models: set[str] = set()
+        output_model = getattr(output, "model", None)
+
+        if output_model:
+            response_models.add(output_model)
 
         try:
             if stop_event.is_set():
-                return "", 0.0
+                return "", 0.0, response_models
 
             choices = getattr(output, "choices", None)
 
             if not choices or not choices[0]:
-                return "", 0.0
+                return "", 0.0, response_models
 
             message = choices[0].message
 
@@ -1370,7 +1432,7 @@ class Models:
 
                         while iteration < args.max_tool_iterations:
                             if stop_event.is_set():
-                                return "", 0.0
+                                return "", 0.0, response_models
 
                             try:
                                 follow_up = completion(
@@ -1382,12 +1444,17 @@ class Models:
                                 display.remove_last_ai(tab_id)
                                 display.prompt("ai", tab_id=tab_id)
                                 display.insert(err_msg, tab_id=tab_id)
-                                return err_msg, 0.0
+                                return err_msg, 0.0, response_models
+
+                            fu_model = getattr(follow_up, "model", None)
+
+                            if fu_model:
+                                response_models.add(fu_model)
 
                             choices = getattr(follow_up, "choices", None)
 
                             if not choices or not choices[0]:
-                                return "", 0.0
+                                return "", 0.0, response_models
 
                             message = choices[0].message
                             content = message.content
@@ -1498,14 +1565,14 @@ class Models:
                                     display.remove_last_ai(tab_id)
                                     display.prompt("ai", tab_id=tab_id)
                                     display.insert(response, tab_id=tab_id)
-                                    return str(response), 0.0
+                                    return str(response), 0.0, response_models
 
-                                return "", 0.0
+                                return "", 0.0, response_models
 
-                return "", 0.0
+                return "", 0.0, response_models
 
             if not message.content:
-                return "", 0.0
+                return "", 0.0, response_models
 
             response = message.content.strip()
             response = utils.clean_lines(response)
@@ -1514,11 +1581,11 @@ class Models:
                 display.remove_last_ai(tab_id)
                 display.prompt("ai", tab_id=tab_id)
                 display.insert(response, tab_id=tab_id)
-                return str(response), 0.0
+                return str(response), 0.0, response_models
         except BaseException as e:
             utils.error(e)
 
-        return "", 0.0
+        return "", 0.0, response_models
 
     def generate_image(self, prompt: str | None, tab_id: str | None = None) -> None:
         if not prompt:
