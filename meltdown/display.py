@@ -1590,6 +1590,7 @@ class Display:
             elif who == "ai":
                 if args.model_as_name and data:
                     model = data.get("model", "")
+
                     if model:
                         name = utils.model_name(model)
                 if not name:

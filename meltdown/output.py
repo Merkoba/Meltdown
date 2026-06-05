@@ -957,6 +957,7 @@ class Output(tk.Text):
         from .display import display
 
         prompt = display.get_prompt(who, data=data)
+        self.print(prompt)
         start_index = self.index(f"end - {len(prompt) + 1}c")
         d = utils.delimiter()
         n = len(d) + 2
