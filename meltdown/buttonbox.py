@@ -175,7 +175,6 @@ class ButtonBox(tk.Frame):
         self.label.configure(font=app.theme.font("button"))
 
         if self.custom_color:
-
             self.set_background(self.custom_color)
             font_color = utils.get_text_color(self.custom_color)
             self.label.configure(foreground=font_color)
