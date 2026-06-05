@@ -79,6 +79,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Languages](#languages)
 1. [Select Next](#selectnext)
 1. [Model Fallbacks](#modelfallbacks)
+1. [Model Names](#modelnames)
 
 ### Docs
 
@@ -991,3 +992,14 @@ When a word is highlighted, doing `ctrl+d` highlights the next occurences.
 if `--model-fallbacks` is used, then the whole model list is considered if the first model fails.
 
 For instance if the first model fails for some reason, the second model is used, and so on.
+
+---
+
+## Model Names <a name="modelnames"></a>
+
+If `--model-as-name` is used, the name of the model is used as the prompt name,
+instead of using the `ai name`.
+
+For instance:
+
+🫠 grok-4.20 : ¡Hola!

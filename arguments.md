@@ -3641,3 +3641,13 @@ Enable model fallbacks using all configured models via litellm
 Default: False
 
 Action: store_true
+
+---
+
+### model-as-name
+
+Use the model name as the name for the AI
+
+Default: False
+
+Action: store_true
