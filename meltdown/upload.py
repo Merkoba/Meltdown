@@ -269,7 +269,7 @@ class Upload:
             m = url
 
         display.print(
-            f"🌐 {app.lang("uploaded")}: {m}",
+            f"🌐 {app.lang('uploaded')}: {m}",
             do_format=True,
             tab_id=tab_id,
         )
@@ -292,7 +292,7 @@ class Upload:
         cmds.add(app.lang("cmd_open"), lambda a: open_url())
 
         if password:
-            msg = f"{app.lang("uploaded")} ({password})"
+            msg = f"{app.lang('uploaded')} ({password})"
         else:
             msg = app.lang("uploaded")
 
