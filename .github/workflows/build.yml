@@ -11,7 +11,7 @@ jobs:
     runs-on: ${{matrix.os}}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
 
     steps:
     - name: Checkout repository
@@ -51,7 +51,10 @@ jobs:
       run: |
         python -c "
         import os
-        sep = ';' if os.name == 'nt' else ':'
+        sep = ':'
+        if os.name == 'nt':
+            sep = ';'
+
         program = os.environ['APP_PROGRAM']
         version = os.environ['APP_VERSION']
         runner_os = os.environ['RUNNER_OS']
@@ -83,14 +86,15 @@ jobs:
         os.system(' '.join(cmd))
         "
 
+    - name: Setup SSH Agent
+      uses: webfactory/ssh-agent@v0.9.0
+      with:
+        ssh-private-key: ${{secrets.VPS_SSH_KEY}}
+
     - name: Deploy directly to Hetzner VPS
       shell: bash
       env:
-        SSH_KEY: ${{secrets.VPS_SSH_KEY}}
         HOST: ${{secrets.VPS_HOST}}
         USER: ${{secrets.VPS_USER}}
       run: |
-        mkdir -p ~/.ssh
-        echo "$SSH_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-        chmod 600 ~/.ssh/id_rsa
-        scp -o StrictHostKeyChecking=no -P 2424 -i ~/.ssh/id_rsa dist/* $USER@$HOST:/var/www/meltdown/bin/
+        scp -o StrictHostKeyChecking=no -P 2424 dist/* $USER@$HOST:/var/www/meltdown/bin/
