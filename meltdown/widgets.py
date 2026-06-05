@@ -44,21 +44,18 @@ class Widgets:
     def __init__(self) -> None:
         self.input: InputBox
         self.canvas_scroll = 1
-
         self.cpu: tk.StringVar
         self.ram: tk.StringVar
         self.temp: tk.StringVar
         self.gpu: tk.StringVar
         self.gpu_ram: tk.StringVar
         self.gpu_temp: tk.StringVar
-
         self.cpu_text: tk.Label
         self.ram_text: tk.Label
         self.temp_text: tk.Label
         self.gpu_text: tk.Label
         self.gpu_ram_text: tk.Label
         self.gpu_temp_text: tk.Label
-
         self.user_label: tk.Label
         self.avatar_user: EntryBox
         self.name_user: EntryBox
@@ -82,18 +79,19 @@ class Widgets:
         self.temperature: EntryBox
         self.seed_label: tk.Label
         self.seed: EntryBox
-
+        self.scroller_buttons: tk.Frame
         self.scroller_details_1: tk.Frame
         self.scroller_details_2: tk.Frame
 
     def make(self) -> None:
-        # Model
+        # Buttons
         app.main_frame.grid_columnconfigure(FrameData.frame_number, weight=1)
-        frame_data_model = widgetutils.make_frame()
-        self.model_frame = frame_data_model.frame
+        scrollers.add(self, "buttons")
+        self.model_frame = self.buttons_frame
+        frame_data_buttons = FrameData(self.scroller_buttons)
 
         self.main_menu_button = widgetutils.make_button(
-            frame_data_model,
+            frame_data_buttons,
             app.lang("btn_main_menu"),
             lambda e: self.show_main_menu(e),
         )
@@ -101,7 +99,7 @@ class Widgets:
         ToolTip(self.main_menu_button, app.lang("tip_main_menu"))
 
         self.models_menu_button = widgetutils.make_button(
-            frame_data_model,
+            frame_data_buttons,
             app.lang("btn_models_menu"),
             lambda e: modelcontrol.edit_models(),
         )
@@ -109,43 +107,43 @@ class Widgets:
         ToolTip(self.models_menu_button, app.lang("tip_models_menu"))
 
         self.new_button = widgetutils.make_button(
-            frame_data_model, app.lang("btn_new_tab"), lambda: display.new_tab()
+            frame_data_buttons, app.lang("btn_new_tab"), lambda: display.new_tab()
         )
 
         ToolTip(self.new_button, app.lang("tip_new_button"))
 
         self.stop_button = widgetutils.make_button(
-            frame_data_model, app.lang("btn_stop"), lambda: self.stop_stream()
+            frame_data_buttons, app.lang("btn_stop"), lambda: self.stop_stream()
         )
 
         ToolTip(self.stop_button, app.lang("tip_stop_button"))
 
         self.clear_button = widgetutils.make_button(
-            frame_data_model, app.lang("btn_clear"), lambda: display.clear()
+            frame_data_buttons, app.lang("btn_clear"), lambda: display.clear()
         )
 
         ToolTip(self.clear_button, app.lang("tip_clear_button"))
 
         self.back_button = widgetutils.make_button(
-            frame_data_model, app.lang("btn_go_back"), lambda: display.go_back()
+            frame_data_buttons, app.lang("btn_go_back"), lambda: display.go_back()
         )
 
         ToolTip(self.back_button, app.lang("tip_go_back_button"))
 
         self.top_button = widgetutils.make_button(
-            frame_data_model, app.lang("btn_top"), lambda: display.to_top()
+            frame_data_buttons, app.lang("btn_top"), lambda: display.to_top()
         )
 
         ToolTip(self.top_button, app.lang("tip_top_button"))
 
         self.save_button = widgetutils.make_button(
-            frame_data_model, app.lang("btn_save"), lambda: logs.to_text()
+            frame_data_buttons, app.lang("btn_save"), lambda: logs.to_text()
         )
 
         ToolTip(self.save_button, app.lang("tip_save_button"))
 
         self.upload_button = widgetutils.make_button(
-            frame_data_model,
+            frame_data_buttons,
             app.lang("btn_upload"),
             lambda: upload.service_picker(mode="markdown", service="melt"),
         )
@@ -153,13 +151,13 @@ class Widgets:
         ToolTip(self.upload_button, app.lang("tip_upload_button"))
 
         self.close_button = widgetutils.make_button(
-            frame_data_model, app.lang("btn_close"), lambda: close.close()
+            frame_data_buttons, app.lang("btn_close"), lambda: close.close()
         )
 
         ToolTip(self.close_button, app.lang("tip_close_button"))
 
         self.more_menu_button = widgetutils.make_button(
-            frame_data_model,
+            frame_data_buttons,
             app.lang("btn_more"),
             lambda e: self.show_more_menu(e),
         )
@@ -187,7 +185,7 @@ class Widgets:
                 tooltip_text = f"{info} ({cmd})"
 
                 btn = widgetutils.make_button(
-                    frame_data_model,
+                    frame_data_buttons,
                     label,
                     lambda e=None, cmd=cmd: commands.exec(cmd),
                 )
@@ -247,7 +245,7 @@ class Widgets:
                     }
                 )
 
-        for name in ["details_1", "details_2"]:
+        for name in ["buttons", "details_1", "details_2"]:
             main_frame = getattr(self, f"{name}_frame", None)
 
             if main_frame:
