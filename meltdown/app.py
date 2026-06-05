@@ -370,7 +370,7 @@ class App:
         from .args import args
 
         confs = [
-            args.compact_model,
+            args.compact_top,
             args.compact_details_1,
             args.compact_details_2,
             args.compact_input,
@@ -379,7 +379,7 @@ class App:
         custom = any(confs)
 
         if custom:
-            if args.compact_model:
+            if args.compact_top:
                 self.hide_frame("top")
 
             if args.compact_details_1:

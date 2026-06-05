@@ -88,7 +88,7 @@ class Args:
         self.andchar = "&"
         self.commands = True
         self.compact = False
-        self.compact_model = False
+        self.compact_top = False
         self.compact_details_1 = False
         self.compact_details_2 = False
         self.compact_input = False
@@ -549,7 +549,7 @@ class Args:
             "andchar",
             "compact_details_1",
             "compact_details_2",
-            "compact_model",
+            "compact_top",
             "compact_input",
             "autorun",
             "console_height",
@@ -799,7 +799,7 @@ class Args:
 
         if self.display_mode:
             self.compact = True
-            self.compact_model = True
+            self.compact_top = True
             self.compact_details_1 = True
             self.compact_details_2 = True
             self.compact_input = True

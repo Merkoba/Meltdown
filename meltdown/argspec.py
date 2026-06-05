@@ -621,9 +621,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "compact_model",
+            "compact_top",
             action="store_true",
-            info="Hide the model frame in compact mode",
+            info="Hide the top frame in compact mode",
         )
 
         self.add_argument(
