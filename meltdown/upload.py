@@ -100,9 +100,9 @@ class Upload:
             action("text")
         else:
             cmds = Commands()
-            cmds.add(app.lang("upload_raw"), lambda a: action("raw"))
-            cmds.add(app.lang("upload_json"), lambda a: action("json"))
-            cmds.add(app.lang("upload_text"), lambda a: action("text"))
+            cmds.add(app.lang("cmd_raw"), lambda a: action("raw"))
+            cmds.add(app.lang("cmd_json"), lambda a: action("json"))
+            cmds.add(app.lang("cmd_text"), lambda a: action("text"))
             cmds.add(app.lang("upload_markdown"), lambda a: action("markdown"))
             Dialog.show_dialog(app.lang("upload_format"), commands=cmds)
 
@@ -134,7 +134,7 @@ class Upload:
             value = ""
 
         Dialog.show_input(
-            "Title",
+            app.lang("title"),
             lambda text: action(text),
             value=value,
         )
@@ -175,8 +175,8 @@ class Upload:
                 return
 
         cmds = Commands()
-        cmds.add(app.lang("upload_public"), lambda a: action(True))
-        cmds.add(app.lang("upload_private"), lambda a: action(False))
+        cmds.add(app.lang("public"), lambda a: action(True))
+        cmds.add(app.lang("private"), lambda a: action(False))
         Dialog.show_dialog(app.lang("upload_privacy"), commands=cmds)
 
     def upload(
@@ -226,8 +226,8 @@ class Upload:
         def action(m: str, ans: dict[str, Any]) -> None:
             Dialog.hide_all()
             toggles = ans.get("toggles", {})
-            include_prompts = toggles.get(app.lang("upload_prompts"))
-            include_thoughts = toggles.get(app.lang("upload_thoughts"))
+            include_prompts = toggles.get(app.lang("prompts"))
+            include_thoughts = toggles.get(app.lang("thoughts"))
 
             procedure(
                 m, include_prompts=include_prompts, include_thoughts=include_thoughts
@@ -246,11 +246,11 @@ class Upload:
         text = app.lang("upload_parts")
 
         toggles: dict[str, Any] = {
-            app.lang("upload_prompts"): (
+            app.lang("prompts"): (
                 args.upload_prompts,
                 app.lang("tip_upload_prompts"),
             ),
-            app.lang("upload_thoughts"): (
+            app.lang("thoughts"): (
                 args.upload_thoughts,
                 app.lang("tip_upload_thoughts"),
             ),
@@ -269,7 +269,7 @@ class Upload:
             m = url
 
         display.print(
-            f"🌐 Uploaded: {m}",
+            f"🌐 {app.lang("uploaded")}: {m}",
             do_format=True,
             tab_id=tab_id,
         )
@@ -292,9 +292,9 @@ class Upload:
         cmds.add(app.lang("cmd_open"), lambda a: open_url())
 
         if password:
-            msg = f"Uploaded ({password})"
+            msg = f"{app.lang("uploaded")} ({password})"
         else:
-            msg = "Uploaded"
+            msg = app.lang("uploaded")
 
         Dialog.show_dialog(msg, commands=cmds)
 
