@@ -956,6 +956,14 @@ More top buttons can be added with the `--top-button` command.
 
 For example `--top-button "Prev findallprev"`
 
+A third argument can be used to define the background color.
+
+For instance `--top-button "Melt uploadmelt yellow`
+
+Hex and RGB formats are also supported.
+
+The text color is deduced automatically.
+
 ---
 
 ## Tables <a name="tables"></a>
