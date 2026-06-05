@@ -80,7 +80,7 @@ Type: str
 
 ### top-button
 
-Add a custom button to the top row. Format: 'Label command'. Can be used multiple times
+Add a custom button to the top row. Format: 'Label command [color]'. Can be used multiple times
 
 Action: append
 

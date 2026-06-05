@@ -162,17 +162,20 @@ class ButtonBox(tk.Frame):
 
     def set_custom_color(self, color: str) -> None:
         from .utils import utils
+
         self.custom_color = color
         self.set_background(color)
         font_color = utils.get_text_color(color)
         self.label.configure(foreground=font_color)
 
     def update_theme(self) -> None:
+        from .utils import utils
+
         self.set_style(self.style)
         self.label.configure(font=app.theme.font("button"))
 
         if self.custom_color:
-            from .utils import utils
+
             self.set_background(self.custom_color)
             font_color = utils.get_text_color(self.custom_color)
             self.label.configure(foreground=font_color)
