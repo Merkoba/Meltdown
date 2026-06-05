@@ -32,6 +32,7 @@ from .files import files as filesctrl
 from .session import Item
 from .variables import variables
 from .filecontrol import filecontrol
+from .modelcontrol import modelcontrol
 from .system_prompt import system_prompt
 
 PromptArg = dict[str, Any]
@@ -39,11 +40,17 @@ ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
 class Job:
-    def __init__(self, tab_id: str, prompt: PromptArg, model: str = "") -> None:
+    def __init__(self, tab_id: str, prompt: PromptArg, model: str = "", multiple: bool = False) -> None:
         self.tab_id = tab_id
         self.prompt = prompt
         self.model = model
         self.is_image = False
+        self.multiple = multiple
+
+        if args.model_fallbacks and (not multiple):
+            self.fallbacks = True
+        else:
+            self.fallbacks = False
 
 
 class Models:
@@ -455,12 +462,12 @@ class Models:
             return
 
         if len(models) == 1:
-            job = Job(tab_id, prompt, models[0])
+            job = Job(tab_id, prompt, models[0], multiple=False)
             self.use_model(job)
         else:
             for model in models:
                 new_tab_id = display.make_tab(no_intro=True)
-                job = Job(new_tab_id, prompt.copy(), model)
+                job = Job(new_tab_id, prompt.copy(), model, multiple=True)
                 self.use_model(job)
 
     def get_api_keys(self, job: Job, model: str = "") -> bool:
@@ -524,7 +531,7 @@ class Models:
         if args.image_model:
             self.get_api_keys(job, args.image_model)
 
-        if args.model_fallbacks:
+        if job.fallbacks:
             for fb_model in self.get_models():
                 if fb_model != job.model:
                     self.get_api_keys(job, fb_model)
@@ -825,7 +832,7 @@ class Models:
         self.stream_loading_tabs.add(tab_id)
         models_to_try = [model]
 
-        if args.model_fallbacks:
+        if job.fallbacks:
             models_to_try.extend(
                 fb_model for fb_model in self.get_models() if fb_model != model
             )
@@ -972,6 +979,9 @@ class Models:
 
         if removed_tools and args.debug:
             display.print("(Tools were removed for this to work)", tab_id=tab_id)
+
+        if args.auto_last_model:
+            modelcontrol.add_model(current_model)
 
         self.stream_date = now_2
 
