@@ -58,6 +58,7 @@ class LanguageChinese(Language):
         self.btn_recent = "最近"
         self.btn_send = "发送"
         self.btn_run_cmd = "运行命令"
+        self.btn_go_back = "返回"
         self.detail_user = "用户"
         self.detail_ai = "AI"
         self.detail_temperature = "温度"
@@ -408,3 +409,4 @@ class LanguageChinese(Language):
         self.tip_autoscroll_faster = "加快自动滚动速度。中键点击设为最大速度"
         self.tip_tabs_left = f"转到左侧标签页。中键点击转到第一个标签页。{tab_btns}"
         self.tip_tabs_right = f"转到右侧标签页。中键点击转到最后一个标签页。{tab_btns}"
+        self.tip_go_back = "返回上一个标签页"

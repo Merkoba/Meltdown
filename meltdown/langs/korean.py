@@ -56,6 +56,7 @@ class LanguageKorean(Language):
         self.btn_recent = "최근"
         self.btn_send = "전송"
         self.btn_run_cmd = "명령 실행"
+        self.btn_go_back = "뒤로"
         self.detail_user = "사용자"
         self.detail_ai = "AI"
         self.detail_temperature = "온도"
@@ -421,3 +422,4 @@ class LanguageKorean(Language):
         self.tip_tabs_right = (
             f"오른쪽 탭으로 이동. 마지막 탭으로 이동하려면 가운데 클릭. {tab_btns}"
         )
+        self.tip_go_back = "이전 탭으로 돌아가기"

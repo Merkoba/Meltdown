@@ -56,6 +56,7 @@ class LanguageJapanese(Language):
         self.btn_recent = "最近"
         self.btn_send = "送信"
         self.btn_run_cmd = "コマンドを実行"
+        self.btn_go_back = "戻る"
         self.detail_user = "ユーザー"
         self.detail_ai = "AI"
         self.detail_temperature = "温度"
@@ -428,3 +429,4 @@ class LanguageJapanese(Language):
         self.tip_tabs_right = (
             f"右のタブに移動。ミドルクリックで最後のタブに移動。{tab_btns}"
         )
+        self.tip_go_back = "前のタブに戻る"

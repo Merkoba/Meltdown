@@ -57,6 +57,7 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.btn_recent = "Gần đây"
         self.btn_send = "Gửi"
         self.btn_run_cmd = "Chạy lệnh"
+        self.btn_go_back = "Quay lại"
         self.detail_user = "Người dùng"
         self.detail_ai = "AI"
         self.detail_temperature = "Nhiệt độ"
@@ -436,3 +437,4 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.tip_tabs_right = (
             f"Chuyển đến tab bên phải. Nhấp chuột giữa để đến tab cuối cùng. {tab_btns}"
         )
+        self.tip_go_back = "Quay lại các tab trước đó"

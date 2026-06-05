@@ -57,6 +57,7 @@ class LanguageRussian(Language):
         self.btn_recent = "Недавние"
         self.btn_send = "Отправить"
         self.btn_run_cmd = "Выполнить команду"
+        self.btn_go_back = "Назад"
         self.detail_user = "Пользователь"
         self.detail_ai = "ИИ"
         self.detail_temperature = "Темп"
@@ -426,3 +427,4 @@ class LanguageRussian(Language):
         )
         self.tip_tabs_left = f"Перейти на вкладку слева. Средний клик для перехода на первую вкладку. {tab_btns}"
         self.tip_tabs_right = f"Перейти на вкладку справа. Средний клик для перехода на последнюю вкладку. {tab_btns}"
+        self.tip_go_back = "Вернуться к предыдущим вкладкам"

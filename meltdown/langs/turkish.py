@@ -57,6 +57,7 @@ ancak asla bir döküm (dump) oluşturma."""
         self.btn_recent = "Son"
         self.btn_send = "Gönder"
         self.btn_run_cmd = "Komut çalıştır"
+        self.btn_go_back = "Geri"
         self.detail_user = "Kullanıcı"
         self.detail_ai = "YZ"
         self.detail_temperature = "Temp"
@@ -429,3 +430,4 @@ ancak asla bir döküm (dump) oluşturma."""
         self.tip_tabs_right = (
             f"Sağdaki sekmeye git. Son sekmeye gitmek için orta tıkla. {tab_btns}"
         )
+        self.tip_go_back = "Önceki sekmelere geri dön"

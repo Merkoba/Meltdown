@@ -57,6 +57,7 @@ class LanguageHindi(Language):
         self.btn_recent = "हाल ही का"
         self.btn_send = "भेजें"
         self.btn_run_cmd = "कमांड चलाएँ"
+        self.btn_go_back = "वापस"
         self.detail_user = "उपयोगकर्ता"
         self.detail_ai = "AI"
         self.detail_temperature = "तापमान"
@@ -415,3 +416,4 @@ class LanguageHindi(Language):
         self.tip_tabs_right = (
             f"दाईं ओर टैब पर जाएँ। अंतिम टैब पर जाने के लिए मध्य क्लिक। {tab_btns}"
         )
+        self.tip_go_back = "पिछले टैब पर वापस जाएं"
