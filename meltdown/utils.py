@@ -785,8 +785,28 @@ class Utils:
         return text.split(":", 1)[1].strip()
 
     def clean_color(self, text: str) -> str:
+        text = text.lower().strip()
+
         if text.startswith("#") and len(text) == 9:
             return text[:7]
+
+        if text.startswith("rgb"):
+            match = re.search(r"rgba?\((.*?)\)", text)
+
+            if match:
+                parts = [p.strip() for p in match.group(1).split(",")]
+
+                if len(parts) >= 3:
+                    try:
+                        r = int(parts[0])
+                        g = int(parts[1])
+                        b = int(parts[2])
+                        r = max(0, min(255, r))
+                        g = max(0, min(255, g))
+                        b = max(0, min(255, b))
+                        return f"#{r:02x}{g:02x}{b:02x}"
+                    except ValueError:
+                        pass
 
         return text
 
