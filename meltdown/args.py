@@ -386,7 +386,7 @@ class Args:
         self.model_fallbacks = False
         self.model_as_name = False
         self.back_delay = 350
-        self.announce_documents = True
+        self.link_documents = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -497,6 +497,7 @@ class Args:
             ("no_auto_last_model", "auto_last_model"),
             ("no_bottom_magnet", "bottom_magnet"),
             ("no_submit_just_files", "submit_just_files"),
+            ("no_link_documents", "link_documents"),
         ]
 
         for r_item in other_name:
@@ -774,7 +775,6 @@ class Args:
             "model_fallbacks",
             "model_as_name",
             "back_delay",
-            "announce_documents",
         ]
 
         for n_item in normals:

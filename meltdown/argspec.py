@@ -2388,7 +2388,7 @@ A signals file can look like this:
         )
 
         self.add_argument(
-            "announce_documents",
-            type=str,
-            info="Print the document path when the documents are created",
+            "no_link_documents",
+            action="store_false",
+            info="Don't print the document path when the documents are created",
         )
