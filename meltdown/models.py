@@ -738,7 +738,7 @@ class Models:
                     for rfi in tb_items:
                         combined_tab_text += f"User: {rfi.user}\n\n"
                         combined_tab_text += f"AI: {rfi.ai}\n\n"
-                    
+
                     combined_tab_text += "--- End of conversation ---\n\n"
 
         if combined_tab_text:
