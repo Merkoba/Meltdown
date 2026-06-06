@@ -4,5 +4,8 @@
     "program": "meltdown",
     "author": "Merkoba",
     "repo": "github.com/Merkoba/Meltdown",
-    "description": "Interface to AI"
+    "description": "Interface to AI",
+    "website": "https://meltdown.merkoba.com",
+    "readme": "https://meltdown.merkoba.com/doc.html?file=README.md",
+    "email": "melt@merkoba.com"
 }
