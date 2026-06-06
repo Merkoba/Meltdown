@@ -867,6 +867,9 @@ class Output(tk.Text):
             self.markdown.format_all()
         elif mode == "last":
             self.markdown.format_last()
+        elif mode.startswith("lines_"):
+            start_ln = int(mode.split("_")[1])
+            self.markdown.format_lines(start_ln)
         else:
             self.markdown.format()
 

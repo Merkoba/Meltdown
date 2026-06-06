@@ -257,6 +257,11 @@ class Markdown:
         self.format_section("nobody", start_ln, end_ln)
         self.indent_lines()
 
+    def format_lines(self, start_ln: int) -> None:
+        end_ln = self.last_line()
+        self.format_section("nobody", start_ln, end_ln)
+        self.indent_lines()
+
     def format(self) -> None:
         if args.markdown == "none":
             return

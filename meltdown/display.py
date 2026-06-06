@@ -732,13 +732,15 @@ class Display:
         if not tab:
             return
 
-        tab.get_output().print(text)
+        output = tab.get_output()
+        start_line = int(output.index("end - 1c").split(".")[0])
+        output.print(text)
 
         if modified:
             tab.modified = True
 
         if do_format:
-            self.format_text(tab_id, mode="last")
+            self.format_text(tab_id, mode=f"lines_{start_line}")
 
     def insert(
         self, text: str, tab_id: str | None = None, to_bottom: bool = True
