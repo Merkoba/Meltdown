@@ -1024,3 +1024,5 @@ So you can view some conversation and press it to go back to where you were.
 If you press it multiple times it keeps going back in history.
 
 To adjust the debouncer delay for this you can use `--back-delay`.
+
+Can also use the `/back` command.
