@@ -721,9 +721,17 @@ class App:
 
         if what == "overview":
             p = args.command_prefix
+            version = self.manifest["version"]
+
+            help_message = (
+                f"Meltdown v{version}\n\n"
+                "This is an LLM client to interface with remote providers or local servers.\n"
+                f"Run `{p}commands`, `{p}arguments`, or `{p}keyboard` for usage details.\n\n"
+                "For support, contact `melt@merkoba.com`"
+            )
 
             display.print(
-                f"🛟 Try `{p}commands` or `{p}arguments` or `{p}keyboard`.",
+                help_message,
                 do_format=True,
             )
 
