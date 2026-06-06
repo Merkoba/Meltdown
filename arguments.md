@@ -3669,3 +3669,11 @@ Type: int
 Don't print the document path when the documents are created
 
 Action: store_false
+
+---
+
+### no-link-images
+
+Don't print the image path when images are created
+
+Action: store_false
