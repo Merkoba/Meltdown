@@ -1690,12 +1690,14 @@ class Models:
             )
 
             time_start = utils.now()
+            provider = self.get_provider(job.model)
+            model = f"{provider}/{job.model}"
 
             response = image_generation(
                 n=1,
                 prompt=prompt,
                 size=args.image_size,
-                model=job.model,
+                model=model,
                 quality=args.image_quality,
             )
 
@@ -2696,22 +2698,7 @@ class Models:
         else:
             del gen_config["tool_choice"]
 
-        provider = ""
-
-        if self.model_is_openrouter(model):
-            provider = "openrouter"
-        elif self.model_is_gpt(model):
-            provider = "openai"
-        elif self.model_is_gemini(model):
-            provider = "gemini"
-        elif self.model_is_claude(model):
-            provider = "anthropic"
-        elif self.model_is_kimi(model):
-            provider = "moonshot"
-        elif self.model_is_custom(model):
-            provider = "openai"
-        else:
-            provider = "custom"
+        provider = self.get_provider(model)
 
         if self.model_is_openrouter(model):
             gen_config["model"] = model
@@ -2759,7 +2746,7 @@ class Models:
             gen_config["api_key"] = custom_key
             gen_config.pop("tools", None)
             gen_config.pop("tool_choice", None)
-        elif not self.model_is_openrouter(model):
+        else:
             gen_config["model"] = f"{provider}/{model}"
 
         if self.model_is_kimi(model):
@@ -2793,11 +2780,14 @@ class Models:
         litellm.suppress_debug_info = not args.debug
 
         try:
+            provider = self.get_provider(args.image_model)
+            model = f"{provider}/{args.image_model}"
+
             response = litellm.image_generation(
                 n=1,
                 prompt=prompt[: args.image_prompt_max].strip(),
                 size=args.image_size,
-                model=args.image_model,
+                model=model,
                 quality=args.image_quality,
             )
 
@@ -2852,6 +2842,26 @@ class Models:
             return f"Document created successfully at: {doc_path}"
         except Exception as e:
             return f"Error creating document: {e}"
+
+    def get_provider(self, model: str) -> str:
+        provider = ""
+
+        if self.model_is_openrouter(model):
+            provider = "openrouter"
+        elif self.model_is_gpt(model):
+            provider = "openai"
+        elif self.model_is_gemini(model):
+            provider = "gemini"
+        elif self.model_is_claude(model):
+            provider = "anthropic"
+        elif self.model_is_kimi(model):
+            provider = "moonshot"
+        elif self.model_is_custom(model):
+            provider = "openai"
+        else:
+            provider = "custom"
+
+        return provider
 
 
 models = Models()
