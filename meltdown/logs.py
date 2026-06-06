@@ -313,16 +313,13 @@ class Logs:
             if include_title:
                 full_text += f"{app.lang('name')}: {conversation.name}\n"
 
-            date_created = utils.to_date(conversation.created)
-            full_text += f"{app.lang('created')}: {date_created}\n"
-
         models = formats.get_models(conversation)
         multi_models = len(models) > 1
         header_labels: list[str] | None = None
 
         if not minimal:
             date_saved = utils.to_date(utils.now())
-            full_text += f"{app.lang('saved')}: {date_saved}\n"
+            full_text += f"{app.lang('info_date')}: {date_saved}\n"
 
         if models:
             model_lines: list[str] = []
@@ -379,16 +376,13 @@ class Logs:
             if include_title:
                 full_text += f"# {conversation.name}\n\n"
 
-            date_created = utils.to_date(conversation.created)
-            full_text += f"**{app.lang('created')}:** {date_created}\n\n"
-
         models = formats.get_models(conversation)
         multi_models = len(models) > 1
         header_labels: list[str] | None = None
 
         if not minimal:
             date_saved = utils.to_date(utils.now())
-            full_text += f"**{app.lang('saved')}:** {date_saved}\n\n"
+            full_text += f"**{app.lang('info_date')}:** {date_saved}\n\n"
 
         if models:
             model_lines: list[str] = []
