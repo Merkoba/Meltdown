@@ -1672,8 +1672,9 @@ class Models:
         thread.start()
 
     def do_generate_image(self, job: Job, event: threading.Event) -> None:
-        from litellm import image_generation
+        import litellm
 
+        litellm.suppress_debug_info = not args.debug
         prompt = job.prompt.get("text", "")
         prompt = prompt[: args.image_prompt_max].strip()
         tab_id = job.tab_id
@@ -1693,7 +1694,7 @@ class Models:
             provider = self.get_provider(job.model)
             model = f"{provider}/{job.model}"
 
-            response = image_generation(
+            response = litellm.image_generation(
                 n=1,
                 prompt=prompt,
                 size=args.image_size,
@@ -2775,7 +2776,7 @@ class Models:
         return before
 
     def tool_generate_image(self, prompt: str) -> str:
-        from litellm import image_generation
+        import litellm
 
         litellm.suppress_debug_info = not args.debug
 
@@ -2783,7 +2784,7 @@ class Models:
             provider = self.get_provider(args.image_model)
             model = f"{provider}/{args.image_model}"
 
-            response = image_generation(
+            response = litellm.image_generation(
                 n=1,
                 prompt=prompt[: args.image_prompt_max].strip(),
                 size=args.image_size,
