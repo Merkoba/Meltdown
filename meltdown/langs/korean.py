@@ -216,6 +216,7 @@ class LanguageKorean(Language):
         self.cmd_do_nothing = "아무것도 하지 않음"
         self.cmd_to_start = "처음으로"
         self.cmd_to_end = "끝으로"
+        self.cmd_to_top = "맨 위로"
         self.info_portrait = "초상화"
         self.info_count = "개수"
         self.info_stats = "통계"

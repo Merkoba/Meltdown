@@ -218,6 +218,7 @@ class LanguageChinese(Language):
         self.cmd_do_nothing = "无操作"
         self.cmd_to_start = "到开始"
         self.cmd_to_end = "到结束"
+        self.cmd_to_top = "到顶部"
         self.info_portrait = "肖像"
         self.info_count = "计数"
         self.info_stats = "统计"

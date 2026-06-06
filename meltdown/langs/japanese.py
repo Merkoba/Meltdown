@@ -216,6 +216,7 @@ class LanguageJapanese(Language):
         self.cmd_do_nothing = "何もしない"
         self.cmd_to_start = "先頭へ"
         self.cmd_to_end = "末尾へ"
+        self.cmd_to_top = "一番上へ"
         self.info_portrait = "ポートレイト"
         self.info_count = "カウント"
         self.info_stats = "統計"

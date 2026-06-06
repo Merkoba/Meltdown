@@ -217,6 +217,7 @@ class LanguageHindi(Language):
         self.cmd_do_nothing = "कुछ न करें"
         self.cmd_to_start = "शुरू करने के लिए"
         self.cmd_to_end = "अंत तक"
+        self.cmd_to_top = "शीर्ष पर"
         self.info_portrait = "चित्र"
         self.info_count = "गिनती"
         self.info_stats = "आँकड़े"
