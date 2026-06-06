@@ -155,7 +155,9 @@ class ModelControl:
                     elif name not in modelbox.get_models():
                         modelbox.add_model(name)
 
-                Dialog.show_input(app.lang("title_edit_model"), on_ok, value=model_name)
+                cmds = Commands()
+                cmds.add(app.lang("cmd_to_top"), lambda a: self.add_model(model_name))
+                Dialog.show_input(app.lang("title_edit_model"), on_ok, value=model_name, commands=cmds)
 
             modelbox.on_model_click_callback = on_left_click
 

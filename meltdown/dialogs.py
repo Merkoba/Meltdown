@@ -424,6 +424,7 @@ class Dialog:
         cmd_cancel: Action | None = None,
         value: str = "",
         mode: str = "normal",
+        commands: Commands | None = None,
     ) -> None:
         def ok(ans: Answer) -> None:
             cmd_ok(ans["entry"])
@@ -445,6 +446,9 @@ class Dialog:
             curr.entry.focus_start()
 
         cmds = Commands()
+
+        if commands:
+            cmds.items.extend(commands.items)
 
         if mode == "password":
             cmds.add(app.lang("cmd_cancel"), cancel)
