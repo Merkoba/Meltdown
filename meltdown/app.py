@@ -801,8 +801,8 @@ class App:
         texts = []
         num_tabs = len(display.book.pages)
         num_convs = session.count()
-        texts.append(f"Tabs: {num_tabs}")
-        texts.append(f"Items: {num_convs}")
+        texts.append(f"{app.lang('tabs')}: {num_tabs}")
+        texts.append(f"{app.lang('items')}: {num_convs}")
         Dialog.show_message("\n".join(texts))
 
     def stats(self) -> None:
@@ -812,9 +812,9 @@ class App:
         from .dialogs import Dialog
 
         lines = []
-        lines.append(f"Commands: {len(commands.commands)}")
-        lines.append(f"Arguments: {len(vars(args))}")
-        lines.append(f"Keyboard: {len(keyboard.commands)}")
+        lines.append(f"{app.lang('cmd_commands')}: {len(commands.commands)}")
+        lines.append(f"{app.lang('cmd_arguments')}: {len(vars(args))}")
+        lines.append(f"{app.lang('cmd_keyboard')}: {len(keyboard.commands)}")
 
         Dialog.show_message("\n".join(lines))
 
@@ -832,7 +832,6 @@ class App:
         date = utils.to_date(self.time_started)
         date += "\n"
         date += utils.time_ago(self.time_started, utils.now())
-
         Dialog.show_message(date)
 
     def show_date(self) -> None:

@@ -67,7 +67,7 @@ class MainMenu:
         self.menu.separator()
         self.menu.add(app.lang("menu_commands"), lambda e: commands.show_palette())
         self.menu.add(app.lang("menu_profile"), lambda e: app.open_profile())
-        self.menu.add(app.lang("menu_information"), lambda e: app.show_info())
+        self.menu.add(app.lang("menu_information_full"), lambda e: app.show_info())
         self.menu.separator()
         self.menu.add(app.lang("menu_theme"), lambda e: app.pick_theme())
         self.menu.add(app.lang("menu_font"), lambda e: self.parent.font_menu.show(e))

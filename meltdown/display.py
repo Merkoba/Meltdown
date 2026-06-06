@@ -1516,7 +1516,13 @@ class Display:
         chars = tab.get_output().get_num_chars()
         kbytes = utils.chars_to_kb(chars)
 
-        Dialog.show_message(f"Lines: {lines}\nChars: {chars}\nKBytes: {kbytes}")
+        items = [
+            f"{app.lang("lines")}: {lines}",
+            f"{app.lang("characters")}: {chars}",
+            f"{app.lang("kilobytes")}: {kbytes}",
+        ]
+
+        Dialog.show_message("\n".join(items))
 
     def set_pin(self, value: bool, tab_id: str | None = None) -> None:
         if not tab_id:
