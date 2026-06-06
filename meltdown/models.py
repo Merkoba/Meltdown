@@ -738,6 +738,8 @@ class Models:
                     for rfi in tb_items:
                         combined_tab_text += f"User: {rfi.user}\n\n"
                         combined_tab_text += f"AI: {rfi.ai}\n\n"
+                    
+                    combined_tab_text += "--- End of conversation ---\n\n"
 
         if combined_tab_text:
             messages.append({"role": "user", "content": combined_tab_text.strip()})
@@ -746,7 +748,8 @@ class Models:
             file_text = self.read_file(tf)
 
             if file_text:
-                messages.append({"role": "user", "content": file_text})
+                content = f"The following is a file: {tf}\n\n{file_text}\n\n--- End of file ---"
+                messages.append({"role": "user", "content": content})
 
         ptext = prompt_text
 
