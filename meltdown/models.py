@@ -242,7 +242,7 @@ class Models:
             {
                 "type": "function",
                 "function": {
-                    "name": "create_document",
+                    "name": "generate_document",
                     "description": "Create a document file (e.g., .md, .txt, .html, .csv) and save it in the temp directory. Prefer this over code snippets for large text, documents, or reports. Do not output the path of the file or the content of the document in your response, the function will handle it automatically. Your response MUST just be a simple done message.",
                     "parameters": {
                         "type": "object",
@@ -268,7 +268,7 @@ class Models:
             "search_wikipedia": self.search_wikipedia,
             "memory_tool": self.handle_memory_tool,
             "generate_image": self.tool_generate_image,
-            "create_document": self.tool_create_document,
+            "generate_document": self.tool_generate_document,
         }
 
     @property
@@ -1380,7 +1380,7 @@ class Models:
                         continue
 
                     try:
-                        if fn_name == "create_document":
+                        if fn_name == "generate_document":
                             exec_args["tab_id"] = tab_id
 
                         result = toolfunc(**exec_args)
@@ -1550,7 +1550,7 @@ class Models:
                                                 else {}
                                             )
 
-                                            if fn_name == "create_document":
+                                            if fn_name == "generate_document":
                                                 fn_args["tab_id"] = tab_id
 
                                             result = toolfunc(**fn_args)
@@ -2340,7 +2340,7 @@ class Models:
                 try:
                     fn_args = json.loads(fn_args_str) if fn_args_str else {}
 
-                    if fn_name == "create_document":
+                    if fn_name == "generate_document":
                         fn_args["tab_id"] = tab_id
 
                     result = toolfunc(**fn_args)
@@ -2462,7 +2462,7 @@ class Models:
             for tm in tool_messages:
                 if tm[
                     "name"
-                ] == "create_document" and "Document created successfully at: " in str(
+                ] == "generate_document" and "Document created successfully at: " in str(
                     tm["content"]
                 ):
                     path = (
@@ -2537,7 +2537,7 @@ class Models:
                                         json.loads(fn_args_str) if fn_args_str else {}
                                     )
 
-                                    if fn_name == "create_document":
+                                    if fn_name == "generate_document":
                                         fn_args["tab_id"] = tab_id
 
                                     result = toolfunc(**fn_args)
@@ -2568,7 +2568,7 @@ class Models:
                         )
 
                         has_new_create_doc = any(
-                            getattr(tc.function, "name", "") == "create_document"
+                            getattr(tc.function, "name", "") == "generate_document"
                             for tc in message.tool_calls
                         )
 
@@ -2604,7 +2604,7 @@ class Models:
 
                         for tm in new_tool_messages:
                             if (
-                                tm["name"] == "create_document"
+                                tm["name"] == "generate_document"
                                 and "Document created successfully at: "
                                 in str(tm["content"])
                             ):
@@ -2828,7 +2828,7 @@ class Models:
         except Exception:
             return ""
 
-    def tool_create_document(
+    def tool_generate_document(
         self, content: str, extension: str, tab_id: str = ""
     ) -> str:
         from .paths import paths
