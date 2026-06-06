@@ -318,7 +318,9 @@ class Logs:
         header_labels: list[str] | None = None
 
         if not minimal:
-            date_saved = utils.to_date(utils.now())
+            last_date = conversation.items[-1].date if conversation.items else None
+            date_value = last_date if last_date else utils.now()
+            date_saved = utils.to_date(date_value)
             full_text += f"{app.lang('info_date')}: {date_saved}\n"
 
         if models:
@@ -381,7 +383,9 @@ class Logs:
         header_labels: list[str] | None = None
 
         if not minimal:
-            date_saved = utils.to_date(utils.now())
+            last_date = conversation.items[-1].date if conversation.items else None
+            date_value = last_date if last_date else utils.now()
+            date_saved = utils.to_date(date_value)
             full_text += f"**{app.lang('info_date')}:** {date_saved}\n\n"
 
         if models:
