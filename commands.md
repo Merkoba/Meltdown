@@ -1521,3 +1521,9 @@ Show the formatted system prompt
 ### lastmodel
 
 Change to the last model used in the conversation
+
+---
+
+### back
+
+Go back to the previous tab

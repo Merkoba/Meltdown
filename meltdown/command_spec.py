@@ -1713,5 +1713,11 @@ class CommandSpec:
             lambda a=None: modelcontrol.last_model(),
         )
 
+        self.add_cmd(
+            "back",
+            "Go back to the previous tab",
+            lambda a=None: display.go_back(),
+        )
+
 
 command_spec = CommandSpec()
