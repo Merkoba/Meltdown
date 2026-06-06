@@ -556,6 +556,7 @@ class Output(tk.Text):
         self.bind("<B1-Motion>", lambda e: self.on_drag_custom(e))
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
         self.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
+        self.bind("<Triple-Button-1>", lambda e: self.on_triple_click(e))
         self.bind("<Button-2>", lambda e: self.on_middle_click(False, False))
         self.bind("<Control-Button-2>", lambda e: self.on_middle_click(True, False))
         self.bind("<Shift-Button-2>", lambda e: self.on_middle_click(False, True))
@@ -1381,6 +1382,15 @@ class Output(tk.Text):
                 self.mark_set("sel_anchor", f"{line_num}.{tk_start}")
                 return "break"
 
+        return "break"
+
+    def on_triple_click(self, event: Any) -> str:
+        index = self.index(f"@{event.x},{event.y}")
+        line_num = index.split(".")[0]
+
+        self.deselect_all()
+        self.tag_add("sel", f"{line_num}.0", f"{line_num}.end")
+        self.mark_set("sel_anchor", f"{line_num}.0")
         return "break"
 
     def on_middle_click(self, ctrl: bool = False, shift: bool = False) -> str:

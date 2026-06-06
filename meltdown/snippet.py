@@ -299,6 +299,7 @@ class Snippet(tk.Frame):
         self.header_find.bind("<Button-1>", lambda e: self.find())
         self.text.bind("<Motion>", lambda e: self.on_motion(e))
         self.text.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
+        self.text.bind("<Triple-Button-1>", lambda e: self.on_triple_click(e))
         self.text.bind("<Control-d>", lambda e: self.select_next())
         self.gestures = Gestures(self, self.text, self.on_right_click)
 
@@ -527,6 +528,14 @@ class Snippet(tk.Frame):
                 self.text.mark_set("sel_anchor", f"{line_num}.{tk_start}")
                 return "break"
 
+        return "break"
+
+    def on_triple_click(self, event: Any) -> str:
+        index = self.text.index(f"@{event.x},{event.y}")
+        line_num = index.split(".")[0]
+        self.deselect_all()
+        self.text.tag_add("sel", f"{line_num}.0", f"{line_num}.end")
+        self.text.mark_set("sel_anchor", f"{line_num}.0")
         return "break"
 
     def find(self) -> None:
