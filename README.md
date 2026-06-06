@@ -17,7 +17,6 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 ## Index
 
 1. [Installation](#installation)
-1. [Models](#models)
 1. [Local Models](#localmodels)
 1. [ChatGPT](#chatgpt)
 1. [Gemini](#gemini)
@@ -154,7 +153,7 @@ That can be a `llama.cpp` running on your machine or in the network.
 
 You can use something like: `http://localhost:9174::Meta-Llama-3.1-8B-Instruct-Q5_K_M` for the model (omit the extension).
 
-If the server requires an api key it will prompt you so you can add it.
+If the server requires an API key it will prompt you so you can add it.
 
 ---
 
@@ -194,7 +193,7 @@ Set your API key through the model menu or with the `/moonshotkey` command, then
 
 OpenRouter models are supported.
 
-Set your API key through the model menu or with the `/openroutertkey` command, then select a model.
+Set your API key through the model menu or with the `/openrouterkey` command, then select a model.
 
 Use the format: `openrouter/openai/gpt-latest`
 
@@ -910,7 +909,7 @@ If this causes issues, disable it with `--no-drag-and-drop`.
 
 ## Summarize <a name="summarize"></a>
 
-Every conversation can be summarized by the current model throug the context menu, or through the `/summarize` command.
+Every conversation can be summarized by the current model through the context menu, or through the `/summarize` command.
 
 The prompt can be configured as an argument.
 
@@ -958,7 +957,7 @@ For example `--top-button "Prev findallprev"`
 
 A third argument can be used to define the background color.
 
-For instance `--top-button "Melt uploadmelt yellow`
+For instance `--top-button "Melt uploadmelt yellow"`
 
 Hex and RGB formats are also supported.
 
@@ -974,7 +973,7 @@ And they're also dynamic, they resize when the window resizes.
 
 ---
 
-## Language <a name="languages"></a>
+## Languages <a name="languages"></a>
 
 There are 15 languages supported:
 
@@ -984,7 +983,7 @@ To switch to one you must do it at startup:
 
 `--language japanese`
 
-This changes the text of the interface as the messages as much as possible.
+This changes the text of the interface and the messages as much as possible.
 
 The translations might not be perfect, but they can help, and be perfected over time.
 
@@ -992,13 +991,13 @@ The translations might not be perfect, but they can help, and be perfected over 
 
 ## Select Next <a name="selectnext"></a>
 
-When a word is highlighted, doing `ctrl+d` highlights the next occurences.
+When a word is highlighted, doing `ctrl+d` highlights the next occurrences.
 
 ---
 
 ## Model Fallbacks <a name="modelfallbacks"></a>
 
-if `--model-fallbacks` is used, then the whole model list is considered if the first model fails.
+If `--model-fallbacks` is used, then the whole model list is considered if the first model fails.
 
 For instance if the first model fails for some reason, the second model is used, and so on.
 
