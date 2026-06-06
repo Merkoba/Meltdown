@@ -728,11 +728,9 @@ class Markdown:
             content_start = match_.start(0)
             line_1 = self.get_line_number(text, content_start)
             start_line = f"{start_ln + line_1}.0"
-
             content_end = match_.end(0)
             line_2 = self.get_line_number(text, content_end)
             end_line = f"{start_ln + line_2}.0"
-
             matches.append((start_line, end_line, content_start, match_.group(0)))
 
         len_matches = len(matches)
@@ -766,7 +764,9 @@ class Markdown:
 
             for line in sliced:
                 if re.match(r"^\d+[.)]", line):
-                    left = f"{space_1}{n}{ord_char}{space_2}"
+                    m_ord = re.match(r"^(\d+)[.)]", line)
+                    num = m_ord.group(1) if m_ord else n
+                    left = f"{space_1}{num}{ord_char}{space_2}"
                     c_line = re.sub(r"^\d+[.)]\s*", "", line).strip()
                     items.append(f"{self.marker_indent_ordered}{left}{c_line}")
                     n += 1
@@ -788,62 +788,31 @@ class Markdown:
                 f"{end_line} +1 lines linestart", f"{end_line} +1 lines lineend"
             ).strip()
 
-            if content_start == 0:
-                end_of_line_above = f"{start_line} lineend"
-                chars = len(lines[0])
-                right_bit = f"{end_of_line_above} -{chars} chars"
-
-                self.widget_delete(
-                    "lists",
-                    right_bit,
-                    end_of_line_above,
-                )
-
-                self.widget_insert(
-                    "lists",
-                    end_of_line_above,
-                    "\n\n\n",
-                )
-
-                self.widget_delete(
-                    "lists",
-                    f"{start_line} +1 lines",
-                    f"{end_line} +3 lines lineend",
-                )
-
-                txt = f"\n{txt}"
-
-                if content_below:
-                    txt += "\n"
-
-                self.widget_insert(
-                    "lists",
-                    f"{start_line} +1 lines",
-                    txt,
-                )
+            if start_line.startswith("1."):
+                content_above = ""
             else:
                 content_above = self.widget.get(
                     f"{start_line} - 1 lines linestart",
                     f"{start_line} - 1 lines lineend",
                 ).strip()
 
-                if content_above:
-                    txt = f"\n{txt}"
+            if content_above:
+                txt = f"\n{txt}"
 
-                if content_below:
-                    txt += "\n"
+            if content_below:
+                txt += "\n"
 
-                self.widget_delete(
-                    "lists",
-                    f"{start_line} linestart",
-                    f"{end_line} lineend",
-                )
+            self.widget_delete(
+                "lists",
+                f"{start_line} linestart",
+                f"{end_line} lineend",
+            )
 
-                self.widget_insert(
-                    "lists",
-                    start_line,
-                    txt,
-                )
+            self.widget_insert(
+                "lists",
+                start_line,
+                txt,
+            )
 
         return len_matches > 0
 

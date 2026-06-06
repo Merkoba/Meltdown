@@ -1738,18 +1738,18 @@ class Output(tk.Text):
     def clean_text(self) -> None:
         text = self.get("1.0", "end - 1c")
         lines = text.split("\n")
-        cleaned_lines = []
 
-        for line in lines:
-            if line.strip() == "":
-                cleaned_lines.append("")
-            else:
-                cleaned_lines.append(line)
+        for i, line in enumerate(lines):
+            if line and line.strip() == "":
+                start_index = f"{i + 1}.0"
+                end_index = f"{i + 1}.end"
+                elements = self.dump(start_index, end_index, window=True)
+                has_window = any(e[0] == "window" for e in elements)
 
-        cleaned_text = "\n".join(cleaned_lines)
-
-        if text != cleaned_text:
-            self.set_text(cleaned_text)
+                if not has_window:
+                    self.enable()
+                    self.delete(start_index, end_index)
+                    self.disable()
 
     def delete_line(self, line: int) -> None:
         start_index = f"{line}.0"

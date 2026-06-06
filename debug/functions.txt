@@ -1,0 +1,88 @@
+🥶 Joe : hello
+
+🫠 Melt : Hello, Joe! How can I assist you today?
+
+---
+
+🥶 Joe : show me some python functions
+
+🫠 Melt : Certainly! Here are some basic Python functions that cover a range of common tasks:
+
+1. **Hello World Function**
+   ```python
+   def hello_world():
+       print("Hello, World!")
+   ```
+
+2. **Calculate Sum**
+   ```python
+   def add_numbers(a, b):
+       return a + b
+   ```
+
+3. **Check if a Number is Even**
+   ```python
+   def is_even(number):
+       return number % 2 == 0
+   ```
+
+4. **String Reversal**
+   ```python
+   def reverse_string(s):
+       return s[::-1]
+   ```
+
+5. **Factorial of a Number**
+   ```python
+   def factorial(n):
+       if n == 0:
+           return 1
+       else:
+           return n * factorial(n-1)
+   ```
+
+6. **Fibonacci Sequence Generator**
+   ```python
+   def fibonacci(n):
+       a, b = 0, 1
+       for _ in range(n):
+           yield a
+           a, b = b, a + b
+   ```
+
+7. **Greatest Common Divisor (GCD)**
+   ```python
+   def gcd(a, b):
+       while b:
+           a, b = b, a % b
+       return a
+   ```
+
+8. **Convert Celsius to Fahrenheit**
+   ```python
+   def celsius_to_fahrenheit(c):
+       return (c * 9/5) + 32
+   ```
+
+9. **Flatten a List of Lists**
+   ```python
+   def flatten_list(nested_list):
+       flat_list = []
+       for item in nested_list:
+           if isinstance(item, list):
+               flat_list.extend(flatten_list(item))
+           else:
+               flat_list.append(item)
+       return flat_list
+   ```
+
+10. **Simple HTTP GET Request**
+    ```python
+    import requests
+
+    def http_get(url):
+        response = requests.get(url)
+        return response.text
+    ```
+
+These functions are simple examples and can be expanded or modified to fit more specific needs. Python is a versatile language, and its functions can be as simple or as complex as required.
