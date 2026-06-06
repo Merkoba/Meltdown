@@ -308,7 +308,9 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.clear_conversation = "Xóa cuộc trò chuyện?"
         self.submit_long_prompt = "Gửi prompt dài?"
         self.clear_input_and_files = "Xóa dữ liệu nhập và tệp?"
-        self.remove_configs = "Thao tác này sẽ xóa cấu hình tùy chỉnh của bạn\nvà làm mới các tiện ích"
+        self.remove_configs = (
+            "Thao tác này sẽ xóa cấu hình tùy chỉnh của bạn\nvà làm mới các tiện ích"
+        )
         self.exit_program = "Thoát chương trình?"
         self.run_python = "Chạy python?"
         self.run_shell = "Chạy shell?"

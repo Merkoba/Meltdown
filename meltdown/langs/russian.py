@@ -306,7 +306,9 @@ class LanguageRussian(Language):
         self.clear_conversation = "Очистить беседу?"
         self.submit_long_prompt = "Отправить длинный промпт?"
         self.clear_input_and_files = "Очистить ввод и файлы?"
-        self.remove_configs = "Это удалит ваши пользовательские конфигурации\nи обновит виджеты"
+        self.remove_configs = (
+            "Это удалит ваши пользовательские конфигурации\nи обновит виджеты"
+        )
         self.exit_program = "Выйти из программы?"
         self.run_python = "Запустить python?"
         self.run_shell = "Запустить shell?"

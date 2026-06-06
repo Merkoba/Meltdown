@@ -304,7 +304,9 @@ mas nunca produza um dump."""
         self.clear_conversation = "Limpar conversa?"
         self.submit_long_prompt = "Enviar prompt longo?"
         self.clear_input_and_files = "Limpar entrada e arquivos?"
-        self.remove_configs = "Isso removerá suas configurações personalizadas\ne atualizará os widgets"
+        self.remove_configs = (
+            "Isso removerá suas configurações personalizadas\ne atualizará os widgets"
+        )
         self.exit_program = "Sair do programa?"
         self.run_python = "Executar python?"
         self.run_shell = "Executar shell?"

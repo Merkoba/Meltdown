@@ -494,9 +494,7 @@ class Config:
             action()
             return
 
-        Dialog.show_confirm(
-            app.lang("remove_configs"), action
-        )
+        Dialog.show_confirm(app.lang("remove_configs"), action)
 
     def reset_one(self, key: str, focus: bool = True, on_change: bool = True) -> None:
         from .widgets import widgets

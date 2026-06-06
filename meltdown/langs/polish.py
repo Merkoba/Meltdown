@@ -306,7 +306,9 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.clear_conversation = "Wyczyścić konwersację?"
         self.submit_long_prompt = "Przesłać długi prompt?"
         self.clear_input_and_files = "Wyczyścić wejście i pliki?"
-        self.remove_configs = "To usunie twoje niestandardowe konfiguracje\ni odświeży widżety"
+        self.remove_configs = (
+            "To usunie twoje niestandardowe konfiguracje\ni odświeży widżety"
+        )
         self.exit_program = "Wyjść z programu?"
         self.run_python = "Uruchomić python?"
         self.run_shell = "Uruchomić powłokę?"

@@ -308,7 +308,9 @@ ancak asla bir döküm (dump) oluşturma."""
         self.clear_conversation = "Sohbeti temizle?"
         self.submit_long_prompt = "Uzun istem gönder?"
         self.clear_input_and_files = "Girdiyi ve dosyaları temizle?"
-        self.remove_configs = "Bu, özel yapılandırmalarınızı kaldıracak\nve widget'ları yenileyecektir"
+        self.remove_configs = (
+            "Bu, özel yapılandırmalarınızı kaldıracak\nve widget'ları yenileyecektir"
+        )
         self.exit_program = "Programdan çık?"
         self.run_python = "Python çalıştır?"
         self.run_shell = "Kabuğu çalıştır?"

@@ -311,7 +311,9 @@ class LanguageJapanese(Language):
         self.clear_conversation = "会話をクリアしますか？"
         self.submit_long_prompt = "長いプロンプトを送信しますか？"
         self.clear_input_and_files = "入力とファイルをクリアしますか？"
-        self.remove_configs = "これにより、カスタム設定が削除され、\nウィジェットが更新されます"
+        self.remove_configs = (
+            "これにより、カスタム設定が削除され、\nウィジェットが更新されます"
+        )
         self.exit_program = "プログラムを終了しますか？"
         self.run_python = "Pythonを実行しますか？"
         self.run_shell = "シェルを実行しますか？"

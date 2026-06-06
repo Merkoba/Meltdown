@@ -309,7 +309,9 @@ class LanguageKorean(Language):
         self.clear_conversation = "대화를 지우시겠습니까?"
         self.submit_long_prompt = "긴 프롬프트를 제출하시겠습니까?"
         self.clear_input_and_files = "입력 및 파일을 지우시겠습니까?"
-        self.remove_configs = "그러면 사용자 지정 구성이 제거되고\n위젯이 새로 고쳐집니다."
+        self.remove_configs = (
+            "그러면 사용자 지정 구성이 제거되고\n위젯이 새로 고쳐집니다."
+        )
         self.exit_program = "프로그램을 종료하시겠습니까?"
         self.run_python = "Python을 실행하시겠습니까?"
         self.run_shell = "셸을 실행하시겠습니까?"

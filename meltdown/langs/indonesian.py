@@ -308,7 +308,9 @@ tetapi jangan pernah menghasilkan dump."""
         self.clear_conversation = "Bersihkan percakapan?"
         self.submit_long_prompt = "Kirim prompt panjang?"
         self.clear_input_and_files = "Bersihkan input dan file?"
-        self.remove_configs = "Ini akan menghapus konfigurasi kustom Anda\ndan menyegarkan widget"
+        self.remove_configs = (
+            "Ini akan menghapus konfigurasi kustom Anda\ndan menyegarkan widget"
+        )
         self.exit_program = "Keluar dari program?"
         self.run_python = "Jalankan python?"
         self.run_shell = "Jalankan shell?"

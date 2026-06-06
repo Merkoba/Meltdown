@@ -308,7 +308,9 @@ but never produce a dump."""
         self.clear_conversation = "Clear conversation ?"
         self.submit_long_prompt = "Submit long prompt ?"
         self.clear_input_and_files = "Clear input and files ?"
-        self.remove_configs = "This will remove your custom configs\nand refresh the widgets"
+        self.remove_configs = (
+            "This will remove your custom configs\nand refresh the widgets"
+        )
         self.exit_program = "Exit the program ?"
         self.run_python = "Run python ?"
         self.run_shell = "Run shell ?"

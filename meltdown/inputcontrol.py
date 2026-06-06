@@ -753,14 +753,20 @@ class InputControl:
 
             def action(check_length: bool = True) -> None:
                 if check_length and (len(text) > args.max_prompt_length):
-                    Dialog.show_confirm(app.lang("submit_long_prompt"), lambda: action(False))
+                    Dialog.show_confirm(
+                        app.lang("submit_long_prompt"), lambda: action(False)
+                    )
+
                     return
 
                 stream()
 
             if files and args.confirm_files_prompt:
                 num = len(files)
-                Dialog.show_confirm(f"{app.lang("upload_files")} ({num}) ?", lambda: action())
+
+                Dialog.show_confirm(
+                    f"{app.lang('upload_files')} ({num}) ?", lambda: action()
+                )
             else:
                 action()
 
@@ -1020,7 +1026,7 @@ class InputControl:
         num = len(config.models)
         word = utils.singular_or_plural(num, "model", "models")
         info = f"{num} {word}"
-        Dialog.show_confirm(f"{app.lang("use_all_models")}\n{info}", lambda: action())
+        Dialog.show_confirm(f"{app.lang('use_all_models')}\n{info}", lambda: action())
 
     def update_placeholder(self) -> None:
         if self.input:
