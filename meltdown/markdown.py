@@ -383,11 +383,6 @@ class Markdown:
         if self.enabled(who, "quote"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_quote, "quote", True)
 
-        if self.enabled(who, "highlight"):
-            self.do_format(
-                start_ln, end_ln, who, Markdown.pattern_highlight, "highlight"
-            )
-
         self.do_format(start_ln, end_ln, who, Markdown.pattern_uselink, "uselink")
         self.do_format(start_ln, end_ln, who, Markdown.pattern_tablink, "tablink")
 
@@ -399,6 +394,11 @@ class Markdown:
 
         if self.enabled(who, "path"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_path, "path")
+
+        if self.enabled(who, "highlight"):
+            self.do_format(
+                start_ln, end_ln, who, Markdown.pattern_highlight, "highlight"
+            )
 
         if self.enabled(who, "header"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_header_1, "header_1")
