@@ -1728,7 +1728,9 @@ class Models:
             if args.link_images:
                 display.prompt("ai", text=img_path, tab_id=tab_id, model=job.model)
             else:
-                display.prompt("ai", text=app.lang("image_created"), tab_id=tab_id, model=job.model)
+                display.prompt(
+                    "ai", text=app.lang("image_created"), tab_id=tab_id, model=job.model
+                )
 
             log_dict: dict[str, Any] = {}
             log_dict["user"] = prompt
@@ -2463,10 +2465,9 @@ class Models:
             created_images = []
 
             for tm in tool_messages:
-                if tm[
-                    "name"
-                ] == "generate_document" and "Document created successfully at: " in str(
-                    tm["content"]
+                if (
+                    tm["name"] == "generate_document"
+                    and "Document created successfully at: " in str(tm["content"])
                 ):
                     path = (
                         str(tm["content"])
