@@ -2452,10 +2452,10 @@ class Models:
             created_docs = []
 
             for tm in tool_messages:
-                if (
-                    tm["name"] == "create_document"
-                    and "Document created successfully at: "
-                    in str(tm["content"])
+                if tm[
+                    "name"
+                ] == "create_document" and "Document created successfully at: " in str(
+                    tm["content"]
                 ):
                     path = (
                         str(tm["content"])
@@ -2609,7 +2609,9 @@ class Models:
                 final_content = f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)"
 
             if created_docs and args.link_documents:
-                docs_text = "\n\n".join([f"{app.lang("detail_document")}: {p}" for p in created_docs])
+                docs_text = "\n\n".join(
+                    [f"{app.lang('detail_document')}: {p}" for p in created_docs]
+                )
 
                 if final_content:
                     final_content = f"{docs_text}\n\n{final_content}"
