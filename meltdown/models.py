@@ -2775,7 +2775,7 @@ class Models:
         return before
 
     def tool_generate_image(self, prompt: str) -> str:
-        import litellm
+        from litellm import image_generation
 
         litellm.suppress_debug_info = not args.debug
 
@@ -2783,7 +2783,7 @@ class Models:
             provider = self.get_provider(args.image_model)
             model = f"{provider}/{args.image_model}"
 
-            response = litellm.image_generation(
+            response = image_generation(
                 n=1,
                 prompt=prompt[: args.image_prompt_max].strip(),
                 size=args.image_size,
