@@ -386,6 +386,7 @@ class Args:
         self.model_fallbacks = False
         self.model_as_name = False
         self.back_delay = 350
+        self.announce_documents = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -773,6 +774,7 @@ class Args:
             "model_fallbacks",
             "model_as_name",
             "back_delay",
+            "announce_documents",
         ]
 
         for n_item in normals:

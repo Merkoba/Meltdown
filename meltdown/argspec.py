@@ -2386,3 +2386,9 @@ A signals file can look like this:
             type=int,
             info="How long to wait for consecutive back actions before resetting the back index (ms)",
         )
+
+        self.add_argument(
+            "announce_documents",
+            type=str,
+            info="Print the document path when the documents are created",
+        )
