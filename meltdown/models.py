@@ -179,7 +179,7 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "generate_image",
-                    "description": "Generate an image using the available image model based on a text prompt. Use this when the user explicitly asks to create, draw, or generate an image or picture.",
+                    "description": "Generate an image using the available image model based on a text prompt. Use this when the user explicitly asks to create, draw, or generate an image or picture. Your response MUST just be a simple done message.",
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -1721,7 +1721,12 @@ class Models:
             time_end = utils.now()
             time_diff = time_end - time_start
             display.remove_last_ai(tab_id)
-            display.prompt("ai", text=img_path, tab_id=tab_id, model=job.model)
+
+            if args.link_images:
+                display.prompt("ai", text=img_path, tab_id=tab_id, model=job.model)
+            else:
+                display.prompt("ai", text=app.lang("image_created"), tab_id=tab_id, model=job.model)
+
             log_dict: dict[str, Any] = {}
             log_dict["user"] = prompt
             log_dict["ai"] = img_path
@@ -2369,7 +2374,9 @@ class Models:
                 len(tool_calls) == 1
                 and tool_calls[0]["function"]["name"] == "generate_image"
             ):
-                return str(tool_messages[0]["content"])
+                if args.link_images:
+                    return str(tool_messages[0]["content"])
+                return app.lang("image_created")
 
             tabconvo = display.get_tab_convo(tab_id)
 
@@ -2450,6 +2457,7 @@ class Models:
             iteration = 0
             final_content = ""
             created_docs = []
+            created_images = []
 
             for tm in tool_messages:
                 if tm[
@@ -2464,6 +2472,11 @@ class Models:
                     )
 
                     created_docs.append(path)
+                elif tm["name"] == "generate_image":
+                    path = str(tm["content"]).strip()
+
+                    if path and not path.startswith("Error"):
+                        created_images.append(path)
 
             while iteration < args.max_tool_iterations:
                 try:
@@ -2559,6 +2572,11 @@ class Models:
                             for tc in message.tool_calls
                         )
 
+                        has_new_generate_image = any(
+                            getattr(tc.function, "name", "") == "generate_image"
+                            for tc in message.tool_calls
+                        )
+
                         if has_new_web_search:
                             messages.append(
                                 {
@@ -2566,11 +2584,11 @@ class Models:
                                     "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer.",
                                 }
                             )
-                        elif has_new_create_doc:
+                        elif has_new_create_doc or has_new_generate_image:
                             messages.append(
                                 {
                                     "role": "user",
-                                    "content": "The document has been created. IMPORTANT: Do not output the content of the document or its path. Provide only a simple, brief confirmation message.",
+                                    "content": "The requested action has been completed. IMPORTANT: Do not output the content of any document or its path. Do not output the image path. Provide only a simple, brief confirmation message.",
                                 }
                             )
                         else:
@@ -2597,6 +2615,11 @@ class Models:
                                 )
 
                                 created_docs.append(path)
+                            elif tm["name"] == "generate_image":
+                                path = str(tm["content"]).strip()
+
+                                if path and not path.startswith("Error"):
+                                    created_images.append(path)
                     else:
                         final_content = str(content) if content else ""
                         break
@@ -2617,6 +2640,16 @@ class Models:
                     final_content = f"{docs_text}\n\n{final_content}"
                 else:
                     final_content = docs_text
+
+            if created_images and args.link_images:
+                images_text = "\n\n".join(
+                    [f"{app.lang('detail_image')}: {p}" for p in created_images]
+                )
+
+                if final_content:
+                    final_content = f"{images_text}\n\n{final_content}"
+                else:
+                    final_content = images_text
 
             if final_content:
                 return final_content

@@ -65,6 +65,7 @@ class LanguageJapanese(Language):
         self.detail_stream = "ストリーム"
         self.detail_search = "検索"
         self.detail_image = "画像"
+        self.image_created = "画像が作成されました"
         self.detail_memory = "メモリ"
         self.detail_document = "文書"
         self.detail_seed = "シード"

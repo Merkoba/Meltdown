@@ -65,6 +65,7 @@ class LanguageKorean(Language):
         self.detail_stream = "스트림"
         self.detail_search = "검색"
         self.detail_image = "이미지"
+        self.image_created = "이미지 생성됨"
         self.detail_memory = "메모리"
         self.detail_document = "문서"
         self.detail_seed = "시드"

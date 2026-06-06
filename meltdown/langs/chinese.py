@@ -67,6 +67,7 @@ class LanguageChinese(Language):
         self.detail_stream = "流式"
         self.detail_search = "搜索"
         self.detail_image = "图片"
+        self.image_created = "图像已创建"
         self.detail_memory = "记忆"
         self.detail_document = "文档"
         self.detail_seed = "种子"

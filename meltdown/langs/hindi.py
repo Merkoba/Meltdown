@@ -66,6 +66,7 @@ class LanguageHindi(Language):
         self.detail_stream = "स्ट्रीम"
         self.detail_search = "खोज"
         self.detail_image = "छवि"
+        self.image_created = "छवि बनाई गई"
         self.detail_memory = "मेमोरी"
         self.detail_document = "दस्तावेज़"
         self.detail_seed = "सीड"

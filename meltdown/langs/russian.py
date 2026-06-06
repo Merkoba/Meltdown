@@ -66,6 +66,7 @@ class LanguageRussian(Language):
         self.detail_stream = "Поток"
         self.detail_search = "Поиск"
         self.detail_image = "Изобр"
+        self.image_created = "Изображение создано"
         self.detail_memory = "Память"
         self.detail_document = "Документ"
         self.detail_seed = "Сид"

@@ -387,6 +387,7 @@ class Args:
         self.model_as_name = False
         self.back_delay = 350
         self.link_documents = True
+        self.link_images = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -498,6 +499,7 @@ class Args:
             ("no_bottom_magnet", "bottom_magnet"),
             ("no_submit_just_files", "submit_just_files"),
             ("no_link_documents", "link_documents"),
+            ("no_link_images", "link_images"),
         ]
 
         for r_item in other_name:

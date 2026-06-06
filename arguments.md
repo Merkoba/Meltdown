@@ -3661,3 +3661,11 @@ How long to wait for consecutive back actions before resetting the back index (m
 Default: 350
 
 Type: int
+
+---
+
+### no-link-documents
+
+Don't print the document path when the documents are created
+
+Action: store_false

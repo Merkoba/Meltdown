@@ -2392,3 +2392,9 @@ A signals file can look like this:
             action="store_false",
             info="Don't print the document path when the documents are created",
         )
+
+        self.add_argument(
+            "no_link_images",
+            action="store_false",
+            info="Don't print the image path when images are created",
+        )
