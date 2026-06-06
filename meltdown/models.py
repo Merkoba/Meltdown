@@ -243,7 +243,7 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "create_document",
-                    "description": "Create a document file (e.g., .md, .txt, .html, .csv) and save it in the temp directory. Prefer this over code snippets for large text, documents, or reports. Do not output the path of the file or the content of the document in your response, the function will handle it automatically.",
+                    "description": "Create a document file (e.g., .md, .txt, .html, .csv) and save it in the temp directory. Prefer this over code snippets for large text, documents, or reports. Do not output the path of the file or the content of the document in your response, the function will handle it automatically. Your response MUST just be a simple done message.",
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -2554,11 +2554,23 @@ class Models:
                             for tc in message.tool_calls
                         )
 
+                        has_new_create_doc = any(
+                            getattr(tc.function, "name", "") == "create_document"
+                            for tc in message.tool_calls
+                        )
+
                         if has_new_web_search:
                             messages.append(
                                 {
                                     "role": "user",
                                     "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer.",
+                                }
+                            )
+                        elif has_new_create_doc:
+                            messages.append(
+                                {
+                                    "role": "user",
+                                    "content": "The document has been created. IMPORTANT: Do not output the content of the document or its path. Provide only a simple, brief confirmation message.",
                                 }
                             )
                         else:
