@@ -650,7 +650,7 @@ class InputControl:
             action()
             return
 
-        Dialog.show_confirm("Clear input and files ?", lambda: action())
+        Dialog.show_confirm(app.lang("clear_input_and_files"), lambda: action())
 
     def reset_history_index(self) -> None:
         self.history_index = -1
@@ -753,14 +753,14 @@ class InputControl:
 
             def action(check_length: bool = True) -> None:
                 if check_length and (len(text) > args.max_prompt_length):
-                    Dialog.show_confirm("Submit long prompt ?", lambda: action(False))
+                    Dialog.show_confirm(app.lang("submit_long_prompt"), lambda: action(False))
                     return
 
                 stream()
 
             if files and args.confirm_files_prompt:
                 num = len(files)
-                Dialog.show_confirm(f"Upload files ({num}) ?", lambda: action())
+                Dialog.show_confirm(f"{app.lang("upload_files")} ({num}) ?", lambda: action())
             else:
                 action()
 
@@ -1020,7 +1020,7 @@ class InputControl:
         num = len(config.models)
         word = utils.singular_or_plural(num, "model", "models")
         info = f"{num} {word}"
-        Dialog.show_confirm(f"Use all models ?\n{info}", lambda: action())
+        Dialog.show_confirm(f"{app.lang("use_all_models")}\n{info}", lambda: action())
 
     def update_placeholder(self) -> None:
         if self.input:

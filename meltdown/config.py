@@ -495,7 +495,7 @@ class Config:
             return
 
         Dialog.show_confirm(
-            "This will remove your custom configs\nand refresh the widgets", action
+            app.lang("remove_configs"), action
         )
 
     def reset_one(self, key: str, focus: bool = True, on_change: bool = True) -> None:

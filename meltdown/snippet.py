@@ -355,7 +355,7 @@ class Snippet(tk.Frame):
 
     def run_shell(self) -> None:
         if args.confirm_run_shell:
-            Dialog.show_confirm("Run shell ?", lambda: self.do_run_shell())
+            Dialog.show_confirm(app.lang("run_shell"), lambda: self.do_run_shell())
         else:
             self.do_run_shell()
 
@@ -365,7 +365,7 @@ class Snippet(tk.Frame):
 
     def run_python(self) -> None:
         if args.confirm_run_python:
-            Dialog.show_confirm("Run python ?", lambda: self.do_run_python())
+            Dialog.show_confirm(app.lang("run_python"), lambda: self.do_run_python())
         else:
             self.do_run_python()
 

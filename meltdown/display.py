@@ -693,7 +693,7 @@ class Display:
             action()
             return
 
-        Dialog.show_confirm("Clear conversation ?", lambda: action())
+        Dialog.show_confirm(app.lang("clear_conversation"), lambda: action())
 
     def reset_tab(self, tab: Tab) -> None:
         tab.get_output().reset()
