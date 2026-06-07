@@ -391,39 +391,41 @@ class Utils:
         return index
 
     def time_ago(self, start_time: float, end_time: float) -> str:
+        from .app import app
+
         diff = end_time - start_time
         seconds = int(diff)
 
         if seconds < 60:
-            word = self.singular_or_plural(seconds, "second", "seconds")
+            word = self.singular_or_plural(seconds, app.lang('time_second'), app.lang('time_seconds'))
             return f"{seconds} {word} ago"
 
         minutes = seconds // 60
 
         if minutes < 60:
-            word = self.singular_or_plural(minutes, "minute", "minutes")
+            word = self.singular_or_plural(minutes, app.lang('time_minute'), app.lang('time_minutes'))
             return f"{minutes} {word} ago"
 
         hours = minutes / 60
 
         if hours < 24:
-            word = self.singular_or_plural(hours, "hour", "hours")
+            word = self.singular_or_plural(hours, app.lang('time_hour'), app.lang('time_hours'))
             return f"{hours:.1f} {word} ago"
 
         days = hours / 24
 
         if days < 30:
-            word = self.singular_or_plural(days, "day", "days")
+            word = self.singular_or_plural(days, app.lang('time_day'), app.lang('time_days'))
             return f"{days:.1f} {word} ago"
 
         months = days / 30
 
         if months < 12:
-            word = self.singular_or_plural(months, "month", "months")
+            word = self.singular_or_plural(months, app.lang('time_month'), app.lang('time_months'))
             return f"{months:.1f} {word} ago"
 
         years = months / 12
-        word = self.singular_or_plural(years, "year", "years")
+        word = self.singular_or_plural(years, app.lang('time_year'), app.lang('time_years'))
         return f"{years:.1f} {word} ago"
 
     def smart_quotes(self, text: str, force: bool = False) -> str:

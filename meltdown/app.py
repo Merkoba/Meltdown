@@ -824,7 +824,7 @@ class App:
         process = psutil.Process(os.getpid())
         memory_in_bytes = process.memory_info().rss
         memory_in_megabytes = int(memory_in_bytes / (1024 * 1024))
-        Dialog.show_message(f"Memory: {memory_in_megabytes} MB")
+        Dialog.show_message(f"{app.lang('info_memory')}: {memory_in_megabytes} MB")
 
     def show_started(self) -> None:
         from .dialogs import Dialog
