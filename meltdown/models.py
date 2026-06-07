@@ -69,6 +69,7 @@ class Models:
         self.icon_text = ""
         self.read_file_timeout = 10
         self.stop_stream_timeout = 5
+        self.max_title_prompt = 1000
 
         kerr = "Use the model menu to set it."
         self.openai_key_error = f"Error: OpenAI API key not found. {kerr}"
@@ -851,7 +852,7 @@ class Models:
         if args.auto_title:
             if len(tabconvo.convo.items) == 1:
                 threading.Thread(
-                    target=lambda: self.generate_title(tab_id, messages, model),
+                    target=lambda: self.generate_title(tab_id, job, model),
                     daemon=True,
                 ).start()
 
@@ -2697,42 +2698,27 @@ class Models:
             return f"\n\nError handling tool calls: {e}"
 
     def generate_title(
-        self, tab_id: str, messages: list[dict[str, Any]], model: str
+        self, tab_id: str, job: Job, model: str
     ) -> None:
         import litellm
+
+        prompt = job.prompt.get("text", "").strip()
+
+        if not prompt:
+            return
+
+        prompt = prompt[: self.max_title_prompt].strip()
 
         try:
             target_model = args.title_model if args.title_model else model
 
-            title_messages = []
-            for m in messages:
-                if m.get("role") == "user":
-                    content = m.get("content", "")
-
-                    if isinstance(content, str):
-                        title_messages.append({"role": "user", "content": content})
-                    elif isinstance(content, list):
-                        text_content = ""
-
-                        for item in content:
-                            if item.get("type") == "text":
-                                text_content += item.get("text", "") + " "
-
-                        title_messages.append(
-                            {"role": "user", "content": text_content.strip()}
-                        )
-                    break
-
-            if not title_messages:
-                return
-
-            title_messages.insert(
-                0,
+            title_messages = [
                 {
                     "role": "system",
-                    "content": "Generate a short 1-8 word label that describes the TOPIC or SUBJECT of the user's request. Do not answer the question. Summarize what the conversation is about. Return ONLY the title, without quotes, explanations, or punctuation.",
+                    "content": "Generate a short 1-8 word label that describes the TOPIC or SUBJECT of the user's request. Do not answer the question. Summarize what the conversation is about. Return ONLY the title, without quotes, explanations, or punctuation. Use the same language as the user's prompt. If it's a question don't answer what you think the answer or topic is, focus on what the question was.",
                 },
-            )
+                {"role": "user", "content": prompt},
+            ]
 
             gen_config = self.get_gen_config(title_messages, target_model, tab_id=None)
             gen_config["stream"] = False
