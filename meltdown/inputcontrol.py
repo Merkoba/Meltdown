@@ -512,17 +512,31 @@ class InputControl:
 
         recent_button.grid(sticky="ew")
         ToolTip(recent_button, app.lang("tip_recent_button"))
+        send_container = tk.Frame(bot_frm, bg=app.theme.entry_background)
+        send_container.grid(row=0, column=1, sticky="nsew")
+        send_container.grid_columnconfigure(0, weight=1)
+        send_container.grid_columnconfigure(1, weight=0)
 
-        submit_button = widgetutils.make_button(
-            bot_fd,
+        submit_button = widgetutils.get_button(
+            send_container,
             app.lang("btn_send"),
             lambda: self.submit(),
         )
 
-        submit_button.grid(sticky="ew")
+        submit_button.grid(row=0, column=0, padx=(app.theme.padx, 1), pady=app.theme.pady, sticky="ew")
         submit_button.set_bind("<Button-2>", lambda e: self.show_send_menu(e))
         submit_button.set_bind("<Button-3>", lambda e: self.show_send_menu(e))
         ToolTip(submit_button, app.lang("tip_submit_button"))
+
+        arrow_button = widgetutils.get_button(
+            send_container,
+            "▼",
+            lambda e=None: self.show_send_menu(e),
+            width=2,
+        )
+
+        arrow_button.grid(row=0, column=1, padx=(1, app.theme.padx), pady=app.theme.pady, sticky="nsew")
+        ToolTip(arrow_button, app.lang("tip_submit_button"))
         self.input.bind_mousewheel()
 
         for trigger in args.triggers:
@@ -1018,20 +1032,14 @@ class InputControl:
             command=lambda e: self.submit(no_history=True),
         )
 
-        menu.add(
-            text=app.lang("menu_pick_models"), command=lambda e: self.pick_models()
-        )
-
         if len(config.models) > 1:
+            menu.add(
+                text=app.lang("menu_pick_models"), command=lambda e: self.pick_models()
+            )
+
             menu.add(
                 text=app.lang("menu_all_models"), command=lambda e: self.all_models()
             )
-
-        if config.models:
-            menu.separator()
-
-            for model in config.models:
-                menu.add(text=model, command=lambda e, m=model: self.submit(model=m))
 
         menu.show(event)
 
