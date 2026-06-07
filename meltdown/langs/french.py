@@ -69,6 +69,7 @@ mais ne produisez jamais un vidage complet."""
         self.image_created = "Image créée"
         self.detail_memory = "Mémoire"
         self.detail_document = "Document"
+        self.detail_title = "Titre"
         self.detail_seed = "Graine"
         self.menu_system = "Système"
         self.menu_fragments = "Fragments"
@@ -452,6 +453,7 @@ mais ne produisez jamais un vidage complet."""
             "Activer ou désactiver l'outil de mémoire pour permettre la persistance"
         )
         self.tip_document_tool = "Activer ou désactiver l'outil de document pour permettre la création de fichiers texte locaux"
+        self.tip_title_tool = "Activer ou désactiver l'outil de titre pour permettre la désignation automatique des onglets"
         self.tip_stream = (
             "Activer la diffusion des réponses au lieu d'attendre la réponse complète"
         )

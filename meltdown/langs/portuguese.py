@@ -69,6 +69,7 @@ mas nunca produza um dump."""
         self.image_created = "Imagem criada"
         self.detail_memory = "Memória"
         self.detail_document = "Documento"
+        self.detail_title = "Título"
         self.detail_seed = "Seed"
         self.menu_system = "Sistema"
         self.menu_fragments = "Fragmentos"
@@ -450,6 +451,7 @@ mas nunca produza um dump."""
             "Ativar ou desativar a ferramenta de memória para permitir persistência"
         )
         self.tip_document_tool = "Ativar ou desativar a ferramenta de documento para permitir a criação de arquivos de texto locais"
+        self.tip_title_tool = "Ative ou desative a ferramenta de título para permitir a nomeação automática de guias"
         self.tip_stream = (
             "Ativar o streaming de resposta em vez de aguardar a resposta completa"
         )

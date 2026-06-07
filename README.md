@@ -80,6 +80,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Model Fallbacks](#modelfallbacks)
 1. [Model Names](#modelnames)
 1. [Back Button](#backbutton)
+1. [Auto Title](#autotitle)
 
 ### Docs
 
@@ -1025,3 +1026,11 @@ If you press it multiple times it keeps going back in history.
 To adjust the debouncer delay for this you can use `--back-delay`.
 
 Can also use the `/back` command.
+
+---
+
+## Auto Title <a name="autotitle"></a>
+
+The tab's title can be set automatically on the first response by the AI responding.
+
+This is done if `args.auto_title` is used.

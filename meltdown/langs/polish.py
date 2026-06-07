@@ -69,6 +69,7 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.image_created = "Obraz utworzony"
         self.detail_memory = "Pamięć"
         self.detail_document = "Dokument"
+        self.detail_title = "Tytuł"
         self.detail_seed = "Seed"
         self.menu_system = "System"
         self.menu_fragments = "Fragmenty"
@@ -456,6 +457,7 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.tip_document_tool = (
             "Włącz narzędzie dokumentów, aby pozwolić na tworzenie plików tekstowych"
         )
+        self.tip_title_tool = "Włącz lub wyłącz narzędzie tytułu, aby umożliwić automatyczne nazywanie kart"
         self.tip_stream = (
             "Włącz strumieniowanie odpowiedzi zamiast czekania na całą wiadomość"
         )

@@ -70,6 +70,7 @@ class LanguageChinese(Language):
         self.image_created = "图像已创建"
         self.detail_memory = "记忆"
         self.detail_document = "文档"
+        self.detail_title = "标题"
         self.detail_seed = "种子"
         self.menu_system = "系统"
         self.menu_fragments = "片段"
@@ -436,6 +437,7 @@ class LanguageChinese(Language):
         self.tip_image_tool = "启用图像工具，这意味着当以某种方式提示时，AI可以生成图像"
         self.tip_memory_tool = "启用或禁用记忆工具以允许持久化"
         self.tip_document_tool = "启用或禁用文档工具以允许创建本地文本文件"
+        self.tip_title_tool = "启用或禁用标题工具以允许自动命名标签页"
         self.tip_stream = "启用流式响应，而不是等待完整的响应"
         self.tip_batch_size = (
             "提示处理的批次大小。较高的值可以加快初始提示评估，但会使用更多内存"

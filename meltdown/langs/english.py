@@ -69,6 +69,7 @@ but never produce a dump."""
         self.image_created = "Image created"
         self.detail_memory = "Memory"
         self.detail_document = "Document"
+        self.detail_title = "Title"
         self.detail_seed = "Seed"
         self.menu_system = "System"
         self.menu_fragments = "Fragments"
@@ -451,6 +452,7 @@ but never produce a dump."""
         self.tip_document_tool = (
             "Enable or disable the document tool to allow creating local text files"
         )
+        self.tip_title_tool = "Enable or disable the title tool to allow automatic tab naming"
         self.tip_stream = (
             "Enable response streaming instead of waiting for the full response"
         )

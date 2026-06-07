@@ -69,6 +69,7 @@ ancak asla bir döküm (dump) oluşturma."""
         self.image_created = "Görüntü oluşturuldu"
         self.detail_memory = "Hafıza"
         self.detail_document = "Belge"
+        self.detail_title = "Başlık"
         self.detail_seed = "Seed"
         self.menu_system = "Sistem"
         self.menu_fragments = "Parçalar"
@@ -452,6 +453,7 @@ ancak asla bir döküm (dump) oluşturma."""
         self.tip_stream = (
             "Tam yanıtı beklemek yerine yanıt akışını (stream) etkinleştir"
         )
+        self.tip_title_tool = "Otomatik sekme adlandırmaya izin vermek için başlık aracını etkinleştirin veya devre dışı bırakın"
         self.tip_batch_size = "İstem işleme için parti boyutu. Yüksek değerler ilk istem değerlendirmesini hızlandırabilir ancak daha fazla bellek kullanır"
         self.tip_ubatch_size = "Token üretimi için fiziksel parti boyutu. Yüksek değerler üretim hızını artırabilir ancak daha fazla bellek kullanır"
         self.tip_find_next_i = (

@@ -69,6 +69,7 @@ class LanguageRussian(Language):
         self.image_created = "Изображение создано"
         self.detail_memory = "Память"
         self.detail_document = "Документ"
+        self.detail_title = "Заголовок"
         self.detail_seed = "Сид"
         self.menu_system = "Система"
         self.menu_fragments = "Фрагменты"
@@ -450,6 +451,7 @@ class LanguageRussian(Language):
             "Включить или отключить инструмент памяти, чтобы разрешить сохранение"
         )
         self.tip_document_tool = "Включить или отключить инструмент документа, чтобы разрешить создание локальных текстовых файлов"
+        self.tip_title_tool = "Включить или отключить инструмент создания заголовков для автоматического именования вкладок"
         self.tip_stream = (
             "Включить потоковую передачу ответа вместо ожидания полного ответа"
         )
