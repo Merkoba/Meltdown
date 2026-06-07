@@ -254,7 +254,7 @@ class ModelControl:
 
             for m in models:
                 model = f"{self.get_llama_url()}::{m}"
-                menu.add(m, lambda e, m=m: self.add_model(model))
+                menu.add(m, lambda e, m=model: self.add_model(m))
 
             if event:
                 menu.show(event)
@@ -273,7 +273,6 @@ class ModelControl:
 
             with urllib.request.urlopen(req, timeout=2) as response:
                 data = json.loads(response.read().decode("utf-8"))
-                models = []
                 items = []
 
                 if isinstance(data, dict):
@@ -285,12 +284,11 @@ class ModelControl:
                 elif isinstance(data, list):
                     items = data
 
-                for item in items:
-                    if isinstance(item, dict) and "id" in item:
-                        models.append(item["id"])
-
-                if models:
-                    return models
+                return [
+                    item["id"]
+                    for item in items
+                    if isinstance(item, dict) and "id" in item
+                ]
 
         except Exception:
             pass

@@ -114,8 +114,6 @@ class ModelMenu:
 
 class LlamaCppMenu:
     def __init__(self, parent: MenuManager) -> None:
-        from .models import models
-        from .widgets import widgets
 
         self.parent = parent
         self.menu = Menu()
