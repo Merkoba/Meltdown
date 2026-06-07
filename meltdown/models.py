@@ -941,6 +941,7 @@ class Models:
 
                 if current_model == models_to_try[-1]:
                     utils.error(e)
+
                 continue
 
             break
@@ -2734,7 +2735,8 @@ class Models:
 
                     if title:
                         app.root.after(0, lambda: display.do_rename_tab(tab_id, title))
-        except Exception:
+        except Exception as e:
+            utils.error(e)
             pass
 
     def get_gen_config(
