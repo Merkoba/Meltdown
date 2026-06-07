@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import tkinter as tk
+from tkinter import ttk
 from typing import Any
 
 # Libraries
@@ -673,7 +674,7 @@ class InputControl:
         files: list[str] | None = None,
         no_history: bool = False,
         mode: str = "normal",
-        model: str = "",
+        model: str | list[str] = "",
     ) -> None:
         from .models import models
         from .display import display
@@ -1006,12 +1007,18 @@ class InputControl:
     def to_bottom(self) -> None:
         self.input.to_bottom()
 
+    def pick_models(self) -> None:
+        PickModelsDialog.show(lambda m: self.submit(model=m))
+
     def show_send_menu(self, event: Any) -> None:
         menu = Menu()
-        menu.add(text="No History", command=lambda e: self.submit(no_history=True))
+        menu.add(text=app.lang("menu_no_history"), command=lambda e: self.submit(no_history=True))
+        menu.add(text=app.lang("menu_pick_models"), command=lambda e: self.pick_models())
 
         if len(config.models) > 1:
-            menu.add(text="All Models", command=lambda e: self.all_models())
+            menu.add(text=app.lang("menu_all_models"), command=lambda e: self.all_models())
+
+        if config.models:
             menu.separator()
 
             for model in config.models:
@@ -1036,5 +1043,75 @@ class InputControl:
         if self.input:
             self.input.update_placeholder()
 
+
+class PickModelsDialog:
+    @staticmethod
+    def show(submit_callback: Any) -> None:
+        from .dialogs import Commands
+
+        models = filesctrl.get_list("models")
+
+        if not models:
+            Dialog.show_message("No recent models found.")
+            return
+
+        dialog = Dialog(app.lang("menu_pick_models"), top_frame=True)
+
+        canvas = tk.Canvas(
+            dialog.top_frame,
+            borderwidth=0,
+            highlightthickness=0,
+            background=app.theme.dialog_background,
+            width=300,
+            height=300,
+        )
+
+        scrollbar = ttk.Scrollbar(dialog.top_frame, orient="vertical", command=canvas.yview)
+        inner_frame = tk.Frame(canvas, background=app.theme.dialog_background)
+
+        inner_frame.bind(
+            "<Configure>",
+            lambda e: canvas.configure(scrollregion=canvas.bbox("all")),
+        )
+
+        canvas.create_window((0, 0), window=inner_frame, anchor="nw")
+        canvas.configure(yscrollcommand=scrollbar.set)
+        canvas.pack(side="left", fill="both", expand=True, padx=5, pady=5)
+        scrollbar.pack(side="right", fill="y")
+        vars_dict = {}
+
+        for model in models:
+            var = tk.BooleanVar(value=False)
+            vars_dict[model] = var
+
+            cb = tk.Checkbutton(
+                inner_frame,
+                text=model,
+                variable=var,
+                bg=app.theme.dialog_background,
+                fg=app.theme.dialog_foreground,
+                selectcolor=app.theme.dialog_background,
+                activebackground=app.theme.dialog_background,
+                activeforeground=app.theme.dialog_foreground,
+                font=app.theme.font(),
+                cursor="hand2"
+            )
+
+            cb.pack(anchor="w", pady=2)
+
+        def on_ok(ans: Any) -> None:
+            selected = [m for m, v in vars_dict.items() if v.get()]
+
+            if selected:
+                submit_callback(selected)
+
+        def on_cancel(ans: Any) -> None:
+            pass
+
+        cmds = Commands()
+        cmds.add(app.lang("cmd_cancel"), on_cancel)
+        cmds.add(app.lang("cmd_ok"), on_ok)
+        dialog.build_commands(dialog, cmds)
+        dialog.show()
 
 inputcontrol = InputControl()

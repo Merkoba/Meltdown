@@ -456,6 +456,8 @@ class Models:
 
         if model == "all":
             models = all_models
+        elif isinstance(model, list):
+            models = model
         elif model:
             models = [model]
         else:
