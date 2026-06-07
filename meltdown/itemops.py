@@ -252,18 +252,26 @@ class ItemOps:
 
         if item.user:
             w_user = len(utils.get_words(item.user))
-            words = utils.singular_or_plural(w_user, app.lang('word'), app.lang('words'))
+
+            words = utils.singular_or_plural(
+                w_user, app.lang("word"), app.lang("words")
+            )
+
             text += f"\n\n{app.lang('detail_user')}: {w_user} {words} ({len(item.user)} chars)"
 
         if item.ai:
             thoughts, response = utils.split_thoughts(item.ai)
             w_ai = len(utils.get_words(response))
-            words = utils.singular_or_plural(w_ai, app.lang('word'), app.lang('words'))
+            words = utils.singular_or_plural(w_ai, app.lang("word"), app.lang("words"))
             text += f"\n{app.lang('detail_ai')}: {w_ai} {words} ({len(response)} chars)"
 
             if len(thoughts) > 0:
                 t_w_ai = len(utils.get_words(thoughts))
-                t_words = utils.singular_or_plural(w_ai, app.lang('word'), app.lang('words'))
+
+                t_words = utils.singular_or_plural(
+                    w_ai, app.lang("word"), app.lang("words")
+                )
+
                 text += f"\n{app.lang('thoughts')}: {t_w_ai} {t_words} ({len(thoughts)} chars)"
 
         if item.files:

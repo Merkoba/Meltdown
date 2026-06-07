@@ -182,7 +182,11 @@ class App:
         if not args.quiet:
             if seconds and seconds >= 1:
                 secs = int(d / 1000)
-                word = utils.singular_or_plural(secs, app.lang('time_second'), app.lang('time_seconds'))
+
+                word = utils.singular_or_plural(
+                    secs, app.lang("time_second"), app.lang("time_seconds")
+                )
+
                 display.print(f"Exiting in {secs} {word}.")
 
         self.exit_after = self.root.after(d, lambda: self.do_exit())

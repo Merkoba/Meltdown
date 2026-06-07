@@ -1024,7 +1024,11 @@ class InputControl:
             self.submit(model="all")
 
         num = len(config.models)
-        word = utils.singular_or_plural(num, app.lang('model_single'), app.lang('model_plural'))
+
+        word = utils.singular_or_plural(
+            num, app.lang("model_single"), app.lang("model_plural")
+        )
+
         info = f"{num} {word}"
         Dialog.show_confirm(f"{app.lang('use_all_models')}\n{info}", lambda: action())
 

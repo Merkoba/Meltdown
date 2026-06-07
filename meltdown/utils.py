@@ -142,7 +142,11 @@ class Utils:
         from .app import app
 
         num = round(start - end, 1)
-        m = self.singular_or_plural(num, app.lang('time_second'), app.lang('time_seconds'))
+
+        m = self.singular_or_plural(
+            num, app.lang("time_second"), app.lang("time_seconds")
+        )
+
         return f"{name}: {num} {m}"
 
     def check_time(self, name: str, last_time: float) -> tuple[str, float]:
@@ -743,8 +747,14 @@ class Utils:
         return key, value
 
     def time_in(self, text: str, time_start: float, time_end: float) -> str:
+        from .app import app
+
         num = int(time_end - time_start)
-        secs = utils.singular_or_plural(num, app.lang('time_second'), app.lang('time_seconds'))
+
+        secs = utils.singular_or_plural(
+            num, app.lang("time_second"), app.lang("time_seconds")
+        )
+
         return f"Image generated in {num} {secs}"
 
     def fix_url(self, url: str) -> str:

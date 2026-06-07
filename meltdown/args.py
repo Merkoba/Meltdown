@@ -914,7 +914,11 @@ class Args:
                         defvalue = "[Empty string]"
                     elif defvalue.strip() == "":
                         spaces = defvalue.count(" ")
-                        ds = utils.singular_or_plural(spaces, app.lang('space'), app.lang('spaces'))
+
+                        ds = utils.singular_or_plural(
+                            spaces, app.lang("space"), app.lang("spaces")
+                        )
+
                         defvalue = f"[{spaces} {ds}]"
                     else:
                         defvalue = f'"{defvalue}"'
