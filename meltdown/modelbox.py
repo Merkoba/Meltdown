@@ -106,8 +106,13 @@ class ModelBox(tk.Frame):
             else:
                 return
 
-        text = modelcontrol.replace_llama_text(model_name)
-        tooltip_text = text
+        text = model_name
+
+        if hasattr(self, "dialog_id"):
+            from .modelcontrol import modelcontrol
+            text = modelcontrol.replace_llama_text(model_name)
+
+        tooltip_text = model_name
         bg_color = app.theme.button_background
         fg_color = app.theme.button_foreground
 
@@ -127,7 +132,7 @@ class ModelBox(tk.Frame):
             else:
                 item_frame.pack(fill="x", padx=2, pady=2)
 
-        item_frame.model_name = text  # type: ignore
+        item_frame.model_name = model_name  # type: ignore
 
         btn_rm = tk.Label(
             item_frame,
@@ -286,7 +291,6 @@ class ModelBox(tk.Frame):
             dialog_id = getattr(self, "dialog_id", "")
             dialog_text = getattr(self, "dialog_text", "")
             dialog_commands = getattr(self, "dialog_commands", None)
-
             dialog.hide()
 
             Dialog.show_modelbox(
