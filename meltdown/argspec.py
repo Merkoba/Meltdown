@@ -2416,3 +2416,9 @@ A signals file can look like this:
             action="store_false",
             info="Don't print the image path when images are created",
         )
+
+        self.add_argument(
+            "no_clear_model_picker",
+            action="store_false",
+            info="Don't clear the picked models after sending a prompt",
+        )

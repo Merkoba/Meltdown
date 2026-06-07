@@ -391,6 +391,7 @@ class Args:
         self.link_documents = True
         self.link_images = True
         self.llamacpp_url = ""
+        self.clear_model_picker = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -503,6 +504,7 @@ class Args:
             ("no_submit_just_files", "submit_just_files"),
             ("no_link_documents", "link_documents"),
             ("no_link_images", "link_images"),
+            ("no_clear_model_picker", "clear_model_picker"),
         ]
 
         for r_item in other_name:

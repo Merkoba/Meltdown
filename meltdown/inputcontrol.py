@@ -707,7 +707,9 @@ class InputControl:
         if not model:
             if self.picked_models:
                 model = self.picked_models
-                self.picked_models = []
+
+                if args.clear_model_picker:
+                    self.picked_models = []
 
         if not text:
             text = self.input.get()
