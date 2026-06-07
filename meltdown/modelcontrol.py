@@ -240,5 +240,8 @@ class ModelControl:
         if box and hasattr(box, "update_theme"):
             box.update_theme()  # pyright: ignore[reportAttributeAccessIssue]
 
+    def get_llama_models(self) -> None:
+        #
+
 
 modelcontrol = ModelControl()

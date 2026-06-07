@@ -15,6 +15,7 @@ class MenuManager:
     def __init__(self) -> None:
         self.main_menu: Any = None
         self.models_menu: Any = None
+        self.llamacpp_menu: Any = None
         self.openai_menu: Any = None
         self.google_menu: Any = None
         self.anthropic_menu: Any = None
@@ -93,6 +94,7 @@ class ModelMenu:
 
     def make(self, event: Any = None) -> None:
         self.menu.clear()
+        self.menu.add("Llama.cpp", lambda e: self.parent.llamacpp_menu.show(event))
         self.menu.add("OpenAI", lambda e: self.parent.openai_menu.show(event))
         self.menu.add("Google", lambda e: self.parent.google_menu.show(event))
         self.menu.add("Anthropic", lambda e: self.parent.anthropic_menu.show(event))
@@ -102,6 +104,25 @@ class ModelMenu:
     def show(self, event: Any = None) -> None:
         self.make(event)
 
+        if event:
+            self.menu.show(event)
+        else:
+            widget = MenuManager.get_model_button()
+            self.menu.show(widget=widget)
+
+
+class LlamaCppMenu:
+    def __init__(self, parent: MenuManager) -> None:
+        from .models import models
+        from .widgets import widgets
+
+        self.parent = parent
+        self.menu = Menu()
+
+        for m in modelcontrol.get_llama_models():
+            self.menu.add(m[1], lambda e, m=m: widgets.use_model(m[0]))
+
+    def show(self, event: Any = None) -> None:
         if event:
             self.menu.show(event)
         else:
@@ -712,6 +733,7 @@ class CopyMenu:
 menumanager = MenuManager()
 menumanager.main_menu = MainMenu(menumanager)
 menumanager.models_menu = ModelMenu(menumanager)
+menumanager.llamacpp_menu = LlamaCppMenu(menumanager)
 menumanager.openai_menu = OpenAIMenu(menumanager)
 menumanager.google_menu = GoogleMenu(menumanager)
 menumanager.anthropic_menu = AnthropicMenu(menumanager)
