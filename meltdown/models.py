@@ -1163,7 +1163,6 @@ class Models:
                     finish_reason = getattr(choices[0], "finish_reason", None)
 
                     if finish_reason == "length":
-
                         display.print(
                             app.lang("model_max_tokens"),
                             tab_id=tab_id,
