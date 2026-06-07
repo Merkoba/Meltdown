@@ -1104,7 +1104,19 @@ class PickModelsDialog:
             lambda e: canvas.configure(scrollregion=canvas.bbox("all")),
         )
 
+        def set_scrollbar(first: str, last: str) -> None:
+            scrollbar.set(first, last)
+
+            if float(first) <= 0.0 and float(last) >= 1.0:
+                if scrollbar.winfo_ismapped():
+                    scrollbar.pack_forget()
+            elif not scrollbar.winfo_ismapped():
+                scrollbar.pack(side="right", fill="y")
+
         def on_mousewheel(event: Any) -> None:
+            if not scrollbar.winfo_ismapped():
+                return
+
             if getattr(event, "num", 0) == 4 or getattr(event, "delta", 0) > 0:
                 canvas.yview_scroll(-1, "units")
             elif getattr(event, "num", 0) == 5 or getattr(event, "delta", 0) < 0:
@@ -1117,7 +1129,7 @@ class PickModelsDialog:
         inner_frame.bind("<Button-5>", on_mousewheel)
         inner_frame.bind("<MouseWheel>", on_mousewheel)
         canvas.create_window((0, 0), window=inner_frame, anchor="nw")
-        canvas.configure(yscrollcommand=scrollbar.set)
+        canvas.configure(yscrollcommand=set_scrollbar)
         canvas.pack(side="left", fill="both", expand=True, padx=5, pady=5)
         scrollbar.pack(side="right", fill="y")
         vars_dict = {}
