@@ -1075,6 +1075,7 @@ class PickModelsDialog:
     @staticmethod
     def show(submit_callback: Any) -> None:
         from .dialogs import Commands
+        from .modelcontrol import modelcontrol
 
         models = config.models
 
@@ -1135,6 +1136,7 @@ class PickModelsDialog:
         vars_dict = {}
 
         for model in models:
+            display_text = modelcontrol.replace_llama_text(model)
             var = tk.BooleanVar(value=False)
             vars_dict[model] = var
             item_frame = tk.Frame(inner_frame, background=app.theme.dialog_background)
@@ -1157,7 +1159,7 @@ class PickModelsDialog:
 
             label = tk.Label(
                 item_frame,
-                text=model,
+                text=display_text,
                 bg=app.theme.dialog_background,
                 fg=app.theme.dialog_foreground,
                 font=app.theme.font(),
