@@ -3707,3 +3707,11 @@ Action: store_false
 Don't print the image path when images are created
 
 Action: store_false
+
+---
+
+### no-clear-model-picker
+
+Don't clear the picked models after sending a prompt
+
+Action: store_false
