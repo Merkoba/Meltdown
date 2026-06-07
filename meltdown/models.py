@@ -2723,13 +2723,16 @@ class Models:
             for m in messages:
                 if m.get("role") == "user":
                     content = m.get("content", "")
+
                     if isinstance(content, str):
                         title_messages.append({"role": "user", "content": content})
                     elif isinstance(content, list):
                         text_content = ""
+
                         for item in content:
                             if item.get("type") == "text":
                                 text_content += item.get("text", "") + " "
+
                         title_messages.append({"role": "user", "content": text_content.strip()})
                     break
 

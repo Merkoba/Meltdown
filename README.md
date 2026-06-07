@@ -1033,4 +1033,4 @@ Can also use the `/back` command.
 
 The tab's title can be set automatically on the first response by the AI responding.
 
-This is done if `args.auto_title` is used.
+Use this by enabling the `Title` tool.
