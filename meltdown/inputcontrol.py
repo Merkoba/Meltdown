@@ -523,7 +523,10 @@ class InputControl:
             lambda: self.submit(),
         )
 
-        submit_button.grid(row=0, column=0, padx=(app.theme.padx, 1), pady=app.theme.pady, sticky="ew")
+        submit_button.grid(
+            row=0, column=0, padx=(app.theme.padx, 1), pady=app.theme.pady, sticky="ew"
+        )
+
         submit_button.set_bind("<Button-2>", lambda e: self.show_send_menu(e))
         submit_button.set_bind("<Button-3>", lambda e: self.show_send_menu(e))
         ToolTip(submit_button, app.lang("tip_submit_button"))
@@ -535,7 +538,14 @@ class InputControl:
             width=2,
         )
 
-        arrow_button.grid(row=0, column=1, padx=(1, app.theme.padx), pady=app.theme.pady, sticky="nsew")
+        arrow_button.grid(
+            row=0,
+            column=1,
+            padx=(1, app.theme.padx),
+            pady=app.theme.pady,
+            sticky="nsew",
+        )
+
         ToolTip(arrow_button, app.lang("tip_submit_button"))
         self.input.bind_mousewheel()
 
@@ -1143,7 +1153,7 @@ class PickModelsDialog:
             )
 
             label.pack(side="left")
-            label.bind("<Button-1>", lambda e, v=var: v.set(not v.get()))
+            label.bind("<Button-1>", lambda e, v=var: v.set(not v.get()))  # type: ignore
             ToolTip(label, model)
             cb.bind("<Button-4>", on_mousewheel)
             cb.bind("<Button-5>", on_mousewheel)
