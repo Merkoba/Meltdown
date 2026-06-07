@@ -95,7 +95,7 @@ class ModelMenu:
 
     def make(self, event: Any = None) -> None:
         self.menu.clear()
-        self.menu.add("Llama.cpp", lambda e: self.parent.llamacpp_menu.show(event))
+        self.menu.add("Llama", lambda e: self.parent.llamacpp_menu.show(event))
         self.menu.add("OpenAI", lambda e: self.parent.openai_menu.show(event))
         self.menu.add("Google", lambda e: self.parent.google_menu.show(event))
         self.menu.add("Anthropic", lambda e: self.parent.anthropic_menu.show(event))

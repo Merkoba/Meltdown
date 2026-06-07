@@ -291,7 +291,10 @@ class Formats:
                         prompt = prompt[len(marker) :]
 
                     if extra_info and (key == "ai"):
-                        prompt += f" ({getattr(item, 'model', '')})\n\n"
+                        from .modelcontrol import modelcontrol
+                        m = getattr(item, 'model', '')
+                        m = modelcontrol.replace_llama_text(m)
+                        prompt += f" ({m})\n\n"
 
                     log += prompt
 
@@ -401,7 +404,10 @@ class Formats:
                     )
 
                     if extra_info and (key == "ai"):
-                        prompt += f" ({getattr(item, 'model', '')})\n\n"
+                        from .modelcontrol import modelcontrol
+                        m = getattr(item, 'model', '')
+                        m = modelcontrol.replace_llama_text(m)
+                        prompt += f" ({m})\n\n"
 
                     log += prompt
 

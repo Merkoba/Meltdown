@@ -543,7 +543,9 @@ class App:
                 title += f" ({args.profile})"
 
         if config.models:
-            title += f" - {config.models[0]}"
+            from .modelcontrol import modelcontrol
+            model_name = modelcontrol.replace_llama_text(config.models[0])
+            title += f" - {model_name}"
 
         if Tasks.enabled.is_set():
             title += " - Tasks Running"

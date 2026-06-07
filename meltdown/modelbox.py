@@ -92,6 +92,8 @@ class ModelBox(tk.Frame):
         replace_item: tk.Frame | None = None,
         append: bool = False,
     ) -> None:
+        from .modelcontrol import modelcontrol
+
         models = self.get_models()
 
         if model_name in models:
@@ -104,7 +106,7 @@ class ModelBox(tk.Frame):
             else:
                 return
 
-        text = model_name
+        text = modelcontrol.replace_llama_text(model_name)
         tooltip_text = text
         bg_color = app.theme.button_background
         fg_color = app.theme.button_foreground

@@ -265,6 +265,17 @@ class ModelControl:
     def get_llama_url(self) -> str:
         return args.llamacpp_url or "http://localhost:8080"
 
+    def replace_llama_text(self, text: str) -> str:
+        if not text:
+            return text
+
+        url = self.get_llama_url()
+
+        if url and url in text:
+            return text.replace(url, "llama")
+
+        return text
+
     def get_llama_models(self) -> list[str]:
         url = f"{self.get_llama_url()}/v1/models"
 

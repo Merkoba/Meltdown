@@ -238,7 +238,9 @@ class ItemOps:
         text = ""
 
         if item.model:
-            text += utils.no_break(f"{app.lang('model')}: {item.model}")
+            from .modelcontrol import modelcontrol
+            model_name = modelcontrol.replace_llama_text(item.model)
+            text += utils.no_break(f"{app.lang('model')}: {model_name}")
 
         if item.format:
             text += f"\n{app.lang('format_noun')}: {item.format}"
