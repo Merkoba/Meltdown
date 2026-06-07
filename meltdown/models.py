@@ -262,6 +262,26 @@ class Models:
             },
         ]
 
+        self.title_tool_def = [
+            {
+                "type": "function",
+                "function": {
+                    "name": "change_title",
+                    "description": "Change the title of the conversation tab based on the current context. Use a short title of 1-8 words.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "title": {
+                                "type": "string",
+                                "description": "The new short title for the tab.",
+                            }
+                        },
+                        "required": ["title"],
+                    },
+                },
+            },
+        ]
+
         self.toolfuncs: dict[str, Callable[..., Any]] = {
             "web_search": self.web_search,
             "read_url": self.read_url,
@@ -269,6 +289,7 @@ class Models:
             "memory_tool": self.handle_memory_tool,
             "generate_image": self.tool_generate_image,
             "generate_document": self.tool_generate_document,
+            "change_title": self.tool_change_title,
         }
 
     @property
@@ -867,7 +888,7 @@ class Models:
                 break
 
             job.model = current_model
-            gen_config = self.get_gen_config(messages, current_model)
+            gen_config = self.get_gen_config(messages, current_model, tab_id=tab_id)
             removed_tools = False
             last_error = None
 
@@ -941,7 +962,7 @@ class Models:
         if last_error and (not ans) and (not response_models):
             if isinstance(last_error, AuthenticationError):
                 if self.model_is_custom(model):
-                    api_base = self.get_gen_config(messages, model).get("api_base", "")
+                    api_base = self.get_gen_config(messages, model, tab_id=tab_id).get("api_base", "")
                     app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
                 else:
                     app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))  # type: ignore
@@ -2360,7 +2381,7 @@ class Models:
                 try:
                     fn_args = json.loads(fn_args_str) if fn_args_str else {}
 
-                    if fn_name == "generate_document":
+                    if fn_name in ("generate_document", "change_title"):
                         fn_args["tab_id"] = tab_id
 
                     result = toolfunc(**fn_args)
@@ -2472,7 +2493,7 @@ class Models:
                 }
             )
 
-            gen_config = self.get_gen_config(messages, model)
+            gen_config = self.get_gen_config(messages, model, tab_id=tab_id)
             gen_config["stream"] = False
             iteration = 0
             final_content = ""
@@ -2556,7 +2577,7 @@ class Models:
                                         json.loads(fn_args_str) if fn_args_str else {}
                                     )
 
-                                    if fn_name == "generate_document":
+                                    if fn_name in ("generate_document", "change_title"):
                                         fn_args["tab_id"] = tab_id
 
                                     result = toolfunc(**fn_args)
@@ -2596,6 +2617,11 @@ class Models:
                             for tc in message.tool_calls
                         )
 
+                        has_new_change_title = any(
+                            getattr(tc.function, "name", "") == "change_title"
+                            for tc in message.tool_calls
+                        )
+
                         if has_new_web_search:
                             messages.append(
                                 {
@@ -2603,11 +2629,11 @@ class Models:
                                     "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer.",
                                 }
                             )
-                        elif has_new_create_doc or has_new_generate_image:
+                        elif has_new_create_doc or has_new_generate_image or has_new_change_title:
                             messages.append(
                                 {
                                     "role": "user",
-                                    "content": "The requested action has been completed. IMPORTANT: Do not output the content of any document or its path. Do not output the image path. Provide only a simple, brief confirmation message.",
+                                    "content": "The requested action has been completed. IMPORTANT: Do not output the content of any document or its path. Do not output the image path. If you still need to provide an answer to the user's request, do so now. Otherwise, provide only a simple, brief confirmation message.",
                                 }
                             )
                         else:
@@ -2679,7 +2705,7 @@ class Models:
             return f"\n\nError handling tool calls: {e}"
 
     def get_gen_config(
-        self, messages: list[dict[str, Any]], model: str
+        self, messages: list[dict[str, Any]], model: str, tab_id: str | None = None
     ) -> dict[str, Any]:
         gen_config = {
             "messages": messages,
@@ -2709,6 +2735,12 @@ class Models:
 
         if config.document_tool == "yes":
             tools.extend(self.document_tool_def)
+
+        if args.auto_title and tab_id:
+            tabconvo = display.get_tab_convo(tab_id)
+
+            if tabconvo and len(tabconvo.convo.items) == 1:
+                tools.extend(self.title_tool_def)
 
         if tools:
             gen_config["tools"] = tools
@@ -2834,6 +2866,16 @@ class Models:
             return str(img_path)
         except Exception:
             return ""
+
+    def tool_change_title(self, title: str, tab_id: str = "") -> str:
+        try:
+            if not tab_id:
+                return "Error: no tab_id provided."
+
+            display.do_rename_tab(tab_id, title)
+            return "Tab title changed successfully."
+        except Exception as e:
+            return f"Error changing title: {e}"
 
     def tool_generate_document(
         self, content: str, extension: str, tab_id: str = ""

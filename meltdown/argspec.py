@@ -543,6 +543,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "auto_title",
+            action="store_true",
+            info="Automatically set a short title for the conversation tab based on the first prompt",
+        )
+
+        self.add_argument(
             "temporary",
             action="store_true",
             info="Don't save the session",

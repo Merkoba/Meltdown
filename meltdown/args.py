@@ -388,6 +388,7 @@ class Args:
         self.back_delay = 350
         self.link_documents = True
         self.link_images = True
+        self.auto_title = False
 
     def parse(self) -> None:
         self.fill_functions()
@@ -777,6 +778,7 @@ class Args:
             "model_fallbacks",
             "model_as_name",
             "back_delay",
+            "auto_title",
         ]
 
         for n_item in normals:
