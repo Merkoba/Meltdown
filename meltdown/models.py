@@ -2736,7 +2736,7 @@ class Models:
         if config.document_tool == "yes":
             tools.extend(self.document_tool_def)
 
-        if config.title_tool and tab_id:
+        if (config.title_tool == "yes") and tab_id:
             tabconvo = display.get_tab_convo(tab_id)
 
             if tabconvo and len(tabconvo.convo.items) == 1:
