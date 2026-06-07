@@ -2737,7 +2737,6 @@ class Models:
                         app.root.after(0, lambda: display.do_rename_tab(tab_id, title))
         except Exception as e:
             utils.error(e)
-            pass
 
     def get_gen_config(
         self, messages: list[dict[str, Any]], model: str, tab_id: str | None = None
