@@ -1012,11 +1012,20 @@ class InputControl:
 
     def show_send_menu(self, event: Any) -> None:
         menu = Menu()
-        menu.add(text=app.lang("menu_no_history"), command=lambda e: self.submit(no_history=True))
-        menu.add(text=app.lang("menu_pick_models"), command=lambda e: self.pick_models())
+
+        menu.add(
+            text=app.lang("menu_no_history"),
+            command=lambda e: self.submit(no_history=True),
+        )
+
+        menu.add(
+            text=app.lang("menu_pick_models"), command=lambda e: self.pick_models()
+        )
 
         if len(config.models) > 1:
-            menu.add(text=app.lang("menu_all_models"), command=lambda e: self.all_models())
+            menu.add(
+                text=app.lang("menu_all_models"), command=lambda e: self.all_models()
+            )
 
         if config.models:
             menu.separator()
@@ -1066,7 +1075,10 @@ class PickModelsDialog:
             height=300,
         )
 
-        scrollbar = ttk.Scrollbar(dialog.top_frame, orient="vertical", command=canvas.yview)
+        scrollbar = ttk.Scrollbar(
+            dialog.top_frame, orient="vertical", command=canvas.yview
+        )
+
         inner_frame = tk.Frame(canvas, background=app.theme.dialog_background)
 
         inner_frame.bind(
@@ -1115,5 +1127,6 @@ class PickModelsDialog:
         cmds.add(app.lang("cmd_ok"), on_ok)
         dialog.build_commands(dialog, cmds)
         dialog.show()
+
 
 inputcontrol = InputControl()
