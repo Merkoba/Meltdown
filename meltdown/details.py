@@ -147,19 +147,6 @@ class Details:
         self.make_label(widgets, data, "seed", app.lang("detail_seed"))
         self.make_entry(widgets, data, "seed")
 
-    def add_title(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(
-            widgets,
-            data,
-            "title_tool",
-            app.lang("detail_title"),
-            padx=(0, app.theme.padx),
-        )
-
-        self.make_combobux(
-            widgets, data, "title_tool", self.yes_no_items(), width=self.width_2
-        )
-
     def add_items(self) -> None:
         from .framedata import FrameData
         from .widgets import widgets
@@ -179,7 +166,6 @@ class Details:
         self.add_image(widgets, data)
         self.add_memory(widgets, data)
         self.add_document(widgets, data)
-        self.add_title(widgets, data)
 
 
 details = Details()

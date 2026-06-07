@@ -1906,6 +1906,19 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "auto_title",
+            type=str,
+            action="store_true",
+            info="Generate tab titles automatically",
+        )
+
+        self.add_argument(
+            "title_model",
+            type=str,
+            info="The model used for title generation",
+        )
+
+        self.add_argument(
             "auto_program",
             action="store_true",
             info="Run a program automatically after a response",

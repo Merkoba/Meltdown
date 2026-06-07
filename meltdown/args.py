@@ -298,6 +298,8 @@ class Args:
         self.image_quality = "auto"
         self.image_prompt_max = 4000
         self.image_model = "gpt-image-2"
+        self.auto_title = False
+        self.title_model = ""
         self.auto_program = False
         self.crop_user = 0
         self.explain_sample = 250
@@ -714,6 +716,8 @@ class Args:
             "image_quality",
             "image_prompt_max",
             "image_model",
+            "auto_title",
+            "title_model",
             "auto_program",
             "crop_user",
             "explain_sample",

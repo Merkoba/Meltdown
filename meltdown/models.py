@@ -848,10 +848,10 @@ class Models:
         messages, convo_item = prepared
         self.stream_loading_tabs.add(tab_id)
 
-        if config.title_tool == "yes":
+        if args.auto_title:
             if len(tabconvo.convo.items) == 1:
                 threading.Thread(
-                    target=lambda: self.generate_title_async(tab_id, messages),
+                    target=lambda: self.generate_title_async(tab_id, messages, model),
                     daemon=True
                 ).start()
 
@@ -2694,10 +2694,12 @@ class Models:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
 
-    def generate_title_async(self, tab_id: str, messages: list[dict[str, Any]]) -> None:
+    def generate_title_async(self, tab_id: str, messages: list[dict[str, Any]], model: str) -> None:
         import litellm
 
         try:
+            target_model = args.title_model if args.title_model else model
+
             title_messages = []
             for m in messages:
                 if m.get("role") == "user":
@@ -2723,7 +2725,7 @@ class Models:
                 "content": "Generate a short 1-8 word title for this conversation. Return ONLY the title, without any quotes, explanations, or punctuation."
             })
 
-            gen_config = self.get_gen_config(title_messages, model, tab_id=None)
+            gen_config = self.get_gen_config(title_messages, target_model, tab_id=None)
             gen_config["stream"] = False
             gen_config.pop("tools", None)
             gen_config.pop("tool_choice", None)
