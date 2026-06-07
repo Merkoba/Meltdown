@@ -1,17 +1,21 @@
 from __future__ import annotations
 
 # Standard
+import json
+import urllib.request
 import tkinter as tk
 from typing import Any
 from collections.abc import Callable
 
 # Modules
 from .app import app
+from .args import args
 from .config import config
 from .files import files
 from .dialogs import Dialog, Commands
 from .modelbox import ModelBox
 from .display import display
+from .menus import Menu
 
 
 class ModelControl:
@@ -240,8 +244,58 @@ class ModelControl:
         if box and hasattr(box, "update_theme"):
             box.update_theme()  # pyright: ignore[reportAttributeAccessIssue]
 
-    def get_llama_models(self) -> None:
-        #
+    def show_llama_models(self, event: Any = None) -> None:
+        from .menumanager import MenuManager
+
+        models = self.get_llama_models()
+
+        if models:
+            menu = Menu()
+
+            for m in models:
+                model = f"{self.get_llama_url()}::{m}"
+                menu.add(m, lambda e, m=m: self.add_model(model))
+
+            if event:
+                menu.show(event)
+            else:
+                widget = MenuManager.get_model_button()
+                menu.show(widget=widget)
+
+    def get_llama_url(self) -> str:
+        return args.llamacpp_url or "http://localhost:8080"
+
+    def get_llama_models(self) -> list[str]:
+        url = f"{self.get_llama_url()}/v1/models"
+
+        try:
+            req = urllib.request.Request(url)
+
+            with urllib.request.urlopen(req, timeout=2) as response:
+                data = json.loads(response.read().decode("utf-8"))
+                models = []
+                items = []
+
+                if isinstance(data, dict):
+                    if "data" in data:
+                        if isinstance(data["data"], list):
+                            items = data["data"]
+                        elif isinstance(data["data"], dict):
+                            items = list(data["data"].values())
+                elif isinstance(data, list):
+                    items = data
+
+                for item in items:
+                    if isinstance(item, dict) and "id" in item:
+                        models.append(item["id"])
+
+                if models:
+                    return models
+
+        except Exception:
+            pass
+
+        return []
 
 
 modelcontrol = ModelControl()

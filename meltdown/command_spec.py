@@ -912,6 +912,12 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "llamacpp",
+            "Show the Llama.cpp menu",
+            lambda a=None: menumanager.llamacpp_menu.show(),
+        )
+
+        self.add_cmd(
             "openai",
             "Show the OpenAI menu",
             lambda a=None: menumanager.openai_menu.show(),

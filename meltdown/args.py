@@ -390,6 +390,7 @@ class Args:
         self.back_delay = 350
         self.link_documents = True
         self.link_images = True
+        self.llamacpp_url = ""
 
     def parse(self) -> None:
         self.fill_functions()
@@ -781,6 +782,7 @@ class Args:
             "model_fallbacks",
             "model_as_name",
             "back_delay",
+            "llamacpp_url",
         ]
 
         for n_item in normals:

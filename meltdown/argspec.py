@@ -1541,6 +1541,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "llamacpp_url",
+            type=str,
+            info="URL for llama.cpp server API",
+        )
+
+        self.add_argument(
             "response_program",
             type=str,
             info="Run a program with the latest response as the argument",

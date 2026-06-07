@@ -9,6 +9,7 @@ from .menus import Menu
 from .system_prompt import system_prompt
 from .fragments_prompt import fragments_prompt
 from .filecontrol import filecontrol
+from .modelcontrol import modelcontrol
 
 
 class MenuManager:
@@ -119,15 +120,8 @@ class LlamaCppMenu:
         self.parent = parent
         self.menu = Menu()
 
-        for m in modelcontrol.get_llama_models():
-            self.menu.add(m[1], lambda e, m=m: widgets.use_model(m[0]))
-
     def show(self, event: Any = None) -> None:
-        if event:
-            self.menu.show(event)
-        else:
-            widget = MenuManager.get_model_button()
-            self.menu.show(widget=widget)
+        modelcontrol.show_llama_models(event)
 
 
 class OpenAIMenu:
