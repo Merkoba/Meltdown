@@ -1115,38 +1115,90 @@ class PickModelsDialog:
         for model in models:
             var = tk.BooleanVar(value=False)
             vars_dict[model] = var
+            item_frame = tk.Frame(inner_frame, background=app.theme.dialog_background)
+            item_frame.pack(anchor="w", pady=2)
 
             cb = tk.Checkbutton(
-                inner_frame,
-                text=model,
+                item_frame,
                 variable=var,
                 bg=app.theme.dialog_background,
                 fg=app.theme.dialog_foreground,
                 selectcolor=app.theme.dialog_background,
                 activebackground=app.theme.dialog_background,
                 activeforeground=app.theme.dialog_foreground,
-                font=app.theme.font(),
                 cursor="hand2",
                 borderwidth=0,
                 highlightthickness=0,
             )
 
-            cb.pack(anchor="w", pady=2)
+            cb.pack(side="left")
+
+            label = tk.Label(
+                item_frame,
+                text=model,
+                bg=app.theme.dialog_background,
+                fg=app.theme.dialog_foreground,
+                font=app.theme.font(),
+                cursor="hand2",
+            )
+
+            label.pack(side="left")
+            label.bind("<Button-1>", lambda e, v=var: v.set(not v.get()))
+            ToolTip(label, model)
             cb.bind("<Button-4>", on_mousewheel)
             cb.bind("<Button-5>", on_mousewheel)
             cb.bind("<MouseWheel>", on_mousewheel)
+            label.bind("<Button-4>", on_mousewheel)
+            label.bind("<Button-5>", on_mousewheel)
+            label.bind("<MouseWheel>", on_mousewheel)
+            item_frame.bind("<Button-4>", on_mousewheel)
+            item_frame.bind("<Button-5>", on_mousewheel)
+            item_frame.bind("<MouseWheel>", on_mousewheel)
 
-        def on_ok(ans: Any) -> None:
+        def on_ok(ans: Any = None) -> None:
             selected = [m for m, v in vars_dict.items() if v.get()]
 
             if selected:
                 submit_callback(selected)
 
-        def on_cancel(ans: Any) -> None:
+        def on_cancel(ans: Any = None) -> None:
             pass
+
+        def do_max(ans: Any = None) -> None:
+            if getattr(canvas, "is_maximized", False):
+                canvas.is_maximized = False
+                dialog.root.grid_columnconfigure(0, weight=0)
+                dialog.root.grid_rowconfigure(0, weight=0)
+                dialog.main.grid_columnconfigure(0, weight=0)
+                dialog.main.grid_rowconfigure(0, weight=0)
+                dialog.container.grid_columnconfigure(0, weight=0)
+                dialog.container.grid_rowconfigure(1, weight=0)
+                dialog.top_frame.grid_columnconfigure(0, weight=0)
+                dialog.top_frame.grid_rowconfigure(0, weight=0)
+                dialog.root.place_forget()
+                dialog.show()
+            else:
+                canvas.is_maximized = True
+
+                dialog.root.place(
+                    x=0,
+                    y=0,
+                    width=app.main_frame.winfo_width(),
+                    height=app.main_frame.winfo_height(),
+                )
+
+                dialog.root.grid_columnconfigure(0, weight=1)
+                dialog.root.grid_rowconfigure(0, weight=1)
+                dialog.main.grid_columnconfigure(0, weight=1)
+                dialog.main.grid_rowconfigure(0, weight=1)
+                dialog.container.grid_columnconfigure(0, weight=1)
+                dialog.container.grid_rowconfigure(1, weight=1)
+                dialog.top_frame.grid_columnconfigure(0, weight=1)
+                dialog.top_frame.grid_rowconfigure(0, weight=1)
 
         cmds = Commands()
         cmds.add(app.lang("cmd_cancel"), on_cancel)
+        cmds.add(app.lang("cmd_max"), do_max, no_hide=True)
         cmds.add(app.lang("cmd_ok"), on_ok)
         dialog.build_commands(dialog, cmds)
         dialog.show()
