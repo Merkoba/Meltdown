@@ -73,6 +73,7 @@ class Widgets:
         self.memory_label: tk.Label
         self.memory_tool: ComboBux
         self.document_tool: ComboBux
+        self.title_tool: ComboBux
         self.stream_label: tk.Label
         self.stream: ComboBux
         self.temperature_label: tk.Label
@@ -394,6 +395,7 @@ class Widgets:
         setup_combobox("image_tool")
         setup_combobox("memory_tool")
         setup_combobox("document_tool")
+        setup_combobox("title_tool")
         setup_combobox("stream")
 
     def setup_binds(self) -> None:
