@@ -139,6 +139,8 @@ class Utils:
         error_handler.setFormatter(formatter)
 
     def seconds_string(self, name: str, start: float, end: float) -> str:
+        from .app import app
+
         num = round(start - end, 1)
         m = self.singular_or_plural(num, app.lang('time_second'), app.lang('time_seconds'))
         return f"{name}: {num} {m}"
