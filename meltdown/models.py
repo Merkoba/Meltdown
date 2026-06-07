@@ -851,7 +851,7 @@ class Models:
         if args.auto_title:
             if len(tabconvo.convo.items) == 1:
                 threading.Thread(
-                    target=lambda: self.generate_title_async(tab_id, messages, model),
+                    target=lambda: self.generate_title(tab_id, messages, model),
                     daemon=True
                 ).start()
 
@@ -2694,7 +2694,7 @@ class Models:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
 
-    def generate_title_async(self, tab_id: str, messages: list[dict[str, Any]], model: str) -> None:
+    def generate_title(self, tab_id: str, messages: list[dict[str, Any]], model: str) -> None:
         import litellm
 
         try:
@@ -2787,6 +2787,9 @@ class Models:
             gen_config["model"] = model
         elif self.model_is_custom(model):
             if "::" in model:
+                if model.endswith(".gguf"):
+                    model = model.replace(".gguf", "")
+
                 base_part, specific_model = model.split("::", 1)
                 api_base = base_part.rstrip("/")
 
