@@ -1517,9 +1517,9 @@ class Display:
         kbytes = utils.chars_to_kb(chars)
 
         items = [
-            f"{app.lang("lines")}: {lines}",
-            f"{app.lang("characters")}: {chars}",
-            f"{app.lang("kilobytes")}: {kbytes}",
+            f"{app.lang('lines')}: {lines}",
+            f"{app.lang('characters')}: {chars}",
+            f"{app.lang('kilobytes')}: {kbytes}",
         ]
 
         Dialog.show_message("\n".join(items))
