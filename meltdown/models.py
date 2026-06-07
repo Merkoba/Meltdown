@@ -1049,6 +1049,7 @@ class Models:
         tool_calls_buffer: ToolCallsBuffer = {}
         has_tool_calls = False
         response_models: set[str] = set()
+        max_tokens_reached = False
 
         def print_buffer() -> None:
             if not len(buffer):
@@ -1077,8 +1078,6 @@ class Models:
             tokens.append(new_token)
 
         try:
-            max_tokens_reached = False
-
             for chunk in output:
                 if stop_event.is_set():  # <-- local event
                     broken = True
