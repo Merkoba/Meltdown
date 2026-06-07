@@ -474,9 +474,18 @@ class Snippet(tk.Frame):
                 self.text.tag_lower(key_)
 
         tokens = list(lexer.get_tokens(self.content))
+        insert_args = []
 
         for text in tokens:
-            self.text.insert(tk.END, text[1], str(text[0]))
+            insert_args.append(text[1])
+            insert_args.append(str(text[0]))
+
+            if len(insert_args) >= 10000:
+                self.text.insert(tk.END, *insert_args)
+                insert_args.clear()
+
+        if insert_args:
+            self.text.insert(tk.END, *insert_args)
 
         last_line_index = self.text.index("end - 1c linestart")
         last_line_text = self.text.get(last_line_index, "end - 1c")
