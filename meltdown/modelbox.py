@@ -109,7 +109,6 @@ class ModelBox(tk.Frame):
         text = model_name
 
         if hasattr(self, "dialog_id"):
-            from .modelcontrol import modelcontrol
             text = modelcontrol.replace_llama_text(model_name)
 
         tooltip_text = model_name
