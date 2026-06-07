@@ -238,49 +238,49 @@ class ItemOps:
         text = ""
 
         if item.model:
-            text += utils.no_break(f"Model: {item.model}")
+            text += utils.no_break(f"{app.lang('model')}: {item.model}")
 
         if item.format:
-            text += f"\nFormat: {item.format}"
+            text += f"\n{app.lang('format_noun')}: {item.format}"
 
         if item.date is not None:
             text += f"\n\n{utils.to_date(item.date, minimal=args.minimal_info)}\n"
             text += utils.time_ago(item.date, utils.now())
 
         if item.duration is not None:
-            text += f"\n\nDuration: {item.duration:.2f} seconds"
+            text += f"\n\n{app.lang('duration')}: {item.duration:.2f} seconds"
 
         if item.user:
             w_user = len(utils.get_words(item.user))
-            words = utils.singular_or_plural(w_user, "word", "words")
-            text += f"\n\nUser: {w_user} {words} ({len(item.user)} chars)"
+            words = utils.singular_or_plural(w_user, app.lang('word'), app.lang('words'))
+            text += f"\n\n{app.lang('detail_user')}: {w_user} {words} ({len(item.user)} chars)"
 
         if item.ai:
             thoughts, response = utils.split_thoughts(item.ai)
             w_ai = len(utils.get_words(response))
-            words = utils.singular_or_plural(w_ai, "word", "words")
-            text += f"\nAI: {w_ai} {words} ({len(response)} chars)"
+            words = utils.singular_or_plural(w_ai, app.lang('word'), app.lang('words'))
+            text += f"\n{app.lang('detail_ai')}: {w_ai} {words} ({len(response)} chars)"
 
             if len(thoughts) > 0:
                 t_w_ai = len(utils.get_words(thoughts))
-                t_words = utils.singular_or_plural(w_ai, "word", "words")
-                text += f"\nThoughts: {t_w_ai} {t_words} ({len(thoughts)} chars)"
+                t_words = utils.singular_or_plural(w_ai, app.lang('word'), app.lang('words'))
+                text += f"\n{app.lang('thoughts')}: {t_w_ai} {t_words} ({len(thoughts)} chars)"
 
         if item.files:
             for file in item.files:
                 text += utils.no_break(f"\n\nFile: {file}")
 
         if item.seed is not None:
-            text += f"\n\nSeed: {item.seed}"
+            text += f"\n\n{app.lang('detail_seed')}: {item.seed}"
 
         if item.history is not None:
-            text += f"\nHistory: {item.history}"
+            text += f"\n{app.lang('detail_history')}: {item.history}"
 
         if item.max_tokens is not None:
-            text += f"\nMax Tokens: {item.max_tokens}"
+            text += f"\n{app.lang('max_tokens')}: {item.max_tokens}"
 
         if item.temperature is not None:
-            text += f"\nTemperature: {item.temperature}"
+            text += f"\n{app.lang('temperature')}: {item.temperature}"
 
         if item.tokens_per_second is not None:
             text += f"\nTPS: {item.tokens_per_second}"

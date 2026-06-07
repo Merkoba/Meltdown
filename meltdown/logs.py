@@ -238,7 +238,7 @@ class Logs:
                 return
 
             f_type = formats.get_name(mode)
-            word = utils.singular_or_plural(num, "log", "logs")
+            word = utils.singular_or_plural(num, app.lang('log_single'), app.lang('log_plural'))
             msg = f"{num} {f_type} {word} saved."
             display.print(utils.emoji_text(msg, "storage"))
 
