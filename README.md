@@ -1031,6 +1031,8 @@ Can also use the `/back` command.
 
 ## Auto Title <a name="autotitle"></a>
 
-The tab's title can be set automatically on the first response by the AI responding.
+The tab's title can be set automatically.
 
-Use this by enabling the `Title` tool.
+To do this, enable `args.auto_title`.
+
+And define `args.title_model` to a quick model that will be responsible for this.
