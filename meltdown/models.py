@@ -267,7 +267,7 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "change_title",
-                    "description": "Change the title of the conversation tab based on the current context. Use a short title of 1-8 words. You MUST call this tool AFTER your response. Do not output any text before or after calling this tool, and do not mention that you changed the title.",
+                    "description": "Change the title of the conversation tab based on the current context. Use a short title of 1-8 words. You MUST call this tool AFTER your response. Do not output any text before or after calling this tool, and do not mention that you changed the title. Also, don't announce that you are going to do this.",
                     "parameters": {
                         "type": "object",
                         "properties": {
