@@ -2697,9 +2697,7 @@ class Models:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
 
-    def generate_title(
-        self, tab_id: str, job: Job, model: str
-    ) -> None:
+    def generate_title(self, tab_id: str, job: Job, model: str) -> None:
         import litellm
 
         prompt = job.prompt.get("text", "").strip()
