@@ -2640,7 +2640,7 @@ class Models:
                             messages.append(
                                 {
                                     "role": "user",
-                                    "content": "The requested action has been completed. IMPORTANT: Do not output the content of any document or its path. Do not output the image path. If you still need to provide an answer to the user's request, do so now. Otherwise, provide only a simple, brief confirmation message.",
+                                    "content": "The requested action has been completed. IMPORTANT: Do not output the content of any document or its path. Do not output the image path. Do NOT mention or confirm updating the title. If you still need to provide an answer to the user's request, do so now. Otherwise, provide only a simple, brief confirmation message.",
                                 }
                             )
                         else:
@@ -2752,7 +2752,7 @@ class Models:
                 gen_config["messages"] = messages + [
                     {
                         "role": "system",
-                        "content": "IMPORTANT: You MUST use the change_title tool to set an appropriate title (1-8 words) for this conversation AFTER providing your response to the user's prompt. This is mandatory.",
+                        "content": "IMPORTANT: You MUST use the change_title tool to set an appropriate title (1-8 words) for this conversation AFTER providing your response to the user's prompt. You must call the tool SILENTLY. You are FORBIDDEN from including any text like 'I will update the title now' or 'Updating the title' in your response. Do not mention the title change to the user. This is a strict requirement.",
                     }
                 ]
 
