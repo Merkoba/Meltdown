@@ -2722,7 +2722,7 @@ class Models:
 
             title_messages.insert(0, {
                 "role": "system",
-                "content": "Generate a short 1-8 word title for this conversation. Return ONLY the title, without any quotes, explanations, or punctuation."
+                "content": "Generate a short 1-8 word label that describes the TOPIC or SUBJECT of the user's request. Do not answer the question. Summarize what the conversation is about. Return ONLY the title, without quotes, explanations, or punctuation."
             })
 
             gen_config = self.get_gen_config(title_messages, target_model, tab_id=None)
