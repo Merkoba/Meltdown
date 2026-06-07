@@ -267,7 +267,7 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "change_title",
-                    "description": "Change the title of the conversation tab based on the current context. Use a short title of 1-8 words. You MUST call this tool AFTER your response.",
+                    "description": "Change the title of the conversation tab based on the current context. Use a short title of 1-8 words. You MUST call this tool AFTER your response. Do not output any text before or after calling this tool, and do not mention that you changed the title.",
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -1434,6 +1434,9 @@ class Models:
                             }
                         )
 
+                if (len(assistant_tool_calls) == 1) and (assistant_tool_calls[0]["function"]["name"] == "change_title"):
+                    tool_messages = []
+
                 if tool_messages:
                     tabconvo = display.get_tab_convo(tab_id)
 
@@ -2409,15 +2412,19 @@ class Models:
             if not tool_messages:
                 return ""
 
-            # Don't feed image base64 back into the LLM context
-            # Just return the image markdown directly to be rendered
-            if (
-                len(tool_calls) == 1
-                and tool_calls[0]["function"]["name"] == "generate_image"
-            ):
-                if args.link_images:
-                    return str(tool_messages[0]["content"])
-                return app.lang("image_created")
+            if len(tool_calls) == 1:
+                name = tool_calls[0]["function"]["name"]
+
+                if name == "change_title":
+                    return ""
+
+                # Don't feed image base64 back into the LLM context
+                # Just return the image markdown directly to be rendered
+                if name == "generate_image":
+                    if args.link_images:
+                        return str(tool_messages[0]["content"])
+
+                    return app.lang("image_created")
 
             tabconvo = display.get_tab_convo(tab_id)
 
