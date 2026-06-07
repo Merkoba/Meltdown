@@ -267,7 +267,7 @@ class Models:
                 "type": "function",
                 "function": {
                     "name": "change_title",
-                    "description": "Change the title of the conversation tab based on the current context. Use a short title of 1-8 words.",
+                    "description": "Change the title of the conversation tab based on the current context. Use a short title of 1-8 words. You MUST call this tool AFTER your response.",
                     "parameters": {
                         "type": "object",
                         "properties": {
@@ -2741,6 +2741,13 @@ class Models:
 
             if tabconvo and len(tabconvo.convo.items) == 1:
                 tools.extend(self.title_tool_def)
+
+                gen_config["messages"] = messages + [
+                    {
+                        "role": "system",
+                        "content": "IMPORTANT: You MUST use the change_title tool to set an appropriate title (1-8 words) for this conversation AFTER providing your response to the user's prompt. This is mandatory.",
+                    }
+                ]
 
         if tools:
             gen_config["tools"] = tools
