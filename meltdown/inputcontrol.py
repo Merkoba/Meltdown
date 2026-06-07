@@ -454,6 +454,7 @@ class InputControl:
         self.autocomplete: list[str] = []
         self.last_delete_press = 0.0
         self.triggers: dict[str, str] = {}
+        self.picked_models: list[str] = []
 
     def fill(self) -> None:
         from .widgets import widgets
@@ -702,6 +703,11 @@ class InputControl:
     ) -> None:
         from .models import models
         from .display import display
+
+        if not model:
+            if self.picked_models:
+                model = self.picked_models
+                self.picked_models = []
 
         if not text:
             text = self.input.get()
@@ -1032,7 +1038,10 @@ class InputControl:
         self.input.to_bottom()
 
     def pick_models(self) -> None:
-        PickModelsDialog.show(lambda m: self.submit(model=m))
+        def on_pick(models: list[str]) -> None:
+            self.picked_models = models
+
+        PickModelsDialog.show(on_pick, self.picked_models)
 
     def show_send_menu(self, event: Any) -> None:
         menu = Menu()
@@ -1073,9 +1082,12 @@ class InputControl:
 
 class PickModelsDialog:
     @staticmethod
-    def show(submit_callback: Any) -> None:
+    def show(submit_callback: Any, picked_models: list[str] | None = None) -> None:
         from .dialogs import Commands
         from .modelcontrol import modelcontrol
+
+        if picked_models is None:
+            picked_models = []
 
         models = config.models
 
@@ -1137,7 +1149,7 @@ class PickModelsDialog:
 
         for model in models:
             display_text = modelcontrol.replace_llama_text(model)
-            var = tk.BooleanVar(value=False)
+            var = tk.BooleanVar(value=(model in picked_models))
             vars_dict[model] = var
             item_frame = tk.Frame(inner_frame, background=app.theme.dialog_background)
             item_frame.pack(anchor="w", pady=2)
@@ -1181,9 +1193,7 @@ class PickModelsDialog:
 
         def on_ok(ans: Any = None) -> None:
             selected = [m for m, v in vars_dict.items() if v.get()]
-
-            if selected:
-                submit_callback(selected)
+            submit_callback(selected)
 
         def on_cancel(ans: Any = None) -> None:
             pass
