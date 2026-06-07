@@ -1079,7 +1079,7 @@ class PickModelsDialog:
             borderwidth=0,
             highlightthickness=0,
             background=app.theme.dialog_background,
-            width=300,
+            width=450,
             height=300,
         )
 
@@ -1094,6 +1094,18 @@ class PickModelsDialog:
             lambda e: canvas.configure(scrollregion=canvas.bbox("all")),
         )
 
+        def on_mousewheel(event: Any) -> None:
+            if getattr(event, "num", 0) == 4 or getattr(event, "delta", 0) > 0:
+                canvas.yview_scroll(-1, "units")
+            elif getattr(event, "num", 0) == 5 or getattr(event, "delta", 0) < 0:
+                canvas.yview_scroll(1, "units")
+
+        canvas.bind("<Button-4>", on_mousewheel)
+        canvas.bind("<Button-5>", on_mousewheel)
+        canvas.bind("<MouseWheel>", on_mousewheel)
+        inner_frame.bind("<Button-4>", on_mousewheel)
+        inner_frame.bind("<Button-5>", on_mousewheel)
+        inner_frame.bind("<MouseWheel>", on_mousewheel)
         canvas.create_window((0, 0), window=inner_frame, anchor="nw")
         canvas.configure(yscrollcommand=scrollbar.set)
         canvas.pack(side="left", fill="both", expand=True, padx=5, pady=5)
@@ -1120,6 +1132,9 @@ class PickModelsDialog:
             )
 
             cb.pack(anchor="w", pady=2)
+            cb.bind("<Button-4>", on_mousewheel)
+            cb.bind("<Button-5>", on_mousewheel)
+            cb.bind("<MouseWheel>", on_mousewheel)
 
         def on_ok(ans: Any) -> None:
             selected = [m for m, v in vars_dict.items() if v.get()]
