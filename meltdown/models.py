@@ -1066,6 +1066,8 @@ class Models:
             tokens.append(new_token)
 
         try:
+            max_tokens_reached = False
+
             for chunk in output:
                 if stop_event.is_set():  # <-- local event
                     broken = True
@@ -1163,10 +1165,7 @@ class Models:
                     finish_reason = getattr(choices[0], "finish_reason", None)
 
                     if finish_reason == "length":
-                        display.print(
-                            app.lang("model_max_tokens"),
-                            tab_id=tab_id,
-                        )
+                        max_tokens_reached = True
                 else:
                     continue
 
@@ -1304,6 +1303,9 @@ class Models:
 
         if not broken:
             print_buffer()
+
+            if max_tokens_reached:
+                display.print(app.lang("model_max_tokens"), tab_id=tab_id)
 
         return "".join(tokens), first_token_time, response_models
 
@@ -1624,14 +1626,14 @@ class Models:
             response = utils.clean_lines(response)
 
             if response:
+                display.remove_last_ai(tab_id)
+                display.prompt("ai", tab_id=tab_id, model=job.model)
+                display.insert(response, tab_id=tab_id)
                 finish_reason = getattr(choices[0], "finish_reason", None)
 
                 if finish_reason == "length":
                     display.print(app.lang("model_max_tokens"), tab_id=tab_id)
 
-                display.remove_last_ai(tab_id)
-                display.prompt("ai", tab_id=tab_id, model=job.model)
-                display.insert(response, tab_id=tab_id)
                 return str(response), 0.0, response_models
         except BaseException as e:
             utils.error(e)
