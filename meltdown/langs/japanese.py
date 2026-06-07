@@ -243,6 +243,7 @@ class LanguageJapanese(Language):
         self.uselink_2 = "何をしていますか？"
         self.uselink_3 = "面白いことを5つ挙げて"
         self.model_interrupted = "< 中断されました >"
+        self.model_max_tokens = "< 最大トークン制限に達しました >"
         self.tab_limit = (
             "制限：最大項目に達しました。新しいタブを作るか会話をクリアしてください。"
         )

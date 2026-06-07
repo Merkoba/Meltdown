@@ -242,6 +242,7 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.uselink_2 = "Bạn đang làm gì?"
         self.uselink_3 = "Liệt kê 5 điều thú vị"
         self.model_interrupted = "< Đã bị gián đoạn >"
+        self.model_max_tokens = "< Đã đạt giới hạn token tối đa >"
         self.tab_limit = (
             "Giới hạn: Đã đạt số lượng tối đa. Tạo tab mới hoặc xóa cuộc trò chuyện."
         )

@@ -242,6 +242,7 @@ tetapi jangan pernah menghasilkan dump."""
         self.uselink_2 = "Apa yang sedang kamu lakukan?"
         self.uselink_3 = "Sebutkan 5 hal menarik"
         self.model_interrupted = "< Terputus >"
+        self.model_max_tokens = "< Batas token maksimal tercapai >"
         self.tab_limit = (
             "Batas: Maksimal item tercapai. Buat tab baru atau bersihkan percakapan."
         )

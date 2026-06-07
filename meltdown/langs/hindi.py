@@ -242,6 +242,7 @@ class LanguageHindi(Language):
         self.uselink_2 = "आप क्या कर रहे हैं?"
         self.uselink_3 = "5 दिलचस्प चीजों की सूची बनाएं"
         self.model_interrupted = "< बाधित >"
+        self.model_max_tokens = "< अधिकतम टोकन सीमा तक पहुँच गया >"
         self.tab_limit = "सीमा: अधिकतम आइटम तक पहुंच गया. नया टैब बनाएं या बातचीत साफ़ करें."
         self.file_not_found = "त्रुटि: फ़ाइल नहीं मिली"
         self.model_auth_error = "त्रुटि: अमान्य API कुंजी या प्रमाणीकरण विफल."

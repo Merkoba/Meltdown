@@ -242,6 +242,7 @@ but never produce a dump."""
         self.uselink_2 = "What are you doing?"
         self.uselink_3 = "List 5 interesting things"
         self.model_interrupted = "< Interrupted >"
+        self.model_max_tokens = "< Max tokens limit reached >"
         self.tab_limit = (
             "Limit: Max items reached. Make a new tab or clear the conversation."
         )

@@ -242,6 +242,7 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.uselink_2 = "Co robisz?"
         self.uselink_3 = "Wymień 5 interesujących rzeczy"
         self.model_interrupted = "< Przerwano >"
+        self.model_max_tokens = "< Osiągnięto maksymalny limit tokenów >"
         self.tab_limit = (
             "Limit: Osiągnięto maksimum. Otwórz nową kartę lub wyczyść rozmowę."
         )

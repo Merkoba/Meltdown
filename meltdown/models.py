@@ -1159,6 +1159,15 @@ class Models:
 
                         if content:
                             tokens_to_process.append(content)
+
+                    finish_reason = getattr(choices[0], "finish_reason", None)
+
+                    if finish_reason == "length":
+
+                        display.print(
+                            app.lang("model_max_tokens"),
+                            tab_id=tab_id,
+                        )
                 else:
                     continue
 
@@ -1616,6 +1625,11 @@ class Models:
             response = utils.clean_lines(response)
 
             if response:
+                finish_reason = getattr(choices[0], "finish_reason", None)
+
+                if finish_reason == "length":
+                    display.print(app.lang("model_max_tokens"), tab_id=tab_id)
+
                 display.remove_last_ai(tab_id)
                 display.prompt("ai", tab_id=tab_id, model=job.model)
                 display.insert(response, tab_id=tab_id)

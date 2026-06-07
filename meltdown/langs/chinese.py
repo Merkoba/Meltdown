@@ -243,6 +243,7 @@ class LanguageChinese(Language):
         self.uselink_2 = "你在做什么？"
         self.uselink_3 = "列出 5 件有趣的事"
         self.model_interrupted = "< 已中断 >"
+        self.model_max_tokens = "< 已达到最大Token限制 >"
         self.tab_limit = "限制：达到最大项数。请新建标签或清除对话。"
         self.file_not_found = "错误：未找到文件"
         self.model_auth_error = "错误：API 密钥无效或身份验证失败。"

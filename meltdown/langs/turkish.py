@@ -242,6 +242,7 @@ ancak asla bir döküm (dump) oluşturma."""
         self.uselink_2 = "Ne yapıyorsun?"
         self.uselink_3 = "İlginç 5 şey sırala"
         self.model_interrupted = "< Kesildi >"
+        self.model_max_tokens = "< Maksimum token sınırına ulaşıldı >"
         self.tab_limit = "Sınır: Maksimum öğeye ulaşıldı. Yeni bir sekme açın veya sohbeti temizleyin."
         self.file_not_found = "Hata: Dosya bulunamadı"
         self.model_auth_error = (

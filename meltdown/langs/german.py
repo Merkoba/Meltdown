@@ -242,6 +242,7 @@ aber produzieren Sie niemals einen Dump."""
         self.uselink_2 = "Was machst du?"
         self.uselink_3 = "Nenne 5 interessante Dinge"
         self.model_interrupted = "< Unterbrochen >"
+        self.model_max_tokens = "< Max. Token-Limit erreicht >"
         self.tab_limit = "Limit: Max. Elemente erreicht. Neuen Tab öffnen oder leeren."
         self.file_not_found = "Fehler: Datei nicht gefunden"
         self.model_auth_error = (

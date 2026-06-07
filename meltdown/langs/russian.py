@@ -242,6 +242,7 @@ class LanguageRussian(Language):
         self.uselink_2 = "Что делаешь?"
         self.uselink_3 = "Назови 5 интересных вещей"
         self.model_interrupted = "< Прервано >"
+        self.model_max_tokens = "< Достигнут максимальный лимит токенов >"
         self.tab_limit = (
             "Лимит: Достигнут максимум. Откройте новую вкладку или очистите."
         )

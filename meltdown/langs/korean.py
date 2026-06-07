@@ -243,6 +243,7 @@ class LanguageKorean(Language):
         self.uselink_2 = "뭐 하고 있어요?"
         self.uselink_3 = "흥미로운 것 5가지 나열해줘"
         self.model_interrupted = "< 중단됨 >"
+        self.model_max_tokens = "< 최대 토큰 제한에 도달했습니다 >"
         self.tab_limit = (
             "제한: 최대 항목에 도달했습니다. 새 탭을 열거나 대화를 지우세요."
         )
