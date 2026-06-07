@@ -792,6 +792,12 @@ Show the font menu
 
 ---
 
+### llamacpp
+
+Show the Llama.cpp menu
+
+---
+
 ### openai
 
 Show the OpenAI menu

@@ -1129,7 +1129,7 @@ class PickModelsDialog:
         inner_frame.bind("<Button-5>", on_mousewheel)
         inner_frame.bind("<MouseWheel>", on_mousewheel)
         canvas.create_window((0, 0), window=inner_frame, anchor="nw")
-        canvas.configure(yscrollcommand=set_scrollbar)
+        canvas.configure(yscrollcommand=set_scrollbar)  # type: ignore
         canvas.pack(side="left", fill="both", expand=True, padx=5, pady=5)
         scrollbar.pack(side="right", fill="y")
         vars_dict = {}

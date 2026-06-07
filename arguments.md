@@ -2340,6 +2340,16 @@ Type: str
 
 ---
 
+### llamacpp-url
+
+URL for llama.cpp server API
+
+Default: [Empty string]
+
+Type: str
+
+---
+
 ### response-program
 
 Run a program with the latest response as the argument
