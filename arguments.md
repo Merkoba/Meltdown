@@ -2914,6 +2914,26 @@ Type: str
 
 ---
 
+### auto-title
+
+Generate tab titles automatically
+
+Default: False
+
+Action: store_true
+
+---
+
+### title-model
+
+The model used for title generation
+
+Default: [Empty string]
+
+Type: str
+
+---
+
 ### auto-program
 
 Run a program automatically after a response

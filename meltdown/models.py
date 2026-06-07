@@ -852,7 +852,7 @@ class Models:
             if len(tabconvo.convo.items) == 1:
                 threading.Thread(
                     target=lambda: self.generate_title(tab_id, messages, model),
-                    daemon=True
+                    daemon=True,
                 ).start()
 
         models_to_try = [model]
@@ -949,7 +949,10 @@ class Models:
         if last_error and (not ans) and (not response_models):
             if isinstance(last_error, AuthenticationError):
                 if self.model_is_custom(model):
-                    api_base = self.get_gen_config(messages, model, tab_id=tab_id).get("api_base", "")
+                    api_base = self.get_gen_config(messages, model, tab_id=tab_id).get(
+                        "api_base", ""
+                    )
+
                     app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
                 else:
                     app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))  # type: ignore
@@ -2694,7 +2697,9 @@ class Models:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
 
-    def generate_title(self, tab_id: str, messages: list[dict[str, Any]], model: str) -> None:
+    def generate_title(
+        self, tab_id: str, messages: list[dict[str, Any]], model: str
+    ) -> None:
         import litellm
 
         try:
@@ -2714,16 +2719,21 @@ class Models:
                             if item.get("type") == "text":
                                 text_content += item.get("text", "") + " "
 
-                        title_messages.append({"role": "user", "content": text_content.strip()})
+                        title_messages.append(
+                            {"role": "user", "content": text_content.strip()}
+                        )
                     break
 
             if not title_messages:
                 return
 
-            title_messages.insert(0, {
-                "role": "system",
-                "content": "Generate a short 1-8 word label that describes the TOPIC or SUBJECT of the user's request. Do not answer the question. Summarize what the conversation is about. Return ONLY the title, without quotes, explanations, or punctuation."
-            })
+            title_messages.insert(
+                0,
+                {
+                    "role": "system",
+                    "content": "Generate a short 1-8 word label that describes the TOPIC or SUBJECT of the user's request. Do not answer the question. Summarize what the conversation is about. Return ONLY the title, without quotes, explanations, or punctuation.",
+                },
+            )
 
             gen_config = self.get_gen_config(title_messages, target_model, tab_id=None)
             gen_config["stream"] = False

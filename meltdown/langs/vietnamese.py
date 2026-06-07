@@ -457,7 +457,9 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.tip_document_tool = (
             "Bật hoặc tắt công cụ tài liệu để cho phép tạo tệp văn bản cục bộ"
         )
-        self.tip_title_tool = "Bật hoặc tắt công cụ tiêu đề để cho phép tự động đặt tên tab"
+        self.tip_title_tool = (
+            "Bật hoặc tắt công cụ tiêu đề để cho phép tự động đặt tên tab"
+        )
         self.tip_stream = "Bật phản hồi theo luồng thay vì đợi toàn bộ phản hồi"
         self.tip_batch_size = "Kích thước lô cho việc xử lý lời nhắc. Giá trị cao hơn có thể tăng tốc độ đánh giá lời nhắc ban đầu nhưng sử dụng nhiều bộ nhớ hơn"
         self.tip_ubatch_size = "Kích thước lô vật lý cho việc tạo token. Giá trị cao hơn có thể cải thiện tốc độ tạo nhưng sử dụng nhiều bộ nhớ hơn"
