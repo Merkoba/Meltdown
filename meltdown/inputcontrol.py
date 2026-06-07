@@ -1174,9 +1174,11 @@ class PickModelsDialog:
         def on_cancel(ans: Any = None) -> None:
             pass
 
+        state = {"is_maximized": False}
+
         def do_max(ans: Any = None) -> None:
-            if getattr(canvas, "is_maximized", False):
-                canvas.is_maximized = False
+            if state["is_maximized"]:
+                state["is_maximized"] = False
                 dialog.root.grid_columnconfigure(0, weight=0)
                 dialog.root.grid_rowconfigure(0, weight=0)
                 dialog.main.grid_columnconfigure(0, weight=0)
@@ -1188,7 +1190,7 @@ class PickModelsDialog:
                 dialog.root.place_forget()
                 dialog.show()
             else:
-                canvas.is_maximized = True
+                state["is_maximized"] = True
 
                 dialog.root.place(
                     x=0,
