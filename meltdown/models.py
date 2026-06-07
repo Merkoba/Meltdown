@@ -262,26 +262,6 @@ class Models:
             },
         ]
 
-        self.title_tool_def = [
-            {
-                "type": "function",
-                "function": {
-                    "name": "change_title",
-                    "description": "Change the title of the conversation tab based on the current context. Use a short title of 1-8 words. You MUST call this tool AFTER your response. Do not output any text before or after calling this tool, and do not mention that you changed the title. Also, don't announce that you are going to do this.",
-                    "parameters": {
-                        "type": "object",
-                        "properties": {
-                            "title": {
-                                "type": "string",
-                                "description": "The new short title for the tab.",
-                            }
-                        },
-                        "required": ["title"],
-                    },
-                },
-            },
-        ]
-
         self.toolfuncs: dict[str, Callable[..., Any]] = {
             "web_search": self.web_search,
             "read_url": self.read_url,
@@ -289,7 +269,6 @@ class Models:
             "memory_tool": self.handle_memory_tool,
             "generate_image": self.tool_generate_image,
             "generate_document": self.tool_generate_document,
-            "change_title": self.tool_change_title,
         }
 
     @property
@@ -872,7 +851,7 @@ class Models:
         if config.title_tool == "yes":
             if len(tabconvo.convo.items) == 1:
                 threading.Thread(
-                    target=lambda: self.generate_title_async(tab_id, messages, model),
+                    target=lambda: self.generate_title_async(tab_id, messages),
                     daemon=True
                 ).start()
 
@@ -2715,7 +2694,7 @@ class Models:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
 
-    def generate_title_async(self, tab_id: str, messages: list[dict[str, Any]], model: str) -> None:
+    def generate_title_async(self, tab_id: str, messages: list[dict[str, Any]]) -> None:
         import litellm
 
         try:
@@ -2741,33 +2720,25 @@ class Models:
 
             title_messages.insert(0, {
                 "role": "system",
-                "content": "Generate a short 1-8 word title for this conversation."
+                "content": "Generate a short 1-8 word title for this conversation. Return ONLY the title, without any quotes, explanations, or punctuation."
             })
 
             gen_config = self.get_gen_config(title_messages, model, tab_id=None)
             gen_config["stream"] = False
-
-            if self.model_is_custom(model):
-                return
-
-            gen_config["tools"] = self.title_tool_def
-            gen_config["tool_choice"] = {"type": "function", "function": {"name": "change_title"}}
+            gen_config.pop("tools", None)
+            gen_config.pop("tool_choice", None)
             response = litellm.completion(**gen_config)
             choices = getattr(response, "choices", None)
 
             if choices and choices[0]:
                 message = choices[0].message
+                content = getattr(message, "content", "")
 
-                if hasattr(message, "tool_calls") and message.tool_calls:
-                    for tc in message.tool_calls:
-                        if getattr(tc.function, "name", "") == "change_title":
-                            args_str = getattr(tc.function, "arguments", "")
-                            args = self.parse_tool_arguments(args_str)
-                            title = args.get("title", "")
+                if content:
+                    title = content.strip().strip('"').strip("'")
 
-                            if title:
-                                app.root.after(0, lambda: self.tool_change_title(title, tab_id))
-                                return
+                    if title:
+                        app.root.after(0, lambda: display.do_rename_tab(tab_id, title))
         except Exception:
             pass
 
@@ -2927,16 +2898,6 @@ class Models:
             return str(img_path)
         except Exception:
             return ""
-
-    def tool_change_title(self, title: str, tab_id: str = "") -> str:
-        try:
-            if not tab_id:
-                return "Error: no tab_id provided."
-
-            display.do_rename_tab(tab_id, title)
-            return "Tab title changed successfully."
-        except Exception as e:
-            return f"Error changing title: {e}"
 
     def tool_generate_document(
         self, content: str, extension: str, tab_id: str = ""
