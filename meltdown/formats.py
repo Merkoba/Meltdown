@@ -243,6 +243,8 @@ class Formats:
         include_thoughts: bool = False,
         include_prompts: bool = True,
     ) -> str:
+        from .modelcontrol import modelcontrol
+
         log = ""
         name_user, base_name_ai = self.get_names(name_mode)
         items = self.get_items(conversation, mode)
@@ -291,8 +293,7 @@ class Formats:
                         prompt = prompt[len(marker) :]
 
                     if extra_info and (key == "ai"):
-                        from .modelcontrol import modelcontrol
-                        m = getattr(item, 'model', '')
+                        m = getattr(item, "model", "")
                         m = modelcontrol.replace_llama_text(m)
                         prompt += f" ({m})\n\n"
 
@@ -356,6 +357,8 @@ class Formats:
         include_thoughts: bool = False,
         include_prompts: bool = True,
     ) -> str:
+        from .modelcontrol import modelcontrol
+
         log = ""
         items = self.get_items(conversation, mode)
         name_user, base_name_ai = self.get_names(name_mode)
@@ -404,8 +407,7 @@ class Formats:
                     )
 
                     if extra_info and (key == "ai"):
-                        from .modelcontrol import modelcontrol
-                        m = getattr(item, 'model', '')
+                        m = getattr(item, "model", "")
                         m = modelcontrol.replace_llama_text(m)
                         prompt += f" ({m})\n\n"
 

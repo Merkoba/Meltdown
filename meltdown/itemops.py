@@ -235,10 +235,11 @@ class ItemOps:
         self.action("info", number, who=who)
 
     def do_show_info(self, item: Item) -> None:
+        from .modelcontrol import modelcontrol
+
         text = ""
 
         if item.model:
-            from .modelcontrol import modelcontrol
             model_name = modelcontrol.replace_llama_text(item.model)
             text += utils.no_break(f"{app.lang('model')}: {model_name}")
 

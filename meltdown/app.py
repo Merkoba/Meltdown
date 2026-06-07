@@ -533,6 +533,7 @@ class App:
         from .args import args
         from .config import config
         from .tasks import Tasks
+        from .modelcontrol import modelcontrol
 
         title = args.title
 
@@ -543,7 +544,6 @@ class App:
                 title += f" ({args.profile})"
 
         if config.models:
-            from .modelcontrol import modelcontrol
             model_name = modelcontrol.replace_llama_text(config.models[0])
             title += f" - {model_name}"
 
