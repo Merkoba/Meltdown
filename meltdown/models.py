@@ -868,6 +868,14 @@ class Models:
         now = utils.now()
         messages, convo_item = prepared
         self.stream_loading_tabs.add(tab_id)
+
+        if config.title_tool == "yes":
+            if len(tabconvo.convo.items) == 1:
+                threading.Thread(
+                    target=lambda: self.generate_title_async(tab_id, messages, model),
+                    daemon=True
+                ).start()
+
         models_to_try = [model]
 
         if job.fallbacks:
@@ -1433,9 +1441,6 @@ class Models:
                                 "content": f"Error executing function: {e}",
                             }
                         )
-
-                if (len(assistant_tool_calls) == 1) and (assistant_tool_calls[0]["function"]["name"] == "change_title"):
-                    tool_messages = []
 
                 if tool_messages:
                     tabconvo = display.get_tab_convo(tab_id)
@@ -2384,7 +2389,7 @@ class Models:
                 try:
                     fn_args = json.loads(fn_args_str) if fn_args_str else {}
 
-                    if fn_name in ("generate_document", "change_title"):
+                    if fn_name == "generate_document":
                         fn_args["tab_id"] = tab_id
 
                     result = toolfunc(**fn_args)
@@ -2414,9 +2419,6 @@ class Models:
 
             if len(tool_calls) == 1:
                 name = tool_calls[0]["function"]["name"]
-
-                if name == "change_title":
-                    return ""
 
                 # Don't feed image base64 back into the LLM context
                 # Just return the image markdown directly to be rendered
@@ -2584,7 +2586,7 @@ class Models:
                                         json.loads(fn_args_str) if fn_args_str else {}
                                     )
 
-                                    if fn_name in ("generate_document", "change_title"):
+                                    if fn_name == "generate_document":
                                         fn_args["tab_id"] = tab_id
 
                                     result = toolfunc(**fn_args)
@@ -2624,11 +2626,6 @@ class Models:
                             for tc in message.tool_calls
                         )
 
-                        has_new_change_title = any(
-                            getattr(tc.function, "name", "") == "change_title"
-                            for tc in message.tool_calls
-                        )
-
                         if has_new_web_search:
                             messages.append(
                                 {
@@ -2636,11 +2633,18 @@ class Models:
                                     "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer.",
                                 }
                             )
-                        elif has_new_create_doc or has_new_generate_image or has_new_change_title:
+                        elif has_new_create_doc:
                             messages.append(
                                 {
                                     "role": "user",
-                                    "content": "The requested action has been completed. IMPORTANT: Do not output the content of any document or its path. Do not output the image path. Do NOT mention or confirm updating the title. If you still need to provide an answer to the user's request, do so now. Otherwise, provide only a simple, brief confirmation message.",
+                                    "content": "The document has been created. IMPORTANT: Do not output the content of any document or its path. If you still need to provide an answer to the user's request, do so now. Otherwise, provide only a simple, brief confirmation message.",
+                                }
+                            )
+                        elif has_new_generate_image:
+                            messages.append(
+                                {
+                                    "role": "user",
+                                    "content": "The image has been generated. IMPORTANT: Do not output the image path. If you still need to provide an answer to the user's request, do so now. Otherwise, provide only a simple, brief confirmation message.",
                                 }
                             )
                         else:
@@ -2711,6 +2715,59 @@ class Models:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}"
 
+    def generate_title_async(self, tab_id: str, messages: list[dict[str, Any]], model: str) -> None:
+        import litellm
+
+        try:
+            title_messages = []
+            for m in messages:
+                if m.get("role") == "user":
+                    content = m.get("content", "")
+                    if isinstance(content, str):
+                        title_messages.append({"role": "user", "content": content})
+                    elif isinstance(content, list):
+                        text_content = ""
+                        for item in content:
+                            if item.get("type") == "text":
+                                text_content += item.get("text", "") + " "
+                        title_messages.append({"role": "user", "content": text_content.strip()})
+                    break
+
+            if not title_messages:
+                return
+
+            title_messages.insert(0, {
+                "role": "system",
+                "content": "Generate a short 1-8 word title for this conversation."
+            })
+
+            gen_config = self.get_gen_config(title_messages, model, tab_id=None)
+            gen_config["stream"] = False
+
+            if self.model_is_custom(model):
+                return
+
+            gen_config["tools"] = self.title_tool_def
+            gen_config["tool_choice"] = {"type": "function", "function": {"name": "change_title"}}
+            response = litellm.completion(**gen_config)
+            choices = getattr(response, "choices", None)
+
+            if choices and choices[0]:
+                message = choices[0].message
+
+                if hasattr(message, "tool_calls") and message.tool_calls:
+                    for tc in message.tool_calls:
+                        if getattr(tc.function, "name", "") == "change_title":
+                            args_str = getattr(tc.function, "arguments", "")
+                            args = self.parse_tool_arguments(args_str)
+                            title = args.get("title", "")
+
+                            if title:
+                                app.root.after(0, lambda: self.tool_change_title(title, tab_id))
+                                return
+        except Exception:
+            pass
+
     def get_gen_config(
         self, messages: list[dict[str, Any]], model: str, tab_id: str | None = None
     ) -> dict[str, Any]:
@@ -2742,19 +2799,6 @@ class Models:
 
         if config.document_tool == "yes":
             tools.extend(self.document_tool_def)
-
-        if (config.title_tool == "yes") and tab_id:
-            tabconvo = display.get_tab_convo(tab_id)
-
-            if tabconvo and len(tabconvo.convo.items) == 1:
-                tools.extend(self.title_tool_def)
-
-                gen_config["messages"] = messages + [
-                    {
-                        "role": "system",
-                        "content": "IMPORTANT: You MUST use the change_title tool to set an appropriate title (1-8 words) for this conversation AFTER providing your response to the user's prompt. You must call the tool SILENTLY. You are FORBIDDEN from including any text like 'I will update the title now' or 'Updating the title' in your response. Do not mention the title change to the user. This is a strict requirement.",
-                    }
-                ]
 
         if tools:
             gen_config["tools"] = tools
