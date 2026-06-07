@@ -1049,7 +1049,7 @@ class PickModelsDialog:
     def show(submit_callback: Any) -> None:
         from .dialogs import Commands
 
-        models = filesctrl.get_list("models")
+        models = config.models
 
         if not models:
             Dialog.show_message("No recent models found.")
@@ -1094,7 +1094,9 @@ class PickModelsDialog:
                 activebackground=app.theme.dialog_background,
                 activeforeground=app.theme.dialog_foreground,
                 font=app.theme.font(),
-                cursor="hand2"
+                cursor="hand2",
+                borderwidth=0,
+                highlightthickness=0,
             )
 
             cb.pack(anchor="w", pady=2)
