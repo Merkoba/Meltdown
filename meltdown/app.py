@@ -1214,25 +1214,19 @@ class App:
         res = filedialog.askopenfilename(title=title, initialdir=initial_dir)
         return res or ""
 
-    def pick_file(
-        self, title: str = "", initial_dir: str | Path | None = None
-    ) -> Any:
+    def pick_file(self, title: str = "", initial_dir: str | Path | None = None) -> Any:
         if not title:
             title = app.lang("select_file")
 
         return self.file_dialog(title, initial_dir, mode="open", multiple=False)
 
-    def pick_files(
-        self, title: str = "", initial_dir: str | Path | None = None
-    ) -> Any:
+    def pick_files(self, title: str = "", initial_dir: str | Path | None = None) -> Any:
         if not title:
             title = app.lang("select_files")
 
         return self.file_dialog(title, initial_dir, mode="open", multiple=True)
 
-    def save_file(
-        self, title: str = "", initial_dir: str | Path | None = None
-    ) -> Any:
+    def save_file(self, title: str = "", initial_dir: str | Path | None = None) -> Any:
         if not title:
             title = app.lang("save_file")
 
