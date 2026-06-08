@@ -443,9 +443,9 @@ class Table(tk.Frame):
 
     def show_pipe_info(self) -> None:
         msg = """Pipe this data into a command.
-You can use {json} or {text} as placeholders.
-For example: fx {json}
+You can use {{json}} or {{text}} as placeholders.
+For example: fx {{json}}
 Or just the name of the program.
-It defaults to TSV (Tab Separated Values)."""
+It defaults to TSV (Tab Separated Values).""".format()
 
         Dialog.show_msgbox(app.lang("title_information"), msg)
