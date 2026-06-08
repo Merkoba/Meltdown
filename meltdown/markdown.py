@@ -862,7 +862,15 @@ class Markdown:
         lines = self.get_lines(start_ln, end_ln, who)
         text = "\n".join(lines)
         matches = []
-        pattern = r"(?:^[ \t]*\|.*\|[ \t]*$\n?)+"
+        border_chars_start = r"[|║│+╔╠╚┌├└]"
+        border_chars_end = r"[+╗╣╝┐┤┘|║│]"
+        border_row = rf"^[ \t]*{border_chars_start}.*?{border_chars_end}[ \t]*$"
+        inner_row = r"^[ \t]*[^\n|║│]+(?:[|║│][^\n|║│]+)+[ \t]*$"
+        sep_row = r"^[ \t]*[\-═─]+(?:[+|║│┼╬┴┬][\-═─]+)+[ \t]*$"
+        
+        type_a = rf"(?:{border_row}\n?)+"
+        type_b = rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+(?:(?:{inner_row}|{sep_row})\n?)*"
+        pattern = rf"(?:{type_a}|{type_b})"
 
         for match_ in re.finditer(pattern, text, flags=re.MULTILINE):
             content_start = match_.start(0)
@@ -876,26 +884,13 @@ class Markdown:
         if not matches:
             return False
 
-        font_str = self.widget.tag_cget("table", "font")
-
-        if not font_str:
-            font_str = self.widget.cget("font")
-
-        char_width = max(1, int(self.widget.tk.call("font", "measure", font_str, "0")))
-        px_width = self.widget.winfo_width()
-
-        if px_width <= 1:
-            px_width = 800
-
-        max_chars = max(40, (px_width - 50) // char_width)
-
-        from .tables import TableFormatter
+        from .tables import Table
 
         if not hasattr(self.widget, "original_tables"):
             self.widget.original_tables = {}
 
-        if not hasattr(self.widget, "formatted_tables"):
-            self.widget.formatted_tables = {}
+        if not hasattr(self.widget, "table_widgets"):
+            self.widget.table_widgets = {}
 
         if not hasattr(self.widget, "table_counter"):
             self.widget.table_counter = 0
@@ -920,36 +915,87 @@ class Markdown:
                     table_tag = tag
                     break
 
+            if not table_tag:
+                for i in range(1, 6):
+                    line_to_check = start_line_num - i
+                    if line_to_check < 1:
+                        break
+                    
+                    line_start = f"{line_to_check}.0"
+                    
+                    tags_on_line = self.widget.tag_names(line_start)
+                    found_tag = None
+                    for tag in tags_on_line:
+                        if tag.startswith("table_id_"):
+                            found_tag = tag
+                            break
+                            
+                    if found_tag:
+                        text_between = self.widget.get(f"{line_to_check}.1", start_index)
+                        if not text_between.strip():
+                            table_tag = found_tag
+                        break
+
             if table_tag and table_tag in self.widget.original_tables:
                 original_mtch = self.widget.original_tables[table_tag]
-                last_formatted = self.widget.formatted_tables.get(table_tag, "")
                 clean_mtch = mtch.strip()
-                clean_last = last_formatted.strip()
+                
+                if clean_mtch:
+                    original_mtch = original_mtch.rstrip() + "\n" + clean_mtch
+                    self.widget.original_tables[table_tag] = original_mtch
 
-                if last_formatted and clean_mtch.startswith(clean_last):
-                    new_rows = clean_mtch[len(clean_last) :]
-
-                    if new_rows:
-                        original_mtch = (
-                            original_mtch.rstrip() + "\n" + new_rows.lstrip()
-                        )
-                elif clean_mtch == clean_last:
-                    pass
-                else:
-                    original_mtch = mtch
+                table_widget = self.widget.table_widgets.get(table_tag)
+                if table_widget:
+                    table_widget.update_content(original_mtch)
+                    self.widget_delete("tables", start_index, end_index)
             else:
                 original_mtch = mtch
                 table_tag = f"table_id_{self.widget.table_counter}"
                 self.widget.table_counter += 1
 
-            formatted_text = TableFormatter.format_table(original_mtch, max_chars)
-            self.widget.original_tables[table_tag] = original_mtch
-            self.widget.formatted_tables[table_tag] = formatted_text
-            self.widget_delete("tables", start_index, end_index)
-            self.widget_insert("tables", start_index, formatted_text)
-            end_tag_index = f"{start_index} + {len(formatted_text)}c"
-            self.widget.tag_add("table", start_index, end_tag_index)
-            self.widget.tag_add(table_tag, start_index, end_tag_index)
+                self.widget.original_tables[table_tag] = original_mtch
+                
+                self.widget_delete("tables", start_index, end_index)
+                
+                table_widget = Table(self.widget, original_mtch)
+                self.widget.table_widgets[table_tag] = table_widget
+                
+                text_before = start_line_content[:pipe_idx] if pipe_idx > 0 else ""
+                
+                m_resp_raw = Output.marker_response
+                if m_resp_raw and text_before.startswith(m_resp_raw):
+                    text_before = text_before[len(m_resp_raw):]
+                    
+                is_inline_start = bool(text_before.strip())
+                insertion_line = start_line_num
+                
+                if is_inline_start:
+                    self.widget_insert("tables", f"{insertion_line}.end", "\n\n")
+                    insertion_line += 2
+                else:
+                    above_idx = insertion_line - 1
+                    if above_idx >= 1:
+                        try:
+                            above_col = int(self.widget.index(f"{above_idx}.end").split(".")[1])
+                            if above_col > 0:
+                                self.widget_insert("tables", f"{above_idx}.end", "\n")
+                                insertion_line += 1
+                        except Exception:
+                            pass
+                
+                widgets.window(self.widget, insertion_line, table_widget)
+                
+                after_idx = insertion_line + 1
+                try:
+                    after_col = int(self.widget.index(f"{after_idx}.end").split(".")[1])
+                    if after_col > 0:
+                        self.widget_insert("tables", f"{after_idx}.0", "\n")
+                except Exception:
+                    pass
+
+                end_tag_index = f"{insertion_line}.0 + 1c"
+                self.widget.tag_add("table", f"{insertion_line}.0", end_tag_index)
+                self.widget.tag_add(table_tag, f"{insertion_line}.0", end_tag_index)
 
         return True
 

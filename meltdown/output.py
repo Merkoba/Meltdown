@@ -712,7 +712,7 @@ class Output(tk.Text):
         self.checked_markers_user = []
         self.checked_markers_ai = []
         self.original_tables: dict[str, str] = {}
-        self.formatted_tables: dict[str, str] = {}
+        self.table_widgets: dict[str, Any] = {}
         self.table_counter = 0
 
     def to_top(self) -> None:
