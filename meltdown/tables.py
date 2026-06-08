@@ -13,7 +13,7 @@ from pathlib import Path
 from .app import app
 from .args import args
 from .utils import utils
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .snippet import SnippetLabel, SnippetButton
 
 
@@ -435,4 +435,14 @@ class Table(tk.Frame):
             else:
                 app.run_command([term_cmd, "-e", user_shell, "-c", cmd])
 
-        Dialog.show_input(app.lang("btn_run_cmd"), ok_action)
+        cmds = Commands()
+        cmds.add(app.lang("cmd_info"), lambda a: self.show_pipe_info())
+        Dialog.show_input(app.lang("btn_run_cmd"), ok_action, commands=cmds)
+
+    def show_pipe_info(self) -> None:
+        msg = """Pipe this data into a command.
+You can use {json} or {text} as placeholders.
+For example: fx {json}
+Or just the name of the program.
+It defaults to TSV (Tab Separated Values)."""
+        Dialog.show_msgbox(app.lang("title_information"), msg)
