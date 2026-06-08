@@ -9,6 +9,7 @@ import textwrap
 # Modules
 from .app import app
 from .args import args
+from .utils import utils
 from .snippet import SnippetLabel, SnippetButton
 
 class Table(tk.Frame):
@@ -19,9 +20,9 @@ class Table(tk.Frame):
         self.header = tk.Frame(self)
         self.header.configure(background=app.theme.snippet_header_background)
         self.header_copy = SnippetButton(self.header, app.lang("menu_copy"))
-        self.header_copy.bind("<Button-1>", lambda e: app.copy(self.content))
+        self.header_copy.bind("<Button-1>", lambda e: utils.copy(self.content))
         self.header_copy.pack(side=tk.RIGHT)
-        self.header_view = SnippetButton(self.header, app.lang("noun_table"))
+        self.header_view = SnippetLabel(self.header, app.lang("table_data"))
         self.header_view.pack(side=tk.LEFT)
         self.header.pack(side=tk.TOP, fill=tk.X)
         self.container = tk.Frame(self, cursor="xterm")
@@ -45,7 +46,7 @@ class Table(tk.Frame):
         self.setup_bindings()
 
     def setup_bindings(self) -> None:
-        for widget in (self.canvas, self.grid_frame):
+        for widget in (self.canvas, self.grid_frame, self.container, self.header):
             widget.bind("<Enter>", lambda e: self.on_enter())
             widget.bind("<Leave>", lambda e: self.on_leave())
             widget.bind("<Button-4>", lambda e: self.scroll_up())
@@ -54,6 +55,7 @@ class Table(tk.Frame):
             widget.bind("<Shift-Button-4>", lambda e: self.scroll_left())
             widget.bind("<Shift-Button-5>", lambda e: self.scroll_right())
             widget.bind("<Shift-MouseWheel>", self.mouse_wheel_x)
+            widget.bind("<Button-1>", self.clear_selection)
 
     def on_enter(self) -> None:
         pass
@@ -78,6 +80,17 @@ class Table(tk.Frame):
 
     def mouse_wheel_x(self, event: tk.Event) -> None:
         self.canvas.xview_scroll(int(-1 * (event.delta / 120)), "units")
+
+    def clear_selection(self, event: tk.Event | None = None) -> None:
+        for t in self.cells:
+            t.tag_remove("sel", "1.0", "end")
+
+    def on_cell_click(self, event: tk.Event, widget: tk.Text) -> None:
+        widget.focus_set()
+
+        for t in self.cells:
+            if t != widget:
+                t.tag_remove("sel", "1.0", "end")
 
     def update_content(self, content: str) -> None:
         self.content = content
@@ -156,7 +169,7 @@ class Table(tk.Frame):
 
                 t.insert("1.0", "\n".join(lines))
                 t.configure(state="disabled")
-                t.bind("<1>", lambda e, w=t: w.focus_set())
+                t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))
                 t.bind("<Button-4>", lambda e: self.scroll_up())
                 t.bind("<Button-5>", lambda e: self.scroll_down())
                 t.bind("<MouseWheel>", self.mouse_wheel)
