@@ -1,5 +1,6 @@
 from .language import Language
 
+
 class LanguageIcelandic(Language):
     def __init__(self) -> None:
         self.config_system = (
@@ -246,9 +247,7 @@ en aldrei framleiða yfirlit yfir hrá gögn (dump)."""
         self.uselink_3 = "Teldu upp 5 áhugaverða hluti"
         self.model_interrupted = "< Truflað >"
         self.model_max_tokens = "< Hámarksfjölda teikna náð >"
-        self.tab_limit = (
-            "Takmörk: Hámarksfjölda hluta náð. Búðu til nýjan flipa eða hreinsaðu samtalið."
-        )
+        self.tab_limit = "Takmörk: Hámarksfjölda hluta náð. Búðu til nýjan flipa eða hreinsaðu samtalið."
         self.file_not_found = "Villa: Skrá fannst ekki"
         self.model_auth_error = "Villa: Ógildur API lykill eða auðkenning mistókst."
         self.model_overloaded = (
@@ -360,13 +359,13 @@ en aldrei framleiða yfirlit yfir hrá gögn (dump)."""
         self.tip_more_menu = "Sýna fleiri valkosti\nMiðjusmella til að hlaða upp"
         self.tip_scroller_button = "Skruna þessa röð. Miðjusmella fyrir strax"
         self.tip_stop_button = "Hætta að búa til núverandi svar"
-        self.tip_new_button = "Búa til nýjan flipa. Miðjusmella til að setja inn í byrjun"
+        self.tip_new_button = (
+            "Búa til nýjan flipa. Miðjusmella til að setja inn í byrjun"
+        )
         self.tip_clear_button = "Hreinsa samtalið"
         self.tip_close_button = "Loka flipum. Miðjusmella til að loka öllum. Shift-smella til að loka tómum. Ctrl-smella til að loka gömlum"
         self.tip_top_button = f"Skruna efst. {scroll}"
-        self.tip_bottom_button = (
-            f"Skruna neðst. {scroll}. Hægrismella til að fara efst"
-        )
+        self.tip_bottom_button = f"Skruna neðst. {scroll}. Hægrismella til að fara efst"
         self.tip_bottom_button_up = "Fara í næstu kvaðningu eða svar fyrir ofan"
         self.tip_bottom_button_down = "Fara í næstu kvaðningu eða svar fyrir neðan"
         self.tip_write_button = f"Skrifa ítarlegt inntak. {clear}"
@@ -454,13 +453,11 @@ en aldrei framleiða yfirlit yfir hrá gögn (dump)."""
         )
         self.tip_search_tool = "Kveiktu á leitarverkfærinu, sem þýðir að gervigreindin gæti gert vefleit til að fá upplýsingar"
         self.tip_image_tool = "Kveiktu á myndverkfærinu, sem þýðir að gervigreindin getur búið til myndir þegar beðið er um á ákveðinn hátt"
-        self.tip_memory_tool = "Kveikja eða slökkva á minnisverkfærinu til að leyfa varðveislu gagna"
-        self.tip_document_tool = (
-            "Kveikja eða slökkva á skjalaverkfærinu til að leyfa gerð staðbundinna textaskráa"
+        self.tip_memory_tool = (
+            "Kveikja eða slökkva á minnisverkfærinu til að leyfa varðveislu gagna"
         )
-        self.tip_title_tool = (
-            "Kveikja eða slökkva á titlaverkfærinu til að leyfa sjálfvirka nafngift flipa"
-        )
+        self.tip_document_tool = "Kveikja eða slökkva á skjalaverkfærinu til að leyfa gerð staðbundinna textaskráa"
+        self.tip_title_tool = "Kveikja eða slökkva á titlaverkfærinu til að leyfa sjálfvirka nafngift flipa"
         self.tip_stream = (
             "Virkja straumspilun svara í stað þess að bíða eftir fullu svari"
         )

@@ -1,5 +1,6 @@
 from .language import Language
 
+
 class LanguageDutch(Language):
     def __init__(self) -> None:
         self.config_system = (
@@ -356,19 +357,27 @@ maar produceer nooit een dump."""
         clear = "Middelklik om te wissen"
         self.tip_main_menu = "Open het hoofdmenu"
         self.tip_models_menu = "Open het modellenmenu"
-        self.tip_tab_menu = "Toon het tabbladenmenu\nMiddelklik om de tabbladlijst te tonen"
+        self.tip_tab_menu = (
+            "Toon het tabbladenmenu\nMiddelklik om de tabbladlijst te tonen"
+        )
         self.tip_more_menu = "Toon meer opties\nMiddelklik om te uploaden"
         self.tip_scroller_button = "Scroll deze rij. Middelklik voor onmiddellijk"
         self.tip_stop_button = "Stop met het genereren van het huidige antwoord"
-        self.tip_new_button = "Maak een nieuw tabblad. Middelklik om in te voegen aan het begin"
+        self.tip_new_button = (
+            "Maak een nieuw tabblad. Middelklik om in te voegen aan het begin"
+        )
         self.tip_clear_button = "Wis het gesprek"
         self.tip_close_button = "Tabbladen sluiten. Middelklik om alles te sluiten. Shift-klik om lege te sluiten. Ctrl-klik om oude te sluiten"
         self.tip_top_button = f"Scroll naar de top. {scroll}"
         self.tip_bottom_button = (
             f"Scroll naar beneden. {scroll}. Rechtsklik om naar de top te gaan"
         )
-        self.tip_bottom_button_up = "Ga naar de volgende prompt of het antwoord hierboven"
-        self.tip_bottom_button_down = "Ga naar de volgende prompt of het antwoord hieronder"
+        self.tip_bottom_button_up = (
+            "Ga naar de volgende prompt of het antwoord hierboven"
+        )
+        self.tip_bottom_button_down = (
+            "Ga naar de volgende prompt of het antwoord hieronder"
+        )
         self.tip_write_button = f"Schrijf een uitgebreide invoer. {clear}"
         self.tip_submit_button = "Verstuur de invoer. Rechtsklik om een menu te tonen"
         self.tip_recent_button = "Toon recente invoeren"
@@ -454,19 +463,17 @@ maar produceer nooit een dump."""
         )
         self.tip_search_tool = "Schakel het zoekprogramma in, wat betekent dat de AI webaanvragen kan doen om informatie te krijgen"
         self.tip_image_tool = "Schakel het afbeeldingsprogramma in, wat betekent dat de AI afbeeldingen kan produceren wanneer daar op een bepaalde manier om wordt gevraagd"
-        self.tip_memory_tool = "Schakel het geheugenprogramma in of uit om persistentie mogelijk te maken"
-        self.tip_document_tool = (
-            "Schakel het documentprogramma in of uit om lokale tekstbestanden te kunnen maken"
+        self.tip_memory_tool = (
+            "Schakel het geheugenprogramma in of uit om persistentie mogelijk te maken"
         )
-        self.tip_title_tool = (
-            "Schakel het titelprogramma in of uit om automatische naamgeving van tabbladen mogelijk te maken"
-        )
-        self.tip_stream = (
-            "Schakel streaming van antwoorden in plaats van wachten op het volledige antwoord"
-        )
+        self.tip_document_tool = "Schakel het documentprogramma in of uit om lokale tekstbestanden te kunnen maken"
+        self.tip_title_tool = "Schakel het titelprogramma in of uit om automatische naamgeving van tabbladen mogelijk te maken"
+        self.tip_stream = "Schakel streaming van antwoorden in plaats van wachten op het volledige antwoord"
         self.tip_batch_size = "Batchgrootte voor het verwerken van prompts. Hogere waarden kunnen de initiële promptevaluatie versnellen, maar verbruiken meer geheugen"
         self.tip_ubatch_size = "Fysieke batchgrootte voor token generatie. Hogere waarden kunnen de generatiesnelheid verbeteren, maar verbruiken meer geheugen"
-        self.tip_find_next_i = f"Zoek volgende match (niet hoofdlettergevoelig). {middleprev}"
+        self.tip_find_next_i = (
+            f"Zoek volgende match (niet hoofdlettergevoelig). {middleprev}"
+        )
         self.tip_find_next = f"Zoek volgende match (hoofdlettergevoelig). {middleprev}"
         self.tip_find_bound_i = (
             f"Zoek volgende woordgrens match (niet hoofdlettergevoelig). {middleprev}"
