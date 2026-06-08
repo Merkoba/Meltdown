@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 import tkinter as tk
 from tkinter import ttk
-from typing import Any
+from typing import Any, Literal
 
 # Libraries
 from pygments.lexers import get_lexer_by_name  # type: ignore
@@ -120,9 +120,9 @@ class Snippet(tk.Frame):
         self.text_container.configure(background=app.theme.snippet_background)
 
         if (not language) or (language == "Thoughts"):
-            wrap_mode = "word"
+            wrap_mode: Literal["none", "char", "word"] = "word"
         else:
-            wrap_mode = "none"
+            wrap_mode: Literal["none", "char", "word"] = "none"
 
         self.text = tk.Text(self.text_container, wrap=wrap_mode, state="normal")
         self.text.configure(borderwidth=0, highlightthickness=0)
@@ -261,14 +261,16 @@ class Snippet(tk.Frame):
             num_lines = 0
             safe_width = max(1, width_chars)
 
-            for line in self.content.split('\n'):
+            for line in self.content.split("\n"):
                 if not line:
                     num_lines += 1
                     continue
 
                 current_len = 0
 
-                for word in line.split(" "):
+                for w in line.split(" "):
+                    word = w
+
                     if current_len + len(word) > safe_width:
                         if current_len > 0:
                             num_lines += 1

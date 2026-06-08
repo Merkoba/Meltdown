@@ -348,12 +348,12 @@ class Args:
         self.snippet_button_explain = True
         self.snippet_button_shell = True
         self.snippet_button_python = True
+        self.snippets_max_lines = 16
+        self.snippets_wheel = False
         self.clear_files_on_submit = True
         self.confirm_run_shell = True
         self.confirm_run_python = True
         self.confirm_explain = True
-        self.snippets_max_lines = 18
-        self.snippets_wheel = False
         self.browse_file_add = True
         self.recent_file_add = True
         self.drop_file_add = True
