@@ -17,7 +17,10 @@ class ComboBux(ttk.Combobox):
     def bind_popdown(self) -> None:
         try:
             popdown = self.tk.call("ttk::combobox::PopdownWindow", self)
-            self.tk.call("bind", popdown, "<Unmap>", self.register(self.on_unmap) + " %W")
+
+            self.tk.call(
+                "bind", popdown, "<Unmap>", self.register(self.on_unmap) + " %W"
+            )
         except tk.TclError:
             pass
 
