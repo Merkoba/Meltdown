@@ -350,6 +350,7 @@ class LanguageRussian(Language):
         self.save_file = "Сохранить файл"
         self.load_files = "Загрузить файлы"
         self.plain_text = "Обычный текст"
+        self.noun_text = "текст"
         middleprev = "Средний клик для поиска предыдущего"
         scroll = "Правый клик для прокрутки на шаг. Колесико для прокрутки. Средний клик для автопрокрутки"
         tab_btns = "Shift клик для прокрутки. Ctrl клик для перемещения"

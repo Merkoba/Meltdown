@@ -347,6 +347,7 @@ class LanguageChinese(Language):
         self.save_file = "保存文件"
         self.load_files = "加载文件"
         self.plain_text = "纯文本"
+        self.noun_text = "文本"
         middleprev = "中键点击查找上一个"
         scroll = "右键点击滚动一步。滚轮滚动。中键点击自动滚动"
         tab_btns = "Shift点击滚动。Ctrl点击移动"
