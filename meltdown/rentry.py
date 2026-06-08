@@ -24,12 +24,13 @@ class Rentry:
         password: str,
         tab_id: str,
         after_upload: Action,
+        timeout: int = 60,
     ) -> None:
         self.text = text
         self.password = password
         self.tab_id = tab_id
         self.after_upload = after_upload
-        self.timeout = 10
+        self.timeout = timeout
 
         self.headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/117.0",

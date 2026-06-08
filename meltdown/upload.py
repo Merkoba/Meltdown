@@ -376,6 +376,7 @@ class Upload:
                     public=public,
                     format_=format_,
                     title=title,
+                    timeout=60,
                 )
             except Exception as e:
                 utils.error(e)
@@ -391,6 +392,7 @@ class Upload:
                     tab_id=tab_id,
                     password=password,
                     after_upload=self.after_upload,
+                    timeout=60,
                 )
             except Exception as e:
                 utils.error(e)
@@ -401,6 +403,7 @@ class Upload:
                     title=title,
                     tab_id=tab_id,
                     after_upload=self.after_upload,
+                    timeout=60,
                 )
             except Exception as e:
                 utils.error(e)

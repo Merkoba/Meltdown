@@ -21,12 +21,13 @@ class Melt:
         title: str,
         tab_id: str,
         after_upload: Action,
+        timeout: int = 60,
     ) -> None:
         self.text = text
         self.title = title
         self.tab_id = tab_id
         self.after_upload = after_upload
-        self.timeout = 10
+        self.timeout = timeout
 
         self.headers = {
             "User-Agent": "Meltdown Upload Service",

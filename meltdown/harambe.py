@@ -26,6 +26,7 @@ class Harambe:
         format_: str = "text",
         public: bool = False,
         title: str = "",
+        timeout: int = 60,
     ) -> None:
         self.text = text
         self.username = username
@@ -33,7 +34,7 @@ class Harambe:
         self.tab_id = tab_id
         self.after_upload = after_upload
         self.public = public
-        self.timeout = 10
+        self.timeout = timeout
         self.title = "Meltdown Upload"
 
         self.headers = {
