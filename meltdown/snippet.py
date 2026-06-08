@@ -254,6 +254,10 @@ class Snippet(tk.Frame):
 
             width_pixels -= sb_width
 
+        if hasattr(self, "last_width") and (self.last_width == width_pixels):
+            return
+
+        self.last_width = width_pixels
         width_chars = int(width_pixels / char_width)
         self.text.configure(width=width_chars)
 
