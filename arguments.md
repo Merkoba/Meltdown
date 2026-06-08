@@ -3352,6 +3352,14 @@ Action: store_false
 
 ---
 
+### no-confirm-explain
+
+Run an explain command without confirmation
+
+Action: store_false
+
+---
+
 ### snippets-max-lines
 
 Max number of lines a snippet has before overflow
@@ -3713,5 +3721,13 @@ Action: store_false
 ### no-clear-model-picker
 
 Don't clear the picked models after sending a prompt
+
+Action: store_false
+
+---
+
+### no-thought-snippets
+
+Don't enclose the thoughts in snippets
 
 Action: store_false
