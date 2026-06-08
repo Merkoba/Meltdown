@@ -472,12 +472,21 @@ class InputControl:
         widgets.input_frame = frame_data.frame
         ToolTip(self.input, app.lang("tip_input"))
 
-        btn_box = tk.Frame(frame_data.frame, bg=app.theme.entry_background)
+        btn_box = tk.Frame(
+            frame_data.frame,
+            bg=app.theme.entry_background,
+            bd=0,
+            highlightthickness=0,
+        )
+
         btn_box.grid(row=0, column=1, sticky="ns", padx=(0, 3), pady=0)
 
         # ---- Top Row ----
 
-        top_frm = tk.Frame(btn_box, bg=app.theme.entry_background)
+        top_frm = tk.Frame(
+            btn_box, bg=app.theme.entry_background, bd=0, highlightthickness=0
+        )
+
         top_frm.pack(fill="x", pady=(3, 2))
         top_frm.grid_columnconfigure(0, weight=1, uniform="btn")
         top_frm.grid_columnconfigure(1, weight=1, uniform="btn")
@@ -496,12 +505,14 @@ class InputControl:
         )
 
         self.files_button.grid(sticky="ew")
-
         ToolTip(self.files_button, app.lang("tip_files_button"))
 
         # Bottom row
 
-        bot_frm = tk.Frame(btn_box, bg=app.theme.entry_background)
+        bot_frm = tk.Frame(
+            btn_box, bg=app.theme.entry_background, bd=0, highlightthickness=0
+        )
+
         bot_frm.pack(fill="x", pady=(1, 0))
         bot_frm.grid_columnconfigure(0, weight=1, uniform="btn")
         bot_frm.grid_columnconfigure(1, weight=1, uniform="btn")
@@ -513,7 +524,11 @@ class InputControl:
 
         recent_button.grid(sticky="ew")
         ToolTip(recent_button, app.lang("tip_recent_button"))
-        send_container = tk.Frame(bot_frm, bg=app.theme.entry_background)
+
+        send_container = tk.Frame(
+            bot_frm, bg=app.theme.entry_background, bd=0, highlightthickness=0
+        )
+
         send_container.grid(row=0, column=1, sticky="nsew")
         send_container.grid_columnconfigure(0, weight=1)
         send_container.grid_columnconfigure(1, weight=0)
