@@ -3,21 +3,25 @@ from .language import Language
 
 class LanguageNorwegian(Language):
     def __init__(self) -> None:
-        self.config_system = """Ditt navn er ((name_ai)) .
-Du snakker med ((name_user)) .
-Gjeldende dato er ((date)) .
-Du trenger ikke presentere deg selv.
-Du trenger ikke hilse på meg, bare svar.
-Men utfør så mye du trenger."""
-        self.config_fragments = """[[code]] 
-Bruk python for skript.
-Bruk slangetui.
-Ikke legg til semikolon.
-
- [[news]] 
-Hent nyheter fra BBC.
-Unngå nettsteder med betalingsmur.
-Nyheter på spansk er ok."""
+        self.config_system = (
+            "Ditt navn er ((name_ai)) .\n"
+            "Du snakker med ((name_user)) .\n"
+            "Gjeldende dato er ((date)) .\n"
+            "Du trenger ikke presentere deg selv.\n"
+            "Du trenger ikke hilse på meg, bare svar.\n"
+            "Men utfør så mye du trenger."
+        )
+        self.config_fragments = (
+            "[[code]] \n"
+            "Bruk python for skript.\n"
+            "Bruk slangetui.\n"
+            "Ikke legg til semikolon.\n"
+            "\n"
+            " [[news]] \n"
+            "Hent nyheter fra BBC.\n"
+            "Unngå nettsteder med betalingsmur.\n"
+            "Nyheter på spansk er ok."
+        )
         self.arg_locket_prompt = """Du svarer på vegne av en bruker som har sensitive data synlige
 bare til deg. Ikke skriv ut, liste opp eller oppsummer rådataene. Svar
 brukerens spesifikke spørsmål ved å bruke dataene, men behandle råverdiene

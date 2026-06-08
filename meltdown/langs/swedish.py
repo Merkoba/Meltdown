@@ -3,21 +3,25 @@ from .language import Language
 
 class LanguageSwedish(Language):
     def __init__(self) -> None:
-        self.config_system = """Ditt namn är ((name_ai)) .
-Du pratar med ((name_user)) .
-Det aktuella datumet är ((date)) .
-Du behöver inte presentera dig själv.
-Du behöver inte hälsa på mig, svara bara.
-Men utveckla så mycket du behöver."""
-        self.config_fragments = """[[code]] 
-Använd python för skript.
-Använd ormfodral.
-Lägg inte till semikolon.
-
- [[news]] 
-Hämta nyheter från BBC.
-Undvik webbplatser med betalvägg.
-Nyheter på spanska är ok."""
+        self.config_system = (
+            "Ditt namn är ((name_ai)) .\n"
+            "Du pratar med ((name_user)) .\n"
+            "Det aktuella datumet är ((date)) .\n"
+            "Du behöver inte presentera dig själv.\n"
+            "Du behöver inte hälsa på mig, svara bara.\n"
+            "Men utveckla så mycket du behöver."
+        )
+        self.config_fragments = (
+            "[[code]] \n"
+            "Använd python för skript.\n"
+            "Använd ormfodral.\n"
+            "Lägg inte till semikolon.\n"
+            "\n"
+            " [[news]] \n"
+            "Hämta nyheter från BBC.\n"
+            "Undvik webbplatser med betalvägg.\n"
+            "Nyheter på spanska är ok."
+        )
         self.arg_locket_prompt = """Du svarar på uppdrag av en användare som har känsliga uppgifter synliga
 bara till dig. Skriv inte ut, lista eller sammanfatta inte rådata. Svara
 användarens specifika fråga med hjälp av data, men behandla råvärdena

@@ -3,21 +3,25 @@ from .language import Language
 
 class LanguageFinnish(Language):
     def __init__(self) -> None:
-        self.config_system = """Nimesi on ((name_ai)).
-Puhut henkilölle ((name_user)).
-Nykyinen päivämäärä on ((date)).
-Ei tarvitse esitellä itseäsi.
-Ei tarvitse tervehtiä, vastaa vain.
-Mutta tarkenna niin paljon kuin tarvitset."""
-        self.config_fragments = """[[code]] 
-Käytä skripteihin python-ohjelmaa.
-Käytä käärmekoteloa.
-Älä lisää puolipisteitä.
-
- [[news]] 
-Hae uutisia BBC:ltä.
-Vältä maksullisia sivustoja.
-Uutiset espanjaksi ovat ok."""
+        self.config_system = (
+            "Nimesi on ((name_ai)).\n"
+            "Puhut henkilölle ((name_user)).\n"
+            "Nykyinen päivämäärä on ((date)).\n"
+            "Ei tarvitse esitellä itseäsi.\n"
+            "Ei tarvitse tervehtiä, vastaa vain.\n"
+            "Mutta tarkenna niin paljon kuin tarvitset."
+        )
+        self.config_fragments = (
+            "[[code]] \n"
+            "Käytä skripteihin python-ohjelmaa.\n"
+            "Käytä käärmekoteloa.\n"
+            "Älä lisää puolipisteitä.\n"
+            "\n"
+            " [[news]] \n"
+            "Hae uutisia BBC:ltä.\n"
+            "Vältä maksullisia sivustoja.\n"
+            "Uutiset espanjaksi ovat ok."
+        )
         self.arg_locket_prompt = """Vastaat sellaisen käyttäjän puolesta, jolla on arkaluonteisia tietoja näkyvissä
 vain sinulle. Älä tulosta, luettele tai tee yhteenvetoa raakatiedoista. Vastaa
 käyttäjän tietty kysymys dataa käyttäen, mutta käsittele raaka-arvoja

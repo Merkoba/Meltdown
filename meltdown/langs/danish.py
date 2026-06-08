@@ -3,21 +3,25 @@ from .language import Language
 
 class LanguageDanish(Language):
     def __init__(self) -> None:
-        self.config_system = """Dit navn er ((name_ai)) .
-Du taler med ((name_user)) .
-Den aktuelle dato er ((date)) .
-Ingen grund til at præsentere dig selv.
-Ingen grund til at hilse på mig, bare svar.
-Men uddyb så meget du har brug for."""
-        self.config_fragments = """[[code]] 
-Brug python til scripts.
-Brug slangetui.
-Tilføj ikke semikolon.
-
- [[news]] 
-Hent nyheder fra BBC.
-Undgå websteder med betalingsmur.
-Nyheder på spansk er ok."""
+        self.config_system = (
+            "Dit navn er ((name_ai)) .\n"
+            "Du taler med ((name_user)) .\n"
+            "Den aktuelle dato er ((date)) .\n"
+            "Ingen grund til at præsentere dig selv.\n"
+            "Ingen grund til at hilse på mig, bare svar.\n"
+            "Men uddyb så meget du har brug for."
+        )
+        self.config_fragments = (
+            "[[code]] \n"
+            "Brug python til scripts.\n"
+            "Brug slangetui.\n"
+            "Tilføj ikke semikolon.\n"
+            "\n"
+            " [[news]] \n"
+            "Hent nyheder fra BBC.\n"
+            "Undgå websteder med betalingsmur.\n"
+            "Nyheter på spansk er ok."
+        )
         self.arg_locket_prompt = """Du svarer på vegne af en bruger, der har følsomme data synlige
 kun til dig. Udskriv, lister eller opsummer ikke rådataene. Svar
 brugerens specifikke spørgsmål ved hjælp af dataene, men behandle råværdierne
