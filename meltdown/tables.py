@@ -339,7 +339,13 @@ class Table(tk.Frame):
             path = Path(tmpdir, name)
             path.write_text(input_data, encoding="utf-8")
             user_shell = utils.get_shell()
-            cmd = f"cat '{path}' | {entry_text}; echo; read -p 'Press Enter to close...'"
+
+            if "{data}" in entry_text:
+                parsed_cmd = entry_text.replace("{data}", f"'{path}'")
+                cmd = f"{parsed_cmd}; echo; read -p 'Press Enter to close...'"
+            else:
+                cmd = f"cat '{path}' | {entry_text}; echo; read -p 'Press Enter to close...'"
+
             term_cmd = utils.get_terminal()
 
             if term_cmd in ["gnome-terminal", "kitty"]:
