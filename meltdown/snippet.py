@@ -93,17 +93,20 @@ class Snippet(tk.Frame):
         self.header.configure(background=app.theme.snippet_header_background)
 
         if language:
-            header_text = f"Lang: {language}"
+            if language == "Thoughts":
+                header_text = app.lang("thoughts")
+            else:
+                header_text = f"Lang: {language}"
         else:
-            header_text = "Plain Text"
+            header_text = app.lang("plain_text")
 
         self.header_text = SnippetLabel(self.header, header_text)
-        self.header_copy = SnippetButton(self.header, "Copy")
-        self.header_select = SnippetButton(self.header, "Select")
-        self.header_find = SnippetButton(self.header, "Find")
+        self.header_copy = SnippetButton(self.header, app.lang("menu_copy"))
+        self.header_select = SnippetButton(self.header, app.lang("menu_select"))
+        self.header_find = SnippetButton(self.header, app.lang("menu_find"))
 
         if args.snippet_button_explain:
-            self.header_explain = SnippetButton(self.header, "Explain")
+            self.header_explain = SnippetButton(self.header, app.lang("menu_explain"))
 
         if args.snippet_button_python:
             self.header_run_python = SnippetButton(self.header, "Python")
@@ -111,8 +114,8 @@ class Snippet(tk.Frame):
         if args.snippet_button_shell:
             self.header_run_shell = SnippetButton(self.header, "Shell")
 
-        self.header_view = SnippetButton(self.header, "View")
-        self.header_use = SnippetButton(self.header, "Use")
+        self.header_view = SnippetButton(self.header, app.lang("cmd_view"))
+        self.header_use = SnippetButton(self.header, app.lang("menu_use"))
         self.header.pack(side=tk.TOP, fill=tk.X)
         self.text_container = tk.Frame(self)
         self.text_container.configure(background=app.theme.snippet_background)
@@ -557,6 +560,6 @@ class Snippet(tk.Frame):
         self.parent.on_right_click(event, self.text)
 
     def view_text(self) -> None:
-        text = self.content
+        text = self.content.strip()
         text = utils.remove_multiple_lines(text)
         Dialog.show_msgbox("Raw Text", text)

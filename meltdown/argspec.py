@@ -2424,7 +2424,7 @@ A signals file can look like this:
         )
 
         self.add_argument(
-            "thought_snippets",
-            action="store_true",
-            info="Enclose the thoughts in snippets",
+            "no_thought_snippets",
+            action="store_false",
+            info="Don't enclose the thoughts in snippets",
         )
