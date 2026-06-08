@@ -54,7 +54,6 @@ class SnippetButton(tk.Label):
         font = app.theme.get_output_font(True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
-
         self.configure(font=font)
         self.configure(cursor="hand2")
         self.pack(side=tk.RIGHT, padx=5)
@@ -77,10 +76,6 @@ class SnippetButton(tk.Label):
         self.configure(font=font)
         self.configure(foreground=fg_color)
         self.configure(background=bg_color)
-
-
-# Add to your argument parser so it can be configured:
-# parser.add_argument("--snippet-max-lines", type=int, default=20)
 
 
 class Snippet(tk.Frame):

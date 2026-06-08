@@ -396,6 +396,8 @@ class Args:
         self.llamacpp_url = ""
         self.clear_model_picker = True
         self.thought_snippets = True
+        self.tables_wheel_vertical = False
+        self.tables_wheel_horizontal = False
 
     def parse(self) -> None:
         self.fill_functions()
@@ -793,6 +795,8 @@ class Args:
             "model_as_name",
             "back_delay",
             "llamacpp_url",
+            "tables_wheel_horizontal",
+            "tables_wheel_vertical",
         ]
 
         for n_item in normals:

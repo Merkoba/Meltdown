@@ -2446,3 +2446,15 @@ A signals file can look like this:
             action="store_false",
             info="Don't enclose the thoughts in snippets",
         )
+
+        self.add_argument(
+            "tables_wheel_horizontal",
+            action="store_true",
+            info="Allow horizontal wheel on tables",
+        )
+
+        self.add_argument(
+            "tables_wheel_vertical",
+            action="store_true",
+            info="Allow vertical wheel on tables",
+        )

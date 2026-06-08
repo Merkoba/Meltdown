@@ -63,23 +63,89 @@ class Table(tk.Frame):
     def on_leave(self) -> None:
         pass
 
-    def scroll_up(self) -> None:
-        self.canvas.yview_scroll(-3, "units")
+    def overflowed(self) -> bool:
+        pos = self.scrollbar_x.get()
+        return pos[0] > 0.0 or pos[1] < 1.0
 
-    def scroll_down(self) -> None:
-        self.canvas.yview_scroll(3, "units")
+    def scroll_up(self) -> str:
+        if args.tables_wheel_vertical:
+            top, _ = self.canvas.yview()
 
-    def mouse_wheel(self, event: tk.Event) -> None:
-        self.canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+            if top > 0.0:
+                self.canvas.yview_scroll(-3, "units")
+                return "break"
 
-    def scroll_left(self) -> None:
-        self.canvas.xview_scroll(-3, "units")
+            self.parent.scroll_up(True)
+        else:
+            self.parent.scroll_up()
+        return "break"
 
-    def scroll_right(self) -> None:
-        self.canvas.xview_scroll(3, "units")
+    def scroll_down(self) -> str:
+        if args.tables_wheel_vertical:
+            _, bottom = self.canvas.yview()
 
-    def mouse_wheel_x(self, event: tk.Event) -> None:
+            if bottom < 1.0:
+                self.canvas.yview_scroll(3, "units")
+                return "break"
+
+            self.parent.scroll_down(True)
+        else:
+            self.parent.scroll_down()
+        return "break"
+
+    def mouse_wheel(self, event: tk.Event) -> str:
+        if args.tables_wheel_vertical:
+            delta = int(-1 * (event.delta / 120))
+
+            if delta < 0:
+                top, _ = self.canvas.yview()
+
+                if top > 0.0:
+                    self.canvas.yview_scroll(delta, "units")
+                    return "break"
+
+                self.parent.scroll_up(True)
+            else:
+                _, bottom = self.canvas.yview()
+
+                if bottom < 1.0:
+                    self.canvas.yview_scroll(delta, "units")
+                    return "break"
+
+                self.parent.scroll_down(True)
+        else:
+            if event.delta > 0:
+                self.parent.scroll_up()
+            else:
+                self.parent.scroll_down()
+        return "break"
+
+    def scroll_left(self) -> str:
+        if not args.tables_wheel_horizontal or not self.overflowed():
+            self.parent.tab_left()
+            return "break"
+
+        self.canvas.xview_scroll(-2, "units")
+        return "break"
+
+    def scroll_right(self) -> str:
+        if not args.tables_wheel_horizontal or not self.overflowed():
+            self.parent.tab_right()
+            return "break"
+
+        self.canvas.xview_scroll(2, "units")
+        return "break"
+
+    def mouse_wheel_x(self, event: tk.Event) -> str:
+        if not args.tables_wheel_horizontal or not self.overflowed():
+            if event.delta > 0:
+                self.parent.tab_left()
+            else:
+                self.parent.tab_right()
+            return "break"
+
         self.canvas.xview_scroll(int(-1 * (event.delta / 120)), "units")
+        return "break"
 
     def clear_selection(self, event: tk.Event | None = None) -> None:
         for t in self.cells:
