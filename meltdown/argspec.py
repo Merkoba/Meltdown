@@ -2202,9 +2202,15 @@ A signals file can look like this:
         )
 
         self.add_argument(
-            "snippets_wheel",
+            "snippets_wheel_vertical",
             action="store_true",
-            info="Enable scrollwheel on snippets",
+            info="Enable vertical scrollwheel on snippets",
+        )
+
+        self.add_argument(
+            "snippets_wheel_horizontal",
+            action="store_true",
+            info="Enable horizontal scrollwheel on snippets",
         )
 
         self.add_argument(

@@ -349,7 +349,8 @@ class Args:
         self.snippet_button_shell = True
         self.snippet_button_python = True
         self.snippets_max_lines = 16
-        self.snippets_wheel = False
+        self.snippets_wheel_vertical = False
+        self.snippets_wheel_horizontal = False
         self.clear_files_on_submit = True
         self.confirm_run_shell = True
         self.confirm_run_python = True
@@ -760,7 +761,8 @@ class Args:
             "input_placeholder",
             "strip_thoughts_views",
             "snippets_max_lines",
-            "snippets_wheel",
+            "snippets_wheel_vertical",
+            "snippets_wheel_horizontal",
             "uselink",
             "tablink",
             "locket_prompt",

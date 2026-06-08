@@ -295,7 +295,7 @@ class Snippet(tk.Frame):
         return pos[0] > 0.0 or pos[1] < 1.0
 
     def scroll_up(self) -> str:
-        if args.snippets_wheel:
+        if args.snippets_wheel_vertical:
             top, _ = self.text.yview()
 
             if top > 0.0:
@@ -309,7 +309,7 @@ class Snippet(tk.Frame):
         return "break"
 
     def scroll_down(self) -> str:
-        if args.snippets_wheel:
+        if args.snippets_wheel_vertical:
             _, bottom = self.text.yview()
 
             if bottom < 1.0:
@@ -366,6 +366,10 @@ class Snippet(tk.Frame):
         self.update_size()
 
     def scroll_left(self) -> str:
+        if not args.snippets_wheel_horizontal:
+            self.parent.tab_left()
+            return "break"
+
         if not self.overflowed():
             self.parent.tab_left()
             return "break"
@@ -374,6 +378,10 @@ class Snippet(tk.Frame):
         return "break"
 
     def scroll_right(self) -> str:
+        if not args.snippets_wheel_horizontal:
+            self.parent.tab_right()
+            return "break"
+
         if not self.overflowed():
             self.parent.tab_right()
             return "break"
