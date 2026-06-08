@@ -1117,9 +1117,9 @@ class Markdown:
         for i, line in enumerate(lines):
             if line == config.think_token_start:
                 if args.thought_snippets:
-                    new_lines.append("```Thoughts\n")
+                    new_lines.append("```Thoughts")
                 else:
-                    new_lines.append(f"{Output.marker_thinking}{start}\n")
+                    new_lines.append(f"{Output.marker_thinking}{start}")
 
                 start_index = len(new_lines) - 1
                 started = True
@@ -1129,9 +1129,6 @@ class Markdown:
 
                 while len(new_lines) > start_index + 1 and new_lines[-1].strip() == "":
                     new_lines.pop()
-
-                if len(new_lines) > start_index + 1:
-                    new_lines.append("")
 
                 if args.thought_snippets:
                     token = "```"

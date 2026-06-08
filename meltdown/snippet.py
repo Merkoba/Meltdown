@@ -118,7 +118,13 @@ class Snippet(tk.Frame):
         self.header.pack(side=tk.TOP, fill=tk.X)
         self.text_container = tk.Frame(self)
         self.text_container.configure(background=app.theme.snippet_background)
-        self.text = tk.Text(self.text_container, wrap="none", state="normal")
+
+        if (not language) or (language == "Thoughts"):
+            wrap_mode = "word"
+        else:
+            wrap_mode = "none"
+
+        self.text = tk.Text(self.text_container, wrap=wrap_mode, state="normal")
         self.text.configure(borderwidth=0, highlightthickness=0)
         self.text.delete("1.0", tk.END)
 
@@ -171,7 +177,7 @@ class Snippet(tk.Frame):
         self.text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5, pady=5)
         self.text_container.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
-        if args.scrollbars:
+        if args.scrollbars and (language != "Thoughts"):
             self.scrollbar_x.pack(side=tk.BOTTOM, fill=tk.X)
 
         self.parent = parent
@@ -250,6 +256,36 @@ class Snippet(tk.Frame):
 
         width_chars = int(width_pixels / char_width)
         self.text.configure(width=width_chars)
+
+        if self.language == "Thoughts":
+            num_lines = 0
+            safe_width = max(1, width_chars)
+
+            for line in self.content.split('\n'):
+                if not line:
+                    num_lines += 1
+                    continue
+
+                current_len = 0
+
+                for word in line.split(" "):
+                    if current_len + len(word) > safe_width:
+                        if current_len > 0:
+                            num_lines += 1
+                            current_len = 0
+
+                        while len(word) > safe_width:
+                            num_lines += 1
+                            word = word[safe_width:]
+
+                        current_len = len(word) + 1
+                    else:
+                        current_len += len(word) + 1
+
+                num_lines += 1
+
+            max_lines = args.snippets_max_lines
+            self.text.configure(height=min(num_lines, max_lines))
 
     def overflowed(self) -> bool:
         """Returns True if the *horizontal* scrollbar is active."""
