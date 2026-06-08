@@ -3,14 +3,16 @@ from __future__ import annotations
 # Standard
 import re
 import json
+import textwrap
+import tempfile
 import tkinter as tk
 from tkinter import ttk
-import textwrap
+from pathlib import Path
 
 # Modules
 from .app import app
-from .run import run
 from .args import args
+from .run import run
 from .utils import utils
 from .dialogs import Dialog
 from .snippet import SnippetLabel, SnippetButton
@@ -332,6 +334,17 @@ class Table(tk.Frame):
             else:
                 input_data = "\n".join("\t".join(row) for row in data)
 
-            run.run_pipe(entry_text, input_data)
+            tmpdir = tempfile.gettempdir()
+            name = f"mlt_pipe_{utils.now_int()}.txt"
+            path = Path(tmpdir, name)
+            path.write_text(input_data, encoding="utf-8")
+            user_shell = utils.get_shell()
+            cmd = f"cat '{path}' | {entry_text}; echo; read -p 'Press Enter to close...'"
+            term_cmd = utils.get_terminal()
+
+            if term_cmd in ["gnome-terminal", "kitty"]:
+                app.run_command([term_cmd, "--", user_shell, "-c", cmd])
+            else:
+                app.run_command([term_cmd, "-e", user_shell, "-c", cmd])
 
         Dialog.show_input(app.lang("btn_run_cmd"), ok_action)

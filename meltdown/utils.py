@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import re
 import time
+import shutil
 import random
 import string
 import logging
@@ -871,6 +872,31 @@ class Utils:
             return "#ffffff"
         except tk.TclError:
             return "#ffffff"
+
+    def get_terminal(self) -> str:
+        from .args import args
+
+        terminals = [
+            "x-terminal-emulator",
+            "konsole",
+            "gnome-terminal",
+            "xfce4-terminal",
+            "alacritty",
+            "kitty",
+            "xterm",
+        ]
+
+        if args.terminal:
+            term_cmd = args.terminal
+        else:
+            term_cmd = "xterm"
+
+            for t in terminals:
+                if shutil.which(t):
+                    term_cmd = t
+                    break
+
+        return term_cmd
 
 
 utils = Utils()

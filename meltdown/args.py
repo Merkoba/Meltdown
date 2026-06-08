@@ -398,6 +398,7 @@ class Args:
         self.thought_snippets = True
         self.tables_wheel_vertical = False
         self.tables_wheel_horizontal = False
+        self.terminal = ""
 
     def parse(self) -> None:
         self.fill_functions()
@@ -797,6 +798,7 @@ class Args:
             "llamacpp_url",
             "tables_wheel_horizontal",
             "tables_wheel_vertical",
+            "terminal",
         ]
 
         for n_item in normals:

@@ -60,22 +60,6 @@ class Run:
 
         Dialog.show_msgbox("Shell Output", message)
 
-    def run_pipe(self, command: str, input_data: str) -> None:
-        user_shell = utils.get_shell()
-        cmds = [user_shell, "-c", command]
-
-        result = subprocess.run(
-            cmds, input=input_data, capture_output=True, text=True, check=False
-        )
-
-        message = result.stdout if result.returncode == 0 else result.stderr
-        message = message.strip()
-
-        if not message:
-            message = "Success"
-
-        Dialog.show_msgbox("Pipe Output", message)
-
     def run_python(self, command: str) -> None:
         try:
             subprocess.run(

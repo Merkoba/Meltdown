@@ -2458,3 +2458,9 @@ A signals file can look like this:
             action="store_true",
             info="Allow vertical wheel on tables",
         )
+
+        self.add_argument(
+            "terminal",
+            type=str,
+            info="Which terminal to prefer when running commands",
+        )
