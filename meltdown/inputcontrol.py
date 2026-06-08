@@ -46,6 +46,7 @@ class InputBox(TextInput):
         self.configure(
             selectbackground=app.theme.entry_selection_background,
             selectforeground=app.theme.entry_selection_foreground,
+            inactiveselectbackground=app.theme.entry_selection_background,
         )
 
         self.configure(borderwidth=app.theme.entry_border_width, highlightthickness=0)
@@ -438,6 +439,7 @@ class InputBox(TextInput):
         self.configure(
             selectbackground=app.theme.entry_selection_background,
             selectforeground=app.theme.entry_selection_foreground,
+            inactiveselectbackground=app.theme.entry_selection_background,
         )
 
         self.configure(highlightbackground=app.theme.entry_background)

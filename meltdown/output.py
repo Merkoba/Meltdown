@@ -1560,6 +1560,12 @@ class Output(tk.Text):
         return start_ln, end_ln
 
     def configure_tags(self) -> None:
+        self.configure(
+            selectbackground=app.theme.output_selection_background,
+            selectforeground=app.theme.output_selection_foreground,
+            inactiveselectbackground=app.theme.output_selection_background,
+        )
+
         self.tag_configure(
             "sel",
             background=app.theme.output_selection_background,

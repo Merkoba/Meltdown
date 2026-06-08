@@ -155,6 +155,12 @@ class Snippet(tk.Frame):
         self.text.configure(xscrollcommand=self.scrollbar_x.set)
         self.scrollbar_x.configure(command=self.text.xview)
 
+        self.text.configure(
+            selectbackground=app.theme.snippet_selection_background,
+            selectforeground=app.theme.snippet_selection_foreground,
+            inactiveselectbackground=app.theme.snippet_selection_background,
+        )
+
         self.text.tag_configure(
             "sel",
             background=app.theme.snippet_selection_background,
@@ -186,6 +192,12 @@ class Snippet(tk.Frame):
         self.text.configure(background=app.theme.snippet_background)
         self.text.configure(foreground=app.theme.snippet_foreground)
         self.text.configure(font=app.theme.get_snippet_font())
+
+        self.text.configure(
+            selectbackground=app.theme.snippet_selection_background,
+            selectforeground=app.theme.snippet_selection_foreground,
+            inactiveselectbackground=app.theme.snippet_selection_background,
+        )
 
         self.text.tag_configure(
             "sel",
@@ -351,6 +363,12 @@ class Snippet(tk.Frame):
         return sample.replace("\n", " ").strip()
 
     def explain(self) -> None:
+        if args.confirm_explain:
+            Dialog.show_confirm(app.lang("explain_this"), lambda: self.do_explain())
+        else:
+            self.do_run_shell()
+
+    def do_explain(self) -> None:
         sample = self.get_sample()
         text = f"Explain this snippet: {sample}"
         models.prompt(text, self.parent.tab_id)
