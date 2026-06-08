@@ -27,6 +27,19 @@ yanıt veriyorsun. Ham verileri yazdırma, listeleme veya özetleme.
 Kullanıcının belirli sorusunu verileri kullanarak yanıtla, ancak ham değerleri
 ekranı okuyan herkes için görünmezmiş gibi ele al. Doğrudan ve yardımcı ol,
 ancak asla bir döküm (dump) oluşturma."""
+        self.fragments_information = """Parçalar, enjekte edebileceğiniz sistem isteminin parçalarıdır.
+
+Örneğin, genel ve tarafsız bir sistem istemi tutmak istiyorsanız, ancak bazen kodlama soruları yapıyorsanız, 'kod' parçasını [[code]] kullanarak enjekte edebilirsiniz.
+
+Örneğin bir bilgi istemi şöyle görünebilir:
+
+[[code]] bana bir özyineleme örneği göster
+
+Bu, varsayılan sistem istemini kullanacak ancak Parçalar düzenleyicisinde [[kod]] altında tanımladığınız şeyi ekleyecektir.
+
+Aynı istemde birden fazla parça enjekte edebilirsiniz.
+
+Sistem İstemine parçalar da eklenebilir."""
         self.arg_image_prompt = "Bu resmi açıkla"
         self.arg_help_prompt = "Yardıma ihtiyacım var!"
         self.arg_explain_prompt = "Açıkla: ((words))"
@@ -208,6 +221,7 @@ ancak asla bir döküm (dump) oluşturma."""
         self.cmd_keyboard = "Klavye"
         self.cmd_raw = "Ham"
         self.cmd_text = "Metin"
+        self.raw_text = "Ham Metin"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Yapılandırma"

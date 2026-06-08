@@ -27,6 +27,19 @@ bara till dig. Skriv inte ut, lista eller sammanfatta inte rådata. Svara
 användarens specifika fråga med hjälp av data, men behandla råvärdena
 som osynlig för alla som läser skärmen. Var direkt och hjälpsam,
 men producera aldrig en soptipp."""
+        self.fragments_information = """Fragment är delar av systemprompten som du kan injicera.
+
+Om du till exempel vill ha en generisk och neutral systemprompt, men ibland ställer kodningsfrågor, kan du injicera "kod"-fragmentet genom att använda [[kod]].
+
+En prompt kan till exempel se ut så här:
+
+[[kod]] visa mig ett exempel på rekursion
+
+Detta kommer att använda standardsystemprompten men lägger till det du definierade under [[kod]] i Fragments-redigeraren.
+
+Du kan injicera flera fragment i samma prompt.
+
+Fragment kan också läggas till i systemprompten."""
         self.arg_image_prompt = "Beskriv den här bilden"
         self.arg_help_prompt = "Jag behöver hjälp!"
         self.arg_explain_prompt = "Förklara ((words))"
@@ -208,6 +221,7 @@ men producera aldrig en soptipp."""
         self.cmd_keyboard = "Tangentbord"
         self.cmd_raw = "Rå"
         self.cmd_text = "Text"
+        self.raw_text = "Rå text"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Konfig"

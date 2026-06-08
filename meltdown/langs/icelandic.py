@@ -27,6 +27,19 @@ aðeins þér. Ekki prenta, lista eða draga saman hrá gögnin. Svaraðu
 sérstakri spurningu notandans með því að nota gögnin, en farðu með hráu gildin
 eins og þau séu ósýnileg fyrir hvern sem les skjáinn. Vertu bein og hjálpsöm,
 en aldrei framleiða yfirlit yfir hrá gögn (dump)."""
+        self.fragments_information = """Brot eru hluti af kerfishvetjunni sem þú getur sprautað inn.
+
+Til dæmis ef þú vilt halda almennri og hlutlausri kerfishvöt, en stundum gerir þú kóðunarspurningar, geturðu sprautað 'kóða' brotinu með því að nota [[kóða]].
+
+Til dæmis getur kvaðning litið svona út:
+
+[[kóði]] sýndu mér dæmi um endurkomu
+
+Þetta mun nota sjálfgefna kerfishvetningu en mun bæta við það sem þú skilgreindir undir [[kóða]] í Fragments ritlinum.
+
+Þú getur sprautað mörgum brotum í sömu leiðbeiningunum.
+
+Einnig er hægt að bæta brotum við System Prompt."""
         self.arg_image_prompt = "Lýstu þessari mynd"
         self.arg_help_prompt = "Ég þarf hjálp!"
         self.arg_explain_prompt = "Útskýrðu ((words))"
@@ -208,6 +221,7 @@ en aldrei framleiða yfirlit yfir hrá gögn (dump)."""
         self.cmd_keyboard = "Lyklaborð"
         self.cmd_raw = "Hrátt"
         self.cmd_text = "Texti"
+        self.raw_text = "Hrár texti"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Stilling"

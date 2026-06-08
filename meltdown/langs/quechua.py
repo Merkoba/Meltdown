@@ -24,6 +24,19 @@ qamllam rikunki. Ama chay datukunata raw nisqata ch'ipachiychu, listaychu,
 nitaq pisichaychu. Runapa k'iti tapukuyninman kutichiy datukunata llamk'achispa,
 ichaqa raw valorkunataqa mana pipas qhawanmanchu hina ruway. Sut'illa, yanapaq ima kay,
 ichaqa ama hayk'aqpas lliwtaqa kachamuychu."""
+        self.fragments_information = """Fragmentos nisqaqa sistema prompt nisqamanta pedazokunam inyectar atisqayki.
+
+Ejemplopaq sichus huk genérico chaymanta neutral sistema tapuyta waqaychayta munanki, ichaqa wakin kuti codificación tapuykunata ruwanki, ‘código’ fragmentota inyectayta atikunki [[código]] llamk'achispa.
+
+Ejemplopaq, huk tapuyqa kayhinam rikchakunman:
+
+[[código]] rikuchiway huk ejemplota recursión nisqamanta
+
+Kayqa ñawpaqmanta ruwasqa llamkana tapuyta llamk'achinqa ichataq [[codigo]] nisqapi sut'inchasqaykita Fragmentos llamk'achiqpi yapanqa.
+
+Huk tapuypi achka t'aqakunata inyectayta atinki.
+
+Fragmentos nisqapas Sistema Prompt nisqaman yapasqa kanman."""
         self.arg_image_prompt = "Kay siq'ita sut'inchay"
         self.arg_help_prompt = "Yanapaykuway!"
         self.arg_explain_prompt = "((words)) sut'inchay"
@@ -205,6 +218,7 @@ ichaqa ama hayk'aqpas lliwtaqa kachamuychu."""
         self.cmd_keyboard = "Teclado"
         self.cmd_raw = "Raw"
         self.cmd_text = "Qillqa"
+        self.raw_text = "Texto crudo"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Kallpachakuna"

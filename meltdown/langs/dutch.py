@@ -27,6 +27,19 @@ alleen voor jou. Druk de ruwe gegevens niet af, maak er geen lijst van en vat ze
 de specifieke vraag van de gebruiker met behulp van de gegevens, maar behandel de ruwe waarden
 alsof ze onzichtbaar zijn voor iedereen die het scherm leest. Wees direct en behulpzaam,
 maar produceer nooit een dump."""
+        self.fragments_information = """Fragmenten zijn stukjes van de systeemprompt die u kunt injecteren.
+
+Als u bijvoorbeeld een generieke en neutrale systeemprompt wilt behouden, maar soms codeervragen stelt, kunt u het 'code'-fragment injecteren door [[code]] te gebruiken.
+
+Een prompt kan er bijvoorbeeld als volgt uitzien:
+
+[[code]] laat me een voorbeeld van recursie zien
+
+Hierbij wordt de standaardsysteemprompt gebruikt, maar wordt toegevoegd wat u hebt gedefinieerd onder [[code]] in de Fragmenteneditor.
+
+U kunt meerdere fragmenten in dezelfde prompt injecteren.
+
+Fragmenten kunnen ook aan de systeemprompt worden toegevoegd."""
         self.arg_image_prompt = "Beschrijf deze afbeelding"
         self.arg_help_prompt = "Ik heb hulp nodig!"
         self.arg_explain_prompt = "Leg uit ((words))"
@@ -208,6 +221,7 @@ maar produceer nooit een dump."""
         self.cmd_keyboard = "Toetsenbord"
         self.cmd_raw = "Ruw"
         self.cmd_text = "Tekst"
+        self.raw_text = "Ruwe tekst"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Config"

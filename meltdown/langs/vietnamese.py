@@ -27,6 +27,19 @@ với bạn. Không in, liệt kê hoặc tóm tắt dữ liệu thô. Trả l�
 câu hỏi cụ thể của người dùng bằng cách sử dụng dữ liệu, nhưng hãy xử lý các giá trị thô
 như thể chúng không thể nhìn thấy đối với bất kỳ ai đọc màn hình. Trực tiếp và hữu ích,
 nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
+        self.fragments_information = """Các đoạn là các phần của lời nhắc hệ thống mà bạn có thể đưa vào.
+
+Ví dụ: nếu bạn muốn giữ lại lời nhắc chung và trung lập của hệ thống, nhưng đôi khi bạn đặt câu hỏi về mã hóa, bạn có thể chèn đoạn 'mã' bằng cách sử dụng [[code]].
+
+Ví dụ: một lời nhắc có thể trông giống như:
+
+[[code]] chỉ cho tôi một ví dụ về đệ quy
+
+Thao tác này sẽ sử dụng lời nhắc hệ thống mặc định nhưng sẽ thêm những gì bạn đã xác định trong [[code]] trong trình chỉnh sửa Phân đoạn.
+
+Bạn có thể chèn nhiều đoạn vào cùng một dấu nhắc.
+
+Các đoạn cũng có thể được thêm vào Dấu nhắc hệ thống."""
         self.arg_image_prompt = "Mô tả hình ảnh này"
         self.arg_help_prompt = "Tôi cần giúp đỡ!"
         self.arg_explain_prompt = "Giải thích ((words))"
@@ -208,6 +221,7 @@ nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.cmd_keyboard = "Bàn phím"
         self.cmd_raw = "Thô"
         self.cmd_text = "Văn Bản"
+        self.raw_text = "Văn bản thô"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Cấu hình"

@@ -27,6 +27,19 @@ hanya untuk Anda. Jangan mencetak, mendaftar, atau meringkas data mentah. Jawab
 pertanyaan spesifik pengguna menggunakan data tersebut, tetapi perlakukan nilai mentah
 seolah tidak terlihat oleh siapa pun yang membaca layar. Langsung dan membantu,
 tetapi jangan pernah menghasilkan dump."""
+        self.fragments_information = """Fragmen adalah bagian dari prompt sistem yang dapat Anda masukkan.
+
+Misalnya jika Anda ingin mempertahankan prompt sistem yang umum dan netral, tetapi terkadang Anda membuat pertanyaan pengkodean, Anda dapat memasukkan fragmen 'kode' dengan menggunakan [[kode]].
+
+Misalnya promptnya akan terlihat seperti:
+
+[[kode]] tunjukkan contoh rekursi
+
+Ini akan menggunakan prompt sistem default tetapi akan menambahkan apa yang Anda tetapkan di bawah [[kode]] di editor Fragmen.
+
+Anda dapat memasukkan beberapa fragmen dalam prompt yang sama.
+
+Fragmen juga dapat ditambahkan ke System Prompt."""
         self.arg_image_prompt = "Jelaskan gambar ini"
         self.arg_help_prompt = "Saya butuh bantuan!"
         self.arg_explain_prompt = "Jelaskan ((words))"
@@ -208,6 +221,7 @@ tetapi jangan pernah menghasilkan dump."""
         self.cmd_keyboard = "Keyboard"
         self.cmd_raw = "Mentah"
         self.cmd_text = "Teks"
+        self.raw_text = "Teks Mentah"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Konfigurasi"

@@ -27,6 +27,19 @@ Geben Sie die Rohdaten nicht aus, listen Sie sie nicht auf und fassen Sie sie ni
 Sie die spezifische Frage des Benutzers mithilfe der Daten, aber behandeln Sie die Rohwerte
 als unsichtbar für jeden, der den Bildschirm liest. Seien Sie direkt und hilfreich,
 aber produzieren Sie niemals einen Dump."""
+        self.fragments_information = """Fragmente sind Teile der Systemaufforderung, die Sie einfügen können.
+
+Wenn Sie beispielsweise eine generische und neutrale Systemaufforderung beibehalten möchten, aber manchmal Fragen zur Codierung stellen, können Sie das „Code“-Fragment mit [[code]] einfügen.
+
+Eine Eingabeaufforderung kann beispielsweise so aussehen:
+
+[[code]] zeigt mir ein Beispiel für eine Rekursion
+
+Dabei wird die Standard-Systemeingabeaufforderung verwendet, aber das angehängt, was Sie unter [[Code]] im Fragment-Editor definiert haben.
+
+Sie können mehrere Fragmente in derselben Eingabeaufforderung einfügen.
+
+Fragmente können auch zur Systemeingabeaufforderung hinzugefügt werden."""
         self.arg_image_prompt = "Beschreibe dieses Bild"
         self.arg_help_prompt = "Ich brauche Hilfe!"
         self.arg_explain_prompt = "Erkläre ((words))"
@@ -208,6 +221,7 @@ aber produzieren Sie niemals einen Dump."""
         self.cmd_keyboard = "Tastatur"
         self.cmd_raw = "Roh"
         self.cmd_text = "Text"
+        self.raw_text = "Rohtext"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Konfig"

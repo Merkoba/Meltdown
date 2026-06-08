@@ -27,6 +27,19 @@ tylko dla Ciebie. Nie drukuj, nie wymieniaj i nie podsumowuj surowych danych. Od
 na konkretne pytanie użytkownika przy użyciu danych, ale traktuj surowe wartości
 jako niewidoczne dla nikogo czytającego ekran. Bądź bezpośredni i pomocny,
 ale nigdy nie wykonuj pełnego zrzutu danych."""
+        self.fragments_information = """Fragmenty to fragmenty podpowiedzi systemowych, które można wstrzyknąć.
+
+Na przykład, jeśli chcesz zachować ogólny i neutralny monit systemowy, ale czasami zadajesz pytania dotyczące kodowania, możesz wstrzyknąć fragment „kodu” za pomocą [[kod]].
+
+Na przykład zachęta może wyglądać następująco:
+
+[[code]] pokaż mi przykład rekurencji
+
+Spowoduje to użycie domyślnego monitu systemowego, ale doda to, co zdefiniowałeś w [[kod]] w edytorze fragmentów.
+
+Możesz wstrzyknąć wiele fragmentów w tym samym wierszu.
+
+Fragmenty można także dodawać do podpowiedzi systemowych."""
         self.arg_image_prompt = "Opisz ten obraz"
         self.arg_help_prompt = "Potrzebuję pomocy!"
         self.arg_explain_prompt = "Wyjaśnij ((words))"
@@ -208,6 +221,7 @@ ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.cmd_keyboard = "Klawiatura"
         self.cmd_raw = "Surowy"
         self.cmd_text = "Tekst"
+        self.raw_text = "Surowy tekst"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Konfiguracja"

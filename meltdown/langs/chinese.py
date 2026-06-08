@@ -26,6 +26,19 @@ class LanguageChinese(Language):
 请勿打印、列出或总结原始数据。使用这些数据回答用户的特定问题，
 但要将原始值视为对任何阅读屏幕的人不可见。直接提供帮助，
 但切勿生成数据转储。"""
+        self.fragments_information = """片段是您可以注入的系统提示符的片段。
+
+例如，如果您想保持通用且中性的系统提示，但有时您会提出编码问题，则可以使用 [[code]] 注入“代码”片段。
+
+例如，提示可能如下所示：
+
+[[code]] 给我看一个递归的例子
+
+这将使用默认的系统提示符，但会附加您在片段编辑器中的 [[code]] 下定义的内容。
+
+您可以在同一提示中注入多个片段。
+
+片段也可以添加到系统提示中。"""
         self.arg_image_prompt = "描述这张图片"
         self.arg_help_prompt = "我需要帮助！"
         self.arg_explain_prompt = "解释 ((words))"
@@ -209,6 +222,7 @@ class LanguageChinese(Language):
         self.cmd_keyboard = "键盘"
         self.cmd_raw = "原始"
         self.cmd_text = "文本"
+        self.raw_text = "原始文本"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "配置"

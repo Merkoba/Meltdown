@@ -27,6 +27,19 @@ uniquement par vous. N'imprimez pas, ne listez pas et ne résumez pas les donné
 à la question spécifique de l'utilisateur en utilisant les données, mais traitez les valeurs brutes
 comme invisibles pour quiconque lit l'écran. Soyez direct et utile,
 mais ne produisez jamais un vidage complet."""
+        self.fragments_information = """Les fragments sont des éléments de l'invite système que vous pouvez injecter.
+
+Par exemple, si vous souhaitez conserver une invite système générique et neutre, mais que vous posez parfois des questions de codage, vous pouvez injecter le fragment « code » en utilisant [[code]].
+
+Par exemple, une invite peut ressembler à :
+
+[[code]] montre-moi un exemple de récursivité
+
+Cela utilisera l'invite système par défaut mais ajoutera ce que vous avez défini sous [[code]] dans l'éditeur de fragments.
+
+Vous pouvez injecter plusieurs fragments dans la même invite.
+
+Des fragments peuvent également être ajoutés à l'invite système."""
         self.arg_image_prompt = "Décrivez cette image"
         self.arg_help_prompt = "J'ai besoin d'aide !"
         self.arg_explain_prompt = "Expliquez ((words))"
@@ -208,6 +221,7 @@ mais ne produisez jamais un vidage complet."""
         self.cmd_keyboard = "Clavier"
         self.cmd_raw = "Brut"
         self.cmd_text = "Texte"
+        self.raw_text = "Texte brut"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Config"

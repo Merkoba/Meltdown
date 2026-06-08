@@ -26,6 +26,19 @@ class LanguageJapanese(Language):
 生データを印刷、リスト化、または要約しないでください。データを使用してユーザーの特定の質問に答えますが、
 生の値は画面を読む誰にも見えないものとして扱ってください。直接的で役立つようにしますが、
 決してダンプを生成しないでください。"""
+        self.fragments_information = """フラグメントは、注入できるシステム プロンプトの一部です。
+
+たとえば、一般的で中立的なシステム プロンプトを維持したいが、時々コーディングに関する質問がある場合は、[[code]] を使用して「コード」フラグメントを挿入できます。
+
+たとえば、プロンプトは次のようになります。
+
+[[コード]] 再帰の例を見せてください
+
+これにより、デフォルトのシステム プロンプトが使用されますが、フラグメント エディターの [[code]] で定義した内容が追加されます。
+
+同じプロンプトに複数のフラグメントを挿入できます。
+
+フラグメントはシステム プロンプトに追加することもできます。"""
         self.arg_image_prompt = "この画像を説明してください"
         self.arg_help_prompt = "助けが必要です！"
         self.arg_explain_prompt = "((words))を説明してください"
@@ -207,6 +220,7 @@ class LanguageJapanese(Language):
         self.cmd_keyboard = "キーボード"
         self.cmd_raw = "生"
         self.cmd_text = "テキスト"
+        self.raw_text = "生のテキスト"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "設定"

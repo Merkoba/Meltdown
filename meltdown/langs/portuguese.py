@@ -27,6 +27,19 @@ apenas para você. Não imprima, liste ou resuma os dados brutos. Responda
 à pergunta específica do usuário usando os dados, mas trate os valores brutos
 como invisíveis para qualquer um lendo a tela. Seja direto e prestativo,
 mas nunca produza um dump."""
+        self.fragments_information = """Fragmentos são partes do prompt do sistema que você pode injetar.
+
+Por exemplo, se você deseja manter um prompt de sistema genérico e neutro, mas às vezes faz perguntas sobre codificação, você pode injetar o fragmento 'código' usando [[código]].
+
+Por exemplo, um prompt pode ser parecido com:
+
+[[código]] mostre-me um exemplo de recursão
+
+Isso usará o prompt padrão do sistema, mas anexará o que você definiu em [[código]] no editor de Fragmentos.
+
+Você pode injetar vários fragmentos no mesmo prompt.
+
+Fragmentos também podem ser adicionados ao prompt do sistema."""
         self.arg_image_prompt = "Descreva esta imagem"
         self.arg_help_prompt = "Preciso de ajuda!"
         self.arg_explain_prompt = "Explique ((words))"
@@ -208,6 +221,7 @@ mas nunca produza um dump."""
         self.cmd_keyboard = "Teclado"
         self.cmd_raw = "Bruto"
         self.cmd_text = "Texto"
+        self.raw_text = "Texto bruto"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Config"

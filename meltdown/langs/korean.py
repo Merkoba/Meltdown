@@ -26,6 +26,19 @@ class LanguageKorean(Language):
 원본 데이터를 인쇄하거나 나열하거나 요약하지 마십시오. 데이터를 사용하여
 사용자의 특정 질문에 답변하되, 원본 값은 화면을 읽는 모든 사람에게 보이지 않는 것처럼
 취급하십시오. 직접적이고 유용하게 답변하되 덤프를 생성해서는 안 됩니다."""
+        self.fragments_information = """조각은 삽입할 수 있는 시스템 프롬프트의 조각입니다.
+
+예를 들어 일반적이고 중립적인 시스템 프롬프트를 유지하고 싶지만 때로는 코딩 관련 질문이 있는 경우 [[code]]를 사용하여 '코드' 조각을 삽입할 수 있습니다.
+
+예를 들어 프롬프트는 다음과 같습니다.
+
+[[code]] 재귀의 예를 보여주세요
+
+그러면 기본 시스템 프롬프트가 사용되지만 Fragments Editor의 [[code]] 아래에 정의한 내용이 추가됩니다.
+
+동일한 프롬프트에 여러 조각을 삽입할 수 있습니다.
+
+시스템 프롬프트에 조각을 추가할 수도 있습니다."""
         self.arg_image_prompt = "이 이미지 설명해줘"
         self.arg_help_prompt = "도움이 필요해!"
         self.arg_explain_prompt = "설명해줘: ((words))"
@@ -207,6 +220,7 @@ class LanguageKorean(Language):
         self.cmd_keyboard = "키보드"
         self.cmd_raw = "원시"
         self.cmd_text = "텍스트"
+        self.raw_text = "원시 텍스트"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "설정"

@@ -27,6 +27,19 @@ solo a te. Non stampare, elencare o riassumere i dati grezzi. Rispondi
 alla domanda specifica dell'utente utilizzando i dati, ma tratta i valori grezzi
 come invisibili a chiunque legga lo schermo. Sii diretto e utile,
 ma non produrre mai un dump completo."""
+        self.fragments_information = """I frammenti sono parti del prompt di sistema che puoi inserire.
+
+Ad esempio, se desideri mantenere un prompt di sistema generico e neutro, ma a volte poni domande di codifica, puoi inserire il frammento "codice" utilizzando [[codice]].
+
+Ad esempio, un prompt può assomigliare a:
+
+[[codice]] mostrami un esempio di ricorsione
+
+Questo utilizzerà il prompt di sistema predefinito ma aggiungerà ciò che hai definito in [[codice]] nell'editor dei frammenti.
+
+Puoi inserire più frammenti nello stesso prompt.
+
+È inoltre possibile aggiungere frammenti al prompt di sistema."""
         self.arg_image_prompt = "Descrivi questa immagine"
         self.arg_help_prompt = "Ho bisogno di aiuto!"
         self.arg_explain_prompt = "Spiega ((words))"
@@ -208,6 +221,7 @@ ma non produrre mai un dump completo."""
         self.cmd_keyboard = "Tastiera"
         self.cmd_raw = "Grezzo"
         self.cmd_text = "Testo"
+        self.raw_text = "Testo grezzo"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Config"

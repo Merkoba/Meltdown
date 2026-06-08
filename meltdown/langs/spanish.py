@@ -27,6 +27,19 @@ solo para ti. No imprimas, listes ni resumas los datos sin procesar. Responde
 a la pregunta específica del usuario utilizando los datos, pero trata los valores
 en bruto como invisibles para cualquiera que lea la pantalla. Sé directo y útil,
 pero nunca produzcas un volcado."""
+        self.fragments_information = """Los fragmentos son piezas del mensaje del sistema que puedes inyectar.
+
+Por ejemplo, si desea mantener un mensaje de sistema genérico y neutral, pero a veces hace preguntas de codificación, puede inyectar el fragmento de 'código' usando [[código]].
+
+Por ejemplo, un mensaje puede verse así:
+
+[[código]] muéstrame un ejemplo de recursividad
+
+Esto utilizará el mensaje predeterminado del sistema pero agregará lo que definiste en [[código]] en el editor de Fragmentos.
+
+Puede inyectar varios fragmentos en el mismo mensaje.
+
+También se pueden agregar fragmentos al mensaje del sistema."""
         self.arg_image_prompt = "Describe esta imagen"
         self.arg_help_prompt = "¡Necesito ayuda!"
         self.arg_explain_prompt = "Explica ((words))"
@@ -208,6 +221,7 @@ pero nunca produzcas un volcado."""
         self.cmd_keyboard = "Teclado"
         self.cmd_raw = "Raw"
         self.cmd_text = "Texto"
+        self.raw_text = "Texto sin formato"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Configuración"

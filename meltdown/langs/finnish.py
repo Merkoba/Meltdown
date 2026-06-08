@@ -27,6 +27,19 @@ vain sinulle. Älä tulosta, luettele tai tee yhteenvetoa raakatiedoista. Vastaa
 käyttäjän tietty kysymys dataa käyttäen, mutta käsittele raaka-arvoja
 näkymättömänä kaikille näyttöä lukeville. Ole suora ja avulias,
 mutta ei koskaan tuota kaatopaikkaa."""
+        self.fragments_information = """Fragmentit ovat osia järjestelmäkehotteesta, jotka voit pistää.
+
+Jos esimerkiksi haluat säilyttää yleisen ja neutraalin järjestelmäkehotteen, mutta joskus teet koodauskysymyksiä, voit syöttää koodifragmentin käyttämällä [[koodi]].
+
+Esimerkiksi kehote voi näyttää tältä:
+
+[[koodi]] näytä minulle esimerkki rekursiosta
+
+Tämä käyttää oletusarvoista järjestelmäkehotetta, mutta lisää sen, minkä määritit Fragments-editorin kohdassa [[code]].
+
+Voit pistää useita fragmentteja samaan kehotteeseen.
+
+Fragmentteja voidaan myös lisätä järjestelmäkehotteeseen."""
         self.arg_image_prompt = "Kuvaile tätä kuvaa"
         self.arg_help_prompt = "Tarvitsen apua!"
         self.arg_explain_prompt = "Selitä ((words))"
@@ -208,6 +221,7 @@ mutta ei koskaan tuota kaatopaikkaa."""
         self.cmd_keyboard = "Näppäimistö"
         self.cmd_raw = "Raaka"
         self.cmd_text = "Teksti"
+        self.raw_text = "Raaka teksti"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Konfig"

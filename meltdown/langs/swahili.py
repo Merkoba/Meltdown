@@ -27,6 +27,19 @@ kwako pekee. Usichapishe, kuorodhesha, au kufupisha data ghafi. Jibu
 swali mahususi la mtumiaji ukitumia data, lakini chukulia thamani ghafi
 kama hazionekani kwa mtu yeyote anayesoma skrini. Kuwa wa moja kwa moja na msaada,
 lakini usiwahi kutoa dump."""
+        self.fragments_information = """Vipande ni vipande vya haraka vya mfumo unaweza kuingiza.
+
+Kwa mfano ikiwa ungependa kuweka haraka mfumo wa kawaida na usioegemea upande wowote, lakini wakati mwingine unauliza maswali ya usimbaji, unaweza kuingiza kipande cha 'msimbo' kwa kutumia [[code]].
+
+Kwa mfano haraka inaweza kuonekana kama:
+
+[[code]] nionyeshe mfano wa kujirudia
+
+Hii itatumia kidokezo cha mfumo chaguo-msingi lakini itaambatanisha ulichofafanua chini ya [[code]] katika kihariri cha Fragments.
+
+Unaweza kuingiza vipande vingi kwa haraka sawa.
+
+Vipande vinaweza pia kuongezwa kwa Uhakika wa Mfumo."""
         self.arg_image_prompt = "Eleza picha hii"
         self.arg_help_prompt = "Nahitaji msaada!"
         self.arg_explain_prompt = "Eleza ((words))"
@@ -208,6 +221,7 @@ lakini usiwahi kutoa dump."""
         self.cmd_keyboard = "Kibodi"
         self.cmd_raw = "Ghafi"
         self.cmd_text = "Matini"
+        self.raw_text = "Maandishi Ghafi"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Mipangilio"

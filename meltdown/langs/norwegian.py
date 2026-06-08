@@ -27,6 +27,19 @@ bare til deg. Ikke skriv ut, liste opp eller oppsummer rådataene. Svar
 brukerens spesifikke spørsmål ved å bruke dataene, men behandle råverdiene
 som usynlig for alle som leser skjermen. Vær direkte og hjelpsom,
 men aldri produsere en dump."""
+        self.fragments_information = """Fragmenter er deler av systemmeldingen du kan injisere.
+
+Hvis du for eksempel vil beholde en generisk og nøytral systemforespørsel, men noen ganger lager kodespørsmål, kan du injisere 'kode'-fragmentet ved å bruke [[kode]].
+
+For eksempel kan en forespørsel se slik ut:
+
+[[kode]] vis meg et eksempel på rekursjon
+
+Dette vil bruke standard systemprompt, men vil legge til det du definerte under [[kode]] i Fragments-editoren.
+
+Du kan injisere flere fragmenter i samme ledetekst.
+
+Fragmenter kan også legges til i systemledeteksten."""
         self.arg_image_prompt = "Beskriv dette bildet"
         self.arg_help_prompt = "Jeg trenger hjelp!"
         self.arg_explain_prompt = "Forklar ((words))"
@@ -208,6 +221,7 @@ men aldri produsere en dump."""
         self.cmd_keyboard = "Tastatur"
         self.cmd_raw = "Rå"
         self.cmd_text = "Tekst"
+        self.raw_text = "Rå tekst"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Konfig"

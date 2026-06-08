@@ -27,6 +27,19 @@ kun til dig. Udskriv, lister eller opsummer ikke rådataene. Svar
 brugerens specifikke spørgsmål ved hjælp af dataene, men behandle råværdierne
 som usynlig for enhver, der læser skærmen. Vær direkte og hjælpsom,
 men aldrig producere en losseplads."""
+        self.fragments_information = """Fragmenter er dele af systemprompten, du kan injicere.
+
+Hvis du for eksempel vil beholde en generisk og neutral systemprompt, men nogle gange laver du kodningsspørgsmål, kan du indsprøjte 'kode'-fragmentet ved at bruge [[kode]].
+
+For eksempel kan en prompt se ud:
+
+[[kode]] vis mig et eksempel på rekursion
+
+Dette vil bruge standardsystemprompten, men vil tilføje det, du definerede under [[kode]] i Fragments-editoren.
+
+Du kan injicere flere fragmenter i samme prompt.
+
+Fragmenter kan også tilføjes til systemprompten."""
         self.arg_image_prompt = "Beskriv dette billede"
         self.arg_help_prompt = "Jeg har brug for hjælp!"
         self.arg_explain_prompt = "Forklar ((words))"
@@ -208,6 +221,7 @@ men aldrig producere en losseplads."""
         self.cmd_keyboard = "Tastatur"
         self.cmd_raw = "Rå"
         self.cmd_text = "Tekst"
+        self.raw_text = "Rå tekst"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Konfig"
