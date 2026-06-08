@@ -968,9 +968,13 @@ The text color is deduced automatically.
 
 ## Tables <a name="tables"></a>
 
-ASCII tables get formatted to show content correctly.
+ASCII tables get transformed into an embedded widget.
 
-And they're also dynamic, they resize when the window resizes.
+![](img/tables.png)
+
+It support copying json, raw, and tab separated values.
+
+There is a pipe button to run a command with the data, which spawns a terminal.
 
 ---
 
