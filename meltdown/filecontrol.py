@@ -25,7 +25,7 @@ class FileControl:
         from .widgets import widgets
 
         initial_dir = widgets.get_dir(None, "files")
-        files = app.pick_files("Load File(s)", initial_dir)
+        files = app.pick_files(app.lang("load_files"), initial_dir)
 
         if not files:
             return

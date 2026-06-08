@@ -1215,19 +1215,28 @@ class App:
         return res or ""
 
     def pick_file(
-        self, title: str = "Select File", initial_dir: str | Path | None = None
+        self, title: str = "", initial_dir: str | Path | None = None
     ) -> Any:
+        if not title:
+            title = app.lang("select_file")
+
         return self.file_dialog(title, initial_dir, mode="open", multiple=False)
 
-    def save_file(
-        self, title: str = "Save File", initial_dir: str | Path | None = None
-    ) -> Any:
-        return self.file_dialog(title, initial_dir, mode="save", multiple=False)
-
     def pick_files(
-        self, title: str = "Select Files", initial_dir: str | Path | None = None
+        self, title: str = "", initial_dir: str | Path | None = None
     ) -> Any:
+        if not title:
+            title = app.lang("select_files")
+
         return self.file_dialog(title, initial_dir, mode="open", multiple=True)
+
+    def save_file(
+        self, title: str = "", initial_dir: str | Path | None = None
+    ) -> Any:
+        if not title:
+            title = app.lang("save_file")
+
+        return self.file_dialog(title, initial_dir, mode="save", multiple=False)
 
 
 app = App()
