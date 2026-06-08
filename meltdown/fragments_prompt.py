@@ -50,7 +50,9 @@ class FragmentsPrompt:
         textbox.focus_end()
 
     def show_info(self) -> None:
-        Dialog.show_msgbox(app.lang("title_information"), app.lang("fragments_information"))
+        Dialog.show_msgbox(
+            app.lang("title_information"), app.lang("fragments_information")
+        )
 
 
 fragments_prompt = FragmentsPrompt()
