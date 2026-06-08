@@ -128,7 +128,7 @@ class Table(tk.Frame):
             for c_idx, cell in enumerate(row):
                 col_max_chars[c_idx] = max(col_max_chars[c_idx], len(cell))
                 
-        max_col_chars = 40
+        max_col_chars = 150
         col_widths = [min(w, max_col_chars) for w in col_max_chars]
 
         row_count = 0
@@ -162,7 +162,7 @@ class Table(tk.Frame):
                 t.bind("<Shift-MouseWheel>", self.mouse_wheel_x)
                 
                 t.grid(row=row_count, column=c_idx, padx=1, pady=1, sticky="nsew")
-                self.grid_frame.grid_columnconfigure(c_idx, weight=0)
+                self.grid_frame.grid_columnconfigure(c_idx, weight=w)
                 
                 self.cells.append(t)
                 
@@ -197,5 +197,10 @@ class Table(tk.Frame):
             self.container.pack_propagate(False)
             self.container.configure(width=width_pixels, height=req_height)
             self.configure(width=width_pixels)
+            
+            if self.grid_frame.winfo_reqwidth() < width_pixels:
+                self.canvas.itemconfig(self.canvas_window, width=width_pixels)
+            else:
+                self.canvas.itemconfig(self.canvas_window, width="")
         except tk.TclError:
             pass

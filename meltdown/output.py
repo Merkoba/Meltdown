@@ -902,6 +902,14 @@ class Output(tk.Text):
         except tk.TclError:
             pass
 
+        try:
+            if hasattr(self, "table_widgets"):
+                for table in self.table_widgets.values():
+                    if hasattr(table, "update_size"):
+                        table.update_size()
+        except tk.TclError:
+            pass
+
         self.configure(padx=0)
         self.master.configure(background=self.cget("background"))  # type: ignore
         max_width = getattr(args, "max_output_width", 0)
