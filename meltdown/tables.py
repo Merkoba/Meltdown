@@ -125,6 +125,7 @@ class Table(tk.Frame):
             self.parent.scroll_up(True)
         else:
             self.parent.scroll_up()
+
         return "break"
 
     def scroll_down(self) -> str:
@@ -137,6 +138,7 @@ class Table(tk.Frame):
             self.parent.scroll_down(True)
         else:
             self.parent.scroll_down()
+
         return "break"
 
     def scroll_left(self) -> str:
@@ -173,7 +175,6 @@ class Table(tk.Frame):
             widget.destroy()
 
         self.cells = []
-
         raw_lines = content.strip().split("\n")
         rows: list[list[str]] = []
         is_separator_row = []
@@ -200,7 +201,6 @@ class Table(tk.Frame):
 
         self.parsed_rows = rows
         self.is_separator_row = is_separator_row
-
         num_cols = max((len(r) for r in rows), default=0)
 
         if num_cols == 0:
@@ -386,7 +386,7 @@ class Table(tk.Frame):
             if not entry_text:
                 return
 
-            if "{json}" in entry_text:
+            if "{json}" in entry_text:  # noqa: RUF027
                 if len(data) > 1:
                     headers = data[0]
                     obj_list = []
@@ -414,14 +414,14 @@ class Table(tk.Frame):
             user_shell = utils.get_shell()
             parsed_cmd = entry_text
 
-            if "{json}" in parsed_cmd:
-                parsed_cmd = parsed_cmd.replace("{json}", f"'{path}'")
+            if "{json}" in parsed_cmd:  # noqa: RUF027
+                parsed_cmd = parsed_cmd.replace("{json}", f"'{path}'")  # noqa: RUF027
             elif "{tsv}" in parsed_cmd:
                 parsed_cmd = parsed_cmd.replace("{tsv}", f"'{path}'")
             elif "{text}" in parsed_cmd:
                 parsed_cmd = parsed_cmd.replace("{text}", f"'{path}'")
-            elif "{data}" in parsed_cmd:
-                parsed_cmd = parsed_cmd.replace("{data}", f"'{path}'")
+            elif "{data}" in parsed_cmd:  # noqa: RUF027
+                parsed_cmd = parsed_cmd.replace("{data}", f"'{path}'")  # noqa: RUF027
 
             if parsed_cmd != entry_text:
                 cmd = f"{parsed_cmd}; echo; read -p 'Press Enter to close...'"

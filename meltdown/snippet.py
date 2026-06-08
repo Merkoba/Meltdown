@@ -254,7 +254,7 @@ class Snippet(tk.Frame):
 
             width_pixels -= sb_width
 
-        if hasattr(self, "last_width") and (self.last_width == width_pixels):
+        if hasattr(self, "last_width") and (self.last_width == width_pixels):  # type: ignore
             return
 
         self.last_width = width_pixels
