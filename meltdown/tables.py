@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+# Standard
 import re
 import tkinter as tk
 from tkinter import ttk
 import textwrap
 
+# Modules
 from .app import app
 from .args import args
 from .snippet import SnippetLabel, SnippetButton
@@ -14,43 +16,34 @@ class Table(tk.Frame):
         super().__init__(parent, borderwidth=0, highlightthickness=0)
         self.parent = parent
         self.content = content
-        
         self.header = tk.Frame(self)
         self.header.configure(background=app.theme.snippet_header_background)
-        
         self.header_copy = SnippetButton(self.header, app.lang("menu_copy"))
         self.header_copy.bind("<Button-1>", lambda e: app.copy(self.content))
         self.header_copy.pack(side=tk.RIGHT)
-        
         self.header_view = SnippetButton(self.header, app.lang("noun_table"))
         self.header_view.pack(side=tk.LEFT)
-        
         self.header.pack(side=tk.TOP, fill=tk.X)
-        
         self.container = tk.Frame(self, cursor="xterm")
         self.container.configure(background=app.theme.snippet_background)
-        
         self.canvas = tk.Canvas(self.container, highlightthickness=0, borderwidth=0, background=app.theme.snippet_background, cursor="xterm")
         self.scrollbar_y = ttk.Scrollbar(self.container, style="Normal.Vertical.TScrollbar", orient=tk.VERTICAL, command=self.canvas.yview)
         self.scrollbar_x = ttk.Scrollbar(self, style="Normal.Horizontal.TScrollbar", orient=tk.HORIZONTAL, command=self.canvas.xview)
         self.canvas.configure(yscrollcommand=self.scrollbar_y.set, xscrollcommand=self.scrollbar_x.set)
-        
         self.grid_frame = tk.Frame(self.canvas, background=app.theme.background_color, cursor="xterm")
         self.canvas_window = self.canvas.create_window((0, 0), window=self.grid_frame, anchor="nw")
-        
         self.grid_frame.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
-        
         self.scrollbar_y.pack(side=tk.RIGHT, fill=tk.Y)
         self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         self.container.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
-        
+
         if args.scrollbars:
             self.scrollbar_x.pack(side=tk.BOTTOM, fill=tk.X)
-            
+
         self.cells: list[tk.Text] = []
         self.update_content(content)
         self.setup_bindings()
-        
+
     def setup_bindings(self) -> None:
         for widget in (self.canvas, self.grid_frame):
             widget.bind("<Enter>", lambda e: self.on_enter())
@@ -88,11 +81,12 @@ class Table(tk.Frame):
 
     def update_content(self, content: str) -> None:
         self.content = content
-        
+
         for widget in self.grid_frame.winfo_children():
             widget.destroy()
+
         self.cells = []
-        
+
         raw_lines = content.strip().split("\n")
         rows: list[list[str]] = []
         is_separator_row = []
@@ -102,20 +96,22 @@ class Table(tk.Frame):
             r = re.sub(r"^[|║│╔╠╚┌├└+]+", "", r)
             r = re.sub(r"[|║│╗╣╝┐┤┘+]+$", "", r)
             cols = [c.strip() for c in re.split(r"[|║│]", r)]
-            
             is_sep = True
+
             for col in cols:
                 if not col: continue
+
                 if not re.match(r"^[ \t]*:?[\-═─]+:?[ \t]*$", col):
                     is_sep = False
                     break
             if all(not c for c in cols):
                 is_sep = True
-            
+
             is_separator_row.append(is_sep)
             rows.append(cols)
 
         num_cols = max((len(r) for r in rows), default=0)
+
         if num_cols == 0:
             return
 
@@ -124,36 +120,42 @@ class Table(tk.Frame):
                 row.append("")
 
         col_max_chars = [1] * num_cols
+
         for r_idx, row in enumerate(rows):
-            if is_separator_row[r_idx]: continue
+            if is_separator_row[r_idx]:
+                continue
+
             for c_idx, cell in enumerate(row):
                 col_max_chars[c_idx] = max(col_max_chars[c_idx], len(cell))
-                
+
         max_col_chars = 150
         col_widths = [min(w, max_col_chars) for w in col_max_chars]
-
         row_count = 0
+
         for r_idx, row in enumerate(rows):
-            if is_separator_row[r_idx]: continue
-            
+            if is_separator_row[r_idx]:
+                continue
+
             is_header = (row_count == 0)
+
             bg_color = app.theme.snippet_header_background if is_header else (
                 app.theme.snippet_background if row_count % 2 == 0 else app.theme.background_color
             )
+
             fg_color = app.theme.snippet_header_foreground if is_header else app.theme.snippet_foreground
             font = app.theme.get_output_font(True) if is_header else app.theme.get_snippet_font()
-            
+
             for c_idx, cell in enumerate(row):
                 w = col_widths[c_idx]
                 lines = textwrap.wrap(cell, width=w, break_long_words=True) if cell else [""]
                 h = max(1, len(lines))
-                
-                t = tk.Text(self.grid_frame, width=w, height=h, wrap="word", 
+
+                t = tk.Text(self.grid_frame, width=w, height=h, wrap="word",
                             background=bg_color, foreground=fg_color, font=font,
                             borderwidth=0, highlightthickness=0, padx=6, pady=4)
+
                 t.insert("1.0", "\n".join(lines))
                 t.configure(state="disabled")
-                
                 t.bind("<1>", lambda e, w=t: w.focus_set())
                 t.bind("<Button-4>", lambda e: self.scroll_up())
                 t.bind("<Button-5>", lambda e: self.scroll_down())
@@ -161,14 +163,12 @@ class Table(tk.Frame):
                 t.bind("<Shift-Button-4>", lambda e: self.scroll_left())
                 t.bind("<Shift-Button-5>", lambda e: self.scroll_right())
                 t.bind("<Shift-MouseWheel>", self.mouse_wheel_x)
-                
                 t.grid(row=row_count, column=c_idx, padx=1, pady=1, sticky="nsew")
                 self.grid_frame.grid_columnconfigure(c_idx, weight=w)
-                
                 self.cells.append(t)
-                
+
             row_count += 1
-            
+
         self.update_size()
 
     def update_size(self) -> None:
@@ -178,27 +178,30 @@ class Table(tk.Frame):
 
             if args.scrollbars:
                 sb_width = self.scrollbar_y.winfo_width()
+
                 if sb_width < 2:
                     sb_width = self.scrollbar_y.winfo_reqwidth()
+
                 width_pixels -= sb_width
 
             self.container.pack_propagate(True)
             self.grid_frame.update_idletasks()
             req_height = self.grid_frame.winfo_reqheight()
-            
+
             try:
                 max_lines = args.snippets_max_lines
             except Exception:
                 max_lines = 20
-                
+
             max_h = max_lines * 26
+
             if req_height > max_h:
                 req_height = max_h
-                
+
             self.container.pack_propagate(False)
             self.container.configure(width=width_pixels, height=req_height)
             self.configure(width=width_pixels)
-            
+
             if self.grid_frame.winfo_reqwidth() < width_pixels:
                 self.canvas.itemconfig(self.canvas_window, width=width_pixels)
             else:

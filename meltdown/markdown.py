@@ -867,7 +867,6 @@ class Markdown:
         border_row = rf"^[ \t]*{border_chars_start}.*?{border_chars_end}[ \t]*$"
         inner_row = r"^[ \t]*[^\n|║│]+(?:[|║│][^\n|║│]+)+[ \t]*$"
         sep_row = r"^[ \t]*[\-═─]+(?:[+|║│┼╬┴┬][\-═─]+)+[ \t]*$"
-        
         type_a = rf"(?:{border_row}\n?)+"
         type_b = rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+(?:(?:{inner_row}|{sep_row})\n?)*"
         pattern = rf"(?:{type_a}|{type_b})"
@@ -876,9 +875,11 @@ class Markdown:
             content_start = match_.start(0)
             line_1 = self.get_line_number(text, content_start)
             content_end = match_.end(0)
+
             line_2 = self.get_line_number(
                 text, content_end - (1 if text[content_end - 1] == "\n" else 0)
             )
+
             matches.append((start_ln + line_1, start_ln + line_2, match_.group(0)))
 
         if not matches:
@@ -899,6 +900,7 @@ class Markdown:
             start_line_content = self.widget.get(
                 f"{start_line_num}.0", f"{start_line_num}.end"
             )
+
             pipe_idx = start_line_content.find("|")
 
             if pipe_idx != -1:
@@ -918,20 +920,23 @@ class Markdown:
             if not table_tag:
                 for i in range(1, 6):
                     line_to_check = start_line_num - i
+
                     if line_to_check < 1:
                         break
-                    
+
                     line_start = f"{line_to_check}.0"
-                    
+
                     tags_on_line = self.widget.tag_names(line_start)
                     found_tag = None
+
                     for tag in tags_on_line:
                         if tag.startswith("table_id_"):
                             found_tag = tag
                             break
-                            
+
                     if found_tag:
                         text_between = self.widget.get(f"{line_to_check}.1", start_index)
+
                         if not text_between.strip():
                             table_tag = found_tag
                         break
@@ -939,12 +944,13 @@ class Markdown:
             if table_tag and table_tag in self.widget.original_tables:
                 original_mtch = self.widget.original_tables[table_tag]
                 clean_mtch = mtch.strip()
-                
+
                 if clean_mtch:
                     original_mtch = original_mtch.rstrip() + "\n" + clean_mtch
                     self.widget.original_tables[table_tag] = original_mtch
 
                 table_widget = self.widget.table_widgets.get(table_tag)
+
                 if table_widget:
                     table_widget.update_content(original_mtch)
                     self.widget_delete("tables", start_index, end_index)
@@ -952,42 +958,41 @@ class Markdown:
                 original_mtch = mtch
                 table_tag = f"table_id_{self.widget.table_counter}"
                 self.widget.table_counter += 1
-
                 self.widget.original_tables[table_tag] = original_mtch
-                
                 self.widget_delete("tables", start_index, end_index)
-                
                 table_widget = Table(self.widget, original_mtch)
                 self.widget.table_widgets[table_tag] = table_widget
-                
                 text_before = start_line_content[:pipe_idx] if pipe_idx > 0 else ""
-                
                 m_resp_raw = Output.marker_response
+
                 if m_resp_raw and text_before.startswith(m_resp_raw):
                     text_before = text_before[len(m_resp_raw):]
-                    
+
                 is_inline_start = bool(text_before.strip())
                 insertion_line = start_line_num
-                
+
                 if is_inline_start:
                     self.widget_insert("tables", f"{insertion_line}.end", "\n\n")
                     insertion_line += 2
                 else:
                     above_idx = insertion_line - 1
+
                     if above_idx >= 1:
                         try:
                             above_col = int(self.widget.index(f"{above_idx}.end").split(".")[1])
+
                             if above_col > 0:
                                 self.widget_insert("tables", f"{above_idx}.end", "\n")
                                 insertion_line += 1
                         except Exception:
                             pass
-                
+
                 widgets.window(self.widget, insertion_line, table_widget)
-                
                 after_idx = insertion_line + 1
+
                 try:
                     after_col = int(self.widget.index(f"{after_idx}.end").split(".")[1])
+
                     if after_col > 0:
                         self.widget_insert("tables", f"{after_idx}.0", "\n")
                 except Exception:
