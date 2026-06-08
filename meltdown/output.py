@@ -1302,6 +1302,7 @@ class Output(tk.Text):
             menumanager.tab_menu.show(event)
 
     def on_click(self) -> None:
+        app.root.focus_set()
         app.hide_all()
         self.deselect_all()
         self.reset_drag()

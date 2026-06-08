@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import tkinter as tk
 from tkinter import ttk
 from typing import Any
 
@@ -10,6 +11,25 @@ class ComboBux(ttk.Combobox):
         super().__init__(*args, **kwargs)
         self.values_list: list[str] = []
         self.labels_list: list[str] = []
+        self.bind("<FocusOut>", lambda e: self.selection_clear())
+        self.after(100, self.bind_popdown)
+
+    def bind_popdown(self) -> None:
+        try:
+            popdown = self.tk.call("ttk::combobox::PopdownWindow", self)
+            self.tk.call("bind", popdown, "<Unmap>", self.register(self.on_unmap) + " %W")
+        except tk.TclError:
+            pass
+
+    def on_unmap(self, widget: str) -> None:
+        try:
+            popdown = self.tk.call("ttk::combobox::PopdownWindow", self)
+
+            if widget == popdown:
+                self.selection_clear()
+                self.after(10, self.winfo_toplevel().focus_set)
+        except tk.TclError:
+            pass
 
     def register_items(self, items: list[tuple[str, str]]) -> None:
         self.values_list = [item[0] for item in items]
