@@ -327,7 +327,9 @@ ichaqa ama hayk'aqpas lliwtaqa kachamuychu."""
         self.clear_conversation = "Rimanakuyta pichay?"
         self.submit_long_prompt = "Largo prompt kachay?"
         self.clear_input_and_files = "Qillqatawan khipukunata pichay?"
-        self.remove_configs = "Kaymi custom configkunata pichanqa\nhinaspa widgetkunata musuqyanqa"
+        self.remove_configs = (
+            "Kaymi custom configkunata pichanqa\nhinaspa widgetkunata musuqyanqa"
+        )
         self.exit_program = "Ruranamanta lluqsiy?"
         self.run_python = "Pythonta purichiy?"
         self.run_shell = "Shellta purichiy?"
@@ -348,7 +350,9 @@ ichaqa ama hayk'aqpas lliwtaqa kachamuychu."""
         clear = "Chawpi ñit'iy pichanapaq"
         self.tip_main_menu = "Hatun menuta kicharay"
         self.tip_models_menu = "Modelokuna menuta kicharay"
-        self.tip_tab_menu = "Pestañakuna menuta qhawachiy\nChawpi ñit'iy pestaña listata qhawachinapaq"
+        self.tip_tab_menu = (
+            "Pestañakuna menuta qhawachiy\nChawpi ñit'iy pestaña listata qhawachinapaq"
+        )
         self.tip_more_menu = "Astawan imakunata qhawachiy\nChawpi ñit'iy wichachinapaq"
         self.tip_scroller_button = "Kay filata lluchk'ay. Chawpi ñit'iy kasqan pacha"
         self.tip_stop_button = "Kunan kutichiy paqarichiyta sayachiy"
@@ -356,7 +360,9 @@ ichaqa ama hayk'aqpas lliwtaqa kachamuychu."""
         self.tip_clear_button = "Rimanakuyta pichay"
         self.tip_close_button = "Pestañakunata wisk'ay. Chawpi ñit'iy lliwta wisk'anapaq. Shift ñit'iy ch'usaqkuna wisk'anapaq. Ctrl ñit'iy mawk'akuna wisk'anapaq"
         self.tip_top_button = f"Pataman lluchk'ay. {scroll}"
-        self.tip_bottom_button = f"Uraman lluchk'ay. {scroll}. Paña ñit'iy pataman rinapaq"
+        self.tip_bottom_button = (
+            f"Uraman lluchk'ay. {scroll}. Paña ñit'iy pataman rinapaq"
+        )
         self.tip_bottom_button_up = "Pataman qatiq tapuyman utaq kutichiyman riy"
         self.tip_bottom_button_down = "Uraman qatiq tapuyman utaq kutichiyman riy"
         self.tip_write_button = f"Astawan promptta qillqay. {clear}"
@@ -440,24 +446,26 @@ ichaqa ama hayk'aqpas lliwtaqa kachamuychu."""
             " Siq'i modopi, modelo qawasqayki siq'i ñankunata analizayta atin"
         )
         self.tip_search_tool = "Maskhay herramientata qallarichiy, AI webpi maskhayta atinanpaq willaykunata tarinanpaq"
-        self.tip_image_tool = "Siq'i herramientata qallarichiy, AI siq'ikunata paqarichiyta atinanpaq"
-        self.tip_memory_tool = "Yuyay herramientata qallarichiy utaq sayachiy persistenciata atinanpaq"
-        self.tip_document_tool = (
-            "Khipu herramientata qallarichiy utaq sayachiy local texto khipukuna ruwanapaq"
+        self.tip_image_tool = (
+            "Siq'i herramientata qallarichiy, AI siq'ikunata paqarichiyta atinanpaq"
         )
-        self.tip_title_tool = (
-            "Suti herramientata qallarichiy utaq sayachiy kikin pestañakuna sutichinapaq"
+        self.tip_memory_tool = (
+            "Yuyay herramientata qallarichiy utaq sayachiy persistenciata atinanpaq"
         )
+        self.tip_document_tool = "Khipu herramientata qallarichiy utaq sayachiy local texto khipukuna ruwanapaq"
+        self.tip_title_tool = "Suti herramientata qallarichiy utaq sayachiy kikin pestañakuna sutichinapaq"
         self.tip_stream = (
             "Kutichiy streamingta qallarichiy tukuynin kutichiy suyanamantaqa"
         )
         self.tip_batch_size = "Batch size prompt procesanapaq. Hatun yupaykunaqa prompt evaluacionta utqachinman ichaqa aswan memoriata llamk'achin"
         self.tip_ubatch_size = "Fisico batch size token paqarichinapaq. Hatun yupaykunaqa paqarichiyta utqachinman ichaqa aswan memoriata llamk'achin"
-        self.tip_find_next_i = f"Qatiq tupaqta taripay (mana mayusculakuna qawaspa). {middleprev}"
-        self.tip_find_next = f"Qatiq tupaqta taripay (mayusculakuna qawaspa). {middleprev}"
-        self.tip_find_bound_i = (
-            f"Qatiq simi límite tupaqta taripay (mana mayusculakuna qawaspa). {middleprev}"
+        self.tip_find_next_i = (
+            f"Qatiq tupaqta taripay (mana mayusculakuna qawaspa). {middleprev}"
         )
+        self.tip_find_next = (
+            f"Qatiq tupaqta taripay (mayusculakuna qawaspa). {middleprev}"
+        )
+        self.tip_find_bound_i = f"Qatiq simi límite tupaqta taripay (mana mayusculakuna qawaspa). {middleprev}"
         self.tip_find_bound = (
             f"Qatiq simi límite tupaqta taripay (mayusculakuna qawaspa). {middleprev}"
         )
@@ -470,5 +478,7 @@ ichaqa ama hayk'aqpas lliwtaqa kachamuychu."""
             "Autoscroll utqayta yapay. Chawpi ñit'iy max utqaypaq"
         )
         self.tip_tabs_left = f"Lluq'i pestañaman riy. Chawpi ñit'iy ñawpaq pestañaman rinapaq. {tab_btns}"
-        self.tip_tabs_right = f"Paña pestañaman riy. Chawpi ñit'iy qhipa pestañaman rinapaq. {tab_btns}"
+        self.tip_tabs_right = (
+            f"Paña pestañaman riy. Chawpi ñit'iy qhipa pestañaman rinapaq. {tab_btns}"
+        )
         self.tip_go_back_button = "Ñawpaq pestañakunaman kutiy"
