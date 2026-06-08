@@ -976,9 +976,9 @@ And they're also dynamic, they resize when the window resizes.
 
 ## Languages <a name="languages"></a>
 
-There are 15 languages supported:
+There are 21 languages supported:
 
-english, spanish, russian, japanese, italian, french, german, chinese, vietnamese, korean, portuguese, turkish, hindi, polish, indonesian
+English, Spanish, Russian, Japanese, Italian, French, German, Chinese, Vietnamese, Korean, Portuguese, Turkish, Hindi, Polish, Indonesian, Norwegian, Swedish, Dutch, Icelandic, Danish, Finnish
 
 To switch to one you must do it at startup:
 
