@@ -50,21 +50,7 @@ class FragmentsPrompt:
         textbox.focus_end()
 
     def show_info(self) -> None:
-        info = """Fragments are pieces of the system prompt you can inject.
-
-For instance if you want to keep a generic and neutral system prompt, but sometimes you make coding questions, you can inject the 'code' fragment by using [[code]].
-
-For instance a prompt can look like:
-
-[[code]] show me an example of recursion
-
-This will use the default system prompt but will append what you defined under [[code]] in the Fragments editor.
-
-You can inject multiple fragments in the same prompt.
-
-Fragments can also be added to the System Prompt."""
-
-        Dialog.show_msgbox("Fragments Info", info)
+        Dialog.show_msgbox(app.lang("title_information"), app.lang("fragments_information"))
 
 
 fragments_prompt = FragmentsPrompt()

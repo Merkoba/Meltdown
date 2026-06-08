@@ -27,6 +27,19 @@ only to you. Do not print, list, or summarize the raw data. Answer
 the user's specific question using the data, but treat the raw values
 as invisible to anyone reading the screen. Be direct and helpful,
 but never produce a dump."""
+        self.fragments_information = """Fragments are pieces of the system prompt you can inject.
+
+For instance if you want to keep a generic and neutral system prompt, but sometimes you make coding questions, you can inject the 'code' fragment by using [[code]].
+
+For instance a prompt can look like:
+
+[[code]] show me an example of recursion
+
+This will use the default system prompt but will append what you defined under [[code]] in the Fragments editor.
+
+You can inject multiple fragments in the same prompt.
+
+Fragments can also be added to the System Prompt."""
         self.arg_image_prompt = "Describe this image"
         self.arg_help_prompt = "I need help!"
         self.arg_explain_prompt = "Explain ((words))"
@@ -208,6 +221,7 @@ but never produce a dump."""
         self.cmd_keyboard = "Keyboard"
         self.cmd_raw = "Raw"
         self.cmd_text = "Text"
+        self.raw_text = "Raw Text"
         self.cmd_markdown = "Markdown"
         self.cmd_json = "JSON"
         self.cmd_config = "Config"

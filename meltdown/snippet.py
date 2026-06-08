@@ -629,4 +629,4 @@ class Snippet(tk.Frame):
     def view_text(self) -> None:
         text = self.content.strip()
         text = utils.remove_multiple_lines(text)
-        Dialog.show_msgbox("Raw Text", text)
+        Dialog.show_msgbox(app.lang("raw_text"), text)
