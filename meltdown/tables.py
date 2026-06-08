@@ -2,14 +2,17 @@ from __future__ import annotations
 
 # Standard
 import re
+import json
 import tkinter as tk
 from tkinter import ttk
 import textwrap
 
 # Modules
 from .app import app
+from .run import run
 from .args import args
 from .utils import utils
+from .dialogs import Dialog
 from .snippet import SnippetLabel, SnippetButton
 
 class Table(tk.Frame):
@@ -19,9 +22,18 @@ class Table(tk.Frame):
         self.content = content
         self.header = tk.Frame(self)
         self.header.configure(background=app.theme.snippet_header_background)
-        self.header_copy = SnippetButton(self.header, app.lang("menu_copy"))
-        self.header_copy.bind("<Button-1>", lambda e: utils.copy(self.content))
-        self.header_copy.pack(side=tk.RIGHT)
+        self.header_pipe = SnippetButton(self.header, "Pipe")
+        self.header_pipe.bind("<Button-1>", lambda e: self.pipe())
+        self.header_pipe.pack(side=tk.RIGHT)
+        self.header_copy_text = SnippetButton(self.header, app.lang("menu_copy_text"))
+        self.header_copy_text.bind("<Button-1>", lambda e: utils.copy(self.content))
+        self.header_copy_text.pack(side=tk.RIGHT)
+        self.header_copy_tsv = SnippetButton(self.header, app.lang("menu_copy_tsv"))
+        self.header_copy_tsv.bind("<Button-1>", lambda e: self.copy_tsv())
+        self.header_copy_tsv.pack(side=tk.RIGHT)
+        self.header_copy_json = SnippetButton(self.header, app.lang("menu_copy_json"))
+        self.header_copy_json.bind("<Button-1>", lambda e: self.copy_json())
+        self.header_copy_json.pack(side=tk.RIGHT)
         self.header_view = SnippetLabel(self.header, app.lang("table_data"))
         self.header_view.pack(side=tk.LEFT)
         self.header.pack(side=tk.TOP, fill=tk.X)
@@ -148,6 +160,9 @@ class Table(tk.Frame):
             is_separator_row.append(is_sep)
             rows.append(cols)
 
+        self.parsed_rows = rows
+        self.is_separator_row = is_separator_row
+
         num_cols = max((len(r) for r in rows), default=0)
 
         if num_cols == 0:
@@ -248,3 +263,75 @@ class Table(tk.Frame):
                 self.canvas.itemconfig(self.canvas_window, width="")
         except tk.TclError:
             pass
+
+    def get_table_data(self) -> list[list[str]]:
+        if not hasattr(self, "parsed_rows") or not hasattr(self, "is_separator_row"):
+            return []
+
+        data = []
+
+        for r_idx, row in enumerate(self.parsed_rows):
+            if r_idx < len(self.is_separator_row) and not self.is_separator_row[r_idx]:
+                data.append(row)
+
+        return data
+
+    def copy_json(self) -> None:
+        data = self.get_table_data()
+
+        if not data:
+            return
+
+        if len(data) > 1:
+            headers = data[0]
+            obj_list = []
+
+            for row in data[1:]:
+                obj = {}
+
+                for i, h in enumerate(headers):
+                    val = row[i] if i < len(row) else ""
+                    obj[h] = val
+
+                obj_list.append(obj)
+
+            utils.copy(json.dumps(obj_list, indent=2))
+        else:
+            utils.copy(json.dumps(data, indent=2))
+
+    def copy_tsv(self) -> None:
+        data = self.get_table_data()
+        tsv = "\n".join("\t".join(row) for row in data)
+        utils.copy(tsv)
+
+    def pipe(self) -> None:
+        data = self.get_table_data()
+
+        if not data:
+            return
+
+        def ok_action(entry_text: str) -> None:
+            if not entry_text: return
+
+            if "jq" in entry_text:
+                if len(data) > 1:
+                    headers = data[0]
+                    obj_list = []
+
+                    for row in data[1:]:
+                        obj = {}
+
+                        for i, h in enumerate(headers):
+                            val = row[i] if i < len(row) else ""
+                            obj[h] = val
+
+                        obj_list.append(obj)
+                    input_data = json.dumps(obj_list, indent=2)
+                else:
+                    input_data = json.dumps(data, indent=2)
+            else:
+                input_data = "\n".join("\t".join(row) for row in data)
+
+            run.run_pipe(entry_text, input_data)
+
+        Dialog.show_input(app.lang("btn_run_cmd"), ok_action)
