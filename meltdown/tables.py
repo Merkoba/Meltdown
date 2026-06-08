@@ -315,7 +315,7 @@ class Table(tk.Frame):
         def ok_action(entry_text: str) -> None:
             if not entry_text: return
 
-            if "jq" in entry_text:
+            if "{json}" in entry_text:
                 if len(data) > 1:
                     headers = data[0]
                     obj_list = []
@@ -331,6 +331,8 @@ class Table(tk.Frame):
                     input_data = json.dumps(obj_list, indent=2)
                 else:
                     input_data = json.dumps(data, indent=2)
+            elif "{text}" in entry_text:
+                input_data = self.content
             else:
                 input_data = "\n".join("\t".join(row) for row in data)
 
@@ -340,8 +342,18 @@ class Table(tk.Frame):
             path.write_text(input_data, encoding="utf-8")
             user_shell = utils.get_shell()
 
-            if "{data}" in entry_text:
-                parsed_cmd = entry_text.replace("{data}", f"'{path}'")
+            parsed_cmd = entry_text
+
+            if "{json}" in parsed_cmd:
+                parsed_cmd = parsed_cmd.replace("{json}", f"'{path}'")
+            elif "{tsv}" in parsed_cmd:
+                parsed_cmd = parsed_cmd.replace("{tsv}", f"'{path}'")
+            elif "{text}" in parsed_cmd:
+                parsed_cmd = parsed_cmd.replace("{text}", f"'{path}'")
+            elif "{data}" in parsed_cmd:
+                parsed_cmd = parsed_cmd.replace("{data}", f"'{path}'")
+
+            if parsed_cmd != entry_text:
                 cmd = f"{parsed_cmd}; echo; read -p 'Press Enter to close...'"
             else:
                 cmd = f"cat '{path}' | {entry_text}; echo; read -p 'Press Enter to close...'"
