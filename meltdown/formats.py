@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import re
 import json
 import tempfile
 from pathlib import Path
@@ -409,8 +410,16 @@ class Formats:
                 value = self.check_content(value, name_mode, include_thoughts)
 
                 if key == "ai":
-                    value = value.replace("<think>", f"{thinking}\n")
-                    value = value.replace("</think>", "\n---")
+                    if name_mode == "upload":
+                        value = re.sub(
+                            r"<think>\s*(.*?)\s*</think>",
+                            r"```\n\1\n```",
+                            value,
+                            flags=re.DOTALL,
+                        )
+                    else:
+                        value = value.replace("<think>", f"{thinking}\n")
+                        value = value.replace("</think>", "\n---")
 
                 if value.startswith("```") and (not extra_info):
                     log += "\n\n"
