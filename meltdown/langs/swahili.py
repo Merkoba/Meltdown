@@ -251,10 +251,10 @@ lakini usiwahi kutoa dump."""
             "Kikomo: Upeo wa vipengee umefikiwa. Unda kichupo kipya au futa mazungumzo."
         )
         self.file_not_found = "Kosa: Faili halijapatikana"
-        self.model_auth_error = "Kosa: Ufunguo wa API batili au Uthibitishaji umeshindwa."
-        self.model_overloaded = (
-            "Kosa: Mtindo umelemewa. Tafadhali jaribu tena baadaye."
+        self.model_auth_error = (
+            "Kosa: Ufunguo wa API batili au Uthibitishaji umeshindwa."
         )
+        self.model_overloaded = "Kosa: Mtindo umelemewa. Tafadhali jaribu tena baadaye."
         self.model_not_found = "Kosa: Mtindo haujapatikana. Angalia njia."
         self.model_rate_limit = "Kosa: Kikomo cha Kiwango au Kiasi kimezidiwa."
         self.model_timeout = "Kosa: Ombi limepitisha muda."
@@ -357,17 +357,19 @@ lakini usiwahi kutoa dump."""
         clear = "Bofya katikati kufuta"
         self.tip_main_menu = "Fungua menyu kuu"
         self.tip_models_menu = "Fungua menyu ya mitindo"
-        self.tip_tab_menu = "Onyesha menyu ya vichupo\nBofya katikati kuonyesha orodha ya vichupo"
+        self.tip_tab_menu = (
+            "Onyesha menyu ya vichupo\nBofya katikati kuonyesha orodha ya vichupo"
+        )
         self.tip_more_menu = "Onyesha chaguzi zaidi\nBofya katikati kupakia"
         self.tip_scroller_button = "Sogeza safu hii. Bofya katikati kwa haraka"
         self.tip_stop_button = "Acha kuzalisha jibu la sasa"
-        self.tip_new_button = "Tengeneza kichupo kipya. Bofya katikati kuingiza mwanzoni"
+        self.tip_new_button = (
+            "Tengeneza kichupo kipya. Bofya katikati kuingiza mwanzoni"
+        )
         self.tip_clear_button = "Futa mazungumzo"
         self.tip_close_button = "Funga vichupo. Bofya katikati kufunga vyote. Shift bofya kufunga vitupu. Ctrl bofya kufunga vya zamani"
         self.tip_top_button = f"Sogeza hadi juu. {scroll}"
-        self.tip_bottom_button = (
-            f"Sogeza hadi chini. {scroll}. Bofya kulia kwenda juu"
-        )
+        self.tip_bottom_button = f"Sogeza hadi chini. {scroll}. Bofya kulia kwenda juu"
         self.tip_bottom_button_up = "Nenda kwenye swaida ijayo au jibu hapo juu"
         self.tip_bottom_button_down = "Nenda kwenye swaida ijayo au jibu hapo chini"
         self.tip_write_button = f"Andika ingizo la kina. {clear}"
@@ -462,19 +464,17 @@ lakini usiwahi kutoa dump."""
         self.tip_title_tool = (
             "Washa au zima zana ya kichwa kuruhusu kuweka majina ya vichupo otomatiki"
         )
-        self.tip_stream = (
-            "Washa utiririshaji wa jibu badala ya kusubiri jibu kamili"
-        )
+        self.tip_stream = "Washa utiririshaji wa jibu badala ya kusubiri jibu kamili"
         self.tip_batch_size = "Ukubwa wa kundi kwa usindikaji wa swaida. Thamani za juu zinaweza kuharakisha tathmini ya swaida ya awali lakini zatumia kumbukumbu zaidi"
         self.tip_ubatch_size = "Ukubwa wa kundi la kimwili kwa uzalishaji wa tokens. Thamani za juu zinaweza kuboresha kasi ya uzalishaji lakini zatumia kumbukumbu zaidi"
-        self.tip_find_next_i = f"Tafuta zinalingana inayofuata (haijali herufi kubwa/ndogo). {middleprev}"
-        self.tip_find_next = f"Tafuta zinalingana inayofuata (inajali herufi kubwa/ndogo). {middleprev}"
-        self.tip_find_bound_i = (
-            f"Tafuta mpaka wa neno unaofuata unaolingana (haijali herufi kubwa/ndogo). {middleprev}"
+        self.tip_find_next_i = (
+            f"Tafuta zinalingana inayofuata (haijali herufi kubwa/ndogo). {middleprev}"
         )
-        self.tip_find_bound = (
-            f"Tafuta mpaka wa neno unaofuata unaolingana (inajali herufi kubwa/ndogo). {middleprev}"
+        self.tip_find_next = (
+            f"Tafuta zinalingana inayofuata (inajali herufi kubwa/ndogo). {middleprev}"
         )
+        self.tip_find_bound_i = f"Tafuta mpaka wa neno unaofuata unaolingana (haijali herufi kubwa/ndogo). {middleprev}"
+        self.tip_find_bound = f"Tafuta mpaka wa neno unaofuata unaolingana (inajali herufi kubwa/ndogo). {middleprev}"
         self.tip_find_hide = "Ficha mwamba wa kutafuta (Esc)"
         self.tip_autoscroll_slower = (
             "Punguza kasi ya kusogeza otomatiki. Bofya katikati kwa kasi ya chini"
