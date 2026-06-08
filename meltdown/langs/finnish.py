@@ -350,6 +350,7 @@ ja päivittää widgetit"""
         self.select_files = "Valitse Tiedostot"
         self.save_file = "Tallenna tiedosto"
         self.load_files = "Lataa tiedostoja"
+        self.plain_text = "Pelkkä teksti"
         self.tip_main_menu = "Avaa päävalikko"
         self.tip_models_menu = "Avaa mallivalikko"
         self.tip_tab_menu = """Näytä välilehdet-valikko

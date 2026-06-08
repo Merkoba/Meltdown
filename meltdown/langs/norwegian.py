@@ -352,6 +352,7 @@ og oppdater widgetene"""
         self.select_files = "Velg Filer"
         self.save_file = "Lagre fil"
         self.load_files = "Last ned filer"
+        self.plain_text = "Ren tekst"
         self.tip_main_menu = "Åpne hovedmenyen"
         self.tip_models_menu = "Åpne modellmenyen"
         self.tip_tab_menu = """Vis fanemenyen

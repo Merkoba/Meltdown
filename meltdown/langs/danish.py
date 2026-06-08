@@ -350,6 +350,7 @@ og opdater widgets"""
         self.select_files = "Vælg Filer"
         self.save_file = "Gem fil"
         self.load_files = "Load Files"
+        self.plain_text = "Almindelig tekst"
         self.tip_main_menu = "Open the main menu"
         self.tip_models_menu = "Open the model menu"
         self.tip_tab_menu = """Show the tabs menu

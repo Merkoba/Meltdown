@@ -348,6 +348,7 @@ och uppdatera widgetarna"""
         self.select_files = "Välj Filer"
         self.save_file = "Spara fil"
         self.load_files = "Ladda filer"
+        self.plain_text = "Ren text"
         self.tip_main_menu = "Öppna huvudmenyn"
         self.tip_models_menu = "Öppna modellmenyn"
         self.tip_tab_menu = """Visa flikmenyn

@@ -4,7 +4,7 @@ description: Use this skill whenever the user asks to translate new items from t
 ---
 # Auto-Translation Workflow
 
-1) Use git diff to identify which items were added to the english.py file.
+1) Use "git diff origin/main meltdown/langs/english.py" to identify which items were added to the english.py file.
 
 2) Translate the items to all the other languages and add them to their respective files, respecting the orders.
 

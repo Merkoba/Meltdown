@@ -352,6 +352,7 @@ class LanguageKorean(Language):
         self.select_files = "파일들 선택"
         self.save_file = "파일 저장"
         self.load_files = "파일 불러오기"
+        self.plain_text = "일반 텍스트"
         middleprev = "가운데 클릭하여 이전 항목 찾기"
         scroll = "우클릭하여 한 단계 스크롤. 휠을 사용하여 스크롤. 가운데 클릭하여 자동 스크롤"
         tab_btns = "Shift 클릭하여 스크롤. Ctrl 클릭하여 이동"

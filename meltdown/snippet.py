@@ -88,7 +88,6 @@ class Snippet(tk.Frame):
         super().__init__(parent, borderwidth=0, highlightthickness=0)
         self.content = utils.untab_text(content)
         self.language = language
-
         self.header = tk.Frame(self)
         self.header.configure(background=app.theme.snippet_header_background)
 
@@ -287,8 +286,8 @@ class Snippet(tk.Frame):
                 bind_scroll_events(child)
 
         bind_scroll_events(self)
-
         self.header_copy.bind("<Button-1>", lambda e: self.copy_all())
+
         if hasattr(self, "header_explain"):
             self.header_explain.bind("<Button-1>", lambda e: self.explain())
         if hasattr(self, "header_run_shell"):
