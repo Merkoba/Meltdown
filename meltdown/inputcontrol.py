@@ -842,6 +842,16 @@ class InputControl:
                                 )
                             except Exception:
                                 pass
+                            for sub2 in sub.winfo_children():
+                                if sub2.winfo_class() == "Frame" and not hasattr(
+                                    sub2, "update_theme"
+                                ):
+                                    try:
+                                        sub2.configure(
+                                            {"background": app.theme.entry_background}
+                                        )
+                                    except Exception:
+                                        pass
 
     def setup(self) -> None:
         path = paths.autocomplete
