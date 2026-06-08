@@ -3364,15 +3364,25 @@ Action: store_false
 
 Max number of lines a snippet has before overflow
 
-Default: 18
+Default: 16
 
 Type: int
 
 ---
 
-### snippets-wheel
+### snippets-wheel-vertical
 
-Enable scrollwheel on snippets
+Enable vertical scrollwheel on snippets
+
+Default: False
+
+Action: store_true
+
+---
+
+### snippets-wheel-horizontal
+
+Enable horizontal scrollwheel on snippets
 
 Default: False
 

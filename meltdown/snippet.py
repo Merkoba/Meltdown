@@ -122,7 +122,7 @@ class Snippet(tk.Frame):
         if (not language) or (language == "Thoughts"):
             wrap_mode: Literal["none", "char", "word"] = "word"
         else:
-            wrap_mode: Literal["none", "char", "word"] = "none"
+            wrap_mode = "none"
 
         self.text = tk.Text(self.text_container, wrap=wrap_mode, state="normal")
         self.text.configure(borderwidth=0, highlightthickness=0)
