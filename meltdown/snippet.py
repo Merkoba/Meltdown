@@ -95,9 +95,9 @@ class Snippet(tk.Frame):
             if language == "Thoughts":
                 header_text = app.lang("thoughts")
             else:
-                header_text = f"Lang: {language}"
+                header_text = language
         else:
-            header_text = app.lang("plain_text")
+            header_text = app.lang("noun_text")
 
         self.header_text = SnippetLabel(self.header, header_text)
         self.header_copy = SnippetButton(self.header, app.lang("menu_copy"))

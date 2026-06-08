@@ -600,9 +600,6 @@ class Markdown:
             else:
                 language = language.strip()
 
-                if not language:
-                    language = "text"
-
             full_match_start_idx = match_.start(0)
             full_match_end_idx = match_.end(0)
 
