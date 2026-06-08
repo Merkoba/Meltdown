@@ -27,15 +27,15 @@ class Table(tk.Frame):
         
         self.header.pack(side=tk.TOP, fill=tk.X)
         
-        self.container = tk.Frame(self)
+        self.container = tk.Frame(self, cursor="xterm")
         self.container.configure(background=app.theme.snippet_background)
         
-        self.canvas = tk.Canvas(self.container, highlightthickness=0, borderwidth=0, background=app.theme.snippet_background)
+        self.canvas = tk.Canvas(self.container, highlightthickness=0, borderwidth=0, background=app.theme.snippet_background, cursor="xterm")
         self.scrollbar_y = ttk.Scrollbar(self.container, style="Normal.Vertical.TScrollbar", orient=tk.VERTICAL, command=self.canvas.yview)
         self.scrollbar_x = ttk.Scrollbar(self, style="Normal.Horizontal.TScrollbar", orient=tk.HORIZONTAL, command=self.canvas.xview)
         self.canvas.configure(yscrollcommand=self.scrollbar_y.set, xscrollcommand=self.scrollbar_x.set)
         
-        self.grid_frame = tk.Frame(self.canvas, background=app.theme.background_color)
+        self.grid_frame = tk.Frame(self.canvas, background=app.theme.background_color, cursor="xterm")
         self.canvas_window = self.canvas.create_window((0, 0), window=self.grid_frame, anchor="nw")
         
         self.grid_frame.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
@@ -52,14 +52,15 @@ class Table(tk.Frame):
         self.setup_bindings()
         
     def setup_bindings(self) -> None:
-        self.canvas.bind("<Enter>", lambda e: self.on_enter())
-        self.canvas.bind("<Leave>", lambda e: self.on_leave())
-        self.canvas.bind("<Button-4>", lambda e: self.scroll_up())
-        self.canvas.bind("<Button-5>", lambda e: self.scroll_down())
-        self.canvas.bind("<MouseWheel>", self.mouse_wheel)
-        self.canvas.bind("<Shift-Button-4>", lambda e: self.scroll_left())
-        self.canvas.bind("<Shift-Button-5>", lambda e: self.scroll_right())
-        self.canvas.bind("<Shift-MouseWheel>", self.mouse_wheel_x)
+        for widget in (self.canvas, self.grid_frame):
+            widget.bind("<Enter>", lambda e: self.on_enter())
+            widget.bind("<Leave>", lambda e: self.on_leave())
+            widget.bind("<Button-4>", lambda e: self.scroll_up())
+            widget.bind("<Button-5>", lambda e: self.scroll_down())
+            widget.bind("<MouseWheel>", self.mouse_wheel)
+            widget.bind("<Shift-Button-4>", lambda e: self.scroll_left())
+            widget.bind("<Shift-Button-5>", lambda e: self.scroll_right())
+            widget.bind("<Shift-MouseWheel>", self.mouse_wheel_x)
 
     def on_enter(self) -> None:
         pass
