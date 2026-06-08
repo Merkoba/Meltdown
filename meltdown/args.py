@@ -392,6 +392,7 @@ class Args:
         self.link_images = True
         self.llamacpp_url = ""
         self.clear_model_picker = True
+        self.thought_snippets = False
 
     def parse(self) -> None:
         self.fill_functions()
@@ -785,6 +786,7 @@ class Args:
             "model_as_name",
             "back_delay",
             "llamacpp_url",
+            "thought_snippets",
         ]
 
         for n_item in normals:

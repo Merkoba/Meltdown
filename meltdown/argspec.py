@@ -2422,3 +2422,9 @@ A signals file can look like this:
             action="store_false",
             info="Don't clear the picked models after sending a prompt",
         )
+
+        self.add_argument(
+            "thought_snippets",
+            action="store_true",
+            info="Enclose the thoughts in snippets",
+        )
