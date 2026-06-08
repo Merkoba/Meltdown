@@ -51,10 +51,8 @@ class Table(tk.Frame):
             widget.bind("<Leave>", lambda e: self.on_leave())
             widget.bind("<Button-4>", lambda e: self.scroll_up())
             widget.bind("<Button-5>", lambda e: self.scroll_down())
-            widget.bind("<MouseWheel>", self.mouse_wheel)
             widget.bind("<Shift-Button-4>", lambda e: self.scroll_left())
             widget.bind("<Shift-Button-5>", lambda e: self.scroll_right())
-            widget.bind("<Shift-MouseWheel>", self.mouse_wheel_x)
             widget.bind("<Button-1>", self.clear_selection)
 
     def on_enter(self) -> None:
@@ -81,43 +79,15 @@ class Table(tk.Frame):
         return "break"
 
     def scroll_down(self) -> str:
-        if args.tables_wheel_vertical:
+        if getattr(args, "tables_wheel_vertical", False):
             _, bottom = self.canvas.yview()
 
             if bottom < 1.0:
                 self.canvas.yview_scroll(3, "units")
                 return "break"
-
             self.parent.scroll_down(True)
         else:
             self.parent.scroll_down()
-        return "break"
-
-    def mouse_wheel(self, event: tk.Event) -> str:
-        if args.tables_wheel_vertical:
-            delta = int(-1 * (event.delta / 120))
-
-            if delta < 0:
-                top, _ = self.canvas.yview()
-
-                if top > 0.0:
-                    self.canvas.yview_scroll(delta, "units")
-                    return "break"
-
-                self.parent.scroll_up(True)
-            else:
-                _, bottom = self.canvas.yview()
-
-                if bottom < 1.0:
-                    self.canvas.yview_scroll(delta, "units")
-                    return "break"
-
-                self.parent.scroll_down(True)
-        else:
-            if event.delta > 0:
-                self.parent.scroll_up()
-            else:
-                self.parent.scroll_down()
         return "break"
 
     def scroll_left(self) -> str:
@@ -129,22 +99,11 @@ class Table(tk.Frame):
         return "break"
 
     def scroll_right(self) -> str:
-        if not args.tables_wheel_horizontal or not self.overflowed():
+        if not getattr(args, "tables_wheel_horizontal", False) or not self.overflowed():
             self.parent.tab_right()
             return "break"
 
         self.canvas.xview_scroll(2, "units")
-        return "break"
-
-    def mouse_wheel_x(self, event: tk.Event) -> str:
-        if not args.tables_wheel_horizontal or not self.overflowed():
-            if event.delta > 0:
-                self.parent.tab_left()
-            else:
-                self.parent.tab_right()
-            return "break"
-
-        self.canvas.xview_scroll(int(-1 * (event.delta / 120)), "units")
         return "break"
 
     def clear_selection(self, event: tk.Event | None = None) -> None:
@@ -238,10 +197,8 @@ class Table(tk.Frame):
                 t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))
                 t.bind("<Button-4>", lambda e: self.scroll_up())
                 t.bind("<Button-5>", lambda e: self.scroll_down())
-                t.bind("<MouseWheel>", self.mouse_wheel)
                 t.bind("<Shift-Button-4>", lambda e: self.scroll_left())
                 t.bind("<Shift-Button-5>", lambda e: self.scroll_right())
-                t.bind("<Shift-MouseWheel>", self.mouse_wheel_x)
                 t.grid(row=row_count, column=c_idx, padx=1, pady=1, sticky="nsew")
                 self.grid_frame.grid_columnconfigure(c_idx, weight=w)
                 self.cells.append(t)
@@ -263,6 +220,10 @@ class Table(tk.Frame):
 
                 width_pixels -= sb_width
 
+            if hasattr(self, "_last_width") and self._last_width == width_pixels:
+                return
+
+            self._last_width = width_pixels
             self.container.pack_propagate(True)
             self.grid_frame.update_idletasks()
             req_height = self.grid_frame.winfo_reqheight()
