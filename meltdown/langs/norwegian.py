@@ -354,6 +354,7 @@ og oppdater widgetene"""
         self.load_files = "Last ned filer"
         self.plain_text = "Ren tekst"
         self.noun_text = "tekst"
+        self.explain_this = "Forklar dette ?"
         self.tip_main_menu = "Åpne hovedmenyen"
         self.tip_models_menu = "Åpne modellmenyen"
         self.tip_tab_menu = """Vis fanemenyen

@@ -2190,6 +2190,12 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "no_confirm_explain",
+            action="store_false",
+            info="Run an explain command without confirmation",
+        )
+
+        self.add_argument(
             "snippets_max_lines",
             type=int,
             info="Max number of lines a snippet has before overflow",

@@ -366,7 +366,7 @@ class Snippet(tk.Frame):
         if args.confirm_explain:
             Dialog.show_confirm(app.lang("explain_this"), lambda: self.do_explain())
         else:
-            self.do_run_shell()
+            self.do_explain()
 
     def do_explain(self) -> None:
         sample = self.get_sample()

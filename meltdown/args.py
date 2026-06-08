@@ -351,6 +351,7 @@ class Args:
         self.clear_files_on_submit = True
         self.confirm_run_shell = True
         self.confirm_run_python = True
+        self.confirm_explain = True
         self.snippets_max_lines = 18
         self.snippets_wheel = False
         self.browse_file_add = True
@@ -490,6 +491,7 @@ class Args:
             ("no_snippet_button_python", "snippet_button_python"),
             ("no_confirm_run_shell", "confirm_run_shell"),
             ("no_confirm_run_python", "confirm_run_python"),
+            ("no_confirm_explain", "confirm_explain"),
             ("no_recent_file_add", "recent_file_add"),
             ("no_drop_file_add", "drop_file_add"),
             ("no_drag_and_drop", "drag_and_drop"),

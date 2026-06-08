@@ -350,6 +350,7 @@ och uppdatera widgetarna"""
         self.load_files = "Ladda filer"
         self.plain_text = "Ren text"
         self.noun_text = "text"
+        self.explain_this = "Förklara detta ?"
         self.tip_main_menu = "Öppna huvudmenyn"
         self.tip_models_menu = "Öppna modellmenyn"
         self.tip_tab_menu = """Visa flikmenyn

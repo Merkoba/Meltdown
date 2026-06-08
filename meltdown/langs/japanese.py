@@ -356,6 +356,7 @@ class LanguageJapanese(Language):
         self.load_files = "ファイルを読み込む"
         self.plain_text = "プレーンテキスト"
         self.noun_text = "テキスト"
+        self.explain_this = "これを説明する ?"
         middleprev = "ミドルクリックで前を検索"
         scroll = "右クリックで1ステップスクロール。ホイールでスクロール。ミドルクリックで自動スクロール"
         tab_btns = "Shiftクリックでスクロール。Ctrlクリックで移動"
