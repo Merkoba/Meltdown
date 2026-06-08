@@ -1514,7 +1514,7 @@ Type: str
 
 Threshold in pixels for mouse gestures
 
-Default: 33
+Default: 20
 
 Type: int
 
@@ -3365,6 +3365,16 @@ Action: store_false
 Max number of lines a snippet has before overflow
 
 Default: 16
+
+Type: int
+
+---
+
+### snippets-max-lines-thoughts
+
+Max number of lines a snippet has before overflow when they are thoughts
+
+Default: 4
 
 Type: int
 
