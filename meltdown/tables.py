@@ -12,10 +12,10 @@ from pathlib import Path
 # Modules
 from .app import app
 from .args import args
-from .run import run
 from .utils import utils
 from .dialogs import Dialog
 from .snippet import SnippetLabel, SnippetButton
+
 
 class Table(tk.Frame):
     def __init__(self, parent: tk.Widget, content: str) -> None:
@@ -41,13 +41,48 @@ class Table(tk.Frame):
         self.header.pack(side=tk.TOP, fill=tk.X)
         self.container = tk.Frame(self, cursor="xterm")
         self.container.configure(background=app.theme.snippet_background)
-        self.canvas = tk.Canvas(self.container, highlightthickness=0, borderwidth=0, background=app.theme.snippet_background, cursor="xterm")
-        self.scrollbar_y = ttk.Scrollbar(self.container, style="Normal.Vertical.TScrollbar", orient=tk.VERTICAL, command=self.canvas.yview, cursor="arrow")
-        self.scrollbar_x = ttk.Scrollbar(self, style="Normal.Horizontal.TScrollbar", orient=tk.HORIZONTAL, command=self.canvas.xview, cursor="arrow")
-        self.canvas.configure(yscrollcommand=self.scrollbar_y.set, xscrollcommand=self.scrollbar_x.set)
-        self.grid_frame = tk.Frame(self.canvas, background=app.theme.background_color, cursor="xterm")
-        self.canvas_window = self.canvas.create_window((0, 0), window=self.grid_frame, anchor="nw")
-        self.grid_frame.bind("<Configure>", lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")))
+
+        self.canvas = tk.Canvas(
+            self.container,
+            highlightthickness=0,
+            borderwidth=0,
+            background=app.theme.snippet_background,
+            cursor="xterm",
+        )
+
+        self.scrollbar_y = ttk.Scrollbar(
+            self.container,
+            style="Normal.Vertical.TScrollbar",
+            orient=tk.VERTICAL,
+            command=self.canvas.yview,
+            cursor="arrow",
+        )
+
+        self.scrollbar_x = ttk.Scrollbar(
+            self,
+            style="Normal.Horizontal.TScrollbar",
+            orient=tk.HORIZONTAL,
+            command=self.canvas.xview,
+            cursor="arrow",
+        )
+
+        self.canvas.configure(
+            yscrollcommand=self.scrollbar_y.set, xscrollcommand=self.scrollbar_x.set
+        )
+
+        self.grid_frame = tk.Frame(
+            self.canvas, background=app.theme.background_color, cursor="xterm"
+        )
+
+        self.canvas_window = self.canvas.create_window(
+            (0, 0), window=self.grid_frame, anchor="nw"
+        )
+
+        self.grid_frame.bind(
+            "<Configure>",
+            lambda e: self.canvas.configure(scrollregion=self.canvas.bbox("all")),
+        )
+
         self.scrollbar_y.pack(side=tk.RIGHT, fill=tk.Y)
         self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         self.container.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
@@ -151,7 +186,8 @@ class Table(tk.Frame):
             is_sep = True
 
             for col in cols:
-                if not col: continue
+                if not col:
+                    continue
 
                 if not re.match(r"^[ \t]*:?[\-═─]+:?[ \t]*$", col):
                     is_sep = False
@@ -191,23 +227,54 @@ class Table(tk.Frame):
             if is_separator_row[r_idx]:
                 continue
 
-            is_header = (row_count == 0)
+            is_header = row_count == 0
 
-            bg_color = app.theme.snippet_header_background if is_header else (
-                app.theme.snippet_background if row_count % 2 == 0 else app.theme.background_color
+            bg_color = (
+                app.theme.snippet_header_background
+                if is_header
+                else (
+                    app.theme.snippet_background
+                    if row_count % 2 == 0
+                    else app.theme.background_color
+                )
             )
 
-            fg_color = app.theme.snippet_header_foreground if is_header else app.theme.snippet_foreground
-            font = app.theme.get_output_font(True) if is_header else app.theme.get_snippet_font()
+            fg_color = (
+                app.theme.snippet_header_foreground
+                if is_header
+                else app.theme.snippet_foreground
+            )
+
+            font = (
+                app.theme.get_output_font(True)
+                if is_header
+                else app.theme.get_snippet_font()
+            )
 
             for c_idx, cell in enumerate(row):
                 w = col_widths[c_idx]
-                lines = textwrap.wrap(cell, width=w, break_long_words=True) if cell else [""]
+
+                lines = (
+                    textwrap.wrap(cell, width=w, break_long_words=True)
+                    if cell
+                    else [""]
+                )
+
                 h = max(1, len(lines))
 
-                t = tk.Text(self.grid_frame, width=w, height=h, wrap="word",
-                            background=bg_color, foreground=fg_color, font=font,
-                            borderwidth=0, highlightthickness=0, padx=6, pady=4)
+                t = tk.Text(
+                    self.grid_frame,
+                    width=w,
+                    height=h,
+                    wrap="word",
+                    background=bg_color,
+                    foreground=fg_color,
+                    font=font,
+                    borderwidth=0,
+                    highlightthickness=0,
+                    padx=6,
+                    pady=4,
+                )
 
                 t.insert("1.0", "\n".join(lines))
                 t.configure(state="disabled")
@@ -226,7 +293,10 @@ class Table(tk.Frame):
 
     def update_size(self) -> None:
         try:
-            width_pixels = self.parent.winfo_width() - self.parent.scrollbar.winfo_width()
+            width_pixels = (
+                self.parent.winfo_width() - self.parent.scrollbar.winfo_width()
+            )
+
             width_pixels = int(width_pixels * 0.98)
 
             if args.scrollbars:
@@ -313,7 +383,8 @@ class Table(tk.Frame):
             return
 
         def ok_action(entry_text: str) -> None:
-            if not entry_text: return
+            if not entry_text:
+                return
 
             if "{json}" in entry_text:
                 if len(data) > 1:

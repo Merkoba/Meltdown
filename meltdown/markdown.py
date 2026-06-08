@@ -868,7 +868,11 @@ class Markdown:
         inner_row = r"^[ \t]*[^\n|║│]+(?:[|║│][^\n|║│]+)+[ \t]*$"
         sep_row = r"^[ \t]*[\-═─]+(?:[+|║│┼╬┴┬][\-═─]+)+[ \t]*$"
         type_a = rf"(?:{border_row}\n?)+"
-        type_b = rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+(?:(?:{inner_row}|{sep_row})\n?)*"
+
+        type_b = (
+            rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+(?:(?:{inner_row}|{sep_row})\n?)*"
+        )
+
         pattern = rf"(?:{type_a}|{type_b})"
 
         for match_ in re.finditer(pattern, text, flags=re.MULTILINE):
@@ -935,10 +939,13 @@ class Markdown:
                             break
 
                     if found_tag:
-                        text_between = self.widget.get(f"{line_to_check}.1", start_index)
+                        text_between = self.widget.get(
+                            f"{line_to_check}.1", start_index
+                        )
 
                         if not text_between.strip():
                             table_tag = found_tag
+
                         break
 
             if table_tag and table_tag in self.widget.original_tables:
@@ -966,7 +973,7 @@ class Markdown:
                 m_resp_raw = Output.marker_response
 
                 if m_resp_raw and text_before.startswith(m_resp_raw):
-                    text_before = text_before[len(m_resp_raw):]
+                    text_before = text_before[len(m_resp_raw) :]
 
                 is_inline_start = bool(text_before.strip())
                 insertion_line = start_line_num
@@ -979,7 +986,9 @@ class Markdown:
 
                     if above_idx >= 1:
                         try:
-                            above_col = int(self.widget.index(f"{above_idx}.end").split(".")[1])
+                            above_col = int(
+                                self.widget.index(f"{above_idx}.end").split(".")[1]
+                            )
 
                             if above_col > 0:
                                 self.widget_insert("tables", f"{above_idx}.end", "\n")
