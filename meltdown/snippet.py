@@ -182,8 +182,13 @@ class Snippet(tk.Frame):
 
         self.parent = parent
         num_lines = int(self.text.index("end - 1c").split(".")[0])
-        max_lines = args.snippets_max_lines
-        self.text.configure(height=min(num_lines, max_lines))
+
+        if language == "Thoughts":
+            self.max_lines = args.snippets_max_lines_thoughts
+        else:
+            self.max_lines = args.snippets_max_lines
+
+        self.text.configure(height=min(num_lines, self.max_lines))
         self.configure(background=app.theme.snippet_background)
         self.text.configure(background=app.theme.snippet_background)
         self.text.configure(foreground=app.theme.snippet_foreground)
@@ -286,8 +291,7 @@ class Snippet(tk.Frame):
 
                 num_lines += 1
 
-            max_lines = args.snippets_max_lines
-            self.text.configure(height=min(num_lines, max_lines))
+            self.text.configure(height=min(num_lines, self.max_lines))
 
     def overflowed(self) -> bool:
         """Returns True if the *horizontal* scrollbar is active."""

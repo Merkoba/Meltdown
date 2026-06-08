@@ -180,7 +180,7 @@ class Args:
         self.program_markdown = ""
         self.program = ""
         self.gestures = True
-        self.gestures_threshold = 33
+        self.gestures_threshold = 20
         self.gestures_left = ""
         self.gestures_right = ""
         self.gestures_up = ""
@@ -349,6 +349,7 @@ class Args:
         self.snippet_button_shell = True
         self.snippet_button_python = True
         self.snippets_max_lines = 16
+        self.snippets_max_lines_thoughts = 4
         self.snippets_wheel_vertical = False
         self.snippets_wheel_horizontal = False
         self.clear_files_on_submit = True
@@ -761,6 +762,7 @@ class Args:
             "input_placeholder",
             "strip_thoughts_views",
             "snippets_max_lines",
+            "snippets_max_lines_thoughts",
             "snippets_wheel_vertical",
             "snippets_wheel_horizontal",
             "uselink",

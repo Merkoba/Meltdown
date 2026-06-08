@@ -2202,6 +2202,12 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "snippets_max_lines_thoughts",
+            type=int,
+            info="Max number of lines a snippet has before overflow when they are thoughts",
+        )
+
+        self.add_argument(
             "snippets_wheel_vertical",
             action="store_true",
             info="Enable vertical scrollwheel on snippets",
