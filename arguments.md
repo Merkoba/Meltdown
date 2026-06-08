@@ -3751,3 +3751,33 @@ Action: store_false
 Don't enclose the thoughts in snippets
 
 Action: store_false
+
+---
+
+### tables-wheel-horizontal
+
+Allow horizontal wheel on tables
+
+Default: False
+
+Action: store_true
+
+---
+
+### tables-wheel-vertical
+
+Allow vertical wheel on tables
+
+Default: False
+
+Action: store_true
+
+---
+
+### terminal
+
+Which terminal to prefer when running commands
+
+Default: [Empty string]
+
+Type: str
