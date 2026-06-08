@@ -341,7 +341,6 @@ class Table(tk.Frame):
             path = Path(tmpdir, name)
             path.write_text(input_data, encoding="utf-8")
             user_shell = utils.get_shell()
-
             parsed_cmd = entry_text
 
             if "{json}" in parsed_cmd:
