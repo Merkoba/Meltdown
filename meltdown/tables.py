@@ -6,6 +6,7 @@ import json
 import textwrap
 import tempfile
 import tkinter as tk
+from typing import Any
 from tkinter import ttk
 from pathlib import Path
 
@@ -18,9 +19,10 @@ from .snippet import SnippetLabel, SnippetButton
 
 
 class Table(tk.Frame):
-    def __init__(self, parent: tk.Widget, content: str) -> None:
+    def __init__(self, parent: Any, content: str) -> None:
         super().__init__(parent, borderwidth=0, highlightthickness=0)
         self.parent = parent
+        self.last_width: int = -1
         self.content = content
         self.header = tk.Frame(self)
         self.header.configure(background=app.theme.snippet_header_background)
@@ -278,7 +280,7 @@ class Table(tk.Frame):
 
                 t.insert("1.0", "\n".join(lines))
                 t.configure(state="disabled")
-                t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))
+                t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))  # type: ignore
                 t.bind("<Button-4>", lambda e: self.scroll_up())
                 t.bind("<Button-5>", lambda e: self.scroll_down())
                 t.bind("<Shift-Button-4>", lambda e: self.scroll_left())
@@ -307,10 +309,10 @@ class Table(tk.Frame):
 
                 width_pixels -= sb_width
 
-            if hasattr(self, "_last_width") and self._last_width == width_pixels:
+            if self.last_width == width_pixels:
                 return
 
-            self._last_width = width_pixels
+            self.last_width = width_pixels
             self.container.pack_propagate(True)
             self.grid_frame.update_idletasks()
             req_height = self.grid_frame.winfo_reqheight()
