@@ -192,6 +192,7 @@ class Args:
         self.confirm_exit = False
         self.fill_prompt = True
         self.scroll_pixels = 50
+        self.smooth_scroll = True
         self.smart_scroll = True
         self.smart_scroll_lines = 2
         self.auto_bottom = True
@@ -449,6 +450,7 @@ class Args:
             ("no_confirm_clear", "confirm_clear"),
             ("no_confirm_delete", "confirm_delete"),
             ("no_fill_prompt", "fill_prompt"),
+            ("no_smooth_scroll", "smooth_scroll"),
             ("no_keywords", "use_keywords"),
             ("no_labels", "show_labels"),
             ("no_syntax_highlighting", "syntax_highlighting"),

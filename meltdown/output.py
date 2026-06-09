@@ -407,6 +407,9 @@ class Output(tk.Text):
         self.parent = parent
         self.click_x = 0
         self.click_y = 0
+        self.target_scroll_amount = 0
+        self.target_yview_moveto = -1.0
+        self.smooth_scroll_after_id = ""
 
         self.word_tags = (
             "bold",
@@ -719,6 +722,44 @@ class Output(tk.Text):
         self.auto_bottom = False
         self.yview_moveto(0.0)
 
+    def process_smooth_scroll(self) -> None:
+        if not self.winfo_exists():
+            return
+
+        self.smooth_scroll_after_id = ""
+
+        if self.target_scroll_amount != 0:
+            step = int(self.target_scroll_amount * 0.3)
+
+            if step == 0:
+                step = 1 if self.target_scroll_amount > 0 else -1
+
+            self.yview_scroll(step, "pixels")
+            self.target_scroll_amount -= step
+
+            y = self.yview()
+
+            if (step < 0 and y[0] <= 0.0) or (step > 0 and y[1] >= 1.0):
+                self.target_scroll_amount = 0
+
+        if self.target_yview_moveto >= 0:
+            current_y = self.yview()[0]
+
+            if self.yview()[1] >= 0.999:
+                self.target_yview_moveto = -1.0
+                self.see("end")
+            else:
+                diff = self.target_yview_moveto - current_y
+
+                if diff < 0.001:
+                    self.yview_moveto(self.target_yview_moveto)
+                    self.target_yview_moveto = -1.0
+                else:
+                    self.yview_moveto(current_y + diff * 0.2)
+
+        if self.target_scroll_amount != 0 or self.target_yview_moveto >= 0:
+            self.smooth_scroll_after_id = app.root.after(16, lambda: self.process_smooth_scroll())
+
     def to_bottom(self, check: bool = False) -> None:
         if check and (not self.auto_bottom):
             return
@@ -795,6 +836,16 @@ class Output(tk.Text):
 
             self.yview_scroll(amount, "units")
             self.adjust_smart_scroll("up")
+        elif args.smooth_scroll:
+            amount = 0 - args.scroll_pixels
+
+            if more:
+                amount -= args.scroll_pixels
+
+            self.target_scroll_amount += amount
+
+            if not self.smooth_scroll_after_id:
+                self.process_smooth_scroll()
         else:
             amount = 0 - args.scroll_pixels
 
@@ -816,6 +867,16 @@ class Output(tk.Text):
 
             self.yview_scroll(amount, "units")
             self.adjust_smart_scroll("down")
+        elif args.smooth_scroll:
+            amount = args.scroll_pixels
+
+            if more:
+                amount += args.scroll_pixels
+
+            self.target_scroll_amount += amount
+
+            if not self.smooth_scroll_after_id:
+                self.process_smooth_scroll()
         else:
             amount = args.scroll_pixels
 
