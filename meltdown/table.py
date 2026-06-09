@@ -3,6 +3,7 @@ from __future__ import annotations
 # Standard
 import re
 import json
+import shlex
 import textwrap
 import tkinter as tk
 from typing import Any
@@ -544,18 +545,16 @@ class Table(tk.Frame):
             if not entry_text:
                 return
 
-            if "{json}" in entry_text:  # noqa: RUF027
+            if "{json}" in entry_text:
                 if len(data) > 1:
                     headers = data[0]
                     obj_list = []
 
                     for row in data[1:]:
                         obj = {}
-
                         for i, h in enumerate(headers):
                             val = row[i] if i < len(row) else ""
                             obj[h] = val
-
                         obj_list.append(obj)
                     input_data = json.dumps(obj_list, indent=2)
                 else:
@@ -566,10 +565,11 @@ class Table(tk.Frame):
                 input_data = self.content
                 ext = "txt"
             else:
-                input_data = "\n".join("\t".join(row) for row in data)
+                input_data = "\n".join("\t".join(str(item) for item in row) for row in data)
                 ext = "tsv"
 
             path = app.save_temp_file(input_data, ext)
+            safe_path = shlex.quote(str(path))
             user_shell = utils.get_shell()
             parsed_cmd = entry_text
 
@@ -582,12 +582,12 @@ class Table(tk.Frame):
 
             for tp in types:
                 if tp in parsed_cmd:
-                    parsed_cmd = parsed_cmd.replace(tp, f"'{path}'")
+                    parsed_cmd = parsed_cmd.replace(tp, safe_path)
 
             if parsed_cmd != entry_text:
                 cmd = f"{parsed_cmd}; echo; read -p 'Press Enter to close...'"
             else:
-                cmd = f"cat '{path}' | {entry_text}; echo; read -p 'Press Enter to close...'"
+                cmd = f"cat {safe_path} | {entry_text}; echo; read -p 'Press Enter to close...'"
 
             term_cmd = utils.get_terminal()
 
