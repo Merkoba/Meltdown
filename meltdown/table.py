@@ -560,23 +560,29 @@ class Table(tk.Frame):
                     input_data = json.dumps(obj_list, indent=2)
                 else:
                     input_data = json.dumps(data, indent=2)
+
+                ext = "json"
             elif "{text}" in entry_text:
                 input_data = self.content
+                ext = "txt"
             else:
                 input_data = "\n".join("\t".join(row) for row in data)
+                ext = "tsv"
 
-            path = app.save_temp_file(input_data, "txt")
+            path = app.save_temp_file(input_data, ext)
             user_shell = utils.get_shell()
             parsed_cmd = entry_text
 
-            if "{json}" in parsed_cmd:  # noqa: RUF027
-                parsed_cmd = parsed_cmd.replace("{json}", f"'{path}'")  # noqa: RUF027
-            elif "{tsv}" in parsed_cmd:
-                parsed_cmd = parsed_cmd.replace("{tsv}", f"'{path}'")
-            elif "{text}" in parsed_cmd:
-                parsed_cmd = parsed_cmd.replace("{text}", f"'{path}'")
-            elif "{data}" in parsed_cmd:  # noqa: RUF027
-                parsed_cmd = parsed_cmd.replace("{data}", f"'{path}'")  # noqa: RUF027
+            types = [
+                "{json}",
+                "{tsv}",
+                "{text}",
+                "{data}",
+            ]
+
+            for tp in types:
+                if tp in parsed_cmd:
+                    parsed_cmd = parsed_cmd.replace(tp, f"'{path}'")
 
             if parsed_cmd != entry_text:
                 cmd = f"{parsed_cmd}; echo; read -p 'Press Enter to close...'"
@@ -596,8 +602,8 @@ class Table(tk.Frame):
 
     def show_pipe_info(self) -> None:
         msg = """Pipe this data into a command.
-You can use {{json}} or {{text}} as placeholders.
-For example: fx {{json}}
+You can use {{json}}, {{text}}, {{data}}.
+For example: fx {{json}} or vd --interactive {{data}}
 Or just the name of the program.
 It defaults to TSV (Tab Separated Values).""".format()
 
