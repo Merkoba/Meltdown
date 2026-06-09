@@ -236,13 +236,16 @@ class Table(tk.Frame):
 
             if data_rows:
 
-                def sort_key(row: list[str]) -> tuple[int, float | str]:
+                def sort_key(row: list[str]) -> tuple[int, Any]:
                     val = row[self.sort_col] if self.sort_col < len(row) else ""
 
                     try:
                         return (0, float(val))
                     except ValueError:
-                        return (1, val.lower())
+                        return (
+                            1,
+                            [int(c) if c.isdigit() else c.lower() for c in re.split(r"(\d+)", val)],
+                        )
 
                 sorted_data = sorted(
                     data_rows,
