@@ -3799,3 +3799,19 @@ Max number of lines the tables have
 Default: 16
 
 Type: int
+
+---
+
+### no-snippet-headers
+
+Don't show the top header on snippets
+
+Action: store_false
+
+---
+
+### no-table-headers
+
+Don't show the top header on tables
+
+Action: store_false
