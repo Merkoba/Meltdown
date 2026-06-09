@@ -23,6 +23,8 @@ class Table(tk.Frame):
         super().__init__(parent, borderwidth=0, highlightthickness=0)
         self.parent = parent
         self.last_width: int = -1
+        self.sort_col: int = -1
+        self.sort_reverse: bool = False
         self.content = content
         self.header = tk.Frame(self)
         self.header.configure(background=app.theme.snippet_header_background)
@@ -170,6 +172,15 @@ class Table(tk.Frame):
             if t != widget:
                 t.tag_remove("sel", "1.0", "end")
 
+    def sort_by_col(self, col_idx: int) -> None:
+        if getattr(self, "sort_col", -1) == col_idx:
+            self.sort_reverse = not getattr(self, "sort_reverse", False)
+        else:
+            self.sort_col = col_idx
+            self.sort_reverse = False
+
+        self.update_content(self.content)
+
     def update_content(self, content: str) -> None:
         self.content = content
 
@@ -203,6 +214,51 @@ class Table(tk.Frame):
 
         self.parsed_rows = rows
         self.is_separator_row = is_separator_row
+
+        if getattr(self, "sort_col", -1) >= 0:
+            data_rows = []
+            passed_first_header = False
+
+            for r_idx, row in enumerate(rows):
+                if is_separator_row[r_idx]:
+                    passed_first_header = True
+                    continue
+
+                if not passed_first_header:
+                    continue
+
+                data_rows.append(row)
+
+            if data_rows:
+                def sort_key(row: list[str]) -> tuple[int, float | str]:
+                    val = row[self.sort_col] if self.sort_col < len(row) else ""
+
+                    try:
+                        return (0, float(val))
+                    except ValueError:
+                        return (1, val.lower())
+
+                sorted_data = sorted(data_rows, key=sort_key, reverse=getattr(self, "sort_reverse", False))
+                new_rows = []
+                data_idx = 0
+                passed_first_header_2 = False
+
+                for r_idx, row in enumerate(rows):
+                    if is_separator_row[r_idx]:
+                        passed_first_header_2 = True
+                        new_rows.append(row)
+                        continue
+
+                    if not passed_first_header_2:
+                        new_rows.append(row)
+                        continue
+
+                    new_rows.append(sorted_data[data_idx])
+                    data_idx += 1
+
+                rows = new_rows
+                self.parsed_rows = rows
+
         num_cols = max((len(r) for r in rows), default=0)
 
         if num_cols == 0:
@@ -276,11 +332,17 @@ class Table(tk.Frame):
                     highlightthickness=0,
                     padx=6,
                     pady=4,
+                    cursor="hand2" if is_header else "xterm",
                 )
 
                 t.insert("1.0", "\n".join(lines))
                 t.configure(state="disabled")
-                t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))  # type: ignore
+
+                if is_header:
+                    t.bind("<1>", lambda e, col=c_idx: self.sort_by_col(col))
+                else:
+                    t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))  # type: ignore
+
                 t.bind("<Button-4>", lambda e: self.scroll_up())
                 t.bind("<Button-5>", lambda e: self.scroll_down())
                 t.bind("<Shift-Button-4>", lambda e: self.scroll_left())
