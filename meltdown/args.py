@@ -406,7 +406,7 @@ class Args:
         self.table_headers = True
         self.prompt_snippets = True
         self.prompt_snippets_lines = 5
-        self.prompt_snippets_chars = 500
+        self.prompt_snippets_chars = 1000
 
     def parse(self) -> None:
         self.fill_functions()
