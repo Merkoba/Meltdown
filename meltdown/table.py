@@ -188,11 +188,6 @@ class Table(tk.Frame):
 
     def update_content(self, content: str) -> None:
         self.content = content
-
-        for widget in self.grid_frame.winfo_children():
-            widget.destroy()
-
-        self.cells = []
         raw_lines = content.strip().split("\n")
         rows: list[list[str]] = []
         is_separator_row = []
@@ -279,6 +274,11 @@ class Table(tk.Frame):
         num_cols = max((len(r) for r in rows), default=0)
 
         if num_cols == 0:
+            for widget in self.grid_frame.winfo_children():
+                widget.destroy()
+
+            self.cells = []
+            self.last_num_cols = 0
             return
 
         for row in rows:
@@ -296,6 +296,43 @@ class Table(tk.Frame):
 
         max_col_chars = 150
         col_widths = [min(w, max_col_chars) for w in col_max_chars]
+        expected_cells_count = sum(1 for r_idx, _ in enumerate(rows) if not is_separator_row[r_idx]) * num_cols
+
+        if hasattr(self, "cells") and len(self.cells) == expected_cells_count and getattr(self, "last_num_cols", 0) == num_cols:
+            for c_idx, w in enumerate(col_widths):
+                self.grid_frame.grid_columnconfigure(c_idx, weight=w)
+
+            cell_idx = 0
+
+            for r_idx, row in enumerate(rows):
+                if is_separator_row[r_idx]:
+                    continue
+
+                for c_idx, cell in enumerate(row):
+                    w = col_widths[c_idx]
+
+                    lines = (
+                        textwrap.wrap(cell, width=w, break_long_words=True)
+                        if cell
+                        else [""]
+                    )
+
+                    h = max(1, len(lines))
+                    t = self.cells[cell_idx]
+                    t.configure(state="normal")
+                    t.delete("1.0", "end")
+                    t.insert("1.0", "\n".join(lines))
+                    t.configure(state="disabled", width=w, height=h)
+                    cell_idx += 1
+
+            self.update_size()
+            return
+
+        for widget in self.grid_frame.winfo_children():
+            widget.destroy()
+
+        self.cells = []
+        self.last_num_cols = num_cols
         row_count = 0
 
         for r_idx, row in enumerate(rows):
