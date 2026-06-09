@@ -394,6 +394,8 @@ class Table(tk.Frame):
 
                 if is_header:
                     t.bind("<1>", lambda e, col=c_idx: self.sort_by_col(col))  # type: ignore
+                    t.bind("<Double-Button-1>", lambda e, col=c_idx: (self.sort_by_col(col), "break")[1])  # type: ignore
+                    t.bind("<Triple-Button-1>", lambda e, col=c_idx: (self.sort_by_col(col), "break")[1])  # type: ignore
                 else:
                     t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))  # type: ignore
 
