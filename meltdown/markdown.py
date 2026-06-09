@@ -149,7 +149,7 @@ class Markdown:
         # (when immediately followed by the closing fence). Restrict only backticks
         # and newlines here to avoid breaking fence detection.
         # Allow optional leading whitespace before closing backticks to support indented fences.
-        Markdown.pattern_snippets = rf"^{opt_m_resp}\s*{tick}{{3}}([^`\n]*)(?:\n|{tick}{{3}})(?=((?:(?![ \t]*{tick}{{3}})[^{tick}\n]+|\n|(?!^{opt_m_resp}\s*{tick}{{3}}){tick}{{1,2}}|(?!{tick}{{3}}[^{tick}]){tick}{{3}})*))\2\s*(?:{tick}{{3}}|$)\s*$"
+        Markdown.pattern_snippets = rf"^{opt_m_resp}\s*(?P<fence>{tick}{{3,}})(?P<language>[^`\n]*)(?:\n|(?P=fence))(?=(?P<content>(?:(?![ \t]*(?P=fence))[^{tick}\n]+|\n|(?!^{opt_m_resp}\s*(?P=fence)){tick}+|(?!(?P=fence)[^{tick}])(?P=fence))*))(?P=content)\s*(?:(?P=fence)|$)\s*$"
 
         # Uselink with the special chars
         Markdown.pattern_uselink = char_regex_1(args.uselink)
@@ -326,6 +326,10 @@ class Markdown:
         return False
 
     def format_section(self, who: str, start_ln: int, end_ln: int) -> None:
+        if (who == "user") and args.prompt_snippets:
+            if self.replace_prompt(start_ln, end_ln, who):
+                end_ln = self.next_marker(start_ln)
+
         if self.enabled(who, "think"):
             if self.replace_think(start_ln, end_ln, who):
                 end_ln = self.next_marker(start_ln)
@@ -559,7 +563,7 @@ class Markdown:
         m_resp_esc = re.escape(m_resp_raw) if m_resp_raw else ""
         opt_m = rf"(?:{m_resp_esc})?" if m_resp_esc else ""
 
-        for fence_match in re.finditer(rf"^{opt_m}\s*```", ctext, flags=re.MULTILINE):
+        for fence_match in re.finditer(rf"^{opt_m}\s*`{{3,}}", ctext, flags=re.MULTILINE):
             fence_pos = fence_match.start()
             fence_ranges.append(fence_pos)
 
@@ -576,15 +580,16 @@ class Markdown:
             if inside_outer_fence(match_.start(0)):
                 continue
 
-            language = match_.group(1)
-            content = match_.group(2)
+            language = match_.group("language")
+            content = match_.group("content")
+            fence = match_.group("fence")
 
             # Determine whether this is an inline fenced snippet like ```something here```
             # In that case, group(1) was mistakenly captured as the language; treat it as content.
             try:
                 match_str = match_.group(0)
-                ticks_start_rel = match_str.find("```")
-                open_ticks_end = match_.start(0) + ticks_start_rel + 3
+                ticks_start_rel = match_str.find(fence)
+                open_ticks_end = match_.start(0) + ticks_start_rel + len(fence)
 
                 # Next character after the "language" capture
                 after_lang_idx = open_ticks_end + (len(language) if language else 0)
@@ -646,7 +651,8 @@ class Markdown:
                 f"{match.start_line.split('.')[0]}.end",
             )
 
-            tick_index = line_content.find("```")
+            tick_match = re.search(r"`{3,}", line_content)
+            tick_index = tick_match.start() if tick_match else -1
 
             if tick_index != -1:
                 # Use the actual position of backticks in the widget
@@ -1162,6 +1168,24 @@ class Markdown:
         self.insert_first(start_ln, end_ln, text)
         return True
 
+    def replace_prompt(self, start_ln: int, end_ln: int, who: str) -> bool:
+        lines = self.get_lines(start_ln, end_ln, who)
+
+        if not lines or not any(line.strip() for line in lines):
+            return False
+
+        max_backticks = 2
+
+        for line in lines:
+            for match in re.finditer(r"`+", line):
+                max_backticks = max(max_backticks, len(match.group(0)))
+
+        fence = "`" * max(3, max_backticks + 1)
+        new_lines = ["", fence] + lines + [fence]
+        text = "\n".join(new_lines).rstrip() + "\n"
+        self.insert_first(start_ln, end_ln, text)
+        return True
+
     def replace_think(self, start_ln: int, end_ln: int, who: str) -> bool:
         lines = self.get_lines(start_ln, end_ln, who)
         new_lines = []
@@ -1173,11 +1197,24 @@ class Markdown:
         end = args.markdown_think_end
         start_index = 0
         end_index = 0
+        max_backticks = 2
+        in_think = False
+
+        for line in lines:
+            if line == config.think_token_start:
+                in_think = True
+            elif line == config.think_token_end:
+                in_think = False
+            elif in_think:
+                for match in re.finditer(r"`+", line):
+                    max_backticks = max(max_backticks, len(match.group(0)))
+
+        fence = "`" * max(3, max_backticks + 1)
 
         for i, line in enumerate(lines):
             if line == config.think_token_start:
                 if args.thought_snippets:
-                    new_lines.append("```Thoughts")
+                    new_lines.append(f"{fence}Thoughts")
                 else:
                     new_lines.append(f"{Output.marker_thinking}{start}")
 
@@ -1191,7 +1228,7 @@ class Markdown:
                     new_lines.pop()
 
                 if args.thought_snippets:
-                    token = "```"
+                    token = fence
                 else:
                     token = f"{Output.marker_response}{end}"
 

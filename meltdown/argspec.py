@@ -2454,6 +2454,12 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "no_prompt_snippets",
+            action="store_false",
+            info="Don't enclose user prompts in a snippet",
+        )
+
+        self.add_argument(
             "tables_wheel_horizontal",
             action="store_true",
             info="Allow horizontal wheel on tables",

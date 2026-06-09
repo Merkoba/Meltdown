@@ -403,6 +403,7 @@ class Args:
         self.terminal = ""
         self.snippet_headers = True
         self.table_headers = True
+        self.prompt_snippets = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -411,6 +412,7 @@ class Args:
         for attr_name, attr_value in vars(self).items():
             app.argspec.defaults[attr_name] = attr_value
 
+        # Add here accumulative or negation
         other_name = [
             ("alias", "aliases"),
             ("file", "files"),
@@ -521,11 +523,13 @@ class Args:
             ("no_thought_snippets", "thought_snippets"),
             ("no_snippet_headers", "snippet_headers"),
             ("no_table_headers", "table_headers"),
+            ("no_prompt_snippets", "prompt_snippets"),
         ]
 
         for r_item in other_name:
             app.arguments.get_value(*r_item)
 
+        # Add values or enablers
         normals = [
             "debug",
             "maximize",
