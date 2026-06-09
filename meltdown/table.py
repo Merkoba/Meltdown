@@ -244,7 +244,10 @@ class Table(tk.Frame):
                     except ValueError:
                         return (
                             1,
-                            [int(c) if c.isdigit() else c.lower() for c in re.split(r"(\d+)", val)],
+                            [
+                                int(c) if c.isdigit() else c.lower()
+                                for c in re.split(r"(\d+)", val)
+                            ],
                         )
 
                 sorted_data = sorted(
