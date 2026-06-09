@@ -2464,3 +2464,9 @@ A signals file can look like this:
             type=str,
             info="Which terminal to prefer when running commands",
         )
+
+        self.add_argument(
+            "tables_max_lines",
+            type=int,
+            info="Max number of lines the tables have",
+        )

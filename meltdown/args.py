@@ -398,6 +398,7 @@ class Args:
         self.thought_snippets = True
         self.tables_wheel_vertical = False
         self.tables_wheel_horizontal = False
+        self.tables_max_lines = 16
         self.terminal = ""
 
     def parse(self) -> None:
@@ -798,6 +799,7 @@ class Args:
             "llamacpp_url",
             "tables_wheel_horizontal",
             "tables_wheel_vertical",
+            "tables_max_lines",
             "terminal",
         ]
 

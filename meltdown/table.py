@@ -318,7 +318,7 @@ class Table(tk.Frame):
             req_height = self.grid_frame.winfo_reqheight()
 
             try:
-                max_lines = args.snippets_max_lines
+                max_lines = args.tables_max_lines
             except Exception:
                 max_lines = 20
 

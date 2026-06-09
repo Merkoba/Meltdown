@@ -889,7 +889,7 @@ class Markdown:
         if not matches:
             return False
 
-        from .tables import Table
+        from .table import Table
 
         if not hasattr(self.widget, "original_tables"):
             self.widget.original_tables = {}
