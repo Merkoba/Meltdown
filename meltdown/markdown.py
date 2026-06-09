@@ -1176,7 +1176,9 @@ class Markdown:
         if (not lines) or (not any(line.strip() for line in lines)):
             return False
 
-        if len(lines) < args.prompt_snippets_lines:
+        real_lines = [line.strip() for line in lines if line.strip()]
+
+        if len(real_lines) < args.prompt_snippets_lines:
             prompt_len = sum(len(line) for line in lines)
 
             if prompt_len < args.prompt_snippets_chars:
