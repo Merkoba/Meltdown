@@ -563,7 +563,9 @@ class Markdown:
         m_resp_esc = re.escape(m_resp_raw) if m_resp_raw else ""
         opt_m = rf"(?:{m_resp_esc})?" if m_resp_esc else ""
 
-        for fence_match in re.finditer(rf"^{opt_m}\s*`{{3,}}", ctext, flags=re.MULTILINE):
+        for fence_match in re.finditer(
+            rf"^{opt_m}\s*`{{3,}}", ctext, flags=re.MULTILINE
+        ):
             fence_pos = fence_match.start()
             fence_ranges.append(fence_pos)
 
@@ -1187,7 +1189,7 @@ class Markdown:
                 max_backticks = max(max_backticks, len(match.group(0)))
 
         fence = "`" * max(3, max_backticks + 1)
-        new_lines = ["", f"{fence}Prompt"] + lines + [fence]
+        new_lines = ["", f"{fence}Prompt", *lines, fence]
         text = "\n".join(new_lines).rstrip() + "\n"
         self.insert_first(start_ln, end_ln, text)
         return True

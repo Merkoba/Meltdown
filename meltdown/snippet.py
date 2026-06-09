@@ -354,8 +354,8 @@ class Snippet(tk.Frame):
         if hasattr(self, "header_run_python"):
             self.header_run_python.bind("<Button-1>", lambda e: self.run_python())
 
-        self.header_use.bind("<Button-1>", lambda e: self.use_variable())
         self.header_view.bind("<Button-1>", lambda e: self.view_text())
+        self.header_use.bind("<Button-1>", lambda e: self.use_variable())
         self.header_select.bind("<Button-1>", lambda e: self.select_all())
         self.header_find.bind("<Button-1>", lambda e: self.find())
         self.text.bind("<Motion>", lambda e: self.on_motion(e))

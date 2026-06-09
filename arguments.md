@@ -3388,6 +3388,16 @@ Type: int
 
 ---
 
+### snippets-max-lines-prompt
+
+Max number of lines a snippet has before overflow when they are prompts
+
+Default: 4
+
+Type: int
+
+---
+
 ### snippets-wheel-vertical
 
 Enable vertical scrollwheel on snippets
@@ -3759,6 +3769,34 @@ Action: store_false
 Don't enclose the thoughts in snippets
 
 Action: store_false
+
+---
+
+### no-prompt-snippets
+
+Don't enclose user prompts in a snippet
+
+Action: store_false
+
+---
+
+### prompt-snippets-lines
+
+Minimum number of lines to wrap prompt in a snippet
+
+Default: 5
+
+Type: int
+
+---
+
+### prompt-snippets-chars
+
+Minimum number of characters to wrap prompt in a snippet
+
+Default: 250
+
+Type: int
 
 ---
 
