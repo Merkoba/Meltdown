@@ -55,6 +55,7 @@ class InputBox(TextInput):
 
         self.bind("<KeyRelease>", lambda e: self.on_key_release(e))
         self.bind("<Button-1>", lambda e: self.on_click_custom(e))
+        self.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
         self.bind("<B1-Motion>", lambda e: self.on_drag_custom(e))
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
         self.bind("<FocusIn>", lambda e: self.on_focus_in())
@@ -77,6 +78,18 @@ class InputBox(TextInput):
             self.dnd_bind("<<DropEnter>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<DropLeave>>", lambda e: "break")  # type: ignore
             self.dnd_bind("<<Drop>>", self.on_drop)  # type: ignore
+
+    def on_double_click(self, event: Any) -> str:
+        idx = self.index(f"@{event.x},{event.y}")
+        dline = self.dlineinfo(idx)
+
+        if dline:
+            x, y, w, h, baseline = dline
+
+            if event.x > x + w:
+                return "break"
+
+        return ""
 
     def increase_font(self) -> str:
         from .display import display
