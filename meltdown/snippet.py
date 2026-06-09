@@ -110,7 +110,10 @@ class Snippet(tk.Frame):
 
         self.header_view = SnippetButton(self.header, app.lang("cmd_view"))
         self.header_use = SnippetButton(self.header, app.lang("menu_use"))
-        self.header.pack(side=tk.TOP, fill=tk.X)
+
+        if args.snippet_headers:
+            self.header.pack(side=tk.TOP, fill=tk.X)
+
         self.text_container = tk.Frame(self)
         self.text_container.configure(background=app.theme.snippet_background)
 

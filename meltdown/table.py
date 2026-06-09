@@ -47,7 +47,10 @@ class Table(tk.Frame):
         self.header_view = SnippetLabel(self.header, app.lang("table_data"))
         self.header_view.configure(cursor="arrow")
         self.header_view.pack(side=tk.LEFT)
-        self.header.pack(side=tk.TOP, fill=tk.X)
+
+        if args.table_headers:
+            self.header.pack(side=tk.TOP, fill=tk.X)
+
         self.container = tk.Frame(self, cursor="arrow")
         self.container.configure(background=app.theme.snippet_background)
 

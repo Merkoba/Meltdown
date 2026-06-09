@@ -401,6 +401,8 @@ class Args:
         self.tables_wheel_horizontal = False
         self.tables_max_lines = 16
         self.terminal = ""
+        self.snippet_headers = True
+        self.table_headers = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -517,6 +519,8 @@ class Args:
             ("no_link_images", "link_images"),
             ("no_clear_model_picker", "clear_model_picker"),
             ("no_thought_snippets", "thought_snippets"),
+            ("no_snippet_headers", "snippet_headers"),
+            ("no_table_headers", "table_headers"),
         ]
 
         for r_item in other_name:

@@ -2476,3 +2476,15 @@ A signals file can look like this:
             type=int,
             info="Max number of lines the tables have",
         )
+
+        self.add_argument(
+            "no_snippet_headers",
+            action="store_false",
+            info="Don't show the top header on snippets",
+        )
+
+        self.add_argument(
+            "no_table_headers",
+            action="store_false",
+            info="Don't show the top header on tables",
+        )
