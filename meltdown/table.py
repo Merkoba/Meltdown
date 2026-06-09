@@ -26,24 +26,29 @@ class Table(tk.Frame):
         self.sort_col: int = -1
         self.sort_reverse: bool = False
         self.content = content
-        self.header = tk.Frame(self)
+        self.header = tk.Frame(self, cursor="arrow")
         self.header.configure(background=app.theme.snippet_header_background)
         self.header_pipe = SnippetButton(self.header, "Pipe")
+        self.header_pipe.configure(cursor="arrow")
         self.header_pipe.bind("<Button-1>", lambda e: self.pipe())
         self.header_pipe.pack(side=tk.RIGHT)
         self.header_copy_text = SnippetButton(self.header, app.lang("menu_copy_text"))
+        self.header_copy_text.configure(cursor="arrow")
         self.header_copy_text.bind("<Button-1>", lambda e: utils.copy(self.content))
         self.header_copy_text.pack(side=tk.RIGHT)
         self.header_copy_tsv = SnippetButton(self.header, app.lang("menu_copy_tsv"))
+        self.header_copy_tsv.configure(cursor="arrow")
         self.header_copy_tsv.bind("<Button-1>", lambda e: self.copy_tsv())
         self.header_copy_tsv.pack(side=tk.RIGHT)
         self.header_copy_json = SnippetButton(self.header, app.lang("menu_copy_json"))
+        self.header_copy_json.configure(cursor="arrow")
         self.header_copy_json.bind("<Button-1>", lambda e: self.copy_json())
         self.header_copy_json.pack(side=tk.RIGHT)
         self.header_view = SnippetLabel(self.header, app.lang("table_data"))
+        self.header_view.configure(cursor="arrow")
         self.header_view.pack(side=tk.LEFT)
         self.header.pack(side=tk.TOP, fill=tk.X)
-        self.container = tk.Frame(self, cursor="xterm")
+        self.container = tk.Frame(self, cursor="arrow")
         self.container.configure(background=app.theme.snippet_background)
 
         self.canvas = tk.Canvas(
@@ -51,7 +56,7 @@ class Table(tk.Frame):
             highlightthickness=0,
             borderwidth=0,
             background=app.theme.snippet_background,
-            cursor="xterm",
+            cursor="arrow",
         )
 
         self.scrollbar_y = ttk.Scrollbar(
@@ -75,7 +80,7 @@ class Table(tk.Frame):
         )
 
         self.grid_frame = tk.Frame(
-            self.canvas, background=app.theme.background_color, cursor="xterm"
+            self.canvas, background=app.theme.background_color, cursor="arrow"
         )
 
         self.canvas_window = self.canvas.create_window(
@@ -338,7 +343,7 @@ class Table(tk.Frame):
                     highlightthickness=0,
                     padx=6,
                     pady=4,
-                    cursor="hand2" if is_header else "xterm",
+                    cursor="arrow" if is_header else "xterm",
                 )
 
                 t.insert("1.0", "\n".join(lines))
