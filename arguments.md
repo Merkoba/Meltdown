@@ -1570,6 +1570,14 @@ Type: int
 
 ---
 
+### no-smooth-scroll
+
+Don't smoothly scroll instead of jumping pixels
+
+Action: store_false
+
+---
+
 ### smart-scroll
 
 Scroll by whole lines instead of pixels for a cleaner view
@@ -3781,3 +3789,13 @@ Which terminal to prefer when running commands
 Default: [Empty string]
 
 Type: str
+
+---
+
+### tables-max-lines
+
+Max number of lines the tables have
+
+Default: 16
+
+Type: int
