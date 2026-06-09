@@ -3794,7 +3794,7 @@ Type: int
 
 Minimum number of characters to wrap prompt in a snippet
 
-Default: 250
+Default: 1000
 
 Type: int
 
