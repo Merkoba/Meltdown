@@ -470,7 +470,7 @@ class App:
         from .files import files
 
         tmpdir = tempfile.gettempdir()
-        name = f"mlt_file_{utils.now_int()}.txt"
+        name = f"{self.temp_file_name}.txt"
         path = Path(tmpdir, name)
         files.write(path, text)
         self.run_command([cmd, str(path)])
@@ -1121,10 +1121,15 @@ class App:
             ext = "txt"
 
         tmpdir = tempfile.gettempdir()
-        name = f"mlt_file_{utils.now_int()}.{ext}"
+        name = f"{self.temp_file_name()}.{ext}"
         path = Path(tmpdir, name)
         files.write(path, text)
         return path
+
+    def temp_file_name(self) -> str:
+        date = utils.now_int()
+        word = utils.random_word()
+        return f"mlt_file_{date}_{word}"
 
     def update_input(self) -> None:
         from .inputcontrol import inputcontrol

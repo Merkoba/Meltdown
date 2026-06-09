@@ -4,11 +4,9 @@ from __future__ import annotations
 import re
 import json
 import textwrap
-import tempfile
 import tkinter as tk
 from typing import Any
 from tkinter import ttk
-from pathlib import Path
 
 # Modules
 from .app import app
@@ -567,10 +565,7 @@ class Table(tk.Frame):
             else:
                 input_data = "\n".join("\t".join(row) for row in data)
 
-            tmpdir = tempfile.gettempdir()
-            name = f"mlt_pipe_{utils.now_int()}.txt"
-            path = Path(tmpdir, name)
-            path.write_text(input_data, encoding="utf-8")
+            path = app.save_temp_file(input_data, "txt")
             user_shell = utils.get_shell()
             parsed_cmd = entry_text
 
