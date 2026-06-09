@@ -552,9 +552,11 @@ class Table(tk.Frame):
 
                     for row in data[1:]:
                         obj = {}
+
                         for i, h in enumerate(headers):
                             val = row[i] if i < len(row) else ""
                             obj[h] = val
+
                         obj_list.append(obj)
                     input_data = json.dumps(obj_list, indent=2)
                 else:
@@ -565,7 +567,10 @@ class Table(tk.Frame):
                 input_data = self.content
                 ext = "txt"
             else:
-                input_data = "\n".join("\t".join(str(item) for item in row) for row in data)
+                input_data = "\n".join(
+                    "\t".join(str(item) for item in row) for row in data
+                )
+
                 ext = "tsv"
 
             path = app.save_temp_file(input_data, ext)

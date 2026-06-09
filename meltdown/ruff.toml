@@ -48,3 +48,6 @@ ignore = [
 exclude = [
     "tests.py",
 ]
+
+[lint.per-file-ignores]
+"table.py" = ["RUF027"]
