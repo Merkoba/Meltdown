@@ -362,6 +362,7 @@ class Table(tk.Frame):
             )
 
             width_pixels = int(width_pixels * 0.98)
+            canvas_width = width_pixels
 
             if args.scrollbars:
                 sb_width = self.scrollbar_y.winfo_width()
@@ -369,7 +370,7 @@ class Table(tk.Frame):
                 if sb_width < 2:
                     sb_width = self.scrollbar_y.winfo_reqwidth()
 
-                width_pixels -= sb_width
+                canvas_width -= sb_width
 
             if self.last_width == width_pixels:
                 return
@@ -384,7 +385,26 @@ class Table(tk.Frame):
             except Exception:
                 max_lines = 20
 
-            max_h = max_lines * 26
+            row_heights: dict[int, int] = {}
+
+            for widget in self.grid_frame.winfo_children():
+                try:
+                    info = widget.grid_info()
+
+                    if "row" in info:
+                        r = int(info["row"])
+                        h = widget.winfo_reqheight() + 2
+
+                        if r not in row_heights or h > row_heights[r]:
+                            row_heights[r] = h
+                except Exception:
+                    pass
+
+            if row_heights:
+                sorted_rows = [h for _, h in sorted(row_heights.items())]
+                max_h = sum(sorted_rows[:max_lines])
+            else:
+                max_h = max_lines * 38
 
             if req_height > max_h:
                 req_height = max_h
@@ -393,8 +413,8 @@ class Table(tk.Frame):
             self.container.configure(width=width_pixels, height=req_height)
             self.configure(width=width_pixels)
 
-            if self.grid_frame.winfo_reqwidth() < width_pixels:
-                self.canvas.itemconfig(self.canvas_window, width=width_pixels)
+            if self.grid_frame.winfo_reqwidth() < canvas_width:
+                self.canvas.itemconfig(self.canvas_window, width=canvas_width)
             else:
                 self.canvas.itemconfig(self.canvas_window, width="")
         except tk.TclError:
