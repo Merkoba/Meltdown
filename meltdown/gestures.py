@@ -15,7 +15,7 @@ class Gestures:
     def __init__(
         self,
         widget: tk.Widget,
-        text: tk.Text,
+        text: tk.Text | None,
         on_right_click: Callable[..., Any],
     ) -> None:
         self.on_right_click = on_right_click
@@ -76,5 +76,5 @@ class Gestures:
 
                 return
 
-        if event.widget == self.text:
+        if getattr(self, "text", None) is None or event.widget == self.text:
             self.on_right_click(event)

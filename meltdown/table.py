@@ -15,6 +15,7 @@ from .args import args
 from .utils import utils
 from .dialogs import Dialog, Commands
 from .snippet import SnippetLabel, SnippetButton
+from .gestures import Gestures
 
 
 class Table(tk.Frame):
@@ -114,6 +115,12 @@ class Table(tk.Frame):
             widget.bind("<Shift-Button-4>", lambda e: self.scroll_left())
             widget.bind("<Shift-Button-5>", lambda e: self.scroll_right())
             widget.bind("<Button-1>", self.clear_selection)
+
+        self.gestures = Gestures(self, None, self.on_right_click)
+
+    def on_right_click(self, event: tk.Event) -> None:
+        if isinstance(event.widget, tk.Text):
+            self.parent.on_right_click(event, event.widget)
 
     def on_enter(self) -> None:
         pass
@@ -427,6 +434,9 @@ class Table(tk.Frame):
                 t.grid(row=row_count, column=c_idx, padx=1, pady=1, sticky="nsew")
                 self.grid_frame.grid_columnconfigure(c_idx, weight=w)
                 self.cells.append(t)
+
+                if hasattr(self, "gestures"):
+                    self.gestures.bind(t)
 
             row_count += 1
 
