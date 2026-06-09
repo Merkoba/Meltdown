@@ -371,6 +371,7 @@ og opdater widgets"""
         self.noun_text = "tekst"
         self.table_data = "Tabel"
         self.explain_this = "Forklar dette ?"
+        self.noun_prompt = "Prompt"
         self.tip_main_menu = "Open the main menu"
         self.tip_models_menu = "Open the model menu"
         self.tip_tab_menu = """Show the tabs menu

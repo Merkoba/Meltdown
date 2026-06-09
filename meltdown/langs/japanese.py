@@ -375,6 +375,7 @@ class LanguageJapanese(Language):
         self.noun_text = "テキスト"
         self.table_data = "表"
         self.explain_this = "これを説明する ?"
+        self.noun_prompt = "プロンプト"
         middleprev = "ミドルクリックで前を検索"
         scroll = "右クリックで1ステップスクロール。ホイールでスクロール。ミドルクリックで自動スクロール"
         tab_btns = "Shiftクリックでスクロール。Ctrlクリックで移動"

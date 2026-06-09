@@ -370,6 +370,7 @@ class LanguageRussian(Language):
         self.noun_text = "текст"
         self.table_data = "Таблица"
         self.explain_this = "Объяснить это ?"
+        self.noun_prompt = "Промпт"
         middleprev = "Средний клик для поиска предыдущего"
         scroll = "Правый клик для прокрутки на шаг. Колесико для прокрутки. Средний клик для автопрокрутки"
         tab_btns = "Shift клик для прокрутки. Ctrl клик для перемещения"

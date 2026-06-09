@@ -371,6 +371,7 @@ ja päivittää widgetit"""
         self.noun_text = "teksti"
         self.table_data = "Taulukko"
         self.explain_this = "Selitä tämä ?"
+        self.noun_prompt = "Kehote"
         self.tip_main_menu = "Avaa päävalikko"
         self.tip_models_menu = "Avaa mallivalikko"
         self.tip_tab_menu = """Näytä välilehdet-valikko

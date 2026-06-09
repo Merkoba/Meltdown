@@ -366,6 +366,7 @@ class LanguageHindi(Language):
         self.noun_text = "पाठ"
         self.table_data = "तालिका"
         self.explain_this = "इसे समझाएं ?"
+        self.noun_prompt = "प्रॉम्प्ट"
         middleprev = "पिछला खोजने के लिए मध्य क्लिक"
         scroll = "एक कदम स्क्रॉल करने के लिए राइट क्लिक। स्क्रॉल करने के लिए व्हील। ऑटोज़्क्रोल के लिए मध्य क्लिक"
         tab_btns = "स्क्रॉल करने के लिए शिफ्ट क्लिक। स्थानांतरित करने के लिए Ctrl क्लिक"

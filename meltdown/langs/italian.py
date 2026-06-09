@@ -368,6 +368,7 @@ Puoi inserire più frammenti nello stesso prompt.
         self.noun_text = "testo"
         self.table_data = "Tabella"
         self.explain_this = "Spiega questo ?"
+        self.noun_prompt = "Prompt"
         middleprev = "Clic centrale per trovare il precedente"
         scroll = "Clic destro per scorrere di un passo. Rotellina per scorrere. Clic centrale per scorrimento automatico"
         tab_btns = "Maiusc + clic per scorrere. Ctrl + clic per spostare"

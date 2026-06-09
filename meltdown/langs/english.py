@@ -1,5 +1,11 @@
 from .language import Language
 
+# These are translations for an LLM client software.
+# Users make prompts and the AI responds.
+# There are various related GUI elements and messages.
+# This is the english language file.
+# All other language files are based on this one.
+
 
 class LanguageEnglish(Language):
     def __init__(self) -> None:

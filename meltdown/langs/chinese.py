@@ -367,6 +367,7 @@ class LanguageChinese(Language):
         self.noun_text = "文本"
         self.table_data = "表格"
         self.explain_this = "解释这个 ?"
+        self.noun_prompt = "提示词"
         middleprev = "中键点击查找上一个"
         scroll = "右键点击滚动一步。滚轮滚动。中键点击自动滚动"
         tab_btns = "Shift点击滚动。Ctrl点击移动"
