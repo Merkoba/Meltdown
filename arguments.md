@@ -2348,9 +2348,9 @@ Type: str
 
 ---
 
-### llamacpp-url
+### llama-server
 
-URL for llama.cpp server API
+URL for the llama server API
 
 Default: [Empty string]
 
