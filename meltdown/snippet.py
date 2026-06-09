@@ -109,8 +109,8 @@ class Snippet(tk.Frame):
         if args.snippet_button_shell:
             self.header_run_shell = SnippetButton(self.header, "Shell")
 
-        self.header_view = SnippetButton(self.header, app.lang("cmd_view"))
         self.header_use = SnippetButton(self.header, app.lang("menu_use"))
+        self.header_view = SnippetButton(self.header, app.lang("cmd_view"))
 
         if args.snippet_headers:
             self.header.pack(side=tk.TOP, fill=tk.X)
