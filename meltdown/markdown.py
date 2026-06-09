@@ -1171,8 +1171,14 @@ class Markdown:
     def replace_prompt(self, start_ln: int, end_ln: int, who: str) -> bool:
         lines = self.get_lines(start_ln, end_ln, who)
 
-        if not lines or not any(line.strip() for line in lines):
+        if (not lines) or (not any(line.strip() for line in lines)):
             return False
+
+        if len(lines) < args.prompt_snippets_lines:
+            prompt_len = sum(len(line) for line in lines)
+
+            if prompt_len < args.prompt_snippets_chars:
+                return False
 
         max_backticks = 2
 
@@ -1181,7 +1187,7 @@ class Markdown:
                 max_backticks = max(max_backticks, len(match.group(0)))
 
         fence = "`" * max(3, max_backticks + 1)
-        new_lines = ["", fence] + lines + [fence]
+        new_lines = ["", f"{fence}Prompt"] + lines + [fence]
         text = "\n".join(new_lines).rstrip() + "\n"
         self.insert_first(start_ln, end_ln, text)
         return True

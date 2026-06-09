@@ -351,6 +351,7 @@ class Args:
         self.snippet_button_python = True
         self.snippets_max_lines = 16
         self.snippets_max_lines_thoughts = 4
+        self.snippets_max_lines_prompt = 4
         self.snippets_wheel_vertical = False
         self.snippets_wheel_horizontal = False
         self.clear_files_on_submit = True
@@ -404,6 +405,8 @@ class Args:
         self.snippet_headers = True
         self.table_headers = True
         self.prompt_snippets = True
+        self.prompt_snippets_lines = 5
+        self.prompt_snippets_chars = 250
 
     def parse(self) -> None:
         self.fill_functions()
@@ -777,6 +780,7 @@ class Args:
             "strip_thoughts_views",
             "snippets_max_lines",
             "snippets_max_lines_thoughts",
+            "snippets_max_lines_prompt",
             "snippets_wheel_vertical",
             "snippets_wheel_horizontal",
             "uselink",
@@ -802,6 +806,8 @@ class Args:
             "highlight_protection",
             "smart_scroll",
             "bottom_magnet_lines",
+            "prompt_snippets_lines",
+            "prompt_snippets_chars",
             "upload_thoughts",
             "model_fallbacks",
             "model_as_name",

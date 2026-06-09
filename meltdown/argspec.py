@@ -2214,6 +2214,12 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "snippets_max_lines_prompt",
+            type=int,
+            info="Max number of lines a snippet has before overflow when they are prompts",
+        )
+
+        self.add_argument(
             "snippets_wheel_vertical",
             action="store_true",
             info="Enable vertical scrollwheel on snippets",
@@ -2457,6 +2463,18 @@ A signals file can look like this:
             "no_prompt_snippets",
             action="store_false",
             info="Don't enclose user prompts in a snippet",
+        )
+
+        self.add_argument(
+            "prompt_snippets_lines",
+            type=int,
+            info="Minimum number of lines to wrap prompt in a snippet",
+        )
+
+        self.add_argument(
+            "prompt_snippets_chars",
+            type=int,
+            info="Minimum number of characters to wrap prompt in a snippet",
         )
 
         self.add_argument(

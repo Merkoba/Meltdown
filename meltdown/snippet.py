@@ -27,7 +27,6 @@ from .run import run
 class SnippetLabel(tk.Label):
     def __init__(self, parent: tk.Widget, text: str) -> None:
         super().__init__(parent, text=text)
-
         font = app.theme.get_output_font(True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
@@ -50,7 +49,6 @@ class SnippetLabel(tk.Label):
 class SnippetButton(tk.Label):
     def __init__(self, parent: tk.Widget, text: str) -> None:
         super().__init__(parent, text=text)
-
         font = app.theme.get_output_font(True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
@@ -85,10 +83,13 @@ class Snippet(tk.Frame):
         self.language = language
         self.header = tk.Frame(self)
         self.header.configure(background=app.theme.snippet_header_background)
+        self.wrap = language in ("Thoughts", "Prompt")
 
         if language:
             if language == "Thoughts":
                 header_text = app.lang("thoughts")
+            elif language == "Prompt":
+                header_text = app.lang("noun_prompt")
             else:
                 header_text = language
         else:
@@ -117,7 +118,7 @@ class Snippet(tk.Frame):
         self.text_container = tk.Frame(self)
         self.text_container.configure(background=app.theme.snippet_background)
 
-        if (not language) or (language == "Thoughts"):
+        if (not language) or self.wrap:
             wrap_mode: Literal["none", "char", "word"] = "word"
         else:
             wrap_mode = "none"
@@ -175,7 +176,7 @@ class Snippet(tk.Frame):
         self.text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5, pady=5)
         self.text_container.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
-        if args.scrollbars and (language != "Thoughts"):
+        if args.scrollbars and self.wrap:
             self.scrollbar_x.pack(side=tk.BOTTOM, fill=tk.X)
 
         self.parent = parent
@@ -183,6 +184,8 @@ class Snippet(tk.Frame):
 
         if language == "Thoughts":
             self.max_lines = args.snippets_max_lines_thoughts
+        elif language == "Prompt":
+            self.max_lines = args.snippets_max_lines_prompt
         else:
             self.max_lines = args.snippets_max_lines
 
@@ -264,7 +267,7 @@ class Snippet(tk.Frame):
         width_chars = int(width_pixels / char_width)
         self.text.configure(width=width_chars)
 
-        if self.language == "Thoughts":
+        if self.wrap:
             num_lines = 0
             safe_width = max(1, width_chars)
 
