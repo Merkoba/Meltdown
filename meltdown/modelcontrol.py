@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import json
+import socket
 import urllib.request
 import tkinter as tk
 from typing import Any
@@ -253,7 +254,7 @@ class ModelControl:
             menu = Menu()
 
             for m in models:
-                model = f"{self.get_llama_url()}::{m}"
+                model = f"{self.get_llama_server()}::{m}"
                 menu.add(m, lambda e, m=model: self.add_model(m))
 
             if event:
@@ -262,14 +263,26 @@ class ModelControl:
                 widget = MenuManager.get_model_button()
                 menu.show(widget=widget)
 
-    def get_llama_url(self) -> str:
-        return args.llamacpp_url or "http://localhost:8080"
+    def get_llama_server(self) -> str:
+        if args.llama_server:
+            return args.llama_server
+
+        lh = "http://localhost"
+
+        for port in [8080, 11434]:
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.settimeout(0.5)
+
+                if s.connect_ex(("localhost", port)) == 0:
+                    return f"{lh}:{port}"
+
+        return f"{lh}:8080"
 
     def replace_llama_text(self, text: str) -> str:
         if not text:
             return text
 
-        url = self.get_llama_url()
+        url = self.get_llama_server()
 
         if url and url in text:
             return text.replace(url, "llama")
@@ -277,7 +290,7 @@ class ModelControl:
         return text
 
     def get_llama_models(self) -> list[str]:
-        url = f"{self.get_llama_url()}/v1/models"
+        url = f"{self.get_llama_server()}/v1/models"
 
         try:
             req = urllib.request.Request(url)

@@ -394,7 +394,7 @@ class Args:
         self.back_delay = 350
         self.link_documents = True
         self.link_images = True
-        self.llamacpp_url = ""
+        self.llama_server = ""
         self.clear_model_picker = True
         self.thought_snippets = True
         self.tables_wheel_vertical = False
@@ -802,7 +802,7 @@ class Args:
             "model_fallbacks",
             "model_as_name",
             "back_delay",
-            "llamacpp_url",
+            "llama_server",
             "tables_wheel_horizontal",
             "tables_wheel_vertical",
             "tables_max_lines",

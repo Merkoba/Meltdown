@@ -1547,9 +1547,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "llamacpp_url",
+            "llama_server",
             type=str,
-            info="URL for llama.cpp server API",
+            info="URL for the llama server API",
         )
 
         self.add_argument(
