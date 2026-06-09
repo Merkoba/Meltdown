@@ -84,7 +84,7 @@ class InputBox(TextInput):
         dline = self.dlineinfo(idx)
 
         if dline:
-            x, y, w, h, baseline = dline
+            x, _y, w, _h, _baseline = dline
 
             if event.x > x + w:
                 return "break"
