@@ -230,6 +230,7 @@ class Table(tk.Frame):
                 data_rows.append(row)
 
             if data_rows:
+
                 def sort_key(row: list[str]) -> tuple[int, float | str]:
                     val = row[self.sort_col] if self.sort_col < len(row) else ""
 
@@ -238,7 +239,12 @@ class Table(tk.Frame):
                     except ValueError:
                         return (1, val.lower())
 
-                sorted_data = sorted(data_rows, key=sort_key, reverse=getattr(self, "sort_reverse", False))
+                sorted_data = sorted(
+                    data_rows,
+                    key=sort_key,
+                    reverse=getattr(self, "sort_reverse", False),
+                )
+
                 new_rows = []
                 data_idx = 0
                 passed_first_header_2 = False
@@ -339,7 +345,7 @@ class Table(tk.Frame):
                 t.configure(state="disabled")
 
                 if is_header:
-                    t.bind("<1>", lambda e, col=c_idx: self.sort_by_col(col))
+                    t.bind("<1>", lambda e, col=c_idx: self.sort_by_col(col))  # type: ignore
                 else:
                     t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))  # type: ignore
 
@@ -388,8 +394,8 @@ class Table(tk.Frame):
             row_heights: dict[int, int] = {}
 
             for widget in self.grid_frame.winfo_children():
-                try:
-                    info = widget.grid_info()
+                if widget.winfo_manager() == "grid":
+                    info = widget.grid_info()  # type: ignore
 
                     if "row" in info:
                         r = int(info["row"])
@@ -397,8 +403,6 @@ class Table(tk.Frame):
 
                         if r not in row_heights or h > row_heights[r]:
                             row_heights[r] = h
-                except Exception:
-                    pass
 
             if row_heights:
                 sorted_rows = [h for _, h in sorted(row_heights.items())]

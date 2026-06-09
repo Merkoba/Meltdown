@@ -758,7 +758,9 @@ class Output(tk.Text):
                     self.yview_moveto(current_y + diff * 0.2)
 
         if self.target_scroll_amount != 0 or self.target_yview_moveto >= 0:
-            self.smooth_scroll_after_id = app.root.after(16, lambda: self.process_smooth_scroll())
+            self.smooth_scroll_after_id = app.root.after(
+                16, lambda: self.process_smooth_scroll()
+            )
 
     def to_bottom(self, check: bool = False) -> None:
         if check and (not self.auto_bottom):
