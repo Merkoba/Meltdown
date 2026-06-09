@@ -412,6 +412,9 @@ class Table(tk.Frame):
                         "<Triple-Button-1>",
                         lambda e, col=c_idx: (self.sort_by_col(col), "break")[1],  # type: ignore
                     )
+
+                    t.bind("<B1-Motion>", lambda e: "break")
+                    t.bind("<Shift-Button-1>", lambda e: "break")
                 else:
                     t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))  # type: ignore
 
