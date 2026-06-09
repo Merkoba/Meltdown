@@ -296,9 +296,17 @@ class Table(tk.Frame):
 
         max_col_chars = 150
         col_widths = [min(w, max_col_chars) for w in col_max_chars]
-        expected_cells_count = sum(1 for r_idx, _ in enumerate(rows) if not is_separator_row[r_idx]) * num_cols
 
-        if hasattr(self, "cells") and len(self.cells) == expected_cells_count and getattr(self, "last_num_cols", 0) == num_cols:
+        expected_cells_count = (
+            sum(1 for r_idx, _ in enumerate(rows) if not is_separator_row[r_idx])
+            * num_cols
+        )
+
+        if (
+            hasattr(self, "cells")
+            and len(self.cells) == expected_cells_count
+            and getattr(self, "last_num_cols", 0) == num_cols
+        ):
             for c_idx, w in enumerate(col_widths):
                 self.grid_frame.grid_columnconfigure(c_idx, weight=w)
 
@@ -394,8 +402,16 @@ class Table(tk.Frame):
 
                 if is_header:
                     t.bind("<1>", lambda e, col=c_idx: self.sort_by_col(col))  # type: ignore
-                    t.bind("<Double-Button-1>", lambda e, col=c_idx: (self.sort_by_col(col), "break")[1])  # type: ignore
-                    t.bind("<Triple-Button-1>", lambda e, col=c_idx: (self.sort_by_col(col), "break")[1])  # type: ignore
+
+                    t.bind(
+                        "<Double-Button-1>",
+                        lambda e, col=c_idx: (self.sort_by_col(col), "break")[1],  # type: ignore
+                    )
+
+                    t.bind(
+                        "<Triple-Button-1>",
+                        lambda e, col=c_idx: (self.sort_by_col(col), "break")[1],  # type: ignore
+                    )
                 else:
                     t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))  # type: ignore
 
