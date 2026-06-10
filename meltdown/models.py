@@ -2940,7 +2940,8 @@ class Models:
     def tool_read_clipboard(self) -> str:
         try:
             return app.root.clipboard_get()
-        except Exception:
+        except Exception as e:
+            utils.error(e)
             return "Failed to read clipboard"
 
     def tool_write_clipboard(self, text: str) -> str:
@@ -2948,7 +2949,8 @@ class Models:
             app.root.clipboard_clear()
             app.root.clipboard_append(text)
             return "Done"
-        except Exception:
+        except Exception as e:
+            utils.error(e)
             return "Failed to write to clipboard"
 
     def tool_generate_document(
