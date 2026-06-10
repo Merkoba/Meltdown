@@ -862,7 +862,8 @@ class InputControl:
                     chars = app.lang("characters").lower()
 
                     Dialog.show_confirm(
-                        f"{app.lang("submit_long_prompt")}\n{len(text)} {chars}", lambda: action(False)
+                        f"{app.lang('submit_long_prompt')}\n{len(text)} {chars}",
+                        lambda: action(False),
                     )
 
                     return
