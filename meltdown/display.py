@@ -1769,7 +1769,7 @@ class Display:
         if len(split) < 2:
             return "Tab: (invalid)"
 
-        tid, tmode = utils.extract_tab_page(text)
+        tid, _tmode = utils.extract_tab_page(text)
         ptab = self.get_tab_by_conversation_id(tid)
         short_id = tid
 

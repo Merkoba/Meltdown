@@ -822,8 +822,7 @@ class Utils:
             id_ = match.group(1).strip()
             mode = match.group(2)
             return id_, mode
-        else:
-            return None, None
+        return None, None
 
     def clean_color(self, text: str) -> str:
         text = text.lower().strip()
