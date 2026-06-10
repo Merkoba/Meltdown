@@ -1194,6 +1194,17 @@ class InputControl:
         if self.input:
             self.input.update_placeholder()
 
+    def fork(self) -> None:
+        from .display import display
+
+        source = display.current_tab
+
+        if display.tab_is_empty(source):
+            return
+
+        tab_id = display.make_tab()
+        filecontrol.tab_picked(source, True)
+
 
 class PickModelsDialog:
     @staticmethod

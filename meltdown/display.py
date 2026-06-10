@@ -279,7 +279,6 @@ class Display:
         page.content.grid_rowconfigure(0, weight=0)
         page.content.grid_rowconfigure(1, weight=1)
         page.content.grid_rowconfigure(2, weight=0)
-
         self.tab_number += 1
 
         if save and (mode != "ignore"):

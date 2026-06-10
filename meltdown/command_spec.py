@@ -1725,5 +1725,11 @@ class CommandSpec:
             lambda a=None: display.go_back(),
         )
 
+        self.add_cmd(
+            "fork",
+            "Use the current tab as reference and answer the following prompt in a new tab",
+            lambda a=None: inputcontrol.fork(),
+        )
+
 
 command_spec = CommandSpec()
