@@ -92,7 +92,7 @@ class Bottom(tk.Frame):
         self.buttons_enabled = True
 
         if args.bottom_autohide:
-            self.place(relx=0.5, rely=0.98, anchor="s")
+            self.place(relx=0.5, rely=1.0, anchor="s", relwidth=1.0)
             self.place_forget()
             self.visible = False
         else:
@@ -103,7 +103,7 @@ class Bottom(tk.Frame):
             return
 
         if args.bottom_autohide:
-            self.place(relx=0.5, rely=0.98, anchor="s")
+            self.place(relx=0.5, rely=1.0, anchor="s", relwidth=1.0)
         else:
             self.grid()
 
