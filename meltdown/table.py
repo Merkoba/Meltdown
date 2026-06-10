@@ -107,14 +107,26 @@ class Table(tk.Frame):
         self.setup_bindings()
 
     def setup_bindings(self) -> None:
-        for widget in (self.canvas, self.grid_frame, self.container, self.header):
-            widget.bind("<Enter>", lambda e: self.on_enter())
-            widget.bind("<Leave>", lambda e: self.on_leave())
+        scroll_widgets = (
+            self.canvas,
+            self.grid_frame,
+            self.container,
+            self.header,
+            self.scrollbar_y,
+            self.scrollbar_x,
+            *self.header.winfo_children(),
+        )
+
+        for widget in scroll_widgets:
             widget.bind("<Button-4>", lambda e: self.scroll_up())
             widget.bind("<Button-5>", lambda e: self.scroll_down())
             widget.bind("<Shift-Button-4>", lambda e: self.scroll_left())
             widget.bind("<Shift-Button-5>", lambda e: self.scroll_right())
-            widget.bind("<Button-1>", self.clear_selection)
+
+            if widget in (self.canvas, self.grid_frame, self.container, self.header):
+                widget.bind("<Enter>", lambda e: self.on_enter())
+                widget.bind("<Leave>", lambda e: self.on_leave())
+                widget.bind("<Button-1>", self.clear_selection)
 
         self.gestures = Gestures(self, None, self.on_right_click)
 
@@ -303,8 +315,8 @@ class Table(tk.Frame):
             for c_idx, cell in enumerate(row):
                 col_max_chars[c_idx] = max(col_max_chars[c_idx], len(cell))
 
-        max_col_chars = 150
-        col_widths = [min(w, max_col_chars) for w in col_max_chars]
+        self.col_max_chars = col_max_chars
+        col_widths = col_max_chars
 
         expected_cells_count = (
             sum(1 for r_idx, _ in enumerate(rows) if not is_separator_row[r_idx])
@@ -342,6 +354,7 @@ class Table(tk.Frame):
                     t.configure(state="disabled", width=w, height=h)
                     cell_idx += 1
 
+            self.last_width = -1
             self.update_size()
             return
 
@@ -440,6 +453,7 @@ class Table(tk.Frame):
 
             row_count += 1
 
+        self.last_width = -1
         self.update_size()
 
     def update_size(self) -> None:
@@ -463,6 +477,60 @@ class Table(tk.Frame):
                 return
 
             self.last_width = width_pixels
+
+            try:
+                if self.cells:
+                    char_width = self.cells[0].tk.call(
+                        "font", "measure", self.cells[0].cget("font"), "0"
+                    )
+                else:
+                    char_width = 10
+            except tk.TclError:
+                char_width = 10
+
+            total_cols = getattr(self, "last_num_cols", 1)
+
+            if total_cols == 0:
+                total_cols = 1
+
+            available_chars = max(10, int((canvas_width - (14 * total_cols)) / char_width))
+
+            if hasattr(self, "col_max_chars"):
+                new_col_widths = [0] * total_cols
+                remaining_chars = available_chars
+                remaining_cols = list(range(total_cols))
+                sorted_cols = sorted(remaining_cols, key=lambda i: self.col_max_chars[i])
+
+                for idx, c_idx in enumerate(sorted_cols):
+                    fair_share = remaining_chars // max(1, (len(sorted_cols) - idx))
+                    w = self.col_max_chars[c_idx]
+
+                    if w <= fair_share:
+                        new_col_widths[c_idx] = w
+                        remaining_chars -= w
+                    else:
+                        new_col_widths[c_idx] = fair_share
+                        remaining_chars -= fair_share
+
+                new_col_widths = [max(1, w) for w in new_col_widths]
+                cell_idx = 0
+
+                for r_idx, row in enumerate(self.parsed_rows):
+                    if self.is_separator_row[r_idx]:
+                        continue
+
+                    for c_idx, cell in enumerate(row):
+                        w = new_col_widths[c_idx]
+                        lines = textwrap.wrap(cell, width=w, break_long_words=True) if cell else [""]
+                        h = max(1, len(lines))
+                        t = self.cells[cell_idx]
+                        t.configure(state="normal")
+                        t.delete("1.0", "end")
+                        t.insert("1.0", "\n".join(lines))
+                        t.configure(width=w, height=h, state="disabled")
+                        self.grid_frame.grid_columnconfigure(c_idx, weight=w)
+                        cell_idx += 1
+
             self.container.pack_propagate(True)
             self.grid_frame.update_idletasks()
             req_height = self.grid_frame.winfo_reqheight()
