@@ -242,7 +242,7 @@ class FileControl:
         box = self.get_filebox()
 
         if box:
-            box.hide()
+            box.hide()  # type: ignore
 
 
 filecontrol = FileControl()

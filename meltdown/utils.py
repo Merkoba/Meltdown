@@ -815,13 +815,14 @@ class Utils:
     def is_tab_page(self, text: str) -> bool:
         return text.lower().startswith("tab:")
 
-    def extract_tab_page(self, tbf: str):
+    def extract_tab_page(self, tbf: str) -> tuple[Any, Any]:
         match = re.search(r":\s*([^(]+?)(?:\s*\(([^)]+)\))?\s*$", tbf)
 
         if match:
             id_ = match.group(1).strip()
             mode = match.group(2)
             return id_, mode
+
         return None, None
 
     def clean_color(self, text: str) -> str:
