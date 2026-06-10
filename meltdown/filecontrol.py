@@ -236,5 +236,11 @@ class FileControl:
         if box and hasattr(box, "update_theme"):
             box.update_theme()  # pyright: ignore[reportAttributeAccessIssue]
 
+    def hide_filebox(self) -> None:
+        box = self.get_filebox()
+
+        if box:
+            box.hide()
+
 
 filecontrol = FileControl()

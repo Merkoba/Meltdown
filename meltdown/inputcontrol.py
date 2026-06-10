@@ -856,6 +856,7 @@ class InputControl:
                     filesctrl.add_model(model)
 
                 models.stream(prompt, tab.tab_id)
+                filecontrol.hide_filebox()
 
             def action(check_length: bool = True) -> None:
                 if check_length and (len(text) > args.max_prompt_length):

@@ -391,3 +391,12 @@ class FileBox(tk.Frame):
                     child.configure(
                         background=bg_color, foreground=fg_color, font=app.theme.font()
                     )
+
+    def hide(self) -> None:
+        from .dialogs import Dialog
+
+        dialog_id = getattr(self, "dialog_id", "")
+        dialog = Dialog.get_by_id(dialog_id)
+
+        if dialog:
+            dialog.hide()
