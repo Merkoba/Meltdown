@@ -988,6 +988,9 @@ class InputControl:
     ) -> None:
         from .textbox import TextBox
 
+        self.write_action_ran = False
+        self.write_cancel_ran = False
+
         def on_right_click(event: Any, textbox: TextBox) -> None:
             menu = Menu()
             text = textbox.get_text()
@@ -1001,12 +1004,32 @@ class InputControl:
             menu.show(event)
 
         def action(ans: dict[str, Any]) -> None:
+            self.write_action_ran = True
             oktext = ans["text"].strip()
             oktext = utils.remove_multiple_lines(oktext)
             self.set(oktext)
 
             if args.submit_on_write:
                 self.submit()
+
+        def cmd_cancel(ans: dict[str, Any]) -> None:
+            self.write_cancel_ran = True
+
+        def on_hide() -> None:
+            current_text = ""
+            if args.write_prompt_sync:
+                current_text = Dialog.get_textbox()
+
+            def after_hide() -> None:
+                if self.write_cancel_ran or self.write_action_ran:
+                    return
+
+                if args.write_prompt_sync:
+                    oktext = current_text.strip()
+                    oktext = utils.remove_multiple_lines(oktext)
+                    self.set(oktext)
+
+            self.input.after(10, after_hide)
 
         if not text:
             text = self.input.get().strip()
@@ -1018,9 +1041,11 @@ class InputControl:
             "write",
             app.lang("title_write"),
             action,
+            cmd_cancel=cmd_cancel,
             on_right_click=on_right_click,
             value=text,
             start_maximized=maxed,
+            on_hide=on_hide,
         )
 
     def input_command(self, text: str | None = None, maxed: bool = False) -> None:

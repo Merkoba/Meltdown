@@ -409,6 +409,7 @@ class Args:
         self.prompt_snippets_chars = 1000
         self.submit_on_enter = True
         self.write_prompt_on_newline = True
+        self.write_prompt_sync = False
 
     def parse(self) -> None:
         self.fill_functions()
@@ -798,6 +799,7 @@ class Args:
             "model_in_input",
             "auto_close_tabs",
             "theme_effect_color",
+            "write_prompt_sync",
             "theme_user_color",
             "theme_ai_color",
             "theme_background",

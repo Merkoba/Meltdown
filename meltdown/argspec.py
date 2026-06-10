@@ -2524,3 +2524,9 @@ A signals file can look like this:
             action="store_false",
             info="Don't show the Write dialog when doing newlines in the input",
         )
+
+        self.add_argument(
+            "write_prompt_sync",
+            action="store_true",
+            info="Update input box with the write dialog content on close",
+        )

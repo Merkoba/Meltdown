@@ -479,6 +479,7 @@ class Dialog:
         commands: Commands | None = None,
         show_cancel: bool = True,
         spellcheck: bool = True,
+        on_hide: Action | None = None,
     ) -> None:
         from .textbox import TextBox
 
@@ -490,7 +491,7 @@ class Dialog:
 
                     return
 
-        dialog = Dialog(text, top_frame=True, id_=id_)
+        dialog = Dialog(text, top_frame=True, id_=id_, on_hide=on_hide)
 
         textbox = TextBox(
             dialog,
@@ -628,8 +629,9 @@ class Dialog:
         if Dialog.dialog_stack:
             Dialog.dialog_stack[-1].focus()
 
-    def __init__(self, text: str, top_frame: bool = False, id_: str = "") -> None:
+    def __init__(self, text: str, top_frame: bool = False, id_: str = "", on_hide: Action | None = None) -> None:
         self.id = id_
+        self.on_hide_event = on_hide
         self.buttons: list[ButtonBox] = []
         self.toggles: dict[str, tk.BooleanVar] | None = None
         self.commands: Commands | None = None
@@ -744,6 +746,10 @@ class Dialog:
 
         if Menu.current_menu:
             return
+
+        if getattr(self, "on_hide_event", None):
+            self.on_hide_event()
+            self.on_hide_event = None
 
         ToolTip.block()
 
