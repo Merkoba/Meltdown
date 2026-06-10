@@ -898,5 +898,16 @@ class Utils:
 
         return term_cmd
 
+    def get_hover_color(self, color: str) -> str:
+        from .app import app
+
+        r, g, b = app.root.winfo_rgb(color)
+        brightness = (r + g + b) / 3 / 256
+        factor = 1.3 if brightness < 128 else 0.7
+        hr = min(int((r >> 8) * factor), 255)
+        hg = min(int((g >> 8) * factor), 255)
+        hb = min(int((b >> 8) * factor), 255)
+        return f"#{hr:02x}{hg:02x}{hb:02x}"
+
 
 utils = Utils()

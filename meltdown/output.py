@@ -1672,8 +1672,21 @@ class Output(tk.Text):
         self.add_effects("table")
         self.add_effects("highlight_2")
 
-        self.tag_configure("separator", font=app.theme.get_separator_font())
+        try:
+            color = args.theme_effect_color or app.theme.effect_color
+            hover_color = utils.get_hover_color(color)
+            self.tag_configure("highlight_hover", foreground=hover_color)
 
+            if "background" in getattr(args, "highlight_effects", ""):
+                bg_color = app.theme.find_match_background
+                hover_bg = utils.get_hover_color(bg_color)
+                self.tag_configure("highlight_hover", background=hover_bg)
+        except Exception as e:
+            utils.error(e)
+            self.tag_configure("highlight_hover", underline=True)
+
+        self.tag_raise("highlight_hover")
+        self.tag_configure("separator", font=app.theme.get_separator_font())
         ind1 = "0c"
         ind2 = "0.33c"
 
@@ -1684,6 +1697,7 @@ class Output(tk.Text):
                 lmargin2=ind2,
                 lmargincolor=app.theme.output_background,
             )
+
             self.tag_configure(
                 "indent_unordered",
                 lmargin1=ind1,
@@ -1720,6 +1734,7 @@ class Output(tk.Text):
         if "color" in effects:
             effect_color = args.theme_effect_color or app.theme.effect_color
             self.tag_configure(tag, foreground=effect_color)
+            self.bind_hover(tag)
 
         if "background" in effects:
             self.tag_configure(tag, background=app.theme.find_match_background)
@@ -1984,3 +1999,22 @@ class Output(tk.Text):
 
         if target_line:
             self.yview(f"{target_line}.0")
+
+    def bind_hover(self, tag: str) -> None:
+        self.tag_bind(tag, "<Enter>", lambda e, t=tag: self.on_highlight_enter(e, t))
+        self.tag_bind(tag, "<Leave>", self.on_highlight_leave)
+        self.tag_bind(tag, "<Motion>", lambda e, t=tag: self.on_highlight_motion(e, t))
+
+    def on_highlight_leave(self, event: Any) -> None:
+        self.tag_remove("highlight_hover", "1.0", "end")
+
+    def on_highlight_enter(self, event: Any, tag: str) -> None:
+        index = self.index(f"@{event.x},{event.y}")
+        prev_idx = self.tag_prevrange(tag, f"{index}+1c")
+
+        if prev_idx and self.compare(prev_idx[0], "<=", index) and self.compare(index, "<=", prev_idx[1]):
+            self.tag_add("highlight_hover", prev_idx[0], prev_idx[1])
+
+    def on_highlight_motion(self, event: Any, tag: str) -> None:
+        self.tag_remove("highlight_hover", "1.0", "end")
+        self.on_highlight_enter(event, tag)
