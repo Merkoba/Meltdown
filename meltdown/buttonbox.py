@@ -145,13 +145,19 @@ class ButtonBox(tk.Frame):
         elif style == "highlight":
             if not self.custom_color:
                 self.set_background(app.theme.button_highlight_background)
-                self.hover_color = utils.get_hover_color(app.theme.button_highlight_background)
+
+                self.hover_color = utils.get_hover_color(
+                    app.theme.button_highlight_background
+                )
 
             self.configure(cursor="hand2")
         elif style == "active":
             if not self.custom_color:
                 self.set_background(app.theme.button_active_background)
-                self.hover_color = utils.get_hover_color(app.theme.button_active_background)
+
+                self.hover_color = utils.get_hover_color(
+                    app.theme.button_active_background
+                )
 
             self.configure(cursor="hand2")
         elif style == "disabled":
@@ -162,7 +168,10 @@ class ButtonBox(tk.Frame):
         elif style == "alt":
             if not self.custom_color:
                 self.set_background(app.theme.button_alt_background)
-                self.hover_color = utils.get_hover_color(app.theme.button_alt_background)
+
+                self.hover_color = utils.get_hover_color(
+                    app.theme.button_alt_background
+                )
 
             self.configure(cursor="hand2")
 

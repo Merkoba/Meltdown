@@ -2001,9 +2001,9 @@ class Output(tk.Text):
             self.yview(f"{target_line}.0")
 
     def bind_hover(self, tag: str) -> None:
-        self.tag_bind(tag, "<Enter>", lambda e, t=tag: self.on_highlight_enter(e, t))
+        self.tag_bind(tag, "<Enter>", lambda e, t=tag: self.on_highlight_enter(e, t))  # type: ignore
         self.tag_bind(tag, "<Leave>", self.on_highlight_leave)
-        self.tag_bind(tag, "<Motion>", lambda e, t=tag: self.on_highlight_motion(e, t))
+        self.tag_bind(tag, "<Motion>", lambda e, t=tag: self.on_highlight_motion(e, t))  # type: ignore
 
     def on_highlight_leave(self, event: Any) -> None:
         self.tag_remove("highlight_hover", "1.0", "end")
@@ -2012,7 +2012,11 @@ class Output(tk.Text):
         index = self.index(f"@{event.x},{event.y}")
         prev_idx = self.tag_prevrange(tag, f"{index}+1c")
 
-        if prev_idx and self.compare(prev_idx[0], "<=", index) and self.compare(index, "<=", prev_idx[1]):
+        if (
+            prev_idx
+            and self.compare(prev_idx[0], "<=", index)
+            and self.compare(index, "<=", prev_idx[1])
+        ):
             self.tag_add("highlight_hover", prev_idx[0], prev_idx[1])
 
     def on_highlight_motion(self, event: Any, tag: str) -> None:
