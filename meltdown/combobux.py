@@ -14,6 +14,27 @@ class ComboBux(ttk.Combobox):
         self.bind("<FocusOut>", lambda e: self.selection_clear())
         self.after(100, self.bind_popdown)
 
+    def update_theme(self) -> None:
+        from .app import app
+
+        try:
+            popdown = self.tk.call("ttk::combobox::PopdownWindow", self)
+
+            self.tk.call(
+                f"{popdown}.f.l",
+                "configure",
+                "-background",
+                app.theme.combobox_background,
+                "-foreground",
+                app.theme.combobox_foreground,
+                "-selectbackground",
+                app.theme.highlight_background,
+                "-selectforeground",
+                app.theme.highlight_foreground,
+            )
+        except tk.TclError:
+            pass
+
     def bind_popdown(self) -> None:
         try:
             popdown = self.tk.call("ttk::combobox::PopdownWindow", self)
