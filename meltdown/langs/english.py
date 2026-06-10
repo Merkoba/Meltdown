@@ -88,6 +88,7 @@ Fragments can also be added to the System Prompt."""
         self.image_created = "Image created"
         self.detail_memory = "Memory"
         self.detail_document = "Document"
+        self.detail_clipboard = "Clipboard"
         self.detail_title = "Title"
         self.detail_seed = "Seed"
         self.menu_system = "System"
@@ -487,6 +488,7 @@ Fragments can also be added to the System Prompt."""
         self.tip_document_tool = (
             "Enable or disable the document tool to allow creating local text files"
         )
+        self.tip_clipboard_tool = "Enable or disable the clipboard tool to allow reading and writing to the clipboard"
         self.tip_title_tool = (
             "Enable or disable the title tool to allow automatic tab naming"
         )

@@ -82,6 +82,7 @@ Fragment kan också läggas till i systemprompten."""
         self.image_created = "Bild skapad"
         self.detail_memory = "Minne"
         self.detail_document = "Dokument"
+        self.detail_clipboard = "Urklipp"
         self.detail_title = "Titel"
         self.detail_seed = "Frö"
         self.menu_system = "System"
@@ -427,6 +428,7 @@ Mittklicka för att ladda upp"""
         self.tip_document_tool = (
             "Aktivera eller inaktivera dokumentverktyget för att skapa lokala textfiler"
         )
+        self.tip_clipboard_tool = "Aktivera eller inaktivera urklippsverktyget för att tillåta läsning och skrivning till urklipp"
         self.tip_title_tool = "Aktivera eller inaktivera titelverktyget för att tillåta automatisk namngivning av flikar"
         self.tip_stream = (
             "Aktivera svarsströmning istället för att vänta på hela svaret"

@@ -82,6 +82,7 @@ Fragmenter kan også tilføjes til systemprompten."""
         self.image_created = "Billede oprettet"
         self.detail_memory = "Hukommelse"
         self.detail_document = "Dokument"
+        self.detail_clipboard = "Udklipsholder"
         self.detail_title = "Titel"
         self.detail_seed = "Frø"
         self.menu_system = "System"
@@ -427,6 +428,7 @@ Middle click to upload"""
         self.tip_document_tool = (
             "Enable or disable the document tool to allow creating local text files"
         )
+        self.tip_clipboard_tool = "Aktivér eller deaktiver udklipsholderværktøjet for at tillade læsning og skrivning til udklipsholderen"
         self.tip_title_tool = (
             "Enable or disable the title tool to allow automatic tab naming"
         )

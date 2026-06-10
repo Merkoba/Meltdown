@@ -71,6 +71,7 @@ class Config:
         self.default_image_tool = "no"
         self.default_memory_tool = "no"
         self.default_document_tool = "no"
+        self.default_clipboard_tool = "no"
         self.default_stream = "yes"
         self.default_theme = "dark"
         self.default_stop = "<|im_start|> ;; <|im_end|>"
@@ -95,6 +96,7 @@ class Config:
         self.image_tool = self.default_image_tool
         self.memory_tool = self.default_memory_tool
         self.document_tool = self.default_document_tool
+        self.clipboard_tool = self.default_clipboard_tool
         self.stream = self.default_stream
         self.theme = self.default_theme
         self.avatar_user = self.default_avatar_user
@@ -138,6 +140,7 @@ class Config:
             "image_tool",
             "memory_tool",
             "document_tool",
+            "clipboard_tool",
         ]
 
         self.modes = ["text", "image"]

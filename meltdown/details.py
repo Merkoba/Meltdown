@@ -130,6 +130,19 @@ class Details:
             widgets, data, "document_tool", self.yes_no_items(), width=self.width_2
         )
 
+    def add_clipboard(self, widgets: Widgets, data: FrameData) -> None:
+        self.make_label(
+            widgets,
+            data,
+            "clipboard_tool",
+            app.lang("detail_clipboard"),
+            padx=(0, app.theme.padx),
+        )
+
+        self.make_combobux(
+            widgets, data, "clipboard_tool", self.yes_no_items(), width=self.width_2
+        )
+
     def add_stream(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(
             widgets, data, "stream", app.lang("detail_stream"), padx=(0, app.theme.padx)
@@ -166,6 +179,7 @@ class Details:
         self.add_image(widgets, data)
         self.add_memory(widgets, data)
         self.add_document(widgets, data)
+        self.add_clipboard(widgets, data)
 
 
 details = Details()

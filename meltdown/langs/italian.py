@@ -82,6 +82,7 @@ Puoi inserire più frammenti nello stesso prompt.
         self.image_created = "Immagine creata"
         self.detail_memory = "Memoria"
         self.detail_document = "Documento"
+        self.detail_clipboard = "Appunti"
         self.detail_title = "Titolo"
         self.detail_seed = "Seed"
         self.menu_system = "Sistema"
@@ -480,6 +481,7 @@ Puoi inserire più frammenti nello stesso prompt.
             "Abilita o disabilita lo strumento memoria per consentire la persistenza"
         )
         self.tip_document_tool = "Abilita o disabilita lo strumento documento per consentire la creazione di file di testo locali"
+        self.tip_clipboard_tool = "Abilita o disabilita lo strumento appunti per consentire la lettura e la scrittura negli appunti"
         self.tip_title_tool = "Abilita o disabilita lo strumento titolo per consentire la denominazione automatica delle schede"
         self.tip_stream = "Abilita lo streaming della risposta invece di attendere la risposta completa"
         self.tip_batch_size = "Dimensione del batch per l'elaborazione del prompt. Valori più alti possono accelerare la valutazione iniziale del prompt ma usano più memoria"

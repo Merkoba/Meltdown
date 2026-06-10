@@ -82,6 +82,7 @@ Fragmenty można także dodawać do podpowiedzi systemowych."""
         self.image_created = "Obraz utworzony"
         self.detail_memory = "Pamięć"
         self.detail_document = "Dokument"
+        self.detail_clipboard = "Schowek"
         self.detail_title = "Tytuł"
         self.detail_seed = "Seed"
         self.menu_system = "System"
@@ -486,6 +487,7 @@ Fragmenty można także dodawać do podpowiedzi systemowych."""
         self.tip_document_tool = (
             "Włącz narzędzie dokumentów, aby pozwolić na tworzenie plików tekstowych"
         )
+        self.tip_clipboard_tool = "Włącz lub wyłącz narzędzie schowka, aby umożliwić odczyt i zapis do schowka"
         self.tip_title_tool = "Włącz lub wyłącz narzędzie tytułu, aby umożliwić automatyczne nazywanie kart"
         self.tip_stream = (
             "Włącz strumieniowanie odpowiedzi zamiast czekania na całą wiadomość"

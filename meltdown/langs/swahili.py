@@ -82,6 +82,7 @@ Vipande vinaweza pia kuongezwa kwa Uhakika wa Mfumo."""
         self.image_created = "Picha imeundwa"
         self.detail_memory = "Kumbukumbu"
         self.detail_document = "Hati"
+        self.detail_clipboard = "Ubao wa kunakili"
         self.detail_title = "Kichwa"
         self.detail_seed = "Mbegu"
         self.menu_system = "Mfumo"
@@ -483,6 +484,7 @@ Vipande vinaweza pia kuongezwa kwa Uhakika wa Mfumo."""
         self.tip_document_tool = (
             "Washa au zima zana ya hati kuruhusu kuunda faili za matini za ndani"
         )
+        self.tip_clipboard_tool = "Washa au zima zana ya ubao wa kunakili kuruhusu kusoma na kuandika kwenye ubao wa kunakili"
         self.tip_title_tool = (
             "Washa au zima zana ya kichwa kuruhusu kuweka majina ya vichupo otomatiki"
         )

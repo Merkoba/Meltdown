@@ -82,6 +82,7 @@ Fragmenter kan også legges til i systemledeteksten."""
         self.image_created = "Bilde opprettet"
         self.detail_memory = "Minne"
         self.detail_document = "Dokument"
+        self.detail_clipboard = "Utklippstavle"
         self.detail_title = "Tittel"
         self.detail_seed = "Frø"
         self.menu_system = "System"
@@ -429,6 +430,7 @@ Midtklikk for å laste opp"""
             "Aktiver eller deaktiver minneverktøyet for å tillate utholdenhet"
         )
         self.tip_document_tool = "Aktiver eller deaktiver dokumentverktøyet for å tillate opprettelse av lokale tekstfiler"
+        self.tip_clipboard_tool = "Aktiver eller deaktiver utklippstavleverktøyet for å tillate lesing og skriving til utklippstavlen"
         self.tip_title_tool = (
             "Aktiver eller deaktiver tittelverktøyet for å tillate automatisk fanenavn"
         )

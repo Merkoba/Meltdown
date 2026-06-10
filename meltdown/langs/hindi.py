@@ -82,6 +82,7 @@ class LanguageHindi(Language):
         self.image_created = "छवि बनाई गई"
         self.detail_memory = "मेमोरी"
         self.detail_document = "दस्तावेज़"
+        self.detail_clipboard = "क्लिपबोर्ड"
         self.detail_title = "शीर्षक"
         self.detail_seed = "सीड"
         self.menu_system = "सिस्टम"
@@ -471,6 +472,7 @@ class LanguageHindi(Language):
         self.tip_document_tool = (
             "स्थानीय टेक्स्ट फ़ाइलें बनाने की अनुमति देने के लिए दस्तावेज़ टूल को सक्षम या अक्षम करें"
         )
+        self.tip_clipboard_tool = "क्लिपबोर्ड से पढ़ने और लिखने की अनुमति देने के लिए क्लिपबोर्ड टूल को सक्षम या अक्षम करें"
         self.tip_title_tool = (
             "स्वचालित टैब नामकरण की अनुमति देने के लिए शीर्षक टूल को सक्षम या अक्षम करें"
         )

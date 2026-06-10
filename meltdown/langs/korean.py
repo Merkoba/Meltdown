@@ -81,6 +81,7 @@ class LanguageKorean(Language):
         self.image_created = "이미지 생성됨"
         self.detail_memory = "메모리"
         self.detail_document = "문서"
+        self.detail_clipboard = "클립보드"
         self.detail_title = "제목"
         self.detail_seed = "시드"
         self.menu_system = "시스템"
@@ -479,6 +480,7 @@ class LanguageKorean(Language):
         self.tip_document_tool = (
             "로컬 텍스트 파일을 만들 수 있도록 문서 도구를 활성화하거나 비활성화합니다"
         )
+        self.tip_clipboard_tool = "클립보드 도구를 활성화하거나 비활성화하여 클립보드에 읽고 쓰기를 허용합니다"
         self.tip_title_tool = (
             "자동 탭 이름 지정을 허용하려면 제목 도구를 활성화하거나 비활성화합니다"
         )

@@ -82,6 +82,7 @@ Các đoạn cũng có thể được thêm vào Dấu nhắc hệ thống."""
         self.image_created = "Đã tạo hình ảnh"
         self.detail_memory = "Bộ nhớ"
         self.detail_document = "Tài liệu"
+        self.detail_clipboard = "Khay nhớ tạm"
         self.detail_title = "Tiêu đề"
         self.detail_seed = "Seed"
         self.menu_system = "Hệ thống"
@@ -486,6 +487,7 @@ Các đoạn cũng có thể được thêm vào Dấu nhắc hệ thống."""
         self.tip_document_tool = (
             "Bật hoặc tắt công cụ tài liệu để cho phép tạo tệp văn bản cục bộ"
         )
+        self.tip_clipboard_tool = "Bật hoặc tắt công cụ khay nhớ tạm để cho phép đọc và ghi vào khay nhớ tạm"
         self.tip_title_tool = (
             "Bật hoặc tắt công cụ tiêu đề để cho phép tự động đặt tên tab"
         )

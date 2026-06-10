@@ -263,6 +263,38 @@ class Models:
             },
         ]
 
+        self.clipboard_tool_def = [
+            {
+                "type": "function",
+                "function": {
+                    "name": "read_clipboard",
+                    "description": "Read the text currently stored in the user's clipboard. Use this when the user requests that the needed data is in the clipboard.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {},
+                        "required": [],
+                    },
+                },
+            },
+            {
+                "type": "function",
+                "function": {
+                    "name": "write_clipboard",
+                    "description": "Write text to the user's clipboard. Use this when the user requests that the output be saved into the clipboard. Your response MUST just be a simple done message.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "text": {
+                                "type": "string",
+                                "description": "The text to write to the clipboard.",
+                            }
+                        },
+                        "required": ["text"],
+                    },
+                },
+            },
+        ]
+
         self.toolfuncs: dict[str, Callable[..., Any]] = {
             "web_search": self.web_search,
             "read_url": self.read_url,
@@ -270,6 +302,8 @@ class Models:
             "memory_tool": self.handle_memory_tool,
             "generate_image": self.tool_generate_image,
             "generate_document": self.tool_generate_document,
+            "read_clipboard": self.tool_read_clipboard,
+            "write_clipboard": self.tool_write_clipboard,
         }
 
     @property
@@ -2772,6 +2806,9 @@ class Models:
         if config.document_tool == "yes":
             tools.extend(self.document_tool_def)
 
+        if config.clipboard_tool == "yes":
+            tools.extend(self.clipboard_tool_def)
+
         if tools:
             gen_config["tools"] = tools
         else:
@@ -2899,6 +2936,20 @@ class Models:
             return str(img_path)
         except Exception:
             return ""
+
+    def tool_read_clipboard(self) -> str:
+        try:
+            return app.root.clipboard_get()
+        except Exception:
+            return "Failed to read clipboard"
+
+    def tool_write_clipboard(self, text: str) -> str:
+        try:
+            app.root.clipboard_clear()
+            app.root.clipboard_append(text)
+            return "Done"
+        except Exception:
+            return "Failed to write to clipboard"
 
     def tool_generate_document(
         self, content: str, extension: str, tab_id: str = ""

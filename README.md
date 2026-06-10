@@ -81,6 +81,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Model Names](#modelnames)
 1. [Back Button](#backbutton)
 1. [Auto Title](#autotitle)
+1. [Clipboard](#clipboard)
 
 ### Docs
 
@@ -947,6 +948,14 @@ There is a tool to instruct the AI to create documents.
 These can be simple text files that don't require special programs to build.
 
 The path is printed and they can be opened.
+
+---
+
+## Clipboard <a name="clipboard"></a>
+
+There is a tool to allow the AI to read from and write to your clipboard.
+
+Enable this if you want the AI to read your copied text or place text directly into your clipboard.
 
 ---
 

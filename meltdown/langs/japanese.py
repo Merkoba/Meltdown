@@ -81,6 +81,7 @@ class LanguageJapanese(Language):
         self.image_created = "画像が作成されました"
         self.detail_memory = "メモリ"
         self.detail_document = "文書"
+        self.detail_clipboard = "クリップボード"
         self.detail_title = "タイトル"
         self.detail_seed = "シード"
         self.menu_system = "システム"
@@ -480,6 +481,7 @@ class LanguageJapanese(Language):
             "永続性を可能にするためにメモリツールを有効または無効にする"
         )
         self.tip_document_tool = "ローカルテキストファイルの作成を可能にするためにドキュメントツールを有効または無効にする"
+        self.tip_clipboard_tool = "クリップボードツールを有効または無効にして、クリップボードへの読み取りと書き込みを許可します"
         self.tip_title_tool = (
             "タイトルツールを有効または無効にして、タブの自動名前付けを許可する"
         )
