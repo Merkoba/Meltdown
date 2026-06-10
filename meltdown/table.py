@@ -30,7 +30,11 @@ class Table(tk.Frame):
         self.header.configure(background=app.theme.snippet_header_background)
         self.header_copy_text = SnippetButton(self.header, app.lang("menu_copy_text"))
         self.header_copy_text.configure(cursor="arrow")
-        self.header_copy_text.bind("<Button-1>", lambda e: utils.copy(self.content), add="+")
+
+        self.header_copy_text.bind(
+            "<Button-1>", lambda e: utils.copy(self.content), add="+"
+        )
+
         self.header_copy_text.pack(side=tk.RIGHT)
         self.header_copy_tsv = SnippetButton(self.header, app.lang("menu_copy_tsv"))
         self.header_copy_tsv.configure(cursor="arrow")
