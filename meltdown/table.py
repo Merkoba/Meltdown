@@ -117,8 +117,10 @@ class Table(tk.Frame):
         self.grid_frame.configure(background=app.theme.background_color)
 
         for widget in self.header.winfo_children():
-            if hasattr(widget, "update_theme"):
-                widget.update_theme()  # type: ignore
+            update_theme_method = getattr(widget, "update_theme", None)
+
+            if callable(update_theme_method):
+                update_theme_method()
 
         if hasattr(self, "parsed_rows"):
             cell_idx = 0
@@ -393,7 +395,7 @@ class Table(tk.Frame):
 
                     is_header = row_count == 0
 
-                    for c_idx, cell in enumerate(row):
+                    for _c_idx, cell in enumerate(row):
                         if not is_header:
                             t = self.cells[cell_idx]
                             w = int(t.cget("width"))
