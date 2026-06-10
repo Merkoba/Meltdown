@@ -1728,7 +1728,22 @@ class CommandSpec:
         self.add_cmd(
             "fork",
             "Use the current tab as reference and answer the following prompt in a new tab",
-            lambda a=None: inputcontrol.fork(),
+            lambda a=None: inputcontrol.fork(a),
+            type=str,
+        )
+
+        self.add_cmd(
+            "forkfirst",
+            "Use the first item of the current tab as reference and answer the following prompt in a new tab",
+            lambda a=None: inputcontrol.fork(a, mode="first"),
+            type=str,
+        )
+
+        self.add_cmd(
+            "forklast",
+            "Use the last item of the current tab as reference and answer the following prompt in a new tab",
+            lambda a=None: inputcontrol.fork(a, mode="last"),
+            type=str,
         )
 
 

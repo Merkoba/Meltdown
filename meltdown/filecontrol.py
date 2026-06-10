@@ -136,7 +136,7 @@ class FileControl:
 
         for file in files:
             if utils.is_tab_page(file):
-                tab_id = utils.get_tab_id(file)
+                tab_id, tab_mode = utils.extract_tab_page(file)
                 tabs.append(tab_id)
 
         return tabs
@@ -148,7 +148,7 @@ class FileControl:
         used = self.used_tabs()
         display.show_tab_list(event, "file", used=used)
 
-    def tab_picked(self, tab_id: str | None = None, single: bool = False) -> None:
+    def tab_picked(self, tab_id: str | None = None, single: bool = False, mode: str = "normal") -> None:
         from .display import display
 
         if not tab_id:
@@ -159,7 +159,11 @@ class FileControl:
         if not tab:
             return
 
-        text = f"Tab: {tab.conversation_id}"
+        if mode == "normal":
+            text = f"Tab: {tab.conversation_id}"
+        else:
+            text = f"Tab: {tab.conversation_id} ({mode})"
+
         self.edit_files()
 
         if args.browse_file_add and (not single):

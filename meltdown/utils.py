@@ -815,8 +815,15 @@ class Utils:
     def is_tab_page(self, text: str) -> bool:
         return text.lower().startswith("tab:")
 
-    def get_tab_id(self, text: str) -> str:
-        return text.split(":", 1)[1].strip()
+    def extract_tab_page(self, tbf: str):
+        match = re.search(r":\s*([^(]+?)(?:\s*\(([^)]+)\))?\s*$", tbf)
+
+        if match:
+            id_ = match.group(1).strip()
+            mode = match.group(2)
+            return id_, mode
+        else:
+            return None, None
 
     def clean_color(self, text: str) -> str:
         text = text.lower().strip()

@@ -757,7 +757,7 @@ class Models:
         combined_tab_text = ""
 
         for tbf in tab_files:
-            ref_conv_id = tbf.split(":", 1)[1].strip()
+            ref_conv_id, ref_conv_mode = utils.extract_tab_page(tbf)
 
             if not ref_conv_id:
                 continue
@@ -770,6 +770,11 @@ class Models:
                 tb_items = convo.items
 
                 if tb_items:
+                    if ref_conv_mode == "first":
+                        tb_items = tb_items[: 1]
+                    elif ref_conv_mode == "last":
+                        tb_items = tb_items[-1 :]
+
                     combined_tab_text += "The following is a past conversation provided to you as context:\n\n"
 
                     for rfi in tb_items:

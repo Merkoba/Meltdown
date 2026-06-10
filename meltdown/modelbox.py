@@ -97,14 +97,14 @@ class ModelBox(tk.Frame):
         models = self.get_models()
 
         if model_name in models:
-            if not replace_item:
-                for item in list(self.items):
-                    if getattr(item, "model_name", "") == model_name:
-                        self.items.remove(item)
-                        item.destroy()
-                        break
-            else:
-                return
+            for item in list(self.items):
+                if getattr(item, "model_name", "") == model_name:
+                    if item == replace_item:
+                        return
+
+                    self.items.remove(item)
+                    item.destroy()
+                    break
 
         text = model_name
 
