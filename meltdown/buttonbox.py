@@ -199,3 +199,10 @@ class ButtonBox(tk.Frame):
             self.hover_color = utils.get_hover_color(self.custom_color)
             font_color = utils.get_text_color(self.custom_color)
             self.label.configure(foreground=font_color)
+
+    def activate(self) -> None:
+        if self.hover_color:
+            self.set_background(self.hover_color)
+
+    def deactivate(self) -> None:
+        self.set_background(app.theme.button_background)

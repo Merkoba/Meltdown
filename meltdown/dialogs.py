@@ -299,22 +299,10 @@ class Dialog:
                             )
 
                             def on_enter_active() -> None:
-                                self.btn.set_background(
-                                    app.theme.button_hover_background
-                                )
-
-                                self.btn.configure(
-                                    highlightbackground=app.theme.button_hover_background,
-                                    highlightcolor=app.theme.button_hover_background,
-                                )
+                                self.btn.activate()
 
                             def on_leave_active() -> None:
-                                self.btn.set_background(app.theme.button_background)
-
-                                self.btn.configure(
-                                    highlightbackground=app.theme.button_background,
-                                    highlightcolor=app.theme.button_background,
-                                )
+                                self.btn.deactivate()
 
                             self.btn.on_enter = on_enter_active
                             self.btn.on_leave = on_leave_active
