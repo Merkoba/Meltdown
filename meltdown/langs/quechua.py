@@ -476,7 +476,9 @@ Fragmentos nisqapas Sistema Prompt nisqaman yapasqa kanman."""
             "Yuyay herramientata qallarichiy utaq sayachiy persistenciata atinanpaq"
         )
         self.tip_document_tool = "Khipu herramientata qallarichiy utaq sayachiy local texto khipukuna ruwanapaq"
-        self.tip_clipboard_tool = "K'ipuy yanapata ruraychis k'ipuy pataman ñawirinapaq qelqanapaq"
+        self.tip_clipboard_tool = (
+            "K'ipuy yanapata ruraychis k'ipuy pataman ñawirinapaq qelqanapaq"
+        )
         self.tip_title_tool = "Suti herramientata qallarichiy utaq sayachiy kikin pestañakuna sutichinapaq"
         self.tip_stream = (
             "Kutichiy streamingta qallarichiy tukuynin kutichiy suyanamantaqa"
