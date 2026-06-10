@@ -2512,3 +2512,15 @@ A signals file can look like this:
             action="store_false",
             info="Don't show the top header on tables",
         )
+
+        self.add_argument(
+            "no_submit_on_enter",
+            action="store_false",
+            info="Don't submit on Enter, use Ctrl+Enter instead",
+        )
+
+        self.add_argument(
+            "no_write_prompt_on_newline",
+            action="store_false",
+            info="Don't show the Write dialog when doing newlines in the input",
+        )

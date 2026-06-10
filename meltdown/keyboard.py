@@ -303,17 +303,30 @@ class Keyboard:
         def on_enter() -> None:
             if widgets.find_focused():
                 findmanager.find_next()
-            else:
+            elif args.submit_on_enter:
                 inputcontrol.focus()
                 inputcontrol.submit()
+            elif args.write_prompt_on_newline:
+                inputcontrol.focus()
+                inputcontrol.write(add_line=True)
+            else:
+                inputcontrol.focus()
 
         def on_shift_enter() -> None:
             if widgets.find_focused():
                 findmanager.find_next(reverse=True)
-            else:
+            elif args.write_prompt_on_newline:
+                inputcontrol.focus()
                 inputcontrol.write(add_line=True)
+            else:
+                inputcontrol.focus()
 
         def on_ctrl_enter() -> None:
+            inputcontrol.focus()
+            inputcontrol.submit()
+
+        def on_ctrl_shift_enter() -> None:
+            inputcontrol.focus()
             inputcontrol.submit(no_history=True)
 
         def on_esc() -> None:
@@ -349,18 +362,11 @@ class Keyboard:
             lambda: on_enter(),
             on_shift=lambda: on_shift_enter(),
             on_ctrl=lambda: on_ctrl_enter(),
-            widget=inputcontrol.input,
-            return_break=True,
-        )
-
-        self.register(
-            "<Return>",
-            lambda: on_enter(),
-            on_shift=lambda: on_shift_enter(),
-            on_ctrl=lambda: on_ctrl_enter(),
+            on_ctrl_shift=lambda: on_ctrl_shift_enter(),
             help="Submit prompt",
             shift_help="Show the Write textbox and add a line",
-            ctrl_help="Submit without using history",
+            ctrl_help="Submit prompt",
+            ctrl_shift_help="Submit without using history",
         )
 
         self.register(

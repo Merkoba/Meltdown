@@ -407,6 +407,7 @@ class Args:
         self.prompt_snippets = True
         self.prompt_snippets_lines = 5
         self.prompt_snippets_chars = 1000
+        self.submit_on_enter = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -527,6 +528,8 @@ class Args:
             ("no_snippet_headers", "snippet_headers"),
             ("no_table_headers", "table_headers"),
             ("no_prompt_snippets", "prompt_snippets"),
+            ("no_submit_on_enter", "submit_on_enter"),
+            ("no_write_prompt_on_newline", "write_prompt_on_newline"),
         ]
 
         for r_item in other_name:
