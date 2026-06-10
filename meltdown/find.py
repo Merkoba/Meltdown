@@ -27,6 +27,8 @@ class Find:
         )
 
         self.entry.set_name("find")
+        self.entry.bind("<Return>", lambda _: self.find_next())
+        self.entry.bind("<Shift-Return>", lambda _: self.find_next(reverse=True))
         ToolTip(self.entry, "Enter some text and hit Enter")
         self.entry.grid(row=0, column=0, sticky="ew", padx=4)
         self.entry.placeholder = app.lang("find_placeholder")

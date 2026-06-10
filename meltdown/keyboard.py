@@ -297,6 +297,7 @@ class Keyboard:
         )
 
     def setup_globals(self) -> None:
+        from .widgets import widgets
         from .findmanager import findmanager
 
         def on_esc() -> None:
