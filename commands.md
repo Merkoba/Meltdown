@@ -1533,3 +1533,9 @@ Change to the last model used in the conversation
 ### back
 
 Go back to the previous tab
+
+---
+
+### fork
+
+Use the current tab as reference and answer the following prompt in a new tab

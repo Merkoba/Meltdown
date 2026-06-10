@@ -1202,7 +1202,7 @@ class InputControl:
         if display.tab_is_empty(source):
             return
 
-        tab_id = display.make_tab()
+        display.make_tab()
         filecontrol.tab_picked(source, True)
 
 
