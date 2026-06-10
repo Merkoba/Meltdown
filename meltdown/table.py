@@ -30,19 +30,19 @@ class Table(tk.Frame):
         self.header.configure(background=app.theme.snippet_header_background)
         self.header_copy_text = SnippetButton(self.header, app.lang("menu_copy_text"))
         self.header_copy_text.configure(cursor="arrow")
-        self.header_copy_text.bind("<Button-1>", lambda e: utils.copy(self.content))
+        self.header_copy_text.bind("<Button-1>", lambda e: utils.copy(self.content), add="+")
         self.header_copy_text.pack(side=tk.RIGHT)
         self.header_copy_tsv = SnippetButton(self.header, app.lang("menu_copy_tsv"))
         self.header_copy_tsv.configure(cursor="arrow")
-        self.header_copy_tsv.bind("<Button-1>", lambda e: self.copy_tsv())
+        self.header_copy_tsv.bind("<Button-1>", lambda e: self.copy_tsv(), add="+")
         self.header_copy_tsv.pack(side=tk.RIGHT)
         self.header_copy_json = SnippetButton(self.header, app.lang("menu_copy_json"))
         self.header_copy_json.configure(cursor="arrow")
-        self.header_copy_json.bind("<Button-1>", lambda e: self.copy_json())
+        self.header_copy_json.bind("<Button-1>", lambda e: self.copy_json(), add="+")
         self.header_copy_json.pack(side=tk.RIGHT)
         self.header_pipe = SnippetButton(self.header, "Pipe")
         self.header_pipe.configure(cursor="arrow")
-        self.header_pipe.bind("<Button-1>", lambda e: self.pipe())
+        self.header_pipe.bind("<Button-1>", lambda e: self.pipe(), add="+")
         self.header_pipe.pack(side=tk.RIGHT)
         self.header_view = SnippetLabel(self.header, app.lang("table_data"))
         self.header_view.configure(cursor="arrow")
@@ -503,13 +503,18 @@ class Table(tk.Frame):
             if total_cols == 0:
                 total_cols = 1
 
-            available_chars = max(10, int((canvas_width - (16 * total_cols) - 30) / char_width))
+            available_chars = max(
+                10, int((canvas_width - (16 * total_cols) - 30) / char_width)
+            )
 
             if hasattr(self, "col_max_chars"):
                 new_col_widths = [0] * total_cols
                 remaining_chars = available_chars
                 remaining_cols = list(range(total_cols))
-                sorted_cols = sorted(remaining_cols, key=lambda i: self.col_max_chars[i])
+
+                sorted_cols = sorted(
+                    remaining_cols, key=lambda i: self.col_max_chars[i]
+                )
 
                 for idx, c_idx in enumerate(sorted_cols):
                     fair_share = remaining_chars // max(1, (len(sorted_cols) - idx))
@@ -535,7 +540,13 @@ class Table(tk.Frame):
 
                     for c_idx, cell in enumerate(row):
                         w = new_col_widths[c_idx]
-                        lines = textwrap.wrap(cell, width=w, break_long_words=True) if cell else [""]
+
+                        lines = (
+                            textwrap.wrap(cell, width=w, break_long_words=True)
+                            if cell
+                            else [""]
+                        )
+
                         h = max(1, len(lines))
                         t = self.cells[cell_idx]
                         t.configure(state="normal")

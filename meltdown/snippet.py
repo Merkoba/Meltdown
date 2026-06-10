@@ -66,8 +66,23 @@ class SnippetButton(tk.Label):
         def on_leave(event: Any) -> None:
             self.configure(font=app.theme.get_output_font(True))
 
+        def on_click(event: Any) -> None:
+            self.configure(
+                background=app.theme.highlight_background,
+                foreground=app.theme.highlight_foreground,
+            )
+
+            self.after(
+                150,
+                lambda: self.configure(
+                    background=app.theme.snippet_header_background,
+                    foreground=app.theme.snippet_header_foreground,
+                ),
+            )
+
         self.bind("<Enter>", on_enter)
         self.bind("<Leave>", on_leave)
+        self.bind("<Button-1>", on_click, add="+")
 
     def update_theme(self) -> None:
         font = app.theme.get_output_font(True)
@@ -329,7 +344,7 @@ class Snippet(tk.Frame):
 
     def setup_bindings(self) -> None:
         def bind_scroll_events(widget: tk.Widget | tk.Toplevel) -> None:
-            widget.bind("<Button-1>", lambda e: self.on_click())
+            widget.bind("<Button-1>", lambda e: self.on_click(), add="+")
             widget.bind("<Button-4>", lambda e: self.scroll_up())
             widget.bind("<Button-5>", lambda e: self.scroll_down())
             widget.bind("<Shift-Button-4>", lambda e: self.scroll_left())
@@ -341,15 +356,15 @@ class Snippet(tk.Frame):
                 bind_scroll_events(child)
 
         bind_scroll_events(self)
-        self.header_copy.bind("<Button-1>", lambda e: self.copy_all())
+        self.header_copy.bind("<Button-1>", lambda e: self.copy_all(), add="+")
 
         if hasattr(self, "header_explain"):
-            self.header_explain.bind("<Button-1>", lambda e: self.explain())
+            self.header_explain.bind("<Button-1>", lambda e: self.explain(), add="+")
 
-        self.header_view.bind("<Button-1>", lambda e: self.view_text())
-        self.header_use.bind("<Button-1>", lambda e: self.use_menu(e))
-        self.header_select.bind("<Button-1>", lambda e: self.select_all())
-        self.header_find.bind("<Button-1>", lambda e: self.find())
+        self.header_view.bind("<Button-1>", lambda e: self.view_text(), add="+")
+        self.header_use.bind("<Button-1>", lambda e: self.use_menu(e), add="+")
+        self.header_select.bind("<Button-1>", lambda e: self.select_all(), add="+")
+        self.header_find.bind("<Button-1>", lambda e: self.find(), add="+")
         self.text.bind("<Motion>", lambda e: self.on_motion(e))
         self.text.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
         self.text.bind("<Triple-Button-1>", lambda e: self.on_triple_click(e))
