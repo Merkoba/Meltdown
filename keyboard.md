@@ -8,20 +8,6 @@ Autocomplete commands
 
 ---
 
-< RETURN >
-
----
-
-< RETURN >
-
-Submit prompt
-
-Ctrl: Submit without using history
-
-Shift: Show the Write textbox and add a line
-
----
-
 < ESCAPE >
 
 Clear input, select active, stop model stream, go to bottom

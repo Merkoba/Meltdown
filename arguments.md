@@ -3853,3 +3853,29 @@ Action: store_false
 Don't show the top header on tables
 
 Action: store_false
+
+---
+
+### no-submit-on-enter
+
+Don't submit on Enter, use Ctrl+Enter instead
+
+Action: store_false
+
+---
+
+### no-write-prompt-on-newline
+
+Don't show the Write dialog when doing newlines in the input
+
+Action: store_false
+
+---
+
+### write-prompt-sync
+
+Update input box with the write dialog content on close
+
+Default: False
+
+Action: store_true

@@ -629,7 +629,13 @@ class Dialog:
         if Dialog.dialog_stack:
             Dialog.dialog_stack[-1].focus()
 
-    def __init__(self, text: str, top_frame: bool = False, id_: str = "", on_hide: Action | None = None) -> None:
+    def __init__(
+        self,
+        text: str,
+        top_frame: bool = False,
+        id_: str = "",
+        on_hide: Action | None = None,
+    ) -> None:
         self.id = id_
         self.on_hide_event = on_hide
         self.buttons: list[ButtonBox] = []
@@ -748,7 +754,7 @@ class Dialog:
             return
 
         if getattr(self, "on_hide_event", None):
-            self.on_hide_event()
+            self.on_hide_event()  # type: ignore
             self.on_hide_event = None
 
         ToolTip.block()
