@@ -1539,3 +1539,15 @@ Go back to the previous tab
 ### fork
 
 Use the current tab as reference and answer the following prompt in a new tab
+
+---
+
+### forkfirst
+
+Use the first item of the current tab as reference and answer the following prompt in a new tab
+
+---
+
+### forklast
+
+Use the last item of the current tab as reference and answer the following prompt in a new tab
