@@ -52,7 +52,14 @@ class InputBox(TextInput):
         self.configure(borderwidth=app.theme.entry_border_width, highlightthickness=0)
         self.configure(highlightbackground=app.theme.entry_background)
         self.configure(highlightcolor=app.theme.entry_background)
-
+        self.bind("<KeyPress-Return>", self.on_enter)
+        self.bind("<Shift-KeyPress-Return>", self.on_shift_enter)
+        self.bind("<Control-KeyPress-Return>", self.on_ctrl_enter)
+        self.bind("<Control-Shift-KeyPress-Return>", self.on_ctrl_shift_enter)
+        self.bind("<KeyRelease-Return>", self.just_break)
+        self.bind("<Shift-KeyRelease-Return>", self.just_break)
+        self.bind("<Control-KeyRelease-Return>", self.just_break)
+        self.bind("<Control-Shift-KeyRelease-Return>", self.just_break)
         self.bind("<KeyRelease>", lambda e: self.on_key_release(e))
         self.bind("<Button-1>", lambda e: self.on_click_custom(e))
         self.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
@@ -460,6 +467,39 @@ class InputBox(TextInput):
 
         if self.placeholder_active:
             self.configure(foreground=app.theme.entry_placeholder_color)
+
+    def on_enter(self, event: Any) -> str | None:
+        if args.submit_on_enter:
+            inputcontrol.focus()
+            inputcontrol.submit()
+            return "break"
+        elif args.write_prompt_on_newline:
+            inputcontrol.focus()
+            inputcontrol.write(add_line=True)
+            return "break"
+        else:
+            inputcontrol.focus()
+
+    def on_shift_enter(self, event: Any) -> str | None:
+        if args.write_prompt_on_newline:
+            inputcontrol.focus()
+            inputcontrol.write(add_line=True)
+            return "break"
+        else:
+            inputcontrol.focus()
+
+    def on_ctrl_enter(self, event: Any) -> str:
+        inputcontrol.focus()
+        inputcontrol.submit()
+        return "break"
+
+    def on_ctrl_shift_enter(self, event: Any) -> str:
+        inputcontrol.focus()
+        inputcontrol.submit(no_history=True)
+        return "break"
+
+    def just_break(self, event: Any) -> str:
+        return "break"
 
 
 class InputControl:

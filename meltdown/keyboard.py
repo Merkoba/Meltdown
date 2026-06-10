@@ -297,37 +297,7 @@ class Keyboard:
         )
 
     def setup_globals(self) -> None:
-        from .widgets import widgets
         from .findmanager import findmanager
-
-        def on_enter() -> None:
-            if widgets.find_focused():
-                findmanager.find_next()
-            elif args.submit_on_enter:
-                inputcontrol.focus()
-                inputcontrol.submit()
-            elif args.write_prompt_on_newline:
-                inputcontrol.focus()
-                inputcontrol.write(add_line=True)
-            else:
-                inputcontrol.focus()
-
-        def on_shift_enter() -> None:
-            if widgets.find_focused():
-                findmanager.find_next(reverse=True)
-            elif args.write_prompt_on_newline:
-                inputcontrol.focus()
-                inputcontrol.write(add_line=True)
-            else:
-                inputcontrol.focus()
-
-        def on_ctrl_enter() -> None:
-            inputcontrol.focus()
-            inputcontrol.submit()
-
-        def on_ctrl_shift_enter() -> None:
-            inputcontrol.focus()
-            inputcontrol.submit(no_history=True)
 
         def on_esc() -> None:
             if widgets.find_focused():
@@ -356,18 +326,6 @@ class Keyboard:
 
         def register_num(num: int) -> None:
             self.register(str(num), on_ctrl=lambda: run_command(f"tab {num}"))
-
-        self.register(
-            "<Return>",
-            lambda: on_enter(),
-            on_shift=lambda: on_shift_enter(),
-            on_ctrl=lambda: on_ctrl_enter(),
-            on_ctrl_shift=lambda: on_ctrl_shift_enter(),
-            help="Submit prompt",
-            shift_help="Show the Write textbox and add a line",
-            ctrl_help="Submit prompt",
-            ctrl_shift_help="Submit without using history",
-        )
 
         self.register(
             "<Escape>",
