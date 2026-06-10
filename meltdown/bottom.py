@@ -90,16 +90,22 @@ class Bottom(tk.Frame):
         self.delay = 500
         self.show_debouncer = ""
         self.buttons_enabled = True
-        self.grid(row=2, column=0, sticky="nsew")
 
         if args.bottom_autohide:
-            self.grid_remove()
+            self.place(relx=0.5, rely=0.98, anchor="s")
+            self.place_forget()
+            self.visible = False
+        else:
+            self.grid(row=2, column=0, sticky="nsew")
 
     def do_show(self) -> None:
         if (not args.bottom) or (not self.visible):
             return
 
-        self.grid()
+        if args.bottom_autohide:
+            self.place(relx=0.5, rely=0.98, anchor="s")
+        else:
+            self.grid()
 
     def cancel_show(self) -> None:
         if not self.show_debouncer:
@@ -137,7 +143,7 @@ class Bottom(tk.Frame):
 
         self.cancel_show()
         self.visible = False
-        self.grid_remove()
+        self.place_forget()
 
     def to_top(self) -> None:
         from .display import display

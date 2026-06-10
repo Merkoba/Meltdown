@@ -387,7 +387,7 @@ class Args:
         self.highlight_threshold = 3
         self.highlight_protection = 1
         self.auto_last_model = True
-        self.bottom_magnet = True
+        self.bottom_magnet = False
         self.bottom_magnet_lines = 2
         self.submit_just_files = True
         self.model_fallbacks = False
@@ -521,7 +521,6 @@ class Args:
             ("no_spellcheck_other", "spellcheck_other"),
             ("no_upload_prompts", "upload_prompts"),
             ("no_auto_last_model", "auto_last_model"),
-            ("no_bottom_magnet", "bottom_magnet"),
             ("no_submit_just_files", "submit_just_files"),
             ("no_link_documents", "link_documents"),
             ("no_link_images", "link_images"),
@@ -823,6 +822,7 @@ class Args:
             "tables_wheel_vertical",
             "tables_max_lines",
             "terminal",
+            "bottom_magnet",
         ]
 
         for n_item in normals:

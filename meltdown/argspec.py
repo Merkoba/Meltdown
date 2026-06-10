@@ -2400,9 +2400,9 @@ A signals file can look like this:
         )
 
         self.add_argument(
-            "no_bottom_magnet",
-            action="store_false",
-            info="Don't auto drop when close to the bottom",
+            "bottom_magnet",
+            action="store_true",
+            info="Auto drop when close to the bottom",
         )
 
         self.add_argument(

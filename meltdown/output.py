@@ -767,8 +767,10 @@ class Output(tk.Text):
             return
 
         self.auto_bottom = True
-        self.yview_moveto(1.0)
-        self.see("end")
+        self.target_yview_moveto = 1.0
+
+        if not self.smooth_scroll_after_id:
+            self.process_smooth_scroll()
 
     def last_characters(self, n: int) -> str:
         text = self.get("1.0", "end - 1c")
