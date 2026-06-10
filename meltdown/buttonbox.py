@@ -98,11 +98,19 @@ class ButtonBox(tk.Frame):
             height = widget.winfo_height()
             return bool((0 <= event.x <= width) and (0 <= event.y <= height))
 
+        is_release = "Release" in when
+
         def cmd(event: Any) -> None:
             if self.style == "disabled":
                 if (when == "<Button-1>") or (when == "<ButtonRelease-1>"):
                     Menu.hide_all()
                     return
+
+            if is_release:
+                if not getattr(self, f"_pressed_{when}", False):
+                    return
+
+                setattr(self, f"_pressed_{when}", False)
 
             if not on_top(event):
                 return
@@ -116,6 +124,16 @@ class ButtonBox(tk.Frame):
 
         self.bind(when, lambda e: cmd(e), add="+")
         self.label.bind(when, lambda e: cmd(e), add="+")
+
+        if is_release:
+            press_event = when.replace("Release", "Press")
+
+            def on_press(event: Any) -> None:
+                if self.style != "disabled":
+                    setattr(self, f"_pressed_{when}", True)
+
+            self.bind(press_event, on_press, add="+")
+            self.label.bind(press_event, on_press, add="+")
 
     def set_style(self, style: str) -> None:
         if not self.custom_color:
