@@ -116,6 +116,14 @@ more text""",
                 "ai": "That is indeed /home/yo/file.txt",
             },
             {
+                "user": "Path with a space /a stuff/directory",
+                "ai": "Path and a dash /humans.txt—something else",
+            },
+            {
+                "user": "Just a /command",
+                "ai": "/command, /stuff, /food",
+            },
+            {
                 "user": 'This is "a quoted text"',
                 "ai": 'That is a "quoted text".',
             },

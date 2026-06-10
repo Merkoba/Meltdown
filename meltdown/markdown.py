@@ -174,7 +174,11 @@ class Markdown:
         # Disallow a space immediately after any path separator so patterns like
         # "/ stuff" (from phrases such as "asdf / stuff") are NOT treated as paths.
         # Still allow single spaces inside components (e.g., "/My App/file.txt").
-        Markdown.pattern_path = r"(?:(?<=\s)|^)(?!\/[A-Za-z]{1,4}\/(?=\s|$))(?!\/[A-Za-z]+(?=\s|$))(?P<all>(?P<content>(?:\/|~\/)[^\s\/](?:[^\s\/]| (?![\s\/]))*(?:\/[^\s\/](?:[^\s\/]| (?![\s\/]))*)*))(?=\s|$)"
+        p_any = r"[^\s\/—\"',;!?*<>|]"
+        p_end = r"[^\s\/—\"',;!?.*<>|]"
+        comp = rf"(?:{p_any}(?:{p_any}| (?![\s\/—\"',;!?*<>|]))*{p_end}|{p_end})"
+        lb = r"(?:[\s—\"',;!?*<>|]|$)"
+        Markdown.pattern_path = rf"(?:(?<=\s)|^)(?!\/[A-Za-z]{{1,4}}\/{lb})(?!\/[A-Za-z]+{lb}(?![^\/]*\/))(?P<all>(?P<content>(?:\/|~\/){comp}(?:\/{comp})*))"
 
         # Header with one hash
         Markdown.pattern_header_1 = rf"^(?P<all>{hash_}{{1}}\s+(?P<content>.*))$"
