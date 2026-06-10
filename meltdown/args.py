@@ -408,6 +408,7 @@ class Args:
         self.prompt_snippets_lines = 5
         self.prompt_snippets_chars = 1000
         self.submit_on_enter = True
+        self.write_prompt_on_newline = True
 
     def parse(self) -> None:
         self.fill_functions()

@@ -473,20 +473,23 @@ class InputBox(TextInput):
             inputcontrol.focus()
             inputcontrol.submit()
             return "break"
-        elif args.write_prompt_on_newline:
+
+        if args.write_prompt_on_newline:
             inputcontrol.focus()
             inputcontrol.write(add_line=True)
             return "break"
-        else:
-            inputcontrol.focus()
+
+        inputcontrol.focus()
+        return None
 
     def on_shift_enter(self, event: Any) -> str | None:
         if args.write_prompt_on_newline:
             inputcontrol.focus()
             inputcontrol.write(add_line=True)
             return "break"
-        else:
-            inputcontrol.focus()
+
+        inputcontrol.focus()
+        return None
 
     def on_ctrl_enter(self, event: Any) -> str:
         inputcontrol.focus()
