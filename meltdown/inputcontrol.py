@@ -859,8 +859,10 @@ class InputControl:
 
             def action(check_length: bool = True) -> None:
                 if check_length and (len(text) > args.max_prompt_length):
+                    chars = app.lang("characters").lower()
+
                     Dialog.show_confirm(
-                        app.lang("submit_long_prompt"), lambda: action(False)
+                        f"{app.lang("submit_long_prompt")}\n{len(text)} {chars}", lambda: action(False)
                     )
 
                     return
