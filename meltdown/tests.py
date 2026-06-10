@@ -116,7 +116,7 @@ more text""",
                 "ai": "That is indeed /home/yo/file.txt",
             },
             {
-                "user": "/a stuff/directory /stuff/a file.txt",
+                "user": "/a stuff/directory and /stuff/a file.txt",
                 "ai": "Path and a dash /humans.txt—something else",
             },
             {

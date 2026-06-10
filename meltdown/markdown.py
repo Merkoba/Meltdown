@@ -162,21 +162,15 @@ class Markdown:
             rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
         )
 
-        # Unix paths like /home/user/file.txt or ~/Applications/My App/file.txt
-        # Matches paths starting with / or ~/ allowing spaces in path components
+        # Unix paths like /home/user/file.txt or ~/folder
         # Avoid matching single-segment chat-style commands like "/about" by
-        # rejecting a lone alphabetical segment (e.g., /about, /help) when it
-        # is followed by whitespace or end-of-line. Real paths with multiple
-        # segments (e.g., /etc/hosts) or tilde paths (~/folder) still match.
-        # It also avoids matching chan-style board references like /g/ or /m/
-        # when they are followed by text on the same line.
-        # Stops at line end or double space
-        # Disallow a space immediately after any path separator so patterns like
-        # "/ stuff" (from phrases such as "asdf / stuff") are NOT treated as paths.
-        # Still allow single spaces inside components (e.g., "/My App/file.txt").
+        # rejecting a lone alphabetical segment (e.g., /about, /help).
+        # Real paths with multiple segments (e.g., /etc/hosts) or tilde paths
+        # (~/folder) still match.
+        # Stops at space or typical punctuation like commas, quotes, or dashes.
         p_any = r"[^\s\/—\"',;!?*<>|]"
         p_end = r"[^\s\/—\"',;!?.*<>|]"
-        comp = rf"(?:{p_any}(?:{p_any}| (?![\s\/—\"',;!?*<>|]))*{p_end}|{p_end})"
+        comp = rf"(?:{p_any}*{p_end})"
         lb = r"(?:[\s—\"',;!?*<>|]|$)"
         branch1 = rf"~/{comp}(?:/{comp})*"
         branch2 = rf"/{comp}(?:/{comp})+"
