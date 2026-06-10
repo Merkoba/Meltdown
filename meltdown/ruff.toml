@@ -51,3 +51,4 @@ exclude = [
 
 [lint.per-file-ignores]
 "table.py" = ["RUF027"]
+"snippet.py" = ["RUF027"]
