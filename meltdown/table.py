@@ -479,9 +479,19 @@ class Table(tk.Frame):
             self.last_width = width_pixels
 
             try:
-                if self.cells:
-                    char_width = self.cells[0].tk.call(
-                        "font", "measure", self.cells[0].cget("font"), "0"
+                sample_cell = None
+
+                for t in self.cells:
+                    if t.cget("cursor") != "arrow":
+                        sample_cell = t
+                        break
+
+                if not sample_cell and self.cells:
+                    sample_cell = self.cells[0]
+
+                if sample_cell:
+                    char_width = sample_cell.tk.call(
+                        "font", "measure", sample_cell.cget("font"), "0"
                     )
                 else:
                     char_width = 10
@@ -493,7 +503,7 @@ class Table(tk.Frame):
             if total_cols == 0:
                 total_cols = 1
 
-            available_chars = max(10, int((canvas_width - (14 * total_cols)) / char_width))
+            available_chars = max(10, int((canvas_width - (16 * total_cols) - 30) / char_width))
 
             if hasattr(self, "col_max_chars"):
                 new_col_widths = [0] * total_cols
@@ -512,7 +522,11 @@ class Table(tk.Frame):
                         new_col_widths[c_idx] = fair_share
                         remaining_chars -= fair_share
 
-                new_col_widths = [max(1, w) for w in new_col_widths]
+                for i in range(len(new_col_widths)):
+                    min_w = min(15, self.col_max_chars[i])
+
+                    if new_col_widths[i] < min_w:
+                        new_col_widths[i] = min_w
                 cell_idx = 0
 
                 for r_idx, row in enumerate(self.parsed_rows):
