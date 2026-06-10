@@ -126,7 +126,11 @@ class FileBox(tk.Frame):
             if not tab:
                 return
 
-            tooltip_text = f"{tab.page.name}\n{conv_id} ({conv_mode})"
+            if conv_mode:
+                tooltip_text = f"{tab.page.name}\n{conv_id} ({conv_mode})"
+            else:
+                tooltip_text = f"{tab.page.name}\n{conv_id}"
+
             text = tab.page.name
         else:
             try:
@@ -219,7 +223,7 @@ class FileBox(tk.Frame):
             return
 
         if utils.is_tab_page(file_path):
-            conv_id = file_path.split(":", 1)[1].strip()
+            conv_id, _conv_mode = utils.extract_tab_page(file_path)
             tab = display.get_tab_by_conversation_id(conv_id)
 
             if tab:
