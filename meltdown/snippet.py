@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import re
+import shlex
 import tkinter as tk
 from tkinter import ttk
 from typing import Any, Literal
@@ -19,9 +20,10 @@ from .utils import utils
 from .gestures import Gestures
 from .models import models
 from .inputcontrol import inputcontrol
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .variables import variables
 from .run import run
+from .menus import Menu
 
 
 class SnippetLabel(tk.Label):
@@ -102,12 +104,6 @@ class Snippet(tk.Frame):
 
         if args.snippet_button_explain:
             self.header_explain = SnippetButton(self.header, app.lang("menu_explain"))
-
-        if args.snippet_button_python:
-            self.header_run_python = SnippetButton(self.header, "Python")
-
-        if args.snippet_button_shell:
-            self.header_run_shell = SnippetButton(self.header, "Shell")
 
         self.header_use = SnippetButton(self.header, app.lang("menu_use"))
         self.header_view = SnippetButton(self.header, app.lang("cmd_view"))
@@ -349,13 +345,9 @@ class Snippet(tk.Frame):
 
         if hasattr(self, "header_explain"):
             self.header_explain.bind("<Button-1>", lambda e: self.explain())
-        if hasattr(self, "header_run_shell"):
-            self.header_run_shell.bind("<Button-1>", lambda e: self.run_shell())
-        if hasattr(self, "header_run_python"):
-            self.header_run_python.bind("<Button-1>", lambda e: self.run_python())
 
         self.header_view.bind("<Button-1>", lambda e: self.view_text())
-        self.header_use.bind("<Button-1>", lambda e: self.use_variable())
+        self.header_use.bind("<Button-1>", lambda e: self.use_menu(e))
         self.header_select.bind("<Button-1>", lambda e: self.select_all())
         self.header_find.bind("<Button-1>", lambda e: self.find())
         self.text.bind("<Motion>", lambda e: self.on_motion(e))
@@ -635,3 +627,56 @@ class Snippet(tk.Frame):
         text = self.content.strip()
         text = utils.remove_multiple_lines(text)
         Dialog.show_msgbox(app.lang("raw_text"), text)
+
+    def use_menu(self, event: Any) -> None:
+        menu = Menu()
+        menu.add("Var", lambda a: self.use_variable())
+        menu.add("Shell", lambda a: self.run_shell())
+        menu.add("Python", lambda a: self.run_python())
+        menu.add("Pipe", lambda a: self.pipe())
+        menu.show(event)
+
+    def pipe(self) -> None:
+        data = self.content
+
+        if not data:
+            return
+
+        def ok_action(entry_text: str) -> None:
+            if not entry_text:
+                return
+
+            path = app.save_temp_file(data, "txt")
+            safe_path = shlex.quote(str(path))
+            user_shell = utils.get_shell()
+            parsed_cmd = entry_text
+
+            types = [
+                "{data}",
+            ]
+
+            for tp in types:
+                if tp in parsed_cmd:
+                    parsed_cmd = parsed_cmd.replace(tp, safe_path)
+
+            if parsed_cmd != entry_text:
+                cmd = f"{parsed_cmd}; echo; read -p 'Press Enter to close...'"
+            else:
+                cmd = f"cat {safe_path} | {entry_text}; echo; read -p 'Press Enter to close...'"
+
+            term_cmd = utils.get_terminal()
+
+            if term_cmd in ["gnome-terminal", "kitty"]:
+                app.run_command([term_cmd, "--", user_shell, "-c", cmd])
+            else:
+                app.run_command([term_cmd, "-e", user_shell, "-c", cmd])
+
+        cmds = Commands()
+        cmds.add(app.lang("cmd_info"), lambda a: self.show_pipe_info())
+        Dialog.show_input(app.lang("btn_run_cmd"), ok_action, commands=cmds)
+
+    def show_pipe_info(self) -> None:
+        msg = """Use this to pipe data to programs.
+You can use the {{data}} placeholder.""".format()
+
+        Dialog.show_msgbox(app.lang("title_information"), msg)
