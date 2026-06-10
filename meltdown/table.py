@@ -110,6 +110,57 @@ class Table(tk.Frame):
         self.update_content(content)
         self.setup_bindings()
 
+    def update_theme(self) -> None:
+        self.header.configure(background=app.theme.snippet_header_background)
+        self.container.configure(background=app.theme.snippet_background)
+        self.canvas.configure(background=app.theme.snippet_background)
+        self.grid_frame.configure(background=app.theme.background_color)
+
+        for widget in self.header.winfo_children():
+            if hasattr(widget, "update_theme"):
+                widget.update_theme()  # type: ignore
+
+        if hasattr(self, "parsed_rows"):
+            cell_idx = 0
+            row_count = 0
+
+            for r_idx, row in enumerate(self.parsed_rows):
+                if getattr(self, "is_separator_row", [])[r_idx]:
+                    continue
+
+                is_header = row_count == 0
+
+                bg_color = (
+                    app.theme.snippet_header_background
+                    if is_header
+                    else (
+                        app.theme.snippet_background
+                        if row_count % 2 == 0
+                        else app.theme.background_color
+                    )
+                )
+
+                fg_color = (
+                    app.theme.snippet_header_foreground
+                    if is_header
+                    else app.theme.snippet_foreground
+                )
+
+                font = (
+                    app.theme.get_output_font(True)
+                    if is_header
+                    else app.theme.get_snippet_font()
+                )
+
+                for _ in row:
+                    if cell_idx < len(self.cells):
+                        t = self.cells[cell_idx]
+                        t.configure(background=bg_color, foreground=fg_color, font=font)
+
+                    cell_idx += 1
+
+                row_count += 1
+
     def setup_bindings(self) -> None:
         scroll_widgets = (
             self.canvas,
@@ -209,9 +260,9 @@ class Table(tk.Frame):
             self.sort_col = col_idx
             self.sort_reverse = False
 
-        self.update_content(self.content)
+        self.update_content(self.content, fast_sort=True)
 
-    def update_content(self, content: str) -> None:
+    def update_content(self, content: str, fast_sort: bool = False) -> None:
         self.content = content
         raw_lines = content.strip().split("\n")
         rows: list[list[str]] = []
@@ -332,31 +383,36 @@ class Table(tk.Frame):
             and len(self.cells) == expected_cells_count
             and getattr(self, "last_num_cols", 0) == num_cols
         ):
-            for c_idx, w in enumerate(col_widths):
-                self.grid_frame.grid_columnconfigure(c_idx, weight=w)
+            if fast_sort:
+                cell_idx = 0
+                row_count = 0
 
-            cell_idx = 0
+                for r_idx, row in enumerate(rows):
+                    if is_separator_row[r_idx]:
+                        continue
 
-            for r_idx, row in enumerate(rows):
-                if is_separator_row[r_idx]:
-                    continue
+                    is_header = row_count == 0
 
-                for c_idx, cell in enumerate(row):
-                    w = col_widths[c_idx]
+                    for c_idx, cell in enumerate(row):
+                        if not is_header:
+                            t = self.cells[cell_idx]
+                            w = int(t.cget("width"))
 
-                    lines = (
-                        textwrap.wrap(cell, width=w, break_long_words=True)
-                        if cell
-                        else [""]
-                    )
+                            lines = (
+                                textwrap.wrap(cell, width=w, break_long_words=True)
+                                if cell
+                                else [""]
+                            )
 
-                    h = max(1, len(lines))
-                    t = self.cells[cell_idx]
-                    t.configure(state="normal")
-                    t.delete("1.0", "end")
-                    t.insert("1.0", "\n".join(lines))
-                    t.configure(state="disabled", width=w, height=h)
-                    cell_idx += 1
+                            h = max(1, len(lines))
+                            t.configure(state="normal")
+                            t.delete("1.0", "end")
+                            t.insert("1.0", "\n".join(lines))
+                            t.configure(height=h, state="disabled")
+                        cell_idx += 1
+
+                    row_count += 1
+                return
 
             self.last_width = -1
             self.update_size()
@@ -427,7 +483,10 @@ class Table(tk.Frame):
                 t.configure(state="disabled")
 
                 if is_header:
-                    t.bind("<1>", lambda e, col=c_idx: self.sort_by_col(col))  # type: ignore
+                    t.bind(
+                        "<1>",
+                        lambda e, col=c_idx: (self.sort_by_col(col), "break")[1],  # type: ignore
+                    )
 
                     t.bind(
                         "<Double-Button-1>",
@@ -560,10 +619,6 @@ class Table(tk.Frame):
                         self.grid_frame.grid_columnconfigure(c_idx, weight=w)
                         cell_idx += 1
 
-            self.container.pack_propagate(True)
-            self.grid_frame.update_idletasks()
-            req_height = self.grid_frame.winfo_reqheight()
-
             try:
                 max_lines = args.tables_max_lines
             except Exception:
@@ -584,9 +639,13 @@ class Table(tk.Frame):
 
             if row_heights:
                 sorted_rows = [h for _, h in sorted(row_heights.items())]
+                total_h = sum(sorted_rows)
                 max_h = sum(sorted_rows[:max_lines])
             else:
+                total_h = max_lines * 38
                 max_h = max_lines * 38
+
+            req_height = total_h
 
             if req_height > max_h:
                 req_height = max_h

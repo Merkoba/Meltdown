@@ -695,6 +695,14 @@ class Output(tk.Text):
         except tk.TclError:
             pass
 
+        try:
+            if hasattr(self, "table_widgets"):
+                for table in self.table_widgets.values():
+                    if hasattr(table, "update_theme"):
+                        table.update_theme()
+        except tk.TclError:
+            pass
+
     def set_text(self, text: str) -> None:
         self.enable()
         self.delete("1.0", tk.END)
