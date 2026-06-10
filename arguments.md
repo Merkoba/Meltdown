@@ -3684,11 +3684,13 @@ Action: store_false
 
 ---
 
-### no-bottom-magnet
+### bottom-magnet
 
-Don't auto drop when close to the bottom
+Auto drop when close to the bottom
 
-Action: store_false
+Default: False
+
+Action: store_true
 
 ---
 
