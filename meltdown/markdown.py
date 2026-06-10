@@ -178,7 +178,10 @@ class Markdown:
         p_end = r"[^\s\/—\"',;!?.*<>|]"
         comp = rf"(?:{p_any}(?:{p_any}| (?![\s\/—\"',;!?*<>|]))*{p_end}|{p_end})"
         lb = r"(?:[\s—\"',;!?*<>|]|$)"
-        Markdown.pattern_path = rf"(?:(?<=\s)|^)(?!\/[A-Za-z]{{1,4}}\/{lb})(?!\/[A-Za-z]+{lb}(?![^\/]*\/))(?P<all>(?P<content>(?:\/|~\/){comp}(?:\/{comp})*))"
+        branch1 = rf"~/{comp}(?:/{comp})*"
+        branch2 = rf"/{comp}(?:/{comp})+"
+        branch3 = rf"/(?![A-Za-z]+{lb}){comp}"
+        Markdown.pattern_path = rf"(?:(?<=\s)|^)(?!\/[A-Za-z]{{1,4}}\/{lb})(?P<all>(?P<content>{branch1}|{branch2}|{branch3}))"
 
         # Header with one hash
         Markdown.pattern_header_1 = rf"^(?P<all>{hash_}{{1}}\s+(?P<content>.*))$"
