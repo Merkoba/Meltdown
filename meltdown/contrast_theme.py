@@ -30,13 +30,9 @@ class ContrastTheme(Theme):
         self.combobox_border_width = 2
         self.button_background = "#00ffff"
         self.button_foreground = "black"
-        self.button_hover_background = "#00cccc"
         self.button_alt_background = "#ffff00"
-        self.button_alt_hover_background = "#cccc00"
         self.button_highlight_background = "#ff00ff"
-        self.button_highlight_hover_background = "#cc00cc"
         self.button_active_background = "#ff00ff"
-        self.button_active_hover_background = "#cc00cc"
         self.button_disabled_background = "#555555"
         self.tab_normal_background = "black"
         self.tab_normal_foreground = "white"

@@ -34,13 +34,9 @@ class Theme:
         self.system_heavy = "#FF6B6B"
         self.button_background = "#446CA1"
         self.button_foreground = "white"
-        self.button_hover_background = "#387ADF"
         self.button_alt_background = "#3D4555"
-        self.button_alt_hover_background = "#494D62"
         self.button_highlight_background = "#3F9687"
-        self.button_highlight_hover_background = "#5FA086"
         self.button_active_background = "#3F9687"
-        self.button_active_hover_background = "#944E63"
         self.button_disabled_background = "#2B303B"
         self.button_padx = 10
         self.button_width = 8

@@ -31,13 +31,9 @@ class RedTheme(Theme):
         self.combobox_border_width = 0
         self.button_background = "#8b0000"
         self.button_foreground = "white"
-        self.button_hover_background = "#a30000"
         self.button_alt_background = "#660000"
-        self.button_alt_hover_background = "#7a0000"
         self.button_highlight_background = "#dc143c"
-        self.button_highlight_hover_background = "#ed2951"
         self.button_active_background = "#dc143c"
-        self.button_active_hover_background = "#ed2951"
         self.button_disabled_background = "#4a2323"
         self.tab_normal_background = "#1e0b0b"
         self.tab_normal_foreground = "#a37a7a"

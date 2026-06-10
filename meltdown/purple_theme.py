@@ -31,13 +31,9 @@ class PurpleTheme(Theme):
         self.combobox_border_width = 0
         self.button_background = "#663399"
         self.button_foreground = "white"
-        self.button_hover_background = "#7b4baf"
         self.button_alt_background = "#4b2670"
-        self.button_alt_hover_background = "#5c308a"
         self.button_highlight_background = "#9400d3"
-        self.button_highlight_hover_background = "#ab26e5"
         self.button_active_background = "#9400d3"
-        self.button_active_hover_background = "#ab26e5"
         self.button_disabled_background = "#3e2b52"
         self.tab_normal_background = "#1f152b"
         self.tab_normal_foreground = "#9a8ba8"

@@ -31,13 +31,9 @@ class GreyTheme(Theme):
         self.combobox_border_width = 0
         self.button_background = "#4d4d4d"
         self.button_foreground = "white"
-        self.button_hover_background = "#5e5e5e"
         self.button_alt_background = "#3b3b3b"
-        self.button_alt_hover_background = "#4a4a4a"
         self.button_highlight_background = "#737373"
-        self.button_highlight_hover_background = "#858585"
         self.button_active_background = "#737373"
-        self.button_active_hover_background = "#858585"
         self.button_disabled_background = "#333333"
         self.tab_normal_background = "#202020"
         self.tab_normal_foreground = "#8c8c8c"

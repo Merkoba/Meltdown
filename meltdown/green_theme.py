@@ -31,13 +31,9 @@ class GreenTheme(Theme):
         self.combobox_border_width = 0
         self.button_background = "#228b22"
         self.button_foreground = "white"
-        self.button_hover_background = "#2ea82e"
         self.button_alt_background = "#006400"
-        self.button_alt_hover_background = "#008000"
         self.button_highlight_background = "#32cd32"
-        self.button_highlight_hover_background = "#3ce63c"
         self.button_active_background = "#32cd32"
-        self.button_active_hover_background = "#3ce63c"
         self.button_disabled_background = "#1f3d1f"
         self.tab_normal_background = "#0a170a"
         self.tab_normal_foreground = "#7ca67c"

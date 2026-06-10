@@ -32,13 +32,9 @@ class YellowTheme(Theme):
         self.combobox_border_width = 0
         self.button_background = "#f2db48"
         self.button_foreground = "black"
-        self.button_hover_background = "#ffe859"
         self.button_alt_background = "#d1682e"
-        self.button_alt_hover_background = "#e67332"
         self.button_highlight_background = "#d1682e"
-        self.button_highlight_hover_background = "#e67332"
         self.button_active_background = "#d1682e"
-        self.button_active_hover_background = "#e67332"
         self.button_disabled_background = "#4a4a3e"
         self.tab_normal_background = "#1a1a14"
         self.tab_normal_foreground = "#8a8a77"
