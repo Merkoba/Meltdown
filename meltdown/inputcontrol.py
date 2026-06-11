@@ -1176,6 +1176,10 @@ class InputControl:
                 text=app.lang("menu_all_models"), command=lambda e: self.all_models()
             )
 
+        menu.add(
+            text="Fork", command=lambda e: self.fork()
+        )
+
         menu.show(event)
 
     def all_models(self) -> None:
@@ -1205,6 +1209,9 @@ class InputControl:
 
         tab_id = display.make_tab()
         filecontrol.tab_picked(source, True, mode=mode)
+
+        if not text:
+            text = self.input.get()
 
         if text:
             self.submit(tab_id, text)
