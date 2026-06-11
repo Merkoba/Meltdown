@@ -110,6 +110,7 @@ class LanguageKorean(Language):
         self.menu_search = "검색"
         self.menu_highlight = "강조"
         self.menu_new = "새로 만들기"
+        self.menu_edit = "편집"
         self.menu_use = "사용"
         self.menu_custom = "사용자 정의"
         self.menu_open = "열기"

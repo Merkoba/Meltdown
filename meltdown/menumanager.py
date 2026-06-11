@@ -462,6 +462,7 @@ class ItemMenu:
             text=app.lang("menu_information_full"), command=lambda e: Output.show_info()
         )
 
+        self.menu.add(text=app.lang("menu_edit"), command=lambda e: Output.edit_item())
         self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_item())
         self.menu.separator()
 

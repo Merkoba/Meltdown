@@ -111,6 +111,7 @@ class LanguageRussian(Language):
         self.menu_search = "Поиск"
         self.menu_highlight = "Выделить"
         self.menu_new = "Новый"
+        self.menu_edit = "Редактировать"
         self.menu_use = "Использовать"
         self.menu_custom = "Пользовательский"
         self.menu_open = "Открыть"

@@ -110,6 +110,7 @@ class LanguageJapanese(Language):
         self.menu_search = "検索"
         self.menu_highlight = "ハイライト"
         self.menu_new = "新規"
+        self.menu_edit = "編集"
         self.menu_use = "使用"
         self.menu_custom = "カスタム"
         self.menu_open = "開く"

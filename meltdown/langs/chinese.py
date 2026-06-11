@@ -112,6 +112,7 @@ class LanguageChinese(Language):
         self.menu_search = "搜索"
         self.menu_highlight = "高亮"
         self.menu_new = "新建"
+        self.menu_edit = "编辑"
         self.menu_use = "使用"
         self.menu_custom = "自定义"
         self.menu_open = "打开"

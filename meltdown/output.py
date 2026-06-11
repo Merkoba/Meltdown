@@ -91,6 +91,22 @@ class Output(tk.Text):
         itemops.action("use", tab_id=tab_id, number=arg, who=who)
 
     @staticmethod
+    def edit_item() -> None:
+        output = Output.current_output()
+
+        if not output:
+            return
+
+        tab_id = output.tab_id
+        arg = str(Output.clicked_number)
+        who = Output.clicked_who
+
+        if who not in ("user", "ai"):
+            who = "user"
+
+        itemops.action("edit", tab_id=tab_id, number=arg, who=who)
+
+    @staticmethod
     def show_info() -> None:
         output = Output.current_output()
 

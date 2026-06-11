@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 # Standard
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 # Modules
 from .app import app
@@ -133,6 +133,27 @@ class ItemOps:
             elif who == "both":
                 if user_text and ai_text:
                     self.do_use_item(both_text)
+        elif mode == "edit":
+            text = ai_text if who == "ai" else user_text
+
+            def on_ok(ans: dict[str, Any]) -> None:
+                new_text = ans["text"]
+
+                if who == "ai":
+                    item.ai = new_text
+                else:
+                    item.user = new_text
+
+                tabconvo.convo.update()
+                display.reset_tab(tabconvo.tab)
+                tabconvo.convo.print()
+
+            Dialog.show_textbox(
+                id_="edit_item",
+                text=app.lang("menu_edit"),
+                cmd_ok=on_ok,
+                value=text,
+            )
         elif mode == "info":
             self.do_show_info(item)
 

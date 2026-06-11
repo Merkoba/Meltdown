@@ -111,6 +111,7 @@ class LanguageHindi(Language):
         self.menu_search = "खोजें"
         self.menu_highlight = "हाइलाइट करें"
         self.menu_new = "नया"
+        self.menu_edit = "संपादित करें"
         self.menu_use = "उपयोग"
         self.menu_custom = "कस्टम"
         self.menu_open = "खोलें"

@@ -111,6 +111,7 @@ Puoi inserire più frammenti nello stesso prompt.
         self.menu_search = "Cerca"
         self.menu_highlight = "Evidenzia"
         self.menu_new = "Nuovo"
+        self.menu_edit = "Modifica"
         self.menu_use = "Usa"
         self.menu_custom = "Personalizzato"
         self.menu_open = "Apri"
