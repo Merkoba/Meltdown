@@ -1208,7 +1208,7 @@ class InputControl:
             return
 
         tab_id = display.make_tab()
-        filecontrol.tab_picked(source, True, mode=mode)
+        filecontrol.tab_picked(source, background=True, mode=mode)
 
         if not text:
             text = self.input.get()

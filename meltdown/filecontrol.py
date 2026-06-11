@@ -149,7 +149,7 @@ class FileControl:
         display.show_tab_list(event, "file", used=used)
 
     def tab_picked(
-        self, tab_id: str | None = None, single: bool = False, mode: str = "normal"
+        self, tab_id: str | None = None, background: bool = False, mode: str = "normal"
     ) -> None:
         from .display import display
 
@@ -166,9 +166,16 @@ class FileControl:
         else:
             text = f"Tab: {tab.conversation_id} ({mode})"
 
+        if background:
+            if text not in self.files:
+                self.files.append(text)
+                app.update_input()
+
+            return
+
         self.edit_files()
 
-        if args.browse_file_add and (not single):
+        if args.browse_file_add:
             self.add_file(text)
         else:
             self.set_filebox(text)
