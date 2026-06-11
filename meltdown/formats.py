@@ -416,7 +416,7 @@ class Formats:
 
                         value = re.sub(
                             r"<think>\s*(.*?)\s*</think>",
-                            fr"```{thoughts}{marker}\n\1\n```",
+                            rf"```{thoughts}{marker}\n\1\n```",
                             value,
                             flags=re.DOTALL,
                         )
