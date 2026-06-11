@@ -411,9 +411,12 @@ class Formats:
 
                 if key == "ai":
                     if name_mode == "upload":
+                        thoughts = utils.slug(app.lang("thoughts"))
+                        marker = "\u200b\u200b\u200b"
+
                         value = re.sub(
                             r"<think>\s*(.*?)\s*</think>",
-                            r"```\n\1\n```",
+                            fr"```{thoughts}{marker}\n\1\n```",
                             value,
                             flags=re.DOTALL,
                         )

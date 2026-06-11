@@ -916,5 +916,8 @@ class Utils:
         hb = min(int((b >> 8) * factor), 255)
         return f"#{hr:02x}{hg:02x}{hb:02x}"
 
+    def slug(self, text: str) -> str:
+        return text.replace(" ", "-")
+
 
 utils = Utils()
