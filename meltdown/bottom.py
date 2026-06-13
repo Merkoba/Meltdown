@@ -103,9 +103,11 @@ class Bottom(tk.Frame):
             return
 
         if args.bottom_autohide:
+            self.grid_forget()
             self.place(relx=0.5, rely=1.0, anchor="s", relwidth=1.0)
         else:
-            self.grid()
+            self.place_forget()
+            self.grid(row=2, column=0, sticky="nsew")
 
     def cancel_show(self) -> None:
         if not self.show_debouncer:
@@ -125,6 +127,9 @@ class Bottom(tk.Frame):
             self.autoscroll_button.set_text(autoscroll.get_text())
             self.check_autoscroll()
             self.buttons_enabled = True
+            self.place_forget()
+            self.grid(row=2, column=0, sticky="nsew")
+            self.visible = True
             return
 
         if (not args.bottom) or self.visible or (not app.exists()):
@@ -136,6 +141,9 @@ class Bottom(tk.Frame):
 
     def hide(self) -> None:
         if not args.bottom_autohide:
+            self.place_forget()
+            self.grid(row=2, column=0, sticky="nsew")
+            self.visible = True
             return
 
         if (not self.visible) or (not app.exists()):
@@ -143,6 +151,7 @@ class Bottom(tk.Frame):
 
         self.cancel_show()
         self.visible = False
+        self.grid_forget()
         self.place_forget()
 
     def to_top(self) -> None:

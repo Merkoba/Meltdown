@@ -763,21 +763,20 @@ class Output(tk.Text):
 
             y = self.yview()
 
-            if (step < 0 and y[0] <= 0.0) or (step > 0 and y[1] >= 1.0):
+            if ((step < 0) and (y[0] <= 0.0)) or ((step > 0) and self.is_at_bottom()):
                 self.target_scroll_amount = 0
 
         if self.target_yview_moveto >= 0:
             current_y = self.yview()[0]
 
-            if self.yview()[1] >= 0.999:
+            if self.is_at_bottom():
                 self.target_yview_moveto = -1.0
                 self.see("end")
             else:
                 diff = self.target_yview_moveto - current_y
 
                 if diff < 0.001:
-                    self.yview_moveto(self.target_yview_moveto)
-                    self.target_yview_moveto = -1.0
+                    self.yview_scroll(1, "units")
                 else:
                     self.yview_moveto(current_y + diff * 0.2)
 
@@ -973,6 +972,7 @@ class Output(tk.Text):
 
         self.disable()
         self.update_idletasks()
+        self.count("1.0", "end", "update")
 
         if to_response:
             self.after(150, lambda: self.scroll_item("last"))
