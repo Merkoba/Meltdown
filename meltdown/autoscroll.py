@@ -14,8 +14,8 @@ class AutoScroll:
         self.delay = 1000
         self.min_delay = 100
         self.max_delay = 2000
-        self.timer_start = None
-        self.timer_check = None
+        self.timer_start: str = ""
+        self.timer_check: str = ""
 
     def setup(self) -> None:
         self.delay = utils.clamp(args.autoscroll_delay, self.min_delay, self.max_delay)
@@ -23,9 +23,9 @@ class AutoScroll:
     def start(self, direction: str | None = None, delay: int | None = None) -> None:
         if self.timer_start:
             app.root.after_cancel(self.timer_start)
-            self.timer_start = None
+            self.timer_start = ""
 
-        def action():
+        def action() -> None:
             self.do_start(direction)
 
         if delay:
@@ -70,11 +70,11 @@ class AutoScroll:
 
         if self.timer_start:
             app.root.after_cancel(self.timer_start)
-            self.timer_start = None
+            self.timer_start = ""
 
         if self.timer_check:
             app.root.after_cancel(self.timer_check)
-            self.timer_check = None
+            self.timer_check = ""
 
         if not self.enabled:
             return
@@ -119,7 +119,7 @@ class AutoScroll:
     def schedule_autoscroll(self) -> None:
         if self.timer_check:
             app.root.after_cancel(self.timer_check)
-            self.timer_check = None
+            self.timer_check = ""
 
         self.timer_check = app.root.after(self.delay, lambda: self.check())
 

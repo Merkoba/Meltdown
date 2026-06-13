@@ -799,10 +799,7 @@ class Output(tk.Text):
         if self.yview()[1] < 0.9999:
             return False
 
-        if self.dlineinfo("end - 1c") is None:
-            return False
-
-        return True
+        return self.dlineinfo("end - 1c") is not None
 
     def last_characters(self, n: int) -> str:
         text = self.get("1.0", "end - 1c")

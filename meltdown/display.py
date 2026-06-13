@@ -1242,8 +1242,6 @@ class Display:
         if not tab:
             return
 
-        yview = tab.get_output().yview()
-
         if tab.get_output().is_at_bottom():
             tab.get_output().to_top()
         else:
