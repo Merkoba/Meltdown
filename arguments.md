@@ -2590,6 +2590,16 @@ Type: str
 
 ---
 
+### scripts-dir
+
+Where the scripts are located
+
+Default: [Empty string]
+
+Type: str
+
+---
+
 ### log-name-user
 
 Name to use for the user name in logs
@@ -3145,26 +3155,6 @@ Type: str
 Default message to use when saying something as the user
 
 Default: "Say this"
-
-Type: str
-
----
-
-### script
-
-Define a script to run on the active conversation. Format is "[name] [path to script]"
-
-Action: append
-
-Type: str
-
----
-
-### script-format
-
-What format to use for script temp files [text, json, markdown, raw]
-
-Default: "text"
 
 Type: str
 

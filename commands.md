@@ -1374,12 +1374,6 @@ Randomize some config settings
 
 ---
 
-### script
-
-Use a registered script using the current conversation
-
----
-
 ### enabletasks
 
 Enable automatic tasks
@@ -1551,3 +1545,9 @@ Use the first item of the current tab as reference and answer the following prom
 ### forklast
 
 Use the last item of the current tab as reference and answer the following prompt in a new tab
+
+---
+
+### script
+
+Run a script using the file name
