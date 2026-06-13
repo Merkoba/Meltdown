@@ -1071,49 +1071,73 @@ The script can do whatever python can do, but also interface with the client.
 
 Show a dialog to get text input from the user.
 
+---
+
 >textbox(self, title: str = "Enter Text") -> str
 
 Show a textbox dialog to get input from the user.
+
+---
 
 >print(self, text: str) -> None
 
 Print some text (no formatting).
 
+---
+
 >echo(self, text: str) -> None
 
 Print some text (with formatting).
+
+---
 
 >make_tab(self, name: str | None = None) -> None
 
 Open a new tab, with an optional name.
 
+---
+
 >prompt(self, text: str = "", files: list[str] | None = None, model: str = "") -> None
 
 Prompt an AI with text and files. The model can also be set.
+
+---
 
 >browse(self) -> Any
 
 Pick a file using the file picker.
 
+---
+
 >get_raw(self) -> str
 
 Get the conversation in raw form.
+
+---
 
 >get_text(self) -> str
 
 Get the conversation in text form.
 
+---
+
 >get_markdown(self) -> str
 
 Get the conversation in markdown form.
+
+---
 
 >get_json(self) -> str
 
 Get the conversation in json form.
 
+---
+
 >write(self, text: str | None = None) -> None
 
 Open the Write dialog with this text so the user can do a prompt.
+
+---
 
 >command(self, cmd: str = "") -> None
 
