@@ -1073,7 +1073,6 @@ Here's an example script that checks `AUR` pkgbuilds:
 # This a Meltdown Script to check AUR pkgbuilds
 # It uses the api to get input and to do the prompt
 
-
 import urllib.request
 import urllib.error
 import tempfile
