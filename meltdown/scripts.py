@@ -102,7 +102,7 @@ class MeltdownAPI:
         return formats.get_json(convo)
 
     def write(self, text: str | None = None) -> None:
-        inputcontrol.write(text=text)
+        app.root.after(0, lambda: inputcontrol.write(text=text))
 
     def command(self, cmd: str = "") -> None:
         if not cmd:
@@ -111,7 +111,7 @@ class MeltdownAPI:
         split = cmd.split(" ")
         key = split[0]
         argument = " ".join(filter(None, split[1:]))
-        commands.run(key, argument)
+        app.root.after(0, lambda: commands.run(key, argument))
 
 
 class Scripts:
