@@ -162,6 +162,7 @@ class Display:
                     return False
 
                 self.select_tab(page.id)
+                self.check_new_tab_model()
                 return True
 
             return False
@@ -203,6 +204,7 @@ class Display:
                     return False
 
         self.make_tab(name=name, position=position)
+        self.check_new_tab_model()
         return True
 
     def make_tab(
@@ -216,7 +218,6 @@ class Display:
         position: str = "end",
     ) -> str:
         from .session import session
-        from .modelcontrol import modelcontrol
 
         named = bool(name)
 
@@ -285,9 +286,6 @@ class Display:
         if mode != "ignore":
             if save:
                 session.save()
-
-            if args.new_tab_model:
-                modelcontrol.add_model(args.new_tab_model)
 
         return tab_id
 
@@ -1863,6 +1861,12 @@ class Display:
             return None
 
         return item.model
+
+    def check_new_tab_model(self) -> None:
+        from .modelcontrol import modelcontrol
+
+        if args.new_tab_model:
+            modelcontrol.add_model(args.new_tab_model)
 
 
 display = Display()
