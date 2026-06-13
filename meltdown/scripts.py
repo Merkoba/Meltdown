@@ -15,7 +15,6 @@ from .display import display
 from .models import models
 from .dialogs import Dialog
 from .formats import formats
-from .inputcontrol import inputcontrol
 from .commands import commands
 
 

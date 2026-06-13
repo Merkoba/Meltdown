@@ -14,7 +14,7 @@ Pick a file to get its path
 
 ### command
 
-`command(self, cmd: 'str' = '') -> 'None'`
+`command(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
 
 Run any of the available commands
 
