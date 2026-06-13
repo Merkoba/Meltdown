@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import queue
+import threading
 import importlib.util
 from typing import Any
 
@@ -13,9 +14,19 @@ from .paths import paths
 from .display import display
 from .models import models
 from .dialogs import Dialog
+from .formats import formats
 
 
 class MeltdownAPI:
+    @staticmethod
+    def get_convo() -> Any:
+        tabconvo = display.get_tab_convo()
+
+        if (not tabconvo) or (not tabconvo.convo.items):
+            return None
+
+        return tabconvo.convo
+
     def __init__(self, app_instance: Any) -> None:
         pass
 
@@ -57,6 +68,25 @@ class MeltdownAPI:
 
         app.root.after(0, lambda: models.stream(prompt_data))
 
+    def browse(self) -> Any:
+        return app.pick_files()
+
+    def get_raw(self) -> str:
+        convo = self.get_convo()
+        return formats.get_raw(convo)
+
+    def get_text(self) -> str:
+        convo = self.get_convo()
+        return formats.get_text(convo)
+
+    def get_markdown(self) -> str:
+        convo = self.get_convo()
+        return formats.get_markdown(convo)
+
+    def get_json(self) -> str:
+        convo = self.get_convo()
+        return formats.get_json(convo)
+
 
 class Scripts:
     def run(self, name: str) -> None:
@@ -80,8 +110,6 @@ class Scripts:
             spec.loader.exec_module(module)
 
             if hasattr(module, "main"):
-                import threading
-
                 thread = threading.Thread(target=module.main, args=(api,), daemon=True)
                 thread.start()
             else:
