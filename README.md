@@ -82,6 +82,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Back Button](#backbutton)
 1. [Auto Title](#autotitle)
 1. [Clipboard](#clipboard)
+1. [Scripts](#scripts)
 
 ### Docs
 
@@ -1049,3 +1050,75 @@ The tab's title can be set automatically.
 To do this, enable `args.auto_title`.
 
 And define `args.title_model` to a quick model that will be responsible for this.
+
+---
+
+## Scripts <a name="scripts"></a>
+
+There is a script system based in python.
+
+Scripts are stored in `args.scripts_dir`.
+
+This could  be `~/meltdown/scripts`.
+
+The script can do whatever python can do, but also interface with the client.
+
+---
+
+### This is current API:
+
+>get_input(self, title: str) -> str
+
+Show a dialog to get text input from the user.
+
+>print(self, text: str) -> None
+
+Print some text (no formatting).
+
+>echo(self, text: str) -> None
+
+Print some text (with formatting).
+
+>make_tab(self, name: str | None = None) -> None
+
+Open a new tab, with an optional name.
+
+>prompt(self, text: str = "", files: list[str] | None = None, model: str = "") -> None
+
+Prompt an AI with text and files. The model can also be set.
+
+---
+
+Here's an example script that checks `AUR` pkgbuilds:
+
+```python
+import urllib.request
+import urllib.error
+import tempfile
+
+def main(api):
+    target = api.get_input("Check AUR Package")
+
+    if not target:
+        return
+
+    url = f"https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h={target}"
+
+    try:
+        req = urllib.request.Request(url)
+
+        with urllib.request.urlopen(req) as response:
+            pkgbuild_content = response.read().decode("utf-8")
+
+    except urllib.error.URLError as e:
+        api.print(f"Failed to fetch PKGBUILD: {e}")
+        return
+
+    with tempfile.NamedTemporaryFile(mode="w", suffix="_PKGBUILD", delete=False, encoding="utf-8") as tmp_file:
+        tmp_file.write(pkgbuild_content)
+        temp_path = tmp_file.name
+
+    api.make_tab(f"AUR: {target}")
+    prompt = "Review this PKGBUILD for any security issues, unusual commands, or suspicious network calls."
+    api.prompt(prompt, files=[temp_path])
+```

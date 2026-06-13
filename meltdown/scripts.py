@@ -32,16 +32,16 @@ class MeltdownAPI:
         app.root.after(0, show_dialog)
         return result_queue.get()
 
-    def print(self, text: str):
+    def print(self, text: str) -> None:
         app.root.after(0, lambda: display.print(text))
 
-    def echo(self, text: str):
+    def echo(self, text: str) -> None:
         app.root.after(0, lambda: display.print(text, do_format=True))
 
     def make_tab(self, name: str | None = None) -> None:
         app.root.after(0, lambda: display.new_tab(name))
 
-    def prompt(self, text: str, files: list[str] | None = None, model: str = "") -> None:
+    def prompt(self, text: str = "", files: list[str] | None = None, model: str = "") -> None:
         if not model:
             if not config.models:
                 return ""

@@ -589,7 +589,7 @@ class Display:
             app.lang("pick_name"), lambda s: self.do_rename_tab(tab_id, s), value=name
         )
 
-    def do_rename_tab(self, tab_id: str, name: str) -> None:
+    def do_rename_tab(self, tab_id: str, name: str, is_auto: bool = False) -> None:
         name = self.prepare_name(name)
 
         if not name:
@@ -608,6 +608,9 @@ class Display:
 
         self.book.set_name(tab_id, name)
         tabconvo.convo.set_name(name)
+
+        if not is_auto:
+            tabconvo.tab.named = True
 
     def tab_menu_close(self) -> None:
         from .close import close
@@ -689,7 +692,8 @@ class Display:
             if args.auto_name:
                 name = utils.random_word()
                 name = name.capitalize()
-                self.do_rename_tab(tabconvo.tab.tab_id, name)
+                self.do_rename_tab(tabconvo.tab.tab_id, name, is_auto=True)
+                tabconvo.tab.named = False
 
         if force or (not args.confirm_clear):
             action()
@@ -1091,7 +1095,7 @@ class Display:
             return
 
         text = utils.compact_text(text, args.auto_name_length)
-        self.do_rename_tab(tab_id, text)
+        self.do_rename_tab(tab_id, text, is_auto=True)
 
     def redo_auto_name_tab(self, tab_id: str) -> None:
         tabconvo = self.get_tab_convo(tab_id)

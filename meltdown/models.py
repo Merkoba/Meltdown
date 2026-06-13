@@ -892,10 +892,11 @@ class Models:
 
         if args.auto_title:
             if len(tabconvo.convo.items) == 1:
-                threading.Thread(
-                    target=lambda: self.generate_title(tab_id, job, model),
-                    daemon=True,
-                ).start()
+                if not tabconvo.tab.named:
+                    threading.Thread(
+                        target=lambda: self.generate_title(tab_id, job, model),
+                        daemon=True,
+                    ).start()
 
         models_to_try = [model]
 
