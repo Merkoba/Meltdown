@@ -1070,6 +1070,10 @@ Check the api [here.](scripts.md)
 Here's an example script that checks `AUR` pkgbuilds:
 
 ```python
+# This a Meltdown Script to check AUR pkgbuilds
+# It uses the api to get input and to do the prompt
+
+
 import urllib.request
 import urllib.error
 import tempfile
@@ -1080,6 +1084,7 @@ def main(api):
     if not target:
         return
 
+    api.command("echo", f"Checking the `{target}` package.")
     url = f"https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h={target}"
 
     try:
@@ -1089,14 +1094,14 @@ def main(api):
             pkgbuild_content = response.read().decode("utf-8")
 
     except urllib.error.URLError as e:
-        api.print(f"Failed to fetch PKGBUILD: {e}")
+        api.command("print", f"Failed to fetch PKGBUILD: {e}")
         return
 
     with tempfile.NamedTemporaryFile(mode="w", suffix="_PKGBUILD", delete=False, encoding="utf-8") as tmp_file:
         tmp_file.write(pkgbuild_content)
         temp_path = tmp_file.name
 
-    api.make_tab(f"AUR: {target}")
+    api.command("new", f"AUR: {target}")
     prompt = "Review this PKGBUILD for any security issues, unusual commands, or suspicious network calls."
-    api.prompt(prompt, files=[temp_path])
+    api.prompt(prompt, files=[temp_path], model="openrouter/anthropic/claude-sonnet-4.6")
 ```
