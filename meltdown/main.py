@@ -33,7 +33,6 @@ from .tasks import tasks
 from .memory import memory
 from .autoscroll import autoscroll
 from .variables import variables
-from .run import run
 from .lockets import lockets
 from .spellcheck import spellcheck
 

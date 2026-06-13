@@ -1,14 +1,12 @@
 from __future__ import annotations
 
 # Standard
-import sys
 import queue
 import importlib.util
-from pathlib import Path
-from typing import Any
 
 # Modules
 from .app import app
+from .utils import utils
 from .config import config
 from .paths import paths
 from .display import display
@@ -41,10 +39,12 @@ class MeltdownAPI:
     def make_tab(self, name: str | None = None) -> None:
         app.root.after(0, lambda: display.new_tab(name))
 
-    def prompt(self, text: str = "", files: list[str] | None = None, model: str = "") -> None:
+    def prompt(
+        self, text: str = "", files: list[str] | None = None, model: str = ""
+    ) -> None:
         if not model:
             if not config.models:
-                return ""
+                return
 
             model = config.models[0]
 
@@ -68,7 +68,7 @@ class Scripts:
                 break
 
         if not script_path:
-            dialog.print(f"Script {name} not found.")
+            display.print(f"Script {name} not found.")
             return
 
         api = MeltdownAPI(app)
@@ -80,10 +80,11 @@ class Scripts:
 
             if hasattr(module, "main"):
                 import threading
+
                 thread = threading.Thread(target=module.main, args=(api,), daemon=True)
                 thread.start()
             else:
-                print(f"Error: Script {name} is missing the main(api) function.")
+                utils.print(f"Error: Script {name} is missing the main(api) function.")
 
 
 scripts = Scripts()

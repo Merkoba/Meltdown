@@ -33,7 +33,6 @@ from .findmanager import findmanager
 from .formats import formats
 from .menumanager import menumanager
 from .variables import variables
-from .run import run
 from .tasks import tasks
 from .lockets import lockets
 from .next import next_fns
