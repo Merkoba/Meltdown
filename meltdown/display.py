@@ -802,7 +802,7 @@ class Display:
 
         yview = tab.get_output().yview()
 
-        if yview[1] >= 0.9999:
+        if tab.get_output().is_at_bottom():
             if autoscroll.direction == "down":
                 autoscroll.stop()
 
@@ -1244,7 +1244,7 @@ class Display:
 
         yview = tab.get_output().yview()
 
-        if yview[1] >= 0.9999:
+        if tab.get_output().is_at_bottom():
             tab.get_output().to_top()
         else:
             tab.get_output().to_bottom()

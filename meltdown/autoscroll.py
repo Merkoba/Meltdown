@@ -51,7 +51,7 @@ class AutoScroll:
             if tab.get_output().yview()[0] <= 0.0001:
                 return
         elif direction == "down":
-            if tab.get_output().yview()[1] >= 0.9999:
+            if tab.get_output().is_at_bottom():
                 return
         else:
             return

@@ -796,6 +796,15 @@ class Output(tk.Text):
         if not self.smooth_scroll_after_id:
             self.process_smooth_scroll()
 
+    def is_at_bottom(self) -> bool:
+        if self.yview()[1] < 0.9999:
+            return False
+
+        if self.dlineinfo("end - 1c") is None:
+            return False
+
+        return True
+
     def last_characters(self, n: int) -> str:
         text = self.get("1.0", "end - 1c")
         return text[-n:] if text else ""
@@ -1029,7 +1038,7 @@ class Output(tk.Text):
         if direction == "up":
             self.auto_bottom = False
         elif direction == "down":
-            if self.yview()[1] >= 1.0:
+            if self.is_at_bottom():
                 self.auto_bottom = True
 
     def enable(self) -> None:
