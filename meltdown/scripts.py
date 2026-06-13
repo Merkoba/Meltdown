@@ -110,7 +110,7 @@ class MeltdownAPI:
 
         split = cmd.split(" ")
         key = split[0]
-        argument = " ".join(filter(None, split[1 :]))
+        argument = " ".join(filter(None, split[1:]))
         commands.run(key, argument)
 
 
