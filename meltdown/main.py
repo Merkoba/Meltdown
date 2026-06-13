@@ -80,7 +80,6 @@ def main() -> None:
     inputcontrol.setup()
     spellcheck.setup()
     lockets.setup()
-    run.setup()
     app.setup(now)
     console.start()
     listener.start()

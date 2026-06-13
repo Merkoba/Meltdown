@@ -1701,6 +1701,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "scripts_dir",
+            type=str,
+            info="Where the scripts are located",
+        )
+
+        self.add_argument(
             "log_name_user",
             type=str,
             info="Name to use for the user name in logs",
@@ -2047,19 +2053,6 @@ A signals file can look like this:
             "say_user_message",
             type=str,
             info="Default message to use when saying something as the user",
-        )
-
-        self.add_argument(
-            "script",
-            type=str,
-            action="append",
-            info='Define a script to run on the active conversation. Format is "[name] [path to script]"',
-        )
-
-        self.add_argument(
-            "script_format",
-            type=str,
-            info=f"What format to use for script temp files {self.formats}",
         )
 
         self.add_argument(

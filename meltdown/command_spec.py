@@ -38,6 +38,7 @@ from .tasks import tasks
 from .lockets import lockets
 from .next import next_fns
 from .tools import tools
+from .scripts import scripts
 
 
 class DuplicateCommandError(Exception):
@@ -1555,14 +1556,6 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "script",
-            "Use a registered script using the current conversation",
-            lambda a=None: run.run_script(a),
-            type=str,
-            arg_req=True,
-        )
-
-        self.add_cmd(
             "enabletasks",
             "Enable automatic tasks",
             lambda a=None: tasks.enable(),
@@ -1744,6 +1737,14 @@ class CommandSpec:
             "Use the last item of the current tab as reference and answer the following prompt in a new tab",
             lambda a=None: inputcontrol.fork(a, mode="last"),
             type=str,
+        )
+
+        self.add_cmd(
+            "script",
+            "Run a script using the file name",
+            lambda a=None: scripts.run(a),
+            type=str,
+            arg_req=True,
         )
 
 

@@ -73,7 +73,6 @@ class Args:
         self.input = ""
         self.aliases: list[str] = []
         self.top_buttons: list[str] = []
-        self.scripts: list[str] = []
         self.triggers: list[str] = []
         self.tasks: list[str] = []
         self.max_tab_width = 0
@@ -270,6 +269,7 @@ class Args:
         self.logs_dir = ""
         self.images_dir = ""
         self.documents_dir = ""
+        self.scripts_dir = ""
         self.log_name_user = ""
         self.log_name_ai = ""
         self.upload_password = ""
@@ -326,7 +326,6 @@ class Args:
         self.harambe_username = ""
         self.harambe_password = ""
         self.say_user_message = "Say this"
-        self.script_format = "text"
         self.task_debounce = True
         self.task_debounce_delay = 5
         self.rich_console = True
@@ -426,7 +425,6 @@ class Args:
             ("alias", "aliases"),
             ("file", "files"),
             ("top_button", "top_buttons"),
-            ("script", "scripts"),
             ("trigger", "triggers"),
             ("task", "tasks"),
             ("custom_prompt", "custom_prompts"),
@@ -728,6 +726,7 @@ class Args:
             "logs_dir",
             "images_dir",
             "documents_dir",
+            "scripts_dir",
             "log_name_user",
             "log_name_ai",
             "generic_names_logs",
@@ -779,7 +778,6 @@ class Args:
             "upload_title",
             "upload_privacy",
             "say_user_message",
-            "script_format",
             "task_debounce_delay",
             "case_insensitive_highlights",
             "bound_highlights",

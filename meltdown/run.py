@@ -10,44 +10,7 @@ from .dialogs import Dialog
 from .formats import formats
 
 
-class Script:
-    def __init__(self, name: str, path: str) -> None:
-        self.name = name
-        self.path = path
-
-    def run(self) -> None:
-        if not self.path:
-            utils.msg(f"Script '{self.name}' has no path defined.")
-            return
-
-        mode = args.script_format
-        tempfile = formats.to_tempfile(mode)
-
-        utils.msg(
-            f"Running script '{self.name}' with path '{self.path}' and tempfile '{tempfile}'."
-        )
-
-        subprocess.run([self.path, str(tempfile)], check=False)
-
-
 class Run:
-    def __init__(self) -> None:
-        self.scripts: list[Script] = []
-
-    def setup(self) -> None:
-        for script in args.scripts:
-            parts = script.split(" ", 1)
-
-            if len(parts) != 2:
-                utils.msg(
-                    f"Invalid script format: {script}. Expected format is '[name] [path]'."
-                )
-
-                continue
-
-            name, path = parts
-            self.scripts.append(Script(name, path))
-
     def run_shell(self, command: str) -> None:
         user_shell = utils.get_shell()
         cmds = [user_shell, "-c", command]
@@ -82,25 +45,6 @@ class Run:
             message = "Success"
 
         Dialog.show_msgbox("Python Output", message)
-
-    def get_script(self, name: str) -> Script | None:
-        for script in self.scripts:
-            if script.name == name:
-                return script
-
-        return None
-
-    def run_script(self, name: str) -> None:
-        if not name:
-            return
-
-        script = self.get_script(name)
-
-        if not script:
-            utils.msg(f"Script '{name}' not found.")
-            return
-
-        script.run()
 
     def shell_cmd(self, command: str) -> tuple[bool, str]:
         user_shell = utils.get_shell()
