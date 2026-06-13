@@ -33,28 +33,28 @@ class MeltdownAPI:
         return result_queue.get()
 
     def print(self, text: str):
-        display.print(text)
+        app.root.after(0, lambda: display.print(text))
 
     def echo(self, text: str):
-        display.print(text, do_format=True)
+        app.root.after(0, lambda: display.print(text, do_format=True))
 
     def make_tab(self, name: str | None = None) -> None:
-        display.new_tab(name)
+        app.root.after(0, lambda: display.new_tab(name))
 
-    def prompt(self, text: str, files: list[str] | None = None, model: str = "") -> str:
+    def prompt(self, text: str, files: list[str] | None = None, model: str = "") -> None:
         if not model:
             if not config.models:
-                return
+                return ""
 
             model = config.models[0]
 
-        prompt = {
+        prompt_data = {
             "text": text,
             "files": files,
             "model": model,
         }
 
-        models.stream(prompt)
+        app.root.after(0, lambda: models.stream(prompt_data))
 
 
 class Scripts:
