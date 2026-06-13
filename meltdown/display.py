@@ -216,6 +216,7 @@ class Display:
         position: str = "end",
     ) -> str:
         from .session import session
+        from .modelcontrol import modelcontrol
 
         named = bool(name)
 
@@ -281,8 +282,12 @@ class Display:
         page.content.grid_rowconfigure(2, weight=0)
         self.tab_number += 1
 
-        if save and (mode != "ignore"):
-            session.save()
+        if mode != "ignore":
+            if save:
+                session.save()
+
+            if args.new_tab_model:
+                modelcontrol.add_model(args.new_tab_model)
 
         return tab_id
 
@@ -1215,6 +1220,9 @@ class Display:
 
         if args.auto_program:
             itemops.run_program(auto=True)
+
+        if args.auto_autoscroll:
+            app.root.after(args.auto_autostart_delay, lambda: autoscroll.start())
 
     def set_tab_streaming(self, tab_id: str) -> None:
         for key, values in self.tabs.items():

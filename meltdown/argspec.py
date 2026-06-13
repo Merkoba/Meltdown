@@ -2530,3 +2530,21 @@ A signals file can look like this:
             action="store_true",
             info="Update input box with the write dialog content on close",
         )
+
+        self.add_argument(
+            "new_tab_model",
+            type=str,
+            info="Force this model when making a new tab",
+        )
+
+        self.add_argument(
+            "auto_autoscroll",
+            action="store_true",
+            info="Start autoscrolling automatically on responses",
+        )
+
+        self.add_argument(
+            "auto_autoscroll_delay",
+            type=int,
+            info="Start auto autoscroll after these ms",
+        )

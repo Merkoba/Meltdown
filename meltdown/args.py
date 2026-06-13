@@ -410,6 +410,9 @@ class Args:
         self.submit_on_enter = True
         self.write_prompt_on_newline = True
         self.write_prompt_sync = False
+        self.new_tab_model = ""
+        self.auto_autoscroll = False
+        self.auto_autoscroll_delay = 2500
 
     def parse(self) -> None:
         self.fill_functions()
@@ -823,6 +826,9 @@ class Args:
             "tables_max_lines",
             "terminal",
             "bottom_magnet",
+            "new_tab_model",
+            "auto_autoscroll",
+            "auto_autoscroll_delay",
         ]
 
         for n_item in normals:
