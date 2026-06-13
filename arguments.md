@@ -992,7 +992,7 @@ Type: int
 
 The delay in ms for each auto scroll tick
 
-Default: 700
+Default: 800
 
 Type: int
 
@@ -3881,3 +3881,33 @@ Update input box with the write dialog content on close
 Default: False
 
 Action: store_true
+
+---
+
+### new-tab-model
+
+Force this model when making a new tab
+
+Default: [Empty string]
+
+Type: str
+
+---
+
+### auto-autoscroll
+
+Start autoscrolling automatically on responses
+
+Default: False
+
+Action: store_true
+
+---
+
+### auto-autoscroll-delay
+
+Start auto autoscroll after these ms
+
+Default: 3000
+
+Type: int
