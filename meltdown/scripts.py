@@ -3,6 +3,7 @@ from __future__ import annotations
 # Standard
 import queue
 import importlib.util
+from typing import Any
 
 # Modules
 from .app import app
@@ -15,20 +16,20 @@ from .dialogs import Dialog
 
 
 class MeltdownAPI:
-    def __init__(self, app_instance):
+    def __init__(self, app_instance: Any) -> None:
         pass
 
     def get_input(self, title: str) -> str:
-        result_queue = queue.Queue()
+        result_queue: queue.Queue[str] = queue.Queue()
 
-        def action(res):
+        def action(res: str) -> None:
             result_queue.put(res)
 
-        def show_dialog():
+        def show_dialog() -> None:
             Dialog.show_input(title, action)
 
         app.root.after(0, show_dialog)
-        return result_queue.get()
+        return str(result_queue.get())
 
     def print(self, text: str) -> None:
         app.root.after(0, lambda: display.print(text))
@@ -58,7 +59,7 @@ class MeltdownAPI:
 
 
 class Scripts:
-    def run(self, name: str):
+    def run(self, name: str) -> None:
         target_name = f"{name.lower()}.py"
         script_path = None
 
@@ -84,7 +85,7 @@ class Scripts:
                 thread = threading.Thread(target=module.main, args=(api,), daemon=True)
                 thread.start()
             else:
-                utils.print(f"Error: Script {name} is missing the main(api) function.")
+                utils.dprint(f"Error: Script {name} is missing the main(api) function.")
 
 
 scripts = Scripts()
