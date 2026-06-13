@@ -9,6 +9,7 @@ from typing import Any
 
 # Modules
 from .app import app
+from .config import config
 from .paths import paths
 from .display import display
 from .models import models
@@ -17,8 +18,7 @@ from .dialogs import Dialog
 
 class MeltdownAPI:
     def __init__(self, app_instance):
-        self._app = app_instance
-        self.session_id = self._app.get_active_session_id()
+        pass
 
     def get_input(self, title: str) -> str:
         result_queue = queue.Queue()
@@ -29,7 +29,7 @@ class MeltdownAPI:
         def show_dialog():
             Dialog.show_input(title, action)
 
-        self._app.root.after(0, show_dialog)
+        app.root.after(0, show_dialog)
         return result_queue.get()
 
     def print(self, text: str):
@@ -38,8 +38,23 @@ class MeltdownAPI:
     def echo(self, text: str):
         display.print(text, do_format=True)
 
-    def prompt_model(self, prompt: str, files: list[str]) -> str:
-        pass
+    def make_tab(self, name: str | None = None) -> None:
+        display.new_tab(name)
+
+    def prompt(self, text: str, files: list[str] | None = None, model: str = "") -> str:
+        if not model:
+            if not config.models:
+                return
+
+            model = config.models[0]
+
+        prompt = {
+            "text": text,
+            "files": files,
+            "model": model,
+        }
+
+        models.stream(prompt)
 
 
 class Scripts:
@@ -64,7 +79,9 @@ class Scripts:
             spec.loader.exec_module(module)
 
             if hasattr(module, "main"):
-                module.main(api)
+                import threading
+                thread = threading.Thread(target=module.main, args=(api,), daemon=True)
+                thread.start()
             else:
                 print(f"Error: Script {name} is missing the main(api) function.")
 
