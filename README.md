@@ -1088,18 +1088,23 @@ Open a new tab, with an optional name.
 Prompt an AI with text and files. The model can also be set.
 
 >browse(self) -> Any
+
 Pick a file using the file picker.
 
 >get_raw(self) -> str
+
 Get the conversation in raw form.
 
 >get_text(self) -> str
+
 Get the conversation in text form.
 
 >get_markdown(self) -> str
+
 Get the conversation in markdown form.
 
 >get_json(self) -> str
+
 Get the conversation in json form.
 
 ---
