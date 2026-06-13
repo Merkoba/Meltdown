@@ -1067,7 +1067,7 @@ The script can do whatever python can do, but also interface with the client.
 
 ### API:
 
---
+---
 
 >get_input(self, title: str) -> str
 
