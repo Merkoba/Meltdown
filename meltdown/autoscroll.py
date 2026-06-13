@@ -64,6 +64,10 @@ class AutoScroll:
     def stop(self, check: bool = False) -> None:
         from .display import display
 
+        if check:
+            if not args.autoscroll_interrupt:
+                return
+
         if self.timer_start:
             app.root.after_cancel(self.timer_start)
             self.timer_start = None
@@ -74,10 +78,6 @@ class AutoScroll:
 
         if not self.enabled:
             return
-
-        if check:
-            if not args.autoscroll_interrupt:
-                return
 
         self.enabled = False
         tab = display.get_current_tab()
