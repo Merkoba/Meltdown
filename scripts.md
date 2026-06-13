@@ -1,0 +1,75 @@
+# Scripts
+
+Here are the available functions you can use in your scripts:
+
+---
+
+### browse
+
+`browse(self) -> 'Any'`
+
+Pick a file to get its path
+
+---
+
+### command
+
+`command(self, cmd: 'str' = '') -> 'None'`
+
+Run any of the available commands
+
+---
+
+### get_input
+
+`get_input(self, title: 'str' = 'Enter Text') -> 'str'`
+
+Show a dialog to get input from the user
+
+---
+
+### get_json
+
+`get_json(self) -> 'str'`
+
+Get the conversation in json format
+
+---
+
+### get_markdown
+
+`get_markdown(self) -> 'str'`
+
+Get the conversation in markdown format
+
+---
+
+### get_raw
+
+`get_raw(self) -> 'str'`
+
+Get the conversation in raw format
+
+---
+
+### get_text
+
+`get_text(self) -> 'str'`
+
+Get the conversation in text format
+
+---
+
+### prompt
+
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '') -> 'None'`
+
+Prompt a model with text and files
+
+---
+
+### textbox
+
+`textbox(self, title: 'str' = 'Enter Text') -> 'str'`
+
+Show a textbox to get input from the user

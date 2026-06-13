@@ -33,6 +33,7 @@ class MeltdownAPI:
         pass
 
     def get_input(self, title: str = "Enter Text") -> str:
+        """Show a dialog to get input from the user"""
         result_queue: queue.Queue[str] = queue.Queue()
 
         def action(res: str) -> None:
@@ -45,6 +46,7 @@ class MeltdownAPI:
         return str(result_queue.get())
 
     def textbox(self, title: str = "Enter Text") -> str:
+        """Show a textbox to get input from the user"""
         result_queue: queue.Queue[str] = queue.Queue()
 
         def action(ans: dict[str, Any]) -> None:
@@ -56,18 +58,11 @@ class MeltdownAPI:
         app.root.after(0, show_dialog)
         return str(result_queue.get())
 
-    def print(self, text: str) -> None:
-        app.root.after(0, lambda: display.print(text))
-
-    def echo(self, text: str) -> None:
-        app.root.after(0, lambda: display.print(text, do_format=True))
-
-    def make_tab(self, name: str | None = None) -> None:
-        app.root.after(0, lambda: display.new_tab(name))
-
     def prompt(
         self, text: str = "", files: list[str] | None = None, model: str = ""
     ) -> None:
+        """Prompt a model with text and files"""
+
         if not model:
             if not config.models:
                 return
@@ -83,35 +78,36 @@ class MeltdownAPI:
         app.root.after(0, lambda: models.stream(prompt_data))
 
     def browse(self) -> Any:
+        """Pick a file to get its path"""
         return app.pick_files()
 
     def get_raw(self) -> str:
+        """Get the conversation in raw format"""
         convo = self.get_convo()
         return formats.get_raw(convo)
 
     def get_text(self) -> str:
+        """Get the conversation in text format"""
         convo = self.get_convo()
         return formats.get_text(convo)
 
     def get_markdown(self) -> str:
+        """Get the conversation in markdown format"""
         convo = self.get_convo()
         return formats.get_markdown(convo)
 
     def get_json(self) -> str:
+        """Get the conversation in json format"""
         convo = self.get_convo()
         return formats.get_json(convo)
 
-    def write(self, text: str | None = None) -> None:
-        app.root.after(0, lambda: inputcontrol.write(text=text))
+    def command(self, cmd: str = "", argument: str | None = None) -> None:
+        """Run any of the available commands"""
 
-    def command(self, cmd: str = "") -> None:
         if not cmd:
             return
 
-        split = cmd.split(" ")
-        key = split[0]
-        argument = " ".join(filter(None, split[1:]))
-        app.root.after(0, lambda: commands.run(key, argument))
+        app.root.after(0, lambda: commands.run(cmd, argument))
 
 
 class Scripts:
@@ -140,6 +136,54 @@ class Scripts:
                 thread.start()
             else:
                 utils.dprint(f"Error: Script {name} is missing the main(api) function.")
+
+    def make_scriptdoc(self, pathstr: str) -> None:
+        import inspect
+        from pathlib import Path
+        from .files import files
+
+        path = Path(pathstr)
+
+        if (not path.parent.exists()) or (not path.parent.is_dir()):
+            utils.msg(f"Invalid path: {pathstr}")
+            return
+
+        text = "# Scripts\n\n"
+        text += "Here are the available functions you can use in your scripts:\n\n"
+
+        methods = inspect.getmembers(MeltdownAPI, predicate=inspect.isfunction)
+
+        for name, func in methods:
+            if name.startswith("_"):
+                continue
+
+            if isinstance(MeltdownAPI.__dict__.get(name), staticmethod):
+                continue
+
+            sig = inspect.signature(func)
+            header = f"{name}{sig}"
+
+            doc = inspect.getdoc(func)
+
+            if not doc:
+                doc = "No documentation available."
+
+            text += "---\n\n"
+            text += f"### {name}\n\n"
+            text += f"`{header}`\n\n"
+            text += f"{doc}\n\n"
+
+        text = text.strip()
+
+        if text.endswith("---"):
+            text = text[:-3].strip()
+
+        text += "\n"
+
+        files.write(path, text)
+        msg = f"Saved to {path}"
+        display.print(msg)
+        utils.msg(msg)
 
 
 scripts = Scripts()

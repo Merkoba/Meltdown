@@ -869,6 +869,7 @@ class App:
     def check_commandoc(self) -> None:
         from .args import args
         from .commands import commands
+        from .scripts import scripts
 
         exit = False
 
@@ -882,6 +883,10 @@ class App:
 
         if args.keyboardoc:
             commands.run("keyboardoc", args.keyboardoc)
+            exit = True
+
+        if args.scriptdoc:
+            scripts.make_scriptdoc(args.scriptdoc)
             exit = True
 
         if exit:

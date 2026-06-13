@@ -107,6 +107,7 @@ class Args:
         self.commandoc = ""
         self.argumentdoc = ""
         self.keyboardoc = ""
+        self.scriptdoc = ""
         self.after_stream = ""
         self.clean_slate = True
         self.tabs_always = False
@@ -598,6 +599,7 @@ class Args:
             "commandoc",
             "argumentdoc",
             "keyboardoc",
+            "scriptdoc",
             "after_stream",
             "tabs_always",
             "input_memory_min",

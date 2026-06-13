@@ -748,14 +748,14 @@ class CommandSpec:
         self.add_cmd(
             "write",
             "Write an input prompt",
-            lambda a=None: inputcontrol.input_command(a),
+            lambda a=None: inputcontrol.write(text=a),
             type=str,
         )
 
         self.add_cmd(
             "writemax",
             "Write an input prompt and maximize",
-            lambda a=None: inputcontrol.input_command(a, maxed=True),
+            lambda a=None: inputcontrol.write(text=a, maxed=True),
             type=str,
         )
 

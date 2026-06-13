@@ -1257,6 +1257,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "scriptdoc",
+            type=str,
+            info="Make the scriptdoc and save it on this path",
+        )
+
+        self.add_argument(
             "after_stream",
             type=str,
             info="Execute this command after streaming a response",

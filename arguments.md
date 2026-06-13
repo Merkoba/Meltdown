@@ -1858,6 +1858,16 @@ Type: str
 
 ---
 
+### scriptdoc
+
+Make the scriptdoc and save it on this path
+
+Default: [Empty string]
+
+Type: str
+
+---
+
 ### after-stream
 
 Execute this command after streaming a response
