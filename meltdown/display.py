@@ -1222,7 +1222,7 @@ class Display:
             itemops.run_program(auto=True)
 
         if args.auto_autoscroll:
-            app.root.after(args.auto_autostart_delay, lambda: autoscroll.start())
+            autoscroll.start(delay=args.auto_autoscroll_delay)
 
     def set_tab_streaming(self, tab_id: str) -> None:
         for key, values in self.tabs.items():

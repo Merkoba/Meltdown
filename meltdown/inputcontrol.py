@@ -1193,7 +1193,7 @@ class InputControl:
         Dialog.show_confirm(f"{app.lang('use_all_models')}\n{info}", lambda: action())
 
     def update_placeholder(self) -> None:
-        if self.input:
+        if hasattr(self, "input"):
             self.input.update_placeholder()
 
     def fork(self, text: str | None = None, mode: str = "normal") -> None:

@@ -14,11 +14,26 @@ class AutoScroll:
         self.delay = 1000
         self.min_delay = 100
         self.max_delay = 2000
+        self.timer_start = None
+        self.timer_check = None
 
     def setup(self) -> None:
         self.delay = utils.clamp(args.autoscroll_delay, self.min_delay, self.max_delay)
 
-    def start(self, direction: str | None = None) -> None:
+    def start(self, direction: str | None = None, delay: int | None = None) -> None:
+        if self.timer_start:
+            app.root.after_cancel(self.timer_start)
+            self.timer_start = None
+
+        def action():
+            self.do_start(direction)
+
+        if delay:
+            self.timer_start = app.root.after(delay, lambda: action())
+        else:
+            action()
+
+    def do_start(self, direction: str | None = None) -> None:
         from .display import display
 
         if self.enabled:
@@ -49,6 +64,14 @@ class AutoScroll:
     def stop(self, check: bool = False) -> None:
         from .display import display
 
+        if self.timer_start:
+            app.root.after_cancel(self.timer_start)
+            self.timer_start = None
+
+        if self.timer_check:
+            app.root.after_cancel(self.timer_check)
+            self.timer_check = None
+
         if not self.enabled:
             return
 
@@ -57,7 +80,6 @@ class AutoScroll:
                 return
 
         self.enabled = False
-
         tab = display.get_current_tab()
 
         if not tab:
@@ -95,7 +117,11 @@ class AutoScroll:
         self.schedule_autoscroll()
 
     def schedule_autoscroll(self) -> None:
-        app.root.after(self.delay, lambda: self.check())
+        if self.timer_check:
+            app.root.after_cancel(self.timer_check)
+            self.timer_check = None
+
+        self.timer_check = app.root.after(self.delay, lambda: self.check())
 
     def faster(self) -> None:
         delay = max(self.delay - self.delay_diff, self.min_delay)

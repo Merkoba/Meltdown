@@ -242,7 +242,7 @@ class Args:
         self.border_size = 5
         self.title = ""
         self.icon = ""
-        self.autoscroll_delay = 700
+        self.autoscroll_delay = 800
         self.autoscroll_interrupt = True
         self.show_autoscroll = True
         self.scroller_buttons = True
@@ -412,7 +412,7 @@ class Args:
         self.write_prompt_sync = False
         self.new_tab_model = ""
         self.auto_autoscroll = False
-        self.auto_autoscroll_delay = 2500
+        self.auto_autoscroll_delay = 3000
 
     def parse(self) -> None:
         self.fill_functions()
