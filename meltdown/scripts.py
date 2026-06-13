@@ -15,6 +15,8 @@ from .display import display
 from .models import models
 from .dialogs import Dialog
 from .formats import formats
+from .inputcontrol import inputcontrol
+from .commands import commands
 
 
 class MeltdownAPI:
@@ -30,7 +32,7 @@ class MeltdownAPI:
     def __init__(self, app_instance: Any) -> None:
         pass
 
-    def get_input(self, title: str) -> str:
+    def get_input(self, title: str = "Enter Text") -> str:
         result_queue: queue.Queue[str] = queue.Queue()
 
         def action(res: str) -> None:
@@ -38,6 +40,18 @@ class MeltdownAPI:
 
         def show_dialog() -> None:
             Dialog.show_input(title, action)
+
+        app.root.after(0, show_dialog)
+        return str(result_queue.get())
+
+    def textbox(self, title: str = "Enter Text") -> str:
+        result_queue: queue.Queue[str] = queue.Queue()
+
+        def action(ans: dict[str, Any]) -> None:
+            result_queue.put(ans["text"])
+
+        def show_dialog() -> None:
+            Dialog.show_textbox("script_textbox", title, action)
 
         app.root.after(0, show_dialog)
         return str(result_queue.get())
@@ -86,6 +100,18 @@ class MeltdownAPI:
     def get_json(self) -> str:
         convo = self.get_convo()
         return formats.get_json(convo)
+
+    def write(self, text: str | None = None) -> None:
+        inputcontrol.write(text=text)
+
+    def command(self, cmd: str = "") -> None:
+        if not cmd:
+            return
+
+        split = cmd.split(" ")
+        key = split[0]
+        argument = " ".join(filter(None, split[1 :]))
+        commands.run(key, argument)
 
 
 class Scripts:

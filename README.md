@@ -1071,6 +1071,10 @@ The script can do whatever python can do, but also interface with the client.
 
 Show a dialog to get text input from the user.
 
+>textbox(self, title: str = "Enter Text") -> str
+
+Show a textbox dialog to get input from the user.
+
 >print(self, text: str) -> None
 
 Print some text (no formatting).
@@ -1106,6 +1110,14 @@ Get the conversation in markdown form.
 >get_json(self) -> str
 
 Get the conversation in json form.
+
+>write(self, text: str | None = None) -> None
+
+Open the Write dialog with this text so the user can do a prompt.
+
+>command(self, cmd: str = "") -> None
+
+Run a command, like `rename Pedas` to rename the tab.
 
 ---
 
