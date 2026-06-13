@@ -99,7 +99,7 @@ class Scripts:
                 break
 
         if not script_path:
-            display.print(f"Script {name} not found.")
+            display.print(f"Script `{name}` not found.", do_format=True)
             return
 
         api = MeltdownAPI(app)
