@@ -149,7 +149,6 @@ class Scripts:
 
         text = "# Scripts\n\n"
         text += "Here are the available functions you can use in your scripts:\n\n"
-
         methods = inspect.getmembers(MeltdownAPI, predicate=inspect.isfunction)
 
         for name, func in methods:
@@ -161,7 +160,6 @@ class Scripts:
 
             sig = inspect.signature(func)
             header = f"{name}{sig}"
-
             doc = inspect.getdoc(func)
 
             if not doc:
@@ -178,7 +176,6 @@ class Scripts:
             text = text[:-3].strip()
 
         text += "\n"
-
         files.write(path, text)
         msg = f"Saved to {path}"
         display.print(msg)
