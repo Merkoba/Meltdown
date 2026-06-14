@@ -63,7 +63,7 @@ jobs:
         cmd = [
             'pyinstaller',
             '--noconfirm',
-            '--onefile',
+            '--onedir',
             '--windowed',
             '--name', exe_name,
             '--collect-all', 'litellm',
@@ -85,6 +85,48 @@ jobs:
         ]
         os.system(' '.join(cmd))
         "
+
+    - name: Package as AppImage
+      env:
+        APP_VERSION: ${{steps.meta.outputs.version}}
+        APP_PROGRAM: ${{steps.meta.outputs.program}}
+        RUNNER_OS: ${{runner.os}}
+      run: |
+        EXE_NAME="${APP_PROGRAM}-${APP_VERSION}-${RUNNER_OS}"
+        
+        # 1. Setup AppDir
+        mkdir -p AppDir/usr/bin
+        # Move the entire onedir output into usr/bin
+        mv dist/$EXE_NAME AppDir/usr/bin/
+        
+        # 2. Create AppRun script
+        cat << EOF > AppDir/AppRun
+        #!/bin/sh
+        HERE="\$(dirname "\$(readlink -f "\${0}")")"
+        exec "\${HERE}/usr/bin/${EXE_NAME}/${EXE_NAME}" "\$@"
+        EOF
+        chmod +x AppDir/AppRun
+        
+        # 3. Create .desktop file
+        cat << EOF > AppDir/${APP_PROGRAM}.desktop
+        [Desktop Entry]
+        Type=Application
+        Name=Meltdown
+        Exec=${APP_PROGRAM}
+        Icon=${APP_PROGRAM}
+        Categories=Utility;
+        Terminal=false
+        EOF
+        
+        # 4. Copy Icon
+        cp meltdown/icon.png AppDir/${APP_PROGRAM}.png
+        
+        # 5. Download appimagetool
+        wget -q https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
+        chmod +x appimagetool-x86_64.AppImage
+        
+        # 6. Build AppImage
+        ARCH=x86_64 ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir dist/${EXE_NAME}.AppImage
 
     - name: Setup SSH Agent
       uses: webfactory/ssh-agent@v0.9.0
