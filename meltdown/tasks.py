@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 # Standard
 import re
 import threading
+from typing import ClassVar
 
 # Modules
 from .app import app
@@ -62,7 +65,7 @@ class Task:
 class Tasks:
     enabled = threading.Event()
     enabled.set()
-    items: list[Task] = []
+    items: ClassVar[list[Task]] = []
 
     @staticmethod
     def enable(feedback: bool = True) -> None:
