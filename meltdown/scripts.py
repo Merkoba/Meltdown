@@ -144,7 +144,7 @@ class MeltdownAPI:
         """Save a file to the stash"""
         return str(app.save_stash_file(text, extension))
 
-    def sleep(self, ms: int = 0) -> str:
+    def sleep(self, ms: int = 0) -> None:
         """Sleep this amount of milliseconds before continuing"""
 
         if ms < 1:

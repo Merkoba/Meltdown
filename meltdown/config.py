@@ -402,7 +402,12 @@ class Config:
         self.save()
 
     def set(
-        self, key: str, value: Any, on_change: bool = True, prints: bool = False, by: str = "normal",
+        self,
+        key: str,
+        value: Any,
+        on_change: bool = True,
+        prints: bool = False,
+        by: str = "normal",
     ) -> bool:
         from .app import app
         from .widgets import widgets
