@@ -1097,10 +1097,7 @@ def main(api):
         api.command("print", f"Failed to fetch PKGBUILD: {e}")
         return
 
-    with tempfile.NamedTemporaryFile(mode="w", suffix="_PKGBUILD", delete=False, encoding="utf-8") as tmp_file:
-        tmp_file.write(pkgbuild_content)
-        temp_path = tmp_file.name
-
+    path = api.stash(pkgbuild_content)
     api.command("new", f"AUR: {target}")
     prompt = "Review this PKGBUILD for any security issues, unusual commands, or suspicious network calls."
     api.prompt(prompt, files=[temp_path], model="openrouter/anthropic/claude-sonnet-4.6")
