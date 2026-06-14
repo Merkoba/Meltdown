@@ -2610,6 +2610,16 @@ Type: str
 
 ---
 
+### stash-dir
+
+Where the stash is located
+
+Default: [Empty string]
+
+Type: str
+
+---
+
 ### log-name-user
 
 Name to use for the user name in logs

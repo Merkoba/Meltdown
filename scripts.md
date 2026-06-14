@@ -68,6 +68,14 @@ Prompt a model with text and files
 
 ---
 
+### stash
+
+`stash(self, text: 'str', extension: 'str' = 'txt') -> 'str'`
+
+Save a file to the stash
+
+---
+
 ### tempfile
 
 `tempfile(self, text: 'str', extension: 'str' = 'txt') -> 'str'`
