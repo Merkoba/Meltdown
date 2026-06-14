@@ -648,6 +648,7 @@ class Table(tk.Frame):
             except Exception:
                 max_lines = 20
 
+            self.grid_frame.update_idletasks()
             row_heights: dict[int, int] = {}
 
             for widget in self.grid_frame.winfo_children():
