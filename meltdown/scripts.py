@@ -19,6 +19,8 @@ from .commands import commands
 
 
 class MeltdownAPI:
+    waiting_events: dict[str, threading.Event] = {}
+
     @staticmethod
     def get_convo() -> Any:
         tabconvo = display.get_tab_convo()
@@ -57,15 +59,11 @@ class MeltdownAPI:
         app.root.after(0, show_dialog)
         return str(result_queue.get())
 
-    def prompt(
-        self, text: str = "", files: list[str] | None = None, model: str = ""
-    ) -> None:
-        """Prompt a model with text and files"""
-
+    def prompt(self, text: str = "", files: list[str] | None = None, model: str = "") -> str:
+        """Prompt a model and block until the stream finishes, returning the text."""
         if not model:
             if not config.models:
-                return
-
+                return ""
             model = config.models[0]
 
         prompt_data = {
@@ -74,7 +72,13 @@ class MeltdownAPI:
             "model": model,
         }
 
-        app.root.after(0, lambda: models.stream(prompt_data))
+        tab_id = display.current_tab
+        event = threading.Event()
+        MeltdownAPI.waiting_events[tab_id] = event
+        app.root.after(0, lambda: models.stream(prompt_data, tab_id=tab_id))
+        event.wait()
+        MeltdownAPI.waiting_events.pop(tab_id, None)
+        return models.last_response
 
     def browse(self) -> Any:
         """Pick a file to get its path"""
@@ -101,12 +105,18 @@ class MeltdownAPI:
         return formats.get_json(convo)
 
     def command(self, cmd: str = "", argument: str | None = None) -> None:
-        """Run any of the available commands"""
-
+        """Run any of the available commands synchronously."""
         if not cmd:
             return
 
-        app.root.after(0, lambda: commands.run(cmd, argument))
+        event = threading.Event()
+
+        def execute_command():
+            commands.run(cmd, argument)
+            app.root.after(50, event.set)
+
+        app.root.after(0, execute_command)
+        event.wait()
 
     def tempfile(self, text: str, extension: str = "txt") -> str:
         """Save a temporary file"""

@@ -915,10 +915,14 @@ class App:
 
     def on_stream_ended(self, tab_id: str) -> None:
         from .commands import commands
+        from .scripts import MeltdownAPI
 
         commands.after_stream()
         self.check_response_file()
         self.check_response_program()
+
+        if tab_id in MeltdownAPI.waiting_events:
+            MeltdownAPI.waiting_events[tab_id].set()
 
     def do_checks(self) -> None:
         from .args import args
