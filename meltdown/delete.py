@@ -67,15 +67,28 @@ class Delete:
                 tabconvo.convo.items = [tabconvo.convo.items[index]]
 
             output = tabconvo.tab.get_output()
-            yview = output.yview()
             session.save()
             display.reset_tab(tabconvo.tab)
 
             if tabconvo.convo.items:
                 tabconvo.convo.print()
 
-            output.update_idletasks()
-            output.yview_moveto(yview[0])
+                if mode == "normal":
+                    target_index = max(0, index - 1)
+                elif mode == "above":
+                    target_index = 0
+                elif mode == "below":
+                    target_index = index
+                else:
+                    target_index = 0
+
+                output.update_idletasks()
+                start_ln, _ = output.get_item_text(target_index + 1)
+
+                if start_ln > 0:
+                    output.auto_bottom = False
+                    output.mark_set("scroll_item_mark", f"{start_ln}.0")
+                    output.yview(f"{start_ln}.0")
 
         if mode == "normal":
             n = 1
