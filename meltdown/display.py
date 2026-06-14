@@ -298,13 +298,10 @@ class Display:
                 self.format_text(tab_id, mode="all")
 
     def select_tab_by_number(self, num: int) -> None:
-        if num < 1 or (num > len(self.book.pages)):
+        if (num < 1) or (num > len(self.book.pages)):
             return
 
-        if num == 9:
-            self.book.select_last()
-        else:
-            self.book.select_by_index(num - 1)
+        self.book.select_by_index(num - 1)
 
     def select_middle_tab(self) -> Any:
         num = len(self.book.pages)
