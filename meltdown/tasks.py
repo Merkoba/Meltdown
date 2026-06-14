@@ -16,6 +16,7 @@ class Task:
         self.cmds = cmds
         self.now = now
         self.first = False
+        Tasks.items.append(self)
         self.start()
 
     def start(self) -> None:
@@ -61,6 +62,7 @@ class Task:
 class Tasks:
     enabled = threading.Event()
     enabled.set()
+    items: list[Task] = []
 
     @staticmethod
     def enable(feedback: bool = True) -> None:

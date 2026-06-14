@@ -547,7 +547,7 @@ class App:
             model_name = modelcontrol.replace_llama_text(config.models[0])
             title += f" - {model_name}"
 
-        if Tasks.enabled.is_set():
+        if Tasks.enabled.is_set() and Tasks.items:
             title += " - Tasks Running"
 
         if extra:
