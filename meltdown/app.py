@@ -1173,7 +1173,14 @@ class App:
     ) -> Any:
         env = os.environ.copy()
 
-        if "APPIMAGE" in env:
+        if getattr(sys, "frozen", False):
+            lp_orig = env.get("LD_LIBRARY_PATH_ORIG")
+
+            if lp_orig is not None:
+                env["LD_LIBRARY_PATH"] = lp_orig
+            else:
+                env.pop("LD_LIBRARY_PATH", None)
+        elif "APPIMAGE" in env:
             env.pop("LD_LIBRARY_PATH", None)
 
         if platform.system() not in ("Windows", "Darwin"):
