@@ -425,6 +425,21 @@ class App:
     def get_system(self) -> str:
         return platform.system().lower()
 
+    def get_env(self) -> dict[str, str]:
+        env = os.environ.copy()
+
+        if getattr(sys, "frozen", False):
+            lp_orig = env.get("LD_LIBRARY_PATH_ORIG")
+
+            if lp_orig is not None:
+                env["LD_LIBRARY_PATH"] = lp_orig
+            else:
+                env.pop("LD_LIBRARY_PATH", None)
+        elif "APPIMAGE" in env:
+            env.pop("LD_LIBRARY_PATH", None)
+            
+        return env
+
     def get_opener(self) -> str:
         system = self.get_system()
         opener = ""
@@ -445,6 +460,7 @@ class App:
                 start_new_session=True,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.STDOUT,
+                env=self.get_env(),
             )
         except BaseException as e:
             utils.error(e)
@@ -453,7 +469,7 @@ class App:
         args = cmd.split(" ")
 
         proc = subprocess.Popen(
-            args, stdout=subprocess.PIPE, stdin=subprocess.PIPE, shell=False, text=True
+            args, stdout=subprocess.PIPE, stdin=subprocess.PIPE, shell=False, text=True, env=self.get_env()
         )
 
         try:
@@ -1171,17 +1187,7 @@ class App:
         mode: str = "open",
         multiple: bool = False,
     ) -> Any:
-        env = os.environ.copy()
-
-        if getattr(sys, "frozen", False):
-            lp_orig = env.get("LD_LIBRARY_PATH_ORIG")
-
-            if lp_orig is not None:
-                env["LD_LIBRARY_PATH"] = lp_orig
-            else:
-                env.pop("LD_LIBRARY_PATH", None)
-        elif "APPIMAGE" in env:
-            env.pop("LD_LIBRARY_PATH", None)
+        env = self.get_env()
 
         if platform.system() not in ("Windows", "Darwin"):
             if shutil.which("kdialog"):
