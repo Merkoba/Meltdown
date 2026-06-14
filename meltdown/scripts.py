@@ -4,7 +4,7 @@ from __future__ import annotations
 import queue
 import threading
 import importlib.util
-from typing import Any
+from typing import Any, ClassVar
 
 # Modules
 from .app import app
@@ -19,7 +19,7 @@ from .commands import commands
 
 
 class MeltdownAPI:
-    waiting_events: dict[str, threading.Event] = {}
+    waiting_events: ClassVar[dict[str, threading.Event]] = {}
 
     @staticmethod
     def get_convo() -> Any:
@@ -59,11 +59,14 @@ class MeltdownAPI:
         app.root.after(0, show_dialog)
         return str(result_queue.get())
 
-    def prompt(self, text: str = "", files: list[str] | None = None, model: str = "") -> str:
+    def prompt(
+        self, text: str = "", files: list[str] | None = None, model: str = ""
+    ) -> str:
         """Prompt a model and block until the stream finishes, returning the text."""
         if not model:
             if not config.models:
                 return ""
+
             model = config.models[0]
 
         if not files:
@@ -119,12 +122,19 @@ class MeltdownAPI:
 
         event = threading.Event()
 
-        def execute_command():
+        def execute_command() -> None:
             commands.run(cmd, argument)
             app.root.after(50, event.set)
 
         app.root.after(0, execute_command)
         event.wait()
+
+    def command_async(self, cmd: str = "", argument: str | None = None) -> None:
+        """Run any of the available commands asynchronously."""
+        if not cmd:
+            return
+
+        app.root.after(0, lambda: commands.run(cmd, argument))
 
     def tempfile(self, text: str, extension: str = "txt") -> str:
         """Save a temporary file"""

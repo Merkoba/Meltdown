@@ -20,6 +20,14 @@ Run any of the available commands synchronously.
 
 ---
 
+### command_async
+
+`command_async(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
+
+Run any of the available commands asynchronously.
+
+---
+
 ### get_input
 
 `get_input(self, title: 'str' = 'Enter Text') -> 'str'`
