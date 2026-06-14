@@ -66,6 +66,9 @@ class MeltdownAPI:
                 return ""
             model = config.models[0]
 
+        if not files:
+            files = []
+
         prompt_data = {
             "text": text,
             "files": files,
