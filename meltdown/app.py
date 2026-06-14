@@ -1201,7 +1201,8 @@ class App:
                             return [f for f in files if f]
 
                         return result.stdout.strip()
-                    elif result.returncode == 1:
+
+                    if result.returncode == 1:
                         # User cancelled
                         return [] if multiple else ""
                     # If it's a different error, we fall back to tkinter
@@ -1227,7 +1228,7 @@ class App:
                             return [f for f in files if f]
 
                         return result.stdout.strip()
-                    elif result.returncode == 1:
+                    if result.returncode == 1:
                         # User cancelled
                         return [] if multiple else ""
                     # If it's a different error, we fall back to tkinter
