@@ -11,7 +11,7 @@ jobs:
     runs-on: ${{matrix.os}}
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [ubuntu-latest]
 
     steps:
     - name: Checkout repository
@@ -97,4 +97,4 @@ jobs:
         HOST: ${{secrets.VPS_HOST}}
         USER: ${{secrets.VPS_USER}}
       run: |
-        scp -o StrictHostKeyChecking=no -P 2424 dist/* $USER@$HOST:/var/www/meltdown/bin/
+        scp -r -o StrictHostKeyChecking=no -P 2424 dist/* $USER@$HOST:/var/www/meltdown/bin/
