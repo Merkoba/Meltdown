@@ -16,7 +16,7 @@ Pick a file to get its path
 
 `command(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
 
-Run any of the available commands
+Run any of the available commands synchronously.
 
 ---
 
@@ -62,9 +62,9 @@ Get the conversation in text format
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '') -> 'None'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '') -> 'str'`
 
-Prompt a model with text and files
+Prompt a model and block until the stream finishes, returning the text.
 
 ---
 
