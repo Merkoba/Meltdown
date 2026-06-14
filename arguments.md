@@ -2818,7 +2818,7 @@ Type: str
 
 ### argfile
 
-Path to a file that overrides the arguments
+Path to a file that overrides the arguments. It also checks ~/.config/meltdown/args.json
 
 Default: [Empty string]
 
