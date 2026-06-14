@@ -144,6 +144,20 @@ class MeltdownAPI:
         """Save a file to the stash"""
         return str(app.save_stash_file(text, extension))
 
+    def sleep(self, ms: int = 0) -> str:
+        """Sleep this amount of milliseconds before continuing"""
+
+        if ms < 1:
+            return
+
+        event = threading.Event()
+
+        def execute_command() -> None:
+            event.set()
+
+        app.root.after(ms, execute_command)
+        event.wait()
+
 
 class Scripts:
     def run(self, name: str) -> None:
