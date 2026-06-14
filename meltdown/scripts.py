@@ -108,6 +108,10 @@ class MeltdownAPI:
 
         app.root.after(0, lambda: commands.run(cmd, argument))
 
+    def tempfile(self, text: str, extension: str = "txt") -> str:
+        """Save a temporary file"""
+        return str(app.save_temp_file(text, extension))
+
 
 class Scripts:
     def run(self, name: str) -> None:
