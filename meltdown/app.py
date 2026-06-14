@@ -1171,6 +1171,11 @@ class App:
         mode: str = "open",
         multiple: bool = False,
     ) -> Any:
+        env = os.environ.copy()
+
+        if "APPIMAGE" in env:
+            env.pop("LD_LIBRARY_PATH", None)
+
         if platform.system() not in ("Windows", "Darwin"):
             if shutil.which("kdialog"):
                 cmd = ["kdialog", "--title", title]
@@ -1187,7 +1192,7 @@ class App:
 
                 try:
                     result = subprocess.run(
-                        cmd, capture_output=True, text=True, check=False
+                        cmd, capture_output=True, text=True, check=False, env=env
                     )
 
                     if result.returncode == 0:
@@ -1196,11 +1201,12 @@ class App:
                             return [f for f in files if f]
 
                         return result.stdout.strip()
-
-                    return [] if multiple else ""
+                    elif result.returncode == 1:
+                        # User cancelled
+                        return [] if multiple else ""
+                    # If it's a different error, we fall back to tkinter
                 except BaseException as e:
                     utils.error(e)
-                    return [] if multiple else ""
             elif shutil.which("zenity"):
                 cmd = ["zenity", "--file-selection", "--title", title]
 
@@ -1212,7 +1218,7 @@ class App:
                     cmd.append(f"--filename={initial_dir}/")
                 try:
                     result = subprocess.run(
-                        cmd, capture_output=True, text=True, check=False
+                        cmd, capture_output=True, text=True, check=False, env=env
                     )
 
                     if result.returncode == 0:
@@ -1221,11 +1227,12 @@ class App:
                             return [f for f in files if f]
 
                         return result.stdout.strip()
-
-                    return [] if multiple else ""
+                    elif result.returncode == 1:
+                        # User cancelled
+                        return [] if multiple else ""
+                    # If it's a different error, we fall back to tkinter
                 except BaseException as e:
                     utils.error(e)
-                    return [] if multiple else ""
 
         if mode == "save":
             res = filedialog.asksaveasfilename(title=title, initialdir=initial_dir)
