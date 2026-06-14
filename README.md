@@ -1100,5 +1100,9 @@ def main(api):
     path = api.stash(pkgbuild_content)
     api.command("new", f"AUR: {target}")
     prompt = "Review this PKGBUILD for any security issues, unusual commands, or suspicious network calls."
-    api.prompt(prompt, files=[temp_path], model="openrouter/anthropic/claude-sonnet-4.6")
+    ans = api.prompt(prompt, files=[path])
+    report = api.stash(ans)
+    api.command("new", f"Jap: {target}")
+    prompt = "Make a 2 column - | table based on this analysis showing pros and cons"
+    api.prompt(prompt, [report])
 ```
