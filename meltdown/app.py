@@ -437,7 +437,7 @@ class App:
                 env.pop("LD_LIBRARY_PATH", None)
         elif "APPIMAGE" in env:
             env.pop("LD_LIBRARY_PATH", None)
-            
+
         return env
 
     def get_opener(self) -> str:
@@ -469,7 +469,12 @@ class App:
         args = cmd.split(" ")
 
         proc = subprocess.Popen(
-            args, stdout=subprocess.PIPE, stdin=subprocess.PIPE, shell=False, text=True, env=self.get_env()
+            args,
+            stdout=subprocess.PIPE,
+            stdin=subprocess.PIPE,
+            shell=False,
+            text=True,
+            env=self.get_env(),
         )
 
         try:
