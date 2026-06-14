@@ -1870,5 +1870,7 @@ class Display:
         if args.new_tab_model and (not config.model_changed_by_user):
             modelcontrol.add_model(args.new_tab_model)
 
+        config.model_changed_by_user = False
+
 
 display = Display()
