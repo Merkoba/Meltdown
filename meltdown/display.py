@@ -205,7 +205,6 @@ class Display:
 
         self.make_tab(name=name, position=position)
         self.check_new_tab_model()
-        print(11)
         return True
 
     def make_tab(

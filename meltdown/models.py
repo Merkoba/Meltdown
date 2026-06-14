@@ -421,7 +421,7 @@ class Models:
             mode="password",
         )
 
-    def stop_stream(self, tab_id: str | None = None) -> None:
+    def stop_stream(self, tab_id: str | None = None, restarting: bool = False) -> None:
         if tab_id is None:
             tab_id = display.current_tab
 
@@ -431,18 +431,25 @@ class Models:
             event.set()
 
         thread = self.stream_threads.get(tab_id)
+        was_running = False
 
         if thread and thread.is_alive():
+            was_running = True
+
             if args.model_feedback and (not args.quiet):
                 display.print(app.lang("model_interrupted"))
 
             app.on_stop_requested()
 
+        was_streaming = tab_id in self.streaming_tabs
         self.stop_events.pop(tab_id, None)
         self.stream_threads.pop(tab_id, None)
         self.streaming_tabs.discard(tab_id)
-        display.stream_ended(tab_id)
-        app.on_stream_ended(tab_id)
+
+        if not restarting:
+            if was_streaming or was_running:
+                display.stream_ended(tab_id)
+                app.on_stream_ended(tab_id)
 
     def stop_all_streams(self) -> None:
         for event in self.stop_events.values():
@@ -565,6 +572,8 @@ class Models:
 
     def use_model(self, job: Job) -> None:
         if not self.get_api_keys(job):
+            display.stream_ended(job.tab_id)
+            app.on_stream_ended(job.tab_id)
             return
 
         if args.image_model:
@@ -575,10 +584,12 @@ class Models:
                 if fb_model != job.model:
                     self.get_api_keys(job, fb_model)
 
-        self.stop_stream(job.tab_id)
+        self.stop_stream(job.tab_id, restarting=True)
         prepared = self.prepare_stream(job)
 
         if not prepared:
+            display.stream_ended(job.tab_id)
+            app.on_stream_ended(job.tab_id)
             return
 
         stop_event = threading.Event()
@@ -1709,9 +1720,11 @@ class Models:
         job.is_image = True
 
         if not self.get_api_keys(job):
+            display.stream_ended(job.tab_id)
+            app.on_stream_ended(job.tab_id)
             return
 
-        self.stop_stream(job.tab_id)
+        self.stop_stream(job.tab_id, restarting=True)
         stop_event = threading.Event()
         self.stop_events[job.tab_id] = stop_event
 
