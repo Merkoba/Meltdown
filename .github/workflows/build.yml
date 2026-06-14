@@ -2,6 +2,9 @@ name: Build Executables
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - '*'
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
