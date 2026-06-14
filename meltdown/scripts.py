@@ -78,7 +78,12 @@ class MeltdownAPI:
         app.root.after(0, lambda: models.stream(prompt_data, tab_id=tab_id))
         event.wait()
         MeltdownAPI.waiting_events.pop(tab_id, None)
-        return models.last_response
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if tabconvo and tabconvo.convo.items:
+            return tabconvo.convo.items[-1].ai
+
+        return ""
 
     def browse(self) -> Any:
         """Pick a file to get its path"""
