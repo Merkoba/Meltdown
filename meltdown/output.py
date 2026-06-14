@@ -74,6 +74,25 @@ class Output(tk.Text):
         output.select_lines(start_ln, end_ln)
 
     @staticmethod
+    def scroll_to_item(number: int | None = None) -> None:
+        output = Output.current_output()
+
+        if not output:
+            return
+
+        if number is None:
+            number = Output.clicked_number
+
+        start_ln, _ = output.get_item_text(number)
+
+        if start_ln == 0:
+            return
+
+        output.auto_bottom = False
+        output.mark_set("scroll_item_mark", f"{start_ln}.0")
+        output.yview(f"{start_ln}.0")
+
+    @staticmethod
     def use_item() -> None:
         output = Output.current_output()
 

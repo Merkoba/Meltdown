@@ -147,6 +147,7 @@ class ItemOps:
                 tabconvo.convo.update()
                 display.reset_tab(tabconvo.tab)
                 tabconvo.convo.print()
+                Output.scroll_to_item(index + 1)
 
             Dialog.show_textbox(
                 id_="edit_item",
