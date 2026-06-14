@@ -271,6 +271,7 @@ class Args:
         self.images_dir = ""
         self.documents_dir = ""
         self.scripts_dir = ""
+        self.stash_dir = ""
         self.log_name_user = ""
         self.log_name_ai = ""
         self.upload_password = ""
@@ -729,6 +730,7 @@ class Args:
             "images_dir",
             "documents_dir",
             "scripts_dir",
+            "stash_dir",
             "log_name_user",
             "log_name_ai",
             "generic_names_logs",

@@ -112,6 +112,10 @@ class MeltdownAPI:
         """Save a temporary file"""
         return str(app.save_temp_file(text, extension))
 
+    def stash(self, text: str, extension: str = "txt") -> str:
+        """Save a file to the stash"""
+        return str(app.save_stash_file(text, extension))
+
 
 class Scripts:
     def run(self, name: str) -> None:

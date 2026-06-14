@@ -1131,6 +1131,20 @@ class App:
         files.write(path, text)
         return path
 
+    def save_stash_file(self, text: str, extension: str = "txt") -> Path:
+        from .files import files
+        from .paths import paths
+
+        ext = extension.strip(".")
+
+        if not ext:
+            ext = "txt"
+
+        name = f"{self.temp_file_name()}.{ext}"
+        path = Path(paths.stash, name)
+        files.write(path, text)
+        return path
+
     def temp_file_name(self) -> str:
         date = utils.now_int()
         word = utils.random_word()

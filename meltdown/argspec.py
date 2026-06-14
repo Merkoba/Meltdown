@@ -1713,6 +1713,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "stash_dir",
+            type=str,
+            info="Where the stash is located",
+        )
+
+        self.add_argument(
             "log_name_user",
             type=str,
             info="Name to use for the user name in logs",

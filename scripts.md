@@ -68,6 +68,14 @@ Prompt a model with text and files
 
 ---
 
+### tempfile
+
+`tempfile(self, text: 'str', extension: 'str' = 'txt') -> 'str'`
+
+Save a temporary file
+
+---
+
 ### textbox
 
 `textbox(self, title: 'str' = 'Enter Text') -> 'str'`

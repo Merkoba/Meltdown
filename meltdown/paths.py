@@ -35,6 +35,7 @@ class Paths:
         self.images: Path
         self.documents: Path
         self.scripts: Path
+        self.stash: Path
         self.custom_keys: Path
 
     def error(self, what: str) -> None:
@@ -133,6 +134,13 @@ class Paths:
             self.scripts = Path(self.media_dir, "scripts")
 
         self.scripts.mkdir(parents=True, exist_ok=True)
+
+        if args.stash_dir:
+            self.stash = Path(args.stash_dir)
+        else:
+            self.stash = Path(self.media_dir, "stash")
+
+        self.stash.mkdir(parents=True, exist_ok=True)
 
         # Assets
 
