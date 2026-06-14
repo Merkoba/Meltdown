@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import sys
+import appdirs  # type: ignore
 from pathlib import Path
 from typing import Any
 
@@ -844,8 +845,7 @@ class Args:
         for ns_item in no_strip:
             app.arguments.get_value(ns_item, no_strip=True)
 
-        if self.argfile:
-            self.load_argfile()
+        self.load_argfile()
 
         if not sys.stdin.isatty():
             self.input = sys.stdin.read()
@@ -1147,7 +1147,11 @@ class Args:
     def load_argfile(self) -> None:
         from .files import files
 
-        path = Path(self.argfile)
+        if self.argfile:
+            path = Path(self.argfile)
+        else:
+            name = app.manifest["program"]
+            path = Path(appdirs.user_config_dir(), name, "args.json")
 
         if not path.exists():
             return

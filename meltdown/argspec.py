@@ -1847,7 +1847,7 @@ A signals file can look like this:
         self.add_argument(
             "argfile",
             type=str,
-            info="Path to a file that overrides the arguments",
+            info="Path to a file that overrides the arguments. It also checks ~/.config/meltdown/args.json",
         )
 
         self.add_argument(
