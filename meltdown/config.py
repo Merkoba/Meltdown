@@ -35,6 +35,7 @@ class Config:
         self.role_system_token = "</|system|>"
         self.spellcheck_min_length = 5
         self.meta_min_length = 3
+        self.model_changed_by_user = False
 
         self.meta_exclude = [
             "what",
@@ -401,7 +402,7 @@ class Config:
         self.save()
 
     def set(
-        self, key: str, value: Any, on_change: bool = True, prints: bool = False
+        self, key: str, value: Any, on_change: bool = True, prints: bool = False, by: str = "normal",
     ) -> bool:
         from .app import app
         from .widgets import widgets
@@ -470,6 +471,7 @@ class Config:
             elif key == "models":
                 app.set_title()
                 inputcontrol.update_placeholder()
+                self.model_changed_by_user = by == "user"
 
         return True
 

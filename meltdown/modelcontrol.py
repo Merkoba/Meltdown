@@ -77,7 +77,7 @@ class ModelControl:
                     continue
 
                 if name in item.lower():
-                    self.add_model(item)
+                    self.add_model(item, by="user")
                     return True
 
             return False
@@ -198,7 +198,7 @@ class ModelControl:
                 for child in item.winfo_children():
                     bind_rc(child)
 
-    def add_model(self, model: str) -> None:
+    def add_model(self, model: str, by: str = "normal") -> None:
         box = self.get_modelbox()
 
         if box:
@@ -210,7 +210,7 @@ class ModelControl:
                 models.remove(model)
 
             models.insert(0, model)
-            config.set("models", models)
+            config.set("models", models, by=by)
 
     def get_modelbox(self) -> tk.Widget | None:
         dialog = Dialog.get_by_id("models")

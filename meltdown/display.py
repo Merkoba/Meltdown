@@ -1867,7 +1867,7 @@ class Display:
     def check_new_tab_model(self) -> None:
         from .modelcontrol import modelcontrol
 
-        if args.new_tab_model:
+        if args.new_tab_model and (not config.model_changed_by_user):
             modelcontrol.add_model(args.new_tab_model)
 
 
