@@ -89,6 +89,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Commands](commands.md)
 1. [Arguments](arguments.md)
 1. [Keyboard](keyboard.md)
+1. [Scripts](scripts.md)
 
 ---
 
