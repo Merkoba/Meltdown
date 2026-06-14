@@ -76,6 +76,14 @@ Prompt a model and block until the stream finishes, returning the text.
 
 ---
 
+### sleep
+
+`sleep(self, ms: 'int' = 0) -> 'None'`
+
+Sleep this amount of milliseconds before continuing
+
+---
+
 ### stash
 
 `stash(self, text: 'str', extension: 'str' = 'txt') -> 'str'`
