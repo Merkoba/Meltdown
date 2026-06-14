@@ -274,7 +274,29 @@ class Table(tk.Frame):
             r = raw_row.strip()
             r = re.sub(r"^[|║│╔╠╚┌├└+]+", "", r)
             r = re.sub(r"[|║│╗╣╝┐┤┘+]+$", "", r)
-            cols = [c.strip() for c in re.split(r"[|║│]", r)]
+
+            cols = []
+            current_col = []
+            in_code = False
+            escape = False
+
+            for char in r:
+                if escape:
+                    current_col.append(char)
+                    escape = False
+                elif char == "\\":
+                    current_col.append(char)
+                    escape = True
+                elif char == "`":
+                    in_code = not in_code
+                    current_col.append(char)
+                elif char in "|║│" and not in_code:
+                    cols.append("".join(current_col).strip())
+                    current_col = []
+                else:
+                    current_col.append(char)
+
+            cols.append("".join(current_col).strip())
             is_sep = True
 
             for col in cols:
