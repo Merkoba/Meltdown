@@ -1308,7 +1308,8 @@ class Models:
                         to_bottom=args.auto_scroll,
                     )
                 elif not first_content:
-                    display.remove_last_ai(tab_id)
+                    if not stop_event.is_set():
+                        display.remove_last_ai(tab_id)
 
         except InternalServerError as e:
             if not tokens and not tool_calls_buffer:
