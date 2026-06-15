@@ -1225,9 +1225,8 @@ class App:
                         return result.stdout.strip()
 
                     if result.returncode == 1:
-                        # User cancelled
                         return [] if multiple else ""
-                    # If it's a different error, we fall back to tkinter
+
                 except BaseException as e:
                     utils.error(e)
             elif shutil.which("zenity"):
@@ -1235,10 +1234,13 @@ class App:
 
                 if mode == "save":
                     cmd.extend(["--save", "--confirm-overwrite"])
+
                 if multiple:
                     cmd.extend(["--multiple", "--separator=\n"])
+
                 if initial_dir:
                     cmd.append(f"--filename={initial_dir}/")
+
                 try:
                     result = subprocess.run(
                         cmd, capture_output=True, text=True, check=False, env=env
@@ -1250,10 +1252,10 @@ class App:
                             return [f for f in files if f]
 
                         return result.stdout.strip()
+
                     if result.returncode == 1:
-                        # User cancelled
                         return [] if multiple else ""
-                    # If it's a different error, we fall back to tkinter
+
                 except BaseException as e:
                     utils.error(e)
 
@@ -1268,23 +1270,40 @@ class App:
         res = filedialog.askopenfilename(title=title, initialdir=initial_dir)
         return res or ""
 
-    def pick_file(self, title: str = "", initial_dir: str | Path | None = None) -> Any:
+    def file_dialog_single(
+        self,
+        title: str,
+        initial_dir: str | Path | None,
+        mode: str = "open",
+    ) -> str:
+        return str(self.file_dialog(title, initial_dir, mode=mode, multiple=False))
+
+    def file_dialog_multi(
+        self,
+        title: str,
+        initial_dir: str | Path | None,
+    ) -> list[str]:
+        return list(self.file_dialog(title, initial_dir, mode="open", multiple=True))
+
+    def pick_file(self, title: str = "", initial_dir: str | Path | None = None) -> str:
         if not title:
             title = app.lang("select_file")
 
-        return self.file_dialog(title, initial_dir, mode="open", multiple=False)
+        return self.file_dialog_single(title, initial_dir, mode="open")
 
-    def pick_files(self, title: str = "", initial_dir: str | Path | None = None) -> Any:
+    def pick_files(
+        self, title: str = "", initial_dir: str | Path | None = None
+    ) -> list[str]:
         if not title:
             title = app.lang("select_files")
 
-        return self.file_dialog(title, initial_dir, mode="open", multiple=True)
+        return self.file_dialog_multi(title, initial_dir)
 
-    def save_file(self, title: str = "", initial_dir: str | Path | None = None) -> Any:
+    def save_file(self, title: str = "", initial_dir: str | Path | None = None) -> str:
         if not title:
             title = app.lang("save_file")
 
-        return self.file_dialog(title, initial_dir, mode="save", multiple=False)
+        return self.file_dialog_single(title, initial_dir, mode="save")
 
 
 app = App()

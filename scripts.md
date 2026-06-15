@@ -4,14 +4,6 @@ Here are the available functions you can use in your scripts:
 
 ---
 
-### browse
-
-`browse(self) -> 'Any'`
-
-Pick a file to get its path
-
----
-
 ### command
 
 `command(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
@@ -73,6 +65,22 @@ Get the conversation in raw format
 `get_text(self) -> 'str'`
 
 Get the conversation in text format
+
+---
+
+### pick_file
+
+`pick_file(self) -> 'str'`
+
+Pick a file to get its path
+
+---
+
+### pick_files
+
+`pick_files(self) -> 'list[str]'`
+
+Pick files to get their path
 
 ---
 

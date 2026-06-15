@@ -102,8 +102,12 @@ class MeltdownAPI:
 
         return ""
 
-    def browse(self) -> Any:
+    def pick_file(self) -> str:
         """Pick a file to get its path"""
+        return app.pick_file()
+
+    def pick_files(self) -> list[str]:
+        """Pick files to get their path"""
         return app.pick_files()
 
     def get_raw(self) -> str:
