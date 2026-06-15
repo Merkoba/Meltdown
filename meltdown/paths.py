@@ -145,16 +145,16 @@ class Paths:
 
         self.stash.mkdir(parents=True, exist_ok=True)
 
-        # Assets
-
-        self.nouns = Path(app.here, "nouns.txt")
-        return True
-
         # Data
 
         if not self.data.exists():
             with self.data.open("w", encoding="utf-8") as file:
                 json.dump({}, file)
+
+        # Assets
+
+        self.nouns = Path(app.here, "nouns.txt")
+        return True
 
 
 paths = Paths()
