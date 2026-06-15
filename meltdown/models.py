@@ -507,6 +507,8 @@ class Models:
         if not models:
             return
 
+        config.model_changed_by_user = False
+
         if len(models) == 1:
             job = Job(tab_id, prompt, models[0], multiple=False)
             self.use_model(job)

@@ -474,7 +474,6 @@ class Config:
 
                 inputcontrol.update_font()
             elif key == "models":
-                print(by)
                 app.set_title()
                 inputcontrol.update_placeholder()
                 self.model_changed_by_user = by == "user"
