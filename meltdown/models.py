@@ -929,7 +929,11 @@ class Models:
                 break
 
             job.model = current_model
-            gen_config = self.get_gen_config(messages, current_model, tab_id=tab_id)
+
+            gen_config = self.get_gen_config(
+                messages, current_model, tab_id=tab_id, prompt=job.prompt
+            )
+
             removed_tools = False
             last_error = None
 
@@ -1004,9 +1008,9 @@ class Models:
         if last_error and (not ans) and (not response_models):
             if isinstance(last_error, AuthenticationError):
                 if self.model_is_custom(model):
-                    api_base = self.get_gen_config(messages, model, tab_id=tab_id).get(
-                        "api_base", ""
-                    )
+                    api_base = self.get_gen_config(
+                        messages, model, tab_id=tab_id, prompt=job.prompt
+                    ).get("api_base", "")
 
                     app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
                 else:
@@ -1409,7 +1413,13 @@ class Models:
                     fn_name = getattr(tool_call.function, "name", "")
                     fn_args_raw = getattr(tool_call.function, "arguments", None)
                     tool_call_id = getattr(tool_call, "id", "")
-                    toolfunc = self.toolfuncs.get(fn_name)
+                    custom_toolfuncs = job.prompt.get("custom_toolfuncs", {})
+
+                    if fn_name in custom_toolfuncs:
+                        toolfunc = custom_toolfuncs[fn_name]
+                    else:
+                        toolfunc = self.toolfuncs.get(fn_name)
+
                     exec_args: dict[str, Any] = {}
                     args_str_for_assistant = "{}"
 
@@ -1540,7 +1550,10 @@ class Models:
                             }
                         )
 
-                        gen_config = self.get_gen_config(messages, model)
+                        gen_config = self.get_gen_config(
+                            messages, model, tab_id=tab_id, prompt=job.prompt
+                        )
+
                         iteration = 0
 
                         while iteration < args.max_tool_iterations:
@@ -2411,7 +2424,12 @@ class Models:
                 fn_name = tool_call_data["function"]["name"]
                 fn_args_str = tool_call_data["function"]["arguments"]
                 tool_call_id = tool_call_data["id"]
-                toolfunc = self.toolfuncs.get(fn_name)
+                custom_toolfuncs = job.prompt.get("custom_toolfuncs", {})
+
+                if fn_name in custom_toolfuncs:
+                    toolfunc = custom_toolfuncs[fn_name]
+                else:
+                    toolfunc = self.toolfuncs.get(fn_name)
 
                 if not toolfunc:
                     continue
@@ -2540,7 +2558,10 @@ class Models:
                 }
             )
 
-            gen_config = self.get_gen_config(messages, model, tab_id=tab_id)
+            gen_config = self.get_gen_config(
+                messages, model, tab_id=tab_id, prompt=job.prompt
+            )
+
             gen_config["stream"] = False
             iteration = 0
             final_content = ""
@@ -2774,7 +2795,10 @@ class Models:
                 {"role": "user", "content": prompt},
             ]
 
-            gen_config = self.get_gen_config(title_messages, target_model, tab_id=None)
+            gen_config = self.get_gen_config(
+                title_messages, target_model, tab_id=None, prompt=job.prompt
+            )
+
             gen_config["stream"] = False
             gen_config.pop("tools", None)
             gen_config.pop("tool_choice", None)
@@ -2794,7 +2818,11 @@ class Models:
             utils.error(e)
 
     def get_gen_config(
-        self, messages: list[dict[str, Any]], model: str, tab_id: str | None = None
+        self,
+        messages: list[dict[str, Any]],
+        model: str,
+        tab_id: str | None = None,
+        prompt: PromptArg | None = None,
     ) -> dict[str, Any]:
         gen_config = {
             "messages": messages,
@@ -2827,6 +2855,9 @@ class Models:
 
         if config.clipboard_tool == "yes":
             tools.extend(self.clipboard_tool_def)
+
+        if prompt and "custom_tools" in prompt:
+            tools.extend(prompt["custom_tools"])
 
         if tools:
             gen_config["tools"] = tools

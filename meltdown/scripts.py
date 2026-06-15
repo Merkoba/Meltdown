@@ -60,7 +60,12 @@ class MeltdownAPI:
         return str(result_queue.get())
 
     def prompt(
-        self, text: str = "", files: list[str] | None = None, model: str = ""
+        self,
+        text: str = "",
+        files: list[str] | None = None,
+        model: str = "",
+        custom_tools: list[dict[str, Any]] | None = None,
+        custom_toolfuncs: dict[str, Any] | None = None,
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text"""
         if not model:
@@ -72,11 +77,17 @@ class MeltdownAPI:
         if not files:
             files = []
 
-        prompt_data = {
+        prompt_data: dict[str, Any] = {
             "text": text,
             "files": files,
             "model": model,
         }
+
+        if custom_tools is not None:
+            prompt_data["custom_tools"] = custom_tools
+
+        if custom_toolfuncs is not None:
+            prompt_data["custom_toolfuncs"] = custom_toolfuncs
 
         tab_id = self.tab_id
         event = threading.Event()
