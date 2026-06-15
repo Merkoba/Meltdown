@@ -1107,6 +1107,10 @@ def main(api):
     api.prompt(prompt, [report])
 ```
 
+---
+
+Custom `tools` can be registered:
+
 ```python
 # Example of custom tool registration
 
