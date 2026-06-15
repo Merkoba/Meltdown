@@ -5,7 +5,7 @@ import sys
 from tkinter import ttk
 
 # Modules
-from .config import config
+from ..config import config
 
 
 class Theme:
@@ -151,7 +151,7 @@ class Theme:
         return self.font_family
 
     def get_font_family(self) -> str:
-        from .args import args
+        from ..args import args
 
         if config.font_family == "monospace":
             font = args.font_family_mono or self.get_monospace_family()
@@ -177,7 +177,7 @@ class Theme:
         return (ff, size, "normal")
 
     def get_snippet_font(self) -> tuple[str, int]:
-        from .args import args
+        from ..args import args
 
         return (args.snippets_font, config.font_size)
 
@@ -205,7 +205,7 @@ class Theme:
         return (ff, config.font_size)
 
     def font(self, name: str = "font") -> tuple[str, int, str]:
-        from .args import args
+        from ..args import args
 
         diff = args.font_diff
         fam = self.font_family
@@ -252,8 +252,8 @@ class Theme:
         return (fam, self.font_size + diff, "normal")
 
     def setup(self) -> None:
-        from .args import args
-        from .app import app
+        from ..args import args
+        from ..app import app
 
         style = ttk.Style()
 

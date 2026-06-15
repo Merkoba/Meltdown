@@ -8,6 +8,7 @@ import shutil
 import signal
 import tempfile
 import platform
+import importlib
 import urllib.parse
 import tkinter as tk
 import subprocess
@@ -26,7 +27,7 @@ from .argspec import ArgSpec
 from .argparser import ArgParser
 
 if TYPE_CHECKING:
-    from .theme import Theme
+    from .themes.theme import Theme
     from .langs.language import Language
 
 
@@ -73,6 +74,7 @@ class App:
         self.details_2_frame_enabled = True
         self.file_frame_enabled = True
         self.input_frame_enabled = True
+        self.default_theme = "blue"
         self.running = True
 
     def clear_geometry_after(self) -> None:
@@ -614,38 +616,44 @@ class App:
         pady = args.border_size
         self.main_frame.grid(row=0, column=0, sticky="nsew", padx=padx, pady=pady)
 
+    def get_themes(self) -> dict[str, type[Theme]]:
+        themes = {}
+
+        for path in sorted(Path(self.here, "themes").glob("*_theme.py")):
+            module_name = path.stem
+            theme_name = module_name[:-6]
+
+            class_name = "".join(
+                part.capitalize() for part in theme_name.split("_")
+            ) + "Theme"
+
+            module = importlib.import_module(
+                f".themes.{module_name}", package=__package__
+            )
+
+            themes[theme_name] = getattr(module, class_name)
+
+        return themes
+
+    def resolve_theme_name(self, name: str) -> str:
+        aliases = {
+            "dark": "blue",
+            "gray": "grey",
+        }
+
+        return aliases.get(name, name)
+
     def set_theme(self) -> None:
         from .args import args
         from .config import config
-        from .light_theme import LightTheme
-        from .blue_theme import BlueTheme
-        from .contrast_theme import ContrastTheme
-        from .yellow_theme import YellowTheme
-        from .purple_theme import PurpleTheme
-        from .red_theme import RedTheme
-        from .grey_theme import GreyTheme
-        from .green_theme import GreenTheme
 
         if args.theme:
             config.set_value("theme", args.theme)
 
-        if config.theme == "light":
-            self.theme = LightTheme()
-        elif config.theme == "contrast":
-            self.theme = ContrastTheme()
-        elif config.theme == "yellow":
-            self.theme = YellowTheme()
-        elif config.theme == "purple":
-            self.theme = PurpleTheme()
-        elif config.theme == "red":
-            self.theme = RedTheme()
-        elif config.theme == "green":
-            self.theme = GreenTheme()
-        elif config.theme in ["grey", "gray"]:
-            self.theme = GreyTheme()
-        else:
-            self.theme = BlueTheme()
-
+        themes = self.get_themes()
+        theme_name = self.resolve_theme_name(config.theme)
+        theme_class = themes.get(theme_name, themes[self.default_theme])
+        self.theme = theme_class()
         self.theme.setup()
 
     def set_language(self) -> None:
@@ -1089,32 +1097,31 @@ class App:
         from .config import config
         from .dialogs import Dialog, Commands
 
+        themes = self.get_themes()
+
         def action(name: str) -> None:
             config.set("theme", name)
             self.apply_theme()
 
-        if name and name in [
-            "blue",
-            "red",
-            "green",
-            "purple",
-            "yellow",
-            "grey",
-            "contrast",
-            "light",
-        ]:
-            action(name)
+        theme_name = self.resolve_theme_name(name)
+
+        if theme_name in themes:
+            action(theme_name)
             return
 
         cmds = Commands()
-        cmds.add(app.lang("color_light"), lambda a: action("light"))
-        cmds.add(app.lang("color_contrast"), lambda a: action("contrast"))
-        cmds.add(app.lang("color_grey"), lambda a: action("grey"))
-        cmds.add(app.lang("color_yellow"), lambda a: action("yellow"))
-        cmds.add(app.lang("color_purple"), lambda a: action("purple"))
-        cmds.add(app.lang("color_green"), lambda a: action("green"))
-        cmds.add(app.lang("color_red"), lambda a: action("red"))
-        cmds.add(app.lang("color_blue"), lambda a: action("blue"))
+
+        for theme in themes:
+            label = app.lang(f"color_{theme}")
+
+            if label == "???":
+                label = theme.replace("_", " ").title()
+
+            cmds.add(
+                label,
+                lambda arg, theme=theme: action(theme),
+            )
+
         Dialog.show_dialog(app.lang("title_color_theme"), cmds)
 
     def border_effect_on(self) -> None:
