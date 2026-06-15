@@ -62,7 +62,7 @@ class MeltdownAPI:
     def prompt(
         self, text: str = "", files: list[str] | None = None, model: str = ""
     ) -> str:
-        """Prompt a model and block until the stream finishes, returning the text."""
+        """Prompt a model and block until the stream finishes, returning the text"""
         if not model:
             if not config.models:
                 return ""
@@ -116,7 +116,7 @@ class MeltdownAPI:
         return formats.get_json(convo)
 
     def command(self, cmd: str = "", argument: str | None = None) -> None:
-        """Run any of the available commands synchronously."""
+        """Run any of the available commands synchronously"""
         if not cmd:
             return
 
@@ -131,7 +131,7 @@ class MeltdownAPI:
         event.wait()
 
     def command_async(self, cmd: str = "", argument: str | None = None) -> None:
-        """Run any of the available commands asynchronously."""
+        """Run any of the available commands asynchronously"""
         if not cmd:
             return
 

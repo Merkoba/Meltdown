@@ -16,7 +16,7 @@ Pick a file to get its path
 
 `command(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
 
-Run any of the available commands synchronously.
+Run any of the available commands synchronously
 
 ---
 
@@ -24,7 +24,15 @@ Run any of the available commands synchronously.
 
 `command_async(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
 
-Run any of the available commands asynchronously.
+Run any of the available commands asynchronously
+
+---
+
+### get_convo
+
+`get_convo(self) -> 'Any'`
+
+Get the current conversation object
 
 ---
 
@@ -72,7 +80,7 @@ Get the conversation in text format
 
 `prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '') -> 'str'`
 
-Prompt a model and block until the stream finishes, returning the text.
+Prompt a model and block until the stream finishes, returning the text
 
 ---
 
