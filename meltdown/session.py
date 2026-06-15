@@ -378,7 +378,11 @@ class Session:
                 self.conversations[convo.id] = convo
 
                 tab_id = display.make_tab(
-                    convo.name, convo.id, select_tab=False, save=False, named=convo.named
+                    convo.name,
+                    convo.id,
+                    select_tab=False,
+                    save=False,
+                    named=convo.named,
                 )
 
                 if not tab_id:

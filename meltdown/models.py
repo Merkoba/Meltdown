@@ -2790,7 +2790,9 @@ class Models:
 
             if job.fallbacks and not args.title_model:
                 models_to_try.extend(
-                    fb_model for fb_model in self.get_models() if fb_model != target_model
+                    fb_model
+                    for fb_model in self.get_models()
+                    if fb_model != target_model
                 )
 
             title_messages = [
@@ -2801,7 +2803,7 @@ class Models:
                 {"role": "user", "content": prompt},
             ]
 
-            for current_model in models_to_try:
+            def try_generate(current_model: str) -> bool:
                 try:
                     gen_config = self.get_gen_config(
                         title_messages, current_model, tab_id=None, prompt=job.prompt
@@ -2822,13 +2824,21 @@ class Models:
 
                             if title:
                                 app.root.after(
-                                    0, lambda t=tab_id, txt=title: display.do_rename_tab(t, txt, is_auto=True)
+                                    0,
+                                    lambda t=tab_id, txt=title: display.do_rename_tab(  # type: ignore
+                                        t, txt, is_auto=True
+                                    ),
                                 )
 
-                                return
+                                return True
                 except Exception as e:
                     utils.error(f"Title generation failed with {current_model}: {e}")
-                    continue
+
+                return False
+
+            for current_model in models_to_try:
+                if try_generate(current_model):
+                    return
         except Exception as e:
             utils.error(e)
 

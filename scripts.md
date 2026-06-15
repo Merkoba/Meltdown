@@ -78,7 +78,7 @@ Get the conversation in text format
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '') -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', custom_tools: 'list[dict[str, Any]] | None' = None, custom_toolfuncs: 'dict[str, Any] | None' = None) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 
