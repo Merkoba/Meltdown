@@ -2786,6 +2786,12 @@ class Models:
 
         try:
             target_model = args.title_model if args.title_model else model
+            models_to_try = [target_model]
+
+            if job.fallbacks and not args.title_model:
+                models_to_try.extend(
+                    fb_model for fb_model in self.get_models() if fb_model != target_model
+                )
 
             title_messages = [
                 {
@@ -2795,25 +2801,34 @@ class Models:
                 {"role": "user", "content": prompt},
             ]
 
-            gen_config = self.get_gen_config(
-                title_messages, target_model, tab_id=None, prompt=job.prompt
-            )
+            for current_model in models_to_try:
+                try:
+                    gen_config = self.get_gen_config(
+                        title_messages, current_model, tab_id=None, prompt=job.prompt
+                    )
 
-            gen_config["stream"] = False
-            gen_config.pop("tools", None)
-            gen_config.pop("tool_choice", None)
-            response = litellm.completion(**gen_config)
-            choices = getattr(response, "choices", None)
+                    gen_config["stream"] = False
+                    gen_config.pop("tools", None)
+                    gen_config.pop("tool_choice", None)
+                    response = litellm.completion(**gen_config)
+                    choices = getattr(response, "choices", None)
 
-            if choices and choices[0]:
-                message = choices[0].message
-                content = getattr(message, "content", "")
+                    if choices and choices[0]:
+                        message = choices[0].message
+                        content = getattr(message, "content", "")
 
-                if content:
-                    title = content.strip().strip('"').strip("'")
+                        if content:
+                            title = content.strip().strip('"').strip("'")
 
-                    if title:
-                        app.root.after(0, lambda: display.do_rename_tab(tab_id, title))
+                            if title:
+                                app.root.after(
+                                    0, lambda t=tab_id, txt=title: display.do_rename_tab(t, txt, is_auto=True)
+                                )
+
+                                return
+                except Exception as e:
+                    utils.error(f"Title generation failed with {current_model}: {e}")
+                    continue
         except Exception as e:
             utils.error(e)
 

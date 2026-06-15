@@ -108,12 +108,14 @@ class Conversation:
         created: float = 0.0,
         last_modified: float = 0.0,
         pin: bool = False,
+        named: bool = False,
     ) -> None:
         self.id = id_
         self.name = name
         self.items: list[Item] = []
         self.last_modified = last_modified
         self.pin = pin
+        self.named = named
 
         if created <= 0.0:
             self.created = utils.now()
@@ -198,6 +200,7 @@ class Conversation:
             "created": self.created,
             "last_modified": self.last_modified,
             "pin": self.pin,
+            "named": self.named,
             "items": item_list,
         }
 
@@ -357,6 +360,7 @@ class Session:
                     created=item.get("created", 0.0),
                     last_modified=item.get("last_modified", 0.0),
                     pin=item.get("pin", False),
+                    named=item.get("named", False),
                 )
 
                 for it in item.get("items", []):
@@ -374,7 +378,7 @@ class Session:
                 self.conversations[convo.id] = convo
 
                 tab_id = display.make_tab(
-                    convo.name, convo.id, select_tab=False, save=False
+                    convo.name, convo.id, select_tab=False, save=False, named=convo.named
                 )
 
                 if not tab_id:

@@ -216,10 +216,12 @@ class Display:
         save: bool = True,
         no_intro: bool = False,
         position: str = "end",
+        named: bool | None = None,
     ) -> str:
         from .session import session
 
-        named = bool(name)
+        if named is None:
+            named = bool(name)
 
         if not name:
             if args.name_mode == "random":
@@ -608,6 +610,9 @@ class Display:
 
         if not is_auto:
             tabconvo.tab.named = True
+
+            if hasattr(tabconvo.convo, "named"):
+                tabconvo.convo.named = True
 
     def tab_menu_close(self) -> None:
         from .close import close
