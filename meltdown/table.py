@@ -272,8 +272,8 @@ class Table(tk.Frame):
 
         for _, raw_row in enumerate(raw_lines):
             r = raw_row.strip()
-            r = re.sub(r"^[|║│╔╠╚┌├└+]+", "", r)
-            r = re.sub(r"[|║│╗╣╝┐┤┘+]+$", "", r)
+            r = re.sub(r"^\|", "", r)
+            r = re.sub(r"\|$", "", r)
 
             cols = []
             current_col = []
@@ -290,7 +290,7 @@ class Table(tk.Frame):
                 elif char == "`":
                     in_code = not in_code
                     current_col.append(char)
-                elif char in "|║│" and not in_code:
+                elif char == "|" and not in_code:
                     cols.append("".join(current_col).strip())
                     current_col = []
                 else:
@@ -303,7 +303,7 @@ class Table(tk.Frame):
                 if not col:
                     continue
 
-                if not re.match(r"^[ \t]*:?[\-═─]+:?[ \t]*$", col):
+                if not re.match(r"^[ \t]*:?-+:?[ \t]*$", col):
                     is_sep = False
                     break
             if all(not c for c in cols):

@@ -871,18 +871,17 @@ class Markdown:
         lines = self.get_lines(start_ln, end_ln, who)
         text = "\n".join(lines)
         matches = []
-        border_chars_start = r"[|║│+╔╠╚┌├└]"
-        border_chars_end = r"[+╗╣╝┐┤┘|║│]"
-        border_row = rf"^[ \t]*{border_chars_start}.*?{border_chars_end}[ \t]*$"
-        inner_row = r"^[ \t]*[^\n|║│]+(?:[|║│][^\n|║│]+)+[ \t]*$"
-        sep_row = r"^[ \t]*[\-═─]+(?:[+|║│┼╬┴┬][\-═─]+)+[ \t]*$"
-        type_a = rf"(?:{border_row}\n?)+"
+        inner_row = r"^[ \t]*\|?[^\n|]+(?:\|[^\n|]+)+\|?[ \t]*$"
 
-        type_b = (
-            rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+(?:(?:{inner_row}|{sep_row})\n?)*"
+        sep_row = (
+            r"^[ \t]*\|?[ \t]*:?-+:?[ \t]*"
+            r"(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$"
         )
 
-        pattern = rf"(?:{type_a}|{type_b})"
+        pattern = (
+            rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+"
+            rf"(?:(?:{inner_row}|{sep_row})\n?)*"
+        )
 
         for match_ in re.finditer(pattern, text, flags=re.MULTILINE):
             content_start = match_.start(0)
