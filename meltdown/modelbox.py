@@ -91,6 +91,7 @@ class ModelBox(tk.Frame):
         model_name: str,
         replace_item: tk.Frame | None = None,
         append: bool = False,
+        save: bool = True,
     ) -> None:
         from .modelcontrol import modelcontrol
 
@@ -180,14 +181,15 @@ class ModelBox(tk.Frame):
         if replace_item and replace_item in self.items:
             idx = self.items.index(replace_item)
             self.items.insert(idx, item_frame)
-            self.remove_item(replace_item)
+            self.remove_item(replace_item, save=False)
         elif append:
             self.items.append(item_frame)
         else:
             self.items.insert(0, item_frame)
             self.after(10, lambda: self.canvas.yview_moveto(0.0))
 
-        self.save_models()
+        if save:
+            self.save_models()
 
     def on_model_click(self, event: Any, model_name: str) -> None:
         clicked = getattr(self, "clicked_item", None)
@@ -212,12 +214,14 @@ class ModelBox(tk.Frame):
 
         self.remove_item(self.get_item_frame(event.widget))  # type: ignore
 
-    def remove_item(self, item_frame: tk.Frame) -> None:
+    def remove_item(self, item_frame: tk.Frame, save: bool = True) -> None:
         if item_frame in self.items:
             self.items.remove(item_frame)
 
         item_frame.destroy()
-        self.save_models()
+        
+        if save:
+            self.save_models()
 
     def get_item_frame(self, widget: tk.Widget) -> tk.Widget:
         while widget and widget.master != self.inner_frame:
@@ -271,9 +275,10 @@ class ModelBox(tk.Frame):
 
     def clear(self) -> None:
         for item in list(self.items):
-            self.remove_item(item)
+            self.remove_item(item, save=False)
             self.update_idletasks()
 
+        self.save_models()
         self.canvas.yview_moveto(0.0)
 
     def max(self) -> None:
