@@ -21,17 +21,17 @@ from .commands import commands
 class MeltdownAPI:
     waiting_events: ClassVar[dict[str, threading.Event]] = {}
 
-    @staticmethod
-    def get_convo() -> Any:
-        tabconvo = display.get_tab_convo()
+    def __init__(self, app_instance: Any) -> None:
+        self.tab_id = display.current_tab
+
+    def get_convo(self) -> Any:
+        """Get the current conversation object"""
+        tabconvo = display.get_tab_convo(self.tab_id)
 
         if (not tabconvo) or (not tabconvo.convo.items):
             return None
 
         return tabconvo.convo
-
-    def __init__(self, app_instance: Any) -> None:
-        pass
 
     def get_input(self, title: str = "Enter Text") -> str:
         """Show a dialog to get input from the user"""
@@ -78,7 +78,7 @@ class MeltdownAPI:
             "model": model,
         }
 
-        tab_id = display.current_tab
+        tab_id = self.tab_id
         event = threading.Event()
         MeltdownAPI.waiting_events[tab_id] = event
         app.root.after(0, lambda: models.stream(prompt_data, tab_id=tab_id))
@@ -124,6 +124,7 @@ class MeltdownAPI:
 
         def execute_command() -> None:
             commands.run(cmd, argument)
+            self.tab_id = display.current_tab
             app.root.after(50, event.set)
 
         app.root.after(0, execute_command)
@@ -134,7 +135,11 @@ class MeltdownAPI:
         if not cmd:
             return
 
-        app.root.after(0, lambda: commands.run(cmd, argument))
+        def execute_command() -> None:
+            commands.run(cmd, argument)
+            self.tab_id = display.current_tab
+
+        app.root.after(0, execute_command)
 
     def tempfile(self, text: str, extension: str = "txt") -> str:
         """Save a temporary file"""
