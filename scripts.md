@@ -28,9 +28,9 @@ Run any of the available commands asynchronously
 
 ---
 
-### get_convo
+### conversation
 
-`get_convo(self) -> 'Any'`
+`conversation(self) -> 'Any'`
 
 Get the current conversation object
 

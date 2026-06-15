@@ -24,7 +24,7 @@ class MeltdownAPI:
     def __init__(self, app_instance: Any) -> None:
         self.tab_id = display.current_tab
 
-    def get_convo(self) -> Any:
+    def conversation(self) -> Any:
         """Get the current conversation object"""
         tabconvo = display.get_tab_convo(self.tab_id)
 
@@ -97,22 +97,22 @@ class MeltdownAPI:
 
     def get_raw(self) -> str:
         """Get the conversation in raw format"""
-        convo = self.get_convo()
+        convo = self.conversation()
         return formats.get_raw(convo)
 
     def get_text(self) -> str:
         """Get the conversation in text format"""
-        convo = self.get_convo()
+        convo = self.conversation()
         return formats.get_text(convo)
 
     def get_markdown(self) -> str:
         """Get the conversation in markdown format"""
-        convo = self.get_convo()
+        convo = self.conversation()
         return formats.get_markdown(convo)
 
     def get_json(self) -> str:
         """Get the conversation in json format"""
-        convo = self.get_convo()
+        convo = self.conversation()
         return formats.get_json(convo)
 
     def command(self, cmd: str = "", argument: str | None = None) -> None:
