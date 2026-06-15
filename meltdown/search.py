@@ -448,9 +448,12 @@ class Search:
         try:
             url = f"{instance.rstrip('/')}/api/v1/web"
             params = {"s": query}
-            headers = {"User-Agent": "Meltdown/1.0 (https://github.com/Merkoba/meltdown)"}
-            response = requests.get(url, params=params, headers=headers, timeout=15)
 
+            headers = {
+                "User-Agent": "Meltdown/1.0 (https://github.com/Merkoba/meltdown)"
+            }
+
+            response = requests.get(url, params=params, headers=headers, timeout=15)
             response.raise_for_status()
             data = response.json()
 
@@ -465,9 +468,13 @@ class Search:
                         result_parts.append(f"Answer: {ans['title']}")
 
                     if ans.get("description"):
-                        for desc in ans["description"]:
-                            if (desc.get("type") == "text") and desc.get("value"):
-                                result_parts.append(desc["value"])
+                        result_parts.extend(
+                            [
+                                desc["value"]
+                                for desc in ans["description"]
+                                if desc.get("type") == "text" and desc.get("value")
+                            ]
+                        )
 
                     if ans.get("url"):
                         result_parts.append(f"Source: {ans['url']}")
@@ -486,7 +493,10 @@ class Search:
                         result_parts.append(f"   URL: {res['url']}")
 
             if result_parts:
-                return f"4get search results for '{query}':\n\n" + "\n".join(result_parts).strip()
+                return (
+                    f"4get search results for '{query}':\n\n"
+                    + "\n".join(result_parts).strip()
+                )
 
             return ""
         except Exception:

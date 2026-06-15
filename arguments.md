@@ -1188,6 +1188,16 @@ Type: str
 
 ---
 
+### fourget-instance
+
+4get instance to use for search. Can be used multiple times
+
+Action: append
+
+Type: str
+
+---
+
 ### image-prompt
 
 Text to use when using an image without a text prompt
