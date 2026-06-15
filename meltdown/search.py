@@ -3,10 +3,19 @@ from __future__ import annotations
 # Standard
 import requests  # type: ignore
 from bs4 import BeautifulSoup
+from .args import args
 
 
 class Search:
     def web_search(self, query: str) -> str:
+        # 0. Try 4get if instances are registered
+        if args.fourget_instances:
+            for instance in args.fourget_instances:
+                result = self.search_4get(instance, query)
+
+                if result:
+                    return result
+
         # 1. Try DuckDuckGo Instant Answer API (fast, structured)
         try:
             ddg_api_result = self.duckduckgo_api_search(query)
@@ -430,6 +439,54 @@ class Search:
                             result += f"Summary: {clean_snippet}\n"
                             result += f"URL: https://en.wikipedia.org/wiki/{page_title.replace(' ', '_')}"
                             return result
+
+            return ""
+        except Exception:
+            return ""
+
+    def search_4get(self, instance: str, query: str) -> str:
+        try:
+            url = f"{instance.rstrip('/')}/api/v1/web"
+            params = {"s": query}
+            headers = {"User-Agent": "Meltdown/1.0 (https://github.com/Merkoba/meltdown)"}
+            response = requests.get(url, params=params, headers=headers, timeout=15)
+
+            response.raise_for_status()
+            data = response.json()
+
+            if data.get("status") != "ok":
+                return ""
+
+            result_parts = []
+
+            if data.get("answer"):
+                for ans in data["answer"]:
+                    if ans.get("title"):
+                        result_parts.append(f"Answer: {ans['title']}")
+
+                    if ans.get("description"):
+                        for desc in ans["description"]:
+                            if (desc.get("type") == "text") and desc.get("value"):
+                                result_parts.append(desc["value"])
+
+                    if ans.get("url"):
+                        result_parts.append(f"Source: {ans['url']}")
+
+            if data.get("web"):
+                result_parts.append("\nSearch Results:")
+
+                for i, res in enumerate(data["web"][:5], 1):
+                    if res.get("title"):
+                        result_parts.append(f"{i}. {res['title']}")
+
+                    if res.get("description"):
+                        result_parts.append(f"   {res['description']}")
+
+                    if res.get("url"):
+                        result_parts.append(f"   URL: {res['url']}")
+
+            if result_parts:
+                return f"4get search results for '{query}':\n\n" + "\n".join(result_parts).strip()
 
             return ""
         except Exception:

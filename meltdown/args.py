@@ -292,6 +292,7 @@ class Args:
         self.argfile = ""
         self.max_items = 500
         self.variables: list[str] = []
+        self.fourget_instances: list[str] = []
         self.variable_prefix = "$"
         self.keep_empty_tab = True
         self.join_lines_char = "👾"
@@ -434,6 +435,7 @@ class Args:
             ("uselink", "uselinks"),
             ("var", "variables"),
             ("locket", "lockets"),
+            ("fourget_instance", "fourget_instances"),
             ("no_tooltips", "tooltips"),
             ("no_scrollbars", "scrollbars"),
             ("no_colors", "colors"),

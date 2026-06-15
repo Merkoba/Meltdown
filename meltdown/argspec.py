@@ -850,6 +850,13 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "fourget_instance",
+            type=str,
+            action="append",
+            info="4get instance to use for search. Can be used multiple times",
+        )
+
+        self.add_argument(
             "image_prompt",
             type=str,
             info="Text to use when using an image without a text prompt",
