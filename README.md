@@ -1142,11 +1142,9 @@ def main(api):
     custom_toolfuncs = {"get_current_weather": my_custom_weather_tool}
     prompt_text = "What is the weather like in London?"
 
-    response = api.prompt(
+    api.prompt(
         text=prompt_text,
         custom_tools=custom_tools,
         custom_toolfuncs=custom_toolfuncs,
     )
-
-    print(response)
 ```
