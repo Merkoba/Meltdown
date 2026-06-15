@@ -1,4 +1,5 @@
 # Standard
+import json
 from pathlib import Path
 
 # Libaries
@@ -37,6 +38,7 @@ class Paths:
         self.scripts: Path
         self.stash: Path
         self.custom_keys: Path
+        self.data: Path
 
     def error(self, what: str) -> None:
         utils.msg(f"Error: Can't find or create the '{what}' directory.")
@@ -96,6 +98,7 @@ class Paths:
         self.models = Path(self.data_dir, "models.json")
         self.systems = Path(self.data_dir, "systems.json")
         self.memory = Path(self.data_dir, "memory.json")
+        self.data = Path(self.data_dir, "data.json")
         self.memories = Path(self.data_dir, "memories")
         self.openai_key = Path(self.data_dir, "openai_key.txt")
         self.google_key = Path(self.data_dir, "google_key.txt")
@@ -146,6 +149,12 @@ class Paths:
 
         self.nouns = Path(app.here, "nouns.txt")
         return True
+
+        # Data
+
+        if not self.data.exists():
+            with self.data.open("w", encoding="utf-8") as file:
+                json.dump({}, file)
 
 
 paths = Paths()
