@@ -1271,9 +1271,8 @@ class Models:
                 add_token(closing_tag)
                 buffer.append(closing_tag)
 
-            if tool_calls_buffer and has_tool_calls:
-                if not broken:
-                    print_buffer()
+            if tool_calls_buffer and has_tool_calls and (not broken):
+                print_buffer()
 
                 if not first_content:
                     desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
@@ -2414,12 +2413,16 @@ class Models:
 
         tab_id = job.tab_id
         model = job.model
+        stop_event = self.stop_events.get(tab_id)
 
         try:
             tool_calls = []
             tool_messages = []
 
             for tool_call_data in tool_calls_buffer.values():
+                if stop_event and stop_event.is_set():
+                    break
+
                 if not tool_call_data["function"]["name"]:
                     continue
 
@@ -2471,6 +2474,9 @@ class Models:
                             "content": f"Error executing function: {e}",
                         }
                     )
+
+            if stop_event and stop_event.is_set():
+                return ""
 
             if not tool_messages:
                 return ""
@@ -2589,6 +2595,9 @@ class Models:
                         created_images.append(path)
 
             while iteration < args.max_tool_iterations:
+                if stop_event and stop_event.is_set():
+                    return ""
+
                 try:
                     response = completion(**gen_config, timeout=args.tools_timeout)
                     choices = getattr(response, "choices", None)
@@ -2636,6 +2645,9 @@ class Models:
                         new_tool_messages = []
 
                         for tc in message.tool_calls:
+                            if stop_event and stop_event.is_set():
+                                return ""
+
                             fn_name = getattr(tc.function, "name", "")
                             fn_args_str = getattr(tc.function, "arguments", "")
                             tc_id = getattr(tc, "id", "")
