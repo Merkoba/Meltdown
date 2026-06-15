@@ -219,7 +219,7 @@ class ModelBox(tk.Frame):
             self.items.remove(item_frame)
 
         item_frame.destroy()
-        
+
         if save:
             self.save_models()
 
