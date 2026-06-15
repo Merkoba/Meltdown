@@ -58,7 +58,7 @@ class Job:
 class Models:
     def __init__(self) -> None:
         self.mode = None
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
         self.stop_events: dict[str, threading.Event] = {}
         self.stream_threads: dict[str, threading.Thread] = {}
         self.streaming_tabs: set[str] = set()
@@ -308,11 +308,13 @@ class Models:
 
     @property
     def streaming(self) -> bool:
-        return len(self.streaming_tabs) > 0
+        with self.lock:
+            return len(self.streaming_tabs) > 0
 
     @property
     def stream_loading(self) -> bool:
-        return len(self.stream_loading_tabs) > 0
+        with self.lock:
+            return len(self.stream_loading_tabs) > 0
 
     def setup(self) -> None:
         from .paths import paths
@@ -425,12 +427,14 @@ class Models:
         if tab_id is None:
             tab_id = display.current_tab
 
-        event = self.stop_events.get(tab_id)
+        with self.lock:
+            event = self.stop_events.get(tab_id)
+            thread = self.stream_threads.get(tab_id)
+            was_streaming = tab_id in self.streaming_tabs
 
         if event is not None:
             event.set()
 
-        thread = self.stream_threads.get(tab_id)
         was_running = False
 
         if thread and thread.is_alive():
@@ -441,10 +445,11 @@ class Models:
 
             app.on_stop_requested()
 
-        was_streaming = tab_id in self.streaming_tabs
-        self.stop_events.pop(tab_id, None)
-        self.stream_threads.pop(tab_id, None)
-        self.streaming_tabs.discard(tab_id)
+        with self.lock:
+            self.stop_events.pop(tab_id, None)
+            self.stream_threads.pop(tab_id, None)
+            self.streaming_tabs.discard(tab_id)
+            self.stream_loading_tabs.discard(tab_id)
 
         if not restarting:
             if was_streaming or was_running:
@@ -452,20 +457,25 @@ class Models:
                 app.on_stream_ended(tab_id)
 
     def stop_all_streams(self) -> None:
-        for event in self.stop_events.values():
+        with self.lock:
+            events = list(self.stop_events.values())
+            stream_threads = bool(self.stream_threads)
+            streaming_tabs = list(self.streaming_tabs)
+            self.streaming_tabs.clear()
+            self.stream_loading_tabs.clear()
+            self.stop_events.clear()
+            self.stream_threads.clear()
+
+        for event in events:
             event.set()
 
-        if self.stream_threads and args.model_feedback and (not args.quiet):
+        if stream_threads and args.model_feedback and (not args.quiet):
             display.print(app.lang("model_interrupted"))
             app.on_stop_requested()
 
-        for tab_id in list(self.streaming_tabs):
+        for tab_id in streaming_tabs:
             display.stream_ended(tab_id)
             app.on_stream_ended(tab_id)
-
-        self.streaming_tabs.clear()
-        self.stop_events.clear()
-        self.stream_threads.clear()
 
     def stream(self, prompt: PromptArg, tab_id: str | None = None) -> None:
         if not tab_id:
@@ -518,7 +528,9 @@ class Models:
                 job = Job(new_tab_id, prompt.copy(), model, multiple=True)
                 self.use_model(job)
 
-    def get_api_keys(self, job: Job, model: str = "") -> bool:
+    def get_api_keys(
+        self, job: Job, model: str = "", show_error: bool = True
+    ) -> bool:
         tab_id = job.tab_id
 
         if not model:
@@ -531,7 +543,9 @@ class Models:
             self.read_openai_key()
 
             if not self.openai_key:
-                display.print(self.openai_key_error, tab_id=tab_id)
+                if show_error:
+                    display.print(self.openai_key_error, tab_id=tab_id)
+
                 return False
 
             os.environ["OPENAI_API_KEY"] = self.openai_key
@@ -539,7 +553,9 @@ class Models:
             self.read_google_key()
 
             if not self.google_key:
-                display.print(self.google_key_error, tab_id=tab_id)
+                if show_error:
+                    display.print(self.google_key_error, tab_id=tab_id)
+
                 return False
 
             os.environ["GOOGLE_API_KEY"] = self.google_key
@@ -547,7 +563,9 @@ class Models:
             self.read_anthropic_key()
 
             if not self.anthropic_key:
-                display.print(self.anthropic_key_error, tab_id=tab_id)
+                if show_error:
+                    display.print(self.anthropic_key_error, tab_id=tab_id)
+
                 return False
 
             os.environ["ANTHROPIC_API_KEY"] = self.anthropic_key
@@ -555,7 +573,9 @@ class Models:
             self.read_moonshot_key()
 
             if not self.moonshot_key:
-                display.print(self.moonshot_key_error, tab_id=tab_id)
+                if show_error:
+                    display.print(self.moonshot_key_error, tab_id=tab_id)
+
                 return False
 
             os.environ["MOONSHOT_API_KEY"] = self.moonshot_key
@@ -563,7 +583,9 @@ class Models:
             self.read_openrouter_key()
 
             if not self.openrouter_key:
-                display.print(self.openrouter_key_error, tab_id=tab_id)
+                if show_error:
+                    display.print(self.openrouter_key_error, tab_id=tab_id)
+
                 return False
 
             os.environ["OPENROUTER_API_KEY"] = self.openrouter_key
@@ -573,20 +595,16 @@ class Models:
         return True
 
     def use_model(self, job: Job) -> None:
+        self.stop_stream(job.tab_id, restarting=True)
+
         if not self.get_api_keys(job):
             display.stream_ended(job.tab_id)
             app.on_stream_ended(job.tab_id)
             return
 
-        if args.image_model:
+        if args.image_model and config.image_tool == "yes":
             self.get_api_keys(job, args.image_model)
 
-        if job.fallbacks:
-            for fb_model in self.get_models():
-                if fb_model != job.model:
-                    self.get_api_keys(job, fb_model)
-
-        self.stop_stream(job.tab_id, restarting=True)
         prepared = self.prepare_stream(job)
 
         if not prepared:
@@ -595,14 +613,18 @@ class Models:
             return
 
         stop_event = threading.Event()
-        self.stop_events[job.tab_id] = stop_event
+
+        with self.lock:
+            self.stop_events[job.tab_id] = stop_event
 
         def wrapper(
             job: Job,
             event: threading.Event,
-            prep_data: tuple[list[dict[str, str]], Item],
+            prep_data: tuple[list[dict[str, Any]], Item],
         ) -> None:
-            self.streaming_tabs.add(job.tab_id)
+            with self.lock:
+                self.streaming_tabs.add(job.tab_id)
+
             app.root.after(0, app.do_checks)
 
             try:
@@ -612,24 +634,33 @@ class Models:
                 def finalize(
                     t_id: str = job.tab_id, e: threading.Event = event
                 ) -> None:
-                    if self.stop_events.get(t_id) is e:
+                    with self.lock:
+                        if self.stop_events.get(t_id) is not e:
+                            return
+
                         self.streaming_tabs.discard(t_id)
+                        self.stream_loading_tabs.discard(t_id)
                         self.stream_threads.pop(t_id, None)
                         self.stop_events.pop(t_id, None)
+
+                    if display.get_tab(t_id):
                         display.stream_ended(t_id)
                         app.on_stream_ended(t_id)
 
                 app.root.after(0, finalize)
 
         thread = threading.Thread(target=lambda: wrapper(job, stop_event, prepared))
-        self.stream_threads[job.tab_id] = thread
+
+        with self.lock:
+            self.stream_threads[job.tab_id] = thread
+
         thread.daemon = True
         thread.start()
 
     def prepare_stream(
         self,
         job: Job,
-    ) -> tuple[list[dict[str, str]], Item] | None:
+    ) -> tuple[list[dict[str, Any]], Item] | None:
         model = job.model
 
         if not model:
@@ -901,7 +932,9 @@ class Models:
 
         now = utils.now()
         messages, convo_item = prepared
-        self.stream_loading_tabs.add(tab_id)
+
+        with self.lock:
+            self.stream_loading_tabs.add(tab_id)
 
         if args.auto_title:
             if len(tabconvo.convo.items) == 1:
@@ -930,6 +963,10 @@ class Models:
             if stop_event.is_set():
                 break
 
+            if current_model != model:
+                if not self.get_api_keys(job, current_model, show_error=False):
+                    continue
+
             job.model = current_model
 
             gen_config = self.get_gen_config(
@@ -954,7 +991,7 @@ class Models:
             except BaseException as e:
                 last_error = e
 
-                if "tools" in gen_config:
+                if "tools" in gen_config and self.tools_not_supported(e):
                     del gen_config["tools"]
 
                     if "tool_choice" in gen_config:
@@ -989,11 +1026,11 @@ class Models:
             try:
                 if config.stream == "yes":
                     ans, start_gen, response_models = self.process_stream(
-                        output, job, stop_event
+                        output, job, stop_event, messages
                     )
                 else:
                     ans, start_gen, response_models = self.process_instant(
-                        output, job, stop_event
+                        output, job, stop_event, messages
                     )
             except BaseException as e:
                 last_error = e
@@ -1005,13 +1042,14 @@ class Models:
 
             break
 
-        self.stream_loading_tabs.discard(tab_id)
+        with self.lock:
+            self.stream_loading_tabs.discard(tab_id)
 
         if last_error and (not ans) and (not response_models):
             if isinstance(last_error, AuthenticationError):
-                if self.model_is_custom(model):
+                if self.model_is_custom(job.model):
                     api_base = self.get_gen_config(
-                        messages, model, tab_id=tab_id, prompt=job.prompt
+                        messages, job.model, tab_id=tab_id, prompt=job.prompt
                     ).get("api_base", "")
 
                     app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
@@ -1055,7 +1093,7 @@ class Models:
                     tps_duration = stream_duration
 
             tokens_per_second = self.calculate_tokens_per_second(
-                res, tps_duration, model
+                res, tps_duration, current_model
             )
 
             if tokens_per_second is not None:
@@ -1089,6 +1127,7 @@ class Models:
         output: ModelResponse | CustomStreamWrapper,
         job: Job,
         stop_event: threading.Event,
+        messages: list[dict[str, Any]],
     ) -> tuple[str, float, set[str]]:
         from litellm.exceptions import (
             InternalServerError,
@@ -1101,6 +1140,7 @@ class Models:
         broken = False
         in_thinking_block = False
         in_literal_thinking_block = False
+        literal_thinking_pending = ""
         first_content = False
         first_token_time = 0.0
         token_printed = False
@@ -1184,9 +1224,21 @@ class Models:
                                     hasattr(tool_call.function, "name")
                                     and tool_call.function.name
                                 ):
-                                    tool_calls_buffer[str_index]["function"]["name"] = (
-                                        tool_call.function.name
-                                    )
+                                    current_name = tool_calls_buffer[str_index][
+                                        "function"
+                                    ]["name"]
+
+                                    name_part = tool_call.function.name
+
+                                    if name_part.startswith(current_name):
+                                        tool_calls_buffer[str_index]["function"][
+                                            "name"
+                                        ] = name_part
+                                    elif not current_name.endswith(name_part):
+                                        tool_calls_buffer[str_index]["function"][
+                                            "name"
+                                        ] += name_part
+
                                 if (
                                     hasattr(tool_call.function, "arguments")
                                     and tool_call.function.arguments
@@ -1215,20 +1267,15 @@ class Models:
                         content = delta.content
 
                         if not args.show_thinking:
-                            if "<think>" in content and "</think>" in content:
-                                parts = content.split("<think>")
-                                pre = parts[0]
-                                post = parts[1].split("</think>")[-1]
-                                content = pre + post
-                                in_literal_thinking_block = False
-                            elif "<think>" in content:
-                                in_literal_thinking_block = True
-                                content = content.split("<think>")[0]
-                            elif "</think>" in content and in_literal_thinking_block:
-                                in_literal_thinking_block = False
-                                content = content.split("</think>")[-1]
-                            elif in_literal_thinking_block:
-                                content = ""
+                            (
+                                content,
+                                in_literal_thinking_block,
+                                literal_thinking_pending,
+                            ) = self.filter_hidden_thinking(
+                                content,
+                                in_literal_thinking_block,
+                                literal_thinking_pending,
+                            )
 
                         if content:
                             tokens_to_process.append(content)
@@ -1271,6 +1318,20 @@ class Models:
                 add_token(closing_tag)
                 buffer.append(closing_tag)
 
+            if not args.show_thinking:
+                remaining, in_literal_thinking_block, literal_thinking_pending = (
+                    self.filter_hidden_thinking(
+                        "",
+                        in_literal_thinking_block,
+                        literal_thinking_pending,
+                        final=True,
+                    )
+                )
+
+                if remaining:
+                    add_token(remaining)
+                    buffer.append(remaining)
+
             if tool_calls_buffer and has_tool_calls and (not broken):
                 print_buffer()
 
@@ -1285,9 +1346,15 @@ class Models:
 
                 content_str = "".join(tokens)
 
-                tool_response = self.handle_tool_calls(
-                    tool_calls_buffer, job, content=content_str
+                tool_response, tool_models = self.handle_tool_calls(
+                    tool_calls_buffer,
+                    job,
+                    messages,
+                    stop_event,
+                    content=content_str,
                 )
+
+                response_models.update(tool_models)
 
                 if tool_response:
                     if not first_content:
@@ -1380,16 +1447,78 @@ class Models:
 
         return "".join(tokens), first_token_time, response_models
 
+    def tools_not_supported(self, error: BaseException) -> bool:
+        if type(error).__name__ == "UnsupportedParamsError":
+            return True
+
+        message = str(error).lower()
+
+        unsupported = (
+            "not supported",
+            "does not support",
+            "unsupported",
+            "unknown parameter",
+            "unrecognized parameter",
+        )
+
+        return "tool" in message and any(term in message for term in unsupported)
+
+    def filter_hidden_thinking(
+        self,
+        content: str,
+        in_block: bool,
+        pending: str,
+        final: bool = False,
+    ) -> tuple[str, bool, str]:
+        open_tag = "<think>"
+        close_tag = "</think>"
+        data = pending + content
+        visible = []
+        pending = ""
+
+        while data:
+            tag = close_tag if in_block else open_tag
+            index = data.find(tag)
+
+            if index >= 0:
+                if not in_block:
+                    visible.append(data[:index])
+
+                data = data[index + len(tag) :]
+                in_block = not in_block
+                continue
+
+            prefix_length = 0
+
+            if not final:
+                max_prefix = min(len(data), len(tag) - 1)
+
+                for length in range(max_prefix, 0, -1):
+                    if tag.startswith(data[-length:]):
+                        prefix_length = length
+                        break
+
+            if prefix_length:
+                body = data[:-prefix_length]
+                pending = data[-prefix_length:]
+            else:
+                body = data
+
+            if not in_block:
+                visible.append(body)
+
+            break
+
+        return "".join(visible), in_block, pending
+
     def process_instant(
         self,
         output: ModelResponse | Any | CustomStreamWrapper,
         job: Job,
         stop_event: threading.Event,
+        messages: list[dict[str, Any]],
     ) -> tuple[str, float, set[str]]:
-        from litellm import completion
-
         tab_id = job.tab_id
-        model = job.model
         response_models: set[str] = set()
         output_model = getattr(output, "model", None)
 
@@ -1408,296 +1537,25 @@ class Models:
             message = choices[0].message
 
             if hasattr(message, "tool_calls") and message.tool_calls:
-                tool_messages: list[dict[str, Any]] = []
-                assistant_tool_calls: list[dict[str, Any]] = []
+                tool_calls_buffer = self.tool_calls_to_buffer(message.tool_calls)
+                content = getattr(message, "content", "") or ""
 
-                for tool_call in message.tool_calls:
-                    fn_name = getattr(tool_call.function, "name", "")
-                    fn_args_raw = getattr(tool_call.function, "arguments", None)
-                    tool_call_id = getattr(tool_call, "id", "")
-                    custom_toolfuncs = job.prompt.get("custom_toolfuncs", {})
+                response, tool_models = self.handle_tool_calls(
+                    tool_calls_buffer,
+                    job,
+                    messages,
+                    stop_event,
+                    content=content,
+                )
 
-                    if fn_name in custom_toolfuncs:
-                        toolfunc = custom_toolfuncs[fn_name]
-                    else:
-                        toolfunc = self.toolfuncs.get(fn_name)
+                response_models.update(tool_models)
 
-                    exec_args: dict[str, Any] = {}
-                    args_str_for_assistant = "{}"
+                if response:
+                    display.remove_last_ai(tab_id)
+                    display.prompt("ai", tab_id=tab_id, model=job.model)
+                    display.insert(response, tab_id=tab_id)
 
-                    try:
-                        if isinstance(fn_args_raw, str):
-                            fn_args_raw_str = fn_args_raw.strip()
-
-                            exec_args = (
-                                json.loads(fn_args_raw_str) if fn_args_raw_str else {}
-                            )
-
-                            args_str_for_assistant = fn_args_raw_str or "{}"
-                        elif isinstance(fn_args_raw, dict):
-                            exec_args = fn_args_raw
-                            args_str_for_assistant = json.dumps(fn_args_raw)
-                        else:
-                            exec_args = {}
-                            args_str_for_assistant = "{}"
-                    except Exception:
-                        exec_args = {}
-
-                        try:
-                            args_str_for_assistant = (
-                                fn_args_raw
-                                if isinstance(fn_args_raw, str)
-                                else json.dumps({})
-                            )
-                        except Exception:
-                            args_str_for_assistant = "{}"
-
-                    assistant_tool_calls.append(
-                        {
-                            "id": tool_call_id,
-                            "type": "function",
-                            "function": {
-                                "name": fn_name,
-                                "arguments": args_str_for_assistant,
-                            },
-                        }
-                    )
-
-                    if not toolfunc:
-                        continue
-
-                    try:
-                        if fn_name == "generate_document":
-                            exec_args["tab_id"] = tab_id
-
-                        result = toolfunc(**exec_args)
-
-                        tool_messages.append(
-                            {
-                                "tool_call_id": tool_call_id,
-                                "role": "tool",
-                                "name": fn_name,
-                                "content": str(result),
-                            }
-                        )
-                    except Exception as e:
-                        tool_messages.append(
-                            {
-                                "tool_call_id": tool_call_id,
-                                "role": "tool",
-                                "name": fn_name,
-                                "content": f"Error executing function: {e}",
-                            }
-                        )
-
-                if tool_messages:
-                    tabconvo = display.get_tab_convo(tab_id)
-
-                    if tabconvo and tabconvo.convo.items:
-                        messages: list[dict[str, Any]] = []
-                        last_item = tabconvo.convo.items[-1]
-                        user_content = getattr(last_item, "user", "")
-
-                        if config.system:
-                            system = system_prompt.get_system(user_content)
-                            messages.append({"role": "system", "content": system})
-
-                        if user_content:
-                            messages.append({"role": "user", "content": user_content})
-
-                        ast_msg: dict[str, Any] = {
-                            "role": "assistant",
-                            "tool_calls": assistant_tool_calls,
-                        }
-
-                        if hasattr(message, "content") and message.content:
-                            ast_msg["content"] = message.content
-
-                        if (
-                            hasattr(message, "reasoning_content")
-                            and message.reasoning_content
-                        ):
-                            ast_msg["reasoning_content"] = message.reasoning_content
-                        elif self.model_is_kimi(model):
-                            ast_msg["reasoning_content"] = ""
-
-                        messages.append(ast_msg)
-                        messages.extend(tool_messages)
-
-                        original_question = (
-                            user_content if user_content else "the user's question"
-                        )
-
-                        has_web_search = any(
-                            tc["function"]["name"] == "web_search"
-                            for tc in assistant_tool_calls
-                        )
-
-                        if has_web_search:
-                            follow_up_prompt = (
-                                f"Based on the web search results provided above, please provide a comprehensive and detailed "
-                                f'answer to this question: "{original_question}"\n\nUse the specific information, facts, '
-                                f"and details from the search results to give an accurate, informative, and up-to-date response. "
-                                f"Include relevant details, dates, numbers, and context from the search results in your answer. "
-                                f"If you need more information, you can perform another search or visit specific URLs. "
-                                f"Otherwise, provide your final answer."
-                            )
-                        else:
-                            follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}". If you need more information, you can use the tools again.'
-
-                        messages.append(
-                            {
-                                "role": "user",
-                                "content": follow_up_prompt,
-                            }
-                        )
-
-                        gen_config = self.get_gen_config(
-                            messages, model, tab_id=tab_id, prompt=job.prompt
-                        )
-
-                        iteration = 0
-
-                        while iteration < args.max_tool_iterations:
-                            if stop_event.is_set():
-                                return "", 0.0, response_models
-
-                            try:
-                                follow_up = completion(
-                                    **gen_config, timeout=args.tools_timeout
-                                )
-                            except Exception as e:
-                                utils.error(e)
-                                err_msg = f"\n\nError getting follow-up response: {e}"
-                                display.remove_last_ai(tab_id)
-                                display.prompt("ai", tab_id=tab_id, model=job.model)
-                                display.insert(err_msg, tab_id=tab_id)
-                                return err_msg, 0.0, response_models
-
-                            fu_model = getattr(follow_up, "model", None)
-
-                            if fu_model:
-                                response_models.add(fu_model)
-
-                            choices = getattr(follow_up, "choices", None)
-
-                            if not choices or not choices[0]:
-                                return "", 0.0, response_models
-
-                            message = choices[0].message
-                            content = message.content
-
-                            if hasattr(message, "tool_calls") and message.tool_calls:
-                                follow_up_ast_msg: dict[str, Any] = {
-                                    "role": "assistant",
-                                    "tool_calls": [],
-                                }
-
-                                tool_calls_dict = [
-                                    {
-                                        "id": getattr(tc, "id", ""),
-                                        "type": "function",
-                                        "function": {
-                                            "name": getattr(tc.function, "name", ""),
-                                            "arguments": getattr(
-                                                tc.function, "arguments", ""
-                                            ),
-                                        },
-                                    }
-                                    for tc in message.tool_calls
-                                ]
-
-                                follow_up_ast_msg["tool_calls"] = tool_calls_dict
-
-                                if content:
-                                    follow_up_ast_msg["content"] = content
-
-                                if (
-                                    hasattr(message, "reasoning_content")
-                                    and message.reasoning_content
-                                ):
-                                    follow_up_ast_msg["reasoning_content"] = (
-                                        message.reasoning_content
-                                    )
-
-                                elif self.model_is_kimi(model):
-                                    follow_up_ast_msg["reasoning_content"] = ""
-
-                                messages.append(follow_up_ast_msg)
-                                new_tool_messages = []
-
-                                for tc in message.tool_calls:
-                                    fn_name = getattr(tc.function, "name", "")
-                                    fn_args_str = getattr(tc.function, "arguments", "")
-                                    tc_id = getattr(tc, "id", "")
-                                    toolfunc = self.toolfuncs.get(fn_name)
-
-                                    if toolfunc:
-                                        try:
-                                            fn_args = (
-                                                json.loads(fn_args_str)
-                                                if fn_args_str
-                                                else {}
-                                            )
-
-                                            if fn_name == "generate_document":
-                                                fn_args["tab_id"] = tab_id
-
-                                            result = toolfunc(**fn_args)
-
-                                            new_tool_messages.append(
-                                                {
-                                                    "tool_call_id": tc_id,
-                                                    "role": "tool",
-                                                    "name": fn_name,
-                                                    "content": str(result),
-                                                }
-                                            )
-                                        except Exception as e:
-                                            new_tool_messages.append(
-                                                {
-                                                    "tool_call_id": tc_id,
-                                                    "role": "tool",
-                                                    "name": fn_name,
-                                                    "content": f"Error: {e}",
-                                                }
-                                            )
-
-                                messages.extend(new_tool_messages)
-
-                                has_new_web_search = any(
-                                    getattr(tc.function, "name", "") == "web_search"
-                                    for tc in message.tool_calls
-                                )
-
-                                if has_new_web_search:
-                                    messages.append(
-                                        {
-                                            "role": "user",
-                                            "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer.",
-                                        }
-                                    )
-                                else:
-                                    messages.append(
-                                        {
-                                            "role": "user",
-                                            "content": "Here are the results from the new tool execution. If you need more information, you can use the tools again. Otherwise, provide your final answer.",
-                                        }
-                                    )
-
-                                gen_config["messages"] = messages
-                                iteration += 1
-                            else:
-                                if content:
-                                    response = content.strip()
-                                    display.remove_last_ai(tab_id)
-                                    display.prompt("ai", tab_id=tab_id, model=job.model)
-                                    display.insert(response, tab_id=tab_id)
-                                    return str(response), 0.0, response_models
-
-                                return "", 0.0, response_models
-
-                return "", 0.0, response_models
+                return response, 0.0, response_models
 
             if not message.content:
                 return "", 0.0, response_models
@@ -1733,18 +1591,22 @@ class Models:
         model = args.image_model
         job = Job(tab_id, {"text": prompt}, model)
         job.is_image = True
+        self.stop_stream(job.tab_id, restarting=True)
 
         if not self.get_api_keys(job):
             display.stream_ended(job.tab_id)
             app.on_stream_ended(job.tab_id)
             return
 
-        self.stop_stream(job.tab_id, restarting=True)
         stop_event = threading.Event()
-        self.stop_events[job.tab_id] = stop_event
+
+        with self.lock:
+            self.stop_events[job.tab_id] = stop_event
 
         def wrapper(job: Job, event: threading.Event) -> None:
-            self.streaming_tabs.add(job.tab_id)
+            with self.lock:
+                self.streaming_tabs.add(job.tab_id)
+
             app.root.after(0, app.do_checks)
 
             try:
@@ -1754,17 +1616,26 @@ class Models:
                 def finalize(
                     t_id: str = job.tab_id, e: threading.Event = event
                 ) -> None:
-                    if self.stop_events.get(t_id) is e:
+                    with self.lock:
+                        if self.stop_events.get(t_id) is not e:
+                            return
+
                         self.streaming_tabs.discard(t_id)
+                        self.stream_loading_tabs.discard(t_id)
                         self.stream_threads.pop(t_id, None)
                         self.stop_events.pop(t_id, None)
+
+                    if display.get_tab(t_id):
                         display.stream_ended(t_id)
                         app.on_stream_ended(t_id)
 
                 app.root.after(0, finalize)
 
         thread = threading.Thread(target=lambda: wrapper(job, stop_event))
-        self.stream_threads[job.tab_id] = thread
+
+        with self.lock:
+            self.stream_threads[job.tab_id] = thread
+
         thread.daemon = True
         thread.start()
 
@@ -2013,12 +1884,15 @@ class Models:
 
                             pdf_file = io.BytesIO(response.content)
                             reader = pypdf.PdfReader(pdf_file)
+                            pages = []
 
-                            text = "\n".join(
-                                page.extract_text()
-                                for page in reader.pages
-                                if page.extract_text()
-                            )
+                            for page in reader.pages:
+                                page_text = page.extract_text()
+
+                                if page_text:
+                                    pages.append(page_text)
+
+                            text = "\n".join(pages)
                         except ImportError:
                             utils.error("pypdf is required to read PDF files")
                         except Exception as e:
@@ -2034,12 +1908,15 @@ class Models:
                         import pypdf
 
                         reader = pypdf.PdfReader(path)
+                        pages = []
 
-                        text = "\n".join(
-                            page.extract_text()
-                            for page in reader.pages
-                            if page.extract_text()
-                        )
+                        for page in reader.pages:
+                            page_text = page.extract_text()
+
+                            if page_text:
+                                pages.append(page_text)
+
+                        text = "\n".join(pages)
                     except ImportError:
                         utils.error("pypdf is required to read PDF files")
                     except Exception as e:
@@ -2088,7 +1965,7 @@ class Models:
         stop_list = config.stop.split(";;") if config.stop else None
 
         if stop_list:
-            stop_list = [item.strip() for item in stop_list]
+            stop_list = [item.strip() for item in stop_list if item.strip()]
 
         return stop_list
 
@@ -2138,54 +2015,63 @@ class Models:
         except Exception as e:
             return {"error": f"Memory tool failed: {e}"}
 
-    def memory_create_file(self, file_path: str, content: str) -> dict[str, Any]:
+    def memory_path(self, file_path: str) -> Path | None:
         from .paths import paths
 
+        base_path = paths.memories.resolve()
+        full_path = (base_path / file_path).resolve()
+
+        try:
+            full_path.relative_to(base_path)
+        except ValueError:
+            return None
+
+        return full_path
+
+    def memory_create_file(self, file_path: str, content: str) -> dict[str, Any]:
         if not file_path:
             return {"error": "file_path is required for create operation"}
 
-        full_path = paths.memories / file_path
+        full_path = self.memory_path(file_path)
 
-        # Security check to prevent directory traversal
-        if not str(full_path.resolve()).startswith(str(paths.memories.resolve())):
+        if full_path is None:
             return {"error": "Access denied: Cannot access files outside /memories"}
+
+        if full_path.exists() and not full_path.is_file():
+            return {"error": f"Not a file: /memories/{file_path}"}
 
         full_path.parent.mkdir(parents=True, exist_ok=True)
         full_path.write_text(content, encoding="utf-8")
         return {"success": f"Created file: /memories/{file_path}", "content": content}
 
     def memory_view_file(self, file_path: str) -> dict[str, Any]:
-        from .paths import paths
-
         if not file_path:
             return {"error": "file_path is required for view operation"}
 
-        full_path = paths.memories / file_path
+        full_path = self.memory_path(file_path)
 
-        if not str(full_path.resolve()).startswith(str(paths.memories.resolve())):
+        if full_path is None:
             return {"error": "Access denied: Cannot access files outside /memories"}
 
-        if not full_path.exists():
+        if not full_path.is_file():
             return {"error": f"File not found: /memories/{file_path}"}
 
         content = full_path.read_text(encoding="utf-8", errors="replace")
         return {"success": f"Read file: /memories/{file_path}", "content": content}
 
     def memory_append_file(self, file_path: str, content: str) -> dict[str, Any]:
-        from .paths import paths
-
         if not file_path:
             return {"error": "file_path is required for append operation"}
 
         if not content:
             return {"error": "content is required for append operation"}
 
-        full_path = paths.memories / file_path
+        full_path = self.memory_path(file_path)
 
-        if not str(full_path.resolve()).startswith(str(paths.memories.resolve())):
+        if full_path is None:
             return {"error": "Access denied: Cannot access files outside /memories"}
 
-        if not full_path.exists():
+        if not full_path.is_file():
             return {"error": f"File not found: /memories/{file_path}"}
 
         with full_path.open("a", encoding="utf-8") as f:
@@ -2199,20 +2085,18 @@ class Models:
     def memory_str_replace(
         self, file_path: str, old_str: str, new_str: str
     ) -> dict[str, Any]:
-        from .paths import paths
-
         if not file_path:
             return {"error": "file_path is required for str_replace operation"}
 
         if not old_str:
             return {"error": "old_str is required for str_replace operation"}
 
-        full_path = paths.memories / file_path
+        full_path = self.memory_path(file_path)
 
-        if not str(full_path.resolve()).startswith(str(paths.memories.resolve())):
+        if full_path is None:
             return {"error": "Access denied: Cannot access files outside /memories"}
 
-        if not full_path.exists():
+        if not full_path.is_file():
             return {"error": f"File not found: /memories/{file_path}"}
 
         content = full_path.read_text(encoding="utf-8")
@@ -2236,7 +2120,7 @@ class Models:
         files = []
 
         for file_path in paths.memories.rglob("*"):
-            if file_path.is_file():
+            if file_path.is_file() and not file_path.is_symlink():
                 relative_path = file_path.relative_to(paths.memories)
 
                 files.append(
@@ -2249,17 +2133,15 @@ class Models:
         return {"success": f"Found {len(files)} files", "files": files}
 
     def memory_delete_file(self, file_path: str) -> dict[str, Any]:
-        from .paths import paths
-
         if not file_path:
             return {"error": "file_path is required for delete operation"}
 
-        full_path = paths.memories / file_path
+        full_path = self.memory_path(file_path)
 
-        if not str(full_path.resolve()).startswith(str(paths.memories.resolve())):
+        if full_path is None:
             return {"error": "Access denied: Cannot access files outside /memories"}
 
-        if not full_path.exists():
+        if not full_path.is_file():
             return {"error": f"File not found: /memories/{file_path}"}
 
         try:
@@ -2407,21 +2289,114 @@ class Models:
 
         return self.format_tool_descriptions(descriptions)
 
-    def handle_tool_calls(
-        self, tool_calls_buffer: ToolCallsBuffer, job: Job, content: str = ""
+    def tool_calls_to_buffer(
+        self, tool_calls: list[Any], id_prefix: str = "call"
+    ) -> ToolCallsBuffer:
+        tool_calls_buffer: ToolCallsBuffer = {}
+
+        for index, tool_call in enumerate(tool_calls):
+            function = getattr(tool_call, "function", None)
+
+            if not function:
+                continue
+
+            name = getattr(function, "name", "") or ""
+            raw_args = getattr(function, "arguments", "") or ""
+
+            if isinstance(raw_args, dict):
+                arguments = json.dumps(raw_args)
+            else:
+                arguments = str(raw_args)
+
+            tool_call_id = getattr(tool_call, "id", "") or f"{id_prefix}_{index}"
+
+            tool_calls_buffer[str(index)] = {
+                "id": tool_call_id,
+                "type": "function",
+                "function": {
+                    "name": name,
+                    "arguments": arguments,
+                },
+            }
+
+        return tool_calls_buffer
+
+    def last_user_message(self, messages: list[dict[str, Any]]) -> str:
+        for message in reversed(messages):
+            if message.get("role") != "user":
+                continue
+
+            content = message.get("content", "")
+
+            if isinstance(content, str):
+                return content
+
+            if isinstance(content, list):
+                text_parts = []
+
+                for part in content:
+                    if isinstance(part, dict) and part.get("type") == "text":
+                        text = part.get("text", "")
+
+                        if text:
+                            text_parts.append(str(text))
+
+                return "\n".join(text_parts)
+
+        return ""
+
+    def execute_tool_call(
+        self,
+        job: Job,
+        name: str,
+        arguments: str,
     ) -> str:
+        custom_toolfuncs = job.prompt.get("custom_toolfuncs", {})
+
+        if name in custom_toolfuncs:
+            toolfunc = custom_toolfuncs[name]
+        else:
+            toolfunc = self.toolfuncs.get(name)
+
+        if not toolfunc:
+            return f"Error: Unknown tool '{name}'."
+
+        try:
+            tool_args = json.loads(arguments) if arguments else {}
+        except json.JSONDecodeError as e:
+            return f"Error: Invalid JSON arguments: {e}"
+
+        if not isinstance(tool_args, dict):
+            return "Error: Tool arguments must be a JSON object."
+
+        try:
+            if name == "generate_document":
+                tool_args["tab_id"] = job.tab_id
+
+            return str(toolfunc(**tool_args))
+        except Exception as e:
+            return f"Error executing function: {e}"
+
+    def handle_tool_calls(
+        self,
+        tool_calls_buffer: ToolCallsBuffer,
+        job: Job,
+        messages: list[dict[str, Any]],
+        stop_event: threading.Event,
+        content: str = "",
+    ) -> tuple[str, set[str]]:
         from litellm import completion
 
         tab_id = job.tab_id
         model = job.model
-        stop_event = self.stop_events.get(tab_id)
+        response_models: set[str] = set()
 
         try:
-            tool_calls = []
-            tool_messages = []
+            tool_calls: list[dict[str, Any]] = []
+            tool_messages: list[dict[str, Any]] = []
 
-            for tool_call_data in tool_calls_buffer.values():
-                if stop_event and stop_event.is_set():
+            for index, tool_call_data in enumerate(tool_calls_buffer.values()):
+                if stop_event.is_set():
                     break
 
                 if not tool_call_data["function"]["name"]:
@@ -2429,16 +2404,7 @@ class Models:
 
                 fn_name = tool_call_data["function"]["name"]
                 fn_args_str = tool_call_data["function"]["arguments"]
-                tool_call_id = tool_call_data["id"]
-                custom_toolfuncs = job.prompt.get("custom_toolfuncs", {})
-
-                if fn_name in custom_toolfuncs:
-                    toolfunc = custom_toolfuncs[fn_name]
-                else:
-                    toolfunc = self.toolfuncs.get(fn_name)
-
-                if not toolfunc:
-                    continue
+                tool_call_id = tool_call_data["id"] or f"call_{index}"
 
                 tool_calls.append(
                     {
@@ -2448,39 +2414,24 @@ class Models:
                     }
                 )
 
-                try:
-                    fn_args = json.loads(fn_args_str) if fn_args_str else {}
+                tool_messages.append(
+                    {
+                        "tool_call_id": tool_call_id,
+                        "role": "tool",
+                        "name": fn_name,
+                        "content": self.execute_tool_call(
+                            job,
+                            fn_name,
+                            fn_args_str,
+                        ),
+                    }
+                )
 
-                    if fn_name == "generate_document":
-                        fn_args["tab_id"] = tab_id
-
-                    result = toolfunc(**fn_args)
-
-                    tool_messages.append(
-                        {
-                            "tool_call_id": tool_call_id,
-                            "role": "tool",
-                            "name": fn_name,
-                            "content": str(result),
-                        }
-                    )
-                except json.JSONDecodeError:
-                    continue
-                except Exception as e:
-                    tool_messages.append(
-                        {
-                            "tool_call_id": tool_call_id,
-                            "role": "tool",
-                            "name": fn_name,
-                            "content": f"Error executing function: {e}",
-                        }
-                    )
-
-            if stop_event and stop_event.is_set():
-                return ""
+            if stop_event.is_set():
+                return "", response_models
 
             if not tool_messages:
-                return ""
+                return "", response_models
 
             if len(tool_calls) == 1:
                 name = tool_calls[0]["function"]["name"]
@@ -2489,40 +2440,12 @@ class Models:
                 # Just return the image markdown directly to be rendered
                 if name == "generate_image":
                     if args.link_images:
-                        return str(tool_messages[0]["content"])
+                        return str(tool_messages[0]["content"]), response_models
 
-                    return app.lang("image_created")
+                    return app.lang("image_created"), response_models
 
-            tabconvo = display.get_tab_convo(tab_id)
-
-            if not tabconvo or not tabconvo.convo.items:
-                return ""
-
-            messages: list[dict[str, Any]] = []
-            last_item = tabconvo.convo.items[-1]
-            user_content = getattr(last_item, "user", "")
-
-            if config.system:
-                system = system_prompt.get_system(user_content)
-                messages.append({"role": "system", "content": system})
-
-            if config.memory_tool == "yes":
-                try:
-                    memories = self.memory_list_files()
-
-                    memory_block = {
-                        "role": "system",
-                        "content": f"Current memory files status: {json.dumps(memories, indent=2)}",
-                        "cache_control": {"type": "ephemeral"},
-                    }
-
-                    messages.append(memory_block)
-                except Exception:
-                    pass
-
-            if user_content:
-                messages.append({"role": "user", "content": user_content})
-
+            messages = list(messages)
+            user_content = self.last_user_message(messages)
             ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": tool_calls}
 
             if content:
@@ -2596,38 +2519,32 @@ class Models:
                         created_images.append(path)
 
             while iteration < args.max_tool_iterations:
-                if stop_event and stop_event.is_set():
-                    return ""
+                if stop_event.is_set():
+                    return "", response_models
 
                 try:
                     response = completion(**gen_config, timeout=args.tools_timeout)
+                    response_model = getattr(response, "model", None)
+
+                    if response_model:
+                        response_models.add(response_model)
+
                     choices = getattr(response, "choices", None)
 
                     if not choices or not choices[0]:
-                        return "\n\nError: No choices in response"
+                        return "\n\nError: No choices in response", response_models
 
                     message = choices[0].message
                     content = message.content
 
                     if hasattr(message, "tool_calls") and message.tool_calls:
+                        follow_up_buffer = self.tool_calls_to_buffer(
+                            message.tool_calls, id_prefix=f"call_{iteration}"
+                        )
                         follow_up_ast_msg: dict[str, Any] = {
                             "role": "assistant",
-                            "tool_calls": [],
+                            "tool_calls": list(follow_up_buffer.values()),
                         }
-
-                        tool_calls_dict = [
-                            {
-                                "id": getattr(tc, "id", ""),
-                                "type": "function",
-                                "function": {
-                                    "name": getattr(tc.function, "name", ""),
-                                    "arguments": getattr(tc.function, "arguments", ""),
-                                },
-                            }
-                            for tc in message.tool_calls
-                        ]
-
-                        follow_up_ast_msg["tool_calls"] = tool_calls_dict
 
                         if content:
                             follow_up_ast_msg["content"] = content
@@ -2645,43 +2562,27 @@ class Models:
                         messages.append(follow_up_ast_msg)
                         new_tool_messages = []
 
-                        for tc in message.tool_calls:
-                            if stop_event and stop_event.is_set():
-                                return ""
+                        for tool_call_data in follow_up_buffer.values():
+                            if stop_event.is_set():
+                                return "", response_models
 
-                            fn_name = getattr(tc.function, "name", "")
-                            fn_args_str = getattr(tc.function, "arguments", "")
-                            tc_id = getattr(tc, "id", "")
-                            toolfunc = self.toolfuncs.get(fn_name)
+                            function = tool_call_data["function"]
+                            fn_name = function["name"]
+                            fn_args_str = function["arguments"]
+                            tc_id = tool_call_data["id"]
 
-                            if toolfunc:
-                                try:
-                                    fn_args = (
-                                        json.loads(fn_args_str) if fn_args_str else {}
-                                    )
-
-                                    if fn_name == "generate_document":
-                                        fn_args["tab_id"] = tab_id
-
-                                    result = toolfunc(**fn_args)
-
-                                    new_tool_messages.append(
-                                        {
-                                            "tool_call_id": tc_id,
-                                            "role": "tool",
-                                            "name": fn_name,
-                                            "content": str(result),
-                                        }
-                                    )
-                                except Exception as e:
-                                    new_tool_messages.append(
-                                        {
-                                            "tool_call_id": tc_id,
-                                            "role": "tool",
-                                            "name": fn_name,
-                                            "content": f"Error: {e}",
-                                        }
-                                    )
+                            new_tool_messages.append(
+                                {
+                                    "tool_call_id": tc_id,
+                                    "role": "tool",
+                                    "name": fn_name,
+                                    "content": self.execute_tool_call(
+                                        job,
+                                        fn_name,
+                                        fn_args_str,
+                                    ),
+                                }
+                            )
 
                         messages.extend(new_tool_messages)
 
@@ -2756,7 +2657,11 @@ class Models:
 
                 except Exception as e:
                     utils.error(e)
-                    return f"\n\nError getting follow-up response: {e}"
+
+                    return (
+                        f"\n\nError getting follow-up response: {e}",
+                        response_models,
+                    )
 
             if iteration == args.max_tool_iterations and (not final_content):
                 final_content = f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)"
@@ -2782,12 +2687,15 @@ class Models:
                     final_content = images_text
 
             if final_content:
-                return final_content
+                return final_content, response_models
 
-            return "\n\n(Tool execution successful, but the model provided no text response.)"
+            return (
+                "\n\n(Tool execution successful, but the model provided no text response.)",
+                response_models,
+            )
         except Exception as e:
             utils.error(e)
-            return f"\n\nError handling tool calls: {e}"
+            return f"\n\nError handling tool calls: {e}", response_models
 
     def generate_title(self, tab_id: str, job: Job, model: str) -> None:
         import litellm
@@ -2819,6 +2727,9 @@ class Models:
             ]
 
             def try_generate(current_model: str) -> bool:
+                if not self.get_api_keys(job, current_model, show_error=False):
+                    return False
+
                 try:
                     gen_config = self.get_gen_config(
                         title_messages, current_model, tab_id=None, prompt=job.prompt
@@ -3021,10 +2932,12 @@ class Models:
 
         try:
             paths.images.mkdir(parents=True, exist_ok=True)
-            img_path = paths.images / f"gen_{int(time.time() * 1000)}.png"
-            img_path.write_bytes(base64.b64decode(b64_json))
+            img_path = paths.images / f"gen_{time.time_ns()}.png"
+            image_data = base64.b64decode(b64_json, validate=True)
+            img_path.write_bytes(image_data)
             return str(img_path)
-        except Exception:
+        except Exception as e:
+            utils.error(e)
             return ""
 
     def tool_read_clipboard(self) -> str:
@@ -3050,19 +2963,24 @@ class Models:
 
         try:
             now = time.time()
+            ext = extension.strip().lstrip(".").lower()
 
-            self.doc_creation_timestamps = [
-                t for t in self.doc_creation_timestamps if now - t < 60
-            ]
+            if (not ext) or (len(ext) > 10) or (not ext.isalnum()):
+                return "Error: Invalid document extension."
 
-            # Can only make 100 documents in 60 seconds
-            if len(self.doc_creation_timestamps) >= 100:
-                return "Error: Document creation rate limit exceeded."
+            with self.lock:
+                self.doc_creation_timestamps = [
+                    t for t in self.doc_creation_timestamps if now - t < 60
+                ]
 
-            ext = extension
-            self.doc_creation_timestamps.append(now)
+                # Can only make 100 documents in 60 seconds
+                if len(self.doc_creation_timestamps) >= 100:
+                    return "Error: Document creation rate limit exceeded."
+
+                self.doc_creation_timestamps.append(now)
+
             paths.documents.mkdir(parents=True, exist_ok=True)
-            doc_path = paths.documents / f"gen_{int(time.time() * 1000)}.{ext}"
+            doc_path = paths.documents / f"gen_{time.time_ns()}.{ext}"
             doc_path.write_text(content, encoding="utf-8")
             return f"Document created successfully at: {doc_path}"
         except Exception as e:
