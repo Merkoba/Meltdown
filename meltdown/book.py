@@ -774,8 +774,8 @@ class Book(tk.Frame):
 
         x_left = page.tab.frame.winfo_x()
         x_right = x_left + page.tab.frame.winfo_width()
-        view_left = self.tabs_canvas.canvasx(0)
-        view_right = self.tabs_canvas.canvasx(canvas_width)
+        view_left = self.tabs_canvas.canvasx(0)  # type: ignore
+        view_right = self.tabs_canvas.canvasx(canvas_width)  # type: ignore
 
         if x_left < view_left:
             target_left = x_left

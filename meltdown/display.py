@@ -175,9 +175,11 @@ class Display:
         ):
             if position == "end":
                 if check_empty(self.book.get_last()):
+                    self.clear(force=True)
                     return True
             elif position == "start":
                 if check_empty(self.book.get_first()):
+                    self.clear(force=True)
                     return True
 
         if args.max_tabs > 0:
@@ -701,7 +703,7 @@ class Display:
                 self.do_rename_tab(tabconvo.tab.tab_id, name, is_auto=True)
                 tabconvo.tab.named = False
 
-        if force or (not args.confirm_clear):
+        if force or (not args.confirm_clear) or self.tab_is_empty(tabconvo.tab.tab_id):
             action()
             return
 
