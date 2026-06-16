@@ -3202,6 +3202,16 @@ Action: store_true
 
 ---
 
+### debug-litellm
+
+Print litellm information
+
+Default: False
+
+Action: store_true
+
+---
+
 ### locket
 
 Add a command to use as a locket. Format is "[name] [command]"
@@ -3897,5 +3907,25 @@ Action: store_true
 Start auto autoscroll after these ms
 
 Default: 3000
+
+Type: int
+
+---
+
+### search-limit-1
+
+Remove the web search tool after this many iterations
+
+Default: 1
+
+Type: int
+
+---
+
+### search-limit-2
+
+Remove the all search tools after this many iterations
+
+Default: 2
 
 Type: int
