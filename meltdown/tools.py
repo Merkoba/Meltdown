@@ -618,6 +618,13 @@ class ToolHandler:
             tool_calls: list[dict[str, Any]] = []
             tool_messages: list[dict[str, Any]] = []
 
+            if iteration >= args.max_tool_iterations:
+                return (
+                    f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)",
+                    response_models,
+                    False,
+                )
+
             for index, tool_call_data in enumerate(tool_calls_buffer.values()):
                 if stop_event.is_set():
                     break
@@ -655,6 +662,12 @@ class ToolHandler:
 
             if not tool_messages:
                 return "", response_models, False
+
+            terminal_tool_names = {"write_clipboard"}
+
+            if all(tm["name"] in terminal_tool_names for tm in tool_messages):
+                response = "\n".join(str(tm["content"]) for tm in tool_messages)
+                return response, response_models, False
 
             if len(tool_calls) == 1:
                 name = tool_calls[0]["function"]["name"]
@@ -708,13 +721,6 @@ class ToolHandler:
             gen_config = self.models.get_gen_config(
                 messages, model, tab_id=tab_id, prompt=job.prompt
             )
-
-            if iteration >= args.max_tool_iterations:
-                return (
-                    f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)",
-                    response_models,
-                    False,
-                )
 
             gen_config["stream"] = True
             created_docs = []
