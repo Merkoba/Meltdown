@@ -62,12 +62,12 @@ class TextInput(tk.Text):
         self.mark_set(tk.INSERT, tk.END)
         self.see(tk.END)
 
-    def paste(self) -> None:
+    def paste(self) -> str:
         try:
             text = utils.get_paste()
 
             if not text:
-                return
+                return "break"
 
             if self.get_selected_text():
                 start = self.index(tk.SEL_FIRST)
@@ -78,8 +78,13 @@ class TextInput(tk.Text):
             self.insert(tk.INSERT, text)
             self.focus_set()
             self.see(tk.INSERT)
+
+            if hasattr(self, "changes"):
+                self.changes.on_change()
         except tk.TclError:
             pass
+
+        return "break"
 
     def get_text(self) -> str:
         text = self.get("1.0", tk.END).strip()

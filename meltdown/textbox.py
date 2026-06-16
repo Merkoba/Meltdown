@@ -94,6 +94,8 @@ class TextBox(TextInput):
         self.bind("<Return>", lambda e: self.on_enter())
         self.bind("<Escape>", lambda e: self.dialog.hide())
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
+        self.bind("<Control-KeyPress-v>", lambda e: self.paste())
+        self.bind("<Control-KeyPress-V>", lambda e: self.paste())
         self.bind("<Left>", lambda e: self.on_left())
         self.bind("<Right>", lambda e: self.on_right())
         self.bind("<Prior>", lambda e: self.on_page_up())  # PageUp
