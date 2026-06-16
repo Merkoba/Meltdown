@@ -46,7 +46,7 @@ The format is TOML:
 
 stream = true
 presence_penalty = 1.5
-stop = ["\n\n", "User:"]
+stop = ["\\n\\n", "User:"]
 logit_bias = {"50256" = -100, "11234" = 10}
 
 [response_format]
