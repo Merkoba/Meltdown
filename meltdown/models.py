@@ -34,7 +34,7 @@ from .variables import variables
 from .filecontrol import filecontrol
 from .modelcontrol import modelcontrol
 from .system_prompt import system_prompt
-from .tool_handlers import ToolsMixin
+from .tools import ToolsMixin
 from .streaming import StreamingMixin
 from .job import Job, PromptArg
 

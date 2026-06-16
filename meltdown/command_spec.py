@@ -36,7 +36,7 @@ from .variables import variables
 from .tasks import tasks
 from .lockets import lockets
 from .next import next_fns
-from .tools import tools
+from .tooltools import tooltools
 from .scripts import scripts
 
 
@@ -1618,85 +1618,85 @@ class CommandSpec:
         self.add_cmd(
             "alltools",
             "Enable all tools",
-            lambda a=None: tools.enable_all(),
+            lambda a=None: tooltools.enable_all(),
         )
 
         self.add_cmd(
             "notools",
             "Disable all tools",
-            lambda a=None: tools.disable_all(),
+            lambda a=None: tooltools.disable_all(),
         )
 
         self.add_cmd(
             "enablesearchtool",
             "Enable the search tool",
-            lambda a=None: tools.enable("search"),
+            lambda a=None: tooltools.enable("search"),
         )
 
         self.add_cmd(
             "disablesearchtool",
             "Disable the search tool",
-            lambda a=None: tools.disable("search"),
+            lambda a=None: tooltools.disable("search"),
         )
 
         self.add_cmd(
             "togglesearchtool",
             "Toggle the search tool",
-            lambda a=None: tools.toggle("search"),
+            lambda a=None: tooltools.toggle("search"),
         )
 
         self.add_cmd(
             "enableimagetool",
             "Enable the image tool",
-            lambda a=None: tools.enable("image"),
+            lambda a=None: tooltools.enable("image"),
         )
 
         self.add_cmd(
             "disableimagetool",
             "Disable the image tool",
-            lambda a=None: tools.disable("image"),
+            lambda a=None: tooltools.disable("image"),
         )
 
         self.add_cmd(
             "toggleimagetool",
             "Toggle the image tool",
-            lambda a=None: tools.toggle("image"),
+            lambda a=None: tooltools.toggle("image"),
         )
 
         self.add_cmd(
             "enablememorytool",
             "Enable the memory tool",
-            lambda a=None: tools.enable("memory"),
+            lambda a=None: tooltools.enable("memory"),
         )
 
         self.add_cmd(
             "disablememorytool",
             "Disable the memory tool",
-            lambda a=None: tools.disable("memory"),
+            lambda a=None: tooltools.disable("memory"),
         )
 
         self.add_cmd(
             "togglememorytool",
             "Toggle the memory tool",
-            lambda a=None: tools.toggle("memory"),
+            lambda a=None: tooltools.toggle("memory"),
         )
 
         self.add_cmd(
             "enabledocumenttool",
             "Enable the document tool",
-            lambda a=None: tools.enable("document"),
+            lambda a=None: tooltools.enable("document"),
         )
 
         self.add_cmd(
             "disabledocumenttool",
             "Disable the document tool",
-            lambda a=None: tools.disable("document"),
+            lambda a=None: tooltools.disable("document"),
         )
 
         self.add_cmd(
             "toggledocumenttool",
             "Toggle the document tool",
-            lambda a=None: tools.toggle("document"),
+            lambda a=None: tooltools.toggle("document"),
         )
 
         self.add_cmd(
