@@ -931,7 +931,7 @@ class Utils:
 
         return text + ". "
 
-    def parse_toml(self, value: str) -> dict[str, Any]:
+    def parse_toml(self, value: str) -> Any:
         if not value.strip():
             return {}
 
