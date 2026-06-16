@@ -507,6 +507,7 @@ class StreamingMixin:
         messages: list[dict[str, Any]],
         iteration: int = 0,
         is_nested: bool = False,
+        clear_on_first_token: bool = False,
     ) -> tuple[str, float, set[str]]:
         from litellm.exceptions import (
             InternalServerError,
@@ -671,9 +672,10 @@ class StreamingMixin:
 
                 for token in tokens_to_process:
                     if token:
-                        if not first_content and not is_nested:
-                            display.remove_last_ai(tab_id)
-                            display.prompt("ai", tab_id=tab_id, model=job.model)
+                        if not first_content:
+                            if not is_nested or clear_on_first_token:
+                                display.remove_last_ai(tab_id)
+                                display.prompt("ai", tab_id=tab_id, model=job.model)
                             first_content = True
                             first_token_time = utils.now()
 
@@ -717,14 +719,15 @@ class StreamingMixin:
             if tool_calls_buffer and has_tool_calls and (not broken):
                 print_buffer()
 
-                if not first_content and not is_nested:
-                    desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
+                if not first_content:
+                    if not is_nested or clear_on_first_token:
+                        desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
 
-                    if not desc:
-                        desc = "Using tools..."
+                        if not desc:
+                            desc = "Using tools..."
 
-                    display.remove_last_ai(tab_id)
-                    display.prompt("ai", text=desc, tab_id=tab_id, model=job.model)
+                        display.remove_last_ai(tab_id)
+                        display.prompt("ai", text=desc, tab_id=tab_id, model=job.model)
 
                 content_str = "".join(tokens)
                 reasoning_str = "".join(reasoning_tokens)
@@ -739,15 +742,17 @@ class StreamingMixin:
                     iteration=iteration,
                     first_content=first_content,
                     is_nested=is_nested,
+                    clear_on_first_token=clear_on_first_token,
                 )
 
                 response_models.update(tool_models)
 
                 if tool_response:
                     if not was_streamed:
-                        if not first_content and not is_nested:
-                            display.remove_last_ai(tab_id)
-                            display.prompt("ai", tab_id=tab_id, model=job.model)
+                        if not first_content:
+                            if not is_nested or clear_on_first_token:
+                                display.remove_last_ai(tab_id)
+                                display.prompt("ai", tab_id=tab_id, model=job.model)
                             first_content = True
                         elif (
                             content_str
@@ -765,10 +770,11 @@ class StreamingMixin:
                         first_content = True
 
                     tokens.append(tool_response)
-                elif not first_content and not is_nested:
+                elif not first_content:
                     if not stop_event.is_set():
-                        display.remove_last_ai(tab_id)
-                        display.prompt("ai", tab_id=tab_id, model=job.model)
+                        if not is_nested or clear_on_first_token:
+                            display.remove_last_ai(tab_id)
+                            display.prompt("ai", tab_id=tab_id, model=job.model)
                         first_content = True
 
         except InternalServerError as e:

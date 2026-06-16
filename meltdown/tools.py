@@ -536,6 +536,7 @@ class ToolsMixin:
         iteration: int = 0,
         first_content: bool = False,
         is_nested: bool = False,
+        clear_on_first_token: bool = False,
     ) -> tuple[str, set[str], bool]:
         from litellm import completion
 
@@ -676,9 +677,19 @@ class ToolsMixin:
                     [f"{app.lang('detail_image')}: {p}" for p in created_images]
                 )
 
-            if not first_content and (not is_nested):
-                display.remove_last_ai(tab_id)
-                display.prompt("ai", tab_id=tab_id, model=job.model)
+            if not first_content:
+                if not is_nested:
+                    display.remove_last_ai(tab_id)
+                    if docs_text or images_text:
+                        display.prompt("ai", tab_id=tab_id, model=job.model)
+                        clear_on_first_token = False
+                    else:
+                        display.prompt("ai", text=args.thinking_text, tab_id=tab_id, model=job.model)
+                        clear_on_first_token = True
+                elif clear_on_first_token and (docs_text or images_text):
+                    display.remove_last_ai(tab_id)
+                    display.prompt("ai", tab_id=tab_id, model=job.model)
+                    clear_on_first_token = False
 
             if docs_text:
                 display.insert(docs_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll)
@@ -693,7 +704,7 @@ class ToolsMixin:
                 response = completion(**gen_config, timeout=args.stream_timeout)
 
                 ans, start_gen, response_models_nested = self.process_stream(
-                    response, job, stop_event, messages, iteration=iteration + 1, is_nested=True
+                    response, job, stop_event, messages, iteration=iteration + 1, is_nested=True, clear_on_first_token=clear_on_first_token
                 )
 
                 response_models.update(response_models_nested)
@@ -750,20 +761,47 @@ class ToolsMixin:
             return f"Error generating image: {e}"
 
     def tool_read_clipboard(self) -> str:
-        try:
-            return app.root.clipboard_get()
-        except Exception as e:
-            utils.error(e)
+        result: dict[str, Any] = {"text": "", "error": None}
+        event = threading.Event()
+
+        def get() -> None:
+            try:
+                result["text"] = app.root.clipboard_get()
+            except Exception as e:
+                result["error"] = e
+            event.set()
+
+        app.root.after(0, get)
+        event.wait(timeout=2.0)
+
+        if result["error"]:
+            utils.error(result["error"])
             return "Failed to read clipboard"
 
+        return str(result["text"])
+
     def tool_write_clipboard(self, text: str) -> str:
-        try:
-            app.root.clipboard_clear()
-            app.root.clipboard_append(text)
-            return "Done"
-        except Exception as e:
-            utils.error(e)
+        import threading
+
+        result: dict[str, Any] = {"error": None}
+        event = threading.Event()
+
+        def _set() -> None:
+            try:
+                app.root.clipboard_clear()
+                app.root.clipboard_append(text)
+            except Exception as e:
+                result["error"] = e
+            event.set()
+
+        app.root.after(0, _set)
+        event.wait(timeout=2.0)
+
+        if result["error"]:
+            utils.error(result["error"])
             return "Failed to write to clipboard"
+
+        return "Done"
 
     def tool_generate_document(
         self, content: str, extension: str, tab_id: str = ""
