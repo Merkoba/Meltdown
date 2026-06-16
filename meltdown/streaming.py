@@ -54,7 +54,6 @@ class StreamHandler:
         no_history = job.prompt.get("no_history", False)
         history_cutoff = job.prompt.get("history_cutoff", -1)
         internal = job.prompt.get("internal", None)
-        original_files = prompt_files
         tab_id = job.tab_id
 
         for pf in prompt_files:
@@ -87,7 +86,7 @@ class StreamHandler:
         log_dict: dict[str, Any] = {}
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
-        log_dict["files"] = original_files
+        log_dict["files"] = prompt_files
         log_dict["model"] = model
         log_dict["seed"] = config.seed
         log_dict["history"] = config.history
@@ -257,7 +256,7 @@ class StreamHandler:
             text=prompt_user,
             tab_id=tab_id,
             original=o_text,
-            files=original_files,
+            files=prompt_files,
             model=model,
         )
 
