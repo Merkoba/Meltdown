@@ -88,22 +88,6 @@ Type: str
 
 ---
 
-### no-color-italic
-
-Don't apply color to italic text
-
-Action: store_false
-
----
-
-### no-color-quotes
-
-Don't apply color to quotes
-
-Action: store_false
-
----
-
 ### no-separate-logs
 
 Don't use separator in logs
@@ -601,22 +585,6 @@ Action: store_false
 ### no-autoscroll
 
 Don't show the auto-scroll button
-
-Action: store_false
-
----
-
-### no-names-logs
-
-Don't use the user names in logs
-
-Action: store_false
-
----
-
-### no-color-list
-
-Don't color the list characters
 
 Action: store_false
 
