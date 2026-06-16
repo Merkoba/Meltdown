@@ -779,14 +779,14 @@ class ToolHandler:
 
                     self.models.debug_print(
                         f"web search budget exhausted tab={tab_id} "
-                        f"iteration={iteration + 1}; forcing final answer"
+                        f"next_iteration={iteration + 1}; forcing final answer"
                     )
                 elif iteration >= args.search_limit_1:
                     self.remove_tools_from_gen_config(gen_config, {"web_search"})
 
                     self.models.debug_print(
                         f"web search query budget exhausted tab={tab_id} "
-                        f"iteration={iteration + 1}; keeping read_url available"
+                        f"next_iteration={iteration + 1}; keeping read_url available"
                     )
 
             gen_config["stream"] = True
