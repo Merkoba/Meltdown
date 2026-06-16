@@ -455,7 +455,10 @@ class Book(tk.Frame):
             return
 
         for page in self.pages:
-            page.tab.frame.configure(background=app.theme.tab_border)
+            if page.picked:
+                page.tab.frame.configure(background=app.theme.tab_picked_border)
+            else:
+                page.tab.frame.configure(background=app.theme.tab_border)
 
             if page.highlighted:
                 font = app.theme.font("tab_highlight")
