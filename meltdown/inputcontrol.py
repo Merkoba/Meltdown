@@ -69,6 +69,8 @@ class InputBox(TextInput):
         self.bind("<FocusOut>", lambda e: self.on_focus_change("out"))
         self.bind("<Map>", lambda e: self.spellcheck())
         self.bind("<Control-KeyPress-a>", lambda e: self.select_all())
+        self.bind("<Control-KeyPress-v>", lambda e: self.paste())
+        self.bind("<Control-KeyPress-V>", lambda e: self.paste())
         self.bind("<Button-2>", lambda e: self.on_middle_click())
         self.bind("<Control-Button-4>", lambda e: self.increase_font())
         self.bind("<Control-Button-5>", lambda e: self.decrease_font())
@@ -293,6 +295,19 @@ class InputBox(TextInput):
 
         if focus:
             self.focus_set()
+
+    def paste(self) -> str:
+        if self.placeholder_active:
+            self.disable_placeholder()
+
+        result = super().paste()
+        self.check_placeholder()
+
+        if not self.placeholder_active:
+            self.spellcheck()
+
+        app.update_input()
+        return result
 
     def insert_text(
         self,
@@ -1059,7 +1074,7 @@ class InputControl:
             self.write(maxed=maxed)
 
     def paste(self) -> None:
-        utils.paste(self.input)
+        self.input.paste()
 
     def on_delete(self) -> bool:
         from .close import close
