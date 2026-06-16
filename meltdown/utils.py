@@ -930,5 +930,37 @@ class Utils:
 
         return text + ". "
 
+    def parse_values(self, value: str) -> dict[str, Any]:
+        items: dict[str, Any] = {}
+
+        for line in value.splitlines():
+            line = line.strip()
+
+            if not line or "=" not in line:
+                continue
+
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip()
+
+            if not key or not value:
+                continue
+
+            try:
+                items[key] = int(value)
+                continue
+            except ValueError:
+                pass
+
+            try:
+                items[key] = float(value)
+                continue
+            except ValueError:
+                pass
+
+            items[key] = value
+
+        return items
+
 
 utils = Utils()

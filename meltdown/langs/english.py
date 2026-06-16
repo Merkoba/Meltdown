@@ -46,6 +46,14 @@ This will use the default system prompt but will append what you defined under [
 You can inject multiple fragments in the same prompt.
 
 Fragments can also be added to the System Prompt."""
+        self.parameters_information = """Parameters for the models.
+
+For example:
+
+top_p = 0.9
+top_k = 40
+
+Consult documentation or an AI on how and when to use this."""
         self.arg_image_prompt = "Describe this image"
         self.arg_help_prompt = "I need help!"
         self.arg_explain_prompt = "Explain ((words))"
@@ -93,6 +101,7 @@ Fragments can also be added to the System Prompt."""
         self.detail_seed = "Seed"
         self.menu_system = "System"
         self.menu_fragments = "Fragments"
+        self.menu_parameters = "Parameters"
         self.menu_configs = "Configs"
         self.menu_sessions = "Sessions"
         self.menu_logs = "Logs"
@@ -174,6 +183,7 @@ Fragments can also be added to the System Prompt."""
         self.title_information = "Information"
         self.title_system_prompt = "System Prompt"
         self.title_fragments = "Fragments"
+        self.title_parameters = "Parameters"
         self.title_logs_menu = "Logs Menu"
         self.title_sessions_menu = "Sessions Menu"
         self.title_config_menu = "Config Menu"

@@ -4,12 +4,17 @@ from __future__ import annotations
 import unittest
 
 # Modules
+from meltdown.config import config
 from meltdown.models import Models
 
 
 class ModelsTest(unittest.TestCase):
     def setUp(self) -> None:
         self.models = Models()
+        self.original_parameters = config.parameters
+
+    def tearDown(self) -> None:
+        config.parameters = self.original_parameters
 
     def test_litellm_model_keeps_openrouter_prefix(self) -> None:
         model = self.models.get_litellm_model("openrouter/bytedance-seed/seedream-4.5")
@@ -20,6 +25,32 @@ class ModelsTest(unittest.TestCase):
         model = self.models.get_litellm_model("gpt-image-2")
 
         self.assertEqual(model, "openai/gpt-image-2")
+
+    def test_parse_parameters_casts_values(self) -> None:
+        config.parameters = """
+            top_p = 0.9
+            top_k = 40
+            style = fast
+        """
+
+        parameters = self.models.parse_parameters()
+
+        self.assertEqual(parameters["top_p"], 0.9)
+        self.assertEqual(parameters["top_k"], 40)
+        self.assertEqual(parameters["style"], "fast")
+
+    def test_parse_parameters_ignores_blank_and_invalid_lines(self) -> None:
+        config.parameters = """
+            top_p    =    0.9
+
+            bad line
+            = empty_key
+            empty_value =
+        """
+
+        parameters = self.models.parse_parameters()
+
+        self.assertEqual(parameters, {"top_p": 0.9})
 
 
 if __name__ == "__main__":

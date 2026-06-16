@@ -53,6 +53,7 @@ class Config:
 
         self.default_system = app.lang("config_system")
         self.default_fragments = app.lang("config_fragments")
+        self.default_parameters = ""
         self.default_avatar_user = "🥶"
         self.default_avatar_ai = "🫠"
         self.default_name_user = "Joe"
@@ -77,6 +78,7 @@ class Config:
 
         self.system = "auto"
         self.fragments = "auto"
+        self.parameters = ""
         self.models = self.default_models
         self.name_user = self.default_name_user
         self.name_ai = self.default_name_ai
@@ -116,6 +118,7 @@ class Config:
             "avatar_ai",
             "file",
             "fragments",
+            "parameters",
         ]
 
         self.path_keys = [
@@ -126,6 +129,7 @@ class Config:
         self.auto_keys = [
             "system",
             "fragments",
+            "parameters",
         ]
 
         self.tools = [

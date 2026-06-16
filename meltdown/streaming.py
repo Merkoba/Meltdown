@@ -1103,6 +1103,11 @@ class StreamHandler:
         if config.max_tokens:
             gen_config["max_tokens"] = config.max_tokens
 
+        custom_parameters = utils.parse_values(config.parameters)
+
+        if custom_parameters:
+            gen_config.update(custom_parameters)
+
         if self.models.model_is_gpt(model) or self.models.model_is_openrouter(model):
             gen_config.pop("stop", None)
 
