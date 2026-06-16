@@ -572,6 +572,13 @@ class ToolHandler:
         if not toolfunc:
             return f"Error: Unknown tool '{name}'."
 
+        execution_count = self.models.next_debug_count("tool_execution")
+
+        self.models.debug_print(
+            f"tool execute count={execution_count} tab={job.tab_id} "
+            f"model={job.model} name={name} arguments_len={len(arguments)}"
+        )
+
         try:
             tool_args = json.loads(arguments) if arguments else {}
         except json.JSONDecodeError as e:
@@ -778,6 +785,14 @@ class ToolHandler:
                 return "", response_models, False
 
             try:
+                follow_up_count = self.models.next_debug_count("follow_up_stream")
+
+                self.models.debug_print(
+                    f"tool follow-up stream count={follow_up_count} "
+                    f"tab={tab_id} model={model} iteration={iteration + 1} "
+                    f"tool_messages={len(tool_messages)}"
+                )
+
                 response = completion(**gen_config, timeout=args.stream_timeout)
 
                 ans, _start_gen, response_models_nested = (
@@ -817,7 +832,7 @@ class ToolHandler:
     def tool_generate_image(self, prompt: str) -> str:
         import litellm
 
-        litellm.suppress_debug_info = not args.debug
+        litellm.suppress_debug_info = not args.debug_litellm
 
         try:
             model = self.models.get_litellm_model(args.image_model)

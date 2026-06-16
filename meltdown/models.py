@@ -71,6 +71,11 @@ class Models:
         self.moonshot_key_error = f"Error: Kimi API key not found. {kerr}"
         self.openrouter_key_error = f"Error: OpenRouter API key not found. {kerr}"
         self.doc_creation_timestamps: list[float] = []
+        self.debug_stream_count = 0
+        self.debug_process_stream_count = 0
+        self.debug_tool_call_count = 0
+        self.debug_tool_execution_count = 0
+        self.debug_follow_up_stream_count = 0
 
         self.gpts: list[tuple[str, str]] = [
             ("gpt-5.5", "GPT 5.5"),
@@ -116,6 +121,36 @@ class Models:
         self.tools = ToolHandler(self)
         self.stream_handler = StreamHandler(self)
         self.tools.setup_tools()
+
+    def debug_print(self, message: str) -> None:
+        if not args.debug:
+            return
+
+        utils.msg(f"[debug] {message}")
+
+    def next_debug_count(self, name: str) -> int:
+        with self.lock:
+            if name == "stream":
+                self.debug_stream_count += 1
+                return self.debug_stream_count
+
+            if name == "process_stream":
+                self.debug_process_stream_count += 1
+                return self.debug_process_stream_count
+
+            if name == "tool_call":
+                self.debug_tool_call_count += 1
+                return self.debug_tool_call_count
+
+            if name == "tool_execution":
+                self.debug_tool_execution_count += 1
+                return self.debug_tool_execution_count
+
+            if name == "follow_up_stream":
+                self.debug_follow_up_stream_count += 1
+                return self.debug_follow_up_stream_count
+
+            return 0
 
     @property
     def streaming(self) -> bool:
@@ -441,7 +476,7 @@ class Models:
     def do_generate_image(self, job: Job, event: threading.Event) -> None:
         import litellm
 
-        litellm.suppress_debug_info = not args.debug
+        litellm.suppress_debug_info = not args.debug_litellm
         prompt = job.prompt.get("text", "")
         prompt = prompt[: args.image_prompt_max].strip()
         tab_id = job.tab_id

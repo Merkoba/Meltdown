@@ -2081,6 +2081,12 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "debug_litellm",
+            action="store_true",
+            info="Print litellm information",
+        )
+
+        self.add_argument(
             "locket",
             type=str,
             action="append",

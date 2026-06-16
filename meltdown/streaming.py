@@ -284,9 +284,9 @@ class StreamHandler:
 
         litellm.telemetry = False
         litellm.drop_params = True
-        litellm.suppress_debug_info = not args.debug
+        litellm.suppress_debug_info = not args.debug_litellm
 
-        if args.debug:
+        if args.debug_litellm:
             litellm._turn_on_debug()  # type: ignore
 
         if not prepared:
@@ -302,6 +302,12 @@ class StreamHandler:
 
         if not tabconvo:
             return
+
+        stream_count = self.models.next_debug_count("stream")
+
+        self.models.debug_print(
+            f"stream start count={stream_count} tab={tab_id} model={model}"
+        )
 
         files = job.prompt.get("files", [])
 
@@ -535,6 +541,13 @@ class StreamHandler:
         has_tool_calls = False
         response_models: set[str] = set()
         max_tokens_reached = False
+        tool_call_logged = False
+        process_count = self.models.next_debug_count("process_stream")
+
+        self.models.debug_print(
+            f"process_stream start count={process_count} tab={tab_id} "
+            f"model={job.model} iteration={iteration} nested={is_nested}"
+        )
 
         def print_buffer() -> None:
             if not len(buffer):
@@ -585,6 +598,16 @@ class StreamHandler:
                     if hasattr(delta, "tool_calls") and delta.tool_calls:
                         if self.parse_tool_calls(delta, tool_calls_buffer):
                             has_tool_calls = True
+
+                            if not tool_call_logged:
+                                tool_call_logged = True
+                                tool_count = self.models.next_debug_count("tool_call")
+
+                                self.models.debug_print(
+                                    f"tool call detected count={tool_count} "
+                                    f"tab={tab_id} model={job.model} "
+                                    f"iteration={iteration} nested={is_nested}"
+                                )
 
                     if hasattr(delta, "reasoning_content") and delta.reasoning_content:
                         reasoning_tokens.append(delta.reasoning_content)
@@ -675,6 +698,12 @@ class StreamHandler:
                     buffer.append(remaining)
 
             if tool_calls_buffer and has_tool_calls and (not broken):
+                self.models.debug_print(
+                    f"tool calls complete tab={tab_id} model={job.model} "
+                    f"iteration={iteration} nested={is_nested} "
+                    f"calls={len(tool_calls_buffer)}"
+                )
+
                 first_content = self._handle_tool_calls_completion(
                     tool_calls_buffer,
                     job,
@@ -756,6 +785,12 @@ class StreamHandler:
 
             if max_tokens_reached:
                 display.print(app.lang("model_max_tokens"), tab_id=tab_id)
+
+        self.models.debug_print(
+            f"process_stream end count={process_count} tab={tab_id} "
+            f"iteration={iteration} nested={is_nested} tokens={len(tokens)} "
+            f"tool_calls={len(tool_calls_buffer)} broken={broken}"
+        )
 
         return "".join(tokens), first_token_time, response_models
 

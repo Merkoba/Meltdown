@@ -334,6 +334,7 @@ class Args:
         self.task_debounce_delay = 5
         self.rich_console = True
         self.debug = False
+        self.debug_litellm = False
         self.like_prompt = app.lang("arg_like_prompt")
         self.dislike_prompt = app.lang("arg_dislike_prompt")
         self.lockets: list[str] = []
@@ -545,6 +546,7 @@ class Args:
         # Add values or enablers
         normals = [
             "debug",
+            "debug_litellm",
             "maximize",
             "width",
             "height",
