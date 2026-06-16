@@ -187,7 +187,7 @@ class Snippet(tk.Frame):
         self.text.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=5, pady=5)
         self.text_container.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
-        if args.scrollbars and self.wrap:
+        if args.scrollbars and (not self.wrap):
             self.scrollbar_x.pack(side=tk.BOTTOM, fill=tk.X)
 
         self.parent = parent
