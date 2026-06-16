@@ -1,0 +1,1224 @@
+from __future__ import annotations
+
+# Standard
+import os
+
+os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
+
+import io
+import json
+import base64
+import threading
+from pathlib import Path
+from typing import Any, Callable
+
+# Libraries
+import time
+import requests  # type: ignore
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from litellm.types.utils import ModelResponse
+    from litellm.litellm_core_utils.streaming_handler import CustomStreamWrapper
+
+# Modules
+from .app import app
+from .args import args
+from .config import config
+from .display import display
+from .utils import utils
+from .search import search
+from .files import files as filesctrl
+from .session import Item
+from .variables import variables
+from .filecontrol import filecontrol
+from .modelcontrol import modelcontrol
+from .system_prompt import system_prompt
+from .job import Job, PromptArg
+
+ToolCallsBuffer = dict[str, dict[str, Any]]
+
+class StreamingMixin:
+    def prepare_stream(
+        self,
+        job: Job,
+    ) -> tuple[list[dict[str, Any]], Item] | None:
+        model = job.model
+
+        if not model:
+            return None
+
+        prompt_text = job.prompt.get("text", "").strip()
+        prompt_files = job.prompt.get("files", [])
+        prompt_user = job.prompt.get("user", "").strip()
+        no_history = job.prompt.get("no_history", False)
+        history_cutoff = job.prompt.get("history_cutoff", -1)
+        internal = job.prompt.get("internal", None)
+        original_files = prompt_files
+        tab_id = job.tab_id
+
+        for pf in prompt_files:
+            if utils.is_tab_page(pf):
+                continue
+
+            if (not utils.is_url(pf)) and (not Path(pf).exists()):
+                display.print(f"{app.lang('file_not_found')}: {pf}")
+                return None
+
+        original_text = prompt_text
+
+        if (not prompt_text) and (not prompt_files):
+            return None
+
+        if config.before:
+            prompt_text = self.check_dot(config.before) + prompt_text
+
+        if config.after:
+            prompt_text = self.check_dot(prompt_text) + config.after
+
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return None
+
+        if tabconvo.tab.mode == "ignore":
+            return None
+
+        log_dict: dict[str, Any] = {}
+        log_dict["date"] = utils.now()
+        log_dict["user"] = prompt_user if prompt_user else prompt_text
+        log_dict["files"] = original_files
+        log_dict["model"] = model
+        log_dict["seed"] = config.seed
+        log_dict["history"] = config.history
+        log_dict["max_tokens"] = config.max_tokens
+        log_dict["temperature"] = config.temperature
+        log_dict["internal"] = internal
+
+        # Temporary
+        log_dict["ai"] = ""
+        log_dict["duration"] = 0
+        log_dict["tokens_per_second"] = 0
+
+        messages: list[dict[str, Any]] = []
+
+        if config.system:
+            system = system_prompt.get_system(prompt_text)
+            messages.append({"role": "system", "content": system})
+
+        if config.memory_tool == "yes":
+            try:
+                memories = self.memory_list_files()
+
+                memory_block = {
+                    "role": "system",
+                    "content": f"Current memory files status: {json.dumps(memories, indent=2)}",
+                    "cache_control": {"type": "ephemeral"},
+                }
+
+                messages.append(memory_block)
+            except Exception:
+                pass
+
+        history_items = []
+
+        if tabconvo.convo.items and config.history and (not no_history):
+            history_items = tabconvo.convo.items
+
+        if history_items:
+            if history_cutoff >= 0:
+                history_items = history_items[:history_cutoff]
+
+            for item in history_items[-abs(config.history) :]:
+                user_value = getattr(item, "user", "")
+                ai_value = getattr(item, "ai", "")
+
+                if args.strip_thoughts:
+                    ai_value = utils.strip_thoughts(ai_value)
+
+                if (not user_value) or (not ai_value):
+                    continue
+
+                if self.long_url(user_value) or self.long_url(ai_value):
+                    continue
+
+                messages.append(
+                    {"role": "user", "content": utils.replace_keywords(user_value)}
+                )
+
+                messages.append({"role": "assistant", "content": ai_value})
+
+        prompt_text = utils.replace_keywords(prompt_text)
+
+        if (not prompt_text) and (not prompt_files):
+            return None
+
+        tab_files = []
+        image_files = []
+        text_files = []
+
+        for pf in prompt_files:
+            is_tab = False
+            is_image = False
+            ext = Path(pf).suffix.lower()
+
+            if utils.is_tab_page(pf):
+                is_tab = True
+            elif ext in [".png", ".jpg", ".jpeg", ".webp", ".gif"]:
+                is_image = True
+            elif utils.is_url(pf):
+                if any(
+                    pf.lower().endswith(e)
+                    for e in [".png", ".jpg", ".jpeg", ".webp", ".gif"]
+                ):
+                    is_image = True
+
+            if is_tab:
+                tab_files.append(pf)
+            elif is_image:
+                image_files.append(pf)
+            else:
+                text_files.append(pf)
+
+        combined_tab_text = ""
+
+        for tbf in tab_files:
+            ref_conv_id, ref_conv_mode = utils.extract_tab_page(tbf)
+
+            if not ref_conv_id:
+                continue
+
+            from .session import session
+
+            convo = session.get_conversation(ref_conv_id)
+
+            if convo:
+                tb_items = convo.items
+
+                if tb_items:
+                    if ref_conv_mode == "first":
+                        tb_items = tb_items[:1]
+                    elif ref_conv_mode == "last":
+                        tb_items = tb_items[-1:]
+
+                    combined_tab_text += "The following is a past conversation provided to you as context:\n\n"
+
+                    for rfi in tb_items:
+                        combined_tab_text += f"User: {rfi.user}\n\n"
+                        combined_tab_text += f"AI: {rfi.ai}\n\n"
+
+                    combined_tab_text += "--- End of conversation ---\n\n"
+
+        if combined_tab_text:
+            messages.append({"role": "user", "content": combined_tab_text.strip()})
+
+        for tf in text_files:
+            file_text = self.read_file(tf)
+
+            if file_text:
+                content = f"The following is a file: {tf}\n\n{file_text}\n\n--- End of file ---"
+                messages.append({"role": "user", "content": content})
+
+        ptext = prompt_text
+
+        if internal:
+            ptext = f"{internal}\n{ptext}"
+
+        if image_files:
+            content_items = []
+
+            for img in image_files:
+                if not utils.is_url(img):
+                    converted = self.image_to_base64(img)
+
+                    if not converted:
+                        return None
+
+                    img_url = converted
+                else:
+                    img_url = img
+
+                content_items.append(
+                    {"type": "image_url", "image_url": {"url": img_url}}
+                )
+
+            content_items.append({"type": "text", "text": ptext})
+            messages.append({"role": "user", "content": content_items})
+        else:
+            messages.append({"role": "user", "content": ptext})
+
+        o_text = prompt_user if prompt_user else original_text
+
+        if not prompt_user:
+            prompt_user = prompt_text
+
+        display.prompt(
+            "user",
+            text=prompt_user,
+            tab_id=tab_id,
+            original=o_text,
+            files=original_files,
+            model=model,
+        )
+
+        display.prompt(
+            "ai",
+            text=args.thinking_text,
+            tab_id=tab_id,
+            model=model,
+        )
+
+        convo_item = tabconvo.convo.add(log_dict)
+        display.stream_started(tab_id)
+        return messages, convo_item
+
+    def do_stream(
+        self,
+        job: Job,
+        stop_event: threading.Event,
+        prepared: tuple[list[dict[str, str]], Item],
+    ) -> None:
+        import litellm
+        from litellm import completion
+        from litellm.exceptions import AuthenticationError
+
+        litellm.telemetry = False
+        litellm.drop_params = True
+        litellm.suppress_debug_info = not args.debug
+
+        if args.debug:
+            litellm._turn_on_debug()  # type: ignore
+
+        if not prepared:
+            return
+
+        model = job.model
+        tab_id = job.tab_id
+
+        if not model:
+            return
+
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return
+
+        files = job.prompt.get("files", [])
+
+        if files:
+            for f in files:
+                filesctrl.add_file(f)
+
+            if args.clear_files_on_submit:
+                filecontrol.clear()
+
+        now = utils.now()
+        messages, convo_item = prepared
+
+        with self.lock:
+            self.stream_loading_tabs.add(tab_id)
+
+        if args.auto_title:
+            if len(tabconvo.convo.items) == 1:
+                if not tabconvo.tab.named:
+                    threading.Thread(
+                        target=lambda: self.generate_title(tab_id, job, model),
+                        daemon=True,
+                    ).start()
+
+        models_to_try = [model]
+
+        if job.fallbacks:
+            models_to_try.extend(
+                fb_model for fb_model in self.get_models() if fb_model != model
+            )
+
+        output: ModelResponse | CustomStreamWrapper | Any | None = None
+        removed_tools = False
+        ans = ""
+        start_gen = 0.0
+        response_models: set[str] = set()
+        last_error: BaseException | None = None
+        current_model = model
+
+        for current_model in models_to_try:
+            if stop_event.is_set():
+                break
+
+            if current_model != model:
+                if not self.get_api_keys(job, current_model, show_error=False):
+                    continue
+
+            job.model = current_model
+
+            gen_config = self.get_gen_config(
+                messages, current_model, tab_id=tab_id, prompt=job.prompt
+            )
+
+            removed_tools = False
+            last_error = None
+
+            try:
+                output = completion(
+                    **gen_config,
+                    timeout=args.stream_timeout,
+                )
+            except AuthenticationError as e:
+                last_error = e
+
+                if current_model == models_to_try[-1]:
+                    utils.error(e)
+
+                continue
+            except BaseException as e:
+                last_error = e
+
+                if "tools" in gen_config and self.tools_not_supported(e):
+                    del gen_config["tools"]
+
+                    if "tool_choice" in gen_config:
+                        del gen_config["tool_choice"]
+
+                    try:
+                        output = completion(
+                            **gen_config,
+                            timeout=args.stream_timeout,
+                        )
+
+                        removed_tools = True
+                    except BaseException as e2:
+                        last_error = e2
+
+                        if current_model == models_to_try[-1]:
+                            utils.error(e2)
+
+                        continue
+                else:
+                    if current_model == models_to_try[-1]:
+                        utils.error(e)
+
+                    continue
+
+            if stop_event.is_set():
+                break
+
+            if not output:
+                continue
+
+            try:
+                ans, start_gen, response_models = self.process_stream(
+                    output, job, stop_event, messages
+                )
+            except BaseException as e:
+                last_error = e
+
+                if current_model == models_to_try[-1]:
+                    utils.error(e)
+
+                continue
+
+            break
+
+        with self.lock:
+            self.stream_loading_tabs.discard(tab_id)
+
+        if last_error and (not ans) and (not response_models):
+            if isinstance(last_error, AuthenticationError):
+                if self.model_is_custom(job.model):
+                    api_base = self.get_gen_config(
+                        messages, job.model, tab_id=tab_id, prompt=job.prompt
+                    ).get("api_base", "")
+
+                    app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
+                else:
+                    app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))  # type: ignore
+
+                    app.root.after(
+                        0,
+                        lambda t=tab_id: display.print(  # type: ignore
+                            app.lang("model_auth_error"), tab_id=t
+                        ),
+                    )
+            else:
+                app.root.after(
+                    0,
+                    lambda e=last_error, t=tab_id: display.print(  # type: ignore
+                        f"Error: {e}",
+                        tab_id=t,
+                    ),
+                )
+
+            return
+
+        if stop_event.is_set():  # <-- local event
+            return
+
+        res = self.clean_response(ans)
+        now_2 = utils.now()
+
+        if res:
+            convo_item.model = current_model
+            duration = now_2 - now
+            convo_item.ai = res
+            convo_item.duration = duration
+            tps_duration = duration
+
+            if start_gen > 0:
+                stream_duration = now_2 - start_gen
+
+                if stream_duration > 0.2:
+                    tps_duration = stream_duration
+
+            tokens_per_second = self.calculate_tokens_per_second(
+                res, tps_duration, current_model
+            )
+
+            if tokens_per_second is not None:
+                try:
+                    convo_item.tokens_per_second = tokens_per_second
+                except Exception:
+                    pass
+
+            tabconvo.convo.update()
+            self.last_response = res
+
+            if args.durations:
+                word = utils.singular_or_plural(
+                    duration, app.lang("time_second"), app.lang("time_seconds")
+                )
+
+                display.print(
+                    f"{app.lang('duration')}: {duration:.2f} {word}", tab_id=tab_id
+                )
+
+        if removed_tools and args.debug:
+            display.print("(Tools were removed for this to work)", tab_id=tab_id)
+
+        if args.auto_last_model:
+            modelcontrol.add_model(current_model)
+
+        self.stream_date = now_2
+
+    def process_stream(
+        self,
+        output: ModelResponse | CustomStreamWrapper,
+        job: Job,
+        stop_event: threading.Event,
+        messages: list[dict[str, Any]],
+        iteration: int = 0,
+        is_nested: bool = False,
+    ) -> tuple[str, float, set[str]]:
+        from litellm.exceptions import (
+            InternalServerError,
+            NotFoundError,
+            RateLimitError,
+            Timeout,
+        )
+
+        tab_id = job.tab_id
+        broken = False
+        in_thinking_block = False
+        in_literal_thinking_block = False
+        literal_thinking_pending = ""
+        first_content = False
+        first_token_time = 0.0
+        token_printed = False
+        buffer_date = 0.0
+        tokens: list[str] = []
+        reasoning_tokens: list[str] = []
+        buffer: list[str] = []
+        tool_calls_buffer: ToolCallsBuffer = {}
+        has_tool_calls = False
+        response_models: set[str] = set()
+        max_tokens_reached = False
+
+        def print_buffer() -> None:
+            if not len(buffer):
+                return
+
+            display.insert(
+                "".join(buffer),
+                tab_id=tab_id,
+                to_bottom=args.auto_scroll,
+            )
+
+            buffer.clear()
+
+        def is_whitespace_only(token: str) -> bool:
+            return (token != "\n") and (not token.strip())
+
+        def add_token(new_token: str) -> None:
+            if (new_token == "\n") and (len(tokens) >= 2):
+                if (tokens[-2] == "\n") and is_whitespace_only(tokens[-1]):
+                    tokens.pop()
+
+            if (new_token == "\n") and (len(tokens) >= 2):
+                if (tokens[-1] == "\n") and (tokens[-2] == "\n"):
+                    return
+
+            tokens.append(new_token)
+
+        try:
+            for chunk in output:
+                if stop_event.is_set():  # <-- local event
+                    broken = True
+                    break
+
+                if not chunk:
+                    continue
+
+                chunk_model = getattr(chunk, "model", None)
+
+                if chunk_model:
+                    response_models.add(chunk_model)
+
+                tokens_to_process: list[str] = []
+                choices = getattr(chunk, "choices", None)
+
+                if choices:
+                    delta = choices[0].delta
+
+                    if hasattr(delta, "tool_calls") and delta.tool_calls:
+                        for tool_call in delta.tool_calls:
+                            index = getattr(tool_call, "index", None)
+
+                            if index is not None:
+                                str_index = str(index)
+                            else:
+                                str_index = "0"
+
+                            has_tool_calls = True
+
+                            if str_index not in tool_calls_buffer:
+                                tool_calls_buffer[str_index] = {
+                                    "id": "",
+                                    "type": "function",
+                                    "function": {"name": "", "arguments": ""},
+                                }
+
+                            if hasattr(tool_call, "id") and tool_call.id:
+                                tool_calls_buffer[str_index]["id"] = tool_call.id
+
+                            if hasattr(tool_call, "function") and tool_call.function:
+                                if (
+                                    hasattr(tool_call.function, "name")
+                                    and tool_call.function.name
+                                ):
+                                    current_name = tool_calls_buffer[str_index][
+                                        "function"
+                                    ]["name"]
+
+                                    name_part = tool_call.function.name
+
+                                    if name_part.startswith(current_name):
+                                        tool_calls_buffer[str_index]["function"][
+                                            "name"
+                                        ] = name_part
+                                    elif not current_name.endswith(name_part):
+                                        tool_calls_buffer[str_index]["function"][
+                                            "name"
+                                        ] += name_part
+
+                                if (
+                                    hasattr(tool_call.function, "arguments")
+                                    and tool_call.function.arguments
+                                ):
+                                    tool_calls_buffer[str_index]["function"][
+                                        "arguments"
+                                    ] += tool_call.function.arguments
+
+                    if hasattr(delta, "reasoning_content") and delta.reasoning_content:
+                        reasoning_tokens.append(delta.reasoning_content)
+
+                        if args.show_thinking:
+                            if not in_thinking_block:
+                                in_thinking_block = True
+                                tokens_to_process.append("<think>\n")
+
+                            tokens_to_process.append(delta.reasoning_content)
+                        else:
+                            in_thinking_block = True
+
+                    if hasattr(delta, "content") and delta.content:
+                        if in_thinking_block:
+                            in_thinking_block = False
+
+                            if args.show_thinking:
+                                tokens_to_process.append("\n</think>\n")
+
+                        content = delta.content
+
+                        if not args.show_thinking:
+                            (
+                                content,
+                                in_literal_thinking_block,
+                                literal_thinking_pending,
+                            ) = self.filter_hidden_thinking(
+                                content,
+                                in_literal_thinking_block,
+                                literal_thinking_pending,
+                            )
+
+                        if content:
+                            tokens_to_process.append(content)
+
+                    finish_reason = getattr(choices[0], "finish_reason", None)
+
+                    if finish_reason == "length":
+                        max_tokens_reached = True
+                else:
+                    continue
+
+                for token in tokens_to_process:
+                    if token:
+                        if not first_content and not is_nested:
+                            display.remove_last_ai(tab_id)
+                            display.prompt("ai", tab_id=tab_id, model=job.model)
+                            first_content = True
+                            first_token_time = utils.now()
+
+                        if token == "\n":
+                            if not token_printed:
+                                continue
+
+                        c_token = token
+
+                        if not token_printed:
+                            c_token = token.lstrip()
+                            token_printed = True
+
+                        add_token(c_token)
+                        buffer.append(c_token)
+                        now = utils.now()
+
+                        if (now - buffer_date) >= args.delay:
+                            print_buffer()
+                            buffer_date = now
+
+            if in_thinking_block and args.show_thinking:
+                closing_tag = "\n</think>\n"
+                add_token(closing_tag)
+                buffer.append(closing_tag)
+
+            if not args.show_thinking:
+                remaining, in_literal_thinking_block, literal_thinking_pending = (
+                    self.filter_hidden_thinking(
+                        "",
+                        in_literal_thinking_block,
+                        literal_thinking_pending,
+                        final=True,
+                    )
+                )
+
+                if remaining:
+                    add_token(remaining)
+                    buffer.append(remaining)
+
+            if tool_calls_buffer and has_tool_calls and (not broken):
+                print_buffer()
+
+                if not first_content and not is_nested:
+                    desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
+
+                    if not desc:
+                        desc = "Using tools..."
+
+                    display.remove_last_ai(tab_id)
+                    display.prompt("ai", text=desc, tab_id=tab_id, model=job.model)
+
+                content_str = "".join(tokens)
+                reasoning_str = "".join(reasoning_tokens)
+
+                tool_response, tool_models, was_streamed = self.handle_tool_calls(
+                    tool_calls_buffer,
+                    job,
+                    messages,
+                    stop_event,
+                    content=content_str,
+                    reasoning_content=reasoning_str,
+                    iteration=iteration,
+                    first_content=first_content,
+                    is_nested=is_nested,
+                )
+
+                response_models.update(tool_models)
+
+                if tool_response:
+                    if not was_streamed:
+                        if not first_content and not is_nested:
+                            display.remove_last_ai(tab_id)
+                            display.prompt("ai", tab_id=tab_id, model=job.model)
+                            first_content = True
+                        elif (
+                            content_str
+                            and (not content_str[-1].isspace())
+                            and (not tool_response[0].isspace())
+                        ):
+                            tool_response = " " + tool_response
+
+                        display.insert(
+                            tool_response,
+                            tab_id=tab_id,
+                            to_bottom=args.auto_scroll,
+                        )
+                    else:
+                        first_content = True
+
+                    tokens.append(tool_response)
+                elif not first_content and not is_nested:
+                    if not stop_event.is_set():
+                        display.remove_last_ai(tab_id)
+                        display.prompt("ai", tab_id=tab_id, model=job.model)
+                        first_content = True
+
+        except InternalServerError as e:
+            if not tokens and not tool_calls_buffer:
+                raise
+
+            utils.error(e)
+
+            display.print(
+                app.lang("model_overloaded"),
+                tab_id=tab_id,
+            )
+
+            broken = True
+        except NotFoundError as e:
+            if not tokens and not tool_calls_buffer:
+                raise
+
+            utils.error(e)
+
+            display.print(
+                app.lang("model_not_found"),
+                tab_id=tab_id,
+            )
+
+            broken = True
+        except RateLimitError as e:
+            if not tokens and not tool_calls_buffer:
+                raise
+
+            utils.error(e)
+
+            display.print(
+                app.lang("model_rate_limit"),
+                tab_id=tab_id,
+            )
+
+            broken = True
+        except Timeout as e:
+            if not tokens and not tool_calls_buffer:
+                raise
+
+            utils.error(e)
+
+            display.print(
+                app.lang("model_timeout"),
+                tab_id=tab_id,
+            )
+
+            broken = True
+        except BaseException as e:
+            if not tokens and not tool_calls_buffer:
+                raise
+
+            utils.error(e)
+
+            display.print(
+                f"Error: {e}",
+                tab_id=tab_id,
+            )
+
+            broken = True
+
+        if not broken:
+            print_buffer()
+
+            if max_tokens_reached:
+                display.print(app.lang("model_max_tokens"), tab_id=tab_id)
+
+        return "".join(tokens), first_token_time, response_models
+
+    def stop_stream(self, tab_id: str | None = None, restarting: bool = False) -> None:
+        if tab_id is None:
+            tab_id = display.current_tab
+
+        with self.lock:
+            event = self.stop_events.get(tab_id)
+            thread = self.stream_threads.get(tab_id)
+            was_streaming = tab_id in self.streaming_tabs
+
+        if event is not None:
+            event.set()
+
+        was_running = False
+
+        if thread and thread.is_alive():
+            was_running = True
+
+            if args.model_feedback and (not args.quiet):
+                display.print(app.lang("model_interrupted"))
+
+            app.on_stop_requested()
+
+        with self.lock:
+            self.stop_events.pop(tab_id, None)
+            self.stream_threads.pop(tab_id, None)
+            self.streaming_tabs.discard(tab_id)
+            self.stream_loading_tabs.discard(tab_id)
+
+        if not restarting:
+            if was_streaming or was_running:
+                display.stream_ended(tab_id)
+                app.on_stream_ended(tab_id)
+
+    def stop_all_streams(self) -> None:
+        with self.lock:
+            events = list(self.stop_events.values())
+            stream_threads = bool(self.stream_threads)
+            streaming_tabs = list(self.streaming_tabs)
+            self.streaming_tabs.clear()
+            self.stream_loading_tabs.clear()
+            self.stop_events.clear()
+            self.stream_threads.clear()
+
+        for event in events:
+            event.set()
+
+        if stream_threads and args.model_feedback and (not args.quiet):
+            display.print(app.lang("model_interrupted"))
+            app.on_stop_requested()
+
+        for tab_id in streaming_tabs:
+            display.stream_ended(tab_id)
+            app.on_stream_ended(tab_id)
+
+    def stream(self, prompt: PromptArg, tab_id: str | None = None) -> None:
+        if not tab_id:
+            tab_id = display.current_tab
+
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return
+
+        if tabconvo.tab.mode == "ignore":
+            return
+
+        num_items = len(tabconvo.convo.items)
+
+        if num_items >= args.max_items:
+            display.print(
+                app.lang("tab_limit"),
+                tab_id=tab_id,
+            )
+
+            return
+
+        model = prompt.get("model", "")
+        all_models = self.get_models()
+
+        if not all_models:
+            return
+
+        if model == "all":
+            models = all_models
+        elif isinstance(model, list):
+            models = model
+        elif model:
+            models = [model]
+        else:
+            models = [all_models[0]]
+
+        if not models:
+            return
+
+        config.model_changed_by_user = False
+
+        if len(models) == 1:
+            job = Job(tab_id, prompt, models[0], multiple=False)
+            self.use_model(job)
+        else:
+            for model in models:
+                new_tab_id = display.make_tab(no_intro=True)
+                job = Job(new_tab_id, prompt.copy(), model, multiple=True)
+                self.use_model(job)
+
+    def generate_title(self, tab_id: str, job: Job, model: str) -> None:
+        import litellm
+
+        prompt = job.prompt.get("text", "").strip()
+
+        if not prompt:
+            return
+
+        prompt = prompt[: self.max_title_prompt].strip()
+
+        try:
+            target_model = args.title_model if args.title_model else model
+            models_to_try = [target_model]
+
+            if job.fallbacks and not args.title_model:
+                models_to_try.extend(
+                    fb_model
+                    for fb_model in self.get_models()
+                    if fb_model != target_model
+                )
+
+            title_messages = [
+                {
+                    "role": "system",
+                    "content": "Generate a short 1-8 word label that describes the TOPIC or SUBJECT of the user's request. Do not answer the question. Summarize what the conversation is about. Return ONLY the title, without quotes, explanations, or punctuation. Use the same language as the user's prompt. If it's a question don't answer what you think the answer or topic is, focus on what the question was.",
+                },
+                {"role": "user", "content": prompt},
+            ]
+
+            def try_generate(current_model: str) -> bool:
+                if not self.get_api_keys(job, current_model, show_error=False):
+                    return False
+
+                try:
+                    gen_config = self.get_gen_config(
+                        title_messages, current_model, tab_id=None, prompt=job.prompt
+                    )
+
+                    gen_config["stream"] = False
+                    gen_config.pop("tools", None)
+                    gen_config.pop("tool_choice", None)
+                    response = litellm.completion(**gen_config)
+                    choices = getattr(response, "choices", None)
+
+                    if choices and choices[0]:
+                        message = choices[0].message
+                        content = getattr(message, "content", "")
+
+                        if content:
+                            title = content.strip().strip('"').strip("'")
+
+                            if title:
+                                app.root.after(
+                                    0,
+                                    lambda t=tab_id, txt=title: display.do_rename_tab(  # type: ignore
+                                        t, txt, is_auto=True
+                                    ),
+                                )
+
+                                return True
+                except Exception as e:
+                    utils.error(f"Title generation failed with {current_model}: {e}")
+
+                return False
+
+            for current_model in models_to_try:
+                if try_generate(current_model):
+                    return
+        except Exception as e:
+            utils.error(e)
+
+    def get_gen_config(
+        self,
+        messages: list[dict[str, Any]],
+        model: str,
+        tab_id: str | None = None,
+        prompt: PromptArg | None = None,
+    ) -> dict[str, Any]:
+        gen_config = {
+            "messages": messages,
+            "stream": True,
+            "temperature": config.temperature,
+            "seed": config.seed,
+            "stop": self.get_stop_list(),
+        }
+
+        if config.max_tokens:
+            gen_config["max_tokens"] = config.max_tokens
+
+        if self.model_is_gpt(model) or self.model_is_openrouter(model):
+            gen_config.pop("stop", None)
+
+        gen_config["tool_choice"] = "auto"
+        tools: list[Any] = []
+
+        if config.search_tool == "yes":
+            tools.extend(self.search_tool_def)
+
+        if config.image_tool == "yes":
+            tools.extend(self.image_tool_def)
+
+        if config.memory_tool == "yes":
+            tools.extend(self.memory_tool_def)
+
+        if config.document_tool == "yes":
+            tools.extend(self.document_tool_def)
+
+        if config.clipboard_tool == "yes":
+            tools.extend(self.clipboard_tool_def)
+
+        if prompt and "custom_tools" in prompt:
+            tools.extend(prompt["custom_tools"])
+
+        if tools:
+            gen_config["tools"] = tools
+        else:
+            del gen_config["tool_choice"]
+
+        provider = self.get_provider(model)
+
+        if self.model_is_openrouter(model):
+            gen_config["model"] = model
+        elif self.model_is_custom(model):
+            if "::" in model:
+                if model.endswith(".gguf"):
+                    model = model.replace(".gguf", "")
+
+                base_part, specific_model = model.split("::", 1)
+                api_base = base_part.rstrip("/")
+
+                if not api_base.endswith("/v1"):
+                    api_base += "/v1"
+
+                actual_model = specific_model.strip()
+                custom_key = self.get_custom_key(api_base)
+            else:
+                api_base = model.rstrip("/")
+                actual_model = "custom"
+                fetch_base = api_base
+
+                if not fetch_base.endswith("/v1"):
+                    fetch_base += "/v1"
+
+                api_base = fetch_base
+                custom_key = self.get_custom_key(fetch_base)
+
+                try:
+                    headers = {}
+
+                    if custom_key != "dummy":
+                        headers["Authorization"] = f"Bearer {custom_key}"
+
+                    resp = requests.get(
+                        f"{fetch_base}/models", timeout=3, headers=headers
+                    )
+
+                    if resp.status_code == 200:
+                        data = resp.json()
+
+                        if "data" in data and len(data["data"]) > 0:
+                            actual_model = data["data"][0].get("id", "custom")
+                except Exception as e:
+                    utils.error(f"Failed to fetch models from custom endpoint: {e}")
+
+            gen_config["model"] = f"openai/{actual_model}"
+            gen_config["api_base"] = api_base
+            gen_config["api_key"] = custom_key
+            gen_config.pop("tools", None)
+            gen_config.pop("tool_choice", None)
+        else:
+            gen_config["model"] = f"{provider}/{model}"
+
+        if self.model_is_kimi(model):
+            gen_config.pop("temperature", None)
+
+        return gen_config
+
+    def prompt(self, text: str, tab_id: str | None = None) -> None:
+        self.stream({"text": text}, tab_id=tab_id)
+
+    def clean_response(self, res: str) -> str:
+        res = res.strip()
+        tag = "</think>"
+        idx = res.find(tag)
+
+        if idx == -1:
+            return res
+
+        end = idx + len(tag)
+        before = res[:end]
+        after = res[end:].strip()
+
+        if after:
+            return f"{before}\n\n{after}"
+
+        return before
+
+    def calculate_tokens_per_second(
+        self, text: str, duration: float, model: str
+    ) -> float | None:
+        if (not text) or (duration <= 0):
+            return None
+
+        tokens = self.count_tokens(text, model)
+
+        if not tokens:
+            return None
+
+        try:
+            return round(tokens / duration, 2)
+        except BaseException:
+            return None
+
+    def count_tokens(self, text: str, model: str) -> int | None:
+        import tiktoken
+
+        if not text:
+            return None
+
+        try:
+            encoder = tiktoken.encoding_for_model(model)
+            return len(encoder.encode(text))
+        except BaseException:
+            pass
+
+        try:
+            return len(text.split())
+        except BaseException:
+            return None
+
+    def filter_hidden_thinking(
+        self,
+        content: str,
+        in_block: bool,
+        pending: str,
+        final: bool = False,
+    ) -> tuple[str, bool, str]:
+        open_tag = "<think>"
+        close_tag = "</think>"
+        data = pending + content
+        visible = []
+        pending = ""
+
+        while data:
+            tag = close_tag if in_block else open_tag
+            index = data.find(tag)
+
+            if index >= 0:
+                if not in_block:
+                    visible.append(data[:index])
+
+                data = data[index + len(tag) :]
+                in_block = not in_block
+                continue
+
+            prefix_length = 0
+
+            if not final:
+                max_prefix = min(len(data), len(tag) - 1)
+
+                for length in range(max_prefix, 0, -1):
+                    if tag.startswith(data[-length:]):
+                        prefix_length = length
+                        break
+
+            if prefix_length:
+                body = data[:-prefix_length]
+                pending = data[-prefix_length:]
+            else:
+                body = data
+
+            if not in_block:
+                visible.append(body)
+
+            break
+
+        return "".join(visible), in_block, pending
