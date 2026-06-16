@@ -663,12 +663,6 @@ class ToolHandler:
             if not tool_messages:
                 return "", response_models, False
 
-            terminal_tool_names = {"write_clipboard"}
-
-            if all(tm["name"] in terminal_tool_names for tm in tool_messages):
-                response = "\n".join(str(tm["content"]) for tm in tool_messages)
-                return response, response_models, False
-
             if len(tool_calls) == 1:
                 name = tool_calls[0]["function"]["name"]
 
@@ -699,6 +693,10 @@ class ToolHandler:
                 tc["function"]["name"] == "web_search" for tc in tool_calls
             )
 
+            has_write_clipboard = any(
+                tc["function"]["name"] == "write_clipboard" for tc in tool_calls
+            )
+
             if has_web_search:
                 follow_up_prompt = (
                     f"Based on the web search results provided above, please provide a comprehensive and detailed "
@@ -708,6 +706,8 @@ class ToolHandler:
                     f"If you need more information, you can perform another search or visit specific URLs. "
                     f"Otherwise, provide your final answer."
                 )
+            elif has_write_clipboard:
+                follow_up_prompt = f'The clipboard has already been updated successfully. Do not call write_clipboard again. Now provide the final response to the user\'s request: "{original_question}".'
             else:
                 follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}". If you need more information, you can use the tools again.'
 
@@ -721,6 +721,17 @@ class ToolHandler:
             gen_config = self.models.get_gen_config(
                 messages, model, tab_id=tab_id, prompt=job.prompt
             )
+
+            if has_write_clipboard and "tools" in gen_config:
+                gen_config["tools"] = [
+                    tool
+                    for tool in gen_config["tools"]
+                    if tool.get("function", {}).get("name") != "write_clipboard"
+                ]
+
+                if not gen_config["tools"]:
+                    gen_config.pop("tools", None)
+                    gen_config.pop("tool_choice", None)
 
             gen_config["stream"] = True
             created_docs = []
