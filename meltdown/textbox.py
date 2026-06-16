@@ -191,13 +191,10 @@ class TextBox(TextInput):
 
         self.dialog.root.grid_columnconfigure(0, weight=1)
         self.dialog.root.grid_rowconfigure(0, weight=1)
-
         self.dialog.main.grid_columnconfigure(0, weight=1)
         self.dialog.main.grid_rowconfigure(0, weight=1)
-
         self.dialog.container.grid_columnconfigure(0, weight=1)
         self.dialog.container.grid_rowconfigure(1, weight=1)
-
         self.dialog.top_frame.grid_columnconfigure(0, weight=1)
         self.dialog.top_frame.grid_rowconfigure(0, weight=1)
 
