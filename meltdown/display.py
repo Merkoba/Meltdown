@@ -307,7 +307,11 @@ class Display:
 
     def select_middle_tab(self) -> Any:
         num = len(self.book.pages)
-        middle = min(num, max(0, num // 2))
+
+        if num <= 0:
+            return None
+
+        middle = (num + 1) // 2
         return self.select_tab_by_number(middle)
 
     def select_tab_by_string(self, what: str) -> None:
@@ -1467,7 +1471,16 @@ class Display:
         if args.tooltip_count:
             parts.append(f"({num_items})")
 
-        text = text.strip().lstrip("<think>").strip()
+        text = text.strip()
+
+        if text.startswith("<think>"):
+            end = text.find("</think>")
+
+            if end >= 0:
+                text = text[end + len("</think>") :].strip()
+            else:
+                text = text[len("<think>") :].strip()
+
         parts.append(text)
         sparts = [str(x) for x in parts]
         return " ".join(sparts).strip()
@@ -1628,6 +1641,7 @@ class Display:
         generic: bool = False,
         name_user: str = "",
         name_ai: str = "",
+        tab_id: str | None = None,
         data: dict[str, Any] | None = None,
     ) -> str:
         name = ""
@@ -1655,7 +1669,14 @@ class Display:
         avatar = getattr(config, f"avatar_{who}")
         marker = Output.marker_space
         d = utils.delimiter()
-        colons = f"{marker}{d}{marker}"
+        colons = ""
+
+        if put_colons:
+            if colon_space:
+                colons = f"{marker}{d}{marker}"
+            else:
+                colons = d
+
         prompt = ""
 
         if args.avatars and show_avatar and avatar:
@@ -1666,7 +1687,7 @@ class Display:
         prepend = ""
 
         if args.item_numbers:
-            number = self.num_user_prompts()
+            number = self.num_user_prompts(tab_id)
             prepend = f"({number + 1})"
 
         if prepend:
@@ -1674,8 +1695,11 @@ class Display:
         else:
             text = prompt
 
-        # Add invisible markers
-        umarker = Output.get_marker(who)
+        umarker = ""
+
+        if markers:
+            umarker = Output.get_marker(who)
+
         return f"{umarker}{text}"
 
     def filter_text(self, tab_id: str | None = None, text: str = "") -> None:

@@ -1084,7 +1084,7 @@ class Output(tk.Text):
     def prompt(self, who: str, data: dict[str, Any] | None = None) -> None:
         from .display import display
 
-        prompt = display.get_prompt(who, data=data)
+        prompt = display.get_prompt(who, tab_id=self.tab_id, data=data)
         self.print(prompt)
         start_index = self.index(f"end - {len(prompt) + 1}c")
         d = utils.delimiter()
