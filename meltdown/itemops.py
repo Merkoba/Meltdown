@@ -215,7 +215,7 @@ class ItemOps:
         def run() -> None:
             if program:
                 memory.set_value("last_program", program)
-                app.run_program(program, text)
+                app.run_text_program(program, text)
 
         if program:
             run()

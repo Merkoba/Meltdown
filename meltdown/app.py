@@ -455,15 +455,23 @@ class App:
 
         return opener
 
-    def run_command(self, cmd: list[str]) -> None:
+    def run_command(self, cmd: list[str], stdin: str | None = None) -> None:
+        pipe = subprocess.PIPE if stdin is not None else None
+
         try:
-            subprocess.Popen(
+            proc = subprocess.Popen(
                 cmd,
+                stdin=pipe,
                 start_new_session=True,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.STDOUT,
+                text=True,
                 env=self.get_env(),
             )
+
+            if proc.stdin and stdin is not None:
+                proc.stdin.write(stdin)
+                proc.stdin.close()
         except BaseException as e:
             utils.error(e)
 
@@ -502,6 +510,25 @@ class App:
         items = cmd.split(" ")
         items = list(filter(None, items))
         items.append(text)
+        app.run_command(items)
+
+    def run_text_program(self, cmd: str, text: str) -> None:
+        items = cmd.split(" ")
+        items = list(filter(None, items))
+        has_placeholder = False
+
+        for index, item in enumerate(items):
+            if "{text}" in item:
+                items[index] = item.replace("{text}", text)
+                has_placeholder = True
+
+        if not has_placeholder:
+            if "-i" in items or "--stdin" in items:
+                app.run_command(items, stdin=text)
+                return
+
+            items.append(text)
+
         app.run_command(items)
 
     def open_url(self, url: str) -> None:
