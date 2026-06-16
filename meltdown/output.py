@@ -1010,6 +1010,8 @@ class Output(tk.Text):
         self.update_size_after = app.root.after(100, lambda: self.do_update_size())
 
     def do_update_size(self) -> None:
+        self.update_size_after = ""
+
         try:
             for snippet in self.snippets:
                 snippet.update_size()
@@ -1125,28 +1127,24 @@ class Output(tk.Text):
         if char == "\n":
             return ""
 
-        cur_line, cur_char = map(int, str(current_index).split("."))
         ranges = event.widget.tag_ranges(tag)
 
         for i in range(0, len(ranges), 2):
             start, end = ranges[i], ranges[i + 1]
-            start_line, start_char = map(int, str(start).split("."))
-            end_line, end_char = map(int, str(end).split("."))
 
-            # If the current index is within the start and end range
-            if start_line <= cur_line <= end_line:
-                if cur_line == start_line and cur_char < start_char:
-                    continue  # Skip if the cursor is before the start of the tagged text on the same line
-                if cur_line == end_line and cur_char > end_char:
-                    continue  # Skip if the cursor is after the end of the tagged text on the same line
+            if (
+                event.widget.compare(start, "<=", current_index)
+                and event.widget.compare(current_index, "<", end)
+            ):
+                cur_line = int(str(current_index).split(".")[0])
+                start_line = int(str(start).split(".")[0])
 
                 tagged_text = event.widget.get(start, end)
                 tagged_lines = tagged_text.split("\n")
 
-                # Return the line of the tagged text that the cursor is on
                 return tagged_lines[cur_line - start_line] or ""
 
-        return ""  # Return an empty string if no tagged word is found
+        return ""
 
     def get_link_url(self, event: Any) -> str | None:
         from .markdown import Markdown
@@ -1158,6 +1156,17 @@ class Output(tk.Text):
             return Markdown.get_url(link_tag)
 
         return None
+
+    def get_action_tag(self, tags: tuple[str, ...]) -> str:
+        for tag in tags:
+            if tag in self.word_tags:
+                return tag
+
+        for tag in ("url", "path", "link", "list", "uselink", "tablink"):
+            if tag in tags:
+                return tag
+
+        return ""
 
     def get_selected_text(self, widget: tk.Text | None = None) -> str:
         if not widget:
@@ -1245,9 +1254,10 @@ class Output(tk.Text):
         seltext = self.get_selected_text(widget)
         tags = widget.tag_names(current_index)
         tag_words = ""
+        tag = self.get_action_tag(tags)
 
-        if tags:
-            tag_words = self.get_tagwords(tags[0], event).strip()
+        if tag:
+            tag_words = self.get_tagwords(tag, event).strip()
 
         if consider_tags:
             for tag in tags:
@@ -1301,7 +1311,16 @@ class Output(tk.Text):
         current_index = self.index(tk.CURRENT)
         line = int(current_index.split(".")[0])
         text = self.get(f"{line}.0", f"{line}.end")
-        Output.words = text.split(" ", 1)[1].strip()
+        parts = text.split(" ", 1)
+
+        if len(parts) < 2:
+            return
+
+        Output.words = parts[1].strip()
+
+        if not Output.words:
+            return
+
         menumanager.word_menu.show(event)
 
     def on_motion(self, event: Any) -> None:
@@ -1872,9 +1891,7 @@ class Output(tk.Text):
     def uselink_click(self, event: Any) -> None:
         from .models import models
 
-        current_index = self.index(tk.CURRENT)
-        tags = self.tag_names(current_index)
-        text = self.get_tagwords(tags[0], event).strip()
+        text = self.get_tagwords("uselink", event).strip()
 
         if not text:
             return
