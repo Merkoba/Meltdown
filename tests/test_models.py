@@ -57,27 +57,6 @@ class ModelsTest(unittest.TestCase):
         self.assertFalse(in_block)
         self.assertEqual(pending, "")
 
-    def test_instant_response_includes_reasoning_when_thinking_is_visible(self) -> None:
-        output = response("answer", reasoning_content="hidden work")
-        message = output.choices[0].message
-
-        with patch("meltdown.models.args.show_thinking", True):
-            content = self.models.message_content_with_thinking(message)
-
-        self.assertEqual(content, "<think>\nhidden work\n</think>\nanswer")
-
-    def test_instant_response_excludes_thinking_when_thinking_is_hidden(self) -> None:
-        output = response(
-            "<think>hidden work</think>answer",
-            reasoning_content="hidden work",
-        )
-        message = output.choices[0].message
-
-        with patch("meltdown.models.args.show_thinking", False):
-            content = self.models.message_content_with_thinking(message)
-
-        self.assertEqual(content, "answer")
-
     def test_memory_paths_cannot_escape_memory_directory(self) -> None:
         has_memories = hasattr(paths, "memories")
         original_memories = getattr(paths, "memories", Path())
@@ -93,6 +72,15 @@ class ModelsTest(unittest.TestCase):
                     paths.memories = original_memories
                 else:
                     del paths.memories
+
+    def test_generation_config_always_streams(self) -> None:
+        with patch("meltdown.models.config.stream", "no", create=True):
+            gen_config = self.models.get_gen_config(
+                [{"role": "user", "content": "hello"}],
+                "gpt-test",
+            )
+
+        self.assertTrue(gen_config["stream"])
 
     def test_title_generation_loads_key_for_title_model(self) -> None:
         job = Job("tab", {"text": "Title this conversation"}, "gemini-test")
@@ -175,6 +163,47 @@ class ModelsTest(unittest.TestCase):
             assistant_call["tool_calls"][0]["id"], tool_result["tool_call_id"]
         )
         self.assertIn("Unknown tool", tool_result["content"])
+        self.assertEqual(result, "done")
+        self.assertEqual(response_models, {"test-response-model"})
+
+    def test_tool_follow_up_preserves_streamed_thinking_context_once(self) -> None:
+        base_messages = [{"role": "user", "content": "search"}]
+        calls = {
+            "0": {
+                "id": "search-call",
+                "type": "function",
+                "function": {"name": "web_search", "arguments": '{"query": "x"}'},
+            }
+        }
+        job = Job("tab", {"text": "search"}, "gpt-test")
+        stop_event = threading.Event()
+
+        def get_gen_config(messages, model, tab_id=None, prompt=None):
+            return {"messages": messages, "model": model, "stream": False}
+
+        with patch.object(
+            self.models, "get_gen_config", side_effect=get_gen_config
+        ):
+            with patch.object(self.models, "execute_tool_call", return_value="result"):
+                with patch(
+                    "litellm.completion", return_value=response("done")
+                ) as completion:
+                    result, response_models = self.models.handle_tool_calls(
+                        calls,
+                        job,
+                        base_messages,
+                        stop_event,
+                        content="<think>\nhidden work\n</think>\nI should search.",
+                    )
+
+        sent_messages = completion.call_args.kwargs["messages"]
+        assistant_call = sent_messages[len(base_messages)]
+
+        self.assertEqual(
+            assistant_call["content"],
+            "<think>\nhidden work\n</think>\nI should search.",
+        )
+        self.assertNotIn("reasoning_content", assistant_call)
         self.assertEqual(result, "done")
         self.assertEqual(response_models, {"test-response-model"})
 

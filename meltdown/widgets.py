@@ -75,8 +75,6 @@ class Widgets:
         self.document_tool: ComboBux
         self.clipboard_label: tk.Label
         self.clipboard_tool: ComboBux
-        self.stream_label: tk.Label
-        self.stream: ComboBux
         self.temperature_label: tk.Label
         self.temperature: EntryBox
         self.seed_label: tk.Label
@@ -405,7 +403,6 @@ class Widgets:
         setup_combobox("memory_tool")
         setup_combobox("document_tool")
         setup_combobox("clipboard_tool")
-        setup_combobox("stream")
 
     def setup_binds(self) -> None:
         self.main_menu_button.set_bind("<Button-2>", lambda e: app.show_about())

@@ -1022,14 +1022,9 @@ class Models:
                 continue
 
             try:
-                if config.stream == "yes":
-                    ans, start_gen, response_models = self.process_stream(
-                        output, job, stop_event, messages
-                    )
-                else:
-                    ans, start_gen, response_models = self.process_instant(
-                        output, job, stop_event, messages
-                    )
+                ans, start_gen, response_models = self.process_stream(
+                    output, job, stop_event, messages
+                )
             except BaseException as e:
                 last_error = e
 
@@ -1508,95 +1503,6 @@ class Models:
             break
 
         return "".join(visible), in_block, pending
-
-    def message_content_with_thinking(self, message: Any) -> str:
-        content = getattr(message, "content", "") or ""
-        reasoning_content = getattr(message, "reasoning_content", "") or ""
-
-        if reasoning_content and args.show_thinking:
-            content = f"<think>\n{reasoning_content.strip()}\n</think>\n{content}"
-        elif not args.show_thinking:
-            content, in_block, pending = self.filter_hidden_thinking(content, False, "")
-
-            remaining, in_block, pending = self.filter_hidden_thinking(
-                "",
-                in_block,
-                pending,
-                final=True,
-            )
-
-            content += remaining
-
-        return content
-
-    def process_instant(
-        self,
-        output: ModelResponse | Any | CustomStreamWrapper,
-        job: Job,
-        stop_event: threading.Event,
-        messages: list[dict[str, Any]],
-    ) -> tuple[str, float, set[str]]:
-        tab_id = job.tab_id
-        response_models: set[str] = set()
-        output_model = getattr(output, "model", None)
-
-        if output_model:
-            response_models.add(output_model)
-
-        try:
-            if stop_event.is_set():
-                return "", 0.0, response_models
-
-            choices = getattr(output, "choices", None)
-
-            if not choices or not choices[0]:
-                return "", 0.0, response_models
-
-            message = choices[0].message
-
-            if hasattr(message, "tool_calls") and message.tool_calls:
-                tool_calls_buffer = self.tool_calls_to_buffer(message.tool_calls)
-                content = self.message_content_with_thinking(message)
-
-                response, tool_models = self.handle_tool_calls(
-                    tool_calls_buffer,
-                    job,
-                    messages,
-                    stop_event,
-                    content=content,
-                )
-
-                response_models.update(tool_models)
-
-                if response:
-                    display.remove_last_ai(tab_id)
-                    display.prompt("ai", tab_id=tab_id, model=job.model)
-                    display.insert(response, tab_id=tab_id)
-
-                return response, 0.0, response_models
-
-            content = self.message_content_with_thinking(message)
-
-            if not content:
-                return "", 0.0, response_models
-
-            response = content.strip()
-            response = utils.clean_lines(response)
-
-            if response:
-                display.remove_last_ai(tab_id)
-                display.prompt("ai", tab_id=tab_id, model=job.model)
-                display.insert(response, tab_id=tab_id)
-                finish_reason = getattr(choices[0], "finish_reason", None)
-
-                if finish_reason == "length":
-                    display.print(app.lang("model_max_tokens"), tab_id=tab_id)
-
-                return str(response), 0.0, response_models
-        except BaseException as e:
-            utils.error(e)
-
-        return "", 0.0, response_models
 
     def generate_image(self, prompt: str | None, tab_id: str | None = None) -> None:
         if not prompt:
@@ -2471,17 +2377,6 @@ class Models:
             if content:
                 ast_msg["content"] = content
 
-                if "<think>" in content and "</think>" in content:
-                    try:
-                        ast_msg["reasoning_content"] = (
-                            content.split("<think>")[1].split("</think>")[0].strip()
-                        )
-                    except IndexError:
-                        pass
-
-            if "reasoning_content" not in ast_msg and self.model_is_kimi(model):
-                ast_msg["reasoning_content"] = ""
-
             messages.append(ast_msg)
             messages.extend(tool_messages)
             original_question = user_content if user_content else "the user's question"
@@ -2555,7 +2450,7 @@ class Models:
                         return "\n\nError: No choices in response", response_models
 
                     message = choices[0].message
-                    content = self.message_content_with_thinking(message)
+                    content = getattr(message, "content", "") or ""
 
                     if hasattr(message, "tool_calls") and message.tool_calls:
                         follow_up_buffer = self.tool_calls_to_buffer(
@@ -2576,8 +2471,6 @@ class Models:
                             follow_up_ast_msg["reasoning_content"] = (
                                 message.reasoning_content
                             )
-                        elif self.model_is_kimi(model):
-                            follow_up_ast_msg["reasoning_content"] = ""
 
                         messages.append(follow_up_ast_msg)
                         new_tool_messages = []
@@ -2797,7 +2690,7 @@ class Models:
     ) -> dict[str, Any]:
         gen_config = {
             "messages": messages,
-            "stream": config.stream == "yes",
+            "stream": True,
             "temperature": config.temperature,
             "seed": config.seed,
             "stop": self.get_stop_list(),

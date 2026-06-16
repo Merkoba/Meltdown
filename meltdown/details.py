@@ -143,15 +143,6 @@ class Details:
             widgets, data, "clipboard_tool", self.yes_no_items(), width=self.width_2
         )
 
-    def add_stream(self, widgets: Widgets, data: FrameData) -> None:
-        self.make_label(
-            widgets, data, "stream", app.lang("detail_stream"), padx=(0, app.theme.padx)
-        )
-
-        self.make_combobux(
-            widgets, data, "stream", self.yes_no_items(), width=self.width_2
-        )
-
     def add_temperature(self, widgets: Widgets, data: FrameData) -> None:
         self.make_label(widgets, data, "temperature", app.lang("detail_temperature"))
         self.make_entry(widgets, data, "temperature")
@@ -174,7 +165,6 @@ class Details:
 
         # Details 2 Items
         data = FrameData(widgets.scroller_details_2)
-        self.add_stream(widgets, data)
         self.add_search(widgets, data)
         self.add_image(widgets, data)
         self.add_memory(widgets, data)

@@ -3724,7 +3724,7 @@ Action: store_true
 
 How long to wait for consecutive back actions before resetting the back index (ms)
 
-Default: 350
+Default: 500
 
 Type: int
 
