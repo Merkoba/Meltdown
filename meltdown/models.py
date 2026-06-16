@@ -34,18 +34,16 @@ from .job import Job
 
 
 class Models:
-    
-
-    def stream(self, *args, **kwargs) -> Any:
+    def stream(self, *args: Any, **kwargs: Any) -> Any:
         return self.stream_handler.stream(*args, **kwargs)
 
-    def stop_stream(self, *args, **kwargs) -> Any:
+    def stop_stream(self, *args: Any, **kwargs: Any) -> Any:
         return self.stream_handler.stop_stream(*args, **kwargs)
 
-    def prompt(self, *args, **kwargs) -> Any:
+    def prompt(self, *args: Any, **kwargs: Any) -> Any:
         return self.stream_handler.prompt(*args, **kwargs)
 
-    def generate_title(self, *args, **kwargs) -> Any:
+    def generate_title(self, *args: Any, **kwargs: Any) -> Any:
         return self.stream_handler.generate_title(*args, **kwargs)
 
     def __init__(self) -> None:
@@ -747,7 +745,6 @@ class Models:
     def get_models(self) -> list[str]:
         models = config.models
         return [variables.replace_variables(m) for m in models]
-
 
     def last_user_message(self, messages: list[dict[str, Any]]) -> str:
         for message in reversed(messages):

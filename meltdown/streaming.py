@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from litellm.types.utils import ModelResponse
     from litellm.litellm_core_utils.streaming_handler import CustomStreamWrapper
+    from .models import Models
 
 # Modules
 from .app import app
@@ -35,7 +36,7 @@ ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
 class StreamHandler:
-    def __init__(self, models: "Any") -> None:
+    def __init__(self, models: 'Models') -> None:
         self.models = models
 
     def prepare_stream(
@@ -428,7 +429,9 @@ class StreamHandler:
                         messages, job.model, tab_id=tab_id, prompt=job.prompt
                     ).get("api_base", "")
 
-                    app.root.after(0, lambda: self.models.prompt_custom_key(api_base, job))
+                    app.root.after(
+                        0, lambda: self.models.prompt_custom_key(api_base, job)
+                    )
                 else:
                     app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))  # type: ignore
 
@@ -720,7 +723,9 @@ class StreamHandler:
 
                 if not first_content:
                     if not is_nested or clear_on_first_token:
-                        desc = self.models.tools.describe_tool_calls_from_buffer(tool_calls_buffer)
+                        desc = self.models.tools.describe_tool_calls_from_buffer(
+                            tool_calls_buffer
+                        )
 
                         if not desc:
                             desc = "Using tools..."
@@ -731,17 +736,19 @@ class StreamHandler:
                 content_str = "".join(tokens)
                 reasoning_str = "".join(reasoning_tokens)
 
-                tool_response, tool_models, was_streamed = self.models.tools.handle_tool_calls(
-                    tool_calls_buffer,
-                    job,
-                    messages,
-                    stop_event,
-                    content=content_str,
-                    reasoning_content=reasoning_str,
-                    iteration=iteration,
-                    first_content=first_content,
-                    is_nested=is_nested,
-                    clear_on_first_token=clear_on_first_token,
+                tool_response, tool_models, was_streamed = (
+                    self.models.tools.handle_tool_calls(
+                        tool_calls_buffer,
+                        job,
+                        messages,
+                        stop_event,
+                        content=content_str,
+                        reasoning_content=reasoning_str,
+                        iteration=iteration,
+                        first_content=first_content,
+                        is_nested=is_nested,
+                        clear_on_first_token=clear_on_first_token,
+                    )
                 )
 
                 response_models.update(tool_models)

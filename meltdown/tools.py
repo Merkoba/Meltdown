@@ -15,7 +15,7 @@ import time
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    pass
+    from .models import Models
 
 # Modules
 from .app import app
@@ -29,7 +29,7 @@ ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
 class ToolHandler:
-    def __init__(self, models: "Any") -> None:
+    def __init__(self, models: 'Models') -> None:
         self.models = models
 
     def setup_tools(self) -> None:
@@ -780,14 +780,16 @@ class ToolHandler:
             try:
                 response = completion(**gen_config, timeout=args.stream_timeout)
 
-                ans, _start_gen, response_models_nested = self.models.stream_handler.process_stream(
-                    response,
-                    job,
-                    stop_event,
-                    messages,
-                    iteration=iteration + 1,
-                    is_nested=True,
-                    clear_on_first_token=clear_on_first_token,
+                ans, _start_gen, response_models_nested = (
+                    self.models.stream_handler.process_stream(
+                        response,
+                        job,
+                        stop_event,
+                        messages,
+                        iteration=iteration + 1,
+                        is_nested=True,
+                        clear_on_first_token=clear_on_first_token,
+                    )
                 )
 
                 response_models.update(response_models_nested)
