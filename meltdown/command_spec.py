@@ -771,7 +771,7 @@ class CommandSpec:
             "sleep",
             "Wait x seconds before the next command",
             lambda a=None: None,
-            type=int,
+            type=float,
             arg_req=True,
             skip_palette=True,
         )
@@ -1528,7 +1528,7 @@ class CommandSpec:
         self.add_cmd(
             "program",
             "Use a program with the last AI response",
-            lambda a=None: itemops.run_program(),
+            lambda a=None: itemops.run_program(program=a),
             type=str,
         )
 

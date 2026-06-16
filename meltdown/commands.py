@@ -41,7 +41,7 @@ class Commands:
     def setup(self) -> None:
         prefix = utils.escape_regex(args.command_prefix)
         andchar = utils.escape_regex(args.andchar)
-        self.cmd_pattern = rf"{andchar}(?= {prefix}\w+)"
+        self.cmd_pattern = rf"{andchar}(?=\s+{prefix}\w+)"
 
         self.make_commands()
         self.make_aliases()
@@ -79,7 +79,13 @@ class Commands:
                             item.argument = "1"
 
                         if item.argument and queue.items:
-                            queue.wait = float(item.argument) * 1000.0
+                            try:
+                                seconds = float(item.argument)
+                            except ValueError:
+                                seconds = 0.0
+
+                            if seconds > 0.0:
+                                queue.wait = seconds * 1000.0
                     elif self.aliases.get(item.cmd):
                         self.exec(self.aliases[item.cmd], queue)
                     elif not self.try_to_run(item.cmd, item.argument):
@@ -160,13 +166,18 @@ class Commands:
         if "\n" in text:
             return False
 
-        with_prefix = text.startswith(args.command_prefix)
+        prefix = args.command_prefix
 
-        if len(text) == 1:
+        if not prefix:
+            return False
+
+        with_prefix = text.startswith(prefix)
+
+        if len(text) == len(prefix):
             return with_prefix
 
-        second_char = text[1:2]
-        return with_prefix and second_char.isalpha()
+        next_char = text[len(prefix) : len(prefix) + 1]
+        return with_prefix and next_char.isalpha()
 
     def exec(self, text: str, queue: Queue | None = None) -> bool:
         text = text.strip()
@@ -179,11 +190,21 @@ class Commands:
 
         cmds = re.split(self.cmd_pattern, text)
         items = []
+        prefix = args.command_prefix
 
         for item in cmds:
-            split = item.strip().split(" ")
-            cmd = split[0][1:]
-            argument = " ".join(split[1:])
+            split = item.strip().split(maxsplit=1)
+
+            if not split:
+                continue
+
+            cmd_text = split[0]
+
+            if not cmd_text.startswith(prefix):
+                continue
+
+            cmd = cmd_text[len(prefix) :]
+            argument = split[1] if len(split) > 1 else ""
             queue_item = QueueItem(cmd, argument)
             items.append(queue_item)
 
