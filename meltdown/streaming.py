@@ -1094,9 +1094,11 @@ class StreamHandler:
             "messages": messages,
             "stream": True,
             "temperature": config.temperature,
-            "seed": config.seed,
             "stop": self.models.get_stop_list(),
         }
+
+        if config.seed >= 0:
+            gen_config["seed"] = config.seed
 
         if config.max_tokens:
             gen_config["max_tokens"] = config.max_tokens
