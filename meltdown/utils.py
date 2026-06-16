@@ -919,5 +919,16 @@ class Utils:
     def slug(self, text: str) -> str:
         return text.replace(" ", "-")
 
+    def check_dot(self, text: str) -> str:
+        if not text:
+            return ""
+
+        chars = [".", ",", ";", "!", "?"]
+
+        if text[-1] in chars:
+            return text + " "
+
+        return text + ". "
+
 
 utils = Utils()

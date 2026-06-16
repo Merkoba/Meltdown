@@ -62,8 +62,6 @@ class Config:
         self.default_models: list[str] = []
         self.default_history = 3
         self.default_seed = -1
-        self.default_before = ""
-        self.default_after = ""
         self.default_font_size = 14
         self.default_font_size_input = 14
         self.default_output_padding = 10
@@ -86,8 +84,6 @@ class Config:
         self.temperature = self.default_temperature
         self.history = self.default_history
         self.seed = self.default_seed
-        self.before = self.default_before
-        self.after = self.default_after
         self.font_size = self.default_font_size
         self.font_size_input = self.default_font_size_input
         self.output_padding = self.default_output_padding
@@ -112,8 +108,6 @@ class Config:
 
         self.clearables = [
             "system",
-            "before",
-            "after",
             "stop",
             "input",
             "name_user",

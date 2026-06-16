@@ -665,17 +665,6 @@ class Models:
             value=self.openrouter_key,
         )
 
-    def check_dot(self, text: str) -> str:
-        if not text:
-            return ""
-
-        chars = [".", ",", ";", "!", "?"]
-
-        if text[-1] in chars:
-            return text + " "
-
-        return text + ". "
-
     def image_to_base64(self, path_str: str) -> str | None:
         path = Path(path_str)
         ext = path.suffix.lower()

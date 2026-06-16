@@ -69,12 +69,6 @@ class StreamHandler:
         if (not prompt_text) and (not prompt_files):
             return None
 
-        if config.before:
-            prompt_text = self.models.check_dot(config.before) + prompt_text
-
-        if config.after:
-            prompt_text = self.models.check_dot(prompt_text) + config.after
-
         tabconvo = display.get_tab_convo(tab_id)
 
         if not tabconvo:
