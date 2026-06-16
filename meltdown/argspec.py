@@ -2542,3 +2542,15 @@ A signals file can look like this:
             type=int,
             info="Start auto autoscroll after these ms",
         )
+
+        self.add_argument(
+            "search_limit_1",
+            type=int,
+            info="Remove the web search tool after this many iterations",
+        )
+
+        self.add_argument(
+            "search_limit_2",
+            type=int,
+            info="Remove the all search tools after this many iterations",
+        )

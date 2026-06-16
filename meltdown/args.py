@@ -417,6 +417,8 @@ class Args:
         self.new_tab_model = ""
         self.auto_autoscroll = False
         self.auto_autoscroll_delay = 3000
+        self.search_limit_1 = 1
+        self.search_limit_2 = 2
 
     def parse(self) -> None:
         self.fill_functions()
@@ -836,6 +838,8 @@ class Args:
             "new_tab_model",
             "auto_autoscroll",
             "auto_autoscroll_delay",
+            "search_limit_1",
+            "search_limit_2",
         ]
 
         for n_item in normals:

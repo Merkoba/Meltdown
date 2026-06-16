@@ -556,6 +556,22 @@ class ToolHandler:
 
         return tool_calls_buffer
 
+    def remove_tools_from_gen_config(
+        self, gen_config: dict[str, Any], names: set[str]
+    ) -> None:
+        if "tools" not in gen_config:
+            return
+
+        gen_config["tools"] = [
+            tool
+            for tool in gen_config["tools"]
+            if tool.get("function", {}).get("name") not in names
+        ]
+
+        if not gen_config["tools"]:
+            gen_config.pop("tools", None)
+            gen_config.pop("tool_choice", None)
+
     def execute_tool_call(
         self,
         job: Job,
@@ -689,15 +705,44 @@ class ToolHandler:
             original_question = user_content if user_content else "the user's question"
 
             # Determine follow-up prompt based on tools used
-            has_web_search = any(
-                tc["function"]["name"] == "web_search" for tc in tool_calls
-            )
+            search_tool_names = {"web_search", "read_url", "search_wikipedia"}
+            tool_names = {tc["function"]["name"] for tc in tool_calls}
 
             has_write_clipboard = any(
                 tc["function"]["name"] == "write_clipboard" for tc in tool_calls
             )
 
-            if has_web_search:
+            has_search_tool = bool(tool_names & search_tool_names)
+            has_search_context = has_search_tool
+
+            if not has_search_context:
+                for msg in messages:
+                    msg_tool_calls = msg.get("tool_calls", [])
+
+                    for msg_tool_call in msg_tool_calls:
+                        msg_function = msg_tool_call.get("function", {})
+
+                        if msg_function.get("name") in search_tool_names:
+                            has_search_context = True
+                            break
+
+                    if has_search_context:
+                        break
+
+            if has_search_context and iteration >= args.search_limit_2:
+                follow_up_prompt = (
+                    f"Use the search and URL results already provided to answer this question now: "
+                    f'"{original_question}"\n\nDo not use any more search tools. Provide the final answer '
+                    f"with the most relevant details, dates, numbers, and context available from the results."
+                )
+            elif has_search_context and iteration >= args.search_limit_1:
+                follow_up_prompt = (
+                    f"Use the search results provided above to answer this question: "
+                    f'"{original_question}"\n\nDo not run more web searches. If a specific result must be '
+                    f"opened to verify a detail, you may visit a URL. Otherwise, provide the final answer "
+                    f"with the relevant details, dates, numbers, and context from the results."
+                )
+            elif has_search_context:
                 follow_up_prompt = (
                     f"Based on the web search results provided above, please provide a comprehensive and detailed "
                     f'answer to this question: "{original_question}"\n\nUse the specific information, facts, '
@@ -722,16 +767,27 @@ class ToolHandler:
                 messages, model, tab_id=tab_id, prompt=job.prompt
             )
 
-            if has_write_clipboard and "tools" in gen_config:
-                gen_config["tools"] = [
-                    tool
-                    for tool in gen_config["tools"]
-                    if tool.get("function", {}).get("name") != "write_clipboard"
-                ]
+            if has_write_clipboard:
+                self.remove_tools_from_gen_config(gen_config, {"write_clipboard"})
 
-                if not gen_config["tools"]:
-                    gen_config.pop("tools", None)
-                    gen_config.pop("tool_choice", None)
+            if has_search_context:
+                if iteration >= args.search_limit_2:
+                    self.remove_tools_from_gen_config(
+                        gen_config,
+                        search_tool_names,
+                    )
+
+                    self.models.debug_print(
+                        f"web search budget exhausted tab={tab_id} "
+                        f"iteration={iteration + 1}; forcing final answer"
+                    )
+                elif iteration >= args.search_limit_1:
+                    self.remove_tools_from_gen_config(gen_config, {"web_search"})
+
+                    self.models.debug_print(
+                        f"web search query budget exhausted tab={tab_id} "
+                        f"iteration={iteration + 1}; keeping read_url available"
+                    )
 
             gen_config["stream"] = True
             created_docs = []
