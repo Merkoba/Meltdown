@@ -73,7 +73,16 @@ class Changes:
             self.changes_delay, lambda: self.do_on_change()
         )
 
+    def on_change_now(self) -> None:
+        if self.changes_after:
+            app.root.after_cancel(self.changes_after)
+            self.changes_after = ""
+
+        self.do_on_change()
+
     def do_on_change(self) -> None:
+        self.changes_after = ""
+
         if not self.widget.winfo_exists():
             return
 

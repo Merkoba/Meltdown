@@ -12,9 +12,13 @@ from meltdown.textinput import TextInput
 class FakeChanges:
     def __init__(self) -> None:
         self.count = 0
+        self.count_now = 0
 
     def on_change(self) -> None:
         self.count += 1
+
+    def on_change_now(self) -> None:
+        self.count_now += 1
 
 
 class FakeTextInput:
@@ -90,7 +94,8 @@ class TextInputTest(unittest.TestCase):
         self.assertEqual(result, "break")
         self.assertEqual(widget.text, "hello new world")
         self.assertEqual(widget.insert_mark, 9)
-        self.assertEqual(widget.changes.count, 1)
+        self.assertEqual(widget.changes.count, 0)
+        self.assertEqual(widget.changes.count_now, 2)
 
 
 if __name__ == "__main__":

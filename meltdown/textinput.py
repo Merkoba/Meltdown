@@ -69,6 +69,9 @@ class TextInput(tk.Text):
             if not text:
                 return "break"
 
+            if hasattr(self, "changes"):
+                self.changes.on_change_now()
+
             if self.get_selected_text():
                 start = self.index(tk.SEL_FIRST)
                 end = self.index(tk.SEL_LAST)
@@ -80,7 +83,7 @@ class TextInput(tk.Text):
             self.see(tk.INSERT)
 
             if hasattr(self, "changes"):
-                self.changes.on_change()
+                self.changes.on_change_now()
         except tk.TclError:
             pass
 
