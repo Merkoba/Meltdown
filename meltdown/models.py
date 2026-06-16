@@ -46,6 +46,21 @@ class Models:
     def generate_title(self, *args: Any, **kwargs: Any) -> Any:
         return self.stream_handler.generate_title(*args, **kwargs)
 
+    def filter_hidden_thinking(self, *args: Any, **kwargs: Any) -> Any:
+        return self.stream_handler.filter_hidden_thinking(*args, **kwargs)
+
+    def memory_path(self, *args: Any, **kwargs: Any) -> Any:
+        return self.tools.memory_path(*args, **kwargs)
+
+    def get_gen_config(self, *args: Any, **kwargs: Any) -> Any:
+        return self.stream_handler.get_gen_config(*args, **kwargs)
+
+    def handle_tool_calls(self, *args: Any, **kwargs: Any) -> Any:
+        return self.tools.handle_tool_calls(*args, **kwargs)
+
+    def execute_tool_call(self, *args: Any, **kwargs: Any) -> Any:
+        return self.tools.execute_tool_call(*args, **kwargs)
+
     def __init__(self) -> None:
         self.mode = None
         self.lock = threading.RLock()

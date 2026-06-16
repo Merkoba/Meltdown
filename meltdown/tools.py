@@ -29,7 +29,7 @@ ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
 class ToolHandler:
-    def __init__(self, models: 'Models') -> None:
+    def __init__(self, models: Models) -> None:
         self.models = models
 
     def setup_tools(self) -> None:
@@ -635,7 +635,7 @@ class ToolHandler:
                         "tool_call_id": tool_call_id,
                         "role": "tool",
                         "name": fn_name,
-                        "content": self.execute_tool_call(
+                        "content": self.models.execute_tool_call(
                             job,
                             fn_name,
                             fn_args_str,
@@ -698,7 +698,7 @@ class ToolHandler:
                 }
             )
 
-            gen_config = self.models.stream_handler.get_gen_config(
+            gen_config = self.models.get_gen_config(
                 messages, model, tab_id=tab_id, prompt=job.prompt
             )
 

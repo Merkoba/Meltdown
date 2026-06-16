@@ -147,12 +147,13 @@ class ModelsTest(unittest.TestCase):
         with patch.object(
             self.models, "get_gen_config", side_effect=get_gen_config
         ):
-            with patch(
-                "litellm.completion", return_value=response("done")
-            ) as completion:
-                result, response_models = self.models.handle_tool_calls(
-                    calls, job, base_messages, stop_event
-                )
+            with patch("meltdown.tools.display"):
+                with patch(
+                    "litellm.completion", return_value=response("done")
+                ) as completion:
+                    result, response_models, _ = self.models.handle_tool_calls(
+                        calls, job, base_messages, stop_event
+                    )
 
         sent_messages = completion.call_args.kwargs["messages"]
         assistant_call = sent_messages[len(base_messages)]
@@ -185,16 +186,17 @@ class ModelsTest(unittest.TestCase):
             self.models, "get_gen_config", side_effect=get_gen_config
         ):
             with patch.object(self.models, "execute_tool_call", return_value="result"):
-                with patch(
-                    "litellm.completion", return_value=response("done")
-                ) as completion:
-                    result, response_models = self.models.handle_tool_calls(
-                        calls,
-                        job,
-                        base_messages,
-                        stop_event,
-                        content="<think>\nhidden work\n</think>\nI should search.",
-                    )
+                with patch("meltdown.tools.display"):
+                    with patch(
+                        "litellm.completion", return_value=response("done")
+                    ) as completion:
+                        result, response_models, _ = self.models.handle_tool_calls(
+                            calls,
+                            job,
+                            base_messages,
+                            stop_event,
+                            content="<think>\nhidden work\n</think>\nI should search.",
+                        )
 
         sent_messages = completion.call_args.kwargs["messages"]
         assistant_call = sent_messages[len(base_messages)]
@@ -245,13 +247,14 @@ class ModelsTest(unittest.TestCase):
         with patch.object(
             self.models, "get_gen_config", side_effect=get_gen_config
         ):
-            with patch("litellm.completion", side_effect=responses):
-                result, response_models = self.models.handle_tool_calls(
-                    initial_calls,
-                    job,
-                    [{"role": "user", "content": "run tools"}],
-                    stop_event,
-                )
+            with patch("meltdown.tools.display"):
+                with patch("litellm.completion", side_effect=responses):
+                    result, response_models, _ = self.models.handle_tool_calls(
+                        initial_calls,
+                        job,
+                        [{"role": "user", "content": "run tools"}],
+                        stop_event,
+                    )
 
         self.assertEqual(results, [1, 2])
         self.assertEqual(result, "finished")

@@ -36,7 +36,7 @@ ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
 class StreamHandler:
-    def __init__(self, models: 'Models') -> None:
+    def __init__(self, models: Models) -> None:
         self.models = models
 
     def prepare_stream(
@@ -501,6 +501,7 @@ class StreamHandler:
 
         self.models.stream_date = now_2
 
+    # pyright: ignore[reportGeneralTypeIssues]
     def process_stream(
         self,
         output: ModelResponse | CustomStreamWrapper,
