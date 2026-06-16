@@ -6,6 +6,7 @@ import unittest
 # Modules
 from meltdown.config import config
 from meltdown.models import Models
+from meltdown.utils import utils
 
 
 class ModelsTest(unittest.TestCase):
@@ -26,31 +27,35 @@ class ModelsTest(unittest.TestCase):
 
         self.assertEqual(model, "openai/gpt-image-2")
 
-    def test_parse_parameters_casts_values(self) -> None:
+    def test_parse_parameters_reads_toml_values(self) -> None:
         config.parameters = """
             top_p = 0.9
             top_k = 40
-            style = fast
+            style = "fast"
+            reasoning = true
+            stop = ["one", "two"]
+            options = { effort = "high" }
         """
 
-        parameters = self.models.parse_parameters()
+        parameters = utils.parse_values(config.parameters)
 
         self.assertEqual(parameters["top_p"], 0.9)
         self.assertEqual(parameters["top_k"], 40)
         self.assertEqual(parameters["style"], "fast")
+        self.assertEqual(parameters["reasoning"], True)
+        self.assertEqual(parameters["stop"], ["one", "two"])
+        self.assertEqual(parameters["options"], {"effort": "high"})
 
-    def test_parse_parameters_ignores_blank_and_invalid_lines(self) -> None:
+    def test_parse_parameters_reads_toml_tables(self) -> None:
         config.parameters = """
-            top_p    =    0.9
-
-            bad line
-            = empty_key
-            empty_value =
+            [metadata]
+            user = "local"
+            count = 2
         """
 
-        parameters = self.models.parse_parameters()
+        parameters = utils.parse_values(config.parameters)
 
-        self.assertEqual(parameters, {"top_p": 0.9})
+        self.assertEqual(parameters, {"metadata": {"user": "local", "count": 2}})
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 from collections.abc import Callable
 
 # Libraries
+import toml  # type: ignore
 import q as qlib  # type: ignore
 from rich.console import Console
 
@@ -930,37 +931,16 @@ class Utils:
 
         return text + ". "
 
-    def parse_values(self, value: str) -> dict[str, Any]:
-        items: dict[str, Any] = {}
+    def parse_toml(self, value: str) -> dict[str, Any]:
+        if not value.strip():
+            return {}
 
-        for line in value.splitlines():
-            line = line.strip()
+        try:
+            return toml.loads(value)
+        except toml.TomlDecodeError as e:
+            self.error(e)
 
-            if not line or "=" not in line:
-                continue
-
-            key, value = line.split("=", 1)
-            key = key.strip()
-            value = value.strip()
-
-            if not key or not value:
-                continue
-
-            try:
-                items[key] = int(value)
-                continue
-            except ValueError:
-                pass
-
-            try:
-                items[key] = float(value)
-                continue
-            except ValueError:
-                pass
-
-            items[key] = value
-
-        return items
+        return {}
 
 
 utils = Utils()

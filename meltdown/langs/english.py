@@ -48,10 +48,15 @@ You can inject multiple fragments in the same prompt.
 Fragments can also be added to the System Prompt."""
         self.parameters_information = """Parameters for the models.
 
-For example:
+The format is TOML:
 
-top_p = 0.9
-top_k = 40
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
 
 Consult documentation or an AI on how and when to use this."""
         self.arg_image_prompt = "Describe this image"

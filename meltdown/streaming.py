@@ -1103,7 +1103,7 @@ class StreamHandler:
         if config.max_tokens:
             gen_config["max_tokens"] = config.max_tokens
 
-        custom_parameters = utils.parse_values(config.parameters)
+        custom_parameters = utils.parse_toml(config.parameters)
 
         if custom_parameters:
             gen_config.update(custom_parameters)
