@@ -9,6 +9,7 @@ import random
 import string
 import logging
 import inspect
+import tomllib
 import tkinter as tk
 import importlib.util
 from logging.handlers import RotatingFileHandler
@@ -20,7 +21,6 @@ from typing import TYPE_CHECKING
 from collections.abc import Callable
 
 # Libraries
-import toml  # type: ignore
 import q as qlib  # type: ignore
 from rich.console import Console
 
@@ -936,8 +936,8 @@ class Utils:
             return {}
 
         try:
-            return toml.loads(value)
-        except toml.TomlDecodeError as e:
+            return tomllib.loads(value)
+        except tomllib.TOMLDecodeError as e:
             self.error(e)
 
         return {}
