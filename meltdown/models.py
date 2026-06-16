@@ -1509,6 +1509,26 @@ class Models:
 
         return "".join(visible), in_block, pending
 
+    def message_content_with_thinking(self, message: Any) -> str:
+        content = getattr(message, "content", "") or ""
+        reasoning_content = getattr(message, "reasoning_content", "") or ""
+
+        if reasoning_content and args.show_thinking:
+            content = f"<think>\n{reasoning_content.strip()}\n</think>\n{content}"
+        elif not args.show_thinking:
+            content, in_block, pending = self.filter_hidden_thinking(content, False, "")
+
+            remaining, in_block, pending = self.filter_hidden_thinking(
+                "",
+                in_block,
+                pending,
+                final=True,
+            )
+
+            content += remaining
+
+        return content
+
     def process_instant(
         self,
         output: ModelResponse | Any | CustomStreamWrapper,
@@ -1536,7 +1556,7 @@ class Models:
 
             if hasattr(message, "tool_calls") and message.tool_calls:
                 tool_calls_buffer = self.tool_calls_to_buffer(message.tool_calls)
-                content = getattr(message, "content", "") or ""
+                content = self.message_content_with_thinking(message)
 
                 response, tool_models = self.handle_tool_calls(
                     tool_calls_buffer,
@@ -1555,10 +1575,12 @@ class Models:
 
                 return response, 0.0, response_models
 
-            if not message.content:
+            content = self.message_content_with_thinking(message)
+
+            if not content:
                 return "", 0.0, response_models
 
-            response = message.content.strip()
+            response = content.strip()
             response = utils.clean_lines(response)
 
             if response:
@@ -2533,7 +2555,7 @@ class Models:
                         return "\n\nError: No choices in response", response_models
 
                     message = choices[0].message
-                    content = message.content
+                    content = self.message_content_with_thinking(message)
 
                     if hasattr(message, "tool_calls") and message.tool_calls:
                         follow_up_buffer = self.tool_calls_to_buffer(
@@ -2650,7 +2672,7 @@ class Models:
                                 if path and not path.startswith("Error"):
                                     created_images.append(path)
                     else:
-                        final_content = str(content) if content else ""
+                        final_content = content if content else ""
                         break
 
                 except Exception as e:

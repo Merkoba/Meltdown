@@ -22,8 +22,13 @@ def tool_call(name: str, arguments: str, call_id: str = "") -> SimpleNamespace:
 def response(
     content: str = "",
     tool_calls: list[SimpleNamespace] | None = None,
+    reasoning_content: str = "",
 ) -> SimpleNamespace:
-    message = SimpleNamespace(content=content, tool_calls=tool_calls)
+    message = SimpleNamespace(
+        content=content,
+        tool_calls=tool_calls,
+        reasoning_content=reasoning_content,
+    )
     choice = SimpleNamespace(message=message)
     return SimpleNamespace(model="test-response-model", choices=[choice])
 
@@ -51,6 +56,27 @@ class ModelsTest(unittest.TestCase):
         self.assertEqual("".join(visible), "before  after")
         self.assertFalse(in_block)
         self.assertEqual(pending, "")
+
+    def test_instant_response_includes_reasoning_when_thinking_is_visible(self) -> None:
+        output = response("answer", reasoning_content="hidden work")
+        message = output.choices[0].message
+
+        with patch("meltdown.models.args.show_thinking", True):
+            content = self.models.message_content_with_thinking(message)
+
+        self.assertEqual(content, "<think>\nhidden work\n</think>\nanswer")
+
+    def test_instant_response_excludes_thinking_when_thinking_is_hidden(self) -> None:
+        output = response(
+            "<think>hidden work</think>answer",
+            reasoning_content="hidden work",
+        )
+        message = output.choices[0].message
+
+        with patch("meltdown.models.args.show_thinking", False):
+            content = self.models.message_content_with_thinking(message)
+
+        self.assertEqual(content, "answer")
 
     def test_memory_paths_cannot_escape_memory_directory(self) -> None:
         has_memories = hasattr(paths, "memories")
