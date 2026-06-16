@@ -341,7 +341,7 @@ class Models:
             app.on_stream_ended(job.tab_id)
             return
 
-        if args.image_model and config.image_tool == "yes":
+        if args.image_model and (config.image_tool == "yes"):
             self.get_api_keys(job, args.image_model)
 
         prepared = self.stream_handler.prepare_stream(job)
