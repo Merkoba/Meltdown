@@ -475,6 +475,7 @@ class Display:
             self.back_index += 1
         else:
             self.back_index = 1
+
             self.back_history = sorted(
                 self.tabs.values(), key=lambda t: t.last_visit, reverse=True
             )
