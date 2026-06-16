@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import tkinter as tk
+import inspect
 from tkinter import ttk
 from typing import Any, ClassVar
 from collections.abc import Callable
@@ -156,11 +157,12 @@ class Dialog:
         # ------
 
         if image:
-            img_file = Image.open(image)
-            width, height = img_file.size
-            new_width = image_width
-            new_height = int(new_width * height / width)
-            img = img_file.resize((new_width, new_height))
+            with Image.open(image) as img_file:
+                width, height = img_file.size
+                new_width = image_width
+                new_height = int(new_width * height / width)
+                img = img_file.resize((new_width, new_height))
+
             photo = ImageTk.PhotoImage(img)
             label = tk.Label(dialog.image_frame, image=photo)
             label.mlt_image = photo  # type: ignore
@@ -603,7 +605,13 @@ class Dialog:
             modelbox.max()
 
         if auto_run_command:
-            dialog.buttons[auto_run_command - 1].command()  # type: ignore
+            button_index = auto_run_command - 1
+
+            if 0 <= button_index < len(dialog.buttons):
+                command = dialog.buttons[button_index].command
+
+                if command:
+                    dialog.run_button_command(command)
 
         return dialog
 
@@ -632,6 +640,7 @@ class Dialog:
         self.max_buttons = 8
         self.make(text, with_top_frame=top_frame)
         self.highlighted = False
+        self.hiding = False
         self.current_button: int | None = None
         self.entry: EntryBox | None = None
         self.msgbox: tk.Text | None = None
@@ -643,7 +652,10 @@ class Dialog:
         self.root.bind("<Return>", lambda e: self.enter())
 
         if Dialog.dialog_stack:
-            Dialog.dialog_stack[-1].root.grab_release()
+            try:
+                Dialog.dialog_stack[-1].root.grab_release()
+            except tk.TclError:
+                pass
 
         Dialog.dialog_stack.append(self)
 
@@ -741,6 +753,11 @@ class Dialog:
         if Menu.current_menu:
             return
 
+        if self.hiding:
+            return
+
+        self.hiding = True
+
         if getattr(self, "on_hide_event", None):
             self.on_hide_event()  # type: ignore
             self.on_hide_event = None
@@ -751,8 +768,15 @@ class Dialog:
             app.root.unbind("<ButtonPress-1>", self.click_bind_id)
             self.click_bind_id = ""
 
-        self.root.grab_release()
-        self.root.destroy()
+        try:
+            self.root.grab_release()
+        except tk.TclError:
+            pass
+
+        try:
+            self.root.destroy()
+        except tk.TclError:
+            pass
 
         if self in Dialog.dialog_stack:
             Dialog.dialog_stack.remove(self)
@@ -762,7 +786,10 @@ class Dialog:
             top.do_grab()
 
             if top.textbox:
-                top.textbox.focus_set()
+                try:
+                    top.textbox.focus_set()
+                except tk.TclError:
+                    pass
             elif top.filebox or top.modelbox:
                 top.focus()
             elif top.entry:
@@ -773,6 +800,17 @@ class Dialog:
             keyboard.block()
 
         Dialog.hide_date = utils.now()
+
+    def run_button_command(self, command: Action, event: Any = None) -> None:
+        try:
+            has_parameters = bool(inspect.signature(command).parameters)
+        except (TypeError, ValueError):
+            has_parameters = False
+
+        if has_parameters:
+            command(event)
+        else:
+            command()
 
     def make_button(
         self,
@@ -798,7 +836,7 @@ class Dialog:
 
         button.grid(row=row, column=column, padx=6, pady=8)
         self.buttons.append(button)
-        self.root.bind(str(num + 1), lambda e: command(e))
+        self.root.bind(str(num + 1), lambda e: self.run_button_command(command, e))
 
     def left(self) -> None:
         if not len(self.buttons):
