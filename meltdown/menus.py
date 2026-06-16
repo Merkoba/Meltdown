@@ -57,6 +57,7 @@ class Menu:
     def __init__(self) -> None:
         self.container: tk.Frame | None = None
         self.items: list[MenuItem] = []
+        self.clicked_index: int | None = None
 
     def add(
         self,
@@ -154,6 +155,7 @@ class Menu:
         self.container.grid_columnconfigure(0, weight=1)
         self.current_widget = None
         self.selected_index = -1
+        self.clicked_index = None
         self.make_items()
         self.select_first_item()
         self.configure_geometry()
@@ -169,12 +171,39 @@ class Menu:
         if not self.container:
             return
 
-        def update_index_from_event(event: Any) -> None:
-            if hasattr(event, "widget") and isinstance(event.widget, ttk.Label):
+        def get_index_from_widget(widget: Any) -> int | None:
+            if isinstance(widget, ttk.Label):
                 for idx, els in self.elements.items():
-                    if els["label"] == event.widget:
-                        self.selected_index = idx
-                        break
+                    if els["label"] == widget:
+                        return idx
+
+            return None
+
+        def get_index_from_event(event: Any) -> int | None:
+            widget = getattr(event, "widget", None)
+
+            return get_index_from_widget(widget)
+
+        def get_index_under_pointer(event: Any) -> int | None:
+            widget = event.widget.winfo_containing(event.x_root, event.y_root)
+
+            return get_index_from_widget(widget)
+
+        def update_index_from_event(event: Any) -> None:
+            index = get_index_under_pointer(event)
+
+            if index is not None:
+                self.selected_index = index
+
+        def on_press(event: Any) -> None:
+            self.clicked_index = get_index_from_event(event)
+
+        def valid_release(event: Any) -> bool:
+            index = get_index_under_pointer(event)
+            clicked_index = self.clicked_index
+            self.clicked_index = None
+
+            return clicked_index is not None and clicked_index == index
 
         def exec(event: Any) -> None:
             if self.selected_index not in self.elements:
@@ -186,6 +215,9 @@ class Menu:
                 item.command(event)
 
         def cmd(event: Any) -> None:
+            if not valid_release(event):
+                return
+
             update_index_from_event(event)
 
             if self.selected_index not in self.elements:
@@ -212,6 +244,9 @@ class Menu:
                 item.alt_command(event)
 
         def alt_cmd(event: Any) -> None:
+            if not valid_release(event):
+                return
+
             update_index_from_event(event)
 
             if self.selected_index not in self.elements:
@@ -264,6 +299,8 @@ class Menu:
                 child.bind("<B1-Motion>", lambda e: on_motion(e))
                 child.bind("<Button-4>", lambda e: self.on_mousewheel("up"))
                 child.bind("<Button-5>", lambda e: self.on_mousewheel("down"))
+                child.bind("<ButtonPress-1>", lambda e: on_press(e))
+                child.bind("<ButtonPress-2>", lambda e: on_press(e))
                 child.bind("<ButtonRelease-1>", lambda e: cmd(e))
                 child.bind("<ButtonRelease-2>", lambda e: alt_cmd(e))
                 bind_mouse(child)
