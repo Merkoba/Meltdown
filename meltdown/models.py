@@ -528,9 +528,7 @@ class Models:
                 job = Job(new_tab_id, prompt.copy(), model, multiple=True)
                 self.use_model(job)
 
-    def get_api_keys(
-        self, job: Job, model: str = "", show_error: bool = True
-    ) -> bool:
+    def get_api_keys(self, job: Job, model: str = "", show_error: bool = True) -> bool:
         tab_id = job.tab_id
 
         if not model:

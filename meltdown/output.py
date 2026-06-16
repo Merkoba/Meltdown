@@ -1132,10 +1132,9 @@ class Output(tk.Text):
         for i in range(0, len(ranges), 2):
             start, end = ranges[i], ranges[i + 1]
 
-            if (
-                event.widget.compare(start, "<=", current_index)
-                and event.widget.compare(current_index, "<", end)
-            ):
+            if event.widget.compare(
+                start, "<=", current_index
+            ) and event.widget.compare(current_index, "<", end):
                 cur_line = int(str(current_index).split(".")[0])
                 start_line = int(str(start).split(".")[0])
 

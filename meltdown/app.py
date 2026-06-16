@@ -518,7 +518,7 @@ class App:
         has_placeholder = False
 
         for index, item in enumerate(items):
-            if "{text}" in item:
+            if "{text}" in item:  # noqa: RUF027
                 items[index] = item.replace("{text}", text)
                 has_placeholder = True
 
@@ -650,9 +650,9 @@ class App:
             module_name = path.stem
             theme_name = module_name[:-6]
 
-            class_name = "".join(
-                part.capitalize() for part in theme_name.split("_")
-            ) + "Theme"
+            class_name = (
+                "".join(part.capitalize() for part in theme_name.split("_")) + "Theme"
+            )
 
             module = importlib.import_module(
                 f".themes.{module_name}", package=__package__
