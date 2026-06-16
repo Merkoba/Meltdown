@@ -28,12 +28,26 @@ from .utils import utils
 from .files import files as filesctrl
 from .session import Item
 from .variables import variables
-from .tools import ToolsMixin
-from .streaming import StreamingMixin
+from .tools import ToolHandler
+from .streaming import StreamHandler
 from .job import Job
 
 
-class Models(ToolsMixin, StreamingMixin):
+class Models:
+    
+
+    def stream(self, *args, **kwargs) -> Any:
+        return self.stream_handler.stream(*args, **kwargs)
+
+    def stop_stream(self, *args, **kwargs) -> Any:
+        return self.stream_handler.stop_stream(*args, **kwargs)
+
+    def prompt(self, *args, **kwargs) -> Any:
+        return self.stream_handler.prompt(*args, **kwargs)
+
+    def generate_title(self, *args, **kwargs) -> Any:
+        return self.stream_handler.generate_title(*args, **kwargs)
+
     def __init__(self) -> None:
         self.mode = None
         self.lock = threading.RLock()
@@ -98,7 +112,9 @@ class Models(ToolsMixin, StreamingMixin):
         self.anthropic_key = ""
         self.moonshot_key = ""
         self.openrouter_key = ""
-        self.setup_tools()
+        self.tools = ToolHandler(self)
+        self.stream_handler = StreamHandler(self)
+        self.tools.setup_tools()
 
     @property
     def streaming(self) -> bool:
@@ -292,7 +308,7 @@ class Models(ToolsMixin, StreamingMixin):
         if args.image_model and config.image_tool == "yes":
             self.get_api_keys(job, args.image_model)
 
-        prepared = self.prepare_stream(job)
+        prepared = self.stream_handler.prepare_stream(job)
 
         if not prepared:
             display.stream_ended(job.tab_id)
@@ -315,7 +331,7 @@ class Models(ToolsMixin, StreamingMixin):
             app.root.after(0, app.do_checks)
 
             try:
-                self.do_stream(job, event, prep_data)
+                self.stream_handler.do_stream(job, event, prep_data)
             finally:
 
                 def finalize(
@@ -732,75 +748,6 @@ class Models(ToolsMixin, StreamingMixin):
         models = config.models
         return [variables.replace_variables(m) for m in models]
 
-    def memory_view_file(self, file_path: str) -> dict[str, Any]:
-        if not file_path:
-            return {"error": "file_path is required for view operation"}
-
-        full_path = self.memory_path(file_path)
-
-        if full_path is None:
-            return {"error": "Access denied: Cannot access files outside /memories"}
-
-        if not full_path.is_file():
-            return {"error": f"File not found: /memories/{file_path}"}
-
-        content = full_path.read_text(encoding="utf-8", errors="replace")
-        return {"success": f"Read file: /memories/{file_path}", "content": content}
-
-    def memory_append_file(self, file_path: str, content: str) -> dict[str, Any]:
-        if not file_path:
-            return {"error": "file_path is required for append operation"}
-
-        if not content:
-            return {"error": "content is required for append operation"}
-
-        full_path = self.memory_path(file_path)
-
-        if full_path is None:
-            return {"error": "Access denied: Cannot access files outside /memories"}
-
-        if not full_path.is_file():
-            return {"error": f"File not found: /memories/{file_path}"}
-
-        with full_path.open("a", encoding="utf-8") as f:
-            f.write(content)
-
-        return {
-            "success": f"Appended to file: /memories/{file_path}",
-            "content": content,
-        }
-
-    def memory_str_replace(
-        self, file_path: str, old_str: str, new_str: str
-    ) -> dict[str, Any]:
-        if not file_path:
-            return {"error": "file_path is required for str_replace operation"}
-
-        if not old_str:
-            return {"error": "old_str is required for str_replace operation"}
-
-        full_path = self.memory_path(file_path)
-
-        if full_path is None:
-            return {"error": "Access denied: Cannot access files outside /memories"}
-
-        if not full_path.is_file():
-            return {"error": f"File not found: /memories/{file_path}"}
-
-        content = full_path.read_text(encoding="utf-8")
-
-        if old_str not in content:
-            return {"error": f"String not found in file: '{old_str}'"}
-
-        new_content = content.replace(old_str, new_str)
-        full_path.write_text(new_content, encoding="utf-8")
-
-        return {
-            "success": f"Replaced string in: /memories/{file_path}",
-            "old_str": old_str,
-            "new_str": new_str,
-            "updated_content": new_content,
-        }
 
     def last_user_message(self, messages: list[dict[str, Any]]) -> str:
         for message in reversed(messages):

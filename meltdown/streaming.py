@@ -34,7 +34,10 @@ from .job import Job, PromptArg
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
-class StreamingMixin:
+class StreamHandler:
+    def __init__(self, models: "Any") -> None:
+        self.models = models
+
     def prepare_stream(
         self,
         job: Job,
@@ -67,10 +70,10 @@ class StreamingMixin:
             return None
 
         if config.before:
-            prompt_text = self.check_dot(config.before) + prompt_text
+            prompt_text = self.models.check_dot(config.before) + prompt_text
 
         if config.after:
-            prompt_text = self.check_dot(prompt_text) + config.after
+            prompt_text = self.models.check_dot(prompt_text) + config.after
 
         tabconvo = display.get_tab_convo(tab_id)
 
@@ -104,7 +107,7 @@ class StreamingMixin:
 
         if config.memory_tool == "yes":
             try:
-                memories = self.memory_list_files()
+                memories = self.models.tools.memory_list_files()
 
                 memory_block = {
                     "role": "system",
@@ -135,7 +138,7 @@ class StreamingMixin:
                 if (not user_value) or (not ai_value):
                     continue
 
-                if self.long_url(user_value) or self.long_url(ai_value):
+                if self.models.long_url(user_value) or self.models.long_url(ai_value):
                     continue
 
                 messages.append(
@@ -209,7 +212,7 @@ class StreamingMixin:
             messages.append({"role": "user", "content": combined_tab_text.strip()})
 
         for tf in text_files:
-            file_text = self.read_file(tf)
+            file_text = self.models.read_file(tf)
 
             if file_text:
                 content = f"The following is a file: {tf}\n\n{file_text}\n\n--- End of file ---"
@@ -225,7 +228,7 @@ class StreamingMixin:
 
             for img in image_files:
                 if not utils.is_url(img):
-                    converted = self.image_to_base64(img)
+                    converted = self.models.image_to_base64(img)
 
                     if not converted:
                         return None
@@ -311,8 +314,8 @@ class StreamingMixin:
         now = utils.now()
         messages, convo_item = prepared
 
-        with self.lock:
-            self.stream_loading_tabs.add(tab_id)
+        with self.models.lock:
+            self.models.stream_loading_tabs.add(tab_id)
 
         if args.auto_title:
             if len(tabconvo.convo.items) == 1:
@@ -326,7 +329,7 @@ class StreamingMixin:
 
         if job.fallbacks:
             models_to_try.extend(
-                fb_model for fb_model in self.get_models() if fb_model != model
+                fb_model for fb_model in self.models.get_models() if fb_model != model
             )
 
         output: ModelResponse | CustomStreamWrapper | Any | None = None
@@ -342,7 +345,7 @@ class StreamingMixin:
                 break
 
             if current_model != model:
-                if not self.get_api_keys(job, current_model, show_error=False):
+                if not self.models.get_api_keys(job, current_model, show_error=False):
                     continue
 
             job.model = current_model
@@ -369,7 +372,7 @@ class StreamingMixin:
             except BaseException as e:
                 last_error = e
 
-                if "tools" in gen_config and self.tools_not_supported(e):
+                if "tools" in gen_config and self.models.tools_not_supported(e):
                     del gen_config["tools"]
 
                     if "tool_choice" in gen_config:
@@ -415,17 +418,17 @@ class StreamingMixin:
 
             break
 
-        with self.lock:
-            self.stream_loading_tabs.discard(tab_id)
+        with self.models.lock:
+            self.models.stream_loading_tabs.discard(tab_id)
 
         if last_error and (not ans) and (not response_models):
             if isinstance(last_error, AuthenticationError):
-                if self.model_is_custom(job.model):
+                if self.models.model_is_custom(job.model):
                     api_base = self.get_gen_config(
                         messages, job.model, tab_id=tab_id, prompt=job.prompt
                     ).get("api_base", "")
 
-                    app.root.after(0, lambda: self.prompt_custom_key(api_base, job))
+                    app.root.after(0, lambda: self.models.prompt_custom_key(api_base, job))
                 else:
                     app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))  # type: ignore
 
@@ -476,7 +479,7 @@ class StreamingMixin:
                     pass
 
             tabconvo.convo.update()
-            self.last_response = res
+            self.models.last_response = res
 
             if args.durations:
                 word = utils.singular_or_plural(
@@ -493,7 +496,7 @@ class StreamingMixin:
         if args.auto_last_model:
             modelcontrol.add_model(current_model)
 
-        self.stream_date = now_2
+        self.models.stream_date = now_2
 
     def process_stream(
         self,
@@ -717,7 +720,7 @@ class StreamingMixin:
 
                 if not first_content:
                     if not is_nested or clear_on_first_token:
-                        desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
+                        desc = self.models.tools.describe_tool_calls_from_buffer(tool_calls_buffer)
 
                         if not desc:
                             desc = "Using tools..."
@@ -728,7 +731,7 @@ class StreamingMixin:
                 content_str = "".join(tokens)
                 reasoning_str = "".join(reasoning_tokens)
 
-                tool_response, tool_models, was_streamed = self.handle_tool_calls(
+                tool_response, tool_models, was_streamed = self.models.tools.handle_tool_calls(
                     tool_calls_buffer,
                     job,
                     messages,
@@ -846,10 +849,10 @@ class StreamingMixin:
         if tab_id is None:
             tab_id = display.current_tab
 
-        with self.lock:
-            event = self.stop_events.get(tab_id)
-            thread = self.stream_threads.get(tab_id)
-            was_streaming = tab_id in self.streaming_tabs
+        with self.models.lock:
+            event = self.models.stop_events.get(tab_id)
+            thread = self.models.stream_threads.get(tab_id)
+            was_streaming = tab_id in self.models.streaming_tabs
 
         if event is not None:
             event.set()
@@ -864,11 +867,11 @@ class StreamingMixin:
 
             app.on_stop_requested()
 
-        with self.lock:
-            self.stop_events.pop(tab_id, None)
-            self.stream_threads.pop(tab_id, None)
-            self.streaming_tabs.discard(tab_id)
-            self.stream_loading_tabs.discard(tab_id)
+        with self.models.lock:
+            self.models.stop_events.pop(tab_id, None)
+            self.models.stream_threads.pop(tab_id, None)
+            self.models.streaming_tabs.discard(tab_id)
+            self.models.stream_loading_tabs.discard(tab_id)
 
         if not restarting:
             if was_streaming or was_running:
@@ -876,14 +879,14 @@ class StreamingMixin:
                 app.on_stream_ended(tab_id)
 
     def stop_all_streams(self) -> None:
-        with self.lock:
-            events = list(self.stop_events.values())
-            stream_threads = bool(self.stream_threads)
-            streaming_tabs = list(self.streaming_tabs)
-            self.streaming_tabs.clear()
-            self.stream_loading_tabs.clear()
-            self.stop_events.clear()
-            self.stream_threads.clear()
+        with self.models.lock:
+            events = list(self.models.stop_events.values())
+            stream_threads = bool(self.models.stream_threads)
+            streaming_tabs = list(self.models.streaming_tabs)
+            self.models.streaming_tabs.clear()
+            self.models.stream_loading_tabs.clear()
+            self.models.stop_events.clear()
+            self.models.stream_threads.clear()
 
         for event in events:
             event.set()
@@ -919,7 +922,7 @@ class StreamingMixin:
             return
 
         model = prompt.get("model", "")
-        all_models = self.get_models()
+        all_models = self.models.get_models()
 
         if not all_models:
             return
@@ -940,12 +943,12 @@ class StreamingMixin:
 
         if len(models) == 1:
             job = Job(tab_id, prompt, models[0], multiple=False)
-            self.use_model(job)
+            self.models.use_model(job)
         else:
             for model in models:
                 new_tab_id = display.make_tab(no_intro=True)
                 job = Job(new_tab_id, prompt.copy(), model, multiple=True)
-                self.use_model(job)
+                self.models.use_model(job)
 
     def generate_title(self, tab_id: str, job: Job, model: str) -> None:
         import litellm
@@ -955,7 +958,7 @@ class StreamingMixin:
         if not prompt:
             return
 
-        prompt = prompt[: self.max_title_prompt].strip()
+        prompt = prompt[: self.models.max_title_prompt].strip()
 
         try:
             target_model = args.title_model if args.title_model else model
@@ -964,7 +967,7 @@ class StreamingMixin:
             if job.fallbacks and not args.title_model:
                 models_to_try.extend(
                     fb_model
-                    for fb_model in self.get_models()
+                    for fb_model in self.models.get_models()
                     if fb_model != target_model
                 )
 
@@ -977,7 +980,7 @@ class StreamingMixin:
             ]
 
             def try_generate(current_model: str) -> bool:
-                if not self.get_api_keys(job, current_model, show_error=False):
+                if not self.models.get_api_keys(job, current_model, show_error=False):
                     return False
 
                 try:
@@ -1030,32 +1033,32 @@ class StreamingMixin:
             "stream": True,
             "temperature": config.temperature,
             "seed": config.seed,
-            "stop": self.get_stop_list(),
+            "stop": self.models.get_stop_list(),
         }
 
         if config.max_tokens:
             gen_config["max_tokens"] = config.max_tokens
 
-        if self.model_is_gpt(model) or self.model_is_openrouter(model):
+        if self.models.model_is_gpt(model) or self.models.model_is_openrouter(model):
             gen_config.pop("stop", None)
 
         gen_config["tool_choice"] = "auto"
         tools: list[Any] = []
 
         if config.search_tool == "yes":
-            tools.extend(self.search_tool_def)
+            tools.extend(self.models.tools.search_tool_def)
 
         if config.image_tool == "yes":
-            tools.extend(self.image_tool_def)
+            tools.extend(self.models.tools.image_tool_def)
 
         if config.memory_tool == "yes":
-            tools.extend(self.memory_tool_def)
+            tools.extend(self.models.tools.memory_tool_def)
 
         if config.document_tool == "yes":
-            tools.extend(self.document_tool_def)
+            tools.extend(self.models.tools.document_tool_def)
 
         if config.clipboard_tool == "yes":
-            tools.extend(self.clipboard_tool_def)
+            tools.extend(self.models.tools.clipboard_tool_def)
 
         if prompt and "custom_tools" in prompt:
             tools.extend(prompt["custom_tools"])
@@ -1065,11 +1068,11 @@ class StreamingMixin:
         else:
             del gen_config["tool_choice"]
 
-        provider = self.get_provider(model)
+        provider = self.models.get_provider(model)
 
-        if self.model_is_openrouter(model):
+        if self.models.model_is_openrouter(model):
             gen_config["model"] = model
-        elif self.model_is_custom(model):
+        elif self.models.model_is_custom(model):
             if "::" in model:
                 if model.endswith(".gguf"):
                     model = model.replace(".gguf", "")
@@ -1081,7 +1084,7 @@ class StreamingMixin:
                     api_base += "/v1"
 
                 actual_model = specific_model.strip()
-                custom_key = self.get_custom_key(api_base)
+                custom_key = self.models.get_custom_key(api_base)
             else:
                 api_base = model.rstrip("/")
                 actual_model = "custom"
@@ -1091,7 +1094,7 @@ class StreamingMixin:
                     fetch_base += "/v1"
 
                 api_base = fetch_base
-                custom_key = self.get_custom_key(fetch_base)
+                custom_key = self.models.get_custom_key(fetch_base)
 
                 try:
                     headers = {}
@@ -1119,7 +1122,7 @@ class StreamingMixin:
         else:
             gen_config["model"] = f"{provider}/{model}"
 
-        if self.model_is_kimi(model):
+        if self.models.model_is_kimi(model):
             gen_config.pop("temperature", None)
 
         return gen_config

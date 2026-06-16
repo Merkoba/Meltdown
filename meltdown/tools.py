@@ -28,7 +28,10 @@ from .job import Job
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
 
-class ToolsMixin:
+class ToolHandler:
+    def __init__(self, models: "Any") -> None:
+        self.models = models
+
     def setup_tools(self) -> None:
         self.search_tool_def = [
             {
@@ -293,6 +296,76 @@ class ToolsMixin:
                 )
 
         return {"success": f"Found {len(files)} files", "files": files}
+
+    def memory_view_file(self, file_path: str) -> dict[str, Any]:
+        if not file_path:
+            return {"error": "file_path is required for view operation"}
+
+        full_path = self.memory_path(file_path)
+
+        if full_path is None:
+            return {"error": "Access denied: Cannot access files outside /memories"}
+
+        if not full_path.is_file():
+            return {"error": f"File not found: /memories/{file_path}"}
+
+        content = full_path.read_text(encoding="utf-8", errors="replace")
+        return {"success": f"Read file: /memories/{file_path}", "content": content}
+
+    def memory_append_file(self, file_path: str, content: str) -> dict[str, Any]:
+        if not file_path:
+            return {"error": "file_path is required for append operation"}
+
+        if not content:
+            return {"error": "content is required for append operation"}
+
+        full_path = self.memory_path(file_path)
+
+        if full_path is None:
+            return {"error": "Access denied: Cannot access files outside /memories"}
+
+        if not full_path.is_file():
+            return {"error": f"File not found: /memories/{file_path}"}
+
+        with full_path.open("a", encoding="utf-8") as f:
+            f.write(content)
+
+        return {
+            "success": f"Appended to file: /memories/{file_path}",
+            "content": content,
+        }
+
+    def memory_str_replace(
+        self, file_path: str, old_str: str, new_str: str
+    ) -> dict[str, Any]:
+        if not file_path:
+            return {"error": "file_path is required for str_replace operation"}
+
+        if not old_str:
+            return {"error": "old_str is required for str_replace operation"}
+
+        full_path = self.memory_path(file_path)
+
+        if full_path is None:
+            return {"error": "Access denied: Cannot access files outside /memories"}
+
+        if not full_path.is_file():
+            return {"error": f"File not found: /memories/{file_path}"}
+
+        content = full_path.read_text(encoding="utf-8")
+
+        if old_str not in content:
+            return {"error": f"String not found in file: '{old_str}'"}
+
+        new_content = content.replace(old_str, new_str)
+        full_path.write_text(new_content, encoding="utf-8")
+
+        return {
+            "success": f"Replaced string in: /memories/{file_path}",
+            "old_str": old_str,
+            "new_str": new_str,
+            "updated_content": new_content,
+        }
 
     def memory_delete_file(self, file_path: str) -> dict[str, Any]:
         if not file_path:
@@ -588,7 +661,7 @@ class ToolsMixin:
                     return app.lang("image_created"), response_models, False
 
             messages = list(messages)
-            user_content = self.last_user_message(messages)
+            user_content = self.models.last_user_message(messages)
             ast_msg: dict[str, Any] = {"role": "assistant", "tool_calls": tool_calls}
 
             if content:
@@ -625,7 +698,7 @@ class ToolsMixin:
                 }
             )
 
-            gen_config = self.get_gen_config(
+            gen_config = self.models.stream_handler.get_gen_config(
                 messages, model, tab_id=tab_id, prompt=job.prompt
             )
 
@@ -707,7 +780,7 @@ class ToolsMixin:
             try:
                 response = completion(**gen_config, timeout=args.stream_timeout)
 
-                ans, _start_gen, response_models_nested = self.process_stream(
+                ans, _start_gen, response_models_nested = self.models.stream_handler.process_stream(
                     response,
                     job,
                     stop_event,
@@ -745,7 +818,7 @@ class ToolsMixin:
         litellm.suppress_debug_info = not args.debug
 
         try:
-            provider = self.get_provider(args.image_model)
+            provider = self.models.get_provider(args.image_model)
             model = f"{provider}/{args.image_model}"
 
             response = litellm.image_generation(
@@ -763,7 +836,7 @@ class ToolsMixin:
             b64_json = getattr(img_obj, "b64_json", None)
 
             if b64_json:
-                return self.save_image(b64_json)
+                return self.models.save_image(b64_json)
 
             return "Error: No image data found in response."
         except Exception as e:
@@ -824,16 +897,16 @@ class ToolsMixin:
             if (not ext) or (len(ext) > 10) or (not ext.isalnum()):
                 return "Error: Invalid document extension."
 
-            with self.lock:
-                self.doc_creation_timestamps = [
-                    t for t in self.doc_creation_timestamps if now - t < 60
+            with self.models.lock:
+                self.models.doc_creation_timestamps = [
+                    t for t in self.models.doc_creation_timestamps if now - t < 60
                 ]
 
                 # Can only make 100 documents in 60 seconds
-                if len(self.doc_creation_timestamps) >= 100:
+                if len(self.models.doc_creation_timestamps) >= 100:
                     return "Error: Document creation rate limit exceeded."
 
-                self.doc_creation_timestamps.append(now)
+                self.models.doc_creation_timestamps.append(now)
 
             paths.documents.mkdir(parents=True, exist_ok=True)
             doc_path = paths.documents / f"gen_{time.time_ns()}.{ext}"
