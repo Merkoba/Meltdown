@@ -458,8 +458,7 @@ class Models:
             )
 
             time_start = utils.now()
-            provider = self.get_provider(job.model)
-            model = f"{provider}/{job.model}"
+            model = self.get_litellm_model(job.model)
 
             response = litellm.image_generation(
                 n=1,
@@ -808,6 +807,13 @@ class Models:
             provider = "custom"
 
         return provider
+
+    def get_litellm_model(self, model: str) -> str:
+        if self.model_is_openrouter(model):
+            return model
+
+        provider = self.get_provider(model)
+        return f"{provider}/{model}"
 
 
 models = Models()

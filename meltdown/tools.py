@@ -820,8 +820,7 @@ class ToolHandler:
         litellm.suppress_debug_info = not args.debug
 
         try:
-            provider = self.models.get_provider(args.image_model)
-            model = f"{provider}/{args.image_model}"
+            model = self.models.get_litellm_model(args.image_model)
 
             response = litellm.image_generation(
                 n=1,
