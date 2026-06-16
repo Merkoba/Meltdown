@@ -1121,6 +1121,8 @@ class Models:
         job: Job,
         stop_event: threading.Event,
         messages: list[dict[str, Any]],
+        iteration: int = 0,
+        is_nested: bool = False,
     ) -> tuple[str, float, set[str]]:
         from litellm.exceptions import (
             InternalServerError,
@@ -1139,6 +1141,7 @@ class Models:
         token_printed = False
         buffer_date = 0.0
         tokens: list[str] = []
+        reasoning_tokens: list[str] = []
         buffer: list[str] = []
         tool_calls_buffer: ToolCallsBuffer = {}
         has_tool_calls = False
@@ -1241,6 +1244,8 @@ class Models:
                                     ] += tool_call.function.arguments
 
                     if hasattr(delta, "reasoning_content") and delta.reasoning_content:
+                        reasoning_tokens.append(delta.reasoning_content)
+
                         if args.show_thinking:
                             if not in_thinking_block:
                                 in_thinking_block = True
@@ -1282,7 +1287,7 @@ class Models:
 
                 for token in tokens_to_process:
                     if token:
-                        if not first_content:
+                        if not first_content and not is_nested:
                             display.remove_last_ai(tab_id)
                             display.prompt("ai", tab_id=tab_id, model=job.model)
                             first_content = True
@@ -1338,38 +1343,48 @@ class Models:
                     display.prompt("ai", text=desc, tab_id=tab_id, model=job.model)
 
                 content_str = "".join(tokens)
+                reasoning_str = "".join(reasoning_tokens)
 
-                tool_response, tool_models = self.handle_tool_calls(
+                tool_response, tool_models, was_streamed = self.handle_tool_calls(
                     tool_calls_buffer,
                     job,
                     messages,
                     stop_event,
                     content=content_str,
+                    reasoning_content=reasoning_str,
+                    iteration=iteration,
+                    first_content=first_content,
                 )
 
                 response_models.update(tool_models)
 
                 if tool_response:
-                    if not first_content:
-                        display.remove_last_ai(tab_id)
-                        display.prompt("ai", tab_id=tab_id, model=job.model)
-                    elif (
-                        content_str
-                        and (not content_str[-1].isspace())
-                        and (not tool_response[0].isspace())
-                    ):
-                        tool_response = " " + tool_response
+                    if not was_streamed:
+                        if not first_content:
+                            display.remove_last_ai(tab_id)
+                            display.prompt("ai", tab_id=tab_id, model=job.model)
+                            first_content = True
+                        elif (
+                            content_str
+                            and (not content_str[-1].isspace())
+                            and (not tool_response[0].isspace())
+                        ):
+                            tool_response = " " + tool_response
+
+                        display.insert(
+                            tool_response,
+                            tab_id=tab_id,
+                            to_bottom=args.auto_scroll,
+                        )
+                    else:
+                        first_content = True
 
                     tokens.append(tool_response)
-
-                    display.insert(
-                        tool_response,
-                        tab_id=tab_id,
-                        to_bottom=args.auto_scroll,
-                    )
-                elif not first_content:
+                elif not first_content and not is_nested:
                     if not stop_event.is_set():
                         display.remove_last_ai(tab_id)
+                        display.prompt("ai", tab_id=tab_id, model=job.model)
+                        first_content = True
 
         except InternalServerError as e:
             if not tokens and not tool_calls_buffer:
@@ -2310,7 +2325,10 @@ class Models:
         messages: list[dict[str, Any]],
         stop_event: threading.Event,
         content: str = "",
-    ) -> tuple[str, set[str]]:
+        reasoning_content: str = "",
+        iteration: int = 0,
+        first_content: bool = False,
+    ) -> tuple[str, set[str], bool]:
         from litellm import completion
 
         tab_id = job.tab_id
@@ -2354,10 +2372,10 @@ class Models:
                 )
 
             if stop_event.is_set():
-                return "", response_models
+                return "", response_models, False
 
             if not tool_messages:
-                return "", response_models
+                return "", response_models, False
 
             if len(tool_calls) == 1:
                 name = tool_calls[0]["function"]["name"]
@@ -2366,9 +2384,9 @@ class Models:
                 # Just return the image markdown directly to be rendered
                 if name == "generate_image":
                     if args.link_images:
-                        return str(tool_messages[0]["content"]), response_models
+                        return str(tool_messages[0]["content"]), response_models, False
 
-                    return app.lang("image_created"), response_models
+                    return app.lang("image_created"), response_models, False
 
             messages = list(messages)
             user_content = self.last_user_message(messages)
@@ -2376,6 +2394,9 @@ class Models:
 
             if content:
                 ast_msg["content"] = content
+
+            if reasoning_content:
+                ast_msg["reasoning_content"] = reasoning_content
 
             messages.append(ast_msg)
             messages.extend(tool_messages)
@@ -2409,9 +2430,11 @@ class Models:
                 messages, model, tab_id=tab_id, prompt=job.prompt
             )
 
-            gen_config["stream"] = False
-            iteration = 0
-            final_content = ""
+            if iteration >= args.max_tool_iterations:
+                return f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)", response_models, False
+
+            gen_config["stream"] = True
+            
             created_docs = []
             created_images = []
 
@@ -2433,182 +2456,61 @@ class Models:
                     if path and not path.startswith("Error"):
                         created_images.append(path)
 
-            while iteration < args.max_tool_iterations:
-                if stop_event.is_set():
-                    return "", response_models
-
-                try:
-                    response = completion(**gen_config, timeout=args.tools_timeout)
-                    response_model = getattr(response, "model", None)
-
-                    if response_model:
-                        response_models.add(response_model)
-
-                    choices = getattr(response, "choices", None)
-
-                    if not choices or not choices[0]:
-                        return "\n\nError: No choices in response", response_models
-
-                    message = choices[0].message
-                    content = getattr(message, "content", "") or ""
-
-                    if hasattr(message, "tool_calls") and message.tool_calls:
-                        follow_up_buffer = self.tool_calls_to_buffer(
-                            message.tool_calls, id_prefix=f"call_{iteration}"
-                        )
-                        follow_up_ast_msg: dict[str, Any] = {
-                            "role": "assistant",
-                            "tool_calls": list(follow_up_buffer.values()),
-                        }
-
-                        if content:
-                            follow_up_ast_msg["content"] = content
-
-                        if (
-                            hasattr(message, "reasoning_content")
-                            and message.reasoning_content
-                        ):
-                            follow_up_ast_msg["reasoning_content"] = (
-                                message.reasoning_content
-                            )
-
-                        messages.append(follow_up_ast_msg)
-                        new_tool_messages = []
-
-                        for tool_call_data in follow_up_buffer.values():
-                            if stop_event.is_set():
-                                return "", response_models
-
-                            function = tool_call_data["function"]
-                            fn_name = function["name"]
-                            fn_args_str = function["arguments"]
-                            tc_id = tool_call_data["id"]
-
-                            new_tool_messages.append(
-                                {
-                                    "tool_call_id": tc_id,
-                                    "role": "tool",
-                                    "name": fn_name,
-                                    "content": self.execute_tool_call(
-                                        job,
-                                        fn_name,
-                                        fn_args_str,
-                                    ),
-                                }
-                            )
-
-                        messages.extend(new_tool_messages)
-
-                        has_new_web_search = any(
-                            getattr(tc.function, "name", "") == "web_search"
-                            for tc in message.tool_calls
-                        )
-
-                        has_new_create_doc = any(
-                            getattr(tc.function, "name", "") == "generate_document"
-                            for tc in message.tool_calls
-                        )
-
-                        has_new_generate_image = any(
-                            getattr(tc.function, "name", "") == "generate_image"
-                            for tc in message.tool_calls
-                        )
-
-                        if has_new_web_search:
-                            messages.append(
-                                {
-                                    "role": "user",
-                                    "content": "Here are the new search results. If you need more information, you can perform another search or visit specific URLs. Otherwise, provide your final answer.",
-                                }
-                            )
-                        elif has_new_create_doc:
-                            messages.append(
-                                {
-                                    "role": "user",
-                                    "content": "The document has been created. IMPORTANT: Do not output the content of any document or its path. If you still need to provide an answer to the user's request, do so now. Otherwise, provide only a simple, brief confirmation message.",
-                                }
-                            )
-                        elif has_new_generate_image:
-                            messages.append(
-                                {
-                                    "role": "user",
-                                    "content": "The image has been generated. IMPORTANT: Do not output the image path. If you still need to provide an answer to the user's request, do so now. Otherwise, provide only a simple, brief confirmation message.",
-                                }
-                            )
-                        else:
-                            messages.append(
-                                {
-                                    "role": "user",
-                                    "content": "Here are the results from the new tool execution. If you need more information, you can use the tools again. Otherwise, provide your final answer.",
-                                }
-                            )
-
-                        gen_config["messages"] = messages
-                        iteration += 1
-
-                        for tm in new_tool_messages:
-                            if (
-                                tm["name"] == "generate_document"
-                                and "Document created successfully at: "
-                                in str(tm["content"])
-                            ):
-                                path = (
-                                    str(tm["content"])
-                                    .replace("Document created successfully at: ", "")
-                                    .strip()
-                                )
-
-                                created_docs.append(path)
-                            elif tm["name"] == "generate_image":
-                                path = str(tm["content"]).strip()
-
-                                if path and not path.startswith("Error"):
-                                    created_images.append(path)
-                    else:
-                        final_content = content if content else ""
-                        break
-
-                except Exception as e:
-                    utils.error(e)
-
-                    return (
-                        f"\n\nError getting follow-up response: {e}",
-                        response_models,
-                    )
-
-            if iteration == args.max_tool_iterations and (not final_content):
-                final_content = f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)"
+            docs_text = ""
+            images_text = ""
 
             if created_docs and args.link_documents:
                 docs_text = "\n\n".join(
                     [f"{app.lang('detail_document')}: {p}" for p in created_docs]
                 )
 
-                if final_content:
-                    final_content = f"{docs_text}\n\n{final_content}"
-                else:
-                    final_content = docs_text
-
             if created_images and args.link_images:
                 images_text = "\n\n".join(
                     [f"{app.lang('detail_image')}: {p}" for p in created_images]
                 )
 
-                if final_content:
-                    final_content = f"{images_text}\n\n{final_content}"
-                else:
-                    final_content = images_text
+            if not first_content:
+                display.remove_last_ai(tab_id)
+                display.prompt("ai", tab_id=tab_id, model=job.model)
 
-            if final_content:
-                return final_content, response_models
+            if docs_text:
+                display.insert(docs_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll)
 
-            return (
-                "\n\n(Tool execution successful, but the model provided no text response.)",
-                response_models,
-            )
+            if images_text:
+                display.insert(images_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll)
+
+            if stop_event.is_set():
+                return "", response_models, False
+
+            try:
+                response = completion(**gen_config, timeout=args.stream_timeout)
+                
+                ans, start_gen, response_models_nested = self.process_stream(
+                    response, job, stop_event, messages, iteration=iteration + 1, is_nested=True
+                )
+                
+                response_models.update(response_models_nested)
+                
+                if docs_text:
+                    ans = f"{docs_text}\n\n{ans}" if ans else docs_text
+                    
+                if images_text:
+                    ans = f"{images_text}\n\n{ans}" if ans else images_text
+
+                return ans, response_models, True
+            except Exception as e:
+                utils.error(e)
+
+                return (
+                    f"\n\nError getting follow-up response: {e}",
+                    response_models,
+                    False,
+                )
+
+
         except Exception as e:
             utils.error(e)
-            return f"\n\nError handling tool calls: {e}", response_models
+            return f"\n\nError handling tool calls: {e}", response_models, False
 
     def generate_title(self, tab_id: str, job: Job, model: str) -> None:
         import litellm
