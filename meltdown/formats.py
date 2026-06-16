@@ -304,8 +304,6 @@ class Formats:
                 log += content + "\n\n"
 
                 if files and key == "user":
-                    files = item.files
-
                     if item.files:
                         for f in item.files:
                             log += f"File: {f}\n"
@@ -407,9 +405,10 @@ class Formats:
                     log += prompt
 
                 value = getattr(item, key).strip()
-                value = self.check_content(value, name_mode, include_thoughts)
 
                 if key == "ai":
+                    value = self.check_content(value, name_mode, include_thoughts)
+
                     if name_mode == "upload":
                         thoughts = utils.slug(app.lang("thoughts"))
                         marker = "\u200b\u200b\u200b"
@@ -449,7 +448,7 @@ class Formats:
         include_thoughts: bool = False,
         include_prompts: bool = True,
     ) -> str:
-        items = self.get_items(conversation, "all")
+        items = self.get_items(conversation, mode)
         text = ""
 
         for item in items:
