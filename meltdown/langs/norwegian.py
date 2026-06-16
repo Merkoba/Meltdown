@@ -40,6 +40,21 @@ Dette vil bruke standard systemprompt, men vil legge til det du definerte under 
 Du kan injisere flere fragmenter i samme ledetekst.
 
 Fragmenter kan også legges til i systemledeteksten."""
+
+        self.parameters_information = """Parametere for modellene.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Konsulter dokumentasjon eller en AI om hvordan og når du skal bruke dette."""
+
         self.arg_image_prompt = "Beskriv dette bildet"
         self.arg_help_prompt = "Jeg trenger hjelp!"
         self.arg_explain_prompt = "Forklar ((words))"
@@ -87,6 +102,7 @@ Fragmenter kan også legges til i systemledeteksten."""
         self.detail_seed = "Frø"
         self.menu_system = "System"
         self.menu_fragments = "Fragmenter"
+        self.menu_parameters = "Parametere"
         self.menu_configs = "Konfigurasjoner"
         self.menu_sessions = "Økter"
         self.menu_logs = "Logger"
@@ -168,6 +184,7 @@ Fragmenter kan også legges til i systemledeteksten."""
         self.title_information = "Informasjon"
         self.title_system_prompt = "Systemmelding"
         self.title_fragments = "Fragmenter"
+        self.title_parameters = "Parametere"
         self.title_logs_menu = "Loggmenyen"
         self.title_sessions_menu = "Øktmeny"
         self.title_config_menu = "Konfigurasjonsmeny"

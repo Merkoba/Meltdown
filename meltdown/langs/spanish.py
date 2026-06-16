@@ -40,6 +40,21 @@ Esto utilizará el mensaje predeterminado del sistema pero agregará lo que defi
 Puede inyectar varios fragmentos en el mismo mensaje.
 
 También se pueden agregar fragmentos al mensaje del sistema."""
+
+        self.parameters_information = """Parámetros para los modelos.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Consulta la documentación o a una IA sobre cómo y cuándo usar esto."""
+
         self.arg_image_prompt = "Describe esta imagen"
         self.arg_help_prompt = "¡Necesito ayuda!"
         self.arg_explain_prompt = "Explica ((words))"
@@ -87,6 +102,7 @@ También se pueden agregar fragmentos al mensaje del sistema."""
         self.detail_seed = "Semilla"
         self.menu_system = "Sistema"
         self.menu_fragments = "Fragmentos"
+        self.menu_parameters = "Parámetros"
         self.menu_configs = "Configuraciones"
         self.menu_sessions = "Sesiones"
         self.menu_logs = "Registros"
@@ -168,6 +184,7 @@ También se pueden agregar fragmentos al mensaje del sistema."""
         self.title_information = "Información"
         self.title_system_prompt = "Prompt del Sistema"
         self.title_fragments = "Fragmentos"
+        self.title_parameters = "Parámetros"
         self.title_logs_menu = "Menú de Registros"
         self.title_sessions_menu = "Menú de Sesiones"
         self.title_config_menu = "Menú de Configuración"

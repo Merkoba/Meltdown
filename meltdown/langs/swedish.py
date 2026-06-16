@@ -40,6 +40,21 @@ Detta kommer att använda standardsystemprompten men lägger till det du definie
 Du kan injicera flera fragment i samma prompt.
 
 Fragment kan också läggas till i systemprompten."""
+
+        self.parameters_information = """Parametrar för modellerna.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Konsultera dokumentationen eller en AI om hur och när du ska använda detta."""
+
         self.arg_image_prompt = "Beskriv den här bilden"
         self.arg_help_prompt = "Jag behöver hjälp!"
         self.arg_explain_prompt = "Förklara ((words))"
@@ -87,6 +102,7 @@ Fragment kan också läggas till i systemprompten."""
         self.detail_seed = "Frö"
         self.menu_system = "System"
         self.menu_fragments = "Fragment"
+        self.menu_parameters = "Parametrar"
         self.menu_configs = "Konfig"
         self.menu_sessions = "Sessioner"
         self.menu_logs = "Loggar"
@@ -168,6 +184,7 @@ Fragment kan också läggas till i systemprompten."""
         self.title_information = "Information"
         self.title_system_prompt = "Systemprompt"
         self.title_fragments = "Fragment"
+        self.title_parameters = "Parametrar"
         self.title_logs_menu = "Loggar meny"
         self.title_sessions_menu = "Sessionsmeny"
         self.title_config_menu = "Konfigurationsmeny"

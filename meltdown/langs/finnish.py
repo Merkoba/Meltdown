@@ -40,6 +40,21 @@ Tämä käyttää oletusarvoista järjestelmäkehotetta, mutta lisää sen, mink
 Voit pistää useita fragmentteja samaan kehotteeseen.
 
 Fragmentteja voidaan myös lisätä järjestelmäkehotteeseen."""
+
+        self.parameters_information = """Mallien parametrit.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Katso dokumentaatiosta tai tekoälyltä ohjeet tämän käyttöön."""
+
         self.arg_image_prompt = "Kuvaile tätä kuvaa"
         self.arg_help_prompt = "Tarvitsen apua!"
         self.arg_explain_prompt = "Selitä ((words))"
@@ -87,6 +102,7 @@ Fragmentteja voidaan myös lisätä järjestelmäkehotteeseen."""
         self.detail_seed = "Siemen"
         self.menu_system = "Järjestelmä"
         self.menu_fragments = "Fragmentit"
+        self.menu_parameters = "Parametrit"
         self.menu_configs = "Asetukset"
         self.menu_sessions = "Istunnot"
         self.menu_logs = "Lokit"
@@ -168,6 +184,7 @@ Fragmentteja voidaan myös lisätä järjestelmäkehotteeseen."""
         self.title_information = "Tietoja"
         self.title_system_prompt = "Järjestelmäkehote"
         self.title_fragments = "Fragmentit"
+        self.title_parameters = "Parametrit"
         self.title_logs_menu = "Lokit-valikko"
         self.title_sessions_menu = "Istunnot-valikko"
         self.title_config_menu = "Asetusvalikko"

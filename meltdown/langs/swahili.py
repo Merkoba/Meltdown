@@ -40,6 +40,21 @@ Hii itatumia kidokezo cha mfumo chaguo-msingi lakini itaambatanisha ulichofafanu
 Unaweza kuingiza vipande vingi kwa haraka sawa.
 
 Vipande vinaweza pia kuongezwa kwa Uhakika wa Mfumo."""
+
+        self.parameters_information = """Vigezo vya miundo.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Wasiliana na hati au AI kuhusu jinsi na wakati wa kutumia hii."""
+
         self.arg_image_prompt = "Eleza picha hii"
         self.arg_help_prompt = "Nahitaji msaada!"
         self.arg_explain_prompt = "Eleza ((words))"
@@ -87,6 +102,7 @@ Vipande vinaweza pia kuongezwa kwa Uhakika wa Mfumo."""
         self.detail_seed = "Mbegu"
         self.menu_system = "Mfumo"
         self.menu_fragments = "Vipande"
+        self.menu_parameters = "Vigezo"
         self.menu_configs = "Mipangilio"
         self.menu_sessions = "Vipindi"
         self.menu_logs = "Kumbukumbu"
@@ -168,6 +184,7 @@ Vipande vinaweza pia kuongezwa kwa Uhakika wa Mfumo."""
         self.title_information = "Taarifa"
         self.title_system_prompt = "Swaida ya Mfumo"
         self.title_fragments = "Vipande"
+        self.title_parameters = "Vigezo"
         self.title_logs_menu = "Menyu ya Kumbukumbu"
         self.title_sessions_menu = "Menyu ya Vipindi"
         self.title_config_menu = "Menyu ya Mipangilio"

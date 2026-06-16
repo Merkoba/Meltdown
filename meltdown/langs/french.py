@@ -40,6 +40,21 @@ Cela utilisera l'invite système par défaut mais ajoutera ce que vous avez déf
 Vous pouvez injecter plusieurs fragments dans la même invite.
 
 Des fragments peuvent également être ajoutés à l'invite système."""
+
+        self.parameters_information = """Paramètres pour les modèles.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Consultez la documentation ou une IA sur comment et quand utiliser ceci."""
+
         self.arg_image_prompt = "Décrivez cette image"
         self.arg_help_prompt = "J'ai besoin d'aide !"
         self.arg_explain_prompt = "Expliquez ((words))"
@@ -87,6 +102,7 @@ Des fragments peuvent également être ajoutés à l'invite système."""
         self.detail_seed = "Graine"
         self.menu_system = "Système"
         self.menu_fragments = "Fragments"
+        self.menu_parameters = "Paramètres"
         self.menu_configs = "Configurations"
         self.menu_sessions = "Sessions"
         self.menu_logs = "Journaux"
@@ -168,6 +184,7 @@ Des fragments peuvent également être ajoutés à l'invite système."""
         self.title_information = "Information"
         self.title_system_prompt = "Prompt Système"
         self.title_fragments = "Fragments"
+        self.title_parameters = "Paramètres"
         self.title_logs_menu = "Menu des Journaux"
         self.title_sessions_menu = "Menu des Sessions"
         self.title_config_menu = "Menu de Configuration"

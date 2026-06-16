@@ -40,6 +40,21 @@ Hierbij wordt de standaardsysteemprompt gebruikt, maar wordt toegevoegd wat u he
 U kunt meerdere fragmenten in dezelfde prompt injecteren.
 
 Fragmenten kunnen ook aan de systeemprompt worden toegevoegd."""
+
+        self.parameters_information = """Parameters voor de modellen.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Raadpleeg de documentatie of een AI over hoe en wanneer je dit moet gebruiken."""
+
         self.arg_image_prompt = "Beschrijf deze afbeelding"
         self.arg_help_prompt = "Ik heb hulp nodig!"
         self.arg_explain_prompt = "Leg uit ((words))"
@@ -87,6 +102,7 @@ Fragmenten kunnen ook aan de systeemprompt worden toegevoegd."""
         self.detail_seed = "Seed"
         self.menu_system = "Systeem"
         self.menu_fragments = "Fragmenten"
+        self.menu_parameters = "Parameters"
         self.menu_configs = "Configuraties"
         self.menu_sessions = "Sessies"
         self.menu_logs = "Logboeken"
@@ -168,6 +184,7 @@ Fragmenten kunnen ook aan de systeemprompt worden toegevoegd."""
         self.title_information = "Informatie"
         self.title_system_prompt = "Systeemprompt"
         self.title_fragments = "Fragmenten"
+        self.title_parameters = "Parameters"
         self.title_logs_menu = "Logboeken Menu"
         self.title_sessions_menu = "Sessies Menu"
         self.title_config_menu = "Config Menu"

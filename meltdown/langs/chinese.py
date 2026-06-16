@@ -39,6 +39,21 @@ class LanguageChinese(Language):
 您可以在同一提示中注入多个片段。
 
 片段也可以添加到系统提示中。"""
+
+        self.parameters_information = """模型参数。
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+请查阅文档或向AI了解如何及何时使用此功能。"""
+
         self.arg_image_prompt = "描述这张图片"
         self.arg_help_prompt = "我需要帮助！"
         self.arg_explain_prompt = "解释 ((words))"
@@ -88,6 +103,7 @@ class LanguageChinese(Language):
         self.detail_seed = "种子"
         self.menu_system = "系统"
         self.menu_fragments = "片段"
+        self.menu_parameters = "参数"
         self.menu_configs = "配置"
         self.menu_sessions = "会话"
         self.menu_logs = "日志"
@@ -169,6 +185,7 @@ class LanguageChinese(Language):
         self.title_information = "信息"
         self.title_system_prompt = "系统提示"
         self.title_fragments = "片段"
+        self.title_parameters = "参数"
         self.title_logs_menu = "日志菜单"
         self.title_sessions_menu = "会话菜单"
         self.title_config_menu = "配置菜单"

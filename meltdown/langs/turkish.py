@@ -40,6 +40,21 @@ Bu, varsayılan sistem istemini kullanacak ancak Parçalar düzenleyicisinde [[k
 Aynı istemde birden fazla parça enjekte edebilirsiniz.
 
 Sistem İstemine parçalar da eklenebilir."""
+
+        self.parameters_information = """Modeller için parametreler.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Bunu nasıl ve ne zaman kullanacağınız konusunda belgelere veya bir yapay zekaya danışın."""
+
         self.arg_image_prompt = "Bu resmi açıkla"
         self.arg_help_prompt = "Yardıma ihtiyacım var!"
         self.arg_explain_prompt = "Açıkla: ((words))"
@@ -87,6 +102,7 @@ Sistem İstemine parçalar da eklenebilir."""
         self.detail_seed = "Seed"
         self.menu_system = "Sistem"
         self.menu_fragments = "Parçalar"
+        self.menu_parameters = "Parametreler"
         self.menu_configs = "Yapılandırmalar"
         self.menu_sessions = "Oturumlar"
         self.menu_logs = "Günlükler"
@@ -168,6 +184,7 @@ Sistem İstemine parçalar da eklenebilir."""
         self.title_information = "Bilgi"
         self.title_system_prompt = "Sistem İstemi"
         self.title_fragments = "Parçalar"
+        self.title_parameters = "Parametreler"
         self.title_logs_menu = "Günlük Menüsü"
         self.title_sessions_menu = "Oturum Menüsü"
         self.title_config_menu = "Yapılandırma Menüsü"

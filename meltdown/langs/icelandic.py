@@ -40,6 +40,21 @@ Til dæmis getur kvaðning litið svona út:
 Þú getur sprautað mörgum brotum í sömu leiðbeiningunum.
 
 Einnig er hægt að bæta brotum við System Prompt."""
+
+        self.parameters_information = """Færibreytur fyrir líkönin.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Ráðfærðu þig við skjöl eða gervigreind um hvernig og hvenær á að nota þetta."""
+
         self.arg_image_prompt = "Lýstu þessari mynd"
         self.arg_help_prompt = "Ég þarf hjálp!"
         self.arg_explain_prompt = "Útskýrðu ((words))"
@@ -87,6 +102,7 @@ Einnig er hægt að bæta brotum við System Prompt."""
         self.detail_seed = "Sáðtala"
         self.menu_system = "Kerfi"
         self.menu_fragments = "Brot"
+        self.menu_parameters = "Færibreytur"
         self.menu_configs = "Stillingar"
         self.menu_sessions = "Lotur"
         self.menu_logs = "Skrár"
@@ -168,6 +184,7 @@ Einnig er hægt að bæta brotum við System Prompt."""
         self.title_information = "Upplýsingar"
         self.title_system_prompt = "Kerfiskvaðning"
         self.title_fragments = "Brot"
+        self.title_parameters = "Færibreytur"
         self.title_logs_menu = "Skráavalmynd"
         self.title_sessions_menu = "Lotuvalmynd"
         self.title_config_menu = "Stillingavalmynd"

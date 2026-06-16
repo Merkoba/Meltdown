@@ -39,6 +39,21 @@ class LanguageJapanese(Language):
 同じプロンプトに複数のフラグメントを挿入できます。
 
 フラグメントはシステム プロンプトに追加することもできます。"""
+
+        self.parameters_information = """モデルのパラメータ。
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+これのいつ、どのように使うかについては、ドキュメントやAIにご相談ください。"""
+
         self.arg_image_prompt = "この画像を説明してください"
         self.arg_help_prompt = "助けが必要です！"
         self.arg_explain_prompt = "((words))を説明してください"
@@ -86,6 +101,7 @@ class LanguageJapanese(Language):
         self.detail_seed = "シード"
         self.menu_system = "システム"
         self.menu_fragments = "フラグメント"
+        self.menu_parameters = "パラメータ"
         self.menu_configs = "設定"
         self.menu_sessions = "セッション"
         self.menu_logs = "ログ"
@@ -167,6 +183,7 @@ class LanguageJapanese(Language):
         self.title_information = "情報"
         self.title_system_prompt = "システムプロンプト"
         self.title_fragments = "フラグメント"
+        self.title_parameters = "パラメータ"
         self.title_logs_menu = "ログメニュー"
         self.title_sessions_menu = "セッションメニュー"
         self.title_config_menu = "設定メニュー"

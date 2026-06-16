@@ -40,6 +40,21 @@ Thao tác này sẽ sử dụng lời nhắc hệ thống mặc định nhưng s
 Bạn có thể chèn nhiều đoạn vào cùng một dấu nhắc.
 
 Các đoạn cũng có thể được thêm vào Dấu nhắc hệ thống."""
+
+        self.parameters_information = """Các tham số cho mô hình.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều này."""
+
         self.arg_image_prompt = "Mô tả hình ảnh này"
         self.arg_help_prompt = "Tôi cần giúp đỡ!"
         self.arg_explain_prompt = "Giải thích ((words))"
@@ -87,6 +102,7 @@ Các đoạn cũng có thể được thêm vào Dấu nhắc hệ thống."""
         self.detail_seed = "Seed"
         self.menu_system = "Hệ thống"
         self.menu_fragments = "Đoạn"
+        self.menu_parameters = "Tham số"
         self.menu_configs = "Cấu hình"
         self.menu_sessions = "Phiên"
         self.menu_logs = "Nhật ký"
@@ -168,6 +184,7 @@ Các đoạn cũng có thể được thêm vào Dấu nhắc hệ thống."""
         self.title_information = "Thông tin"
         self.title_system_prompt = "Lời nhắc hệ thống"
         self.title_fragments = "Đoạn"
+        self.title_parameters = "Tham số"
         self.title_logs_menu = "Menu Nhật Ký"
         self.title_sessions_menu = "Menu Phiên"
         self.title_config_menu = "Menu Cấu Hình"

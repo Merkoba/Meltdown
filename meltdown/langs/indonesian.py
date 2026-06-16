@@ -40,6 +40,21 @@ Ini akan menggunakan prompt sistem default tetapi akan menambahkan apa yang Anda
 Anda dapat memasukkan beberapa fragmen dalam prompt yang sama.
 
 Fragmen juga dapat ditambahkan ke System Prompt."""
+
+        self.parameters_information = """Parameter untuk model.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini."""
+
         self.arg_image_prompt = "Jelaskan gambar ini"
         self.arg_help_prompt = "Saya butuh bantuan!"
         self.arg_explain_prompt = "Jelaskan ((words))"
@@ -87,6 +102,7 @@ Fragmen juga dapat ditambahkan ke System Prompt."""
         self.detail_seed = "Seed"
         self.menu_system = "Sistem"
         self.menu_fragments = "Fragmen"
+        self.menu_parameters = "Parameter"
         self.menu_configs = "Konfigurasi"
         self.menu_sessions = "Sesi"
         self.menu_logs = "Log"
@@ -168,6 +184,7 @@ Fragmen juga dapat ditambahkan ke System Prompt."""
         self.title_information = "Informasi"
         self.title_system_prompt = "Prompt Sistem"
         self.title_fragments = "Fragmen"
+        self.title_parameters = "Parameter"
         self.title_logs_menu = "Menu Log"
         self.title_sessions_menu = "Menu Sesi"
         self.title_config_menu = "Menu Konfigurasi"

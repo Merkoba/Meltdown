@@ -40,6 +40,21 @@ Spowoduje to użycie domyślnego monitu systemowego, ale doda to, co zdefiniowa�
 Możesz wstrzyknąć wiele fragmentów w tym samym wierszu.
 
 Fragmenty można także dodawać do podpowiedzi systemowych."""
+
+        self.parameters_information = """Parametry dla modeli.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Skonsultuj się z dokumentacją lub AI, jak i kiedy tego używać."""
+
         self.arg_image_prompt = "Opisz ten obraz"
         self.arg_help_prompt = "Potrzebuję pomocy!"
         self.arg_explain_prompt = "Wyjaśnij ((words))"
@@ -87,6 +102,7 @@ Fragmenty można także dodawać do podpowiedzi systemowych."""
         self.detail_seed = "Seed"
         self.menu_system = "System"
         self.menu_fragments = "Fragmenty"
+        self.menu_parameters = "Parametry"
         self.menu_configs = "Konfiguracje"
         self.menu_sessions = "Sesje"
         self.menu_logs = "Logi"
@@ -168,6 +184,7 @@ Fragmenty można także dodawać do podpowiedzi systemowych."""
         self.title_information = "Informacje"
         self.title_system_prompt = "Prompt Systemowy"
         self.title_fragments = "Fragmenty"
+        self.title_parameters = "Parametry"
         self.title_logs_menu = "Menu Logów"
         self.title_sessions_menu = "Menu Sesji"
         self.title_config_menu = "Menu Konfiguracji"

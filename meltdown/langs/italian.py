@@ -40,6 +40,21 @@ Questo utilizzerà il prompt di sistema predefinito ma aggiungerà ciò che hai 
 Puoi inserire più frammenti nello stesso prompt.
 
 È inoltre possibile aggiungere frammenti al prompt di sistema."""
+
+        self.parameters_information = """Parametri per i modelli.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Consulta la documentazione o un'IA su come e quando usarlo."""
+
         self.arg_image_prompt = "Descrivi questa immagine"
         self.arg_help_prompt = "Ho bisogno di aiuto!"
         self.arg_explain_prompt = "Spiega ((words))"
@@ -87,6 +102,7 @@ Puoi inserire più frammenti nello stesso prompt.
         self.detail_seed = "Seed"
         self.menu_system = "Sistema"
         self.menu_fragments = "Frammenti"
+        self.menu_parameters = "Parametri"
         self.menu_configs = "Configurazioni"
         self.menu_sessions = "Sessioni"
         self.menu_logs = "Log"
@@ -168,6 +184,7 @@ Puoi inserire più frammenti nello stesso prompt.
         self.title_information = "Informazioni"
         self.title_system_prompt = "Prompt di Sistema"
         self.title_fragments = "Frammenti"
+        self.title_parameters = "Parametri"
         self.title_logs_menu = "Menu Registri"
         self.title_sessions_menu = "Menu Sessioni"
         self.title_config_menu = "Menu di Configurazione"

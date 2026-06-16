@@ -40,6 +40,21 @@ Isso usará o prompt padrão do sistema, mas anexará o que você definiu em [[c
 Você pode injetar vários fragmentos no mesmo prompt.
 
 Fragmentos também podem ser adicionados ao prompt do sistema."""
+
+        self.parameters_information = """Parâmetros para os modelos.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Consulte a documentação ou uma IA sobre como e quando usar isso."""
+
         self.arg_image_prompt = "Descreva esta imagem"
         self.arg_help_prompt = "Preciso de ajuda!"
         self.arg_explain_prompt = "Explique ((words))"
@@ -87,6 +102,7 @@ Fragmentos também podem ser adicionados ao prompt do sistema."""
         self.detail_seed = "Seed"
         self.menu_system = "Sistema"
         self.menu_fragments = "Fragmentos"
+        self.menu_parameters = "Parâmetros"
         self.menu_configs = "Configurações"
         self.menu_sessions = "Sessões"
         self.menu_logs = "Logs"
@@ -168,6 +184,7 @@ Fragmentos também podem ser adicionados ao prompt do sistema."""
         self.title_information = "Informação"
         self.title_system_prompt = "Prompt do Sistema"
         self.title_fragments = "Fragmentos"
+        self.title_parameters = "Parâmetros"
         self.title_logs_menu = "Menu de Logs"
         self.title_sessions_menu = "Menu de Sessões"
         self.title_config_menu = "Menu de Configuração"

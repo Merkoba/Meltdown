@@ -40,6 +40,21 @@ Dette vil bruge standardsystemprompten, men vil tilføje det, du definerede unde
 Du kan injicere flere fragmenter i samme prompt.
 
 Fragmenter kan også tilføjes til systemprompten."""
+
+        self.parameters_information = """Parametre for modellerne.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Konsulter dokumentationen eller en AI om hvordan og hvornår du skal bruge dette."""
+
         self.arg_image_prompt = "Beskriv dette billede"
         self.arg_help_prompt = "Jeg har brug for hjælp!"
         self.arg_explain_prompt = "Forklar ((words))"
@@ -87,6 +102,7 @@ Fragmenter kan også tilføjes til systemprompten."""
         self.detail_seed = "Frø"
         self.menu_system = "System"
         self.menu_fragments = "Fragmenter"
+        self.menu_parameters = "Parametre"
         self.menu_configs = "Konfig"
         self.menu_sessions = "Sessioner"
         self.menu_logs = "Logs"
@@ -168,6 +184,7 @@ Fragmenter kan også tilføjes til systemprompten."""
         self.title_information = "Information"
         self.title_system_prompt = "Systemprompt"
         self.title_fragments = "Fragmenter"
+        self.title_parameters = "Parametre"
         self.title_logs_menu = "Logs menu"
         self.title_sessions_menu = "Sessionsmenu"
         self.title_config_menu = "Konfigurationsmenu"

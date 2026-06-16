@@ -40,6 +40,21 @@ class LanguageRussian(Language):
 Вы можете внедрить несколько фрагментов в одно и то же приглашение.
 
 Фрагменты также можно добавлять в системную подсказку."""
+
+        self.parameters_information = """Параметры для моделей.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Проконсультируйтесь с документацией или ИИ о том, как и когда это использовать."""
+
         self.arg_image_prompt = "Опиши это изображение"
         self.arg_help_prompt = "Мне нужна помощь!"
         self.arg_explain_prompt = "Объясни ((words))"
@@ -87,6 +102,7 @@ class LanguageRussian(Language):
         self.detail_seed = "Сид"
         self.menu_system = "Система"
         self.menu_fragments = "Фрагменты"
+        self.menu_parameters = "Параметры"
         self.menu_configs = "Настройки"
         self.menu_sessions = "Сессии"
         self.menu_logs = "Журналы"
@@ -168,6 +184,7 @@ class LanguageRussian(Language):
         self.title_information = "Информация"
         self.title_system_prompt = "Системный промпт"
         self.title_fragments = "Фрагменты"
+        self.title_parameters = "Параметры"
         self.title_logs_menu = "Меню журналов"
         self.title_sessions_menu = "Меню сеансов"
         self.title_config_menu = "Меню конфигурации"

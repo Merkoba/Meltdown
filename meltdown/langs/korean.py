@@ -39,6 +39,21 @@ class LanguageKorean(Language):
 동일한 프롬프트에 여러 조각을 삽입할 수 있습니다.
 
 시스템 프롬프트에 조각을 추가할 수도 있습니다."""
+
+        self.parameters_information = """모델의 매개변수입니다.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+이것을 언제 어떻게 사용할지에 대해서는 문서나 AI를 참조하십시오."""
+
         self.arg_image_prompt = "이 이미지 설명해줘"
         self.arg_help_prompt = "도움이 필요해!"
         self.arg_explain_prompt = "설명해줘: ((words))"
@@ -86,6 +101,7 @@ class LanguageKorean(Language):
         self.detail_seed = "시드"
         self.menu_system = "시스템"
         self.menu_fragments = "조각"
+        self.menu_parameters = "매개변수"
         self.menu_configs = "설정"
         self.menu_sessions = "세션"
         self.menu_logs = "로그"
@@ -167,6 +183,7 @@ class LanguageKorean(Language):
         self.title_information = "정보"
         self.title_system_prompt = "시스템 프롬프트"
         self.title_fragments = "조각"
+        self.title_parameters = "매개변수"
         self.title_logs_menu = "로그 메뉴"
         self.title_sessions_menu = "세션 메뉴"
         self.title_config_menu = "설정 메뉴"

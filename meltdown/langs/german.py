@@ -40,6 +40,21 @@ Dabei wird die Standard-Systemeingabeaufforderung verwendet, aber das angehängt
 Sie können mehrere Fragmente in derselben Eingabeaufforderung einfügen.
 
 Fragmente können auch zur Systemeingabeaufforderung hinzugefügt werden."""
+
+        self.parameters_information = """Parameter für die Modelle.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Konsultieren Sie die Dokumentation oder eine KI, wie und wann Sie dies verwenden sollten."""
+
         self.arg_image_prompt = "Beschreibe dieses Bild"
         self.arg_help_prompt = "Ich brauche Hilfe!"
         self.arg_explain_prompt = "Erkläre ((words))"
@@ -87,6 +102,7 @@ Fragmente können auch zur Systemeingabeaufforderung hinzugefügt werden."""
         self.detail_seed = "Seed"
         self.menu_system = "System"
         self.menu_fragments = "Fragmente"
+        self.menu_parameters = "Parameter"
         self.menu_configs = "Konfigurationen"
         self.menu_sessions = "Sitzungen"
         self.menu_logs = "Protokolle"
@@ -168,6 +184,7 @@ Fragmente können auch zur Systemeingabeaufforderung hinzugefügt werden."""
         self.title_information = "Information"
         self.title_system_prompt = "System-Prompt"
         self.title_fragments = "Fragmente"
+        self.title_parameters = "Parameter"
         self.title_logs_menu = "Protokollmenü"
         self.title_sessions_menu = "Sitzungsmenü"
         self.title_config_menu = "Konfigurationsmenü"

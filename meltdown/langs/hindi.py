@@ -40,6 +40,21 @@ class LanguageHindi(Language):
 आप एक ही प्रॉम्प्ट में एकाधिक टुकड़े इंजेक्ट कर सकते हैं।
 
 फ़्रैगमेंट को सिस्टम प्रॉम्प्ट में भी जोड़ा जा सकता है।"""
+
+        self.parameters_information = """मॉडल के लिए पैरामीटर्स।
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+इसके उपयोग और समय के बारे में दस्तावेज़ या AI से परामर्श लें।"""
+
         self.arg_image_prompt = "इस छवि का वर्णन करें"
         self.arg_help_prompt = "मुझे मदद चाहिए!"
         self.arg_explain_prompt = "समझाइए: ((words))"
@@ -87,6 +102,7 @@ class LanguageHindi(Language):
         self.detail_seed = "सीड"
         self.menu_system = "सिस्टम"
         self.menu_fragments = "टुकड़े"
+        self.menu_parameters = "पैरामीटर्स"
         self.menu_configs = "कॉन्फ़िगरेशन"
         self.menu_sessions = "सत्र"
         self.menu_logs = "लॉग"
@@ -168,6 +184,7 @@ class LanguageHindi(Language):
         self.title_information = "जानकारी"
         self.title_system_prompt = "सिस्टम प्रॉम्प्ट"
         self.title_fragments = "अंश"
+        self.title_parameters = "पैरामीटर्स"
         self.title_logs_menu = "लॉग मेनू"
         self.title_sessions_menu = "सत्र मेनू"
         self.title_config_menu = "कॉन्फ़िगरेशन मेनू"

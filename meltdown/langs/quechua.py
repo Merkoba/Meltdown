@@ -37,6 +37,21 @@ Kayqa ñawpaqmanta ruwasqa llamkana tapuyta llamk'achinqa ichataq [[codigo]] nis
 Huk tapuypi achka t'aqakunata inyectayta atinki.
 
 Fragmentos nisqapas Sistema Prompt nisqaman yapasqa kanman."""
+
+        self.parameters_information = """Tupuykuna modelokunapaq.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\n\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Qillqakunata utaq AI nisqata tapukuy imayna chaymanta hayk'aq kayta llamk'achinapaq."""
+
         self.arg_image_prompt = "Kay siq'ita sut'inchay"
         self.arg_help_prompt = "Yanapaykuway!"
         self.arg_explain_prompt = "((words)) sut'inchay"
@@ -84,6 +99,7 @@ Fragmentos nisqapas Sistema Prompt nisqaman yapasqa kanman."""
         self.detail_seed = "Muhun"
         self.menu_system = "Llikachay"
         self.menu_fragments = "T'aqaqkuna"
+        self.menu_parameters = "Tupuykuna"
         self.menu_configs = "Kallpachakuna"
         self.menu_sessions = "Qallariykuna"
         self.menu_logs = "Qillqaykuna"
@@ -165,6 +181,7 @@ Fragmentos nisqapas Sistema Prompt nisqaman yapasqa kanman."""
         self.title_information = "Willay"
         self.title_system_prompt = "Llikachay kachaykuy"
         self.title_fragments = "T'aqaqkuna"
+        self.title_parameters = "Tupuykuna"
         self.title_logs_menu = "Qillqaykuna menú"
         self.title_sessions_menu = "Qallariykuna menú"
         self.title_config_menu = "Kallpachay menú"
