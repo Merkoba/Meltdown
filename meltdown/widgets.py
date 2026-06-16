@@ -191,7 +191,7 @@ class Widgets:
                 if not cmd.startswith(args.command_prefix):
                     cmd = args.command_prefix + cmd
 
-                base_cmd = cmd.split(" ")[0].lstrip(args.command_prefix)
+                base_cmd = self.command_name(cmd)
                 info = app.lang("btn_run_cmd")
 
                 if base_cmd in command_spec.commands:
@@ -269,6 +269,14 @@ class Widgets:
                                 grandchild.configure(
                                     background=app.theme.background_color
                                 )
+
+    def command_name(self, cmd: str) -> str:
+        base_cmd = cmd.split(" ", 1)[0]
+
+        if base_cmd.startswith(args.command_prefix):
+            return base_cmd[len(args.command_prefix) :]
+
+        return base_cmd
 
     def get_widget(self, key: str) -> tk.Widget | None:
         if key == "files":
@@ -470,7 +478,19 @@ class Widgets:
 
                 if wraw is not None:
                     try:
-                        if isinstance(defvalue, int):
+                        if isinstance(defvalue, bool):
+                            wtext = str(wraw)
+
+                            if utils.is_bool_true(wtext):
+                                if True != defvalue:
+                                    show_reset = True
+                            elif utils.is_bool_false(wtext):
+                                if False != defvalue:
+                                    show_reset = True
+                            else:
+                                # Unparsable vs bool default -> treat as different
+                                show_reset = True
+                        elif isinstance(defvalue, int):
                             wvi = int(wraw)
 
                             if wvi != defvalue:
@@ -479,16 +499,6 @@ class Widgets:
                             wvf = float(wraw)
 
                             if wvf != defvalue:
-                                show_reset = True
-                        elif isinstance(defvalue, bool):
-                            if utils.is_bool_true(wraw):
-                                if True != defvalue:
-                                    show_reset = True
-                            elif utils.is_bool_false(wraw):
-                                if False != defvalue:
-                                    show_reset = True
-                            else:
-                                # Unparsable vs bool default -> treat as different
                                 show_reset = True
                         # String/default fallback
                         elif str(wraw) != str(defvalue):
@@ -760,7 +770,7 @@ class Widgets:
 
     def check_move_to_end(self, key: str) -> None:
         if key in ["model"]:
-            widget = widgets.get_widget(key)
+            widget = self.get_widget(key)
 
             if not widget:
                 return

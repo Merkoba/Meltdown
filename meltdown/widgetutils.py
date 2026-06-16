@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import inspect
 import tkinter as tk
 from tkinter import ttk
 from typing import Any
@@ -44,7 +45,7 @@ class WidgetUtils:
         col: int = 0,
         row: int | None = None,
     ) -> FrameData:
-        p = app.main_frame if not parent else parent
+        p = app.main_frame if parent is None else parent
         frame = tk.Frame(p)
         padx = (app.theme.frame_padx, 0)
         pady = (app.theme.frame_pady, 0)
@@ -81,7 +82,7 @@ class WidgetUtils:
         value: str = "",
         width: int | None = None,
     ) -> EntryBox:
-        w = width if width else app.theme.entry_width
+        w = width if width is not None else app.theme.entry_width
         widget = EntryBox(frame_data.frame, width=w, style="Normal.TEntry")
         self.do_grid(widget, col=frame_data.col)
         frame_data.col += 1
@@ -100,6 +101,15 @@ class WidgetUtils:
         width: int | None = None,
     ) -> ButtonBox:
         return ButtonBox(parent, text, command, style=style, width=width)
+
+    def run_command(self, command: Command, event: Any) -> None:
+        if not command:
+            return
+
+        if inspect.signature(command).parameters:
+            command(event)
+        else:
+            command()
 
     def make_button(
         self,
@@ -146,7 +156,7 @@ class WidgetUtils:
         )
 
         if command:
-            widget.bind("<Button-1>", lambda e: command(e))
+            widget.bind("<Button-1>", lambda e: self.run_command(command, e))
 
         if args.show_labels:
             self.do_grid(widget, col=frame_data.col, padx=padx, pady=pady)
@@ -160,8 +170,8 @@ class WidgetUtils:
         values: list[Any] | None = None,
         width: int | None = None,
     ) -> ttk.Combobox:
-        v = values if values else ["empty"]
-        w = width if width else app.theme.combobox_width
+        v = values if values is not None else ["empty"]
+        w = width if width is not None else app.theme.combobox_width
 
         widget = ttk.Combobox(
             frame_data.frame,
@@ -187,7 +197,7 @@ class WidgetUtils:
         items: list[tuple[str, str]] | None = None,
         width: int | None = None,
     ) -> ComboBux:
-        w = width if width else app.theme.combobox_width
+        w = width if width is not None else app.theme.combobox_width
 
         widget = ComboBux(
             frame_data.frame,
