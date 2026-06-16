@@ -111,18 +111,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "no_color_italic",
-            action="store_false",
-            info="Don't apply color to italic text",
-        )
-
-        self.add_argument(
-            "no_color_quotes",
-            action="store_false",
-            info="Don't apply color to quotes",
-        )
-
-        self.add_argument(
             "no_separate_logs",
             action="store_false",
             info="Don't use separator in logs",
@@ -492,18 +480,6 @@ class ArgSpec:
             "no_autoscroll",
             action="store_false",
             info="Don't show the auto-scroll button",
-        )
-
-        self.add_argument(
-            "no_names_logs",
-            action="store_false",
-            info="Don't use the user names in logs",
-        )
-
-        self.add_argument(
-            "no_color_list",
-            action="store_false",
-            info="Don't color the list characters",
         )
 
         self.add_argument(
