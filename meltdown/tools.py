@@ -5,38 +5,28 @@ import os
 
 os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 
-import io
 import json
-import base64
 import threading
 from pathlib import Path
 from typing import Any, Callable
 
 # Libraries
 import time
-import requests  # type: ignore
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from litellm.types.utils import ModelResponse
-    from litellm.litellm_core_utils.streaming_handler import CustomStreamWrapper
+    pass
 
 # Modules
 from .app import app
 from .args import args
-from .config import config
 from .display import display
 from .utils import utils
 from .search import search
-from .files import files as filesctrl
-from .session import Item
-from .variables import variables
-from .filecontrol import filecontrol
-from .modelcontrol import modelcontrol
-from .system_prompt import system_prompt
-from .job import Job, PromptArg
+from .job import Job
 
 ToolCallsBuffer = dict[str, dict[str, Any]]
+
 
 class ToolsMixin:
     def setup_tools(self) -> None:
@@ -640,7 +630,11 @@ class ToolsMixin:
             )
 
             if iteration >= args.max_tool_iterations:
-                return f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)", response_models, False
+                return (
+                    f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)",
+                    response_models,
+                    False,
+                )
 
             gen_config["stream"] = True
             created_docs = []
@@ -684,7 +678,13 @@ class ToolsMixin:
                         display.prompt("ai", tab_id=tab_id, model=job.model)
                         clear_on_first_token = False
                     else:
-                        display.prompt("ai", text=args.thinking_text, tab_id=tab_id, model=job.model)
+                        display.prompt(
+                            "ai",
+                            text=args.thinking_text,
+                            tab_id=tab_id,
+                            model=job.model,
+                        )
+
                         clear_on_first_token = True
                 elif clear_on_first_token and (docs_text or images_text):
                     display.remove_last_ai(tab_id)
@@ -692,10 +692,14 @@ class ToolsMixin:
                     clear_on_first_token = False
 
             if docs_text:
-                display.insert(docs_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll)
+                display.insert(
+                    docs_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll
+                )
 
             if images_text:
-                display.insert(images_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll)
+                display.insert(
+                    images_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll
+                )
 
             if stop_event.is_set():
                 return "", response_models, False
@@ -703,8 +707,14 @@ class ToolsMixin:
             try:
                 response = completion(**gen_config, timeout=args.stream_timeout)
 
-                ans, start_gen, response_models_nested = self.process_stream(
-                    response, job, stop_event, messages, iteration=iteration + 1, is_nested=True, clear_on_first_token=clear_on_first_token
+                ans, _start_gen, response_models_nested = self.process_stream(
+                    response,
+                    job,
+                    stop_event,
+                    messages,
+                    iteration=iteration + 1,
+                    is_nested=True,
+                    clear_on_first_token=clear_on_first_token,
                 )
 
                 response_models.update(response_models_nested)
@@ -724,7 +734,6 @@ class ToolsMixin:
                     response_models,
                     False,
                 )
-
 
         except Exception as e:
             utils.error(e)

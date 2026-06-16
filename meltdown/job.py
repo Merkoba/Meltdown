@@ -3,6 +3,7 @@ from .args import args
 
 PromptArg = dict[str, Any]
 
+
 class Job:
     def __init__(
         self, tab_id: str, prompt: PromptArg, model: str = "", multiple: bool = False
