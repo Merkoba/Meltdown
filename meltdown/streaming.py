@@ -583,53 +583,8 @@ class StreamHandler:
                     delta = choices[0].delta
 
                     if hasattr(delta, "tool_calls") and delta.tool_calls:
-                        for tool_call in delta.tool_calls:
-                            index = getattr(tool_call, "index", None)
-
-                            if index is not None:
-                                str_index = str(index)
-                            else:
-                                str_index = "0"
-
+                        if self.parse_tool_calls(delta, tool_calls_buffer):
                             has_tool_calls = True
-
-                            if str_index not in tool_calls_buffer:
-                                tool_calls_buffer[str_index] = {
-                                    "id": "",
-                                    "type": "function",
-                                    "function": {"name": "", "arguments": ""},
-                                }
-
-                            if hasattr(tool_call, "id") and tool_call.id:
-                                tool_calls_buffer[str_index]["id"] = tool_call.id
-
-                            if hasattr(tool_call, "function") and tool_call.function:
-                                if (
-                                    hasattr(tool_call.function, "name")
-                                    and tool_call.function.name
-                                ):
-                                    current_name = tool_calls_buffer[str_index][
-                                        "function"
-                                    ]["name"]
-
-                                    name_part = tool_call.function.name
-
-                                    if name_part.startswith(current_name):
-                                        tool_calls_buffer[str_index]["function"][
-                                            "name"
-                                        ] = name_part
-                                    elif not current_name.endswith(name_part):
-                                        tool_calls_buffer[str_index]["function"][
-                                            "name"
-                                        ] += name_part
-
-                                if (
-                                    hasattr(tool_call.function, "arguments")
-                                    and tool_call.function.arguments
-                                ):
-                                    tool_calls_buffer[str_index]["function"][
-                                        "arguments"
-                                    ] += tool_call.function.arguments
 
                     if hasattr(delta, "reasoning_content") and delta.reasoning_content:
                         reasoning_tokens.append(delta.reasoning_content)
@@ -720,69 +675,20 @@ class StreamHandler:
                     buffer.append(remaining)
 
             if tool_calls_buffer and has_tool_calls and (not broken):
-                print_buffer()
-
-                if not first_content:
-                    if not is_nested or clear_on_first_token:
-                        desc = self.models.tools.describe_tool_calls_from_buffer(
-                            tool_calls_buffer
-                        )
-
-                        if not desc:
-                            desc = "Using tools..."
-
-                        display.remove_last_ai(tab_id)
-                        display.prompt("ai", text=desc, tab_id=tab_id, model=job.model)
-
-                content_str = "".join(tokens)
-                reasoning_str = "".join(reasoning_tokens)
-
-                tool_response, tool_models, was_streamed = (
-                    self.models.tools.handle_tool_calls(
-                        tool_calls_buffer,
-                        job,
-                        messages,
-                        stop_event,
-                        content=content_str,
-                        reasoning_content=reasoning_str,
-                        iteration=iteration,
-                        first_content=first_content,
-                        is_nested=is_nested,
-                        clear_on_first_token=clear_on_first_token,
-                    )
+                first_content = self._handle_tool_calls_completion(
+                    tool_calls_buffer,
+                    job,
+                    messages,
+                    stop_event,
+                    tokens,
+                    reasoning_tokens,
+                    iteration,
+                    is_nested,
+                    clear_on_first_token,
+                    first_content,
+                    response_models,
+                    print_buffer,
                 )
-
-                response_models.update(tool_models)
-
-                if tool_response:
-                    if not was_streamed:
-                        if not first_content:
-                            if not is_nested or clear_on_first_token:
-                                display.remove_last_ai(tab_id)
-                                display.prompt("ai", tab_id=tab_id, model=job.model)
-                            first_content = True
-                        elif (
-                            content_str
-                            and (not content_str[-1].isspace())
-                            and (not tool_response[0].isspace())
-                        ):
-                            tool_response = " " + tool_response
-
-                        display.insert(
-                            tool_response,
-                            tab_id=tab_id,
-                            to_bottom=args.auto_scroll,
-                        )
-                    else:
-                        first_content = True
-
-                    tokens.append(tool_response)
-                elif not first_content:
-                    if not stop_event.is_set():
-                        if not is_nested or clear_on_first_token:
-                            display.remove_last_ai(tab_id)
-                            display.prompt("ai", tab_id=tab_id, model=job.model)
-                        first_content = True
 
         except InternalServerError as e:
             if not tokens and not tool_calls_buffer:
@@ -852,6 +758,126 @@ class StreamHandler:
                 display.print(app.lang("model_max_tokens"), tab_id=tab_id)
 
         return "".join(tokens), first_token_time, response_models
+
+    def parse_tool_calls(self, delta: Any, tool_calls_buffer: ToolCallsBuffer) -> bool:
+        has_new = False
+
+        for tool_call in delta.tool_calls:
+            index = getattr(tool_call, "index", None)
+            str_index = str(index) if index is not None else "0"
+            has_new = True
+
+            if str_index not in tool_calls_buffer:
+                tool_calls_buffer[str_index] = {
+                    "id": "",
+                    "type": "function",
+                    "function": {"name": "", "arguments": ""},
+                }
+
+            if hasattr(tool_call, "id") and tool_call.id:
+                tool_calls_buffer[str_index]["id"] = tool_call.id
+
+            if hasattr(tool_call, "function") and tool_call.function:
+                if hasattr(tool_call.function, "name") and tool_call.function.name:
+                    current_name = tool_calls_buffer[str_index]["function"]["name"]
+                    name_part = tool_call.function.name
+
+                    if name_part.startswith(current_name):
+                        tool_calls_buffer[str_index]["function"]["name"] = name_part
+                    elif not current_name.endswith(name_part):
+                        tool_calls_buffer[str_index]["function"]["name"] += name_part
+
+                if (
+                    hasattr(tool_call.function, "arguments")
+                    and tool_call.function.arguments
+                ):
+                    tool_calls_buffer[str_index]["function"]["arguments"] += (
+                        tool_call.function.arguments
+                    )
+
+        return has_new
+
+    def _handle_tool_calls_completion(
+        self,
+        tool_calls_buffer: ToolCallsBuffer,
+        job: Job,
+        messages: list[dict[str, Any]],
+        stop_event: threading.Event,
+        tokens: list[str],
+        reasoning_tokens: list[str],
+        iteration: int,
+        is_nested: bool,
+        clear_on_first_token: bool,
+        first_content: bool,
+        response_models: set[str],
+        print_buffer: Any,
+    ) -> bool:
+        print_buffer()
+        tab_id = job.tab_id
+
+        if not first_content:
+            if not is_nested or clear_on_first_token:
+                desc = self.models.tools.describe_tool_calls_from_buffer(
+                    tool_calls_buffer
+                )
+
+                if not desc:
+                    desc = "Using tools..."
+
+                display.remove_last_ai(tab_id)
+                display.prompt("ai", text=desc, tab_id=tab_id, model=job.model)
+
+        content_str = "".join(tokens)
+        reasoning_str = "".join(reasoning_tokens)
+
+        tool_response, tool_models, was_streamed = self.models.tools.handle_tool_calls(
+            tool_calls_buffer,
+            job,
+            messages,
+            stop_event,
+            content=content_str,
+            reasoning_content=reasoning_str,
+            iteration=iteration,
+            first_content=first_content,
+            is_nested=is_nested,
+            clear_on_first_token=clear_on_first_token,
+        )
+
+        response_models.update(tool_models)
+
+        if tool_response:
+            if not was_streamed:
+                if not first_content:
+                    if not is_nested or clear_on_first_token:
+                        display.remove_last_ai(tab_id)
+                        display.prompt("ai", tab_id=tab_id, model=job.model)
+
+                    first_content = True
+                elif (
+                    content_str
+                    and (not content_str[-1].isspace())
+                    and (not tool_response[0].isspace())
+                ):
+                    tool_response = " " + tool_response
+
+                display.insert(
+                    tool_response,
+                    tab_id=tab_id,
+                    to_bottom=args.auto_scroll,
+                )
+            else:
+                first_content = True
+
+            tokens.append(tool_response)
+        elif not first_content:
+            if not stop_event.is_set():
+                if not is_nested or clear_on_first_token:
+                    display.remove_last_ai(tab_id)
+                    display.prompt("ai", tab_id=tab_id, model=job.model)
+
+                first_content = True
+
+        return first_content
 
     def stop_stream(self, tab_id: str | None = None, restarting: bool = False) -> None:
         if tab_id is None:
