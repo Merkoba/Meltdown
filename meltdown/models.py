@@ -1354,6 +1354,7 @@ class Models:
                     reasoning_content=reasoning_str,
                     iteration=iteration,
                     first_content=first_content,
+                    is_nested=is_nested,
                 )
 
                 response_models.update(tool_models)
@@ -2328,6 +2329,7 @@ class Models:
         reasoning_content: str = "",
         iteration: int = 0,
         first_content: bool = False,
+        is_nested: bool = False,
     ) -> tuple[str, set[str], bool]:
         from litellm import completion
 
@@ -2434,7 +2436,7 @@ class Models:
                 return f"\n\n(Reached maximum tool iterations ({args.max_tool_iterations}) without a final answer.)", response_models, False
 
             gen_config["stream"] = True
-            
+
             created_docs = []
             created_images = []
 
@@ -2469,7 +2471,7 @@ class Models:
                     [f"{app.lang('detail_image')}: {p}" for p in created_images]
                 )
 
-            if not first_content:
+            if not first_content and (not is_nested):
                 display.remove_last_ai(tab_id)
                 display.prompt("ai", tab_id=tab_id, model=job.model)
 
@@ -2484,16 +2486,16 @@ class Models:
 
             try:
                 response = completion(**gen_config, timeout=args.stream_timeout)
-                
+
                 ans, start_gen, response_models_nested = self.process_stream(
                     response, job, stop_event, messages, iteration=iteration + 1, is_nested=True
                 )
-                
+
                 response_models.update(response_models_nested)
-                
+
                 if docs_text:
                     ans = f"{docs_text}\n\n{ans}" if ans else docs_text
-                    
+
                 if images_text:
                     ans = f"{images_text}\n\n{ans}" if ans else images_text
 
