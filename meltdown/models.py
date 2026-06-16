@@ -1333,7 +1333,7 @@ class Models:
             if tool_calls_buffer and has_tool_calls and (not broken):
                 print_buffer()
 
-                if not first_content:
+                if not first_content and not is_nested:
                     desc = self.describe_tool_calls_from_buffer(tool_calls_buffer)
 
                     if not desc:
@@ -1361,7 +1361,7 @@ class Models:
 
                 if tool_response:
                     if not was_streamed:
-                        if not first_content:
+                        if not first_content and not is_nested:
                             display.remove_last_ai(tab_id)
                             display.prompt("ai", tab_id=tab_id, model=job.model)
                             first_content = True
