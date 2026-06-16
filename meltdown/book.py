@@ -751,30 +751,43 @@ class Book(tk.Frame):
         self.tabs_canvas.after_idle(self.do_update_tabs)
 
     def do_update_tabs(self) -> None:
-        bbox = self.tabs_container.bbox()
+        bbox = self.tabs_canvas.bbox("all")
 
         if bbox:
             self.tabs_canvas.configure(scrollregion=bbox)
-            self.tabs_canvas.configure(width=bbox[2], height=bbox[3])
+            self.tabs_canvas.configure(height=bbox[3] - bbox[1])
 
     def scroll_to_page(self, page: Page) -> None:
         app.update()
+        bbox = self.tabs_canvas.bbox("all")
+
+        if not bbox:
+            return
+
+        canvas_width = self.tabs_canvas.winfo_width()
+        content_left = bbox[0]
+        content_right = bbox[2]
+        content_width = content_right - content_left
+
+        if canvas_width <= 0 or content_width <= canvas_width:
+            return
+
         x_left = page.tab.frame.winfo_x()
         x_right = x_left + page.tab.frame.winfo_width()
-        width = self.tabs_container.winfo_width()
-        xview_left, xview_right = self.tabs_canvas.xview()
+        view_left = self.tabs_canvas.canvasx(0)
+        view_right = self.tabs_canvas.canvasx(canvas_width)
 
-        # Calculate the current position of the item in the view fraction
-        item_pos_left = x_left / width
-        item_pos_right = x_right / width
+        if x_left < view_left:
+            target_left = x_left
+        elif x_right > view_right:
+            target_left = x_right - canvas_width
+        else:
+            return
 
-        # Check if the item is not visible
-        if not (xview_left <= item_pos_left <= xview_right):
-            # Scroll the canvas to make the left side of the item visible
-            self.tabs_canvas.xview_moveto(item_pos_left)
-        elif not (xview_left <= item_pos_right <= xview_right):
-            # Scroll the canvas to make the right side of the item visible
-            self.tabs_canvas.xview_moveto(item_pos_right - (xview_right - xview_left))
+        max_left = content_right - canvas_width
+        target_left = utils.clamp(int(target_left), content_left, max_left)
+        fraction = (target_left - content_left) / content_width
+        self.tabs_canvas.xview_moveto(fraction)
 
     def update_tab_columns(self) -> None:
         for i, page in enumerate(self.pages):
@@ -1068,7 +1081,8 @@ class Book(tk.Frame):
         if not bbox:
             return False
 
-        return bbox[2] > self.tabs_canvas.winfo_width()
+        content_width = bbox[2] - bbox[0]
+        return content_width > self.tabs_canvas.winfo_width()
 
     def scroll_left(self) -> None:
         if self.has_overflow():
