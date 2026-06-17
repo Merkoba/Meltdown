@@ -299,7 +299,7 @@ class Scripts:
         utils.msg(msg)
 
     def make_script(self, text: str) -> None:
-        internal = f"Use the MeltdownAPI and Commands to make a script based on the user request. Save it using the save_script tool."
+        internal = "Use the MeltdownAPI and Commands to make a script based on the user request. Save it using the save_script tool."
         api_spec = self.get_scriptdoc()
         api_file = str(app.save_temp_file(api_spec))
         cmd_spec = commands.get_commandtext()
