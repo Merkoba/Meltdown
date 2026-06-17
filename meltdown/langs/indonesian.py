@@ -279,8 +279,8 @@ Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini.
         self.intro_write = "Tulis `prompt` dan tekan Enter."
         self.intro_about = "Ketik /about untuk mempelajari lebih lanjut."
         self.uselink_1 = "Apa kabar?"
-        self.uselink_2 = "Apa yang sedang kamu lakukan?"
-        self.uselink_3 = "Sebutkan 5 hal menarik"
+        self.uselink_2 = "Tunjukkan fungsi python"
+        self.uselink_3 = "Buat tabel -| dengan data acak"
         self.model_interrupted = "< Terputus >"
         self.model_max_tokens = "< Batas token maksimal tercapai >"
         self.tab_limit = (

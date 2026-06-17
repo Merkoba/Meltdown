@@ -279,8 +279,8 @@ Konsulter dokumentationen eller en AI om hvordan og hvornår du skal bruge dette
         self.intro_write = 'Skriv en "prompt", og tryk på Enter.'
         self.intro_about = "Skriv /about for at lære mere."
         self.uselink_1 = "Hvordan har du det?"
-        self.uselink_2 = "Hvad laver du?"
-        self.uselink_3 = "Nævn 5 interessante ting"
+        self.uselink_2 = "Vis mig en python-funktion"
+        self.uselink_3 = "Lav en -| tabel med tilfældige data"
         self.model_interrupted = "< Afbrudt >"
         self.model_max_tokens = "< Maks. grænse for tokens nået >"
         self.tab_limit = (
