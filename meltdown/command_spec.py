@@ -1437,15 +1437,15 @@ class CommandSpec:
         self.add_cmd(
             "print",
             "Print a message",
-            lambda a=None: display.print(a),
+            lambda a=None: display.print(a, do_format=True),
             type=str,
             arg_req=True,
         )
 
         self.add_cmd(
-            "echo",
-            "Print a message and format markdown",
-            lambda a=None: display.print(a, do_format=True),
+            "rawprint",
+            "Print a message without markdown formatting",
+            lambda a=None: display.print(a),
             type=str,
             arg_req=True,
         )
