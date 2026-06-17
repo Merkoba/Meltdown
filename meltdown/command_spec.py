@@ -1747,8 +1747,8 @@ class CommandSpec:
         )
 
         self.add_cmd(
-            "viewscript",
-            "View a script using the file name",
+            "openscript",
+            "Open a script to read it using the file name",
             lambda a=None: scripts.view(a),
             type=str,
             arg_req=True,

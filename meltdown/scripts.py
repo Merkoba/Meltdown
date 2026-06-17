@@ -320,7 +320,7 @@ class Scripts:
 
         models.stream(prompt_data)
 
-    def view(self, name: str) -> None:
+    def open(self, name: str) -> None:
         script_path = self.get_script_path(name)
 
         if not script_path:

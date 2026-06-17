@@ -258,14 +258,14 @@ class Output(tk.Text):
         scripts.run(name)
 
     @staticmethod
-    def view_script() -> None:
+    def open_script() -> None:
         from .scripts import scripts
 
         if not Output.script_name:
             return
 
         name = Output.script_name.replace("script:", "").strip()
-        scripts.view(name)
+        scripts.open(name)
 
     @staticmethod
     def copy_script() -> None:
