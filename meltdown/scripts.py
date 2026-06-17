@@ -256,25 +256,8 @@ class Scripts:
         text += "def main(api):\n"
         text += "    ...\n"
         text += "```\n\n"
+        text += 'Use command("print", "Some message") to print to the user interface.'
         text += "Don't add linebreaks to prints.\n\n"
-        text += "## Properties\n\n"
-        text += "Here are the available properties you can use in your scripts:\n\n"
-
-        for name, member in inspect.getmembers(MeltdownAPI):
-            if name.startswith("_"):
-                continue
-
-            if isinstance(member, property):
-                doc = (
-                    inspect.getdoc(member.fget)
-                    if member.fget
-                    else "No documentation available."
-                )
-
-                text += f"### {name}\n\n"
-                text += f"{doc}\n\n"
-                text += "---\n\n"
-
         text += "## Functions\n\n"
         text += "Here are the available functions you can use in your scripts:\n\n"
         methods = inspect.getmembers(MeltdownAPI, predicate=inspect.isfunction)

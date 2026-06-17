@@ -11,11 +11,7 @@ def main(api):
     ...
 ```
 
-Don't add linebreaks to prints.
-
-## Properties
-
-Here are the available properties you can use in your scripts:
+Use command("print", "Some message") to print to the user interface.Don't add linebreaks to prints.
 
 ## Functions
 
