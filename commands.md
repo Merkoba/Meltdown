@@ -1554,6 +1554,12 @@ Run a script using the file name
 
 ---
 
+### viewscript
+
+View a script using the file name
+
+---
+
 ### makescript
 
 Make a script by using a prompt

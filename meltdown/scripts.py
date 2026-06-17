@@ -27,22 +27,18 @@ class MeltdownAPI:
     def __init__(self, app_instance: Any) -> None:
         self.tab_id = display.current_tab
 
-    @property
     def logs_dir(self) -> str:
         """Get the absolute path to the logs directory, suitable for storing text logs."""
         return str(paths.logs)
 
-    @property
     def images_dir(self) -> str:
         """Get the absolute path to the images directory, suitable for saving generated images."""
         return str(paths.images)
 
-    @property
     def documents_dir(self) -> str:
         """Get the absolute path to the documents directory, suitable for saving generated documents."""
         return str(paths.documents)
 
-    @property
     def scripts_dir(self) -> str:
         """Get the absolute path to the scripts directory, suitable for saving generated scripts."""
         return str(paths.scripts)

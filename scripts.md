@@ -4,6 +4,8 @@
 
 Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.
 
+When saving documents, images, or other files, the absolute path must be printed for the user.
+
 ```python
 def main(api):
     ...
@@ -14,30 +16,6 @@ Don't add linebreaks to prints.
 ## Properties
 
 Here are the available properties you can use in your scripts:
-
-### documents_dir
-
-Get the absolute path to the documents directory, suitable for saving generated documents.
-
----
-
-### images_dir
-
-Get the absolute path to the images directory, suitable for saving generated images.
-
----
-
-### logs_dir
-
-Get the absolute path to the logs directory, suitable for storing text logs.
-
----
-
-### scripts_dir
-
-Get the absolute path to the scripts directory, suitable for saving generated scripts.
-
----
 
 ## Functions
 
@@ -66,6 +44,14 @@ Run any of the available commands asynchronously
 `conversation(self) -> 'Any'`
 
 Get the current conversation object
+
+---
+
+### documents_dir
+
+`documents_dir(self) -> 'str'`
+
+Get the absolute path to the documents directory, suitable for saving generated documents.
 
 ---
 
@@ -109,6 +95,22 @@ Get the conversation in text format
 
 ---
 
+### images_dir
+
+`images_dir(self) -> 'str'`
+
+Get the absolute path to the images directory, suitable for saving generated images.
+
+---
+
+### logs_dir
+
+`logs_dir(self) -> 'str'`
+
+Get the absolute path to the logs directory, suitable for storing text logs.
+
+---
+
 ### pick_file
 
 `pick_file(self) -> 'str'`
@@ -130,6 +132,14 @@ Pick files to get their path
 `prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', custom_tools: 'list[dict[str, Any]] | None' = None, custom_toolfuncs: 'dict[str, Any] | None' = None) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
+
+---
+
+### scripts_dir
+
+`scripts_dir(self) -> 'str'`
+
+Get the absolute path to the scripts directory, suitable for saving generated scripts.
 
 ---
 
