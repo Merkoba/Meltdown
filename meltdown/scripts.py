@@ -2,8 +2,10 @@ from __future__ import annotations
 
 # Standard
 import queue
+import inspect
 import threading
 import importlib.util
+from pathlib import Path
 from typing import Any, ClassVar
 
 # Modules
@@ -16,6 +18,7 @@ from .models import models
 from .dialogs import Dialog
 from .formats import formats
 from .commands import commands
+from .files import files
 
 
 class MeltdownAPI:
@@ -227,7 +230,6 @@ class Scripts:
                 utils.dprint(f"Error: Script {name} is missing the main(api) function.")
 
     def get_scriptdoc(self) -> str:
-        import inspect
         text = "# Scripts\n\n"
         text += "## Properties\n\n"
         text += "Here are the available properties you can use in your scripts:\n\n"
@@ -237,7 +239,11 @@ class Scripts:
                 continue
 
             if isinstance(member, property):
-                doc = inspect.getdoc(member.fget) if member.fget else "No documentation available."
+                doc = (
+                    inspect.getdoc(member.fget)
+                    if member.fget
+                    else "No documentation available."
+                )
                 text += f"### {name}\n\n"
                 text += f"{doc}\n\n"
                 text += "---\n\n"
@@ -274,8 +280,6 @@ class Scripts:
         return text
 
     def make_scriptdoc(self, pathstr: str) -> None:
-        from pathlib import Path
-        from .files import files
         path = Path(pathstr)
 
         if (not path.parent.exists()) or (not path.parent.is_dir()):
@@ -291,7 +295,13 @@ class Scripts:
     def make_script(self, text: str) -> None:
         data = self.get_scriptdoc()
         internal = f"The following is the MeltdownAPI documentation:\n\n{data}\n\nUse this to make a script based on the user request. Save it using the save_script tool."
-        prompt_data: dict[str, Any] = {"text": text, "internal": internal, "custom_tools": models.tools.script_tool_def}
+
+        prompt_data: dict[str, Any] = {
+            "text": text,
+            "internal": internal,
+            "custom_tools": models.tools.script_tool_def,
+        }
+
         models.stream(prompt_data)
 
 

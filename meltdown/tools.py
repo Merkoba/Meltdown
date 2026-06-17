@@ -840,8 +840,16 @@ class ToolHandler:
 
                     if path and not path.startswith("Error"):
                         created_images.append(path)
-                elif tm["name"] == "save_script" and "Script created successfully at: " in str(tm["content"]):
-                    path = str(tm["content"]).replace("Script created successfully at: ", "").strip()
+                elif tm[
+                    "name"
+                ] == "save_script" and "Script created successfully at: " in str(
+                    tm["content"]
+                ):
+                    path = (
+                        str(tm["content"])
+                        .replace("Script created successfully at: ", "")
+                        .strip()
+                    )
                     created_scripts.append(path)
 
             docs_text = ""
@@ -876,7 +884,9 @@ class ToolHandler:
                         )
 
                         clear_on_first_token = True
-                elif clear_on_first_token and (docs_text or images_text or scripts_text):
+                elif clear_on_first_token and (
+                    docs_text or images_text or scripts_text
+                ):
                     display.remove_last_ai(tab_id)
                     display.prompt("ai", tab_id=tab_id, model=job.model)
                     clear_on_first_token = False
@@ -892,7 +902,9 @@ class ToolHandler:
                 )
 
             if scripts_text:
-                display.insert(scripts_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll)
+                display.insert(
+                    scripts_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll
+                )
 
             if stop_event.is_set():
                 return "", response_models, False
@@ -978,10 +990,13 @@ class ToolHandler:
         from .paths import paths
         from .utils import utils
         import time
+
         now = time.time()
 
         with self.models.lock:
-            self.models.script_creation_timestamps = [t for t in self.models.script_creation_timestamps if now - t < 60]
+            self.models.script_creation_timestamps = [
+                t for t in self.models.script_creation_timestamps if now - t < 60
+            ]
 
             if len(self.models.script_creation_timestamps) >= 100:
                 return "Error: Script creation rate limit exceeded."
