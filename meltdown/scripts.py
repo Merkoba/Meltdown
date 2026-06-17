@@ -237,6 +237,7 @@ class Scripts:
         text += "def main(api):\n"
         text += "    ...\n"
         text += "```\n\n"
+        text += "Don't add linebreaks to prints.\n\n"
         text += "## Properties\n\n"
         text += "Here are the available properties you can use in your scripts:\n\n"
 
