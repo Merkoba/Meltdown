@@ -74,6 +74,8 @@ jobs:
             '--collect-all', 'pygments',
             '--collect-all', 'tkinterdnd2',
             '--hidden-import', 'tkinterdnd2',
+            '--collect-submodules', 'meltdown.themes',
+            '--collect-submodules', 'meltdown.langs',
             '--collect-all', 'spellchecker',
             '--collect-all', 'tiktoken',
             '--copy-metadata', 'tiktoken',

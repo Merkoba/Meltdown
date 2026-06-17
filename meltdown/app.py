@@ -6,6 +6,7 @@ import sys
 import json
 import shutil
 import signal
+import pkgutil
 import tempfile
 import platform
 import importlib
@@ -25,6 +26,7 @@ from tkinter import filedialog
 from .utils import utils
 from .argspec import ArgSpec
 from .argparser import ArgParser
+from . import themes as themes_pkg
 
 if TYPE_CHECKING:
     from .themes.theme import Theme
@@ -644,10 +646,17 @@ class App:
         self.main_frame.grid(row=0, column=0, sticky="nsew", padx=padx, pady=pady)
 
     def get_themes(self) -> dict[str, type[Theme]]:
-        themes = {}
+        themes_dict = {}
+        prefix = themes_pkg.__name__ + "."
 
-        for path in sorted(Path(self.here, "themes").glob("*_theme.py")):
-            module_name = path.stem
+        for module_info in sorted(
+            pkgutil.iter_modules(themes_pkg.__path__, prefix), key=lambda x: x.name
+        ):
+            module_name = module_info.name.split(".")[-1]
+
+            if not module_name.endswith("_theme"):
+                continue
+
             theme_name = module_name[:-6]
 
             class_name = (
@@ -658,9 +667,9 @@ class App:
                 f".themes.{module_name}", package=__package__
             )
 
-            themes[theme_name] = getattr(module, class_name)
+            themes_dict[theme_name] = getattr(module, class_name)
 
-        return themes
+        return themes_dict
 
     def resolve_theme_name(self, name: str) -> str:
         aliases = {
