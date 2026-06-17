@@ -648,7 +648,9 @@ class App:
     def get_themes(self) -> dict[str, type[Theme]]:
         themes_dict = {}
 
-        for module_info in sorted(pkgutil.iter_modules(themes_pkg.__path__), key=lambda x: x.name):
+        for module_info in sorted(
+            pkgutil.iter_modules(themes_pkg.__path__), key=lambda x: x.name
+        ):
             module_name = module_info.name
 
             if not module_name.endswith("_theme"):
