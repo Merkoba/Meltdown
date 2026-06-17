@@ -1009,6 +1009,7 @@ class ToolHandler:
         while True:
             name = utils.random_word()
             script_path = paths.scripts / f"{name}.py"
+            autocomplete.register_word(name)
 
             if not script_path.exists():
                 break

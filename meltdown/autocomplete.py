@@ -28,6 +28,8 @@ class AutoComplete:
         self.missing = ""
         self.widget: InputWidget
         self.last_caret_pos: str = ""
+        self.registered_words: list[str] = []
+        self.loaded_registered_words = False
 
     def check(self, widget: InputWidget = None) -> None:
         try:
@@ -101,6 +103,40 @@ class AutoComplete:
         self.index = 0
         self.pos = 0
 
+    def load_registered_words(self) -> None:
+        if self.loaded_registered_words:
+            return
+
+        self.loaded_registered_words = True
+        from .files import files
+        from .paths import paths
+
+        if not paths.data.exists():
+            return
+
+        try:
+            data = files.load(paths.data)
+            self.registered_words = data.get("autocomplete_words", [])
+        except Exception:
+            pass
+
+    def register_word(self, word: str) -> None:
+        from .files import files
+        from .paths import paths
+
+        self.load_registered_words()
+
+        if word not in self.registered_words:
+            self.registered_words.append(word)
+
+            try:
+                data = files.load(paths.data)
+            except Exception:
+                data = {}
+
+            data["autocomplete_words"] = self.registered_words
+            files.save(paths.data, data)
+
     def get_matches(self, text: str) -> None:
         from .inputcontrol import inputcontrol
 
@@ -139,6 +175,8 @@ class AutoComplete:
                 if key.startswith(word):
                     self.matches.append(key)
         else:
+            self.load_registered_words()
+
             for key in vars(config):
                 if key.startswith(word) and key not in self.matches:
                     self.matches.append(key)
@@ -146,6 +184,10 @@ class AutoComplete:
             for key in vars(args):
                 if key.startswith(word) and key not in self.matches:
                     self.matches.append(key)
+
+            for w in self.registered_words:
+                if w.startswith(word) and w not in self.matches:
+                    self.matches.append(w)
 
             for w in inputcontrol.autocomplete:
                 if w.startswith(word) and w not in self.matches:
