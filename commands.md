@@ -1278,9 +1278,9 @@ Print a message
 
 ---
 
-### echo
+### rawprint
 
-Print a message and format markdown
+Print a message without markdown formatting
 
 ---
 
