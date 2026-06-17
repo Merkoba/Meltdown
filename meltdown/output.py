@@ -517,7 +517,10 @@ class Output(tk.Text):
 
         self.tag_bind("uselink", "<ButtonRelease-1>", lambda e: on_uselink_click(e))
         self.tag_bind("tablink", "<ButtonRelease-1>", lambda e: on_tablink_click(e))
-        self.tag_bind("scriptlink", "<ButtonRelease-1>", lambda e: on_scriptlink_click(e))
+
+        self.tag_bind(
+            "scriptlink", "<ButtonRelease-1>", lambda e: on_scriptlink_click(e)
+        )
 
         def on_list_click(event: Any) -> None:
             self.deselect_all()

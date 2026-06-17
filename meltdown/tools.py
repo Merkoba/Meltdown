@@ -774,9 +774,26 @@ class ToolHandler:
             elif has_write_clipboard:
                 follow_up_prompt = f'The clipboard has already been updated successfully. Do not call write_clipboard again. Now provide the final response to the user\'s request: "{original_question}".'
             elif has_save_script:
-                s_msgs = [tm for tm in tool_messages if tm["name"] == "save_script" and "Script created successfully at: " in str(tm["content"])]
-                script_names = [Path(str(tm["content"]).replace("Script created successfully at: ", "").strip()).stem for tm in s_msgs]
-                names_str = ", ".join(script_names) if script_names else "the generated name"
+                s_msgs = [
+                    tm
+                    for tm in tool_messages
+                    if tm["name"] == "save_script"
+                    and "Script created successfully at: " in str(tm["content"])
+                ]
+
+                script_names = [
+                    Path(
+                        str(tm["content"])
+                        .replace("Script created successfully at: ", "")
+                        .strip()
+                    ).stem
+                    for tm in s_msgs
+                ]
+
+                names_str = (
+                    ", ".join(script_names) if script_names else "the generated name"
+                )
+
                 follow_up_prompt = f'The script has already been saved successfully as {names_str}. Do not call save_script again. Now provide the final response to the user\'s request: "{original_question}". You MUST mention the command to run it exactly as: script:{names_str} (do NOT put a slash before it, and do not put it in a code block).'
             elif has_generate_document:
                 follow_up_prompt = f'The document has already been created successfully. Do not call generate_document again. Now provide the final response to the user\'s request: "{original_question}".'

@@ -2508,6 +2508,16 @@ Type: str
 
 ---
 
+### scriptlink-effects
+
+Effects to apply to scriptlinks. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "color"
+
+Type: str
+
+---
+
 ### mouse-scroll
 
 Scroll lists by simply focusing items with the mouse
