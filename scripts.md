@@ -1,5 +1,35 @@
 # Scripts
 
+## Properties
+
+Here are the available properties you can use in your scripts:
+
+### documents_dir
+
+Get the absolute path to the documents directory, suitable for saving generated documents.
+
+---
+
+### images_dir
+
+Get the absolute path to the images directory, suitable for saving generated images.
+
+---
+
+### logs_dir
+
+Get the absolute path to the logs directory, suitable for storing text logs.
+
+---
+
+### scripts_dir
+
+Get the absolute path to the scripts directory, suitable for saving generated scripts.
+
+---
+
+## Functions
+
 Here are the available functions you can use in your scripts:
 
 ---

@@ -1551,3 +1551,9 @@ Use the last item of the current tab as reference and answer the following promp
 ### script
 
 Run a script using the file name
+
+---
+
+### makescript
+
+Make a script by using a prompt
