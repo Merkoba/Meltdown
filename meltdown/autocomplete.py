@@ -4,6 +4,8 @@ from __future__ import annotations
 import tkinter as tk
 
 # Modules
+from .args import args
+from .config import config
 from .inputcontrol import inputcontrol
 from .commands import commands
 from .args import args
@@ -138,8 +140,16 @@ class AutoComplete:
                 if key.startswith(word):
                     self.matches.append(key)
         else:
+            for key in vars(config):
+                if key.startswith(word) and key not in self.matches:
+                    self.matches.append(key)
+
+            for key in vars(args):
+                if key.startswith(word) and key not in self.matches:
+                    self.matches.append(key)
+
             for w in inputcontrol.autocomplete:
-                if w.startswith(word):
+                if w.startswith(word) and w not in self.matches:
                     self.matches.append(w)
 
     def clean(self, text: str) -> str:
