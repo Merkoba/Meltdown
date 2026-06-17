@@ -714,7 +714,6 @@ class Display:
         tab.modified = False
         tab.num_user_prompts = 0
         self.show_header(tab.tab_id)
-        self.show_intro(tab.tab_id)
 
     def select_output(self) -> None:
         output = self.get_current_output()
