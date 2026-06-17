@@ -278,14 +278,13 @@ class Display:
         )
 
         self.tabs[tab_id] = tab
-
-        if select_tab:
-            self.select_tab(tab_id)
-
         page.content.grid_rowconfigure(0, weight=0)
         page.content.grid_rowconfigure(1, weight=1)
         page.content.grid_rowconfigure(2, weight=0)
         self.tab_number += 1
+
+        if select_tab:
+            self.select_tab(tab_id)
 
         if mode != "ignore":
             if save:
