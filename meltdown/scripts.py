@@ -299,13 +299,17 @@ class Scripts:
         utils.msg(msg)
 
     def make_script(self, text: str) -> None:
-        data = self.get_scriptdoc()
-        internal = f"The following is the MeltdownAPI documentation:\n\n{data}\n\nUse this to make a script based on the user request. Save it using the save_script tool."
+        internal = f"Use the MeltdownAPI and Commands to make a script based on the user request. Save it using the save_script tool."
+        api_spec = self.get_scriptdoc()
+        api_file = str(app.save_temp_file(api_spec))
+        cmd_spec = commands.get_commandtext()
+        cmd_file = str(app.save_temp_file(cmd_spec))
 
         prompt_data: dict[str, Any] = {
             "text": text,
             "internal": internal,
             "custom_tools": models.tools.script_tool_def,
+            "files": [api_file, cmd_file],
         }
 
         models.stream(prompt_data)
