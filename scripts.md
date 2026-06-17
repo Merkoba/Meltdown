@@ -11,7 +11,7 @@ def main(api):
     ...
 ```
 
-Use command("print", "Some message") to print to the user interface.Don't add linebreaks to prints.
+Use api.command("print", "Some message") to print to the user interface.Don't add linebreaks to prints.
 
 ## Functions
 
