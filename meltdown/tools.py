@@ -728,11 +728,9 @@ class ToolHandler:
             # Determine follow-up prompt based on tools used
             search_tool_names = {"web_search", "read_url", "search_wikipedia"}
             tool_names = {tc["function"]["name"] for tc in tool_calls}
-
-            has_write_clipboard = any(
-                tc["function"]["name"] == "write_clipboard" for tc in tool_calls
-            )
-
+            has_write_clipboard = "write_clipboard" in tool_names
+            has_save_script = "save_script" in tool_names
+            has_generate_document = "generate_document" in tool_names
             has_search_tool = bool(tool_names & search_tool_names)
             has_search_context = has_search_tool
 
@@ -774,6 +772,10 @@ class ToolHandler:
                 )
             elif has_write_clipboard:
                 follow_up_prompt = f'The clipboard has already been updated successfully. Do not call write_clipboard again. Now provide the final response to the user\'s request: "{original_question}".'
+            elif has_save_script:
+                follow_up_prompt = f'The script has already been saved successfully. Do not call save_script again. Now provide the final response to the user\'s request: "{original_question}".'
+            elif has_generate_document:
+                follow_up_prompt = f'The document has already been created successfully. Do not call generate_document again. Now provide the final response to the user\'s request: "{original_question}".'
             else:
                 follow_up_prompt = f'Here are the results from the tool execution. Please use them to answer the user\'s request: "{original_question}". If you need more information, you can use the tools again.'
 
@@ -790,6 +792,12 @@ class ToolHandler:
 
             if has_write_clipboard:
                 self.remove_tools_from_gen_config(gen_config, {"write_clipboard"})
+
+            if has_save_script:
+                self.remove_tools_from_gen_config(gen_config, {"save_script"})
+
+            if has_generate_document:
+                self.remove_tools_from_gen_config(gen_config, {"generate_document"})
 
             if has_search_context:
                 if iteration >= args.search_limit_2:
