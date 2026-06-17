@@ -130,6 +130,7 @@ Bunu nasıl ve ne zaman kullanacağınız konusunda belgelere veya bir yapay zek
         self.menu_edit = "Düzenle"
         self.menu_use = "Kullan"
         self.menu_custom = "Özel"
+        self.menu_run = "Çalıştır"
         self.menu_open = "Aç"
         self.menu_add = "Ekle"
         self.menu_copy_all = "Tümünü Kopyala"

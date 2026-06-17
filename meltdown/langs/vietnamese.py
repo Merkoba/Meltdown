@@ -130,6 +130,7 @@ Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều n�
         self.menu_edit = "Chỉnh sửa"
         self.menu_use = "Sử dụng"
         self.menu_custom = "Tùy chỉnh"
+        self.menu_run = "Chạy"
         self.menu_open = "Mở"
         self.menu_add = "Thêm"
         self.menu_copy_all = "Sao chép tất cả"

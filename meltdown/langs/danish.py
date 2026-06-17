@@ -130,6 +130,7 @@ Konsulter dokumentationen eller en AI om hvordan og hvornår du skal bruge dette
         self.menu_edit = "Rediger"
         self.menu_use = "Brug"
         self.menu_custom = "Brugerdefineret"
+        self.menu_run = "Kør"
         self.menu_open = "Åbn"
         self.menu_add = "Tilføj"
         self.menu_copy_all = "Kopier alle"

@@ -174,6 +174,7 @@ class Args:
         self.header_5_effects = "bold"
         self.header_6_effects = "bold"
         self.table_effects = "monospace"
+        self.scriptlink_effects = "color"
         self.errors = False
         self.log_errors = True
         self.program_text = ""
@@ -726,6 +727,7 @@ class Args:
             "header_5_effects",
             "header_6_effects",
             "table_effects",
+            "scriptlink_effects",
             "tab_tooltip_length",
             "ascii_logs",
             "concat_logs",

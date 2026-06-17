@@ -30,6 +30,7 @@ class Output(tk.Text):
     clicked_who = ""
     words = ""
     url = ""
+    script_name = ""
 
     @staticmethod
     def current_output() -> Output | None:
@@ -245,6 +246,24 @@ class Output(tk.Text):
         url = Output.get_url()
         output.deselect_all()
         utils.copy(url, command=True)
+
+    @staticmethod
+    def run_script() -> None:
+        from .scripts import scripts
+
+        if not Output.script_name:
+            return
+
+        name = Output.script_name.replace("script:", "").strip()
+        scripts.run(name)
+
+    @staticmethod
+    def copy_script() -> None:
+        if not Output.script_name:
+            return
+
+        name = Output.script_name.replace("script:", "").strip()
+        utils.copy(name, command=True)
 
     @staticmethod
     def copy_selection() -> None:
@@ -492,8 +511,13 @@ class Output(tk.Text):
             self.deselect_all()
             self.tablink_click(event)
 
+        def on_scriptlink_click(event: Any) -> None:
+            self.deselect_all()
+            self.on_scriptlink_click(event)
+
         self.tag_bind("uselink", "<ButtonRelease-1>", lambda e: on_uselink_click(e))
         self.tag_bind("tablink", "<ButtonRelease-1>", lambda e: on_tablink_click(e))
+        self.tag_bind("scriptlink", "<ButtonRelease-1>", lambda e: on_scriptlink_click(e))
 
         def on_list_click(event: Any) -> None:
             self.deselect_all()
@@ -1161,7 +1185,7 @@ class Output(tk.Text):
             if tag in self.word_tags:
                 return tag
 
-        for tag in ("url", "path", "link", "list", "uselink", "tablink"):
+        for tag in ("url", "path", "link", "list", "uselink", "tablink", "scriptlink"):
             if tag in tags:
                 return tag
 
@@ -1351,6 +1375,7 @@ class Output(tk.Text):
                     in [
                         "uselink",
                         "tablink",
+                        "scriptlink",
                         "response_delimiter",
                         "thinking_delimeter",
                     ]
@@ -1722,6 +1747,7 @@ class Output(tk.Text):
         self.add_effects("path")
         self.add_effects("uselink")
         self.add_effects("tablink")
+        self.add_effects("scriptlink")
         self.add_effects("header_1", app.theme.get_header_size(1))
         self.add_effects("header_2", app.theme.get_header_size(2))
         self.add_effects("header_3", app.theme.get_header_size(3))
@@ -1850,6 +1876,12 @@ class Output(tk.Text):
             return
 
         menumanager.url_menu.show(event)
+
+    def on_scriptlink_click(self, event: Any) -> None:
+        from .menumanager import menumanager
+
+        Output.script_name = self.get_tagwords("scriptlink", event)
+        menumanager.script_menu.show(event)
 
     def on_link_click(self, event: Any) -> None:
         from .keyboard import keyboard

@@ -130,6 +130,7 @@ Ráðfærðu þig við skjöl eða gervigreind um hvernig og hvenær á að nota
         self.menu_edit = "Breyta"
         self.menu_use = "Nota"
         self.menu_custom = "Sérsniðið"
+        self.menu_run = "Keyra"
         self.menu_open = "Opna"
         self.menu_add = "Bæta við"
         self.menu_copy_all = "Afrita allt"

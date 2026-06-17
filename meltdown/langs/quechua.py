@@ -127,6 +127,7 @@ Qillqakunata utaq AI nisqata tapukuy imayna chaymanta hayk'aq kayta llamk'achina
         self.menu_edit = "Llamk'apay"
         self.menu_use = "Llamk'achiy"
         self.menu_custom = "Sapaq"
+        self.menu_run = "Puriq"
         self.menu_open = "Kicharay"
         self.menu_add = "Yapay"
         self.menu_copy_all = "Lliwta kopiyay"

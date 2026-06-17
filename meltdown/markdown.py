@@ -55,6 +55,7 @@ class Markdown:
     pattern_quote: str
     pattern_url: str
     pattern_link: str
+    pattern_scriptlink: str
     pattern_path: str
     pattern_header_1: str
     pattern_header_2: str
@@ -160,6 +161,11 @@ class Markdown:
         # URLs with http:// | https:// | ftp:// | www.
         Markdown.pattern_url = (
             rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
+        )
+
+        # Script link (e.g. script:name)
+        Markdown.pattern_scriptlink = (
+            rf"(?:(?<=\s)|^)(?P<all>(?P<content>script:[A-Za-z0-9_-]+))(?=\s|$)"
         )
 
         # Unix paths like /home/user/file.txt or ~/folder
@@ -393,6 +399,8 @@ class Markdown:
 
         if self.enabled(who, "link"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_link, "link")
+
+        self.do_format(start_ln, end_ln, who, Markdown.pattern_scriptlink, "scriptlink")
 
         if self.enabled(who, "url"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_url, "url")

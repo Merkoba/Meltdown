@@ -33,6 +33,7 @@ class MenuManager:
         self.link_menu: Any = None
         self.custom_menu: Any = None
         self.copy_menu: Any = None
+        self.script_menu: Any = None
 
     @staticmethod
     def get_main_button() -> tk.Widget:
@@ -605,6 +606,22 @@ class CustomMenu:
             return
 
 
+class ScriptMenu:
+    def __init__(self, parent: MenuManager) -> None:
+        from .output import Output
+
+        self.parent = parent
+        self.menu = Menu()
+        self.menu.add(text=app.lang("menu_run"), command=lambda e: Output.run_script())
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_script())
+
+    def show(self, event: Any = None) -> None:
+        if event:
+            self.menu.show(event)
+        else:
+            return
+
+
 class UrlMenu:
     def __init__(self, parent: MenuManager) -> None:
         from .output import Output
@@ -744,3 +761,4 @@ menumanager.url_menu = UrlMenu(menumanager)
 menumanager.link_menu = LinkMenu(menumanager)
 menumanager.custom_menu = CustomMenu(menumanager)
 menumanager.copy_menu = CopyMenu(menumanager)
+menumanager.script_menu = ScriptMenu(menumanager)

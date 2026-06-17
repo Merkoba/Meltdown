@@ -1648,6 +1648,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "scriptlink_effects",
+            type=str,
+            info=f"Effects to apply to scriptlinks. {self.effects_info}",
+        )
+
+        self.add_argument(
             "mouse_scroll",
             action="store_true",
             info="Scroll lists by simply focusing items with the mouse",

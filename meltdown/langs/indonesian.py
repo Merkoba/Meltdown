@@ -130,6 +130,7 @@ Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini.
         self.menu_edit = "Edit"
         self.menu_use = "Gunakan"
         self.menu_custom = "Kustom"
+        self.menu_run = "Jalankan"
         self.menu_open = "Buka"
         self.menu_add = "Tambah"
         self.menu_copy_all = "Salin Semua"

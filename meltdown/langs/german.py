@@ -130,6 +130,7 @@ Konsultieren Sie die Dokumentation oder eine KI, wie und wann Sie dies verwenden
         self.menu_edit = "Bearbeiten"
         self.menu_use = "Verwenden"
         self.menu_custom = "Benutzerdefiniert"
+        self.menu_run = "Ausführen"
         self.menu_open = "Öffnen"
         self.menu_add = "Hinzufügen"
         self.menu_copy_all = "Alles Kopieren"
