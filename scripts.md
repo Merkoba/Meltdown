@@ -1,5 +1,14 @@
 # Scripts
 
+## Usage
+
+Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.
+
+```python
+def main(api):
+    ...
+```
+
 ## Properties
 
 Here are the available properties you can use in your scripts:

@@ -231,6 +231,12 @@ class Scripts:
 
     def get_scriptdoc(self) -> str:
         text = "# Scripts\n\n"
+        text += "## Usage\n\n"
+        text += "Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.\n\n"
+        text += "```python\n"
+        text += "def main(api):\n"
+        text += "    ...\n"
+        text += "```\n\n"
         text += "## Properties\n\n"
         text += "Here are the available properties you can use in your scripts:\n\n"
 
