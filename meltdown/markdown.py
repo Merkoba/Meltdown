@@ -164,9 +164,7 @@ class Markdown:
         )
 
         # Script link (e.g. script:name)
-        Markdown.pattern_scriptlink = (
-            r"(?:(?<=\s)|^)(?P<all>`?(?P<content>script:[A-Za-z0-9_-]+)`?)(?=[\s.,!?]|$)"
-        )
+        Markdown.pattern_scriptlink = r"(?:(?<=\s)|^)(?P<all>`?(?P<content>script:[A-Za-z0-9_-]+)`?)(?=[\s.,!?]|$)"
 
         # Unix paths like /home/user/file.txt or ~/folder
         # Avoid matching single-segment chat-style commands like "/about" by
