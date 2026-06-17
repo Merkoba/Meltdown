@@ -1007,7 +1007,7 @@ class ToolHandler:
         paths.scripts.mkdir(parents=True, exist_ok=True)
 
         while True:
-            name = utils.random_word()
+            name = utils.random_word(4)
             script_path = paths.scripts / f"{name}.py"
 
             if not script_path.exists():

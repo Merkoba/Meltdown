@@ -237,7 +237,7 @@ class Utils:
     def padnum(self, num: int) -> str:
         return str(num).zfill(3)
 
-    def random_word(self) -> str:
+    def random_word(self, syllables: int = 3) -> str:
         vowels = "aeiou"
         consonants = "".join(set(string.ascii_lowercase) - set(vowels))
 
@@ -247,7 +247,7 @@ class Utils:
         def vow() -> str:
             return random.choice(vowels)
 
-        return con() + vow() + con() + vow() + con() + vow()
+        return "".join(con() + vow() for _ in range(syllables))
 
     def random_noun(self) -> str:
         return self.random_nouns(1)[0]
