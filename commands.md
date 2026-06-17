@@ -958,7 +958,7 @@ You can use a specific number, or words like 'first' and 'last'
 
 ### date
 
-Show the current date and time
+Show the current date and time in a popup
 
 ---
 
