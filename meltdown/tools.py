@@ -850,6 +850,7 @@ class ToolHandler:
                         .replace("Script created successfully at: ", "")
                         .strip()
                     )
+
                     created_scripts.append(path)
 
             docs_text = ""
