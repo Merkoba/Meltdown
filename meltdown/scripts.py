@@ -24,6 +24,26 @@ class MeltdownAPI:
     def __init__(self, app_instance: Any) -> None:
         self.tab_id = display.current_tab
 
+    @property
+    def logs_dir(self) -> str:
+        """Get the absolute path to the logs directory, suitable for storing text logs."""
+        return str(paths.logs)
+
+    @property
+    def images_dir(self) -> str:
+        """Get the absolute path to the images directory, suitable for saving generated images."""
+        return str(paths.images)
+
+    @property
+    def documents_dir(self) -> str:
+        """Get the absolute path to the documents directory, suitable for saving generated documents."""
+        return str(paths.documents)
+
+    @property
+    def scripts_dir(self) -> str:
+        """Get the absolute path to the scripts directory, suitable for saving generated scripts."""
+        return str(paths.scripts)
+
     def conversation(self) -> Any:
         """Get the current conversation object"""
         tabconvo = display.get_tab_convo(self.tab_id)
@@ -209,6 +229,20 @@ class Scripts:
     def get_scriptdoc(self) -> str:
         import inspect
         text = "# Scripts\n\n"
+        text += "## Properties\n\n"
+        text += "Here are the available properties you can use in your scripts:\n\n"
+
+        for name, member in inspect.getmembers(MeltdownAPI):
+            if name.startswith("_"):
+                continue
+
+            if isinstance(member, property):
+                doc = inspect.getdoc(member.fget) if member.fget else "No documentation available."
+                text += f"### {name}\n\n"
+                text += f"{doc}\n\n"
+                text += "---\n\n"
+
+        text += "## Functions\n\n"
         text += "Here are the available functions you can use in your scripts:\n\n"
         methods = inspect.getmembers(MeltdownAPI, predicate=inspect.isfunction)
 
