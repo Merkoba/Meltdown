@@ -345,4 +345,5 @@ class Scripts:
 
         app.open_generic(str(script_path))
 
+
 scripts = Scripts()
