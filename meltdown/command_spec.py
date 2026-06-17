@@ -1087,7 +1087,7 @@ class CommandSpec:
 
         self.add_cmd(
             "date",
-            "Show the current date and time",
+            "Show the current date and time in a popup",
             lambda a=None: app.show_date(),
         )
 
