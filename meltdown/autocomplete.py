@@ -8,7 +8,6 @@ from .args import args
 from .config import config
 from .inputcontrol import inputcontrol
 from .commands import commands
-from .args import args
 from .utils import utils
 from .entrybox import EntryBox
 from .textbox import TextBox
