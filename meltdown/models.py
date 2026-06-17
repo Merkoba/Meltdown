@@ -71,6 +71,7 @@ class Models:
         self.moonshot_key_error = f"Error: Kimi API key not found. {kerr}"
         self.openrouter_key_error = f"Error: OpenRouter API key not found. {kerr}"
         self.doc_creation_timestamps: list[float] = []
+        self.script_creation_timestamps: list[float] = []
         self.debug_stream_count = 0
         self.debug_process_stream_count = 0
         self.debug_tool_call_count = 0

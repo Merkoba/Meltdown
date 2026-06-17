@@ -1746,5 +1746,13 @@ class CommandSpec:
             arg_req=True,
         )
 
+        self.add_cmd(
+            "makescript",
+            "Make a script by using a prompt",
+            lambda a=None: scripts.make_script(a),
+            type=str,
+            arg_req=True,
+        )
+
 
 command_spec = CommandSpec()

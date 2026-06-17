@@ -129,7 +129,6 @@ class Config:
         self.auto_keys = [
             "system",
             "fragments",
-            "parameters",
         ]
 
         self.tools = [

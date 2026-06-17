@@ -175,6 +175,26 @@ class ToolHandler:
             },
         ]
 
+        self.script_tool_def = [
+            {
+                "type": "function",
+                "function": {
+                    "name": "save_script",
+                    "description": "Save a generated python script to the scripts directory. Do not output the path of the file or the content of the script in your response. Your response MUST just be a simple done message.",
+                    "parameters": {
+                        "type": "object",
+                        "properties": {
+                            "content": {
+                                "type": "string",
+                                "description": "The complete python code of the script to save.",
+                            }
+                        },
+                        "required": ["content"],
+                    },
+                },
+            },
+        ]
+
         self.clipboard_tool_def = [
             {
                 "type": "function",
@@ -214,6 +234,7 @@ class ToolHandler:
             "memory_tool": self.handle_memory_tool,
             "generate_image": self.tool_generate_image,
             "generate_document": self.tool_generate_document,
+            "save_script": self.tool_save_script,
             "read_clipboard": self.tool_read_clipboard,
             "write_clipboard": self.tool_write_clipboard,
         }
@@ -792,6 +813,7 @@ class ToolHandler:
             gen_config["stream"] = True
             created_docs = []
             created_images = []
+            created_scripts = []
 
             for tm in tool_messages:
                 if (
@@ -810,9 +832,13 @@ class ToolHandler:
 
                     if path and not path.startswith("Error"):
                         created_images.append(path)
+                elif tm["name"] == "save_script" and "Script created successfully at: " in str(tm["content"]):
+                    path = str(tm["content"]).replace("Script created successfully at: ", "").strip()
+                    created_scripts.append(path)
 
             docs_text = ""
             images_text = ""
+            scripts_text = ""
 
             if created_docs and args.link_documents:
                 docs_text = "\n\n".join(
@@ -824,10 +850,13 @@ class ToolHandler:
                     [f"{app.lang('detail_image')}: {p}" for p in created_images]
                 )
 
+            if created_scripts:
+                scripts_text = "\n\n".join([f"Script: {p}" for p in created_scripts])
+
             if not first_content:
                 if not is_nested:
                     display.remove_last_ai(tab_id)
-                    if docs_text or images_text:
+                    if docs_text or images_text or scripts_text:
                         display.prompt("ai", tab_id=tab_id, model=job.model)
                         clear_on_first_token = False
                     else:
@@ -839,7 +868,7 @@ class ToolHandler:
                         )
 
                         clear_on_first_token = True
-                elif clear_on_first_token and (docs_text or images_text):
+                elif clear_on_first_token and (docs_text or images_text or scripts_text):
                     display.remove_last_ai(tab_id)
                     display.prompt("ai", tab_id=tab_id, model=job.model)
                     clear_on_first_token = False
@@ -853,6 +882,9 @@ class ToolHandler:
                 display.insert(
                     images_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll
                 )
+
+            if scripts_text:
+                display.insert(scripts_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll)
 
             if stop_event.is_set():
                 return "", response_models, False
@@ -887,6 +919,9 @@ class ToolHandler:
 
                 if images_text:
                     ans = f"{images_text}\n\n{ans}" if ans else images_text
+
+                if scripts_text:
+                    ans = f"{scripts_text}\n\n{ans}" if ans else scripts_text
 
                 return ans, response_models, True
             except Exception as e:
@@ -930,6 +965,32 @@ class ToolHandler:
             return "Error: No image data found in response."
         except Exception as e:
             return f"Error generating image: {e}"
+
+    def tool_save_script(self, content: str) -> str:
+        from .paths import paths
+        from .utils import utils
+        import time
+        now = time.time()
+
+        with self.models.lock:
+            self.models.script_creation_timestamps = [t for t in self.models.script_creation_timestamps if now - t < 60]
+
+            if len(self.models.script_creation_timestamps) >= 100:
+                return "Error: Script creation rate limit exceeded."
+
+            self.models.script_creation_timestamps.append(now)
+
+        paths.scripts.mkdir(parents=True, exist_ok=True)
+
+        while True:
+            name = utils.random_word()
+            script_path = paths.scripts / f"{name}.py"
+
+            if not script_path.exists():
+                break
+
+        script_path.write_text(content, encoding="utf-8")
+        return f"Script created successfully at: {script_path}"
 
     def tool_read_clipboard(self) -> str:
         result: dict[str, Any] = {"text": "", "error": None}

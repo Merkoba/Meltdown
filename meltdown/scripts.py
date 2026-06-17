@@ -206,17 +206,8 @@ class Scripts:
             else:
                 utils.dprint(f"Error: Script {name} is missing the main(api) function.")
 
-    def make_scriptdoc(self, pathstr: str) -> None:
+    def get_scriptdoc(self) -> str:
         import inspect
-        from pathlib import Path
-        from .files import files
-
-        path = Path(pathstr)
-
-        if (not path.parent.exists()) or (not path.parent.is_dir()):
-            utils.msg(f"Invalid path: {pathstr}")
-            return
-
         text = "# Scripts\n\n"
         text += "Here are the available functions you can use in your scripts:\n\n"
         methods = inspect.getmembers(MeltdownAPI, predicate=inspect.isfunction)
@@ -246,10 +237,28 @@ class Scripts:
             text = text[:-3].strip()
 
         text += "\n"
+        return text
+
+    def make_scriptdoc(self, pathstr: str) -> None:
+        from pathlib import Path
+        from .files import files
+        path = Path(pathstr)
+
+        if (not path.parent.exists()) or (not path.parent.is_dir()):
+            utils.msg(f"Invalid path: {pathstr}")
+            return
+
+        text = self.get_scriptdoc()
         files.write(path, text)
         msg = f"Saved to {path}"
         display.print(msg)
         utils.msg(msg)
+
+    def make_script(self, text: str) -> None:
+        data = self.get_scriptdoc()
+        internal = f"The following is the MeltdownAPI documentation:\n\n{data}\n\nUse this to make a script based on the user request. Save it using the save_script tool."
+        prompt_data: dict[str, Any] = {"text": text, "internal": internal, "custom_tools": models.tools.script_tool_def}
+        models.stream(prompt_data)
 
 
 scripts = Scripts()
