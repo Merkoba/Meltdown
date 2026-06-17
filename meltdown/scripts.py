@@ -255,6 +255,7 @@ class Scripts:
         text = "# Scripts\n\n"
         text += "## Usage\n\n"
         text += "Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.\n\n"
+        text += "When saving documents, images, or other files, the absolute path must be printed for the user.\n\n"
         text += "```python\n"
         text += "def main(api):\n"
         text += "    ...\n"
@@ -273,6 +274,7 @@ class Scripts:
                     if member.fget
                     else "No documentation available."
                 )
+
                 text += f"### {name}\n\n"
                 text += f"{doc}\n\n"
                 text += "---\n\n"

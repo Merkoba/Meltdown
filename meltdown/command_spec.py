@@ -1747,6 +1747,14 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "viewscript",
+            "View a script using the file name",
+            lambda a=None: scripts.view(a),
+            type=str,
+            arg_req=True,
+        )
+
+        self.add_cmd(
             "makescript",
             "Make a script by using a prompt",
             lambda a=None: scripts.make_script(a),
