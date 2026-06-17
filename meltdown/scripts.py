@@ -155,7 +155,24 @@ class MeltdownAPI:
 
     def command(self, cmd: str = "", argument: str | None = None) -> None:
         """Run any of the available commands synchronously"""
+
         if not cmd:
+            return
+
+        async_cmds = ["image"]
+
+        if cmd in async_cmds:
+            tab_id = self.tab_id
+            event = threading.Event()
+            MeltdownAPI.waiting_events[tab_id] = event
+
+            def execute_async() -> None:
+                commands.run(cmd, argument)
+                self.tab_id = display.current_tab
+
+            app.root.after(0, execute_async)
+            event.wait()
+            MeltdownAPI.waiting_events.pop(tab_id, None)
             return
 
         event = threading.Event()
@@ -203,14 +220,19 @@ class MeltdownAPI:
 
 
 class Scripts:
-    def run(self, name: str) -> None:
-        target_name = f"{name.lower()}.py"
+    def get_script_path(self, name: str) -> Path | None:
         script_path = None
+        target_name = f"{name.lower()}.py"
 
         for file in paths.scripts.iterdir():
             if file.is_file() and (file.name.lower() == target_name):
                 script_path = file
                 break
+
+        return script_path
+
+    def run(self, name: str) -> None:
+        script_path = self.get_script_path(name)
 
         if not script_path:
             display.print(f"Script `{name}` not found.", do_format=True)
@@ -315,5 +337,12 @@ class Scripts:
 
         models.stream(prompt_data)
 
+    def view(self, name: str) -> None:
+        script_path = self.get_script_path(name)
+
+        if not script_path:
+            return
+
+        app.open_generic(str(script_path))
 
 scripts = Scripts()
