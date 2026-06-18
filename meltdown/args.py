@@ -23,7 +23,7 @@ the user's specific question using the data, but treat the raw values
 as invisible to anyone reading the screen. Be direct and helpful,
 but never produce a dump. {same_lang}"""
 
-        summarize_prompt_text = f""""Summarize this, without addressing me.
+        summarize_prompt_text = f"""Summarize this, without addressing me.
 Take into account the whole text, not just the last part. {same_lang}"""
 
         app.arguments.obj = self
