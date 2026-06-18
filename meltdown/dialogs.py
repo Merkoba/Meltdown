@@ -125,7 +125,7 @@ class Dialog:
 
         if curr and curr.textbox:
             if hasattr(curr.textbox, "set_text"):
-                curr.textbox.set_text(text)  # type: ignore
+                curr.textbox.set_text(text)
 
     @staticmethod
     def get_toggles() -> dict[str, bool]:

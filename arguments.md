@@ -1176,16 +1176,6 @@ Type: str
 
 ---
 
-### image-prompt
-
-Text to use when using an image without a text prompt
-
-Default: "Describe this image"
-
-Type: str
-
----
-
 ### f1
 
 Command to assign to the F1 key
@@ -1996,7 +1986,7 @@ Type: str
 
 The instruction to tell the AI to summarize a conversation
 
-Default: "Summarize this, without addressing me. Take into account the whole text, not just the last part."
+Default: "Summarize this, without addressing me. Take into account the whole text, not just the last part. Use the same language as the provided text, not necessarily english."
 
 Type: str
 
@@ -2950,16 +2940,6 @@ Type: str
 
 ---
 
-### image-prompt-max
-
-Maximum text length for the image prompt
-
-Default: 4000
-
-Type: int
-
----
-
 ### image-model
 
 The model used for image generation
@@ -3474,11 +3454,7 @@ Action: store_false
 
 The instruction prompt for the lockets
 
-Default: "You are answering on behalf of a user who has sensitive data visible
-only to you. Do not print, list, or summarize the raw data. Answer
-the user's specific question using the data, but treat the raw values
-as invisible to anyone reading the screen. Be direct and helpful,
-but never produce a dump."
+Default: "You are answering on behalf of a user who has sensitive data visible only to you. Do not print, list, or summarize the raw data. Answer the user's specific question using the data, but treat the raw values as invisible to anyone reading the screen. Be direct and helpful, but never produce a dump. Use the same language as the provided text, not necessarily english."
 
 Type: str
 
@@ -3979,3 +3955,13 @@ Valid wheel scroll area for the snippets and tables
 Default: 50
 
 Type: int
+
+---
+
+### fixer-model
+
+The model responsible for spelling and grammar fixes
+
+Default: [Empty string]
+
+Type: str
