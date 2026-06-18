@@ -16,10 +16,9 @@ class Summarize:
             return
 
         prompt = {}
-        tl = args.tablink
         sumprompt = args.summarize_prompt
         sumprompt = utils.replace_keywords(sumprompt)
-        prompt["user"] = f"Please summarize {tl}{tabconvo.tab.conversation_id}{tl}"
+        prompt["user"] = f"Please summarize:"
         prompt["text"] = sumprompt
         prompt["files"] = [f"Tab: {tabconvo.tab.conversation_id}"]
 
