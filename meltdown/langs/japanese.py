@@ -22,10 +22,6 @@ class LanguageJapanese(Language):
             "ペイウォールのあるサイトは避けてください。\n"
             "スペイン語のニュースでも構いません。\n"
         )
-        self.arg_locket_prompt = """あなたは、あなたにしか見えない機密データを持つユーザーの代理として回答しています。
-生データを印刷、リスト化、または要約しないでください。データを使用してユーザーの特定の質問に答えますが、
-生の値は画面を読む誰にも見えないものとして扱ってください。直接的で役立つようにしますが、
-決してダンプを生成しないでください。"""
         self.fragments_information = """フラグメントは、注入できるシステム プロンプトの一部です。
 
 たとえば、一般的で中立的なシステム プロンプトを維持したいが、時々コーディングに関する質問がある場合は、[[code]] を使用して「コード」フラグメントを挿入できます。
@@ -54,12 +50,10 @@ type = "json_object"
 
 これのいつ、どのように使うかについては、ドキュメントやAIにご相談ください。"""
 
-        self.arg_image_prompt = "この画像を説明してください"
         self.arg_help_prompt = "助けが必要です！"
         self.arg_explain_prompt = "((words))を説明してください"
         self.arg_elaborate_prompt = "((words))について詳しく説明してください"
         self.arg_new_prompt = "((words))について教えてください"
-        self.arg_summarize_prompt = "私に呼びかけることなく、これを要約してください。最後の部分だけでなく、テキスト全体を考慮してください。"
         self.arg_thinking_text = "考え中..."
         self.arg_generating_text = "生成中..."
         self.arg_markdown_think_start = "考え中..."
@@ -397,7 +391,6 @@ type = "json_object"
         self.explain_this = "これを説明する ?"
         self.noun_prompt = "プロンプト"
         self.verb_fix = "修正"
-        self.tip_fix = "文法とスペルを修正"
         middleprev = "ミドルクリックで前を検索"
         scroll = "右クリックで1ステップスクロール。ホイールでスクロール。ミドルクリックで自動スクロール"
         tab_btns = "Shiftクリックでスクロール。Ctrlクリックで移動"
@@ -532,3 +525,4 @@ type = "json_object"
             f"右のタブに移動。ミドルクリックで最後のタブに移動。{tab_btns}"
         )
         self.tip_go_back_button = "前のタブに戻る"
+        self.tip_fix = "文法とスペルを修正"

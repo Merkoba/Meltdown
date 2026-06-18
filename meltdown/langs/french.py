@@ -22,11 +22,6 @@ class LanguageFrench(Language):
             "Évite les sites payants.\n"
             "Les nouvelles en espagnol sont ok.\n"
         )
-        self.arg_locket_prompt = """Vous répondez au nom d'un utilisateur qui a des données sensibles visibles
-uniquement par vous. N'imprimez pas, ne listez pas et ne résumez pas les données brutes. Répondez
-à la question spécifique de l'utilisateur en utilisant les données, mais traitez les valeurs brutes
-comme invisibles pour quiconque lit l'écran. Soyez direct et utile,
-mais ne produisez jamais un vidage complet."""
         self.fragments_information = """Les fragments sont des éléments de l'invite système que vous pouvez injecter.
 
 Par exemple, si vous souhaitez conserver une invite système générique et neutre, mais que vous posez parfois des questions de codage, vous pouvez injecter le fragment « code » en utilisant [[code]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Consultez la documentation ou une IA sur comment et quand utiliser ceci."""
 
-        self.arg_image_prompt = "Décrivez cette image"
         self.arg_help_prompt = "J'ai besoin d'aide !"
         self.arg_explain_prompt = "Expliquez ((words))"
         self.arg_elaborate_prompt = "Élaborez sur ((words))"
         self.arg_new_prompt = "Parlez-moi de ((words))"
-        self.arg_summarize_prompt = "Résumez ceci, sans vous adresser à moi. Prenez en compte tout le texte, pas seulement la dernière partie."
         self.arg_thinking_text = "Réflexion..."
         self.arg_generating_text = "Génération..."
         self.arg_markdown_think_start = "Réflexion..."
@@ -388,7 +381,6 @@ Consultez la documentation ou une IA sur comment et quand utiliser ceci."""
         self.explain_this = "Expliquer ceci ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Corriger"
-        self.tip_fix = "Corriger la grammaire et l'orthographe"
         middleprev = "Clic central pour trouver le précédent"
         scroll = "Clic droit pour faire défiler d'un pas. Molette pour faire défiler. Clic central pour le défilement automatique"
         tab_btns = "Maj + clic pour faire défiler. Ctrl + clic pour déplacer"
@@ -526,3 +518,4 @@ Consultez la documentation ou une IA sur comment et quand utiliser ceci."""
         self.tip_tabs_left = f"Aller à l'onglet de gauche. Clic central pour aller au premier onglet. {tab_btns}"
         self.tip_tabs_right = f"Aller à l'onglet de droite. Clic central pour aller au dernier onglet. {tab_btns}"
         self.tip_go_back_button = "Retour aux onglets précédents"
+        self.tip_fix = "Corriger la grammaire et l'orthographe"

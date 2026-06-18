@@ -22,10 +22,6 @@ class LanguageKorean(Language):
             "유료 사이트는 피하세요.\n"
             "스페인어 뉴스도 괜찮습니다.\n"
         )
-        self.arg_locket_prompt = """당신은 당신에게만 보이는 민감한 데이터를 가진 사용자를 대신하여 답변하고 있습니다.
-원본 데이터를 인쇄하거나 나열하거나 요약하지 마십시오. 데이터를 사용하여
-사용자의 특정 질문에 답변하되, 원본 값은 화면을 읽는 모든 사람에게 보이지 않는 것처럼
-취급하십시오. 직접적이고 유용하게 답변하되 덤프를 생성해서는 안 됩니다."""
         self.fragments_information = """조각은 삽입할 수 있는 시스템 프롬프트의 조각입니다.
 
 예를 들어 일반적이고 중립적인 시스템 프롬프트를 유지하고 싶지만 때로는 코딩 관련 질문이 있는 경우 [[code]]를 사용하여 '코드' 조각을 삽입할 수 있습니다.
@@ -54,12 +50,10 @@ type = "json_object"
 
 이것을 언제 어떻게 사용할지에 대해서는 문서나 AI를 참조하십시오."""
 
-        self.arg_image_prompt = "이 이미지 설명해줘"
         self.arg_help_prompt = "도움이 필요해!"
         self.arg_explain_prompt = "설명해줘: ((words))"
         self.arg_elaborate_prompt = "자세히 설명해줘: ((words))"
         self.arg_new_prompt = "알려줘: ((words))"
-        self.arg_summarize_prompt = "나를 부르지 말고 이것을 요약해. 마지막 부분만이 아니라 전체 텍스트를 고려해."
         self.arg_thinking_text = "생각 중..."
         self.arg_generating_text = "생성 중..."
         self.arg_markdown_think_start = "생각 중..."
@@ -395,7 +389,6 @@ type = "json_object"
         self.explain_this = "이것을 설명 ?"
         self.noun_prompt = "프롬프트"
         self.verb_fix = "수정"
-        self.tip_fix = "문법 및 맞춤법 수정"
         middleprev = "가운데 클릭하여 이전 항목 찾기"
         scroll = "우클릭하여 한 단계 스크롤. 휠을 사용하여 스크롤. 가운데 클릭하여 자동 스크롤"
         tab_btns = "Shift 클릭하여 스크롤. Ctrl 클릭하여 이동"
@@ -525,3 +518,4 @@ type = "json_object"
             f"오른쪽 탭으로 이동. 마지막 탭으로 이동하려면 가운데 클릭. {tab_btns}"
         )
         self.tip_go_back_button = "이전 탭으로 돌아가기"
+        self.tip_fix = "문법 및 맞춤법 수정"

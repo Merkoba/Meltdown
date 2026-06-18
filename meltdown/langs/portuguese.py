@@ -22,11 +22,6 @@ class LanguagePortuguese(Language):
             "Evite sites com paywall.\n"
             "Notícias em espanhol estão ok.\n"
         )
-        self.arg_locket_prompt = """Você está respondendo em nome de um usuário que possui dados sensíveis visíveis
-apenas para você. Não imprima, liste ou resuma os dados brutos. Responda
-à pergunta específica do usuário usando os dados, mas trate os valores brutos
-como invisíveis para qualquer um lendo a tela. Seja direto e prestativo,
-mas nunca produza um dump."""
         self.fragments_information = """Fragmentos são partes do prompt do sistema que você pode injetar.
 
 Por exemplo, se você deseja manter um prompt de sistema genérico e neutro, mas às vezes faz perguntas sobre codificação, você pode injetar o fragmento 'código' usando [[código]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Consulte a documentação ou uma IA sobre como e quando usar isso."""
 
-        self.arg_image_prompt = "Descreva esta imagem"
         self.arg_help_prompt = "Preciso de ajuda!"
         self.arg_explain_prompt = "Explique ((words))"
         self.arg_elaborate_prompt = "Elabore sobre ((words))"
         self.arg_new_prompt = "Fale-me sobre ((words))"
-        self.arg_summarize_prompt = "Resuma isso, sem se dirigir a mim. Leve em consideração o texto todo, não apenas a última parte."
         self.arg_thinking_text = "Pensando..."
         self.arg_generating_text = "Gerando..."
         self.arg_markdown_think_start = "Pensando..."
@@ -390,7 +383,6 @@ Consulte a documentação ou uma IA sobre como e quando usar isso."""
         self.explain_this = "Explicar isso ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Corrigir"
-        self.tip_fix = "Corrigir gramática e ortografia"
         middleprev = "Clique do meio para encontrar anterior"
         scroll = "Clique direito para rolar um passo. Roda para rolar. Clique do meio para rolagem automática"
         tab_btns = "Shift clique para rolar. Ctrl clique para mover"
@@ -520,3 +512,4 @@ Consulte a documentação ou uma IA sobre como e quando usar isso."""
         self.tip_tabs_left = f"Ir para a guia da esquerda. Clique do meio para ir para a primeira guia. {tab_btns}"
         self.tip_tabs_right = f"Ir para a guia da direita. Clique do meio para ir para a última guia. {tab_btns}"
         self.tip_go_back_button = "Voltar para guias anteriores"
+        self.tip_fix = "Corrigir gramática e ortografia"

@@ -22,11 +22,6 @@ class LanguageFinnish(Language):
             "Vältä maksullisia sivustoja.\n"
             "Uutiset espanjaksi ovat ok."
         )
-        self.arg_locket_prompt = """Vastaat sellaisen käyttäjän puolesta, jolla on arkaluonteisia tietoja näkyvissä
-vain sinulle. Älä tulosta, luettele tai tee yhteenvetoa raakatiedoista. Vastaa
-käyttäjän tietty kysymys dataa käyttäen, mutta käsittele raaka-arvoja
-näkymättömänä kaikille näyttöä lukeville. Ole suora ja avulias,
-mutta ei koskaan tuota kaatopaikkaa."""
         self.fragments_information = """Fragmentit ovat osia järjestelmäkehotteesta, jotka voit pistää.
 
 Jos esimerkiksi haluat säilyttää yleisen ja neutraalin järjestelmäkehotteen, mutta joskus teet koodauskysymyksiä, voit syöttää koodifragmentin käyttämällä [[koodi]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Katso dokumentaatiosta tai tekoälyltä ohjeet tämän käyttöön."""
 
-        self.arg_image_prompt = "Kuvaile tätä kuvaa"
         self.arg_help_prompt = "Tarvitsen apua!"
         self.arg_explain_prompt = "Selitä ((words))"
         self.arg_elaborate_prompt = "Tarkenna ((words))"
         self.arg_new_prompt = "Kerro minulle ((words))"
-        self.arg_summarize_prompt = "Tee tästä yhteenveto, ottamatta minuun yhteyttä. Ota huomioon koko teksti, älä vain viimeistä osaa."
         self.arg_thinking_text = "Mieti..."
         self.arg_generating_text = "Luodaan..."
         self.arg_markdown_think_start = "Mieti..."
@@ -393,7 +386,6 @@ ja päivittää widgetit"""
         self.explain_this = "Selitä tämä ?"
         self.noun_prompt = "Kehote"
         self.verb_fix = "Korjaa"
-        self.tip_fix = "Korjaa kielioppi ja oikeinkirjoitus"
         self.tip_main_menu = "Avaa päävalikko"
         self.tip_models_menu = "Avaa mallivalikko"
         self.tip_tab_menu = """Näytä välilehdet-valikko
@@ -477,3 +469,4 @@ Napsauta keskimmäistä latausta"""
         self.tip_tabs_left = "Siirry vasemmalla olevaan välilehteen. Napsauta keskimmäistä nappia siirtyäksesi ensimmäiseen välilehteen. Vieritä painamalla vaihtonäppäintä. Ctrl-klikkaa siirtääksesi"
         self.tip_tabs_right = "Siirry oikealla olevaan välilehteen. Napsauta keskimmäistä nappia siirtyäksesi viimeiseen välilehteen. Vieritä painamalla vaihtonäppäintä. Ctrl-klikkaa siirtääksesi"
         self.tip_go_back_button = "Palaa edellisiin välilehtiin"
+        self.tip_fix = "Korjaa kielioppi ja oikeinkirjoitus"

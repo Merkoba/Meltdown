@@ -22,11 +22,6 @@ class LanguageSwedish(Language):
             "Undvik webbplatser med betalvägg.\n"
             "Nyheter på spanska är ok."
         )
-        self.arg_locket_prompt = """Du svarar på uppdrag av en användare som har känsliga uppgifter synliga
-bara till dig. Skriv inte ut, lista eller sammanfatta inte rådata. Svara
-användarens specifika fråga med hjälp av data, men behandla råvärdena
-som osynlig för alla som läser skärmen. Var direkt och hjälpsam,
-men producera aldrig en soptipp."""
         self.fragments_information = """Fragment är delar av systemprompten som du kan injicera.
 
 Om du till exempel vill ha en generisk och neutral systemprompt, men ibland ställer kodningsfrågor, kan du injicera "kod"-fragmentet genom att använda [[kod]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Konsultera dokumentationen eller en AI om hur och när du ska använda detta."""
 
-        self.arg_image_prompt = "Beskriv den här bilden"
         self.arg_help_prompt = "Jag behöver hjälp!"
         self.arg_explain_prompt = "Förklara ((words))"
         self.arg_elaborate_prompt = "Utveckla om ((words))"
         self.arg_new_prompt = "Berätta för mig om ((words))"
-        self.arg_summarize_prompt = "Sammanfatta detta, utan att ta upp mig. Ta hänsyn till hela texten, inte bara den sista delen."
         self.arg_thinking_text = "Funderar..."
         self.arg_generating_text = "Genererar..."
         self.arg_markdown_think_start = "Funderar..."
@@ -391,7 +384,6 @@ och uppdatera widgetarna"""
         self.explain_this = "Förklara detta ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Fixa"
-        self.tip_fix = "Fixa grammatik och stavning"
         self.tip_main_menu = "Öppna huvudmenyn"
         self.tip_models_menu = "Öppna modellmenyn"
         self.tip_tab_menu = """Visa flikmenyn
@@ -473,3 +465,4 @@ Mittklicka för att ladda upp"""
         self.tip_tabs_left = "Gå till fliken till vänster. Mellanklicka för att gå till den första fliken. Skift-klicka för att rulla. Ctrl-klicka för att flytta"
         self.tip_tabs_right = "Gå till fliken till höger. Mittklicka för att gå till den sista fliken. Skift-klicka för att rulla. Ctrl-klicka för att flytta"
         self.tip_go_back_button = "Gå tillbaka till tidigare flikar"
+        self.tip_fix = "Fixa grammatik och stavning"

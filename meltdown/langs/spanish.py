@@ -22,11 +22,6 @@ class LanguageSpanish(Language):
             "Evita sitios con muro de pago.\n"
             "Noticias en español están bien.\n"
         )
-        self.arg_locket_prompt = """Estás respondiendo en nombre de un usuario que tiene datos sensibles visibles
-solo para ti. No imprimas, listes ni resumas los datos sin procesar. Responde
-a la pregunta específica del usuario utilizando los datos, pero trata los valores
-en bruto como invisibles para cualquiera que lea la pantalla. Sé directo y útil,
-pero nunca produzcas un volcado."""
         self.fragments_information = """Los fragmentos son piezas del mensaje del sistema que puedes inyectar.
 
 Por ejemplo, si desea mantener un mensaje de sistema genérico y neutral, pero a veces hace preguntas de codificación, puede inyectar el fragmento de 'código' usando [[código]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Consulta la documentación o a una IA sobre cómo y cuándo usar esto."""
 
-        self.arg_image_prompt = "Describe esta imagen"
         self.arg_help_prompt = "¡Necesito ayuda!"
         self.arg_explain_prompt = "Explica ((words))"
         self.arg_elaborate_prompt = "Profundiza en ((words))"
         self.arg_new_prompt = "Háblame sobre ((words))"
-        self.arg_summarize_prompt = "Resume esto, sin dirigirte a mí. Ten en cuenta todo el texto, no solo la última parte."
         self.arg_thinking_text = "Pensando..."
         self.arg_generating_text = "Generando..."
         self.arg_markdown_think_start = "Pensando..."
@@ -390,7 +383,6 @@ Consulta la documentación o a una IA sobre cómo y cuándo usar esto."""
         self.explain_this = "Explicar esto ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Corregir"
-        self.tip_fix = "Corregir gramática y ortografía"
         middleprev = "Clic central para encontrar el anterior"
         scroll = "Clic derecho para desplazarse un paso. Rueda para desplazarse. Clic central para desplazamiento automático"
         tab_btns = "Shift clic para desplazarse. Ctrl clic para mover"
@@ -520,3 +512,4 @@ Consulta la documentación o a una IA sobre cómo y cuándo usar esto."""
         self.tip_tabs_left = f"Ir a la pestaña de la izquierda. Clic central para ir a la primera pestaña. {tab_btns}"
         self.tip_tabs_right = f"Ir a la pestaña de la derecha. Clic central para ir a la última pestaña. {tab_btns}"
         self.tip_go_back_button = "Volver a pestañas anteriores"
+        self.tip_fix = "Corregir gramática y ortografía"

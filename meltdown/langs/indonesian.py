@@ -22,11 +22,6 @@ class LanguageIndonesian(Language):
             "Hindari situs berbayar.\n"
             "Berita dalam bahasa Spanyol tidak masalah.\n"
         )
-        self.arg_locket_prompt = """Anda menjawab atas nama pengguna yang memiliki data sensitif yang terlihat
-hanya untuk Anda. Jangan mencetak, mendaftar, atau meringkas data mentah. Jawab
-pertanyaan spesifik pengguna menggunakan data tersebut, tetapi perlakukan nilai mentah
-seolah tidak terlihat oleh siapa pun yang membaca layar. Langsung dan membantu,
-tetapi jangan pernah menghasilkan dump."""
         self.fragments_information = """Fragmen adalah bagian dari prompt sistem yang dapat Anda masukkan.
 
 Misalnya jika Anda ingin mempertahankan prompt sistem yang umum dan netral, tetapi terkadang Anda membuat pertanyaan pengkodean, Anda dapat memasukkan fragmen 'kode' dengan menggunakan [[kode]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini."""
 
-        self.arg_image_prompt = "Jelaskan gambar ini"
         self.arg_help_prompt = "Saya butuh bantuan!"
         self.arg_explain_prompt = "Jelaskan ((words))"
         self.arg_elaborate_prompt = "Uraikan tentang ((words))"
         self.arg_new_prompt = "Beri tahu saya tentang ((words))"
-        self.arg_summarize_prompt = "Ringkas ini, tanpa menyapa saya. Pertimbangkan seluruh teks, bukan hanya bagian terakhir."
         self.arg_thinking_text = "Berpikir..."
         self.arg_generating_text = "Menghasilkan..."
         self.arg_markdown_think_start = "Berpikir..."
@@ -394,7 +387,6 @@ Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini.
         self.explain_this = "Jelaskan ini ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Perbaiki"
-        self.tip_fix = "Perbaiki tata bahasa dan ejaan"
         middleprev = "Klik tengah untuk menemukan sebelumnya"
         scroll = "Klik kanan untuk menggulir satu langkah. Roda untuk menggulir. Klik tengah untuk gulir otomatis"
         tab_btns = "Shift klik untuk menggulir. Ctrl klik untuk memindahkan"
@@ -528,3 +520,4 @@ Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini.
         self.tip_tabs_left = f"Pergi ke tab di sebelah kiri. Klik tengah untuk pergi ke tab pertama. {tab_btns}"
         self.tip_tabs_right = f"Pergi ke tab di sebelah kanan. Klik tengah untuk pergi ke tab terakhir. {tab_btns}"
         self.tip_go_back_button = "Kembali ke tab sebelumnya"
+        self.tip_fix = "Perbaiki tata bahasa dan ejaan"

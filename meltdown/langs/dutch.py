@@ -22,11 +22,6 @@ class LanguageDutch(Language):
             "Vermijd sites met betaalmuren.\n"
             "Nieuws in het Spaans is oké.\n"
         )
-        self.arg_locket_prompt = """Je antwoordt namens een gebruiker die gevoelige gegevens heeft die zichtbaar zijn
-alleen voor jou. Druk de ruwe gegevens niet af, maak er geen lijst van en vat ze niet samen. Beantwoord
-de specifieke vraag van de gebruiker met behulp van de gegevens, maar behandel de ruwe waarden
-alsof ze onzichtbaar zijn voor iedereen die het scherm leest. Wees direct en behulpzaam,
-maar produceer nooit een dump."""
         self.fragments_information = """Fragmenten zijn stukjes van de systeemprompt die u kunt injecteren.
 
 Als u bijvoorbeeld een generieke en neutrale systeemprompt wilt behouden, maar soms codeervragen stelt, kunt u het 'code'-fragment injecteren door [[code]] te gebruiken.
@@ -55,12 +50,10 @@ type = "json_object"
 
 Raadpleeg de documentatie of een AI over hoe en wanneer je dit moet gebruiken."""
 
-        self.arg_image_prompt = "Beschrijf deze afbeelding"
         self.arg_help_prompt = "Ik heb hulp nodig!"
         self.arg_explain_prompt = "Leg uit ((words))"
         self.arg_elaborate_prompt = "Weid uit over ((words))"
         self.arg_new_prompt = "Vertel me over ((words))"
-        self.arg_summarize_prompt = "Vat dit samen, zonder mij aan te spreken. Houd rekening met de hele tekst, niet alleen het laatste deel."
         self.arg_thinking_text = "Denken..."
         self.arg_generating_text = "Genereren..."
         self.arg_markdown_think_start = "Denken..."
@@ -394,7 +387,6 @@ Raadpleeg de documentatie of een AI over hoe en wanneer je dit moet gebruiken.""
         self.explain_this = "Dit uitleggen ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Verbeter"
-        self.tip_fix = "Verbeter grammatica en spelling"
         middleprev = "Middelklik om vorige te vinden"
         scroll = "Rechtsklik om één stap te scrollen. Muiswiel om te scrollen. Middelklik om automatisch te scrollen"
         tab_btns = "Shift-klik om te scrollen. Ctrl-klik om te verplaatsen"
@@ -537,3 +529,4 @@ Raadpleeg de documentatie of een AI over hoe en wanneer je dit moet gebruiken.""
         self.tip_tabs_left = f"Ga naar het tabblad aan de linkerkant. Middelklik om naar het eerste tabblad te gaan. {tab_btns}"
         self.tip_tabs_right = f"Ga naar het tabblad aan de rechterkant. Middelklik om naar het laatste tabblad te gaan. {tab_btns}"
         self.tip_go_back_button = "Ga terug naar eerdere tabbladen"
+        self.tip_fix = "Verbeter grammatica en spelling"

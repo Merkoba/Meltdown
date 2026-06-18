@@ -19,11 +19,6 @@ BBCmanta noticiakunata apamuy.
 Qullqi quna web p'anqakunata ama qhawaychu.
 Español simipi noticiakunaqa allinllam.
 """
-        self.arg_locket_prompt = """Huk runapaqmi kutichichkanki, paypaqqa pakakusqa datukunatam qhawachkanki,
-qamllam rikunki. Ama chay datukunata raw nisqata ch'ipachiychu, listaychu,
-nitaq pisichaychu. Runapa k'iti tapukuyninman kutichiy datukunata llamk'achispa,
-ichaqa raw valorkunataqa mana pipas qhawanmanchu hina ruway. Sut'illa, yanapaq ima kay,
-ichaqa ama hayk'aqpas lliwtaqa kachamuychu."""
         self.fragments_information = """Fragmentos nisqaqa sistema prompt nisqamanta pedazokunam inyectar atisqayki.
 
 Ejemplopaq sichus huk genérico chaymanta neutral sistema tapuyta waqaychayta munanki, ichaqa wakin kuti codificación tapuykunata ruwanki, ‘código’ fragmentota inyectayta atikunki [[código]] llamk'achispa.
@@ -52,12 +47,10 @@ type = "json_object"
 
 Qillqakunata utaq AI nisqata tapukuy imayna chaymanta hayk'aq kayta llamk'achinapaq."""
 
-        self.arg_image_prompt = "Kay siq'ita sut'inchay"
         self.arg_help_prompt = "Yanapaykuway!"
         self.arg_explain_prompt = "((words)) sut'inchay"
         self.arg_elaborate_prompt = "((words))manta astawan willaway"
         self.arg_new_prompt = "((words))manta willaway"
-        self.arg_summarize_prompt = "Kayta pisichay, mana ñuqaman rimaspa. Tukuy qillqasqata qhaway, ama qhipa kaqllatachu."
         self.arg_thinking_text = "Yuyaymanachkan..."
         self.arg_generating_text = "Paqarichichkan..."
         self.arg_markdown_think_start = "Yuyaymanachkan..."
@@ -387,7 +380,6 @@ Qillqakunata utaq AI nisqata tapukuy imayna chaymanta hayk'aq kayta llamk'achina
         self.explain_this = "Kayta sut'inchay ?"
         self.noun_prompt = "Kachaykuy"
         self.verb_fix = "Allichay"
-        self.tip_fix = "Qillqayta allichay"
         middleprev = "Chawpi ñit'iy ñawpaqta maskhanapaq"
         scroll = "Paña ñit'iy huk t'aqata lluchk'anapaq. Rueda lluchk'anapaq. Chawpi ñit'iy kikinmanta lluchk'anapaq"
         tab_btns = "Shift ñit'iy lluchk'anapaq. Ctrl ñit'iy kuyuchinapaq"
@@ -529,3 +521,4 @@ Qillqakunata utaq AI nisqata tapukuy imayna chaymanta hayk'aq kayta llamk'achina
             f"Paña pestañaman riy. Chawpi ñit'iy qhipa pestañaman rinapaq. {tab_btns}"
         )
         self.tip_go_back_button = "Ñawpaq pestañakunaman kutiy"
+        self.tip_fix = "Qillqayta allichay"

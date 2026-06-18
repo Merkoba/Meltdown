@@ -22,11 +22,6 @@ class LanguageDanish(Language):
             "Undgå websteder med betalingsmur.\n"
             "Nyheter på spansk er ok."
         )
-        self.arg_locket_prompt = """Du svarer på vegne af en bruger, der har følsomme data synlige
-kun til dig. Udskriv, lister eller opsummer ikke rådataene. Svar
-brugerens specifikke spørgsmål ved hjælp af dataene, men behandle råværdierne
-som usynlig for enhver, der læser skærmen. Vær direkte og hjælpsom,
-men aldrig producere en losseplads."""
         self.fragments_information = """Fragmenter er dele af systemprompten, du kan injicere.
 
 Hvis du for eksempel vil beholde en generisk og neutral systemprompt, men nogle gange laver du kodningsspørgsmål, kan du indsprøjte 'kode'-fragmentet ved at bruge [[kode]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Konsulter dokumentationen eller en AI om hvordan og hvornår du skal bruge dette."""
 
-        self.arg_image_prompt = "Beskriv dette billede"
         self.arg_help_prompt = "Jeg har brug for hjælp!"
         self.arg_explain_prompt = "Forklar ((words))"
         self.arg_elaborate_prompt = "Uddyb ((words))"
         self.arg_new_prompt = "Fortæl mig om ((words))"
-        self.arg_summarize_prompt = "Opsummer dette uden at adressere mig. Tag hensyn til hele teksten, ikke kun den sidste del."
         self.arg_thinking_text = "Tænker..."
         self.arg_generating_text = "Genererer..."
         self.arg_markdown_think_start = "Tænker..."
@@ -393,7 +386,6 @@ og opdater widgets"""
         self.explain_this = "Forklar dette ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Ret"
-        self.tip_fix = "Ret grammatik og stavemåde"
         self.tip_main_menu = "Open the main menu"
         self.tip_models_menu = "Open the model menu"
         self.tip_tab_menu = """Show the tabs menu
@@ -479,3 +471,4 @@ Middle click to upload"""
         self.tip_tabs_left = "Go to the tab on the left. Middle click to go to the first tab. Shift click to scroll. Ctrl click to move"
         self.tip_tabs_right = "Go to the tab on the right. Middle click to go to the last tab. Shift click to scroll. Ctrl click to move"
         self.tip_go_back_button = "Go back to previous tabs"
+        self.tip_fix = "Ret grammatik og stavemåde"

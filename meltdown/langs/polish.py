@@ -22,11 +22,6 @@ class LanguagePolish(Language):
             "Unikaj płatnych stron.\n"
             "Wiadomości po hiszpańsku są w porządku.\n"
         )
-        self.arg_locket_prompt = """Odpowiadasz w imieniu użytkownika, który ma wrażliwe dane widoczne
-tylko dla Ciebie. Nie drukuj, nie wymieniaj i nie podsumowuj surowych danych. Odpowiedz
-na konkretne pytanie użytkownika przy użyciu danych, ale traktuj surowe wartości
-jako niewidoczne dla nikogo czytającego ekran. Bądź bezpośredni i pomocny,
-ale nigdy nie wykonuj pełnego zrzutu danych."""
         self.fragments_information = """Fragmenty to fragmenty podpowiedzi systemowych, które można wstrzyknąć.
 
 Na przykład, jeśli chcesz zachować ogólny i neutralny monit systemowy, ale czasami zadajesz pytania dotyczące kodowania, możesz wstrzyknąć fragment „kodu” za pomocą [[kod]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Skonsultuj się z dokumentacją lub AI, jak i kiedy tego używać."""
 
-        self.arg_image_prompt = "Opisz ten obraz"
         self.arg_help_prompt = "Potrzebuję pomocy!"
         self.arg_explain_prompt = "Wyjaśnij ((words))"
         self.arg_elaborate_prompt = "Rozwiń ((words))"
         self.arg_new_prompt = "Opowiedz mi o ((words))"
-        self.arg_summarize_prompt = "Podsumuj to, nie zwracając się do mnie. Weź pod uwagę cały tekst, a nie tylko ostatnią część."
         self.arg_thinking_text = "Myślenie..."
         self.arg_generating_text = "Generowanie..."
         self.arg_markdown_think_start = "Myślenie..."
@@ -392,7 +385,6 @@ Skonsultuj się z dokumentacją lub AI, jak i kiedy tego używać."""
         self.explain_this = "Wyjaśnij to ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Popraw"
-        self.tip_fix = "Popraw gramatykę i pisownię"
         middleprev = "Kliknij środkowym, aby znaleźć poprzedni"
         scroll = "Kliknij prawym, aby przewinąć o krok. Kółko, aby przewinąć. Środkowy przycisk, aby przewijać automatycznie"
         tab_btns = "Shift + klik, aby przewinąć. Ctrl + klik, aby przenieść"
@@ -534,3 +526,4 @@ Skonsultuj się z dokumentacją lub AI, jak i kiedy tego używać."""
         self.tip_tabs_left = f"Przejdź do karty po lewej. Kliknij środkowym, aby przejść do pierwszej. {tab_btns}"
         self.tip_tabs_right = f"Przejdź do karty po prawej. Kliknij środkowym, aby przejść do ostatniej. {tab_btns}"
         self.tip_go_back_button = "Wróć do poprzednich kart"
+        self.tip_fix = "Popraw gramatykę i pisownię"

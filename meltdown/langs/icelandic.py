@@ -22,11 +22,6 @@ class LanguageIcelandic(Language):
             "Forðastu vefsíður með greiðsluvegg.\n"
             "Fréttir á spænsku eru í lagi.\n"
         )
-        self.arg_locket_prompt = """Þú ert að svara fyrir hönd notanda sem er með viðkvæm gögn sýnileg
-aðeins þér. Ekki prenta, lista eða draga saman hrá gögnin. Svaraðu
-sérstakri spurningu notandans með því að nota gögnin, en farðu með hráu gildin
-eins og þau séu ósýnileg fyrir hvern sem les skjáinn. Vertu bein og hjálpsöm,
-en aldrei framleiða yfirlit yfir hrá gögn (dump)."""
         self.fragments_information = """Brot eru hluti af kerfishvetjunni sem þú getur sprautað inn.
 
 Til dæmis ef þú vilt halda almennri og hlutlausri kerfishvöt, en stundum gerir þú kóðunarspurningar, geturðu sprautað 'kóða' brotinu með því að nota [[kóða]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Ráðfærðu þig við skjöl eða gervigreind um hvernig og hvenær á að nota þetta."""
 
-        self.arg_image_prompt = "Lýstu þessari mynd"
         self.arg_help_prompt = "Ég þarf hjálp!"
         self.arg_explain_prompt = "Útskýrðu ((words))"
         self.arg_elaborate_prompt = "Farðu nánar út í ((words))"
         self.arg_new_prompt = "Segðu mér frá ((words))"
-        self.arg_summarize_prompt = "Dragaðu þetta saman, án þess að ávarpa mig. Taktu tillit til alls textans, ekki bara síðasta hlutans."
         self.arg_thinking_text = "Hugsa..."
         self.arg_generating_text = "Bý til..."
         self.arg_markdown_think_start = "Hugsa..."
@@ -392,7 +385,6 @@ Ráðfærðu þig við skjöl eða gervigreind um hvernig og hvenær á að nota
         self.explain_this = "Útskýra þetta ?"
         self.noun_prompt = "Kvaðning"
         self.verb_fix = "Laga"
-        self.tip_fix = "Laga málfræði og stafsetningu"
         middleprev = "Miðjusmella til að finna fyrri"
         scroll = "Hægrismella til að skruna eitt skref. Hjól til að skruna. Miðjusmella til að sjálfskruna"
         tab_btns = "Shift-smella til að skruna. Ctrl-smella til að færa"
@@ -527,3 +519,4 @@ Ráðfærðu þig við skjöl eða gervigreind um hvernig og hvenær á að nota
         self.tip_tabs_left = f"Fara á flipann til vinstri. Miðjusmella til að fara á fyrsta flipann. {tab_btns}"
         self.tip_tabs_right = f"Fara á flipann til hægri. Miðjusmella til að fara á síðasta flipann. {tab_btns}"
         self.tip_go_back_button = "Fara til baka á fyrri flipa"
+        self.tip_fix = "Laga málfræði og stafsetningu"

@@ -22,11 +22,6 @@ class LanguageVietnamese(Language):
             "Tránh các trang web có tường phí.\n"
             "Tin tức bằng tiếng Tây Ban Nha cũng được.\n"
         )
-        self.arg_locket_prompt = """Bạn đang trả lời thay cho một người dùng có dữ liệu nhạy cảm chỉ hiển thị
-với bạn. Không in, liệt kê hoặc tóm tắt dữ liệu thô. Trả lời
-câu hỏi cụ thể của người dùng bằng cách sử dụng dữ liệu, nhưng hãy xử lý các giá trị thô
-như thể chúng không thể nhìn thấy đối với bất kỳ ai đọc màn hình. Trực tiếp và hữu ích,
-nhưng không bao giờ tạo ra một bản kết xuất (dump)."""
         self.fragments_information = """Các đoạn là các phần của lời nhắc hệ thống mà bạn có thể đưa vào.
 
 Ví dụ: nếu bạn muốn giữ lại lời nhắc chung và trung lập của hệ thống, nhưng đôi khi bạn đặt câu hỏi về mã hóa, bạn có thể chèn đoạn 'mã' bằng cách sử dụng [[code]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều này."""
 
-        self.arg_image_prompt = "Mô tả hình ảnh này"
         self.arg_help_prompt = "Tôi cần giúp đỡ!"
         self.arg_explain_prompt = "Giải thích ((words))"
         self.arg_elaborate_prompt = "Nói rõ hơn về ((words))"
         self.arg_new_prompt = "Kể cho tôi nghe về ((words))"
-        self.arg_summarize_prompt = "Tóm tắt cái này, không xưng hô với tôi. Cân nhắc toàn bộ văn bản, không chỉ phần cuối."
         self.arg_thinking_text = "Đang suy nghĩ..."
         self.arg_generating_text = "Đang tạo..."
         self.arg_markdown_think_start = "Đang suy nghĩ..."
@@ -394,7 +387,6 @@ Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều n�
         self.explain_this = "Giải thích điều này ?"
         self.noun_prompt = "Lời nhắc"
         self.verb_fix = "Sửa"
-        self.tip_fix = "Sửa ngữ pháp và chính tả"
         middleprev = "Nhấp chuột giữa để tìm cái trước"
         scroll = "Nhấp chuột phải để cuộn một bước. Cuộn chuột để cuộn. Nhấp chuột giữa để tự động cuộn"
         tab_btns = "Shift + nhấp để cuộn. Ctrl + nhấp để di chuyển"
@@ -542,3 +534,4 @@ Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều n�
             f"Chuyển đến tab bên phải. Nhấp chuột giữa để đến tab cuối cùng. {tab_btns}"
         )
         self.tip_go_back_button = "Quay lại các tab trước đó"
+        self.tip_fix = "Sửa ngữ pháp và chính tả"

@@ -22,11 +22,6 @@ class LanguageSwahili(Language):
             "Epuka tovuti zinazotoza pesa.\n"
             "Habari kwa kihispania ni sawa.\n"
         )
-        self.arg_locket_prompt = """Unajibu kwa niaba ya mtumiaji ambaye ana data nyeti inayoonekana
-kwako pekee. Usichapishe, kuorodhesha, au kufupisha data ghafi. Jibu
-swali mahususi la mtumiaji ukitumia data, lakini chukulia thamani ghafi
-kama hazionekani kwa mtu yeyote anayesoma skrini. Kuwa wa moja kwa moja na msaada,
-lakini usiwahi kutoa dump."""
         self.fragments_information = """Vipande ni vipande vya haraka vya mfumo unaweza kuingiza.
 
 Kwa mfano ikiwa ungependa kuweka haraka mfumo wa kawaida na usioegemea upande wowote, lakini wakati mwingine unauliza maswali ya usimbaji, unaweza kuingiza kipande cha 'msimbo' kwa kutumia [[code]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Wasiliana na hati au AI kuhusu jinsi na wakati wa kutumia hii."""
 
-        self.arg_image_prompt = "Eleza picha hii"
         self.arg_help_prompt = "Nahitaji msaada!"
         self.arg_explain_prompt = "Eleza ((words))"
         self.arg_elaborate_prompt = "Fafanua kuhusu ((words))"
         self.arg_new_prompt = "Niambie kuhusu ((words))"
-        self.arg_summarize_prompt = "Muhtasari wa hii, bila kunilenga mimi. Zingatia matini nzima, sio sehemu ya mwisho tu."
         self.arg_thinking_text = "Nafikiri..."
         self.arg_generating_text = "Inazalisha..."
         self.arg_markdown_think_start = "Nafikiri..."
@@ -394,7 +387,6 @@ Wasiliana na hati au AI kuhusu jinsi na wakati wa kutumia hii."""
         self.explain_this = "Eleza hii ?"
         self.noun_prompt = "Swaida"
         self.verb_fix = "Rekebisha"
-        self.tip_fix = "Rekebisha sarufi na tahajia"
         middleprev = "Bofya katikati kutafuta iliyopita"
         scroll = "Bofya kulia ili kusogeza hatua moja. Gurudumu kusogeza. Bofya katikati kusogeza otomatiki"
         tab_btns = "Shift bofya kusogeza. Ctrl bofya kusogeza"
@@ -531,3 +523,4 @@ Wasiliana na hati au AI kuhusu jinsi na wakati wa kutumia hii."""
         self.tip_tabs_left = f"Nenda kwenye kichupo upande wa kushoto. Bofya katikati kwenda kwenye kichupo cha kwanza. {tab_btns}"
         self.tip_tabs_right = f"Nenda kwenye kichupo upande wa kulia. Bofya katikati kwenda kwenye kichupo cha mwisho. {tab_btns}"
         self.tip_go_back_button = "Rudi kwenye vichupo vilivyopita"
+        self.tip_fix = "Rekebisha sarufi na tahajia"

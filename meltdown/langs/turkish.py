@@ -22,11 +22,6 @@ class LanguageTurkish(Language):
             "Ödeme duvarı olan sitelerden kaçın.\n"
             "İspanyolca haberler uygundur.\n"
         )
-        self.arg_locket_prompt = """Yalnızca senin görebileceğin hassas verilere sahip bir kullanıcı adına
-yanıt veriyorsun. Ham verileri yazdırma, listeleme veya özetleme.
-Kullanıcının belirli sorusunu verileri kullanarak yanıtla, ancak ham değerleri
-ekranı okuyan herkes için görünmezmiş gibi ele al. Doğrudan ve yardımcı ol,
-ancak asla bir döküm (dump) oluşturma."""
         self.fragments_information = """Parçalar, enjekte edebileceğiniz sistem isteminin parçalarıdır.
 
 Örneğin, genel ve tarafsız bir sistem istemi tutmak istiyorsanız, ancak bazen kodlama soruları yapıyorsanız, 'kod' parçasını [[code]] kullanarak enjekte edebilirsiniz.
@@ -55,12 +50,10 @@ type = "json_object"
 
 Bunu nasıl ve ne zaman kullanacağınız konusunda belgelere veya bir yapay zekaya danışın."""
 
-        self.arg_image_prompt = "Bu resmi açıkla"
         self.arg_help_prompt = "Yardıma ihtiyacım var!"
         self.arg_explain_prompt = "Açıkla: ((words))"
         self.arg_elaborate_prompt = "Detaylandır: ((words))"
         self.arg_new_prompt = "Bana ((words)) hakkında bilgi ver"
-        self.arg_summarize_prompt = "Bana hitap etmeden bunu özetle. Sadece son kısmı değil tüm metni dikkate al."
         self.arg_thinking_text = "Düşünüyor..."
         self.arg_generating_text = "Oluşturuluyor..."
         self.arg_markdown_think_start = "Düşünüyor..."
@@ -394,7 +387,6 @@ Bunu nasıl ve ne zaman kullanacağınız konusunda belgelere veya bir yapay zek
         self.explain_this = "Bunu açıkla ?"
         self.noun_prompt = "İstem"
         self.verb_fix = "Düzelt"
-        self.tip_fix = "Dilbilgisi ve yazımı düzelt"
         middleprev = "Öncekini bulmak için orta tıklama"
         scroll = "Bir adım kaydırmak için sağ tıkla. Tekerlek ile kaydır. Otomatik kaydırma için orta tıkla"
         tab_btns = "Kaydırmak için shift + tıkla. Taşımak için ctrl + tıkla"
@@ -531,3 +523,4 @@ Bunu nasıl ve ne zaman kullanacağınız konusunda belgelere veya bir yapay zek
             f"Sağdaki sekmeye git. Son sekmeye gitmek için orta tıkla. {tab_btns}"
         )
         self.tip_go_back_button = "Önceki sekmelere geri dön"
+        self.tip_fix = "Dilbilgisi ve yazımı düzelt"

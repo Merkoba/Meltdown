@@ -22,11 +22,6 @@ class LanguageItalian(Language):
             "Evita i siti a pagamento.\n"
             "Le notizie in spagnolo vanno bene.\n"
         )
-        self.arg_locket_prompt = """Stai rispondendo per conto di un utente che ha dati sensibili visibili
-solo a te. Non stampare, elencare o riassumere i dati grezzi. Rispondi
-alla domanda specifica dell'utente utilizzando i dati, ma tratta i valori grezzi
-come invisibili a chiunque legga lo schermo. Sii diretto e utile,
-ma non produrre mai un dump completo."""
         self.fragments_information = """I frammenti sono parti del prompt di sistema che puoi inserire.
 
 Ad esempio, se desideri mantenere un prompt di sistema generico e neutro, ma a volte poni domande di codifica, puoi inserire il frammento "codice" utilizzando [[codice]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Consulta la documentazione o un'IA su come e quando usarlo."""
 
-        self.arg_image_prompt = "Descrivi questa immagine"
         self.arg_help_prompt = "Ho bisogno di aiuto!"
         self.arg_explain_prompt = "Spiega ((words))"
         self.arg_elaborate_prompt = "Elabora su ((words))"
         self.arg_new_prompt = "Parlami di ((words))"
-        self.arg_summarize_prompt = "Riassumi questo, senza rivolgerti a me. Prendi in considerazione l'intero testo, non solo l'ultima parte."
         self.arg_thinking_text = "Pensando..."
         self.arg_generating_text = "Generando..."
         self.arg_markdown_think_start = "Pensando..."
@@ -390,7 +383,6 @@ Consulta la documentazione o un'IA su come e quando usarlo."""
         self.explain_this = "Spiega questo ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Correggi"
-        self.tip_fix = "Correggi grammatica e ortografia"
         middleprev = "Clic centrale per trovare il precedente"
         scroll = "Clic destro per scorrere di un passo. Rotellina per scorrere. Clic centrale per scorrimento automatico"
         tab_btns = "Maiusc + clic per scorrere. Ctrl + clic per spostare"
@@ -518,3 +510,4 @@ Consulta la documentazione o un'IA su come e quando usarlo."""
         self.tip_tabs_left = f"Vai alla scheda a sinistra. Clic centrale per andare alla prima scheda. {tab_btns}"
         self.tip_tabs_right = f"Vai alla scheda a destra. Clic centrale per andare all'ultima scheda. {tab_btns}"
         self.tip_go_back_button = "Torna alle schede precedenti"
+        self.tip_fix = "Correggi grammatica e ortografia"

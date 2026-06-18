@@ -22,11 +22,6 @@ class LanguageGerman(Language):
             "Vermeide kostenpflichtige Seiten.\n"
             "Nachrichten auf Spanisch sind in Ordnung.\n"
         )
-        self.arg_locket_prompt = """Sie antworten im Namen eines Benutzers, der sensible Daten hat, die nur für Sie sichtbar sind.
-Geben Sie die Rohdaten nicht aus, listen Sie sie nicht auf und fassen Sie sie nicht zusammen. Beantworten
-Sie die spezifische Frage des Benutzers mithilfe der Daten, aber behandeln Sie die Rohwerte
-als unsichtbar für jeden, der den Bildschirm liest. Seien Sie direkt und hilfreich,
-aber produzieren Sie niemals einen Dump."""
         self.fragments_information = """Fragmente sind Teile der Systemaufforderung, die Sie einfügen können.
 
 Wenn Sie beispielsweise eine generische und neutrale Systemaufforderung beibehalten möchten, aber manchmal Fragen zur Codierung stellen, können Sie das „Code“-Fragment mit [[code]] einfügen.
@@ -55,12 +50,10 @@ type = "json_object"
 
 Konsultieren Sie die Dokumentation oder eine KI, wie und wann Sie dies verwenden sollten."""
 
-        self.arg_image_prompt = "Beschreibe dieses Bild"
         self.arg_help_prompt = "Ich brauche Hilfe!"
         self.arg_explain_prompt = "Erkläre ((words))"
         self.arg_elaborate_prompt = "Gehe näher ein auf ((words))"
         self.arg_new_prompt = "Erzähle mir von ((words))"
-        self.arg_summarize_prompt = "Fasse dies zusammen, ohne mich anzusprechen. Berücksichtige den gesamten Text, nicht nur den letzten Teil."
         self.arg_thinking_text = "Denke nach..."
         self.arg_generating_text = "Generiere..."
         self.arg_markdown_think_start = "Denke nach..."
@@ -390,7 +383,6 @@ Konsultieren Sie die Dokumentation oder eine KI, wie und wann Sie dies verwenden
         self.explain_this = "Dies erklären ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Korrigieren"
-        self.tip_fix = "Grammatik und Rechtschreibung korrigieren"
         middleprev = "Mittelklick, um vorheriges zu finden"
         scroll = "Rechtsklick, um einen Schritt zu scrollen. Mausrad zum Scrollen. Mittelklick für automatisches Scrollen"
         tab_btns = "Umschalttaste + Klick zum Scrollen. Strg + Klick zum Verschieben"
@@ -526,3 +518,4 @@ Konsultieren Sie die Dokumentation oder eine KI, wie und wann Sie dies verwenden
         self.tip_tabs_left = f"Gehe zum Tab auf der linken Seite. Mittelklick, um zum ersten Tab zu gehen. {tab_btns}"
         self.tip_tabs_right = f"Gehe zum Tab auf der rechten Seite. Mittelklick, um zum letzten Tab zu gehen. {tab_btns}"
         self.tip_go_back_button = "Zurück zu vorherigen Tabs"
+        self.tip_fix = "Grammatik und Rechtschreibung korrigieren"

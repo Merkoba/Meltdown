@@ -22,10 +22,6 @@ class LanguageChinese(Language):
             "避免付费网站。\n"
             "西班牙语新闻也可以。\n"
         )
-        self.arg_locket_prompt = """你正在代表一个拥有仅对你可见的敏感数据的用户进行回答。
-请勿打印、列出或总结原始数据。使用这些数据回答用户的特定问题，
-但要将原始值视为对任何阅读屏幕的人不可见。直接提供帮助，
-但切勿生成数据转储。"""
         self.fragments_information = """片段是您可以注入的系统提示符的片段。
 
 例如，如果您想保持通用且中性的系统提示，但有时您会提出编码问题，则可以使用 [[code]] 注入“代码”片段。
@@ -54,12 +50,10 @@ type = "json_object"
 
 请查阅文档或向AI了解如何及何时使用此功能。"""
 
-        self.arg_image_prompt = "描述这张图片"
         self.arg_help_prompt = "我需要帮助！"
         self.arg_explain_prompt = "解释 ((words))"
         self.arg_elaborate_prompt = "详细说明 ((words))"
         self.arg_new_prompt = "告诉我关于 ((words))"
-        self.arg_summarize_prompt = (
             "总结这段内容，不要称呼我。请考虑整段文本，而不仅仅是最后一部分。"
         )
         self.arg_thinking_text = "思考中..."
@@ -389,7 +383,6 @@ type = "json_object"
         self.explain_this = "解释这个 ?"
         self.noun_prompt = "提示词"
         self.verb_fix = "修复"
-        self.tip_fix = "修复语法和拼写"
         middleprev = "中键点击查找上一个"
         scroll = "右键点击滚动一步。滚轮滚动。中键点击自动滚动"
         tab_btns = "Shift点击滚动。Ctrl点击移动"
@@ -508,3 +501,4 @@ type = "json_object"
         self.tip_tabs_left = f"转到左侧标签页。中键点击转到第一个标签页。{tab_btns}"
         self.tip_tabs_right = f"转到右侧标签页。中键点击转到最后一个标签页。{tab_btns}"
         self.tip_go_back_button = "返回上一个标签页"
+        self.tip_fix = "修复语法和拼写"

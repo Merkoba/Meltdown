@@ -22,11 +22,6 @@ class LanguageNorwegian(Language):
             "Unngå nettsteder med betalingsmur.\n"
             "Nyheter på spansk er ok."
         )
-        self.arg_locket_prompt = """Du svarer på vegne av en bruker som har sensitive data synlige
-bare til deg. Ikke skriv ut, liste opp eller oppsummer rådataene. Svar
-brukerens spesifikke spørsmål ved å bruke dataene, men behandle råverdiene
-som usynlig for alle som leser skjermen. Vær direkte og hjelpsom,
-men aldri produsere en dump."""
         self.fragments_information = """Fragmenter er deler av systemmeldingen du kan injisere.
 
 Hvis du for eksempel vil beholde en generisk og nøytral systemforespørsel, men noen ganger lager kodespørsmål, kan du injisere 'kode'-fragmentet ved å bruke [[kode]].
@@ -55,12 +50,10 @@ type = "json_object"
 
 Konsulter dokumentasjon eller en AI om hvordan og når du skal bruke dette."""
 
-        self.arg_image_prompt = "Beskriv dette bildet"
         self.arg_help_prompt = "Jeg trenger hjelp!"
         self.arg_explain_prompt = "Forklar ((words))"
         self.arg_elaborate_prompt = "Utdype ((words))"
         self.arg_new_prompt = "Fortell meg om ((words))"
-        self.arg_summarize_prompt = "Oppsummer dette, uten å adressere meg. Ta hensyn til hele teksten, ikke bare den siste delen."
         self.arg_thinking_text = "Tenker..."
         self.arg_generating_text = "Genererer..."
         self.arg_markdown_think_start = "Tenker..."
@@ -395,7 +388,6 @@ og oppdater widgetene"""
         self.explain_this = "Forklar dette ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Fiks"
-        self.tip_fix = "Fiks grammatikk og staving"
         self.tip_main_menu = "Åpne hovedmenyen"
         self.tip_models_menu = "Åpne modellmenyen"
         self.tip_tab_menu = """Vis fanemenyen
@@ -473,3 +465,4 @@ Midtklikk for å laste opp"""
         self.tip_tabs_left = "Gå til fanen til venstre. Midtklikk for å gå til den første fanen. Shift klikk for å bla. Ctrl-klikk for å flytte"
         self.tip_tabs_right = "Gå til fanen til høyre. Midtklikk for å gå til siste fane. Shift klikk for å bla. Ctrl-klikk for å flytte"
         self.tip_go_back_button = "Gå tilbake til forrige faner"
+        self.tip_fix = "Fiks grammatikk og staving"
