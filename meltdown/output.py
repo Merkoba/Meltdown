@@ -15,7 +15,6 @@ from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol
 from .itemops import itemops
 from .dialogs import Dialog
-from .config import config
 from .menus import Menu
 
 

@@ -3949,3 +3949,13 @@ Remove the all search tools after this many iterations
 Default: 2
 
 Type: int
+
+---
+
+### output-padding
+
+The padding above and below the output
+
+Default: 10
+
+Type: int
