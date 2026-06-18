@@ -231,6 +231,7 @@ class Args:
         self.elaborate_prompt = app.lang("arg_elaborate_prompt")
         self.new_prompt = app.lang("arg_new_prompt")
         self.summarize_prompt = app.lang("arg_summarize_prompt")
+        self.summarize_model = ""
         self.custom_prompts: list[str] = []
         self.on_shift_middle_click = ""
         self.on_ctrl_middle_click = ""
@@ -650,6 +651,7 @@ class Args:
             "compact",
             "no_exit",
             "summarize_prompt",
+            "summarize_model",
             "scroll_percentage",
             "scroll_percentage_reverse",
             "item_numbers",

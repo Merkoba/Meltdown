@@ -201,6 +201,15 @@ class StreamHandler:
                         combined_tab_text += f"AI: {rfi.ai}\n\n"
 
                     combined_tab_text += "--- End of conversation ---\n\n"
+                else:
+                    tab = display.get_tab_by_conversation_id(ref_conv_id)
+
+                    if tab:
+                        tab_text = display.get_text(tab.tab_id)
+
+                        if tab_text:
+                            combined_tab_text += f"The following is a text tab provided to you as context:\n\n{tab_text}\n\n--- End of text tab ---\n\n"
+
 
         if combined_tab_text:
             messages.append({"role": "user", "content": combined_tab_text.strip()})

@@ -15,23 +15,16 @@ class Summarize:
         if not tabconvo:
             return
 
-        text = formats.get_text(tabconvo.convo, "minimal")
-
-        if not text:
-            text = display.get_text(tab_id)
-
-            if not text:
-                return
-
         prompt = {}
-
+        tl = args.tablink
         sumprompt = args.summarize_prompt
         sumprompt = utils.replace_keywords(sumprompt)
-        tl = args.tablink
+        prompt["user"] = f"Please summarize {tl}{tabconvo.tab.conversation_id}{tl}"
+        prompt["text"] = sumprompt
+        prompt["files"] = [f"Tab: {tabconvo.tab.conversation_id}"]
 
-        prompt["user"] = f"Please summarize {tl}{tab_id}{tl}"
-        prompt["text"] = f"{sumprompt}: "
-        prompt["text"] += text
+        if args.summarize_model:
+            prompt["model"] = args.summarize_model
 
         tab_id = display.make_tab(f"Summary for {tab_id}")
 

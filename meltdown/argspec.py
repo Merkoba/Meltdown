@@ -1333,6 +1333,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "summarize_model",
+            type=str,
+            info="Force a specific model when using the Summarize feature",
+        )
+
+        self.add_argument(
             "markdown_table",
             type=str,
             info="Markdown mode for tables",
