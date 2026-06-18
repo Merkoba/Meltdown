@@ -4,7 +4,7 @@ from __future__ import annotations
 import tkinter as tk
 import inspect
 from tkinter import ttk
-from typing import Any, ClassVar
+from typing import Any, ClassVar, cast
 from collections.abc import Callable
 from PIL import Image, ImageTk
 from pathlib import Path
@@ -125,7 +125,7 @@ class Dialog:
 
         if curr and curr.textbox:
             if hasattr(curr.textbox, "set_text"):
-                curr.textbox.set_text(text)
+                cast(Any, curr.textbox).set_text(text)
 
     @staticmethod
     def get_toggles() -> dict[str, bool]:
