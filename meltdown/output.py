@@ -775,18 +775,14 @@ class Output(tk.Text):
             pass
 
     def set_text(self, text: str) -> None:
+        text = self.check_text(text)
         self.enable()
         self.delete("1.0", tk.END)
         self.insert("1.0", str(text))
         self.disable()
 
     def insert_text(self, text: str, to_bottom: bool = True) -> None:
-        if (args.max_text_insert > 0) and (len(text) > args.max_text_insert):
-            text = (
-                text[: args.max_text_insert]
-                + f"\n\n[Output truncated to {args.max_text_insert} characters]"
-            )
-
+        text = self.check_text(text)
         self.enable()
         self.insert(tk.END, text)
         self.disable()
@@ -2129,3 +2125,12 @@ class Output(tk.Text):
     def on_highlight_motion(self, event: Any, tag: str) -> None:
         self.tag_remove("highlight_hover", "1.0", "end")
         self.on_highlight_enter(event, tag)
+
+    def check_text(self, text: str) -> str:
+        if (args.max_text_insert > 0) and (len(text) > args.max_text_insert):
+            text = (
+                text[: args.max_text_insert]
+                + f"\n\n[Truncated to {args.max_text_insert} characters]"
+            )
+
+        return text
