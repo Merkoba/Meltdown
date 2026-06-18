@@ -1106,6 +1106,16 @@ Type: str
 
 ---
 
+### max-text-insert
+
+Max length of text to insert to the output. 0 to disable
+
+Default: 0
+
+Type: int
+
+---
+
 ### log-signal-text
 
 Signal to run when saving a text log file
