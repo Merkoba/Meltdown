@@ -781,6 +781,9 @@ class Output(tk.Text):
         self.disable()
 
     def insert_text(self, text: str, to_bottom: bool = True) -> None:
+        if (args.max_text_output > 0) and (len(text) > args.max_text_output):
+            text = text[:args.max_text_output] + f"\n\n[Output truncated to {args.max_text_output} characters]"
+
         self.enable()
         self.insert(tk.END, text)
         self.disable()

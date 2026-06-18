@@ -795,6 +795,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "max_text_output",
+            type=int,
+            info=f"Max length of text to print to output. {self.zero}",
+        )
+
+        self.add_argument(
             "log_signal_text",
             type=str,
             info="Signal to run when saving a text log file",

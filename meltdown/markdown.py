@@ -463,6 +463,9 @@ class Markdown:
             if not line.strip():
                 continue
 
+            if len(line) > 10_000:
+                continue
+
             match_ = MatchItem(start_ln + i, list(re.finditer(pattern, line)))
 
             if match_.items:
