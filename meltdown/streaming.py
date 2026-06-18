@@ -1115,9 +1115,6 @@ class StreamHandler:
         if custom_parameters:
             gen_config.update(custom_parameters)
 
-        if self.models.model_is_gpt(model) or self.models.model_is_openrouter(model):
-            gen_config.pop("stop", None)
-
         gen_config["tool_choice"] = "auto"
         tools: list[Any] = []
 
