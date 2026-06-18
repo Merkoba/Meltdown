@@ -100,7 +100,7 @@ class CommandSpec:
     def add_commands(self) -> None:
         self.add_cmd(
             "clear",
-            "Clear the conversation",
+            "Clear all conversation messages from the current tab",
             lambda a=None: display.clear(force=a),
             extra=self.force,
             type="force",
@@ -108,7 +108,7 @@ class CommandSpec:
 
         self.add_cmd(
             "clearinput",
-            "Clear the input and the files",
+            "Clear the user input box and remove any attached files",
             lambda a=None: inputcontrol.full_clear(force=a),
             extra=self.force,
             type="force",
@@ -116,7 +116,7 @@ class CommandSpec:
 
         self.add_cmd(
             "exit",
-            "Exit the application",
+            "Exit the application completely",
             lambda a=None: app.exit(a),
             extra=self.optdelay,
             type=int,
@@ -124,142 +124,144 @@ class CommandSpec:
 
         self.add_cmd(
             "like",
-            "Send a like prompt",
+            "Send positive feedback (like) for the AI's most recent response",
             lambda a=None: display.react_like(),
         )
 
         self.add_cmd(
             "dislike",
-            "Send a dislike prompt",
+            "Send negative feedback (dislike) for the AI's most recent response",
             lambda a=None: display.react_dislike(),
         )
 
         self.add_cmd(
             "cancelexit",
-            "Cancel the exit if you had set a delay",
+            "Cancel a pending application exit if a delay was specified",
             lambda a=None: app.cancel_exit(True),
         )
 
         self.add_cmd(
-            "compact", "Toggle compact mode", lambda a=None: app.toggle_compact()
+            "compact",
+            "Toggle compact UI mode to reduce vertical spacing between items", lambda a=None: app.toggle_compact()
         )
 
         self.add_cmd(
             "log",
-            "Show the log menu",
+            "Open the log menu to view or export conversation history",
             lambda a=None: logs.menu(),
         )
 
         self.add_cmd(
             "logtext",
-            "Save conversation to a text file",
+            "Save the current conversation history to a raw text file",
             lambda a=None: logs.to_text(name=a),
             type=str,
         )
 
         self.add_cmd(
             "logtext2",
-            "Save conversation to a text file with thoughts toggled",
+            "Save the current conversation history to a raw text file, toggling AI thoughts visibility",
             lambda a=None: logs.to_text(name=a, thoughts="toggle"),
             type=str,
         )
 
         self.add_cmd(
             "logjson",
-            "Save conversation to a JSON file",
+            "Save the current conversation history to a JSON structured file",
             lambda a=None: logs.to_json(name=a),
             type=str,
         )
 
         self.add_cmd(
             "logjson2",
-            "Save conversation to a json file with thoughts toggled",
+            "Save the current conversation history to a JSON file, toggling AI thoughts visibility",
             lambda a=None: logs.to_json(name=a, thoughts="toggle"),
             type=str,
         )
 
         self.add_cmd(
             "logmarkdown",
-            "Save conversation to a markdown file",
+            "Save the current conversation history to a formatted Markdown file",
             lambda a=None: logs.to_markdown(name=a),
             type=str,
         )
 
         self.add_cmd(
             "logmarkdown2",
-            "Save conversation to a markdown file with thoughts toggled",
+            "Save the current conversation history to a Markdown file, toggling AI thoughts visibility",
             lambda a=None: logs.to_markdown(name=a, thoughts="toggle"),
             type=str,
         )
 
         self.add_cmd(
             "logtextall",
-            "Save all conversations to text files",
+            "Save all open conversations across all tabs to individual text files",
             lambda a=None: logs.to_text(True),
         )
 
         self.add_cmd(
             "logtextall2",
-            "Save all conversations to text files with thoughts toggled",
+            "Save all open conversations to individual text files, toggling AI thoughts visibility",
             lambda a=None: logs.to_text(True, thoughts="toggle"),
         )
 
         self.add_cmd(
             "logjsonall",
-            "Save all conversations to JSON files",
+            "Save all open conversations across all tabs to individual JSON files",
             lambda a=None: logs.to_json(True),
         )
 
         self.add_cmd(
             "logjsonall2",
-            "Save all conversations to json files with thoughts toggled",
+            "Save all open conversations to individual JSON files, toggling AI thoughts visibility",
             lambda a=None: logs.to_json(True, thoughts="toggle"),
         )
 
         self.add_cmd(
             "logmarkdownall",
-            "Save all conversations to markdown files",
+            "Save all open conversations across all tabs to individual Markdown files",
             lambda a=None: logs.to_markdown(True),
         )
 
         self.add_cmd(
             "logmarkdownall2",
-            "Save all conversations to markdown files with thoughts toggled",
+            "Save all open conversations to individual Markdown files, toggling AI thoughts visibility",
             lambda a=None: logs.to_markdown(True, thoughts="toggle"),
         )
 
         self.add_cmd(
             "resize",
-            "Resize the window. You can provide dimensions like 800x600",
+            "Resize the application window (e.g., provide dimensions like '800x600')",
             lambda a=None: app.resize(a),
             type=str,
         )
 
         self.add_cmd(
-            "stop", "Stop the current stream", lambda a=None: models.stop_stream()
+            "stop",
+            "Immediately interrupt and stop the current AI response stream", lambda a=None: models.stop_stream()
         )
 
         self.add_cmd(
             "top",
-            "Scroll to the top",
+            "Scroll the conversation view completely to the top",
             lambda a=None: display.to_top(),
         )
 
         self.add_cmd(
             "bottom",
-            "Scroll to the bottom",
+            "Scroll the conversation view completely to the bottom",
             lambda a=None: display.to_bottom(),
         )
 
         self.add_cmd(
             "maximize",
-            "Maximize the window",
+            "Toggle maximizing the application window to fill the screen",
             lambda a=None: app.toggle_maximize(),
         )
 
         self.add_cmd(
             "close",
-            "Close current tab",
+            "Close the currently active conversation tab",
             lambda a=None: close.close(force=a),
             extra=self.force,
             type="force",
@@ -267,7 +269,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closeothers",
-            "Close other tabs",
+            "Close all conversation tabs except the currently active one",
             lambda a=None: close.close_others(force=a),
             extra=self.force,
             type="force",
@@ -275,7 +277,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closeall",
-            "Close all tabs",
+            "Close all currently open conversation tabs",
             lambda a=None: close.close_all(force=a),
             extra=self.force,
             type="force",
@@ -283,7 +285,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closeold",
-            "Close old tabs",
+            "Close tabs that have been inactive for a while",
             lambda a=None: close.close_old(force=a),
             extra=self.force,
             type="force",
@@ -291,7 +293,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closeoldest",
-            "Close oldest tab",
+            "Close the oldest active conversation tab",
             lambda a=None: close.close_oldest(force=a),
             extra=self.force,
             type="force",
@@ -299,7 +301,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closeempty",
-            "Close empty tabs",
+            "Close all tabs that have no conversation history",
             lambda a=None: close.close_empty(force=a),
             extra=self.force,
             type="force",
@@ -307,7 +309,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closepins",
-            "Close all pinned tabs",
+            "Close all conversation tabs that are currently pinned",
             lambda a=None: close.close_pins(force=a),
             extra=self.force,
             type="force",
@@ -315,7 +317,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closenormal",
-            "Close all normal tabs",
+            "Close all normal (unpinned) conversation tabs",
             lambda a=None: close.close_normal(force=a),
             extra=self.force,
             type="force",
@@ -323,7 +325,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closeleft",
-            "Close tabs to the left",
+            "Close all tabs located to the left of the currently active tab",
             lambda a=None: close.close_left(force=a),
             extra=self.force,
             type="force",
@@ -331,7 +333,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closeright",
-            "Close tabs to the right",
+            "Close all tabs located to the right of the currently active tab",
             lambda a=None: close.close_right(force=a),
             extra=self.force,
             type="force",
@@ -339,7 +341,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closepicked",
-            "Close picked tabs",
+            "Open a menu to pick specific conversation tabs to close",
             lambda a=None: close.close_picked(force=a),
             extra=self.force,
             type="force",
@@ -347,7 +349,7 @@ class CommandSpec:
 
         self.add_cmd(
             "closehalf",
-            "Close the first half of the tabs",
+            "Close the first half of all open conversation tabs",
             lambda a=None: close.close_half(force=a),
             extra=self.force,
             type="force",
@@ -355,39 +357,39 @@ class CommandSpec:
 
         self.add_cmd(
             "refresh",
-            "Refresh the conversation",
+            "Refresh and redraw the current conversation tab UI",
             lambda a=None: display.refresh(),
         )
 
         self.add_cmd(
             "replay",
-            "Replay the conversation, one message at a time, mainly to debug",
+            "Replay the conversation history one message at a time (useful for debugging)",
             lambda a=None: display.replay(),
         )
 
         self.add_cmd(
             "new",
-            "Make a new tab. Optional argument for the name",
+            "Open a new, empty conversation tab. Optionally provide a name",
             lambda a=None: display.new_tab(name=a),
             type=str,
         )
 
         self.add_cmd(
             "newstart",
-            "Make a new tab at the start. Optional argument for the name",
+            "Open a new conversation tab at the beginning of the tab list",
             lambda a=None: display.new_tab(name=a, position="start"),
             type=str,
         )
 
         self.add_cmd(
             "about",
-            "Show the about window",
+            "Show the 'About' dialog with application information",
             lambda a=None: app.show_about(),
         )
 
         self.add_cmd(
             "help",
-            "Show the help overview",
+            "Show the general help overview dialog",
             lambda a=None: app.show_help("overview", a),
             extra=self.helpcmd,
             type=str,
@@ -395,7 +397,7 @@ class CommandSpec:
 
         self.add_cmd(
             "commands",
-            "Show the commands help",
+            "Show the documentation dialog listing all available commands",
             lambda a=None: app.show_help("commands", a),
             extra=self.helpcmd,
             type=str,
@@ -403,7 +405,7 @@ class CommandSpec:
 
         self.add_cmd(
             "arguments",
-            "Show the arguments help",
+            "Show the documentation dialog detailing command line arguments",
             lambda a=None: app.show_help("arguments", a),
             extra=self.helpcmd,
             type=str,
@@ -411,7 +413,7 @@ class CommandSpec:
 
         self.add_cmd(
             "keyboard",
-            "Show the keyboard help",
+            "Show the documentation dialog for keyboard shortcuts",
             lambda a=None: app.show_help("keyboard", a),
             extra=self.helpcmd,
             type=str,
@@ -419,65 +421,65 @@ class CommandSpec:
 
         self.add_cmd(
             "list",
-            "Show the tab list to pick a tab",
+            "Display a searchable list of all open tabs to quickly navigate",
             lambda a=None: display.show_tab_list(),
         )
 
         self.add_cmd(
             "find",
-            "Find a text string",
+            "Search for a specific text string within the current tab",
             lambda a=None: findmanager.find(query=a),
             type=str,
         )
 
         self.add_cmd(
             "findall",
-            "Find a text string among all tabs",
+            "Search for a specific text string across all open tabs",
             lambda a=None: findmanager.find_all(a),
             type=str,
         )
 
         self.add_cmd(
             "findallprev",
-            "Find a text string among all tabs (backwards)",
+            "Search backwards for a text string across all open tabs",
             lambda a=None: findmanager.find_all(a, reverse=True),
             type=str,
         )
 
         self.add_cmd(
             "first",
-            "Go to the first tab",
+            "Navigate to the first tab in the tab bar",
             lambda a=None: display.select_first_tab(),
         )
 
         self.add_cmd(
             "last",
-            "Go to the last tab",
+            "Navigate to the last tab in the tab bar",
             lambda a=None: display.select_last_tab(),
         )
 
         self.add_cmd(
             "middle",
-            "Go to the middle of tabs",
+            "Navigate to the tab situated in the middle of the tab bar",
             lambda a=None: display.select_middle_tab(),
         )
 
         self.add_cmd(
             "config",
-            "Config menu or view, set, reset a config",
+            "Open the configuration menu, or view/set/reset specific config values",
             lambda a=None: config.command(a),
             type=str,
         )
 
         self.add_cmd(
             "session",
-            "Show the session menu",
+            "Open the session management menu",
             lambda a=None: session.menu(),
         )
 
         self.add_cmd(
             "reset",
-            "Reset all configs",
+            "Reset all configuration settings to their default values",
             lambda a=None: config.reset(force=a),
             extra=self.force,
             type="force",
@@ -485,49 +487,49 @@ class CommandSpec:
 
         self.add_cmd(
             "copytext",
-            "Copy raw text",
+            "Copy the current conversation formatted as raw text to the clipboard",
             lambda a=None: formats.copy_text(),
         )
 
         self.add_cmd(
             "copyjson",
-            "Copy raw JSON",
+            "Copy the current conversation formatted as JSON to the clipboard",
             lambda a=None: formats.copy_json(),
         )
 
         self.add_cmd(
             "copymarkdown",
-            "Copy raw Markdown",
+            "Copy the current conversation formatted as Markdown to the clipboard",
             lambda a=None: formats.copy_markdown(),
         )
 
         self.add_cmd(
             "viewtext",
-            "View raw text",
+            "View the current conversation formatted as raw text",
             lambda a=None: formats.view_text(),
         )
 
         self.add_cmd(
             "viewjson",
-            "View raw JSON",
+            "View the current conversation formatted as JSON",
             lambda a=None: formats.view_json(),
         )
 
         self.add_cmd(
             "viewmarkdown",
-            "View raw Markdown",
+            "View the current conversation formatted as Markdown",
             lambda a=None: formats.view_markdown(),
         )
 
         self.add_cmd(
             "move",
-            "Move tab to the start or end",
+            "Move the current tab to the start or end of the tab bar",
             lambda a=None: display.move_tab(),
         )
 
         self.add_cmd(
             "tab",
-            "Go to a tab by its number or by its name",
+            "Navigate directly to a tab by providing its exact number or name",
             lambda a=None: display.select_tab_by_string(a),
             type=str,
             arg_req=True,
@@ -535,97 +537,97 @@ class CommandSpec:
 
         self.add_cmd(
             "fullscreen",
-            "Toggle fullscreen",
+            "Toggle full-screen mode for the application",
             lambda a=None: app.toggle_fullscreen(),
         )
 
         self.add_cmd(
             "findprev",
-            "Find previous text match",
+            "Navigate to the previous occurrence of the active search match",
             lambda a=None: findmanager.find_prev(),
         )
 
         self.add_cmd(
             "findnext",
-            "Find next text match",
+            "Navigate to the next occurrence of the active search match",
             lambda a=None: findmanager.find_next(),
         )
 
         self.add_cmd(
             "scrollup",
-            "Scroll up",
+            "Scroll the conversation view upwards",
             lambda a=None: display.scroll_up(disable_autoscroll=True),
         )
 
         self.add_cmd(
             "scrollupmore",
-            "Scroll up more",
+            "Scroll the conversation view upwards by a larger amount",
             lambda a=None: display.scroll_up(more=True, disable_autoscroll=True),
         )
 
         self.add_cmd(
             "scrolldown",
-            "Scroll down",
+            "Scroll the conversation view downwards",
             lambda a=None: display.scroll_down(disable_autoscroll=True),
         )
 
         self.add_cmd(
             "scrolldownmore",
-            "Scroll down more",
+            "Scroll the conversation view downwards by a larger amount",
             lambda a=None: display.scroll_down(more=True, disable_autoscroll=True),
         )
 
         self.add_cmd(
             "context",
-            "Show the context list",
+            "Open the context management list for the current tab",
             lambda a=None: widgets.show_context(),
         )
 
         self.add_cmd(
             "left",
-            "Go to the tab on the left",
+            "Navigate to the tab immediately to the left",
             lambda a=None: display.tab_left(),
         )
 
         self.add_cmd(
             "right",
-            "Go to the tab on the right",
+            "Navigate to the tab immediately to the right",
             lambda a=None: display.tab_right(),
         )
 
         self.add_cmd(
             "moveleft",
-            "Move the tab to the left",
+            "Shift the position of the current tab one spot to the left",
             lambda a=None: display.move_tab_left(),
         )
 
         self.add_cmd(
             "moveright",
-            "Move the tab to the right",
+            "Shift the position of the current tab one spot to the right",
             lambda a=None: display.move_tab_right(),
         )
 
         self.add_cmd(
             "movestart",
-            "Move the tab to the start",
+            "Move the current tab to the very beginning of the tab bar",
             lambda a=None: display.move_tab_to_start(),
         )
 
         self.add_cmd(
             "moveend",
-            "Move the tab to the end",
+            "Move the current tab to the very end of the tab bar",
             lambda a=None: display.move_tab_to_end(),
         )
 
         self.add_cmd(
             "main",
-            "Show the main menu",
+            "Show the main application menu",
             lambda a=None: widgets.show_main_menu(),
         )
 
         self.add_cmd(
             "savesession",
-            "Save the current session",
+            "Save the current state of all tabs as a session file",
             lambda a=None: session.save_state(name=a),
             extra=self.state_info,
             type=str,
@@ -633,7 +635,7 @@ class CommandSpec:
 
         self.add_cmd(
             "loadsession",
-            "Load a session",
+            "Load a previously saved session file, restoring its tabs",
             lambda a=None: session.load_state(name=a),
             extra=self.state_info,
             type=str,
@@ -641,7 +643,7 @@ class CommandSpec:
 
         self.add_cmd(
             "saveconfig",
-            "Save the current config",
+            "Save the current configuration settings to a specific file",
             lambda a=None: config.save_state(name=a),
             extra=self.state_info,
             type=str,
@@ -649,7 +651,7 @@ class CommandSpec:
 
         self.add_cmd(
             "loadconfig",
-            "Load a config",
+            "Load configuration settings from a specific file",
             lambda a=None: config.load_state(name=a),
             extra=self.state_info,
             type=str,
@@ -657,81 +659,81 @@ class CommandSpec:
 
         self.add_cmd(
             "copyall",
-            "Copy all the text",
+            "Copy all text from the current conversation tab to the clipboard",
             lambda a=None: display.copy_output(),
         )
 
         self.add_cmd(
             "selectall",
-            "Select all text",
+            "Highlight and select all text in the current tab",
             lambda a=None: display.select_output(),
         )
 
         self.add_cmd(
             "deselect",
-            "Deselect all text",
+            "Clear any text selection in the current tab",
             lambda a=None: display.deselect_output(),
         )
 
         self.add_cmd(
             "models",
-            "Show the model menu",
+            "Open the model selection and management menu",
             lambda a=None: modelcontrol.edit_models(),
         )
 
         self.add_cmd(
             "addmodel",
-            "Add a new model",
+            "Add a new AI model configuration",
             lambda a=None: modelcontrol.edit_models_add(a),
             type=str,
         )
 
         self.add_cmd(
             "recent",
-            "Show the recent models",
+            "Show a menu of recently used AI models",
             lambda a=None: modelcontrol.show_recent(),
         )
 
         self.add_cmd(
             "files",
-            "Edit files",
+            "Open the file attachment management interface",
             lambda a=None: filecontrol.edit_files(),
         )
 
         self.add_cmd(
             "browse",
-            "Browse files",
+            "Open a file browser to select files to attach",
             lambda a=None: filecontrol.browse(),
         )
 
         self.add_cmd(
             "usetab",
-            "Use the current tab for context",
+            "Attach the contents of the current tab as context for the prompt",
             lambda a=None: filecontrol.tab_picked(),
         )
 
         self.add_cmd(
             "picktab",
-            "Pick a tab for context",
+            "Open a menu to pick another tab to attach as context",
             lambda a=None: filecontrol.pick_tab(None),
         )
 
         self.add_cmd(
             "palette",
-            "Show the command palette",
+            "Open the command palette to search and execute commands",
             lambda a=None: commands.show_palette(),
         )
 
         self.add_cmd(
             "rename",
-            "Rename the tab",
+            "Rename the current tab. Optionally provide the new name as an argument",
             lambda a=None: display.rename_tab(name=a),
             type=str,
         )
 
         self.add_cmd(
             "prompt",
-            "Make a new tab and use this prompt",
+            "Open a new tab and immediately submit the provided prompt",
             lambda a=None: inputcontrol.prompt_command(a),
             type=str,
             arg_req=True,
@@ -739,7 +741,7 @@ class CommandSpec:
 
         self.add_cmd(
             "promptforce",
-            "Force a new tab and use this prompt",
+            "Open a new tab and force submission of the prompt, bypassing checks",
             lambda a=None: inputcontrol.prompt_command(a, True),
             type=str,
             arg_req=True,
@@ -747,21 +749,21 @@ class CommandSpec:
 
         self.add_cmd(
             "write",
-            "Write an input prompt",
+            "Fill the input box with the specified text prompt without submitting",
             lambda a=None: inputcontrol.write(text=a),
             type=str,
         )
 
         self.add_cmd(
             "writemax",
-            "Write an input prompt and maximize",
+            "Fill the input box with the specified text and maximize the window",
             lambda a=None: inputcontrol.write(text=a, maxed=True),
             type=str,
         )
 
         self.add_cmd(
             "type",
-            "Set the input to this text",
+            "Directly set the input box content to the exact specified text",
             lambda a=None: inputcontrol.set(text=a),
             type=str,
             arg_req=True,
@@ -769,7 +771,7 @@ class CommandSpec:
 
         self.add_cmd(
             "sleep",
-            "Wait x seconds before the next command",
+            "Pause command execution for a specified number of seconds",
             lambda a=None: None,
             type=float,
             arg_req=True,
@@ -778,81 +780,81 @@ class CommandSpec:
 
         self.add_cmd(
             "hide",
-            "Close dialogs and menus",
+            "Close all active dialogs, menus, and popups",
             lambda a=None: app.hide_all(),
         )
 
         self.add_cmd(
             "printconfig",
-            "Print all the config settings",
+            "Print all active configuration settings to the conversation",
             lambda a=None: config.print_config(),
         )
 
         self.add_cmd(
             "bigger",
-            "Increase the font size",
+            "Increase the application font size",
             lambda a=None: display.increase_font(),
         )
 
         self.add_cmd(
             "smaller",
-            "Decrease the font size",
+            "Decrease the application font size",
             lambda a=None: display.decrease_font(),
         )
 
         self.add_cmd(
             "font",
-            "Set the font size",
+            "Set the application font size to a specific value",
             lambda a=None: display.set_font_size(a),
             type=str,
         )
 
         self.add_cmd(
             "fontfamily",
-            "Set the font family",
+            "Set the application font family to a specific font name",
             lambda a=None: display.pick_font_family(a),
             type=str,
         )
 
         self.add_cmd(
             "resetfont",
-            "Reset the font",
+            "Reset the font size and family to their default values",
             lambda a=None: display.reset_font(),
         )
 
         self.add_cmd(
             "togglescroll",
-            "Scroll to the bottom or to the top",
+            "Toggle between scrolling to the top and bottom of the view",
             lambda a=None: display.toggle_scroll(),
         )
 
         self.add_cmd(
             "stats",
-            "Show some internal information",
+            "Show internal application statistics and diagnostic info",
             lambda a=None: app.stats(),
         )
 
         self.add_cmd(
             "memory",
-            "Show how much memory the program is using",
+            "Show current memory usage statistics for the application",
             lambda a=None: app.show_memory(),
         )
 
         self.add_cmd(
             "started",
-            "How long ago the program started",
+            "Show the total uptime since the application started",
             lambda a=None: app.show_started(),
         )
 
         self.add_cmd(
             "sticky",
-            "Make the window stay at the top",
+            "Toggle window always-on-top (sticky) mode",
             lambda a=None: app.toggle_sticky(),
         )
 
         self.add_cmd(
             "commandoc",
-            "Make a file with all the commands",
+            "Generate a markdown file documenting all available commands",
             lambda a=None: commands.make_commandoc(a),
             type=str,
             arg_req=True,
@@ -860,7 +862,7 @@ class CommandSpec:
 
         self.add_cmd(
             "argumentdoc",
-            "Make a file with all the arguments",
+            "Generate a markdown file documenting all command-line arguments",
             lambda a=None: args.make_argumentdoc(a),
             type=str,
             arg_req=True,
@@ -868,7 +870,7 @@ class CommandSpec:
 
         self.add_cmd(
             "keyboardoc",
-            "Make a file with all the keyboard shortcuts",
+            "Generate a markdown file documenting all keyboard shortcuts",
             lambda a=None: keyboard.make_keyboardoc(a),
             type=str,
             arg_req=True,
@@ -876,155 +878,155 @@ class CommandSpec:
 
         self.add_cmd(
             "active",
-            "Go to the tab that is currently streaming",
+            "Navigate to the tab that is currently actively streaming a response",
             lambda a=None: display.select_active_tab(),
         )
 
         self.add_cmd(
             "system",
-            "Edit the system prompt",
+            "Open the editor to modify the current system prompt",
             lambda a=None: system_prompt.write(a),
             type=str,
         )
 
         self.add_cmd(
             "fragments",
-            "Edit the fragments",
+            "Open the editor to modify prompt fragments",
             lambda a=None: fragments_prompt.write(),
         )
 
         self.add_cmd(
             "more",
-            "Show the more menu",
+            "Open the 'More' supplementary actions menu",
             lambda a=None: menumanager.more_menu.show(),
         )
 
         self.add_cmd(
             "tabmenu",
-            "Show the tab menu",
+            "Open the context menu for managing the current tab",
             lambda a=None: menumanager.tab_menu.show(),
         )
 
         self.add_cmd(
             "fontmenu",
-            "Show the font menu",
+            "Open the font customization menu",
             lambda a=None: menumanager.font_menu.show(),
         )
 
         self.add_cmd(
             "llamacpp",
-            "Show the Llama.cpp menu",
+            "Open the settings menu for the Llama.cpp integration",
             lambda a=None: menumanager.llamacpp_menu.show(),
         )
 
         self.add_cmd(
             "openai",
-            "Show the OpenAI menu",
+            "Open the settings menu for the OpenAI provider",
             lambda a=None: menumanager.openai_menu.show(),
         )
 
         self.add_cmd(
             "google",
-            "Show the Google menu",
+            "Open the settings menu for the Google Gemini provider",
             lambda a=None: menumanager.google_menu.show(),
         )
 
         self.add_cmd(
             "anthropic",
-            "Show the Anthropic menu",
+            "Open the settings menu for the Anthropic provider",
             lambda a=None: menumanager.anthropic_menu.show(),
         )
 
         self.add_cmd(
             "moonshot",
-            "Show the Moonshot menu",
+            "Open the settings menu for the Moonshot provider",
             lambda a=None: menumanager.moonshot_menu.show(),
         )
 
         self.add_cmd(
             "openrouter",
-            "Show the OpenRouter menu",
+            "Open the settings menu for the OpenRouter provider",
             lambda a=None: menumanager.openrouter_menu.show(),
         )
 
         self.add_cmd(
             "openaikey",
-            "Set the OpenAI API key",
+            "Prompt to securely set the OpenAI API key",
             lambda a=None: models.set_openai_key(),
         )
 
         self.add_cmd(
             "googlekey",
-            "Set the Google API key",
+            "Prompt to securely set the Google Gemini API key",
             lambda a=None: models.set_google_key(),
         )
 
         self.add_cmd(
             "anthropickey",
-            "Set the Anthropic API key",
+            "Prompt to securely set the Anthropic API key",
             lambda a=None: models.set_anthropic_key(),
         )
 
         self.add_cmd(
             "moonshotkey",
-            "Set the Moonshot API key",
+            "Prompt to securely set the Moonshot API key",
             lambda a=None: models.set_moonshot_key(),
         )
 
         self.add_cmd(
             "openrouterkey",
-            "Set the OpenRouter API key",
+            "Prompt to securely set the OpenRouter API key",
             lambda a=None: models.set_openrouter_key(),
         )
 
         self.add_cmd(
             "opentext",
-            "Open a program using the text",
+            "Open the current conversation in an external text editor",
             lambda a=None: formats.do_open(mode="text", cmd=a),
             type=str,
         )
 
         self.add_cmd(
             "openjson",
-            "Open a program using the JSON",
+            "Open the current conversation JSON in an external editor",
             lambda a=None: formats.do_open(mode="json", cmd=a),
             type=str,
         )
 
         self.add_cmd(
             "openmarkdown",
-            "Open a program using the markdown",
+            "Open the current conversation Markdown in an external editor",
             lambda a=None: formats.do_open(mode="markdown", cmd=a),
             type=str,
         )
 
         self.add_cmd(
             "usetext",
-            "Use the current text (text)",
+            "Use the current conversation text as input context",
             lambda a=None: formats.do_use("text"),
         )
 
         self.add_cmd(
             "usejson",
-            "Use the current text (JSON)",
+            "Use the current conversation JSON as input context",
             lambda a=None: formats.do_use("json"),
         )
 
         self.add_cmd(
             "usemarkdown",
-            "Use the current text (markdown)",
+            "Use the current conversation Markdown as input context",
             lambda a=None: formats.do_use("markdown"),
         )
 
         self.add_cmd(
             "submit",
-            "Submit the input",
+            "Submit the current text in the input box as a prompt",
             lambda a=None: inputcontrol.submit(),
         )
 
         self.add_cmd(
             "fresh",
-            "Do a prompt without using the history",
+            "Submit a prompt starting a fresh context, ignoring conversation history",
             lambda a=None: inputcontrol.submit(text=a, no_history=True, mode="fresh"),
             type=str,
             arg_req=True,
@@ -1032,7 +1034,7 @@ class CommandSpec:
 
         self.add_cmd(
             "model",
-            "Set a model by its name",
+            "Immediately switch the active AI model by providing its name",
             lambda a=None: modelcontrol.change(a),
             type=str,
             arg_req=True,
@@ -1040,19 +1042,19 @@ class CommandSpec:
 
         self.add_cmd(
             "toggletabs",
-            "Toggle tabs visibility",
+            "Toggle the visibility of the tab bar interface",
             lambda a=None: display.toggle_tabs(),
         )
 
         self.add_cmd(
             "summarize",
-            "Summarize the conversation",
+            "Generate an AI summary of the current conversation history",
             lambda a=None: summarize.summarize(),
         )
 
         self.add_cmd(
             "delete",
-            "Remove a specific item of a conversation",
+            "Delete a specific message item from the conversation by its number",
             lambda a=None: delete.delete_items(number=a),
             extra=self.delcmd,
             type=str,
@@ -1060,7 +1062,7 @@ class CommandSpec:
 
         self.add_cmd(
             "deleteabove",
-            "Delete items above this item",
+            "Delete all message items above a specified message number",
             lambda a=None: delete.delete_items(number=a, mode="above"),
             extra=self.delcmd,
             type=str,
@@ -1069,7 +1071,7 @@ class CommandSpec:
 
         self.add_cmd(
             "deletebelow",
-            "Delete items below this item",
+            "Delete all message items below a specified message number",
             lambda a=None: delete.delete_items(number=a, mode="below"),
             extra=self.delcmd,
             type=str,
@@ -1078,7 +1080,7 @@ class CommandSpec:
 
         self.add_cmd(
             "deleteothers",
-            "Delete the other items",
+            "Delete all message items except the specified message number",
             lambda a=None: delete.delete_items(number=a, mode="others"),
             extra=self.delcmd,
             type=str,
@@ -1087,86 +1089,86 @@ class CommandSpec:
 
         self.add_cmd(
             "date",
-            "Show the current date and time in a popup",
+            "Show a popup displaying the current system date and time",
             lambda a=None: app.show_date(),
         )
 
         self.add_cmd(
             "explain",
-            "Explain selected words",
+            "Ask the AI to explain the currently selected text",
             lambda a=None: Output.explain_selected(),
         )
 
         self.add_cmd(
             "newexplain",
-            "Open a new tab and explain something",
+            "Open a new tab and ask the AI to explain the currently selected text",
             lambda a=None: Output.new_selected(),
         )
 
         self.add_cmd(
             "search",
-            "Search using the selected text",
+            "Perform a web search using the currently selected text",
             lambda a=None: Output.search_selected(),
         )
 
         self.add_cmd(
             "copymenu",
-            "Copy the last item",
+            "Open a menu to copy specific attributes of the last message item",
             lambda a=None: menumanager.copy_menu.last_item(),
         )
 
         self.add_cmd(
             "copy",
-            "Copy the last user and AI text",
+            "Copy both the user prompt and AI response from the last exchange",
             lambda a=None: Output.copy_item(last=True),
         )
 
         self.add_cmd(
             "copyuser",
-            "Copy the last user text",
+            "Copy only the user prompt from the last exchange",
             lambda a=None: Output.copy_item("user", last=True),
         )
 
         self.add_cmd(
             "copyai",
-            "Copy the last AI text",
+            "Copy only the AI response from the last exchange",
             lambda a=None: Output.copy_item("ai", last=True),
         )
 
         self.add_cmd(
             "copythoughts",
-            "Copy the last thoughts",
+            "Copy the AI's internal reasoning/thoughts from the last response",
             lambda a=None: Output.copy_item("thoughts", last=True),
         )
 
         self.add_cmd(
             "args",
-            "Show the arguments used",
+            "Display the command-line arguments used to launch the application",
             lambda a=None: args.show_used_args(),
         )
 
         self.add_cmd(
             "prev",
-            "Go to the previous tab",
+            "Navigate back to the previously focused tab",
             lambda a=None: display.goto_prev_tab(),
         )
 
         self.add_cmd(
             "nothing",
-            "Do nothing",
+            "Perform a no-op (does nothing, used for placeholder bindings)",
             lambda a=None: None,
             skip_palette=True,
         )
 
         self.add_cmd(
             "random",
-            "Make up a random prompt",
+            "Populate the input box with a randomly generated creative prompt",
             lambda a=None: utils.random_prompt(),
         )
 
         self.add_cmd(
             "toggleframe",
-            "Toggle a specific frame",
+            "Toggle the visibility of a specific UI frame element by name",
             lambda a=None: app.toggle_frame(a),
             type=str,
             arg_req=True,
@@ -1174,7 +1176,7 @@ class CommandSpec:
 
         self.add_cmd(
             "showframe",
-            "Show a specific frame",
+            "Force show a specific UI frame element by name",
             lambda a=None: app.show_frame_cmd(a),
             type=str,
             arg_req=True,
@@ -1182,7 +1184,7 @@ class CommandSpec:
 
         self.add_cmd(
             "hideframe",
-            "Hide a specific frame",
+            "Force hide a specific UI frame element by name",
             lambda a=None: app.hide_frame_cmd(a),
             type=str,
             arg_req=True,
@@ -1190,13 +1192,13 @@ class CommandSpec:
 
         self.add_cmd(
             "lastlog",
-            "Open the last log",
+            "Open the most recently saved log file in a new tab",
             lambda a=None: logs.open_last_log(),
         )
 
         self.add_cmd(
             "autoscroll",
-            "Toggle automatic scrolling",
+            "Toggle the automatic scrolling behavior for new incoming text",
             lambda a=None: autoscroll.toggle(a),
             extra=self.autoscroll,
             type=str,
@@ -1204,13 +1206,13 @@ class CommandSpec:
 
         self.add_cmd(
             "autoscrollup",
-            "Toggle automatic scrolling (Up)",
+            "Toggle automatic scrolling upwards instead of downwards",
             lambda a=None: autoscroll.toggle("up"),
         )
 
         self.add_cmd(
             "startautoscroll",
-            "Start automatic scrolling",
+            "Force start the automatic scrolling behavior",
             lambda a=None: autoscroll.start(a),
             extra=self.autoscroll,
             type=str,
@@ -1218,180 +1220,180 @@ class CommandSpec:
 
         self.add_cmd(
             "autoscrollstop",
-            "Stop automatic scrolling",
+            "Force stop the automatic scrolling behavior",
             lambda a=None: autoscroll.stop(),
         )
 
         self.add_cmd(
             "faster",
-            "Make auto-scroll faster",
+            "Increase the speed of the automatic scrolling behavior",
             lambda a=None: autoscroll.faster(),
         )
 
         self.add_cmd(
             "slower",
-            "Make auto-scroll slower",
+            "Decrease the speed of the automatic scrolling behavior",
             lambda a=None: autoscroll.slower(),
         )
 
         self.add_cmd(
             "repeat",
-            "Repeat the specified prompt (considering history up to that point)",
+            "Re-submit a past prompt, maintaining the history up to that point",
             lambda a=None: itemops.repeat(number=a),
             type=str,
         )
 
         self.add_cmd(
             "repeatclean",
-            "Repeat the specified prompt (without history)",
+            "Re-submit a past prompt, but start with a clean, empty history",
             lambda a=None: itemops.repeat(number=a, history_mode="no_history"),
             type=str,
         )
 
         self.add_cmd(
             "repeatfull",
-            "Repeat the specified prompt (with all the history)",
+            "Re-submit a past prompt, including all history up to the present",
             lambda a=None: itemops.repeat(number=a, history_mode="all_history"),
             type=str,
         )
 
         self.add_cmd(
             "copyitem",
-            "Copy the specified item",
+            "Copy the entire contents of a specified past message item",
             lambda a=None: itemops.copy(number=a),
             type=str,
         )
 
         self.add_cmd(
             "selectitem",
-            "Select the specified item",
+            "Highlight and select the text of a specified past message item",
             lambda a=None: itemops.select(number=a),
             type=str,
         )
 
         self.add_cmd(
             "use",
-            "Use the specified item",
+            "Insert the text of a specified past message item into the input box",
             lambda a=None: itemops.use_item(number=a),
             type=str,
         )
 
         self.add_cmd(
             "info",
-            "Show information about the specified item",
+            "Display detailed metadata and information about a specific message item",
             lambda a=None: itemops.show_info(number=a),
             type=str,
         )
 
         self.add_cmd(
             "profile",
-            "Show the current profile",
+            "Open the user profile configuration menu",
             lambda a=None: app.open_profile(),
         )
 
         self.add_cmd(
             "portrait",
-            "Show the AI's portrait",
+            "Display the visual portrait associated with the active AI persona",
             lambda a=None: app.show_portrait(),
         )
 
         self.add_cmd(
             "describe",
-            "The describe prompt",
+            "Request the AI to visually describe the current state or an image",
             lambda a=None: app.describe(),
         )
 
         self.add_cmd(
             "theme",
-            "Show the theme menu",
+            "Open the theme selection menu to change application colors",
             lambda a=None: app.pick_theme(a),
             type=str,
         )
 
         self.add_cmd(
             "size",
-            "Show size and length information",
+            "Display character counts and length metrics for the current tab",
             lambda a=None: display.show_size(),
         )
 
         self.add_cmd(
             "information",
-            "Show the info dialog",
+            "Show a general information dialog about the current context",
             lambda a=None: app.show_info(),
         )
 
         self.add_cmd(
             "upload",
-            f"Start an upload. {self.upload_info}",
+            f"Open the upload menu to send the conversation to a service. {self.upload_info}",
             lambda a=None: upload.service_picker(mode=a),
             type=str,
         )
 
         self.add_cmd(
             "uploadfull",
-            f"Start a full upload process. {self.upload_info}",
+            f"Start a full comprehensive upload process for the conversation. {self.upload_info}",
             lambda a=None: upload.service_picker(mode=a, full=True),
             type=str,
         )
 
         self.add_cmd(
             "uploadharambe",
-            f"Start a Harambe upload. {self.upload_info}",
+            f"Upload the conversation directly to the Harambe hosting service. {self.upload_info}",
             lambda a=None: upload.service_picker(mode=a, service="harambe"),
             type=str,
         )
 
         self.add_cmd(
             "uploadrentry",
-            f"Start a Rentry upload. {self.upload_info}",
+            f"Upload the conversation directly to the Rentry hosting service. {self.upload_info}",
             lambda a=None: upload.service_picker(mode=a, service="rentry"),
             type=str,
         )
 
         self.add_cmd(
             "uploadmelt",
-            f"Start a Melt upload. {self.upload_info}",
+            f"Upload the conversation directly to the Melt hosting service. {self.upload_info}",
             lambda a=None: upload.service_picker(mode=a, service="melt"),
             type=str,
         )
 
         self.add_cmd(
             "uploadmarkdown",
-            f"Upload markdown to a hosting service. {self.upload_info}",
+            f"Upload the conversation formatted as Markdown to a hosting service. {self.upload_info}",
             lambda a=None: upload.upload(mode=a, format_="markdown"),
             type=str,
         )
 
         self.add_cmd(
             "uploadraw",
-            f"Upload raw to a hosting service. {self.upload_info}",
+            f"Upload the raw conversation data to a hosting service. {self.upload_info}",
             lambda a=None: upload.upload(mode=a, format_="raw"),
             type=str,
         )
 
         self.add_cmd(
             "uploadjson",
-            f"Upload json to a hosting service. {self.upload_info}",
+            f"Upload the conversation formatted as JSON to a hosting service. {self.upload_info}",
             lambda a=None: upload.upload(mode=a, format_="json"),
             type=str,
         )
 
         self.add_cmd(
             "uploadtext",
-            f"Upload text to a hosting service. {self.upload_info}",
+            f"Upload the conversation formatted as plain text to a hosting service. {self.upload_info}",
             lambda a=None: upload.upload(mode=a, format_="text"),
             type=str,
         )
 
         self.add_cmd(
             "count",
-            "Count the number of open tabs and items",
+            "Count and display the total number of open tabs and message items",
             lambda a=None: app.count(),
         )
 
         self.add_cmd(
             "signal",
-            "Run a signal by its name",
+            "Trigger a specific internal application signal by its identifier name",
             lambda a=None: signals.run(a),
             type=str,
             arg_req=True,
@@ -1399,14 +1401,14 @@ class CommandSpec:
 
         self.add_cmd(
             "arg",
-            "Set an argument while the program is running",
+            "Set or override a command-line argument during application runtime",
             lambda a=None: args.set_command(a),
             type=str,
         )
 
         self.add_cmd(
             "setvar",
-            "Set a variable. For example: /setvar x the world. Then use it with $x",
+            "Set a custom variable (e.g., `/setvar x 10` sets `$x` to 10)",
             lambda a=None: variables.set_variable(a),
             type=str,
             arg_req=True,
@@ -1414,7 +1416,7 @@ class CommandSpec:
 
         self.add_cmd(
             "unsetvar",
-            "Unset a variable",
+            "Remove a previously set custom variable",
             lambda a=None: variables.unset_variable(a),
             type=str,
             arg_req=True,
@@ -1422,7 +1424,7 @@ class CommandSpec:
 
         self.add_cmd(
             "readvar",
-            "Read the content of a variable",
+            "Display the current value of a specific custom variable",
             lambda a=None: variables.read_variable(a),
             type=str,
             arg_req=True,
@@ -1430,13 +1432,13 @@ class CommandSpec:
 
         self.add_cmd(
             "vars",
-            "Read all the variables",
+            "Display a list of all currently set custom variables and their values",
             lambda a=None: variables.read_variables(),
         )
 
         self.add_cmd(
             "print",
-            "Print a message",
+            "Print a message to the application display with markdown formatting",
             lambda a=None: display.print(a, do_format=True),
             type=str,
             arg_req=True,
@@ -1444,7 +1446,7 @@ class CommandSpec:
 
         self.add_cmd(
             "rawprint",
-            "Print a message without markdown formatting",
+            "Print a raw text message to the application display without formatting",
             lambda a=None: display.print(a),
             type=str,
             arg_req=True,
@@ -1452,50 +1454,50 @@ class CommandSpec:
 
         self.add_cmd(
             "pin",
-            "Pin a tab",
+            "Pin the current tab to prevent it from being easily closed",
             lambda a=None: display.pin(),
         )
 
         self.add_cmd(
             "unpin",
-            "Unpin a tab",
+            "Unpin the current tab, allowing normal closure",
             lambda a=None: display.unpin(),
         )
 
         self.add_cmd(
             "togglepin",
-            "Pin or unpin a tab",
+            "Toggle the pinned status of the current tab",
             lambda a=None: display.toggle_pin(),
         )
 
         self.add_cmd(
             "pins",
-            "Show the tab list but only with pins",
+            "Show a filtered list displaying only currently pinned tabs",
             lambda a=None: display.show_tab_list(mode="pins"),
         )
 
         self.add_cmd(
             "sortpins",
-            "Place the pins at the start of the list",
+            "Reorder the tab bar to place all pinned tabs at the beginning",
             lambda a=None: display.sort_pins(mode="start"),
         )
 
         self.add_cmd(
             "sortpinsend",
-            "Place the pins at the end of the list",
+            "Reorder the tab bar to place all pinned tabs at the end",
             lambda a=None: display.sort_pins(mode="end"),
         )
 
         self.add_cmd(
             "image",
-            "Generate an image through a prompt",
+            "Generate an image using the AI based on the provided prompt string",
             lambda a=None: models.generate_image(prompt=a),
             type=str,
         )
 
         self.add_cmd(
             "setalias",
-            "Set an alias. For example: /setalias pro /loadconfig pro",
+            "Create a command alias (e.g., `/setalias mycmd /clearinput`)",
             lambda a=None: commands.set_alias(a),
             type=str,
             arg_req=True,
@@ -1503,7 +1505,7 @@ class CommandSpec:
 
         self.add_cmd(
             "unsetalias",
-            "Unset an alias",
+            "Remove a previously created command alias",
             lambda a=None: commands.unset_alias(a),
             type=str,
             arg_req=True,
@@ -1511,7 +1513,7 @@ class CommandSpec:
 
         self.add_cmd(
             "readalias",
-            "Read the content of an alias",
+            "Display the target command sequence for a specific alias",
             lambda a=None: commands.read_alias(a),
             type=str,
             arg_req=True,
@@ -1519,7 +1521,7 @@ class CommandSpec:
 
         self.add_cmd(
             "say",
-            "Say something exactly as it is",
+            "Output the provided text exactly as it is, without processing",
             lambda a=None: display.say(a),
             type=str,
             arg_req=True,
@@ -1527,14 +1529,14 @@ class CommandSpec:
 
         self.add_cmd(
             "program",
-            "Use a program with the last AI response",
+            "Execute an external program, passing the last AI response as input",
             lambda a=None: itemops.run_program(program=a),
             type=str,
         )
 
         self.add_cmd(
             "notify",
-            "Show a notification message using notify-send",
+            "Trigger a system desktop notification displaying a custom message",
             lambda a=None: app.notify(a),
             type=str,
             arg_req=True,
@@ -1542,7 +1544,7 @@ class CommandSpec:
 
         self.add_cmd(
             "filter",
-            "Filter the conversation by a specific text",
+            "Filter the visible conversation items by matching specific text",
             lambda a=None: display.filter_text(None, a),
             type=str,
             arg_req=True,
@@ -1550,31 +1552,31 @@ class CommandSpec:
 
         self.add_cmd(
             "randomconfig",
-            "Randomize some config settings",
+            "Randomize a subset of non-critical configuration settings for fun",
             lambda a=None: config.randomize(),
         )
 
         self.add_cmd(
             "enabletasks",
-            "Enable automatic tasks",
+            "Enable the execution of scheduled or background automatic tasks",
             lambda a=None: tasks.enable(),
         )
 
         self.add_cmd(
             "disabletasks",
-            "Disable automatic tasks",
+            "Disable the execution of scheduled or background automatic tasks",
             lambda a=None: tasks.disable(),
         )
 
         self.add_cmd(
             "snippets",
-            "Print the number of snippets",
+            "Print the total count of loaded code or text snippets",
             lambda a=None: display.count_snippets(),
         )
 
         self.add_cmd(
             "locket",
-            "Ask about a locket",
+            "Query or retrieve information from a saved memory locket",
             lambda a=None: lockets.ask(a),
             type=str,
             arg_req=True,
@@ -1582,26 +1584,26 @@ class CommandSpec:
 
         self.add_cmd(
             "next",
-            "Save a prompt for later",
+            "Queue a prompt to be executed automatically after the current one finishes",
             lambda a=None: next_fns.action(a),
             type=str,
         )
 
         self.add_cmd(
             "itemup",
-            "Scroll to the next prompt/response above",
+            "Scroll the view to focus on the message item immediately above",
             lambda a=None: display.scroll_item_up(),
         )
 
         self.add_cmd(
             "itemdown",
-            "Scroll to the next prompt/response below",
+            "Scroll the view to focus on the message item immediately below",
             lambda a=None: display.scroll_item_down(),
         )
 
         self.add_cmd(
             "metacmds",
-            "Use the AI to analyse the available commands",
+            "Request the AI to analyze and explain the available system commands",
             lambda a=None: commands.meta(a),
             type=str,
             arg_req=True,
@@ -1609,7 +1611,7 @@ class CommandSpec:
 
         self.add_cmd(
             "metargs",
-            "Use the AI to analyse the available arguments",
+            "Request the AI to analyze and explain the available command arguments",
             lambda a=None: args.meta(a),
             type=str,
             arg_req=True,
@@ -1617,130 +1619,130 @@ class CommandSpec:
 
         self.add_cmd(
             "alltools",
-            "Enable all tools",
+            "Enable all available AI agent tools globally",
             lambda a=None: tooltools.enable_all(),
         )
 
         self.add_cmd(
             "notools",
-            "Disable all tools",
+            "Disable all available AI agent tools globally",
             lambda a=None: tooltools.disable_all(),
         )
 
         self.add_cmd(
             "enablesearchtool",
-            "Enable the search tool",
+            "Enable the web search tool for the AI agent",
             lambda a=None: tooltools.enable("search"),
         )
 
         self.add_cmd(
             "disablesearchtool",
-            "Disable the search tool",
+            "Disable the web search tool for the AI agent",
             lambda a=None: tooltools.disable("search"),
         )
 
         self.add_cmd(
             "togglesearchtool",
-            "Toggle the search tool",
+            "Toggle the enabled state of the web search tool",
             lambda a=None: tooltools.toggle("search"),
         )
 
         self.add_cmd(
             "enableimagetool",
-            "Enable the image tool",
+            "Enable the image generation tool for the AI agent",
             lambda a=None: tooltools.enable("image"),
         )
 
         self.add_cmd(
             "disableimagetool",
-            "Disable the image tool",
+            "Disable the image generation tool for the AI agent",
             lambda a=None: tooltools.disable("image"),
         )
 
         self.add_cmd(
             "toggleimagetool",
-            "Toggle the image tool",
+            "Toggle the enabled state of the image generation tool",
             lambda a=None: tooltools.toggle("image"),
         )
 
         self.add_cmd(
             "enablememorytool",
-            "Enable the memory tool",
+            "Enable the long-term memory locket tool for the AI agent",
             lambda a=None: tooltools.enable("memory"),
         )
 
         self.add_cmd(
             "disablememorytool",
-            "Disable the memory tool",
+            "Disable the long-term memory locket tool for the AI agent",
             lambda a=None: tooltools.disable("memory"),
         )
 
         self.add_cmd(
             "togglememorytool",
-            "Toggle the memory tool",
+            "Toggle the enabled state of the long-term memory locket tool",
             lambda a=None: tooltools.toggle("memory"),
         )
 
         self.add_cmd(
             "enabledocumenttool",
-            "Enable the document tool",
+            "Enable the document reading and parsing tool for the AI agent",
             lambda a=None: tooltools.enable("document"),
         )
 
         self.add_cmd(
             "disabledocumenttool",
-            "Disable the document tool",
+            "Disable the document reading and parsing tool for the AI agent",
             lambda a=None: tooltools.disable("document"),
         )
 
         self.add_cmd(
             "toggledocumenttool",
-            "Toggle the document tool",
+            "Toggle the enabled state of the document reading tool",
             lambda a=None: tooltools.toggle("document"),
         )
 
         self.add_cmd(
             "showsystem",
-            "Show the formatted system prompt",
+            "Display the fully rendered system prompt currently driving the AI",
             lambda a=None: system_prompt.show_system(),
         )
 
         self.add_cmd(
             "lastmodel",
-            "Change to the last model used in the conversation",
+            "Switch the active model back to the previously used model in this tab",
             lambda a=None: modelcontrol.last_model(),
         )
 
         self.add_cmd(
             "back",
-            "Go back to the previous tab",
+            "Navigate back to the tab that was active before the current one",
             lambda a=None: display.go_back(),
         )
 
         self.add_cmd(
             "fork",
-            "Use the current tab as reference and answer the following prompt in a new tab",
+            "Create a new tab referencing the current one and execute a new prompt",
             lambda a=None: inputcontrol.fork(a),
             type=str,
         )
 
         self.add_cmd(
             "forkfirst",
-            "Use the first item of the current tab as reference and answer the following prompt in a new tab",
+            "Create a new tab referencing the first message and execute a prompt",
             lambda a=None: inputcontrol.fork(a, mode="first"),
             type=str,
         )
 
         self.add_cmd(
             "forklast",
-            "Use the last item of the current tab as reference and answer the following prompt in a new tab",
+            "Create a new tab referencing the last message and execute a prompt",
             lambda a=None: inputcontrol.fork(a, mode="last"),
             type=str,
         )
 
         self.add_cmd(
             "script",
-            "Run a script using the file name",
+            "Execute a registered Python script by providing its filename",
             lambda a=None: scripts.run(a),
             type=str,
             arg_req=True,
@@ -1748,7 +1750,7 @@ class CommandSpec:
 
         self.add_cmd(
             "openscript",
-            "Open a script to read it using the file name",
+            "Open a registered Python script file in the editor to view its code",
             lambda a=None: scripts.view(a),
             type=str,
             arg_req=True,
@@ -1756,7 +1758,7 @@ class CommandSpec:
 
         self.add_cmd(
             "makescript",
-            "Make a script by using a prompt",
+            "Generate a new agentic Python script to automate in-app tasks based on a prompt",
             lambda a=None: scripts.make_script(a),
             type=str,
             arg_req=True,
