@@ -422,7 +422,7 @@ class Args:
         self.search_limit_1 = 1
         self.search_limit_2 = 2
         self.output_padding = 10
-        self.max_text_output = 500_000
+        self.max_text_insert = 0
 
     def parse(self) -> None:
         self.fill_functions()
@@ -847,7 +847,7 @@ class Args:
             "search_limit_1",
             "search_limit_2",
             "output_padding",
-            "max_text_output",
+            "max_text_insert",
         ]
 
         for n_item in normals:

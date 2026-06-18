@@ -795,9 +795,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "max_text_output",
+            "max_text_insert",
             type=int,
-            info=f"Max length of text to print to output. {self.zero}",
+            info=f"Max length of text to insert to the output. {self.zero}",
         )
 
         self.add_argument(
