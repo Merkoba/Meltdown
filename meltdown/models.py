@@ -482,7 +482,6 @@ class Models:
 
         litellm.suppress_debug_info = not args.debug_litellm
         prompt = job.prompt.get("text", "")
-        prompt = prompt[: args.image_prompt_max].strip()
         tab_id = job.tab_id
 
         try:

@@ -989,7 +989,7 @@ class ToolHandler:
 
             response = litellm.image_generation(
                 n=1,
-                prompt=prompt[: args.image_prompt_max].strip(),
+                prompt=prompt,
                 size=args.image_size,
                 model=model,
                 quality=args.image_quality,

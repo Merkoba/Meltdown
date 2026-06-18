@@ -28,11 +28,6 @@ class LanguageEnglish(Language):
             "Avoid paywalled sites.\n"
             "News in spanish is ok.\n"
         )
-        self.arg_locket_prompt = """You are answering on behalf of a user who has sensitive data visible
-only to you. Do not print, list, or summarize the raw data. Answer
-the user's specific question using the data, but treat the raw values
-as invisible to anyone reading the screen. Be direct and helpful,
-but never produce a dump."""
         self.fragments_information = """Fragments are pieces of the system prompt you can inject.
 
 For instance if you want to keep a generic and neutral system prompt, but sometimes you make coding questions, you can inject the 'code' fragment by using [[code]].
@@ -59,12 +54,10 @@ logit_bias = {"50256" = -100, "11234" = 10}
 type = "json_object"
 
 Consult documentation or an AI on how and when to use this."""
-        self.arg_image_prompt = "Describe this image"
         self.arg_help_prompt = "I need help!"
         self.arg_explain_prompt = "Explain ((words))"
         self.arg_elaborate_prompt = "Elaborate on ((words))"
         self.arg_new_prompt = "Tell me about ((words))"
-        self.arg_summarize_prompt = "Summarize this, without addressing me. Take into account the whole text, not just the last part."
         self.arg_thinking_text = "Thinking..."
         self.arg_generating_text = "Generating..."
         self.arg_markdown_think_start = "Thinking..."

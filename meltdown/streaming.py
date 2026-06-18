@@ -1034,7 +1034,7 @@ class StreamHandler:
             messages = [
                 {
                     "role": "system",
-                    "content": "Fix the spelling, grammar, and phrasing of the following text. Return ONLY the fixed text. Do not include quotes, explanations, or any other formatting.",
+                    "content": "Fix the spelling, grammar, and phrasing of the following text. Return ONLY the fixed text. Do not include quotes, explanations, or any other formatting. Use the same language as the provided text, not necessarily english.",
                 },
                 {"role": "user", "content": text},
             ]

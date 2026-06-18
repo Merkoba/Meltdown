@@ -14,8 +14,20 @@ class Args:
     # When adding new arguments here
     # the corresponding items should be added to argspec.py
     def __init__(self) -> None:
+        same_lang = """Use the same language as the provided text,
+not necessarily english."""
+
+        locket_prompt_text = f"""You are answering on behalf of a user who has sensitive data visible
+only to you. Do not print, list, or summarize the raw data. Answer
+the user's specific question using the data, but treat the raw values
+as invisible to anyone reading the screen. Be direct and helpful,
+but never produce a dump. {same_lang}"""
+
+        summarize_prompt_text = f""""Summarize this, without addressing me.
+Take into account the whole text, not just the last part. {same_lang}"""
+
         app.arguments.obj = self
-        self.locket_prompt = app.lang("arg_locket_prompt")
+        self.locket_prompt = locket_prompt_text
         self.force = False
         self.tooltips = True
         self.scrollbars = True
@@ -226,14 +238,13 @@ class Args:
         self.path_menu = True
         self.list_menu = True
         self.files: list[str] = []
-        self.image_prompt = app.lang("arg_image_prompt")
         self.durations = False
         self.separators = False
         self.help_prompt = app.lang("arg_help_prompt")
         self.explain_prompt = app.lang("arg_explain_prompt")
         self.elaborate_prompt = app.lang("arg_elaborate_prompt")
         self.new_prompt = app.lang("arg_new_prompt")
-        self.summarize_prompt = app.lang("arg_summarize_prompt")
+        self.summarize_prompt = summarize_prompt_text
         self.summarize_model = ""
         self.custom_prompts: list[str] = []
         self.on_shift_middle_click = ""
@@ -306,7 +317,6 @@ class Args:
         self.auto_sort_pins = False
         self.image_size = "1024x1024"
         self.image_quality = "auto"
-        self.image_prompt_max = 4000
         self.image_model = "gpt-image-2"
         self.auto_title = False
         self.title_model = ""
@@ -662,7 +672,6 @@ class Args:
             "scroll_percentage",
             "scroll_percentage_reverse",
             "item_numbers",
-            "image_prompt",
             "durations",
             "separators",
             "markdown",
@@ -768,7 +777,6 @@ class Args:
             "auto_sort_pins",
             "image_size",
             "image_quality",
-            "image_prompt_max",
             "image_model",
             "auto_title",
             "title_model",

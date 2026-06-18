@@ -839,12 +839,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "image_prompt",
-            type=str,
-            info="Text to use when using an image without a text prompt",
-        )
-
-        self.add_argument(
             "f1",
             type=str,
             info="Command to assign to the F1 key",
@@ -1922,12 +1916,6 @@ A signals file can look like this:
             "image_quality",
             type=str,
             info="The image quality. i.e low, medium, high, or auto",
-        )
-
-        self.add_argument(
-            "image_prompt_max",
-            type=int,
-            info="Maximum text length for the image prompt",
         )
 
         self.add_argument(
