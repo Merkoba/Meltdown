@@ -65,7 +65,6 @@ class Config:
         self.default_seed = -1
         self.default_font_size = 14
         self.default_font_size_input = 14
-        self.default_output_padding = 10
         self.default_font_family = "sans-serif"
         self.default_search_tool = "no"
         self.default_image_tool = "no"
@@ -88,7 +87,6 @@ class Config:
         self.seed = self.default_seed
         self.font_size = self.default_font_size
         self.font_size_input = self.default_font_size_input
-        self.output_padding = self.default_output_padding
         self.font_family = self.default_font_family
         self.search_tool = self.default_search_tool
         self.image_tool = self.default_image_tool
@@ -105,7 +103,6 @@ class Config:
             "theme",
             "font_size",
             "font_family",
-            "output_padding",
         ]
 
         self.clearables = [

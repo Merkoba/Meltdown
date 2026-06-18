@@ -731,7 +731,7 @@ class Output(tk.Text):
             border=4,
             highlightthickness=0,
             relief="flat",
-            pady=config.output_padding,
+            pady=args.output_padding,
         )
 
         self.configure_tags()

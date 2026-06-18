@@ -2566,3 +2566,9 @@ A signals file can look like this:
             type=int,
             info="Remove the all search tools after this many iterations",
         )
+
+        self.add_argument(
+            "output_padding",
+            type=int,
+            info="The padding above and below the output",
+        )

@@ -421,6 +421,7 @@ class Args:
         self.auto_autoscroll_delay = 3000
         self.search_limit_1 = 1
         self.search_limit_2 = 2
+        self.output_padding = 10
 
     def parse(self) -> None:
         self.fill_functions()
@@ -844,6 +845,7 @@ class Args:
             "auto_autoscroll_delay",
             "search_limit_1",
             "search_limit_2",
+            "output_padding",
         ]
 
         for n_item in normals:
