@@ -14,17 +14,20 @@ class Args:
     # When adding new arguments here
     # the corresponding items should be added to argspec.py
     def __init__(self) -> None:
-        same_lang = """Use the same language as the provided text,
-not necessarily english."""
+        same_lang = "Use the same language as the provided text, not necessarily english."
 
-        locket_prompt_text = f"""You are answering on behalf of a user who has sensitive data visible
-only to you. Do not print, list, or summarize the raw data. Answer
-the user's specific question using the data, but treat the raw values
-as invisible to anyone reading the screen. Be direct and helpful,
-but never produce a dump. {same_lang}"""
+        locket_prompt_text = (
+            "You are answering on behalf of a user who has sensitive data visible"
+            " only to you. Do not print, list, or summarize the raw data. Answer"
+            " the user's specific question using the data, but treat the raw values"
+            " as invisible to anyone reading the screen. Be direct and helpful,"
+            f" but never produce a dump. {same_lang}"
+        )
 
-        summarize_prompt_text = f"""Summarize this, without addressing me.
-Take into account the whole text, not just the last part. {same_lang}"""
+        summarize_prompt_text = (
+            "Summarize this, without addressing me."
+            f" Take into account the whole text, not just the last part. {same_lang}"
+        )
 
         app.arguments.obj = self
         self.locket_prompt = locket_prompt_text
@@ -1100,7 +1103,9 @@ Take into account the whole text, not just the last part. {same_lang}"""
         if arg == "":
             arg = "[Empty]"
 
-        if (type(arg) is str) and ("\n" in arg):
+        cv = str(arg)
+
+        if ("\n" in cv) or (len(cv) >= 100):
             Dialog.show_msgbox(f"Arg: {name}", arg)
         else:
             display.print(f"Arg: `{name}` is set to `{arg}`", do_format=True)
