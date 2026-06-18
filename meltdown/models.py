@@ -751,14 +751,6 @@ class Models:
 
         return text
 
-    def get_stop_list(self) -> list[str] | None:
-        stop_list = config.stop.split(";;") if config.stop else None
-
-        if stop_list:
-            stop_list = [item.strip() for item in stop_list if item.strip()]
-
-        return stop_list
-
     def long_url(self, text: str) -> bool:
         if " " in text:
             return False

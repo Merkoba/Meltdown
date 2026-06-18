@@ -72,7 +72,6 @@ class Config:
         self.default_document_tool = "no"
         self.default_clipboard_tool = "no"
         self.default_theme = "dark"
-        self.default_stop = "<|im_start|> ;; <|im_end|>"
 
         self.system = "auto"
         self.fragments = "auto"
@@ -95,7 +94,6 @@ class Config:
         self.theme = self.default_theme
         self.avatar_user = self.default_avatar_user
         self.avatar_ai = self.default_avatar_ai
-        self.stop = self.default_stop
 
         self.locals = [
             "theme",
@@ -105,7 +103,6 @@ class Config:
 
         self.clearables = [
             "system",
-            "stop",
             "input",
             "name_user",
             "name_ai",

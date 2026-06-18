@@ -1102,7 +1102,6 @@ class StreamHandler:
             "messages": messages,
             "stream": True,
             "temperature": config.temperature,
-            "stop": self.models.get_stop_list(),
         }
 
         if config.seed >= 0:
