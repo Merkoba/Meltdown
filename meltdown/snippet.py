@@ -325,7 +325,7 @@ class Snippet(tk.Frame):
         sw = scrollbar.winfo_width()
         sh = scrollbar.winfo_height()
         pad = args.scrollbar_hover_area
-        return (sx - pad) <= x <= (sx + sw + pad) and (sy - pad) <= y <= (sy + sh + pad)
+        return bool((sx - pad) <= x <= (sx + sw + pad) and (sy - pad) <= y <= (sy + sh + pad))
 
     def scroll_up(self, event: Any = None) -> str:
         allow = args.snippets_wheel_vertical

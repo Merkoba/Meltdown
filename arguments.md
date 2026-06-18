@@ -3969,3 +3969,13 @@ The padding above and below the output
 Default: 10
 
 Type: int
+
+---
+
+### scrollbar-hover-area
+
+Valid wheel scroll area for the snippets and tables
+
+Default: 50
+
+Type: int

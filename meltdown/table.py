@@ -207,15 +207,12 @@ class Table(tk.Frame):
 
         x = event.x_root
         y = event.y_root
-
         sx = scrollbar.winfo_rootx()
         sy = scrollbar.winfo_rooty()
         sw = scrollbar.winfo_width()
         sh = scrollbar.winfo_height()
-
         pad = args.scrollbar_hover_area
-
-        return (sx - pad) <= x <= (sx + sw + pad) and (sy - pad) <= y <= (sy + sh + pad)
+        return bool((sx - pad) <= x <= (sx + sw + pad) and (sy - pad) <= y <= (sy + sh + pad))
 
     def scroll_up(self, event: Any = None) -> str:
         allow = args.tables_wheel_vertical
