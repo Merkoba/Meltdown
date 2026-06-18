@@ -1758,7 +1758,7 @@ class CommandSpec:
 
         self.add_cmd(
             "makescript",
-            "Generate a new agentic Python script to automate in-app tasks based on a prompt",
+            "Generate a new Python script to automate in-app tasks based on a prompt",
             lambda a=None: scripts.make_script(a),
             type=str,
             arg_req=True,
