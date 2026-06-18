@@ -23,7 +23,9 @@ Action = Callable[..., Any]
 
 
 class Command:
-    def __init__(self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = "") -> None:
+    def __init__(
+        self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = ""
+    ) -> None:
         self.text = text
         self.cmd = cmd
         self.no_hide = no_hide
@@ -63,7 +65,9 @@ class Commands:
     def __init__(self) -> None:
         self.items: list[Command] = []
 
-    def add(self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = "") -> None:
+    def add(
+        self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = ""
+    ) -> None:
         command = Command(text, cmd, no_hide, tooltip)
         self.items.append(command)
 

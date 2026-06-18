@@ -14,7 +14,9 @@ class Args:
     # When adding new arguments here
     # the corresponding items should be added to argspec.py
     def __init__(self) -> None:
-        same_lang = "Use the same language as the provided text, not necessarily english."
+        same_lang = (
+            "Use the same language as the provided text, not necessarily english."
+        )
 
         locket_prompt_text = (
             "You are answering on behalf of a user who has sensitive data visible"

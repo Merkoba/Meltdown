@@ -54,8 +54,6 @@ type = "json_object"
         self.arg_explain_prompt = "解释 ((words))"
         self.arg_elaborate_prompt = "详细说明 ((words))"
         self.arg_new_prompt = "告诉我关于 ((words))"
-            "总结这段内容，不要称呼我。请考虑整段文本，而不仅仅是最后一部分。"
-        )
         self.arg_thinking_text = "思考中..."
         self.arg_generating_text = "生成中..."
         self.arg_markdown_think_start = "思考中..."
