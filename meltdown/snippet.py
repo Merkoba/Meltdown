@@ -341,9 +341,6 @@ class Snippet(tk.Frame):
 
             if top > 0.0:
                 self.text.yview_scroll(-3, "units")
-                return "break"
-
-            self.parent.scroll_up(True)
         else:
             self.parent.scroll_up()
 
@@ -360,9 +357,6 @@ class Snippet(tk.Frame):
 
             if bottom < 1.0:
                 self.text.yview_scroll(3, "units")
-                return "break"
-
-            self.parent.scroll_down(True)
         else:
             self.parent.scroll_down()
 

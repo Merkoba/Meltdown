@@ -228,16 +228,13 @@ class Table(tk.Frame):
 
             if top > 0.0:
                 self.canvas.yview_scroll(-3, "units")
-                return "break"
-
-            self.parent.scroll_up(True)
         else:
             self.parent.scroll_up()
 
         return "break"
 
     def scroll_down(self, event: Any = None) -> str:
-        allow = getattr(args, "tables_wheel_vertical", False)
+        allow = args.tables_wheel_vertical
 
         if self.is_over_scrollbar(event, self.scrollbar_y):
             allow = True
@@ -247,8 +244,6 @@ class Table(tk.Frame):
 
             if bottom < 1.0:
                 self.canvas.yview_scroll(3, "units")
-                return "break"
-            self.parent.scroll_down(True)
         else:
             self.parent.scroll_down()
 

@@ -409,7 +409,7 @@ class Args:
         self.thought_snippets = True
         self.tables_wheel_vertical = False
         self.tables_wheel_horizontal = False
-        self.tables_max_lines = 16
+        self.tables_max_lines = 11
         self.terminal = ""
         self.snippet_headers = True
         self.table_headers = True
