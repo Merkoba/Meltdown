@@ -1753,7 +1753,7 @@ class CommandSpec:
         self.add_cmd(
             "openscript",
             "Open a registered Python script file in the editor to view its code",
-            lambda a=None: scripts.view(a),
+            lambda a=None: scripts.open(a),
             type=str,
             arg_req=True,
         )

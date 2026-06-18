@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+# Standard
+from typing import Any
+
 # Modules
 from .args import args
 from .display import display
@@ -14,7 +17,7 @@ class Summarize:
         if not tabconvo:
             return
 
-        prompt = {}
+        prompt: dict[str, Any] = {}
         sumprompt = args.summarize_prompt
         sumprompt = utils.replace_keywords(sumprompt)
         prompt["user"] = "Please summarize:"
