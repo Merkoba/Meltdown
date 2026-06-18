@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import threading
 import tkinter as tk
 from tkinter import ttk
 from typing import Any
@@ -15,7 +16,7 @@ from .commands import commands
 from .config import config
 from .args import args
 from .paths import paths
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .utils import utils
 from .files import files as filesctrl
 from .menus import Menu
@@ -1056,6 +1057,9 @@ class InputControl:
         if text and add_line:
             text += "\n"
 
+        cmds = Commands()
+        cmds.add(app.lang("verb_fix"), self.fix, no_hide=True)
+
         Dialog.show_textbox(
             "write",
             app.lang("title_write"),
@@ -1065,6 +1069,7 @@ class InputControl:
             value=text,
             start_maximized=maxed,
             on_hide=on_hide,
+            commands=cmds,
         )
 
     def input_command(self, text: str | None = None, maxed: bool = False) -> None:
@@ -1228,11 +1233,34 @@ class InputControl:
         if text:
             self.submit(tab_id, text)
 
+    def fix(self, event: Any) -> None:
+        from .models import models
+
+        target_model = args.fixer_model
+
+        if not target_model:
+            if config.models:
+                target_model = config.models[0]
+            else:
+                return
+
+        text = event.get("textbox", "")
+
+        if not text:
+            return
+
+        def do_fix() -> None:
+            fixed_text = models.fix_text(text, target_model)
+
+            if fixed_text:
+                app.root.after(0, lambda: Dialog.set_textbox(fixed_text))
+
+        threading.Thread(target=do_fix, daemon=True).start()
+
 
 class PickModelsDialog:
     @staticmethod
     def show(submit_callback: Any, picked_models: list[str] | None = None) -> None:
-        from .dialogs import Commands
         from .modelcontrol import modelcontrol
 
         if picked_models is None:

@@ -46,6 +46,9 @@ class Models:
     def get_gen_config(self, *args: Any, **kwargs: Any) -> Any:
         return self.stream_handler.get_gen_config(*args, **kwargs)
 
+    def fix_text(self, *args: Any, **kwargs: Any) -> Any:
+        return self.stream_handler.fix_text(*args, **kwargs)
+
     def execute_tool_call(self, *args: Any, **kwargs: Any) -> Any:
         return self.tools.execute_tool_call(*args, **kwargs)
 

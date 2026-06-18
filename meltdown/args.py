@@ -426,6 +426,7 @@ class Args:
         self.search_limit_2 = 2
         self.output_padding = 10
         self.max_text_insert = 0
+        self.fixer_model = ""
 
     def parse(self) -> None:
         self.fill_functions()
@@ -852,6 +853,7 @@ class Args:
             "search_limit_2",
             "output_padding",
             "max_text_insert",
+            "fixer_model",
         ]
 
         for n_item in normals:

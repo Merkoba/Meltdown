@@ -1020,6 +1020,51 @@ class StreamHandler:
                 job = Job(new_tab_id, prompt.copy(), model, multiple=True)
                 self.models.use_model(job)
 
+    def fix_text(self, text: str, model: str) -> str:
+        import litellm
+
+        litellm.telemetry = False
+        litellm.drop_params = True
+        litellm.suppress_debug_info = not args.debug_litellm
+
+        if not text:
+            return ""
+
+        try:
+            messages = [
+                {
+                    "role": "system",
+                    "content": "Fix the spelling, grammar, and phrasing of the following text. Return ONLY the fixed text. Do not include quotes, explanations, or any other formatting.",
+                },
+                {"role": "user", "content": text},
+            ]
+
+            job = Job("", {"text": text}, model)
+
+            if not self.models.get_api_keys(job, model, show_error=False):
+                return ""
+
+            gen_config = self.get_gen_config(
+                messages, model, tab_id=None, prompt=job.prompt
+            )
+
+            gen_config["stream"] = False
+            gen_config.pop("tools", None)
+            gen_config.pop("tool_choice", None)
+            response = litellm.completion(**gen_config)
+            choices = getattr(response, "choices", None)
+
+            if choices and choices[0]:
+                message = choices[0].message
+                content = getattr(message, "content", "")
+
+                if content:
+                    return content.strip()
+        except Exception as e:
+            utils.error(f"Fix text failed with {model}: {e}")
+
+        return ""
+
     def generate_title(self, tab_id: str, job: Job, model: str) -> None:
         import litellm
 

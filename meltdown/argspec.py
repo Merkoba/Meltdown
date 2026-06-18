@@ -2584,3 +2584,9 @@ A signals file can look like this:
             type=int,
             info="Valid wheel scroll area for the snippets and tables",
         )
+
+        self.add_argument(
+            "fixer_model",
+            type=str,
+            info="The model responsible for spelling and grammar fixes",
+        )

@@ -110,6 +110,14 @@ class Dialog:
         return ""
 
     @staticmethod
+    def set_textbox(text: str) -> None:
+        curr = Dialog.current()
+
+        if curr and curr.textbox:
+            if hasattr(curr.textbox, "set_text"):
+                curr.textbox.set_text(text)  # type: ignore
+
+    @staticmethod
     def get_toggles() -> dict[str, bool]:
         curr = Dialog.current()
 
