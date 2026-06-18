@@ -2578,3 +2578,9 @@ A signals file can look like this:
             type=int,
             info="The padding above and below the output",
         )
+
+        self.add_argument(
+            "scrollbar_hover_area",
+            type=int,
+            info="Valid wheel scroll area for the snippets and tables",
+        )

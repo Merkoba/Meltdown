@@ -11,6 +11,8 @@ from .app import app
 
 
 class Args:
+    # When adding new arguments here
+    # the corresponding items should be added to argspec.py
     def __init__(self) -> None:
         app.arguments.obj = self
         self.locket_prompt = app.lang("arg_locket_prompt")
@@ -194,6 +196,7 @@ class Args:
         self.confirm_exit = False
         self.fill_prompt = True
         self.scroll_pixels = 50
+        self.scrollbar_hover_area = 50
         self.smooth_scroll = True
         self.smart_scroll = True
         self.smart_scroll_lines = 2
@@ -640,6 +643,7 @@ class Args:
             "gestures_up",
             "gestures_down",
             "scroll_pixels",
+            "scrollbar_hover_area",
             "smart_scroll_lines",
             "confirm_exit",
             "snippets_font",

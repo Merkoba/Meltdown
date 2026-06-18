@@ -314,8 +314,26 @@ class Snippet(tk.Frame):
         pos = self.scrollbar_x.get()
         return pos[0] > 0.0 or pos[1] < 1.0
 
-    def scroll_up(self) -> str:
-        if args.snippets_wheel_vertical:
+    def is_over_scrollbar(self, event: Any, scrollbar: ttk.Scrollbar) -> bool:
+        if not event or not hasattr(event, "x_root") or not scrollbar.winfo_ismapped():
+            return False
+
+        x = event.x_root
+        y = event.y_root
+        sx = scrollbar.winfo_rootx()
+        sy = scrollbar.winfo_rooty()
+        sw = scrollbar.winfo_width()
+        sh = scrollbar.winfo_height()
+        pad = args.scrollbar_hover_area
+        return (sx - pad) <= x <= (sx + sw + pad) and (sy - pad) <= y <= (sy + sh + pad)
+
+    def scroll_up(self, event: Any = None) -> str:
+        allow = args.snippets_wheel_vertical
+
+        if self.is_over_scrollbar(event, self.scrollbar_y):
+            allow = True
+
+        if allow:
             top, _ = self.text.yview()
 
             if top > 0.0:
@@ -328,8 +346,13 @@ class Snippet(tk.Frame):
 
         return "break"
 
-    def scroll_down(self) -> str:
-        if args.snippets_wheel_vertical:
+    def scroll_down(self, event: Any = None) -> str:
+        allow = args.snippets_wheel_vertical
+
+        if self.is_over_scrollbar(event, self.scrollbar_y):
+            allow = True
+
+        if allow:
             _, bottom = self.text.yview()
 
             if bottom < 1.0:
@@ -345,10 +368,10 @@ class Snippet(tk.Frame):
     def setup_bindings(self) -> None:
         def bind_scroll_events(widget: tk.Widget | tk.Toplevel) -> None:
             widget.bind("<Button-1>", lambda e: self.on_click(), add="+")
-            widget.bind("<Button-4>", lambda e: self.scroll_up())
-            widget.bind("<Button-5>", lambda e: self.scroll_down())
-            widget.bind("<Shift-Button-4>", lambda e: self.scroll_left())
-            widget.bind("<Shift-Button-5>", lambda e: self.scroll_right())
+            widget.bind("<Button-4>", lambda e: self.scroll_up(e))
+            widget.bind("<Button-5>", lambda e: self.scroll_down(e))
+            widget.bind("<Shift-Button-4>", lambda e: self.scroll_left(e))
+            widget.bind("<Shift-Button-5>", lambda e: self.scroll_right(e))
             widget.bind("<Control-Button-4>", lambda e: self.parent.increase_font())
             widget.bind("<Control-Button-5>", lambda e: self.parent.decrease_font())
 
@@ -381,8 +404,13 @@ class Snippet(tk.Frame):
                 child.configure(font=font_header)
         self.update_size()
 
-    def scroll_left(self) -> str:
-        if not args.snippets_wheel_horizontal:
+    def scroll_left(self, event: Any = None) -> str:
+        allow = args.snippets_wheel_horizontal
+
+        if self.is_over_scrollbar(event, self.scrollbar_x):
+            allow = True
+
+        if not allow:
             self.parent.tab_left()
             return "break"
 
@@ -393,8 +421,13 @@ class Snippet(tk.Frame):
         self.text.xview_scroll(-2, "units")
         return "break"
 
-    def scroll_right(self) -> str:
-        if not args.snippets_wheel_horizontal:
+    def scroll_right(self, event: Any = None) -> str:
+        allow = args.snippets_wheel_horizontal
+
+        if self.is_over_scrollbar(event, self.scrollbar_x):
+            allow = True
+
+        if not allow:
             self.parent.tab_right()
             return "break"
 
