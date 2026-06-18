@@ -1058,7 +1058,12 @@ class InputControl:
             text += "\n"
 
         cmds = Commands()
-        cmds.add(app.lang("verb_fix"), self.fix, no_hide=True)
+        cmds.add(
+            app.lang("verb_fix"),
+            self.fix,
+            no_hide=True,
+            tooltip=app.lang("tip_fix"),
+        )
 
         Dialog.show_textbox(
             "write",

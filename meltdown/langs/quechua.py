@@ -386,6 +386,8 @@ Qillqakunata utaq AI nisqata tapukuy imayna chaymanta hayk'aq kayta llamk'achina
         self.table_data = "Taabla"
         self.explain_this = "Kayta sut'inchay ?"
         self.noun_prompt = "Kachaykuy"
+        self.verb_fix = "Allichay"
+        self.tip_fix = "Qillqayta allichay"
         middleprev = "Chawpi ñit'iy ñawpaqta maskhanapaq"
         scroll = "Paña ñit'iy huk t'aqata lluchk'anapaq. Rueda lluchk'anapaq. Chawpi ñit'iy kikinmanta lluchk'anapaq"
         tab_btns = "Shift ñit'iy lluchk'anapaq. Ctrl ñit'iy kuyuchinapaq"

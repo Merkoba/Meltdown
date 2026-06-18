@@ -23,10 +23,11 @@ Action = Callable[..., Any]
 
 
 class Command:
-    def __init__(self, text: str, cmd: Action, no_hide: bool = False) -> None:
+    def __init__(self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = "") -> None:
         self.text = text
         self.cmd = cmd
         self.no_hide = no_hide
+        self.tooltip = tooltip
 
     def build(self, dialog: Dialog) -> None:
         def generic(func: Action, event: Any) -> None:
@@ -52,13 +53,18 @@ class Command:
 
         dialog.make_button(self.text, lambda e=None: generic(self.cmd, e), num_cmds)
 
+        if self.tooltip:
+            from .tooltips import ToolTip
+
+            ToolTip(dialog.buttons[-1], self.tooltip)
+
 
 class Commands:
     def __init__(self) -> None:
         self.items: list[Command] = []
 
-    def add(self, text: str, cmd: Action, no_hide: bool = False) -> None:
-        command = Command(text, cmd, no_hide)
+    def add(self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = "") -> None:
+        command = Command(text, cmd, no_hide, tooltip)
         self.items.append(command)
 
 

@@ -393,6 +393,8 @@ Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini.
         self.table_data = "Tabel"
         self.explain_this = "Jelaskan ini ?"
         self.noun_prompt = "Prompt"
+        self.verb_fix = "Perbaiki"
+        self.tip_fix = "Perbaiki tata bahasa dan ejaan"
         middleprev = "Klik tengah untuk menemukan sebelumnya"
         scroll = "Klik kanan untuk menggulir satu langkah. Roda untuk menggulir. Klik tengah untuk gulir otomatis"
         tab_btns = "Shift klik untuk menggulir. Ctrl klik untuk memindahkan"

@@ -393,6 +393,8 @@ Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều n�
         self.table_data = "Bảng"
         self.explain_this = "Giải thích điều này ?"
         self.noun_prompt = "Lời nhắc"
+        self.verb_fix = "Sửa"
+        self.tip_fix = "Sửa ngữ pháp và chính tả"
         middleprev = "Nhấp chuột giữa để tìm cái trước"
         scroll = "Nhấp chuột phải để cuộn một bước. Cuộn chuột để cuộn. Nhấp chuột giữa để tự động cuộn"
         tab_btns = "Shift + nhấp để cuộn. Ctrl + nhấp để di chuyển"

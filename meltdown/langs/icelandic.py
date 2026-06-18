@@ -391,6 +391,8 @@ Ráðfærðu þig við skjöl eða gervigreind um hvernig og hvenær á að nota
         self.table_data = "Tafla"
         self.explain_this = "Útskýra þetta ?"
         self.noun_prompt = "Kvaðning"
+        self.verb_fix = "Laga"
+        self.tip_fix = "Laga málfræði og stafsetningu"
         middleprev = "Miðjusmella til að finna fyrri"
         scroll = "Hægrismella til að skruna eitt skref. Hjól til að skruna. Miðjusmella til að sjálfskruna"
         tab_btns = "Shift-smella til að skruna. Ctrl-smella til að færa"

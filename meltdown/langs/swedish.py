@@ -390,6 +390,8 @@ och uppdatera widgetarna"""
         self.table_data = "Tabell"
         self.explain_this = "Förklara detta ?"
         self.noun_prompt = "Prompt"
+        self.verb_fix = "Fixa"
+        self.tip_fix = "Fixa grammatik och stavning"
         self.tip_main_menu = "Öppna huvudmenyn"
         self.tip_models_menu = "Öppna modellmenyn"
         self.tip_tab_menu = """Visa flikmenyn

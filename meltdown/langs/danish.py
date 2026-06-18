@@ -392,6 +392,8 @@ og opdater widgets"""
         self.table_data = "Tabel"
         self.explain_this = "Forklar dette ?"
         self.noun_prompt = "Prompt"
+        self.verb_fix = "Ret"
+        self.tip_fix = "Ret grammatik og stavemåde"
         self.tip_main_menu = "Open the main menu"
         self.tip_models_menu = "Open the model menu"
         self.tip_tab_menu = """Show the tabs menu
