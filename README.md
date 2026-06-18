@@ -83,6 +83,7 @@ Tkinter's limitations encourage an unconventional design, requiring custom widge
 1. [Auto Title](#autotitle)
 1. [Clipboard](#clipboard)
 1. [Scripts](#scripts)
+1. [Smart Scrolling](#smartscrolling)
 
 ### Docs
 
@@ -1152,3 +1153,27 @@ def main(api):
         custom_toolfuncs=custom_toolfuncs,
     )
 ```
+
+---
+
+## Smart Scrolling <a name="smartscrolling"></a>
+
+Snippets and Tables by default don't scroll on wheel.
+
+This is to not interrupt the normal wheel scroll of the document.
+
+This can be controlled with:
+
+`args.snippets_wheel_vertical`
+
+`args.snippets_wheel_horizontal`
+
+`args.tables_wheel_horizontal`
+
+`args.tabels_wheel_horizontal`
+
+However there is a scroll zone at the scrollbars to allow normal scroll on wheel.
+
+For instance the mouse just has to be close to the scrollbar for wheel to work.
+
+This is controlled by `args.scrollbar_hover_area`
