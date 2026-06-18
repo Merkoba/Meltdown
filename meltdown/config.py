@@ -73,7 +73,6 @@ class Config:
         self.default_clipboard_tool = "no"
         self.default_theme = "dark"
         self.default_stop = "<|im_start|> ;; <|im_end|>"
-        self.default_mode = "text"
 
         self.system = "auto"
         self.fragments = "auto"
@@ -97,7 +96,6 @@ class Config:
         self.avatar_user = self.default_avatar_user
         self.avatar_ai = self.default_avatar_ai
         self.stop = self.default_stop
-        self.mode = self.default_mode
 
         self.locals = [
             "theme",
@@ -119,8 +117,7 @@ class Config:
         ]
 
         self.path_keys = [
-            "model",
-            "file",
+            "models",
         ]
 
         self.auto_keys = [
@@ -135,8 +132,6 @@ class Config:
             "document_tool",
             "clipboard_tool",
         ]
-
-        self.modes = ["text", "image"]
 
         self.validations: dict[str, Callable[..., Any]] = {
             "history": lambda x: max(0, x),
@@ -475,7 +470,7 @@ class Config:
     def reset(self, force: bool = False) -> None:
         from .dialogs import Dialog
 
-        keep = ("model",)
+        keep = ("models",)
 
         def action() -> None:
             for key in self.defaults():
