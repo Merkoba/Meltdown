@@ -3864,7 +3864,7 @@ Type: str
 
 Max number of lines the tables have
 
-Default: 16
+Default: 11
 
 Type: int
 
