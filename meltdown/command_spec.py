@@ -142,7 +142,8 @@ class CommandSpec:
 
         self.add_cmd(
             "compact",
-            "Toggle compact UI mode to reduce vertical spacing between items", lambda a=None: app.toggle_compact()
+            "Toggle compact UI mode to reduce vertical spacing between items",
+            lambda a=None: app.toggle_compact(),
         )
 
         self.add_cmd(
@@ -238,7 +239,8 @@ class CommandSpec:
 
         self.add_cmd(
             "stop",
-            "Immediately interrupt and stop the current AI response stream", lambda a=None: models.stop_stream()
+            "Immediately interrupt and stop the current AI response stream",
+            lambda a=None: models.stop_stream(),
         )
 
         self.add_cmd(

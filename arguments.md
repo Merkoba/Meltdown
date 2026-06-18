@@ -1992,6 +1992,16 @@ Type: str
 
 ---
 
+### summarize-model
+
+Force a specific model when using the Summarize feature
+
+Default: [Empty string]
+
+Type: str
+
+---
+
 ### markdown-table
 
 Markdown mode for tables

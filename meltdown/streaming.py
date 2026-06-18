@@ -210,7 +210,6 @@ class StreamHandler:
                         if tab_text:
                             combined_tab_text += f"The following is a text tab provided to you as context:\n\n{tab_text}\n\n--- End of text tab ---\n\n"
 
-
         if combined_tab_text:
             messages.append({"role": "user", "content": combined_tab_text.strip()})
 

@@ -14,7 +14,7 @@ Here are all the available commands:
 
 ### clear
 
-Clear the conversation
+Clear all conversation messages from the current tab
 
 Use 'force' to force
 
@@ -22,7 +22,7 @@ Use 'force' to force
 
 ### clearinput
 
-Clear the input and the files
+Clear the user input box and remove any attached files
 
 Use 'force' to force
 
@@ -30,7 +30,7 @@ Use 'force' to force
 
 ### exit
 
-Exit the application
+Exit the application completely
 
 Optional delay in seconds
 
@@ -38,139 +38,139 @@ Optional delay in seconds
 
 ### like
 
-Send a like prompt
+Send positive feedback (like) for the AI's most recent response
 
 ---
 
 ### dislike
 
-Send a dislike prompt
+Send negative feedback (dislike) for the AI's most recent response
 
 ---
 
 ### cancelexit
 
-Cancel the exit if you had set a delay
+Cancel a pending application exit if a delay was specified
 
 ---
 
 ### compact
 
-Toggle compact mode
+Toggle compact UI mode to reduce vertical spacing between items
 
 ---
 
 ### log
 
-Show the log menu
+Open the log menu to view or export conversation history
 
 ---
 
 ### logtext
 
-Save conversation to a text file
+Save the current conversation history to a raw text file
 
 ---
 
 ### logtext2
 
-Save conversation to a text file with thoughts toggled
+Save the current conversation history to a raw text file, toggling AI thoughts visibility
 
 ---
 
 ### logjson
 
-Save conversation to a JSON file
+Save the current conversation history to a JSON structured file
 
 ---
 
 ### logjson2
 
-Save conversation to a json file with thoughts toggled
+Save the current conversation history to a JSON file, toggling AI thoughts visibility
 
 ---
 
 ### logmarkdown
 
-Save conversation to a markdown file
+Save the current conversation history to a formatted Markdown file
 
 ---
 
 ### logmarkdown2
 
-Save conversation to a markdown file with thoughts toggled
+Save the current conversation history to a Markdown file, toggling AI thoughts visibility
 
 ---
 
 ### logtextall
 
-Save all conversations to text files
+Save all open conversations across all tabs to individual text files
 
 ---
 
 ### logtextall2
 
-Save all conversations to text files with thoughts toggled
+Save all open conversations to individual text files, toggling AI thoughts visibility
 
 ---
 
 ### logjsonall
 
-Save all conversations to JSON files
+Save all open conversations across all tabs to individual JSON files
 
 ---
 
 ### logjsonall2
 
-Save all conversations to json files with thoughts toggled
+Save all open conversations to individual JSON files, toggling AI thoughts visibility
 
 ---
 
 ### logmarkdownall
 
-Save all conversations to markdown files
+Save all open conversations across all tabs to individual Markdown files
 
 ---
 
 ### logmarkdownall2
 
-Save all conversations to markdown files with thoughts toggled
+Save all open conversations to individual Markdown files, toggling AI thoughts visibility
 
 ---
 
 ### resize
 
-Resize the window. You can provide dimensions like 800x600
+Resize the application window (e.g., provide dimensions like '800x600')
 
 ---
 
 ### stop
 
-Stop the current stream
+Immediately interrupt and stop the current AI response stream
 
 ---
 
 ### top
 
-Scroll to the top
+Scroll the conversation view completely to the top
 
 ---
 
 ### bottom
 
-Scroll to the bottom
+Scroll the conversation view completely to the bottom
 
 ---
 
 ### maximize
 
-Maximize the window
+Toggle maximizing the application window to fill the screen
 
 ---
 
 ### close
 
-Close current tab
+Close the currently active conversation tab
 
 Use 'force' to force
 
@@ -178,7 +178,7 @@ Use 'force' to force
 
 ### closeothers
 
-Close other tabs
+Close all conversation tabs except the currently active one
 
 Use 'force' to force
 
@@ -186,7 +186,7 @@ Use 'force' to force
 
 ### closeall
 
-Close all tabs
+Close all currently open conversation tabs
 
 Use 'force' to force
 
@@ -194,7 +194,7 @@ Use 'force' to force
 
 ### closeold
 
-Close old tabs
+Close tabs that have been inactive for a while
 
 Use 'force' to force
 
@@ -202,7 +202,7 @@ Use 'force' to force
 
 ### closeoldest
 
-Close oldest tab
+Close the oldest active conversation tab
 
 Use 'force' to force
 
@@ -210,7 +210,7 @@ Use 'force' to force
 
 ### closeempty
 
-Close empty tabs
+Close all tabs that have no conversation history
 
 Use 'force' to force
 
@@ -218,7 +218,7 @@ Use 'force' to force
 
 ### closepins
 
-Close all pinned tabs
+Close all conversation tabs that are currently pinned
 
 Use 'force' to force
 
@@ -226,7 +226,7 @@ Use 'force' to force
 
 ### closenormal
 
-Close all normal tabs
+Close all normal (unpinned) conversation tabs
 
 Use 'force' to force
 
@@ -234,7 +234,7 @@ Use 'force' to force
 
 ### closeleft
 
-Close tabs to the left
+Close all tabs located to the left of the currently active tab
 
 Use 'force' to force
 
@@ -242,7 +242,7 @@ Use 'force' to force
 
 ### closeright
 
-Close tabs to the right
+Close all tabs located to the right of the currently active tab
 
 Use 'force' to force
 
@@ -250,7 +250,7 @@ Use 'force' to force
 
 ### closepicked
 
-Close picked tabs
+Open a menu to pick specific conversation tabs to close
 
 Use 'force' to force
 
@@ -258,7 +258,7 @@ Use 'force' to force
 
 ### closehalf
 
-Close the first half of the tabs
+Close the first half of all open conversation tabs
 
 Use 'force' to force
 
@@ -266,37 +266,37 @@ Use 'force' to force
 
 ### refresh
 
-Refresh the conversation
+Refresh and redraw the current conversation tab UI
 
 ---
 
 ### replay
 
-Replay the conversation, one message at a time, mainly to debug
+Replay the conversation history one message at a time (useful for debugging)
 
 ---
 
 ### new
 
-Make a new tab. Optional argument for the name
+Open a new, empty conversation tab. Optionally provide a name
 
 ---
 
 ### newstart
 
-Make a new tab at the start. Optional argument for the name
+Open a new conversation tab at the beginning of the tab list
 
 ---
 
 ### about
 
-Show the about window
+Show the 'About' dialog with application information
 
 ---
 
 ### help
 
-Show the help overview
+Show the general help overview dialog
 
 You can filter by text
 
@@ -304,7 +304,7 @@ You can filter by text
 
 ### commands
 
-Show the commands help
+Show the documentation dialog listing all available commands
 
 You can filter by text
 
@@ -312,7 +312,7 @@ You can filter by text
 
 ### arguments
 
-Show the arguments help
+Show the documentation dialog detailing command line arguments
 
 You can filter by text
 
@@ -320,7 +320,7 @@ You can filter by text
 
 ### keyboard
 
-Show the keyboard help
+Show the documentation dialog for keyboard shortcuts
 
 You can filter by text
 
@@ -328,61 +328,61 @@ You can filter by text
 
 ### list
 
-Show the tab list to pick a tab
+Display a searchable list of all open tabs to quickly navigate
 
 ---
 
 ### find
 
-Find a text string
+Search for a specific text string within the current tab
 
 ---
 
 ### findall
 
-Find a text string among all tabs
+Search for a specific text string across all open tabs
 
 ---
 
 ### findallprev
 
-Find a text string among all tabs (backwards)
+Search backwards for a text string across all open tabs
 
 ---
 
 ### first
 
-Go to the first tab
+Navigate to the first tab in the tab bar
 
 ---
 
 ### last
 
-Go to the last tab
+Navigate to the last tab in the tab bar
 
 ---
 
 ### middle
 
-Go to the middle of tabs
+Navigate to the tab situated in the middle of the tab bar
 
 ---
 
 ### config
 
-Config menu or view, set, reset a config
+Open the configuration menu, or view/set/reset specific config values
 
 ---
 
 ### session
 
-Show the session menu
+Open the session management menu
 
 ---
 
 ### reset
 
-Reset all configs
+Reset all configuration settings to their default values
 
 Use 'force' to force
 
@@ -390,145 +390,145 @@ Use 'force' to force
 
 ### copytext
 
-Copy raw text
+Copy the current conversation formatted as raw text to the clipboard
 
 ---
 
 ### copyjson
 
-Copy raw JSON
+Copy the current conversation formatted as JSON to the clipboard
 
 ---
 
 ### copymarkdown
 
-Copy raw Markdown
+Copy the current conversation formatted as Markdown to the clipboard
 
 ---
 
 ### viewtext
 
-View raw text
+View the current conversation formatted as raw text
 
 ---
 
 ### viewjson
 
-View raw JSON
+View the current conversation formatted as JSON
 
 ---
 
 ### viewmarkdown
 
-View raw Markdown
+View the current conversation formatted as Markdown
 
 ---
 
 ### move
 
-Move tab to the start or end
+Move the current tab to the start or end of the tab bar
 
 ---
 
 ### tab
 
-Go to a tab by its number or by its name
+Navigate directly to a tab by providing its exact number or name
 
 ---
 
 ### fullscreen
 
-Toggle fullscreen
+Toggle full-screen mode for the application
 
 ---
 
 ### findprev
 
-Find previous text match
+Navigate to the previous occurrence of the active search match
 
 ---
 
 ### findnext
 
-Find next text match
+Navigate to the next occurrence of the active search match
 
 ---
 
 ### scrollup
 
-Scroll up
+Scroll the conversation view upwards
 
 ---
 
 ### scrollupmore
 
-Scroll up more
+Scroll the conversation view upwards by a larger amount
 
 ---
 
 ### scrolldown
 
-Scroll down
+Scroll the conversation view downwards
 
 ---
 
 ### scrolldownmore
 
-Scroll down more
+Scroll the conversation view downwards by a larger amount
 
 ---
 
 ### context
 
-Show the context list
+Open the context management list for the current tab
 
 ---
 
 ### left
 
-Go to the tab on the left
+Navigate to the tab immediately to the left
 
 ---
 
 ### right
 
-Go to the tab on the right
+Navigate to the tab immediately to the right
 
 ---
 
 ### moveleft
 
-Move the tab to the left
+Shift the position of the current tab one spot to the left
 
 ---
 
 ### moveright
 
-Move the tab to the right
+Shift the position of the current tab one spot to the right
 
 ---
 
 ### movestart
 
-Move the tab to the start
+Move the current tab to the very beginning of the tab bar
 
 ---
 
 ### moveend
 
-Move the tab to the end
+Move the current tab to the very end of the tab bar
 
 ---
 
 ### main
 
-Show the main menu
+Show the main application menu
 
 ---
 
 ### savesession
 
-Save the current session
+Save the current state of all tabs as a session file
 
 You can provide a file name. You can use 'last'
 
@@ -536,7 +536,7 @@ You can provide a file name. You can use 'last'
 
 ### loadsession
 
-Load a session
+Load a previously saved session file, restoring its tabs
 
 You can provide a file name. You can use 'last'
 
@@ -544,7 +544,7 @@ You can provide a file name. You can use 'last'
 
 ### saveconfig
 
-Save the current config
+Save the current configuration settings to a specific file
 
 You can provide a file name. You can use 'last'
 
@@ -552,7 +552,7 @@ You can provide a file name. You can use 'last'
 
 ### loadconfig
 
-Load a config
+Load configuration settings from a specific file
 
 You can provide a file name. You can use 'last'
 
@@ -560,373 +560,373 @@ You can provide a file name. You can use 'last'
 
 ### copyall
 
-Copy all the text
+Copy all text from the current conversation tab to the clipboard
 
 ---
 
 ### selectall
 
-Select all text
+Highlight and select all text in the current tab
 
 ---
 
 ### deselect
 
-Deselect all text
+Clear any text selection in the current tab
 
 ---
 
 ### models
 
-Show the model menu
+Open the model selection and management menu
 
 ---
 
 ### addmodel
 
-Add a new model
+Add a new AI model configuration
 
 ---
 
 ### recent
 
-Show the recent models
+Show a menu of recently used AI models
 
 ---
 
 ### files
 
-Edit files
+Open the file attachment management interface
 
 ---
 
 ### browse
 
-Browse files
+Open a file browser to select files to attach
 
 ---
 
 ### usetab
 
-Use the current tab for context
+Attach the contents of the current tab as context for the prompt
 
 ---
 
 ### picktab
 
-Pick a tab for context
+Open a menu to pick another tab to attach as context
 
 ---
 
 ### palette
 
-Show the command palette
+Open the command palette to search and execute commands
 
 ---
 
 ### rename
 
-Rename the tab
+Rename the current tab. Optionally provide the new name as an argument
 
 ---
 
 ### prompt
 
-Make a new tab and use this prompt
+Open a new tab and immediately submit the provided prompt
 
 ---
 
 ### promptforce
 
-Force a new tab and use this prompt
+Open a new tab and force submission of the prompt, bypassing checks
 
 ---
 
 ### write
 
-Write an input prompt
+Fill the input box with the specified text prompt without submitting
 
 ---
 
 ### writemax
 
-Write an input prompt and maximize
+Fill the input box with the specified text and maximize the window
 
 ---
 
 ### type
 
-Set the input to this text
+Directly set the input box content to the exact specified text
 
 ---
 
 ### sleep
 
-Wait x seconds before the next command
+Pause command execution for a specified number of seconds
 
 ---
 
 ### hide
 
-Close dialogs and menus
+Close all active dialogs, menus, and popups
 
 ---
 
 ### printconfig
 
-Print all the config settings
+Print all active configuration settings to the conversation
 
 ---
 
 ### bigger
 
-Increase the font size
+Increase the application font size
 
 ---
 
 ### smaller
 
-Decrease the font size
+Decrease the application font size
 
 ---
 
 ### font
 
-Set the font size
+Set the application font size to a specific value
 
 ---
 
 ### fontfamily
 
-Set the font family
+Set the application font family to a specific font name
 
 ---
 
 ### resetfont
 
-Reset the font
+Reset the font size and family to their default values
 
 ---
 
 ### togglescroll
 
-Scroll to the bottom or to the top
+Toggle between scrolling to the top and bottom of the view
 
 ---
 
 ### stats
 
-Show some internal information
+Show internal application statistics and diagnostic info
 
 ---
 
 ### memory
 
-Show how much memory the program is using
+Show current memory usage statistics for the application
 
 ---
 
 ### started
 
-How long ago the program started
+Show the total uptime since the application started
 
 ---
 
 ### sticky
 
-Make the window stay at the top
+Toggle window always-on-top (sticky) mode
 
 ---
 
 ### commandoc
 
-Make a file with all the commands
+Generate a markdown file documenting all available commands
 
 ---
 
 ### argumentdoc
 
-Make a file with all the arguments
+Generate a markdown file documenting all command-line arguments
 
 ---
 
 ### keyboardoc
 
-Make a file with all the keyboard shortcuts
+Generate a markdown file documenting all keyboard shortcuts
 
 ---
 
 ### active
 
-Go to the tab that is currently streaming
+Navigate to the tab that is currently actively streaming a response
 
 ---
 
 ### system
 
-Edit the system prompt
+Open the editor to modify the current system prompt
 
 ---
 
 ### fragments
 
-Edit the fragments
+Open the editor to modify prompt fragments
 
 ---
 
 ### more
 
-Show the more menu
+Open the 'More' supplementary actions menu
 
 ---
 
 ### tabmenu
 
-Show the tab menu
+Open the context menu for managing the current tab
 
 ---
 
 ### fontmenu
 
-Show the font menu
+Open the font customization menu
 
 ---
 
 ### llamacpp
 
-Show the Llama.cpp menu
+Open the settings menu for the Llama.cpp integration
 
 ---
 
 ### openai
 
-Show the OpenAI menu
+Open the settings menu for the OpenAI provider
 
 ---
 
 ### google
 
-Show the Google menu
+Open the settings menu for the Google Gemini provider
 
 ---
 
 ### anthropic
 
-Show the Anthropic menu
+Open the settings menu for the Anthropic provider
 
 ---
 
 ### moonshot
 
-Show the Moonshot menu
+Open the settings menu for the Moonshot provider
 
 ---
 
 ### openrouter
 
-Show the OpenRouter menu
+Open the settings menu for the OpenRouter provider
 
 ---
 
 ### openaikey
 
-Set the OpenAI API key
+Prompt to securely set the OpenAI API key
 
 ---
 
 ### googlekey
 
-Set the Google API key
+Prompt to securely set the Google Gemini API key
 
 ---
 
 ### anthropickey
 
-Set the Anthropic API key
+Prompt to securely set the Anthropic API key
 
 ---
 
 ### moonshotkey
 
-Set the Moonshot API key
+Prompt to securely set the Moonshot API key
 
 ---
 
 ### openrouterkey
 
-Set the OpenRouter API key
+Prompt to securely set the OpenRouter API key
 
 ---
 
 ### opentext
 
-Open a program using the text
+Open the current conversation in an external text editor
 
 ---
 
 ### openjson
 
-Open a program using the JSON
+Open the current conversation JSON in an external editor
 
 ---
 
 ### openmarkdown
 
-Open a program using the markdown
+Open the current conversation Markdown in an external editor
 
 ---
 
 ### usetext
 
-Use the current text (text)
+Use the current conversation text as input context
 
 ---
 
 ### usejson
 
-Use the current text (JSON)
+Use the current conversation JSON as input context
 
 ---
 
 ### usemarkdown
 
-Use the current text (markdown)
+Use the current conversation Markdown as input context
 
 ---
 
 ### submit
 
-Submit the input
+Submit the current text in the input box as a prompt
 
 ---
 
 ### fresh
 
-Do a prompt without using the history
+Submit a prompt starting a fresh context, ignoring conversation history
 
 ---
 
 ### model
 
-Set a model by its name
+Immediately switch the active AI model by providing its name
 
 ---
 
 ### toggletabs
 
-Toggle tabs visibility
+Toggle the visibility of the tab bar interface
 
 ---
 
 ### summarize
 
-Summarize the conversation
+Generate an AI summary of the current conversation history
 
 ---
 
 ### delete
 
-Remove a specific item of a conversation
+Delete a specific message item from the conversation by its number
 
 You can use a specific number, or words like 'first' and 'last'
 
@@ -934,7 +934,7 @@ You can use a specific number, or words like 'first' and 'last'
 
 ### deleteabove
 
-Delete items above this item
+Delete all message items above a specified message number
 
 You can use a specific number, or words like 'first' and 'last'
 
@@ -942,7 +942,7 @@ You can use a specific number, or words like 'first' and 'last'
 
 ### deletebelow
 
-Delete items below this item
+Delete all message items below a specified message number
 
 You can use a specific number, or words like 'first' and 'last'
 
@@ -950,7 +950,7 @@ You can use a specific number, or words like 'first' and 'last'
 
 ### deleteothers
 
-Delete the other items
+Delete all message items except the specified message number
 
 You can use a specific number, or words like 'first' and 'last'
 
@@ -958,109 +958,109 @@ You can use a specific number, or words like 'first' and 'last'
 
 ### date
 
-Show the current date and time in a popup
+Show a popup displaying the current system date and time
 
 ---
 
 ### explain
 
-Explain selected words
+Ask the AI to explain the currently selected text
 
 ---
 
 ### newexplain
 
-Open a new tab and explain something
+Open a new tab and ask the AI to explain the currently selected text
 
 ---
 
 ### search
 
-Search using the selected text
+Perform a web search using the currently selected text
 
 ---
 
 ### copymenu
 
-Copy the last item
+Open a menu to copy specific attributes of the last message item
 
 ---
 
 ### copy
 
-Copy the last user and AI text
+Copy both the user prompt and AI response from the last exchange
 
 ---
 
 ### copyuser
 
-Copy the last user text
+Copy only the user prompt from the last exchange
 
 ---
 
 ### copyai
 
-Copy the last AI text
+Copy only the AI response from the last exchange
 
 ---
 
 ### copythoughts
 
-Copy the last thoughts
+Copy the AI's internal reasoning/thoughts from the last response
 
 ---
 
 ### args
 
-Show the arguments used
+Display the command-line arguments used to launch the application
 
 ---
 
 ### prev
 
-Go to the previous tab
+Navigate back to the previously focused tab
 
 ---
 
 ### nothing
 
-Do nothing
+Perform a no-op (does nothing, used for placeholder bindings)
 
 ---
 
 ### random
 
-Make up a random prompt
+Populate the input box with a randomly generated creative prompt
 
 ---
 
 ### toggleframe
 
-Toggle a specific frame
+Toggle the visibility of a specific UI frame element by name
 
 ---
 
 ### showframe
 
-Show a specific frame
+Force show a specific UI frame element by name
 
 ---
 
 ### hideframe
 
-Hide a specific frame
+Force hide a specific UI frame element by name
 
 ---
 
 ### lastlog
 
-Open the last log
+Open the most recently saved log file in a new tab
 
 ---
 
 ### autoscroll
 
-Toggle automatic scrolling
+Toggle the automatic scrolling behavior for new incoming text
 
 Optional up or down argument
 
@@ -1068,13 +1068,13 @@ Optional up or down argument
 
 ### autoscrollup
 
-Toggle automatic scrolling (Up)
+Toggle automatic scrolling upwards instead of downwards
 
 ---
 
 ### startautoscroll
 
-Start automatic scrolling
+Force start the automatic scrolling behavior
 
 Optional up or down argument
 
@@ -1082,484 +1082,484 @@ Optional up or down argument
 
 ### autoscrollstop
 
-Stop automatic scrolling
+Force stop the automatic scrolling behavior
 
 ---
 
 ### faster
 
-Make auto-scroll faster
+Increase the speed of the automatic scrolling behavior
 
 ---
 
 ### slower
 
-Make auto-scroll slower
+Decrease the speed of the automatic scrolling behavior
 
 ---
 
 ### repeat
 
-Repeat the specified prompt (considering history up to that point)
+Re-submit a past prompt, maintaining the history up to that point
 
 ---
 
 ### repeatclean
 
-Repeat the specified prompt (without history)
+Re-submit a past prompt, but start with a clean, empty history
 
 ---
 
 ### repeatfull
 
-Repeat the specified prompt (with all the history)
+Re-submit a past prompt, including all history up to the present
 
 ---
 
 ### copyitem
 
-Copy the specified item
+Copy the entire contents of a specified past message item
 
 ---
 
 ### selectitem
 
-Select the specified item
+Highlight and select the text of a specified past message item
 
 ---
 
 ### use
 
-Use the specified item
+Insert the text of a specified past message item into the input box
 
 ---
 
 ### info
 
-Show information about the specified item
+Display detailed metadata and information about a specific message item
 
 ---
 
 ### profile
 
-Show the current profile
+Open the user profile configuration menu
 
 ---
 
 ### portrait
 
-Show the AI's portrait
+Display the visual portrait associated with the active AI persona
 
 ---
 
 ### describe
 
-The describe prompt
+Request the AI to visually describe the current state or an image
 
 ---
 
 ### theme
 
-Show the theme menu
+Open the theme selection menu to change application colors
 
 ---
 
 ### size
 
-Show size and length information
+Display character counts and length metrics for the current tab
 
 ---
 
 ### information
 
-Show the info dialog
+Show a general information dialog about the current context
 
 ---
 
 ### upload
 
-Start an upload. Optional 'all' or 'last' argument
+Open the upload menu to send the conversation to a service. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadfull
 
-Start a full upload process. Optional 'all' or 'last' argument
+Start a full comprehensive upload process for the conversation. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadharambe
 
-Start a Harambe upload. Optional 'all' or 'last' argument
+Upload the conversation directly to the Harambe hosting service. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadrentry
 
-Start a Rentry upload. Optional 'all' or 'last' argument
+Upload the conversation directly to the Rentry hosting service. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadmelt
 
-Start a Melt upload. Optional 'all' or 'last' argument
+Upload the conversation directly to the Melt hosting service. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadmarkdown
 
-Upload markdown to a hosting service. Optional 'all' or 'last' argument
+Upload the conversation formatted as Markdown to a hosting service. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadraw
 
-Upload raw to a hosting service. Optional 'all' or 'last' argument
+Upload the raw conversation data to a hosting service. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadjson
 
-Upload json to a hosting service. Optional 'all' or 'last' argument
+Upload the conversation formatted as JSON to a hosting service. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadtext
 
-Upload text to a hosting service. Optional 'all' or 'last' argument
+Upload the conversation formatted as plain text to a hosting service. Optional 'all' or 'last' argument
 
 ---
 
 ### count
 
-Count the number of open tabs and items
+Count and display the total number of open tabs and message items
 
 ---
 
 ### signal
 
-Run a signal by its name
+Trigger a specific internal application signal by its identifier name
 
 ---
 
 ### arg
 
-Set an argument while the program is running
+Set or override a command-line argument during application runtime
 
 ---
 
 ### setvar
 
-Set a variable. For example: /setvar x the world. Then use it with $x
+Set a custom variable (e.g., `/setvar x 10` sets `$x` to 10)
 
 ---
 
 ### unsetvar
 
-Unset a variable
+Remove a previously set custom variable
 
 ---
 
 ### readvar
 
-Read the content of a variable
+Display the current value of a specific custom variable
 
 ---
 
 ### vars
 
-Read all the variables
+Display a list of all currently set custom variables and their values
 
 ---
 
 ### print
 
-Print a message
+Print a message to the application display with markdown formatting
 
 ---
 
 ### rawprint
 
-Print a message without markdown formatting
+Print a raw text message to the application display without formatting
 
 ---
 
 ### pin
 
-Pin a tab
+Pin the current tab to prevent it from being easily closed
 
 ---
 
 ### unpin
 
-Unpin a tab
+Unpin the current tab, allowing normal closure
 
 ---
 
 ### togglepin
 
-Pin or unpin a tab
+Toggle the pinned status of the current tab
 
 ---
 
 ### pins
 
-Show the tab list but only with pins
+Show a filtered list displaying only currently pinned tabs
 
 ---
 
 ### sortpins
 
-Place the pins at the start of the list
+Reorder the tab bar to place all pinned tabs at the beginning
 
 ---
 
 ### sortpinsend
 
-Place the pins at the end of the list
+Reorder the tab bar to place all pinned tabs at the end
 
 ---
 
 ### image
 
-Generate an image through a prompt
+Generate an image using the AI based on the provided prompt string
 
 ---
 
 ### setalias
 
-Set an alias. For example: /setalias pro /loadconfig pro
+Create a command alias (e.g., `/setalias mycmd /clearinput`)
 
 ---
 
 ### unsetalias
 
-Unset an alias
+Remove a previously created command alias
 
 ---
 
 ### readalias
 
-Read the content of an alias
+Display the target command sequence for a specific alias
 
 ---
 
 ### say
 
-Say something exactly as it is
+Output the provided text exactly as it is, without processing
 
 ---
 
 ### program
 
-Use a program with the last AI response
+Execute an external program, passing the last AI response as input
 
 ---
 
 ### notify
 
-Show a notification message using notify-send
+Trigger a system desktop notification displaying a custom message
 
 ---
 
 ### filter
 
-Filter the conversation by a specific text
+Filter the visible conversation items by matching specific text
 
 ---
 
 ### randomconfig
 
-Randomize some config settings
+Randomize a subset of non-critical configuration settings for fun
 
 ---
 
 ### enabletasks
 
-Enable automatic tasks
+Enable the execution of scheduled or background automatic tasks
 
 ---
 
 ### disabletasks
 
-Disable automatic tasks
+Disable the execution of scheduled or background automatic tasks
 
 ---
 
 ### snippets
 
-Print the number of snippets
+Print the total count of loaded code or text snippets
 
 ---
 
 ### locket
 
-Ask about a locket
+Query or retrieve information from a saved memory locket
 
 ---
 
 ### next
 
-Save a prompt for later
+Queue a prompt to be executed automatically after the current one finishes
 
 ---
 
 ### itemup
 
-Scroll to the next prompt/response above
+Scroll the view to focus on the message item immediately above
 
 ---
 
 ### itemdown
 
-Scroll to the next prompt/response below
+Scroll the view to focus on the message item immediately below
 
 ---
 
 ### metacmds
 
-Use the AI to analyse the available commands
+Request the AI to analyze and explain the available system commands
 
 ---
 
 ### metargs
 
-Use the AI to analyse the available arguments
+Request the AI to analyze and explain the available command arguments
 
 ---
 
 ### alltools
 
-Enable all tools
+Enable all available AI agent tools globally
 
 ---
 
 ### notools
 
-Disable all tools
+Disable all available AI agent tools globally
 
 ---
 
 ### enablesearchtool
 
-Enable the search tool
+Enable the web search tool for the AI agent
 
 ---
 
 ### disablesearchtool
 
-Disable the search tool
+Disable the web search tool for the AI agent
 
 ---
 
 ### togglesearchtool
 
-Toggle the search tool
+Toggle the enabled state of the web search tool
 
 ---
 
 ### enableimagetool
 
-Enable the image tool
+Enable the image generation tool for the AI agent
 
 ---
 
 ### disableimagetool
 
-Disable the image tool
+Disable the image generation tool for the AI agent
 
 ---
 
 ### toggleimagetool
 
-Toggle the image tool
+Toggle the enabled state of the image generation tool
 
 ---
 
 ### enablememorytool
 
-Enable the memory tool
+Enable the long-term memory locket tool for the AI agent
 
 ---
 
 ### disablememorytool
 
-Disable the memory tool
+Disable the long-term memory locket tool for the AI agent
 
 ---
 
 ### togglememorytool
 
-Toggle the memory tool
+Toggle the enabled state of the long-term memory locket tool
 
 ---
 
 ### enabledocumenttool
 
-Enable the document tool
+Enable the document reading and parsing tool for the AI agent
 
 ---
 
 ### disabledocumenttool
 
-Disable the document tool
+Disable the document reading and parsing tool for the AI agent
 
 ---
 
 ### toggledocumenttool
 
-Toggle the document tool
+Toggle the enabled state of the document reading tool
 
 ---
 
 ### showsystem
 
-Show the formatted system prompt
+Display the fully rendered system prompt currently driving the AI
 
 ---
 
 ### lastmodel
 
-Change to the last model used in the conversation
+Switch the active model back to the previously used model in this tab
 
 ---
 
 ### back
 
-Go back to the previous tab
+Navigate back to the tab that was active before the current one
 
 ---
 
 ### fork
 
-Use the current tab as reference and answer the following prompt in a new tab
+Create a new tab referencing the current one and execute a new prompt
 
 ---
 
 ### forkfirst
 
-Use the first item of the current tab as reference and answer the following prompt in a new tab
+Create a new tab referencing the first message and execute a prompt
 
 ---
 
 ### forklast
 
-Use the last item of the current tab as reference and answer the following prompt in a new tab
+Create a new tab referencing the last message and execute a prompt
 
 ---
 
 ### script
 
-Run a script using the file name
+Execute a registered Python script by providing its filename
 
 ---
 
-### viewscript
+### openscript
 
-View a script using the file name
+Open a registered Python script file in the editor to view its code
 
 ---
 
 ### makescript
 
-Make a script by using a prompt
+Generate a new Python script to automate in-app tasks based on a prompt

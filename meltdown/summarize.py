@@ -5,7 +5,6 @@ from .args import args
 from .display import display
 from .models import models
 from .utils import utils
-from .formats import formats
 
 
 class Summarize:
@@ -18,7 +17,7 @@ class Summarize:
         prompt = {}
         sumprompt = args.summarize_prompt
         sumprompt = utils.replace_keywords(sumprompt)
-        prompt["user"] = f"Please summarize:"
+        prompt["user"] = "Please summarize:"
         prompt["text"] = sumprompt
         prompt["files"] = [f"Tab: {tabconvo.tab.conversation_id}"]
 

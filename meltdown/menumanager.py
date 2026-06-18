@@ -613,7 +613,10 @@ class ScriptMenu:
         self.parent = parent
         self.menu = Menu()
         self.menu.add(text=app.lang("menu_run"), command=lambda e: Output.run_script())
-        self.menu.add(text=app.lang("menu_open"), command=lambda e: Output.open_script())
+
+        self.menu.add(
+            text=app.lang("menu_open"), command=lambda e: Output.open_script()
+        )
 
         self.menu.add(
             text=app.lang("menu_copy"), command=lambda e: Output.copy_script()
