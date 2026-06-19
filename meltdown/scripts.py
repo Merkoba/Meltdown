@@ -256,11 +256,7 @@ class Scripts:
         text += "def main(api):\n"
         text += "    ...\n"
         text += "```\n\n"
-
-        text += (
-            'Use api.command("print", "Some message.") to print to the user interface.\n\n'
-        )
-
+        text += 'Use api.command("print", "Some message.") to print to the user interface.\n\n'
         text += "Don't add linebreaks to prints.\n\n"
         text += "## Functions\n\n"
         text += "Here are the available functions you can use in your scripts:\n\n"
