@@ -1251,7 +1251,7 @@ class InputControl:
 
         text = event.get("textbox", "")
 
-        if not text:
+        if not text.strip():
             return
 
         def do_fix() -> None:
