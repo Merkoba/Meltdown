@@ -6,7 +6,12 @@ PromptArg = dict[str, Any]
 
 class Job:
     def __init__(
-        self, tab_id: str, prompt: PromptArg, model: str = "", multiple: bool = False, background: bool = False,
+        self,
+        tab_id: str,
+        prompt: PromptArg,
+        model: str = "",
+        multiple: bool = False,
+        background: bool = False,
     ) -> None:
         self.tab_id = tab_id
         self.prompt = prompt

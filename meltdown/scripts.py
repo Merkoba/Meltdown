@@ -87,7 +87,12 @@ class MeltdownAPI:
         custom_toolfuncs: dict[str, Any] | None = None,
         background: bool = False,
     ) -> str:
-        """Prompt a model and block until the stream finishes, returning the text"""
+        """Prompt a model and block until the stream finishes, returning the text
+        You can include files like [path1, path2, path3]
+        You can define a specific model to use
+        You can include custom tool definitions and their functions
+        You can use background=True to get inference in a quiet way that is not shown or logged
+        """
         if not model:
             if not config.models:
                 return ""
