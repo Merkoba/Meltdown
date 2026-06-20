@@ -62,6 +62,7 @@ class Models:
         self.load_thread = threading.Thread()
         self.stream_date = 0.0
         self.last_response = ""
+        self.tab_responses: dict[str, str] = {}
         self.icon_text = ""
         self.read_file_timeout = 10
         self.stop_stream_timeout = 5

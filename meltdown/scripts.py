@@ -85,6 +85,7 @@ class MeltdownAPI:
         model: str = "",
         custom_tools: list[dict[str, Any]] | None = None,
         custom_toolfuncs: dict[str, Any] | None = None,
+        background: bool = False,
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text"""
         if not model:
@@ -100,6 +101,7 @@ class MeltdownAPI:
             "text": text,
             "files": files,
             "model": model,
+            "background": background,
         }
 
         if custom_tools is not None:
@@ -114,6 +116,10 @@ class MeltdownAPI:
         app.root.after(0, lambda: models.stream(prompt_data, tab_id=tab_id))
         event.wait()
         MeltdownAPI.waiting_events.pop(tab_id, None)
+
+        if background:
+            return models.tab_responses.pop(tab_id, "")
+
         tabconvo = display.get_tab_convo(tab_id)
 
         if tabconvo and tabconvo.convo.items:

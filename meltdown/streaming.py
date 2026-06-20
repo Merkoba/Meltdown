@@ -253,23 +253,27 @@ class StreamHandler:
         if not prompt_user:
             prompt_user = prompt_text
 
-        display.prompt(
-            "user",
-            text=prompt_user,
-            tab_id=tab_id,
-            original=o_text,
-            files=prompt_files,
-            model=model,
-        )
+        if not job.background:
+            display.prompt(
+                "user",
+                text=prompt_user,
+                tab_id=tab_id,
+                original=o_text,
+                files=prompt_files,
+                model=model,
+            )
 
-        display.prompt(
-            "ai",
-            text=args.thinking_text,
-            tab_id=tab_id,
-            model=model,
-        )
+            display.prompt(
+                "ai",
+                text=args.thinking_text,
+                tab_id=tab_id,
+                model=model,
+            )
 
-        convo_item = tabconvo.convo.add(log_dict)
+            convo_item = tabconvo.convo.add(log_dict)
+        else:
+            convo_item = Item.from_dict(log_dict)
+
         display.stream_started(tab_id)
         return messages, convo_item
 
@@ -488,10 +492,13 @@ class StreamHandler:
                 except Exception:
                     pass
 
-            tabconvo.convo.update()
-            self.models.last_response = res
+            if not job.background:
+                tabconvo.convo.update()
 
-            if args.durations:
+            self.models.last_response = res
+            self.models.tab_responses[tab_id] = res
+
+            if args.durations and (not job.background):
                 word = utils.singular_or_plural(
                     duration, app.lang("time_second"), app.lang("time_seconds")
                 )
@@ -554,11 +561,12 @@ class StreamHandler:
             if not len(buffer):
                 return
 
-            display.insert(
-                "".join(buffer),
-                tab_id=tab_id,
-                to_bottom=args.auto_scroll,
-            )
+            if not job.background:
+                display.insert(
+                    "".join(buffer),
+                    tab_id=tab_id,
+                    to_bottom=args.auto_scroll,
+                )
 
             buffer.clear()
 
@@ -656,8 +664,10 @@ class StreamHandler:
                     if token:
                         if not first_content:
                             if not is_nested or clear_on_first_token:
-                                display.remove_last_ai(tab_id)
-                                display.prompt("ai", tab_id=tab_id, model=job.model)
+                                if not job.background:
+                                    display.remove_last_ai(tab_id)
+                                    display.prompt("ai", tab_id=tab_id, model=job.model)
+
                             first_content = True
                             first_token_time = utils.now()
 
@@ -726,10 +736,11 @@ class StreamHandler:
 
             utils.error(e)
 
-            display.print(
-                app.lang("model_overloaded"),
-                tab_id=tab_id,
-            )
+            if not job.background:
+                display.print(
+                    app.lang("model_overloaded"),
+                    tab_id=tab_id,
+                )
 
             broken = True
         except NotFoundError as e:
@@ -738,10 +749,11 @@ class StreamHandler:
 
             utils.error(e)
 
-            display.print(
-                app.lang("model_not_found"),
-                tab_id=tab_id,
-            )
+            if not job.background:
+                display.print(
+                    app.lang("model_not_found"),
+                    tab_id=tab_id,
+                )
 
             broken = True
         except RateLimitError as e:
@@ -750,10 +762,11 @@ class StreamHandler:
 
             utils.error(e)
 
-            display.print(
-                app.lang("model_rate_limit"),
-                tab_id=tab_id,
-            )
+            if not job.background:
+                display.print(
+                    app.lang("model_rate_limit"),
+                    tab_id=tab_id,
+                )
 
             broken = True
         except Timeout as e:
@@ -762,10 +775,11 @@ class StreamHandler:
 
             utils.error(e)
 
-            display.print(
-                app.lang("model_timeout"),
-                tab_id=tab_id,
-            )
+            if not job.background:
+                display.print(
+                    app.lang("model_timeout"),
+                    tab_id=tab_id,
+                )
 
             broken = True
         except BaseException as e:
@@ -774,17 +788,18 @@ class StreamHandler:
 
             utils.error(e)
 
-            display.print(
-                f"Error: {e}",
-                tab_id=tab_id,
-            )
+            if not job.background:
+                display.print(
+                    f"Error: {e}",
+                    tab_id=tab_id,
+                )
 
             broken = True
 
         if not broken:
             print_buffer()
 
-            if max_tokens_reached:
+            if max_tokens_reached and (not job.background):
                 display.print(app.lang("model_max_tokens"), tab_id=tab_id)
 
         self.models.debug_print(
@@ -1012,7 +1027,8 @@ class StreamHandler:
         config.model_changed_by_user = False
 
         if len(models) == 1:
-            job = Job(tab_id, prompt, models[0], multiple=False)
+            background = prompt.get("background", False)
+            job = Job(tab_id, prompt, models[0], multiple=False, background=background)
             self.models.use_model(job)
         else:
             for model in models:

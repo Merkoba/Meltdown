@@ -6,13 +6,14 @@ PromptArg = dict[str, Any]
 
 class Job:
     def __init__(
-        self, tab_id: str, prompt: PromptArg, model: str = "", multiple: bool = False
+        self, tab_id: str, prompt: PromptArg, model: str = "", multiple: bool = False, background: bool = False,
     ) -> None:
         self.tab_id = tab_id
         self.prompt = prompt
         self.model = model
         self.is_image = False
         self.multiple = multiple
+        self.background = background
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True
