@@ -310,8 +310,8 @@ class ModelBox(tk.Frame):
             dialog.root.place(
                 x=0,
                 y=0,
-                width=app.main_frame.winfo_width(),
-                height=app.main_frame.winfo_height(),
+                relwidth=1.0,
+                relheight=1.0,
             )
 
             dialog.root.grid_columnconfigure(0, weight=1)
