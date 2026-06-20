@@ -269,15 +269,23 @@ class ItemOps:
             parts.append(f"{app.lang('format_noun')}: {item.format}")
 
         if item.date:
-            parts.append(f"{utils.to_date(item.date, minimal=args.minimal_info)}\n{utils.time_ago(item.date, utils.now())}")
+            parts.append(
+                f"{utils.to_date(item.date, minimal=args.minimal_info)}\n{utils.time_ago(item.date, utils.now())}"
+            )
 
         if item.duration:
             parts.append(f"{app.lang('duration')}: {item.duration:.2f} seconds")
 
         if item.user:
             w_user = len(utils.get_words(item.user))
-            words = utils.singular_or_plural(w_user, app.lang("word"), app.lang("words"))
-            parts.append(f"{app.lang('detail_user')}: {w_user} {words} ({len(item.user)} chars)")
+
+            words = utils.singular_or_plural(
+                w_user, app.lang("word"), app.lang("words")
+            )
+
+            parts.append(
+                f"{app.lang('detail_user')}: {w_user} {words} ({len(item.user)} chars)"
+            )
 
         if item.ai:
             thoughts, response = utils.split_thoughts(item.ai)
@@ -287,14 +295,17 @@ class ItemOps:
 
             if len(thoughts) > 0:
                 t_w_ai = len(utils.get_words(thoughts))
-                t_words = utils.singular_or_plural(t_w_ai, app.lang("word"), app.lang("words"))
+
+                t_words = utils.singular_or_plural(
+                    t_w_ai, app.lang("word"), app.lang("words")
+                )
+
                 ai_text += f"\n{app.lang('thoughts')}: {t_w_ai} {t_words} ({len(thoughts)} chars)"
 
             parts.append(ai_text)
 
         if item.files:
-            for file in item.files:
-                parts.append(utils.no_break(f"File: {file}"))
+            parts.extend(utils.no_break(f"File: {file}") for file in item.files)
 
         if item.seed is not None:
             parts.append(f"{app.lang('detail_seed')}: {item.seed}")
