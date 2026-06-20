@@ -229,7 +229,18 @@ class MeltdownAPI:
         """Print text to the user interface
         Use this for results or text that needs to be persistent
         """
-        app.root.after(0, lambda: display.prompt(who="ai", text=text, tab_id=self.tab_id))
+
+        def execute() -> None:
+            display.prompt(who="ai", text=text, tab_id=self.tab_id)
+            tabconvo = display.get_tab_convo(self.tab_id)
+
+            if tabconvo and not tabconvo.convo.id.startswith("ignore"):
+                log_dict: dict[str, Any] = {}
+                log_dict["date"] = utils.now()
+                log_dict["ai"] = text
+                tabconvo.convo.add(log_dict)
+
+        app.root.after(0, execute)
 
 
 class Scripts:
