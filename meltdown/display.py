@@ -1024,6 +1024,7 @@ class Display:
         original: str | None = None,
         files: list[str] | None = None,
         model: str | None = None,
+        force_format: bool = False,
     ) -> None:
         if not tab_id:
             tab_id = self.current_tab
@@ -1073,14 +1074,14 @@ class Display:
             tab.get_output().print(file_text)
 
         tab.modified = True
+        do_format = (text or files) and (who == "user")
 
-        if text or files:
-            if who == "user":
-                self.format_text(
-                    tab_id,
-                    to_bottom=True,
-                    to_response=False,
-                )
+        if do_format or force_format:
+            self.format_text(
+                tab_id,
+                to_bottom=True,
+                to_response=False,
+            )
 
         if args.auto_name and (who == "user") and original:
             if not has_messages:

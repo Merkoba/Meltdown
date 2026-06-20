@@ -231,7 +231,7 @@ class MeltdownAPI:
         """
 
         def execute() -> None:
-            display.prompt(who="ai", text=text, tab_id=self.tab_id)
+            display.prompt(who="ai", text=text, tab_id=self.tab_id, force_format=True)
             tabconvo = display.get_tab_convo(self.tab_id)
 
             if tabconvo and not tabconvo.convo.id.startswith("ignore"):
