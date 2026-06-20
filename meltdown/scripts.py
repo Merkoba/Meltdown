@@ -287,6 +287,7 @@ class Scripts:
             if not doc:
                 doc = "No documentation available."
 
+            doc = doc.replace("\n", "\n\n")
             text += "---\n\n"
             text += f"### {name}\n\n"
             text += f"`{header}`\n\n"
