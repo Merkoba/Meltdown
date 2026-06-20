@@ -259,66 +259,61 @@ class ItemOps:
     def do_show_info(self, item: Item) -> None:
         from .modelcontrol import modelcontrol
 
-        text = ""
+        parts = []
 
         if item.model:
             model_name = modelcontrol.replace_llama_text(item.model)
-            text += utils.no_break(f"{app.lang('model')}: {model_name}")
+            parts.append(utils.no_break(f"{app.lang('model')}: {model_name}"))
 
         if item.format:
-            text += f"\n{app.lang('format_noun')}: {item.format}"
+            parts.append(f"{app.lang('format_noun')}: {item.format}")
 
-        if item.date is not None:
-            text += f"\n\n{utils.to_date(item.date, minimal=args.minimal_info)}\n"
-            text += utils.time_ago(item.date, utils.now())
+        if item.date:
+            parts.append(f"{utils.to_date(item.date, minimal=args.minimal_info)}\n{utils.time_ago(item.date, utils.now())}")
 
-        if item.duration is not None:
-            text += f"\n\n{app.lang('duration')}: {item.duration:.2f} seconds"
+        if item.duration:
+            parts.append(f"{app.lang('duration')}: {item.duration:.2f} seconds")
 
         if item.user:
             w_user = len(utils.get_words(item.user))
-
-            words = utils.singular_or_plural(
-                w_user, app.lang("word"), app.lang("words")
-            )
-
-            text += f"\n\n{app.lang('detail_user')}: {w_user} {words} ({len(item.user)} chars)"
+            words = utils.singular_or_plural(w_user, app.lang("word"), app.lang("words"))
+            parts.append(f"{app.lang('detail_user')}: {w_user} {words} ({len(item.user)} chars)")
 
         if item.ai:
             thoughts, response = utils.split_thoughts(item.ai)
             w_ai = len(utils.get_words(response))
             words = utils.singular_or_plural(w_ai, app.lang("word"), app.lang("words"))
-            text += f"\n{app.lang('detail_ai')}: {w_ai} {words} ({len(response)} chars)"
+            ai_text = f"{app.lang('detail_ai')}: {w_ai} {words} ({len(response)} chars)"
 
             if len(thoughts) > 0:
                 t_w_ai = len(utils.get_words(thoughts))
+                t_words = utils.singular_or_plural(t_w_ai, app.lang("word"), app.lang("words"))
+                ai_text += f"\n{app.lang('thoughts')}: {t_w_ai} {t_words} ({len(thoughts)} chars)"
 
-                t_words = utils.singular_or_plural(
-                    w_ai, app.lang("word"), app.lang("words")
-                )
-
-                text += f"\n{app.lang('thoughts')}: {t_w_ai} {t_words} ({len(thoughts)} chars)"
+            parts.append(ai_text)
 
         if item.files:
             for file in item.files:
-                text += utils.no_break(f"\n\nFile: {file}")
+                parts.append(utils.no_break(f"File: {file}"))
 
         if item.seed is not None:
-            text += f"\n\n{app.lang('detail_seed')}: {item.seed}"
+            parts.append(f"{app.lang('detail_seed')}: {item.seed}")
 
         if item.history is not None:
-            text += f"\n{app.lang('detail_history')}: {item.history}"
+            parts.append(f"{app.lang('detail_history')}: {item.history}")
 
         if item.max_tokens is not None:
-            text += f"\n{app.lang('max_tokens')}: {item.max_tokens}"
+            parts.append(f"{app.lang('max_tokens')}: {item.max_tokens}")
 
         if item.temperature is not None:
-            text += f"\n{app.lang('temperature')}: {item.temperature}"
+            parts.append(f"{app.lang('temperature')}: {item.temperature}")
 
-        if item.tokens_per_second is not None:
-            text += f"\nTPS: {item.tokens_per_second}"
+        if item.tokens_per_second:
+            parts.append(f"TPS: {item.tokens_per_second}")
 
-        Dialog.show_msgbox(app.lang("title_information"), text)
+        if parts:
+            text = "\n\n".join(parts)
+            Dialog.show_msgbox(app.lang("title_information"), text)
 
     def last_item(self) -> Item | None:
         from .display import display

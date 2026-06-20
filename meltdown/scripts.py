@@ -24,8 +24,9 @@ from .files import files
 class MeltdownAPI:
     waiting_events: ClassVar[dict[str, threading.Event]] = {}
 
-    def __init__(self, app_instance: Any) -> None:
+    def __init__(self, app_instance: Any, name: str) -> None:
         self.tab_id = display.current_tab
+        self.name = name
 
     def logs_dir(self) -> str:
         """Get the absolute path to the logs directory, suitable for storing text logs."""
@@ -238,6 +239,7 @@ class MeltdownAPI:
                 log_dict: dict[str, Any] = {}
                 log_dict["date"] = utils.now()
                 log_dict["ai"] = text
+                log_dict["model"] = f"Script ({self.name}.py)"
                 tabconvo.convo.add(log_dict)
 
         app.root.after(0, execute)
@@ -262,7 +264,7 @@ class Scripts:
             display.print(f"Script `{name}` not found.", do_format=True)
             return
 
-        api = MeltdownAPI(app)
+        api = MeltdownAPI(app, name)
         spec = importlib.util.spec_from_file_location(name, script_path)
 
         if spec and spec.loader:
