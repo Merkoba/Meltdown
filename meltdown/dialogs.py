@@ -751,13 +751,7 @@ class Dialog:
 
     def show(self) -> None:
         self.root.update_idletasks()
-        window_width = app.main_frame.winfo_width()
-        window_height = app.main_frame.winfo_height()
-        dialog_width = self.root.winfo_reqwidth()
-        dialog_height = self.root.winfo_reqheight()
-        x = (window_width - dialog_width) // 2
-        y = (window_height - dialog_height) // 2
-        self.root.place(x=x, y=y)
+        self.root.place(relx=0.5, rely=0.5, anchor="center")
         self.root.lift()
         self.root.focus_set()
         self.do_grab()
