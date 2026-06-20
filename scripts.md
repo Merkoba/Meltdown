@@ -11,7 +11,9 @@ def main(api):
     ...
 ```
 
-Use api.command("print", "Some message.") to print to the user interface.
+Use `api.print(text)` to show results.
+
+Use `api.command("print", text)` for temporary or progress-related messages.
 
 Don't add linebreaks to prints.
 
@@ -122,6 +124,16 @@ Pick a file to get its path
 `pick_files(self) -> 'list[str]'`
 
 Pick files to get their path
+
+---
+
+### print
+
+`print(self, text: 'str') -> 'None'`
+
+Print text to the user interface
+
+Use this for results or text that needs to be persistent
 
 ---
 
