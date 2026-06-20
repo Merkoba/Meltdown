@@ -2,8 +2,13 @@ from __future__ import annotations
 
 # Standard
 import os
+import warnings
+import logging
 
 os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+warnings.filterwarnings("ignore", category=UserWarning, module="huggingface_hub.*")
+logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
 
 import json
 import threading
