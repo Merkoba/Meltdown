@@ -387,6 +387,7 @@ Bunu nasıl ve ne zaman kullanacağınız konusunda belgelere veya bir yapay zek
         self.explain_this = "Bunu açıkla ?"
         self.noun_prompt = "İstem"
         self.verb_fix = "Düzelt"
+        self.fixing = "Düzeltiliyor"
         middleprev = "Öncekini bulmak için orta tıklama"
         scroll = "Bir adım kaydırmak için sağ tıkla. Tekerlek ile kaydır. Otomatik kaydırma için orta tıkla"
         tab_btns = "Kaydırmak için shift + tıkla. Taşımak için ctrl + tıkla"

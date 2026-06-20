@@ -128,6 +128,13 @@ class Dialog:
                 cast(Any, curr.textbox).set_text(text)
 
     @staticmethod
+    def set_title(text: str) -> None:
+        curr = Dialog.current()
+
+        if curr and hasattr(curr, "text_label"):
+            curr.text_label.configure(text=text)
+
+    @staticmethod
     def get_toggles() -> dict[str, bool]:
         curr = Dialog.current()
 
@@ -713,13 +720,13 @@ class Dialog:
         self.root.lift()
         self.container = tk.Frame(self.main, padx=10, pady=4, background=background)
         self.container.grid(row=0, column=0, sticky="nsew")
-        text_label = tk.Label(self.container, text=text, font=app.theme.font())
+        self.text_label = tk.Label(self.container, text=text, font=app.theme.font())
 
-        text_label.configure(
+        self.text_label.configure(
             wraplength=500, background=background, foreground=foreground
         )
 
-        text_label.grid(row=0, column=0, sticky="nsew")
+        self.text_label.grid(row=0, column=0, sticky="nsew")
 
         if with_top_frame:
             self.top_frame = tk.Frame(self.container)

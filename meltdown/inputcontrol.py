@@ -1254,8 +1254,15 @@ class InputControl:
         if not text.strip():
             return
 
+        Dialog.set_title(app.lang("fixing"))
+
         def do_fix() -> None:
-            fixed_text = models.fix_text(text, target_model)
+            fixed_text = ""
+
+            try:
+                fixed_text = models.fix_text(text, target_model)
+            finally:
+                app.root.after(0, lambda: Dialog.set_title(app.lang("title_write")))
 
             if fixed_text:
                 app.root.after(0, lambda: Dialog.set_textbox(fixed_text))

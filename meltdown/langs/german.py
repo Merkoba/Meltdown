@@ -383,6 +383,7 @@ Konsultieren Sie die Dokumentation oder eine KI, wie und wann Sie dies verwenden
         self.explain_this = "Dies erklären ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Korrigieren"
+        self.fixing = "Korrigiere"
         middleprev = "Mittelklick, um vorheriges zu finden"
         scroll = "Rechtsklick, um einen Schritt zu scrollen. Mausrad zum Scrollen. Mittelklick für automatisches Scrollen"
         tab_btns = "Umschalttaste + Klick zum Scrollen. Strg + Klick zum Verschieben"

@@ -386,6 +386,7 @@ ja päivittää widgetit"""
         self.explain_this = "Selitä tämä ?"
         self.noun_prompt = "Kehote"
         self.verb_fix = "Korjaa"
+        self.fixing = "Korjataan"
         self.tip_main_menu = "Avaa päävalikko"
         self.tip_models_menu = "Avaa mallivalikko"
         self.tip_tab_menu = """Näytä välilehdet-valikko

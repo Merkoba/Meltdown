@@ -388,6 +388,7 @@ og oppdater widgetene"""
         self.explain_this = "Forklar dette ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Fiks"
+        self.fixing = "Fikser"
         self.tip_main_menu = "Åpne hovedmenyen"
         self.tip_models_menu = "Åpne modellmenyen"
         self.tip_tab_menu = """Vis fanemenyen
