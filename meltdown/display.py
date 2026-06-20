@@ -1439,7 +1439,7 @@ class Display:
         self.select_tab(self.prev_tab)
 
     def prepare_name(self, name: str) -> str:
-        return name[: config.max_name_length].strip()
+        return utils.remove_multiple_spaces(name[: config.max_name_length])
 
     def update_scroll(self, tab_id: str | None = None) -> None:
         if not tab_id:

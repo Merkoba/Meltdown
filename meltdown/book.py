@@ -101,7 +101,7 @@ class Page:
         return -1
 
     def set_tab_text(self, index: int | None = None) -> None:
-        text = self.name
+        text = utils.remove_multiple_spaces(self.name)
 
         if args.max_tab_width:
             text = text[: args.max_tab_width]
