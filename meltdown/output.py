@@ -1673,24 +1673,38 @@ class Output(tk.Text):
     def get_number(self) -> int:
         line_number = int(self.index("current").split(".")[0])
         count = 0
+        expected_ai = False
 
         for i in range(1, line_number + 1):
             line = self.get(f"{i}.0", f"{i}.end")
 
             if line.startswith(Output.marker_user):
                 count += 1
+                expected_ai = True
+            elif line.startswith(Output.marker_ai):
+                if expected_ai:
+                    expected_ai = False
+                else:
+                    count += 1
 
         return count
 
     def last_number(self) -> int:
         num_lines = self.get_num_lines() + 1
         count = 0
+        expected_ai = False
 
         for i in range(1, num_lines):
             line = self.get(f"{i}.0", f"{i}.end")
 
             if line.startswith(Output.marker_user):
                 count += 1
+                expected_ai = True
+            elif line.startswith(Output.marker_ai):
+                if expected_ai:
+                    expected_ai = False
+                else:
+                    count += 1
 
         return count
 
@@ -1714,11 +1728,23 @@ class Output(tk.Text):
         start_ln = 0
         end_ln = 0
         count = 0
+        expected_ai = False
 
         for i, line in enumerate(lines):
+            is_start = False
+
             if line.startswith(Output.marker_user):
                 count += 1
+                expected_ai = True
+                is_start = True
+            elif line.startswith(Output.marker_ai):
+                if expected_ai:
+                    expected_ai = False
+                else:
+                    count += 1
+                    is_start = True
 
+            if is_start:
                 if start_ln == 0:
                     if count == number:
                         start_ln = i + 1

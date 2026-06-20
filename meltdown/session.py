@@ -166,24 +166,28 @@ class Conversation:
             display.disable_auto_bottom(tab.tab_id)
 
         for item in self.items:
-            display.prompt(
-                "user",
-                item.user,
-                tab_id=tab.tab_id,
-                to_bottom=False,
-                files=item.files,
-                model=item.model,
-            )
+            has_user = bool(item.user) or bool(item.files)
 
-            if replay:
-                display.format_text(tab.tab_id)
+            if has_user:
+                display.prompt(
+                    "user",
+                    item.user,
+                    tab_id=tab.tab_id,
+                    to_bottom=False,
+                    files=item.files,
+                    model=item.model,
+                )
 
-            display.prompt(
-                "ai", item.ai, tab_id=tab.tab_id, to_bottom=False, model=item.model
-            )
+                if replay:
+                    display.format_text(tab.tab_id)
 
-            if replay:
-                display.format_text(tab.tab_id)
+            if item.ai or (not has_user):
+                display.prompt(
+                    "ai", item.ai, tab_id=tab.tab_id, to_bottom=False, model=item.model
+                )
+
+                if replay:
+                    display.format_text(tab.tab_id)
 
         if not replay:
             display.format_text(tab.tab_id)
