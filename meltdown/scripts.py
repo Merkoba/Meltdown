@@ -225,6 +225,12 @@ class MeltdownAPI:
         app.root.after(ms, execute_command)
         event.wait()
 
+    def print(self, text: str) -> None:
+        """Print text to the user interface
+        Use this for results or text that needs to be persistent
+        """
+        app.root.after(0, lambda: display.prompt(who="ai", text=text, tab_id=self.tab_id))
+
 
 class Scripts:
     def get_script_path(self, name: str) -> Path | None:
@@ -267,7 +273,8 @@ class Scripts:
         text += "def main(api):\n"
         text += "    ...\n"
         text += "```\n\n"
-        text += 'Use api.command("print", "Some message.") to print to the user interface.\n\n'
+        text += "Use `api.print(text)` to show results.\n\n"
+        text += "Use `api.command(\"print\", text)` for temporary or progress-related messages.\n\n"
         text += "Don't add linebreaks to prints.\n\n"
         text += "## Functions\n\n"
         text += "Here are the available functions you can use in your scripts:\n\n"
