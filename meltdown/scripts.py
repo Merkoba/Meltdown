@@ -85,6 +85,7 @@ class MeltdownAPI:
         text: str = "",
         files: list[str] | None = None,
         model: str = "",
+        system: str = "",
         custom_tools: list[dict[str, Any]] | None = None,
         custom_toolfuncs: dict[str, Any] | None = None,
         background: bool = False,
@@ -92,6 +93,7 @@ class MeltdownAPI:
         """Prompt a model and block until the stream finishes, returning the text
         You can include files like [path1, path2, path3]
         You can define a specific model to use
+        You can define a specific system prompt to use
         You can include custom tool definitions and their functions
         You can use background=True to get inference in a quiet way that is not shown or logged
         """
@@ -108,6 +110,7 @@ class MeltdownAPI:
             "text": text,
             "files": files,
             "model": model,
+            "system": system,
             "background": background,
         }
 
