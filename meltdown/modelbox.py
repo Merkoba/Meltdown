@@ -284,7 +284,8 @@ class ModelBox(tk.Frame):
     def max(self) -> None:
         from .dialogs import Dialog
 
-        dialog = Dialog.current()
+        dialog_id = getattr(self, "dialog_id", "")
+        dialog = Dialog.get_by_id(dialog_id)
 
         if not dialog:
             return

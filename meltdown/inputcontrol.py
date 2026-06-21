@@ -897,10 +897,15 @@ class InputControl:
                 action()
 
     def update_font(self) -> None:
-        if hasattr(self, "input"):
-            from .app import app
+        from .app import app
 
+        if hasattr(self, "input"):
             self.input.configure(font=app.theme.font("input"))
+
+    def update_font_write(self) -> None:
+        from .app import app
+
+        Dialog.update_font("write", font=app.theme.font("write"))
 
     def update_theme(self) -> None:
         if hasattr(self, "input"):
@@ -1075,6 +1080,7 @@ class InputControl:
             start_maximized=maxed,
             on_hide=on_hide,
             commands=cmds,
+            font=app.theme.font("write"),
         )
 
     def input_command(self, text: str | None = None, maxed: bool = False) -> None:

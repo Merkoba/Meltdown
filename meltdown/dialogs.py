@@ -160,6 +160,13 @@ class Dialog:
         return []
 
     @staticmethod
+    def update_font(id_: str, font: tuple[str, int, str]) -> None:
+        dialog = Dialog.get_by_id(id_)
+
+        if dialog and dialog.textbox:
+            dialog.textbox.configure(font=font)
+
+    @staticmethod
     def show_dialog(
         text: str = "",
         commands: Commands | None = None,
@@ -495,6 +502,7 @@ class Dialog:
         show_cancel: bool = True,
         spellcheck: bool = True,
         on_hide: Action | None = None,
+        font: tuple[str, int, str] | None = None,
     ) -> None:
         from .textbox import TextBox
 
@@ -518,6 +526,7 @@ class Dialog:
             commands=commands,
             show_cancel=show_cancel,
             ok_label=ok_label,
+            font=font,
         )
 
         def do_max() -> None:

@@ -219,6 +219,9 @@ class Theme:
         if name == "input":
             return (fam, config.font_size_input + diff, "normal")
 
+        if name == "write":
+            return (fam, config.font_size_write + diff, "normal")
+
         if name == "button":
             return (fam, self.font_button_size + diff, "normal")
 

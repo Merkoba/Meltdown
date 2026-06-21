@@ -31,10 +31,16 @@ class TextBox(TextInput):
         commands: Commands | None = None,
         show_cancel: bool = True,
         ok_label: str = "Ok",
+        font:tuple[str, int, str] | None = None,
     ) -> None:
         super().__init__(dialog.top_frame, undo=False)
         self.use_spellcheck = spellcheck
-        self.configure(font=app.theme.font("textbox"))
+
+        if font:
+            self.configure(font=font)
+        else:
+            self.configure(font=app.theme.font("textbox"))
+
         self.configure(width=app.theme.textbox_width, height=app.theme.textbox_height)
         self.configure(background=app.theme.textbox_background)
         self.configure(foreground=app.theme.textbox_foreground)

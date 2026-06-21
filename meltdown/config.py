@@ -65,6 +65,7 @@ class Config:
         self.default_seed = -1
         self.default_font_size = 14
         self.default_font_size_input = 14
+        self.default_font_size_write = 14
         self.default_font_family = "sans-serif"
         self.default_search_tool = "no"
         self.default_image_tool = "no"
@@ -85,6 +86,7 @@ class Config:
         self.seed = self.default_seed
         self.font_size = self.default_font_size
         self.font_size_input = self.default_font_size_input
+        self.font_size_write = self.default_font_size_write
         self.font_family = self.default_font_family
         self.search_tool = self.default_search_tool
         self.image_tool = self.default_image_tool
@@ -453,9 +455,9 @@ class Config:
             if (key == "font_size") or (key == "font_family"):
                 self.on_font_change(key)
             elif key == "font_size_input":
-                from .inputcontrol import inputcontrol
-
                 inputcontrol.update_font()
+            elif key == "font_size_write":
+                inputcontrol.update_font_write()
             elif key == "models":
                 app.set_title()
                 inputcontrol.update_placeholder()
