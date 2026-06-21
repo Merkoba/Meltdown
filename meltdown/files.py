@@ -17,11 +17,13 @@ class Files:
         self.models_list: list[str] = []
         self.inputs_list: list[str] = []
         self.systems_list: list[str] = []
+        self.parameters_list: list[str] = []
         self.files_list: list[str] = []
 
         self.models_loaded = False
         self.inputs_loaded = False
         self.systems_loaded = False
+        self.parameters_loaded = False
         self.files_loaded = False
 
     def save(self, path: Path, dictionary: Any) -> None:
@@ -73,6 +75,15 @@ class Files:
 
     def remove_system(self, text: str) -> None:
         self.remove_from_list("systems", text)
+
+    def add_parameters(self, text: str) -> None:
+        if text == config.default_parameters:
+            return
+
+        self.add_to_list("parameters", text)
+
+    def remove_parameters(self, text: str) -> None:
+        self.remove_from_list("parameters", text)
 
     def add_file(self, text: str) -> None:
         self.add_to_list("files", text)

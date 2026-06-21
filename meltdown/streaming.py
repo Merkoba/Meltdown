@@ -1015,6 +1015,7 @@ class StreamHandler:
 
         model = prompt.get("model", "")
         system = prompt.get("system", "")
+        parameters = prompt.get("parameters", "")
         all_models = self.models.get_models()
 
         if not all_models:
@@ -1033,6 +1034,7 @@ class StreamHandler:
             return
 
         filesctrl.add_system(system or config.system)
+        filesctrl.add_parameters(parameters or config.parameters)
 
         for m in models:
             if m.startswith("Script ("):
