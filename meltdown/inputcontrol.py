@@ -529,8 +529,8 @@ class InputControl:
         self.last_delete_press = 0.0
         self.triggers: dict[str, str] = {}
         self.picked_models: list[str] = []
-        self.min_font_size = 6
-        self.max_font_size = 30
+        self.min_font_size = 10
+        self.max_font_size = 28
 
     def fill(self) -> None:
         from .widgets import widgets
