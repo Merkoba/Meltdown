@@ -1629,6 +1629,8 @@ class Display:
             if who == "user":
                 name = name_user
             elif who == "ai":
+                model = ""
+
                 if data:
                     model = data.get("model", "")
 
