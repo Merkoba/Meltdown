@@ -452,19 +452,19 @@ class Keyboard:
 
         def on_bigger() -> None:
             if getattr(inputcontrol.input, "focused", False):
-                display.increase_font_input()
+                inputcontrol.increase_font()
             else:
                 run_command("bigger")
 
         def on_smaller() -> None:
             if getattr(inputcontrol.input, "focused", False):
-                display.decrease_font_input()
+                inputcontrol.decrease_font()
             else:
                 run_command("smaller")
 
         def on_resetfont() -> None:
             if getattr(inputcontrol.input, "focused", False):
-                display.reset_font_input()
+                inputcontrol.reset_font()
             else:
                 run_command("resetfont")
 

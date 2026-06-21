@@ -32,6 +32,8 @@ class TextBox(TextInput):
         show_cancel: bool = True,
         ok_label: str = "Ok",
         font:tuple[str, int, str] | None = None,
+        on_wheel_up: Callable[..., Any] | None = None,
+        on_wheel_down: Callable[..., Any] | None = None,
     ) -> None:
         super().__init__(dialog.top_frame, undo=False)
         self.use_spellcheck = spellcheck
@@ -72,6 +74,8 @@ class TextBox(TextInput):
         self.cmd_ok = cmd_ok
         self.cmd_cancel = cmd_cancel
         self.on_right_click = on_right_click
+        self.on_wheel_up = on_wheel_up
+        self.on_wheel_down = on_wheel_down
         self.text = text
         self.commands = commands
         self.show_cancel = show_cancel
@@ -106,6 +110,8 @@ class TextBox(TextInput):
         self.bind("<Right>", lambda e: self.on_right())
         self.bind("<Prior>", lambda e: self.on_page_up())  # PageUp
         self.bind("<Next>", lambda e: self.on_page_down())  # PageDown
+        self.bind("<Button-4>", lambda e: self.on_wheel_up())
+        self.bind("<Button-5>", lambda e: self.on_wheel_down())
 
         if self.use_spellcheck:
             self.bind("<KeyRelease>", lambda e: self.spellcheck())
@@ -273,6 +279,20 @@ class TextBox(TextInput):
         self.mark_set(tk.INSERT, self.index(f"@0,{self.winfo_height()}"))
         self.see(tk.INSERT)
         return "break"
+
+    def on_wheel_up(self) -> str:
+        if self.on_wheel_up:
+            self.on_wheel_up()
+            return "break"
+
+        return ""
+
+    def on_wheel_down(self) -> str:
+        if self.on_wheel_down:
+            self.on_wheel_down()
+            return "break"
+
+        return ""
 
     def on_right(self) -> str:
         if keyboard.ctrl or keyboard.shift:

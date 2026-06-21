@@ -73,8 +73,8 @@ class InputBox(TextInput):
         self.bind("<Control-KeyPress-v>", lambda e: self.paste())
         self.bind("<Control-KeyPress-V>", lambda e: self.paste())
         self.bind("<Button-2>", lambda e: self.on_middle_click())
-        self.bind("<Control-Button-4>", lambda e: self.increase_font())
-        self.bind("<Control-Button-5>", lambda e: self.decrease_font())
+        self.bind("<Control-Button-4>", lambda e: self.on_increase_font())
+        self.bind("<Control-Button-5>", lambda e: self.on_decrease_font())
 
         self.bind(
             "<ButtonRelease-2>", lambda e: self.after_idle(self.on_middle_click_release)
@@ -101,22 +101,22 @@ class InputBox(TextInput):
 
         return ""
 
-    def increase_font(self) -> str:
-        from .display import display
+    def on_increase_font(self) -> str:
+        from .inputcontrol import inputcontrol
 
         if not args.display_wheel:
             return ""
 
-        display.increase_font_input()
+        inputcontrol.increase_font()
         return "break"
 
-    def decrease_font(self) -> str:
-        from .display import display
+    def on_decrease_font(self) -> str:
+        from .inputcontrol import inputcontrol
 
         if not args.display_wheel:
             return ""
 
-        display.decrease_font_input()
+        inputcontrol.decrease_font()
         return "break"
 
     def on_up_arrow(self, event: Any) -> str:
@@ -529,6 +529,8 @@ class InputControl:
         self.last_delete_press = 0.0
         self.triggers: dict[str, str] = {}
         self.picked_models: list[str] = []
+        self.min_font_size = 6
+        self.max_font_size = 30
 
     def fill(self) -> None:
         from .widgets import widgets
@@ -1070,6 +1072,12 @@ class InputControl:
             tooltip=app.lang("tip_fix"),
         )
 
+        def increase_font() -> None:
+            inputcontrol.increase_font_write()
+
+        def decrease_font() -> None:
+            inputcontrol.decrease_font_write()
+
         Dialog.show_textbox(
             "write",
             app.lang("title_write"),
@@ -1081,6 +1089,8 @@ class InputControl:
             on_hide=on_hide,
             commands=cmds,
             font=app.theme.font("write"),
+            on_wheel_up=increase_font,
+            on_wheel_down=decrease_font,
         )
 
     def input_command(self, text: str | None = None, maxed: bool = False) -> None:
@@ -1274,6 +1284,54 @@ class InputControl:
                 app.root.after(0, lambda: Dialog.set_textbox(fixed_text))
 
         threading.Thread(target=do_fix, daemon=True).start()
+
+    def apply_font_size(self, size: int) -> None:
+        config.set("font_size_input", size)
+        self.update_font()
+
+    def decrease_font(self) -> None:
+        new_size = config.font_size_input - 1
+
+        if new_size < self.min_font_size:
+            return
+
+        self.apply_font_size(new_size)
+
+    def increase_font(self) -> None:
+        new_size = config.font_size_input + 1
+
+        if new_size > self.max_font_size:
+            return
+
+        self.apply_font_size(new_size)
+
+    def reset_font(self) -> None:
+        config.reset_one("font_size_input", False)
+        self.update_font()
+
+    def apply_font_size_write(self, size: int) -> None:
+        config.set("font_size_write", size)
+        self.update_font()
+
+    def decrease_font_write(self) -> None:
+        new_size = config.font_size_write - 1
+
+        if new_size < self.min_font_size:
+            return
+
+        self.apply_font_size_write(new_size)
+
+    def increase_font_write(self) -> None:
+        new_size = config.font_size_write + 1
+
+        if new_size > self.max_font_size:
+            return
+
+        self.apply_font_size_write(new_size)
+
+    def reset_font_write(self) -> None:
+        config.reset_one("font_size_write", False)
+        self.update_font()
 
 
 class PickModelsDialog:

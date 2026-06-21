@@ -503,6 +503,8 @@ class Dialog:
         spellcheck: bool = True,
         on_hide: Action | None = None,
         font: tuple[str, int, str] | None = None,
+        on_wheel_up: Action | None = None,
+        on_wheel_down: Action | None = None,
     ) -> None:
         from .textbox import TextBox
 
@@ -527,6 +529,8 @@ class Dialog:
             show_cancel=show_cancel,
             ok_label=ok_label,
             font=font,
+            on_wheel_up=on_wheel_up,
+            on_wheel_down=on_wheel_down,
         )
 
         def do_max() -> None:
