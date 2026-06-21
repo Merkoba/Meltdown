@@ -1074,13 +1074,13 @@ class InputControl:
 
         def wheel_up() -> None:
             if not args.display_wheel:
-                return ""
+                return
 
             inputcontrol.increase_font_write()
 
         def wheel_down() -> None:
             if not args.display_wheel:
-                return ""
+                return
 
             inputcontrol.decrease_font_write()
 
