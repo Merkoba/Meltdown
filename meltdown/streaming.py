@@ -370,7 +370,7 @@ class StreamHandler:
             job.model = current_model
 
             gen_config = self.get_gen_config(
-                messages, current_model, tab_id=tab_id, prompt=job.prompt
+                messages, current_model, tab_id=tab_id, job=job
             )
 
             removed_tools = False
@@ -444,7 +444,7 @@ class StreamHandler:
             if isinstance(last_error, AuthenticationError):
                 if self.models.model_is_custom(job.model):
                     api_base = self.get_gen_config(
-                        messages, job.model, tab_id=tab_id, prompt=job.prompt
+                        messages, job.model, tab_id=tab_id, job=job
                     ).get("api_base", "")
 
                     app.root.after(
@@ -1043,13 +1043,12 @@ class StreamHandler:
         config.model_changed_by_user = False
 
         if len(models) == 1:
-            background = prompt.get("background", False)
-            job = Job(tab_id, prompt, models[0], multiple=False, background=background, system=system)
+            job = Job(tab_id, prompt, models[0], multiple=False)
             self.models.use_model(job)
         else:
             for model in models:
                 new_tab_id = display.make_tab(no_intro=True)
-                job = Job(new_tab_id, prompt.copy(), model, multiple=True, system=system)
+                job = Job(new_tab_id, prompt.copy(), model, multiple=True)
                 self.models.use_model(job)
 
     def fix_text(self, text: str, model: str) -> str:
@@ -1077,7 +1076,7 @@ class StreamHandler:
                 return ""
 
             gen_config = self.get_gen_config(
-                messages, model, tab_id=None, prompt=job.prompt
+                messages, model, tab_id=None, job=job
             )
 
             gen_config["stream"] = False
@@ -1132,7 +1131,7 @@ class StreamHandler:
 
                 try:
                     gen_config = self.get_gen_config(
-                        title_messages, current_model, tab_id=None, prompt=job.prompt
+                        title_messages, current_model, tab_id=None, job=job
                     )
 
                     gen_config["stream"] = False
@@ -1173,7 +1172,7 @@ class StreamHandler:
         messages: list[dict[str, Any]],
         model: str,
         tab_id: str | None = None,
-        prompt: PromptArg | None = None,
+        job: Job,
     ) -> dict[str, Any]:
         gen_config = {
             "messages": messages,
@@ -1187,7 +1186,7 @@ class StreamHandler:
         if config.max_tokens:
             gen_config["max_tokens"] = config.max_tokens
 
-        custom_parameters = utils.parse_toml(config.parameters)
+        custom_parameters = utils.parse_toml(job.parameters or config.parameters)
 
         if custom_parameters:
             gen_config.update(custom_parameters)
@@ -1210,8 +1209,7 @@ class StreamHandler:
         if config.clipboard_tool == "yes":
             tools.extend(self.models.tools.clipboard_tool_def)
 
-        if prompt and "custom_tools" in prompt:
-            tools.extend(prompt["custom_tools"])
+        tools.extend(job.custom_tools)
 
         if tools:
             gen_config["tools"] = tools

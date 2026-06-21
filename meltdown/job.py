@@ -11,16 +11,17 @@ class Job:
         prompt: PromptArg,
         model: str = "",
         multiple: bool = False,
-        background: bool = False,
-        system: str = "",
     ) -> None:
         self.tab_id = tab_id
         self.prompt = prompt
         self.model = model
         self.is_image = False
         self.multiple = multiple
-        self.background = background
-        self.system = system
+        self.background = prompt.get("background", False)
+        self.system = prompt.get("system", "")
+        self.parameters = prompt.get("parameters", "")
+        self.custom_tools = prompt.get("custom_tools", [])
+        self.custom_toolfuncs = prompt.get("custom_toolfuncs", {})
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True

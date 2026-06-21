@@ -600,7 +600,7 @@ class ToolHandler:
         name: str,
         arguments: str,
     ) -> str:
-        custom_toolfuncs = job.prompt.get("custom_toolfuncs", {})
+        custom_toolfuncs = job.custom_toolfuncs
 
         if name in custom_toolfuncs:
             toolfunc = custom_toolfuncs[name]

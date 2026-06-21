@@ -86,6 +86,7 @@ class MeltdownAPI:
         files: list[str] | None = None,
         model: str = "",
         system: str = "",
+        parameters: str = "",
         custom_tools: list[dict[str, Any]] | None = None,
         custom_toolfuncs: dict[str, Any] | None = None,
         background: bool = False,
@@ -111,6 +112,7 @@ class MeltdownAPI:
             "files": files,
             "model": model,
             "system": system,
+            "parameters": parameters,
             "background": background,
         }
 
