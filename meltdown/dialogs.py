@@ -745,7 +745,9 @@ class Dialog:
             wraplength=500, background=background, foreground=foreground
         )
 
-        self.text_label.grid(row=0, column=0, sticky="nsew")
+        self.text_label.grid(
+            row=0, column=0, sticky="nsew", pady=(0, app.theme.dialog_title_pady)
+        )
 
         if with_top_frame:
             self.top_frame = tk.Frame(self.container)
