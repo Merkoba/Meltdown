@@ -765,6 +765,11 @@ class App:
         if hasattr(inputcontrol, "update_theme"):
             inputcontrol.update_theme()
 
+        from .dialogs import Dialog
+
+        if hasattr(Dialog, "update_all_themes"):
+            Dialog.update_all_themes()
+
     def setup_binds(self) -> None:
         self.main_frame.bind("<Button-1>", lambda e: self.on_frame_click())
 
@@ -1155,6 +1160,7 @@ class App:
             cmds.add(
                 label,
                 lambda arg, theme=theme: action(theme),
+                no_hide=True,
             )
 
         Dialog.show_dialog(app.lang("title_color_theme"), cmds)

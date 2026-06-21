@@ -299,6 +299,7 @@ class Dialog:
             from .tooltips import ToolTip
 
             dialog.toggles = {}
+            dialog.toggle_cmds = []
 
             for i, (t_name, t_val) in enumerate(toggles.items()):
                 if isinstance(t_val, tuple):
@@ -376,6 +377,7 @@ class Dialog:
                 btn.configure(highlightthickness=2)
                 cmd.btn = btn
                 cmd.update()
+                dialog.toggle_cmds.append(cmd)
 
                 if tip:
                     ToolTip(btn, tip)
@@ -680,6 +682,7 @@ class Dialog:
         self.on_hide_event = on_hide
         self.buttons: list[ButtonBox] = []
         self.toggles: dict[str, tk.BooleanVar] | None = None
+        self.toggle_cmds: list[Any] | None = None
         self.commands: Commands | None = None
         self.max_buttons = 8
         self.make(text, with_top_frame=top_frame)
@@ -725,6 +728,44 @@ class Dialog:
                 pass
 
         self.click_bind_id = app.root.bind("<ButtonPress-1>", on_click, add="+")
+
+    @classmethod
+    def update_all_themes(cls) -> None:
+        for dialog in cls.dialog_stack:
+            dialog.update_theme()
+
+    def update_theme(self) -> None:
+        background = app.theme.dialog_background
+        foreground = app.theme.dialog_foreground
+        border = app.theme.dialog_border
+        self.root.configure(background=border)
+        self.main.configure(background=background)
+        self.container.configure(background=background)
+
+        self.text_label.configure(
+            background=background, foreground=foreground, font=app.theme.font()
+        )
+
+        if hasattr(self, "top_frame"):
+            self.top_frame.configure(background=app.theme.dialog_top_frame)
+
+        self.image_frame.configure(background=background)
+        self.toggles_frame.configure(background=background)
+        self.buttons_frame.configure(background=background)
+
+        if self.msgbox:
+            self.msgbox.configure(
+                background=app.theme.textbox_background,
+                foreground=app.theme.textbox_foreground,
+                font=app.theme.font(),
+                highlightthickness=app.theme.textbox_border_width,
+                highlightbackground=app.theme.textbox_border_color,
+                highlightcolor=app.theme.textbox_border_focus_color,
+            )
+
+        if getattr(self, "toggle_cmds", None):
+            for cmd in self.toggle_cmds:
+                cmd.update()
 
     def make(self, text: str, with_top_frame: bool = False) -> None:
         from .menus import Menu
