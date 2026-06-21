@@ -155,13 +155,15 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', custom_tools: 'list[dict[str, Any]] | None' = None, custom_toolfuncs: 'dict[str, Any] | None' = None, background: 'bool' = False) -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', custom_tools: 'list[dict[str, Any]] | None' = None, custom_toolfuncs: 'dict[str, Any] | None' = None, background: 'bool' = False) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 
 You can include files like [path1, path2, path3]
 
 You can define a specific model to use
+
+You can define a specific system prompt to use
 
 You can include custom tool definitions and their functions
 
