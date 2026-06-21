@@ -333,20 +333,8 @@ class FileBox(tk.Frame):
             return
 
         if self.is_maximized:
+            self.unmaximize()
             self.is_maximized = False
-            files = self.get_files()
-            dialog_id = getattr(self, "dialog_id", "")
-            dialog_text = getattr(self, "dialog_text", "")
-            dialog_commands = getattr(self, "dialog_commands", None)
-            dialog.hide()
-
-            Dialog.show_filebox(
-                dialog_id,
-                dialog_text,
-                files=files,
-                commands=dialog_commands,
-                start_maximized=False,
-            )
         else:
             self.is_maximized = True
 
@@ -365,6 +353,25 @@ class FileBox(tk.Frame):
             dialog.container.grid_rowconfigure(1, weight=1)
             dialog.top_frame.grid_columnconfigure(0, weight=1)
             dialog.top_frame.grid_rowconfigure(0, weight=1)
+
+    def unmaximize(self) -> None:
+        from .dialogs import Dialog
+
+        dialog_id = getattr(self, "dialog_id", "")
+        dialog = Dialog.get_by_id(dialog_id)
+
+        if not dialog:
+            return
+
+        dialog.root.place(
+            relx=0.5,
+            rely=0.5,
+            anchor="center",
+            x="",
+            y="",
+            relwidth="",
+            relheight="",
+        )
 
     def save_files(self) -> None:
         from .filecontrol import filecontrol

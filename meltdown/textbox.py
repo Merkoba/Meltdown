@@ -183,24 +183,24 @@ class TextBox(TextInput):
 
     def max(self) -> None:
         if self.maxed:
-            value = self.get_text()
-            self.dialog.hide()
-
-            Dialog.show_textbox(
-                self.dialog.id,
-                self.text,
-                self.cmd_ok,
-                self.cmd_cancel,
-                value=value,
-                on_right_click=self.on_right_click,
-                ok_label=self.ok_label,
-                commands=self.commands,
-                show_cancel=self.show_cancel,
-                spellcheck=self.use_spellcheck,
-            )
+            self.unmaximize()
+            self.maxed = False
         else:
             self.maximize()
             self.maxed = True
+
+    def unmaximize(self) -> None:
+        self.dialog.root.place(
+            relx=0.5,
+            rely=0.5,
+            anchor="center",
+            x="",
+            y="",
+            relwidth="",
+            relheight="",
+        )
+
+        self.focus_set()
 
     def maximize(self) -> None:
         self.dialog.root.place(
