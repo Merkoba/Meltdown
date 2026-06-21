@@ -55,6 +55,22 @@ Get the absolute path to the documents directory, suitable for saving generated 
 
 ---
 
+### get_arg
+
+`get_arg(self, key: 'str') -> 'Any'`
+
+Get the value of an argument
+
+---
+
+### get_config
+
+`get_config(self, key: 'str') -> 'Any'`
+
+Get the value of a config
+
+---
+
 ### get_input
 
 `get_input(self, title: 'str' = 'Enter Text') -> 'str'`

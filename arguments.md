@@ -74,6 +74,8 @@ Action: version
 
 Set the language of the interface: english, spanish, russian, japanese, italian, french, german, chinese, vietnamese, korean, portuguese, turkish, hindi, polish, indonesian
 
+Default: "english"
+
 Type: str
 
 ---

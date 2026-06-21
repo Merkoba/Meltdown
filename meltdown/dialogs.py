@@ -764,8 +764,9 @@ class Dialog:
             )
 
         if getattr(self, "toggle_cmds", None):
-            for cmd in self.toggle_cmds:
-                cmd.update()
+            if self.toggle_cmds:
+                for cmd in self.toggle_cmds:
+                    cmd.update()
 
     def make(self, text: str, with_top_frame: bool = False) -> None:
         from .menus import Menu

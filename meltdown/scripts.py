@@ -10,8 +10,9 @@ from typing import Any, ClassVar
 
 # Modules
 from .app import app
-from .utils import utils
+from .args import args
 from .config import config
+from .utils import utils
 from .paths import paths
 from .display import display
 from .models import models
@@ -243,6 +244,14 @@ class MeltdownAPI:
                 tabconvo.convo.add(log_dict)
 
         app.root.after(0, execute)
+
+    def get_config(self, key: str) -> Any:
+        """Get the value of a config"""
+        return getattr(config, key)
+
+    def get_arg(self, key: str) -> Any:
+        """Get the value of an argument"""
+        return getattr(args, key)
 
 
 class Scripts:

@@ -442,6 +442,7 @@ class Args:
         self.output_padding = 10
         self.max_text_insert = 0
         self.fixer_model = ""
+        self.language = "english"
 
     def parse(self) -> None:
         self.fill_functions()
@@ -867,6 +868,7 @@ class Args:
             "output_padding",
             "max_text_insert",
             "fixer_model",
+            "language",
         ]
 
         for n_item in normals:
