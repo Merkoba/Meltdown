@@ -100,7 +100,9 @@ class StreamHandler:
 
         messages: list[dict[str, Any]] = []
 
-        if config.system:
+        if job.system:
+            messages.append({"role": "system", "content": job.system})
+        elif config.system:
             system = system_prompt.get_system(prompt_text)
             messages.append({"role": "system", "content": system})
 
@@ -1012,6 +1014,7 @@ class StreamHandler:
             return
 
         model = prompt.get("model", "")
+        system = prompt.get("system", "")
         all_models = self.models.get_models()
 
         if not all_models:
@@ -1029,16 +1032,24 @@ class StreamHandler:
         if not models:
             return
 
+        filesctrl.add_system(system or config.system)
+
+        for m in models:
+            if m.startswith("Script ("):
+                continue
+
+            filesctrl.add_model(m)
+
         config.model_changed_by_user = False
 
         if len(models) == 1:
             background = prompt.get("background", False)
-            job = Job(tab_id, prompt, models[0], multiple=False, background=background)
+            job = Job(tab_id, prompt, models[0], multiple=False, background=background, system=system)
             self.models.use_model(job)
         else:
             for model in models:
                 new_tab_id = display.make_tab(no_intro=True)
-                job = Job(new_tab_id, prompt.copy(), model, multiple=True)
+                job = Job(new_tab_id, prompt.copy(), model, multiple=True, system=system)
                 self.models.use_model(job)
 
     def fix_text(self, text: str, model: str) -> str:

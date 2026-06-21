@@ -868,11 +868,6 @@ class InputControl:
             }
 
             def stream() -> None:
-                filesctrl.add_system(config.system)
-
-                for model in config.models:
-                    filesctrl.add_model(model)
-
                 models.stream(prompt, tab.tab_id)
                 filecontrol.hide_filebox()
 
@@ -1220,20 +1215,23 @@ class InputControl:
 
     def show_send_menu(self, event: Any) -> None:
         menu = Menu()
+        text = self.get()
 
-        menu.add(
-            text=app.lang("menu_no_history"),
-            command=lambda e: self.submit(no_history=True),
-        )
+        if text:
+            menu.add(
+                text=app.lang("menu_no_history"),
+                command=lambda e: self.submit(no_history=True),
+            )
 
         if len(config.models) > 1:
             menu.add(
                 text=app.lang("menu_pick_models"), command=lambda e: self.pick_models()
             )
 
-            menu.add(
-                text=app.lang("menu_all_models"), command=lambda e: self.all_models()
-            )
+            if text:
+                menu.add(
+                    text=app.lang("menu_all_models"), command=lambda e: self.all_models()
+                )
 
         menu.add(text="Fork", command=lambda e: self.fork())
         menu.show(event)

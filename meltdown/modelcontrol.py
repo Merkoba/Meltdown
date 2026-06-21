@@ -239,7 +239,7 @@ class ModelControl:
     def last_model(self) -> None:
         model = display.last_model()
 
-        if model:
+        if model and (not model.startswith("Script (")):
             self.add_model(model)
 
     def update_theme(self) -> None:

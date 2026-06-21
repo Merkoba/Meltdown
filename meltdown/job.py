@@ -12,6 +12,7 @@ class Job:
         model: str = "",
         multiple: bool = False,
         background: bool = False,
+        system: str = "",
     ) -> None:
         self.tab_id = tab_id
         self.prompt = prompt
@@ -19,6 +20,7 @@ class Job:
         self.is_image = False
         self.multiple = multiple
         self.background = background
+        self.system = system
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True
