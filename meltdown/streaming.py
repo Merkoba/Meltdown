@@ -1171,8 +1171,8 @@ class StreamHandler:
         self,
         messages: list[dict[str, Any]],
         model: str,
-        tab_id: str | None = None,
         job: Job,
+        tab_id: str | None = None,
     ) -> dict[str, Any]:
         gen_config = {
             "messages": messages,
