@@ -5,10 +5,13 @@ from typing import Any
 
 # Modules
 from .app import app
+from .args import args
+from .utils import utils
 from .config import config
 from .menus import Menu
 from .dialogs import Dialog, Commands
 from .textbox import TextBox
+from .files import files
 
 
 class FragmentsPrompt:
@@ -40,6 +43,21 @@ class FragmentsPrompt:
 
         if text != config.get_default("fragments"):
             menu.add(text=app.lang("cmd_reset"), command=lambda e: self.reset(textbox))
+
+        items = files.get_list("fragments")[: args.max_list_items]
+
+        if items:
+
+            def cmd(s: str) -> None:
+                config.set("fragments", s)
+                textbox.set_text(s)
+                textbox.focus_end()
+
+            def forget(s: str) -> None:
+                files.remove_fragments(s)
+                self.on_right_click(event, textbox)
+
+            utils.fill_recent(menu, items, text, cmd, alt_cmd=lambda s: forget(s))
 
         menu.show(event)
 

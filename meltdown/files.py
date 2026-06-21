@@ -17,12 +17,14 @@ class Files:
         self.models_list: list[str] = []
         self.inputs_list: list[str] = []
         self.systems_list: list[str] = []
+        self.fragments_list: list[str] = []
         self.parameters_list: list[str] = []
         self.files_list: list[str] = []
 
         self.models_loaded = False
         self.inputs_loaded = False
         self.systems_loaded = False
+        self.fragments_loaded = False
         self.parameters_loaded = False
         self.files_loaded = False
 
@@ -75,6 +77,18 @@ class Files:
 
     def remove_system(self, text: str) -> None:
         self.remove_from_list("systems", text)
+
+    def add_fragments(self, text: str) -> None:
+        if text == "auto":
+            return
+
+        if text == config.default_fragments:
+            return
+
+        self.add_to_list("fragments", text)
+
+    def remove_fragments(self, text: str) -> None:
+        self.remove_from_list("fragments", text)
 
     def add_parameters(self, text: str) -> None:
         if text == config.default_parameters:
