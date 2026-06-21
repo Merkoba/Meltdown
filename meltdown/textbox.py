@@ -34,6 +34,9 @@ class TextBox(TextInput):
         font:tuple[str, int, str] | None = None,
         on_wheel_up: Callable[..., Any] | None = None,
         on_wheel_down: Callable[..., Any] | None = None,
+        on_ctrl_plus: Callable[..., Any] | None = None,
+        on_ctrl_minus: Callable[..., Any] | None = None,
+        on_ctrl_zero: Callable[..., Any] | None = None,
     ) -> None:
         super().__init__(dialog.top_frame, undo=False)
         self.use_spellcheck = spellcheck
@@ -76,6 +79,9 @@ class TextBox(TextInput):
         self.on_right_click = on_right_click
         self.on_wheel_up = on_wheel_up
         self.on_wheel_down = on_wheel_down
+        self.on_ctrl_plus = on_ctrl_plus
+        self.on_ctrl_minus = on_ctrl_minus
+        self.on_ctrl_zero = on_ctrl_zero
         self.text = text
         self.commands = commands
         self.show_cancel = show_cancel
@@ -112,6 +118,9 @@ class TextBox(TextInput):
         self.bind("<Next>", lambda e: self.on_page_down())  # PageDown
         self.bind("<Button-4>", lambda e: self.on_wheel_up())
         self.bind("<Button-5>", lambda e: self.on_wheel_down())
+        self.bind("<Control-KeyPress-equal>", lambda e: self.on_ctrl_plus())
+        self.bind("<Control-KeyPress-minus>", lambda e: self.on_ctrl_minus())
+        self.bind("<Control-KeyPress-0>", lambda e: self.on_ctrl_zero())
 
         if self.use_spellcheck:
             self.bind("<KeyRelease>", lambda e: self.spellcheck())
@@ -290,6 +299,27 @@ class TextBox(TextInput):
     def on_wheel_down(self) -> str:
         if self.on_wheel_down:
             self.on_wheel_down()
+            return "break"
+
+        return ""
+
+    def on_ctrl_plus(self) -> str:
+        if self.on_ctrl_plus:
+            self.on_ctrl_plus()
+            return "break"
+
+        return ""
+
+    def on_ctrl_minus(self) -> str:
+        if self.on_ctrl_minus:
+            self.on_ctrl_minus()
+            return "break"
+
+        return ""
+
+    def on_ctrl_zero(self) -> str:
+        if self.on_ctrl_zero:
+            self.on_ctrl_zero()
             return "break"
 
         return ""

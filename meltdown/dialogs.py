@@ -505,6 +505,9 @@ class Dialog:
         font: tuple[str, int, str] | None = None,
         on_wheel_up: Action | None = None,
         on_wheel_down: Action | None = None,
+        on_ctrl_plus: Action | None = None,
+        on_ctrl_minus: Action | None = None,
+        on_ctrl_zero: Action | None = None,
     ) -> None:
         from .textbox import TextBox
 
@@ -531,6 +534,9 @@ class Dialog:
             font=font,
             on_wheel_up=on_wheel_up,
             on_wheel_down=on_wheel_down,
+            on_ctrl_plus=on_ctrl_plus,
+            on_ctrl_minus=on_ctrl_minus,
+            on_ctrl_zero=on_ctrl_zero,
         )
 
         def do_max() -> None:

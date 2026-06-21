@@ -1078,6 +1078,9 @@ class InputControl:
         def decrease_font() -> None:
             inputcontrol.decrease_font_write()
 
+        def reset_font() -> None:
+            inputcontrol.reset_font_write()
+
         Dialog.show_textbox(
             "write",
             app.lang("title_write"),
@@ -1091,6 +1094,9 @@ class InputControl:
             font=app.theme.font("write"),
             on_wheel_up=increase_font,
             on_wheel_down=decrease_font,
+            on_ctrl_plus=increase_font,
+            on_ctrl_minus=decrease_font,
+            on_ctrl_zero=reset_font,
         )
 
     def input_command(self, text: str | None = None, maxed: bool = False) -> None:
