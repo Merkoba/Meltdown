@@ -373,6 +373,15 @@ class FileBox(tk.Frame):
             relheight="",
         )
 
+        dialog.root.grid_columnconfigure(0, weight=0)
+        dialog.root.grid_rowconfigure(0, weight=0)
+        dialog.main.grid_columnconfigure(0, weight=0)
+        dialog.main.grid_rowconfigure(0, weight=0)
+        dialog.container.grid_columnconfigure(0, weight=0)
+        dialog.container.grid_rowconfigure(1, weight=0)
+        dialog.top_frame.grid_columnconfigure(0, weight=0)
+        dialog.top_frame.grid_rowconfigure(0, weight=0)
+
     def save_files(self) -> None:
         from .filecontrol import filecontrol
 
