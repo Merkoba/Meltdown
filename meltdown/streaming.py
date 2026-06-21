@@ -1075,10 +1075,7 @@ class StreamHandler:
             if not self.models.get_api_keys(job, model, show_error=False):
                 return ""
 
-            gen_config = self.get_gen_config(
-                messages, model, tab_id=None, job=job
-            )
-
+            gen_config = self.get_gen_config(messages, model, tab_id=None, job=job)
             gen_config["stream"] = False
             gen_config.pop("tools", None)
             gen_config.pop("tool_choice", None)

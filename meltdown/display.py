@@ -1629,9 +1629,10 @@ class Display:
             if who == "user":
                 name = name_user
             elif who == "ai":
-                model = data.get("model", "")
+                if data:
+                    model = data.get("model", "")
 
-                if data and model and args.model_as_name and (not model.startswith("Script (")):
+                if model and args.model_as_name and (not model.startswith("Script (")):
                     name = utils.model_name(model)
 
                 if not name:

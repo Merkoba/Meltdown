@@ -1230,7 +1230,8 @@ class InputControl:
 
             if text:
                 menu.add(
-                    text=app.lang("menu_all_models"), command=lambda e: self.all_models()
+                    text=app.lang("menu_all_models"),
+                    command=lambda e: self.all_models(),
                 )
 
         menu.add(text="Fork", command=lambda e: self.fork())
