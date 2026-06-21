@@ -164,7 +164,7 @@ class Dialog:
         dialog = Dialog.get_by_id(id_)
 
         if dialog and dialog.textbox:
-            dialog.textbox.configure(font=font)
+            dialog.textbox.configure(font=font)  # type: ignore
 
     @staticmethod
     def show_dialog(

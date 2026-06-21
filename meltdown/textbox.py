@@ -31,7 +31,7 @@ class TextBox(TextInput):
         commands: Commands | None = None,
         show_cancel: bool = True,
         ok_label: str = "Ok",
-        font:tuple[str, int, str] | None = None,
+        font: tuple[str, int, str] | None = None,
         on_wheel_up: Callable[..., Any] | None = None,
         on_wheel_down: Callable[..., Any] | None = None,
         on_ctrl_plus: Callable[..., Any] | None = None,
@@ -77,11 +77,11 @@ class TextBox(TextInput):
         self.cmd_ok = cmd_ok
         self.cmd_cancel = cmd_cancel
         self.on_right_click = on_right_click
-        self.on_wheel_up = on_wheel_up
-        self.on_wheel_down = on_wheel_down
-        self.on_ctrl_plus = on_ctrl_plus
-        self.on_ctrl_minus = on_ctrl_minus
-        self.on_ctrl_zero = on_ctrl_zero
+        self.cmd_wheel_up = on_wheel_up
+        self.cmd_wheel_down = on_wheel_down
+        self.cmd_ctrl_plus = on_ctrl_plus
+        self.cmd_ctrl_minus = on_ctrl_minus
+        self.cmd_ctrl_zero = on_ctrl_zero
         self.text = text
         self.commands = commands
         self.show_cancel = show_cancel
@@ -290,36 +290,36 @@ class TextBox(TextInput):
         return "break"
 
     def on_wheel_up(self) -> str:
-        if self.on_wheel_up:
-            self.on_wheel_up()
+        if self.cmd_wheel_up:
+            self.cmd_wheel_up()
             return "break"
 
         return ""
 
     def on_wheel_down(self) -> str:
-        if self.on_wheel_down:
-            self.on_wheel_down()
+        if self.cmd_wheel_down:
+            self.cmd_wheel_down()
             return "break"
 
         return ""
 
     def on_ctrl_plus(self) -> str:
-        if self.on_ctrl_plus:
-            self.on_ctrl_plus()
+        if self.cmd_ctrl_plus:
+            self.cmd_ctrl_plus()
             return "break"
 
         return ""
 
     def on_ctrl_minus(self) -> str:
-        if self.on_ctrl_minus:
-            self.on_ctrl_minus()
+        if self.cmd_ctrl_minus:
+            self.cmd_ctrl_minus()
             return "break"
 
         return ""
 
     def on_ctrl_zero(self) -> str:
-        if self.on_ctrl_zero:
-            self.on_ctrl_zero()
+        if self.cmd_ctrl_zero:
+            self.cmd_ctrl_zero()
             return "break"
 
         return ""

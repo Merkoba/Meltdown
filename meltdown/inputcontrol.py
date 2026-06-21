@@ -1072,6 +1072,18 @@ class InputControl:
             tooltip=app.lang("tip_fix"),
         )
 
+        def wheel_up() -> None:
+            if not args.display_wheel:
+                return ""
+
+            inputcontrol.increase_font_write()
+
+        def wheel_down() -> None:
+            if not args.display_wheel:
+                return ""
+
+            inputcontrol.decrease_font_write()
+
         def increase_font() -> None:
             inputcontrol.increase_font_write()
 
@@ -1092,8 +1104,8 @@ class InputControl:
             on_hide=on_hide,
             commands=cmds,
             font=app.theme.font("write"),
-            on_wheel_up=increase_font,
-            on_wheel_down=decrease_font,
+            on_wheel_up=wheel_up,
+            on_wheel_down=wheel_down,
             on_ctrl_plus=increase_font,
             on_ctrl_minus=decrease_font,
             on_ctrl_zero=reset_font,
