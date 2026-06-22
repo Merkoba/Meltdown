@@ -1029,7 +1029,6 @@ class Display:
                 if args.keep_uselinks:
                     self.show_uselinks(tab_id)
 
-
         if to_bottom:
             self.to_bottom(tab_id)
 

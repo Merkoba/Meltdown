@@ -481,6 +481,4 @@ class Commands:
         return cmd, argument
 
 
-
-
 commands = Commands()
