@@ -326,6 +326,10 @@ class Scripts:
             script_path = self.get_script_path(name, folder)
 
         if not script_path:
+            folder = Path(app.here, "scripts")
+            script_path = self.get_script_path(name, folder)
+
+        if not script_path:
             display.print(f"Script `{name}` not found.", do_format=True)
             return
 
@@ -417,6 +421,14 @@ class Scripts:
 
     def open(self, name: str) -> None:
         script_path = self.get_script_path(name)
+
+        if not script_path:
+            folder = Path(".scripts")
+            script_path = self.get_script_path(name, folder)
+
+        if not script_path:
+            folder = Path(app.here, "scripts")
+            script_path = self.get_script_path(name, folder)
 
         if not script_path:
             return
