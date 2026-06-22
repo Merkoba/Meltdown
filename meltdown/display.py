@@ -67,7 +67,7 @@ class Tab:
         output_frame = tk.Frame(pcontent)
         output_frame.grid(row=1, column=0, sticky="nsew")
         output = Output(output_frame, self.tab_id)
-        bottom = Bottom(pcontent, self.tab_id)
+        bottom = Bottom(output_frame, self.tab_id)
 
         self.output = output
         self.find = find

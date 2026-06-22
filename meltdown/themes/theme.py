@@ -66,7 +66,7 @@ class Theme:
         self.dialog_background = "white"
         self.dialog_foreground = "black"
         self.dialog_border = "#4cc2af"
-        self.dialog_border_width = 8
+        self.dialog_border_width = 6
         self.dialog_border_width_dock = 4
         self.dialog_top_frame = "#F5F5F5"
         self.dialog_title_pady = 4
