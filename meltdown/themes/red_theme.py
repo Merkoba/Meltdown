@@ -47,7 +47,6 @@ class RedTheme(Theme):
         self.dialog_background = "#1e0b0b"
         self.dialog_foreground = "#ffe5e5"
         self.dialog_border = "#8b0000"
-        self.dialog_border_width = 2
         self.dialog_top_frame = "#2d1313"
         self.snippet_background = "#2d1313"
         self.snippet_foreground = "#ffe5e5"

@@ -47,7 +47,6 @@ class GreenTheme(Theme):
         self.dialog_background = "#0a170a"
         self.dialog_foreground = "#e5ffe5"
         self.dialog_border = "#228b22"
-        self.dialog_border_width = 2
         self.dialog_top_frame = "#142b14"
         self.snippet_background = "#142b14"
         self.snippet_foreground = "#e5ffe5"

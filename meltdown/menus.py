@@ -538,6 +538,16 @@ class Menu:
             self.focus()
             self.canvas.grab_set()
 
+            from .dialogs import Dialog
+
+            if not Dialog.dialog_stack:
+                from .display import display
+
+                out = display.get_current_output()
+
+                if out:
+                    out.dim()
+
         if selected:
             self.select_item(selected)
 
@@ -563,6 +573,13 @@ class Menu:
 
         if top_dialog:
             top_dialog.root.grab_set()
+        else:
+            from .display import display
+
+            out = display.get_current_output()
+
+            if out:
+                out.undim()
 
         Menu.hide_date = utils.now()
 

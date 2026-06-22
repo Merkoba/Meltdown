@@ -800,6 +800,13 @@ class Output(tk.Text):
         if to_bottom:
             self.to_bottom(True)
 
+    def dim(self) -> None:
+        self.tag_add("dim", "1.0", tk.END)
+        self.tag_raise("dim")
+
+    def undim(self) -> None:
+        self.tag_remove("dim", "1.0", tk.END)
+
     def reset(self) -> None:
         self.set_text("")
         self.snippets = []
@@ -1786,6 +1793,8 @@ class Output(tk.Text):
             background=app.theme.output_selection_background,
             foreground=app.theme.output_selection_foreground,
         )
+
+        self.tag_configure("dim", foreground="#777777")
 
         self.add_effects("bold")
         self.add_effects("italic")

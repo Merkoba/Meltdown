@@ -47,7 +47,6 @@ class GreyTheme(Theme):
         self.dialog_background = "#202020"
         self.dialog_foreground = "#e0e0e0"
         self.dialog_border = "#4d4d4d"
-        self.dialog_border_width = 2
         self.dialog_top_frame = "#2c2c2c"
         self.snippet_background = "#2c2c2c"
         self.snippet_foreground = "#e0e0e0"

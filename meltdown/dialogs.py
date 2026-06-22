@@ -816,14 +816,19 @@ class Dialog:
             from .display import display
 
             out = display.get_current_output()
-            parent = out.parent if out else app.main_frame
+            parent = out.parent.master if out else app.main_frame
             self.root = tk.Frame(parent, background=border)
             self.root.grid_columnconfigure(0, weight=1)
         else:
             self.root = tk.Frame(app.main_frame, background=border)
 
         self.main = tk.Frame(self.root, background=background)
-        bwidth = app.theme.dialog_border_width
+
+        if getattr(self, "docked", False):
+            bwidth = app.theme.dialog_border_width_dock
+        else:
+            bwidth = app.theme.dialog_border_width
+
         self.main.grid(row=0, column=0, padx=bwidth, pady=bwidth, sticky="nsew")
 
         if getattr(self, "docked", False):
@@ -892,7 +897,7 @@ class Dialog:
         self.root.update_idletasks()
 
         if getattr(self, "docked", False):
-            self.root.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(4, 0))
+            self.root.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(4, 0))
         else:
             self.root.place(relx=0.5, rely=0.5, anchor="center")
 
@@ -900,6 +905,14 @@ class Dialog:
         self.root.focus_set()
 
         if not getattr(self, "docked", False):
+            if len(Dialog.dialog_stack) == 1:
+                from .display import display
+
+                out = display.get_current_output()
+
+                if out:
+                    out.dim()
+
             self.do_grab()
 
     def do_grab(self) -> None:
@@ -945,6 +958,14 @@ class Dialog:
 
         if self in Dialog.dialog_stack:
             Dialog.dialog_stack.remove(self)
+
+        if not Dialog.dialog_stack:
+            from .display import display
+
+            out = display.get_current_output()
+
+            if out:
+                out.undim()
 
         if Dialog.dialog_stack:
             top = Dialog.dialog_stack[-1]

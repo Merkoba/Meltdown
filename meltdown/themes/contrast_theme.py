@@ -47,7 +47,6 @@ class ContrastTheme(Theme):
         self.dialog_background = "black"
         self.dialog_foreground = "white"
         self.dialog_border = "#00ffff"
-        self.dialog_border_width = 4
         self.dialog_top_frame = "black"
         self.snippet_background = "black"
         self.snippet_foreground = "white"

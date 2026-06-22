@@ -66,7 +66,8 @@ class Theme:
         self.dialog_background = "white"
         self.dialog_foreground = "black"
         self.dialog_border = "#4cc2af"
-        self.dialog_border_width = 4
+        self.dialog_border_width = 8
+        self.dialog_border_width_dock = 4
         self.dialog_top_frame = "#F5F5F5"
         self.dialog_title_pady = 4
         self.snippet_background = "#3D4555"
@@ -84,8 +85,8 @@ class Theme:
         self.menu_hover_foreground = "white"
         self.menu_disabled_background = "#E0E0E0"
         self.menu_disabled_foreground = "#7a7a7a"
-        self.menu_border = "#959595"
-        self.menu_border_width = 3
+        self.menu_border = "#4cc2af"
+        self.menu_border_width = 4
         self.menu_canvas_background = "white"
         self.menu_wrap_length = 480
         self.tab_normal_background = "#2B303B"

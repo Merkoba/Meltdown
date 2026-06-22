@@ -48,7 +48,6 @@ class YellowTheme(Theme):
         self.dialog_background = "#1a1a14"
         self.dialog_foreground = "#f2db48"
         self.dialog_border = "#f2db48"
-        self.dialog_border_width = 2
         self.dialog_top_frame = "#2a2a22"
         self.snippet_background = "#2a2a22"
         self.snippet_foreground = "#e6e6e6"

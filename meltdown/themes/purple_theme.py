@@ -47,7 +47,6 @@ class PurpleTheme(Theme):
         self.dialog_background = "#1f152b"
         self.dialog_foreground = "#e0d5ee"
         self.dialog_border = "#663399"
-        self.dialog_border_width = 2
         self.dialog_top_frame = "#2d1e3e"
         self.snippet_background = "#2d1e3e"
         self.snippet_foreground = "#e0d5ee"
