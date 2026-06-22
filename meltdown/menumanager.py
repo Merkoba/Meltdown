@@ -32,7 +32,6 @@ class MenuManager:
         self.url_menu: Any = None
         self.link_menu: Any = None
         self.custom_menu: Any = None
-        self.copy_menu: Any = None
         self.script_menu: Any = None
 
     @staticmethod
@@ -454,7 +453,7 @@ class ItemMenu:
         num_items = display.get_num_items()
 
         self.menu.add(
-            text=app.lang("menu_copy"), command=lambda e: self.parent.copy_menu.show(e)
+            text=app.lang("menu_copy"), command=lambda e: Output.copy_item()
         )
 
         self.menu.add(
@@ -694,54 +693,6 @@ class LinkMenu:
         else:
             return
 
-
-class CopyMenu:
-    def __init__(self, parent: MenuManager) -> None:
-        self.parent = parent
-        self.menu = Menu()
-
-    def make(self) -> None:
-        from .output import Output
-        from .display import display
-
-        self.menu.clear()
-        messages = display.has_messages()
-        ignored = display.is_ignored()
-        unmod = (not messages) or ignored
-
-        self.menu.add(
-            text=app.lang("menu_copy_all"),
-            command=lambda e: Output.copy_item(),
-            disabled=unmod,
-        )
-
-        self.menu.add(
-            text=app.lang("menu_copy_user"),
-            command=lambda e: Output.copy_item("user"),
-            disabled=unmod,
-        )
-
-        self.menu.add(
-            text=app.lang("menu_copy_ai"),
-            command=lambda e: Output.copy_item("ai"),
-            disabled=unmod,
-        )
-
-        self.menu.add(
-            text=app.lang("menu_copy_thoughts"),
-            command=lambda e: Output.copy_item("thoughts"),
-            disabled=unmod,
-        )
-
-    def show(self, event: Any = None) -> None:
-        self.make()
-
-        if event:
-            self.menu.show(event)
-        else:
-            widget = MenuManager.get_more_button()
-            self.menu.show(widget=widget)
-
     def last_item(self) -> None:
         from .output import Output
 
@@ -767,5 +718,4 @@ menumanager.selection_menu = SelectionMenu(menumanager)
 menumanager.url_menu = UrlMenu(menumanager)
 menumanager.link_menu = LinkMenu(menumanager)
 menumanager.custom_menu = CustomMenu(menumanager)
-menumanager.copy_menu = CopyMenu(menumanager)
 menumanager.script_menu = ScriptMenu(menumanager)

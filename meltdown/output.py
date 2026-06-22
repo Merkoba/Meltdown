@@ -138,7 +138,7 @@ class Output(tk.Text):
         itemops.action("info", tab_id=tab_id, number=arg)
 
     @staticmethod
-    def copy_item(who: str = "both", last: bool = False) -> None:
+    def copy_item(who: str | None = None, last: bool = False) -> None:
         output = Output.current_output()
 
         if not output:
@@ -148,8 +148,17 @@ class Output(tk.Text):
 
         if last:
             arg = "last"
+
+            if who is None:
+                who = "both"
         else:
             arg = str(Output.clicked_number)
+
+            if who is None:
+                who = Output.clicked_who
+
+        if not who:
+            who = "both"
 
         itemops.action("copy", tab_id=tab_id, number=arg, who=who)
 
