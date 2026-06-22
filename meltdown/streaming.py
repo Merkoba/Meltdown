@@ -7,6 +7,7 @@ import logging
 
 os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+os.environ["HF_TOKEN"] = "no_actual_token"
 warnings.filterwarnings("ignore", category=UserWarning, module="huggingface_hub.*")
 logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
 
