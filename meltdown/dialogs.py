@@ -837,7 +837,9 @@ class Dialog:
 
         self.header_frame = tk.Frame(self.container, background=background)
         self.header_frame.grid(row=0, column=0, sticky="ew", pady=(0, app.theme.dialog_title_pady))
-        self.header_frame.grid_columnconfigure(0, weight=1)
+        self.header_frame.grid_columnconfigure(0, uniform="sides")
+        self.header_frame.grid_columnconfigure(1, weight=1)
+        self.header_frame.grid_columnconfigure(2, uniform="sides")
         self.text_label = tk.Label(self.header_frame, text=text, font=app.theme.font())
 
         self.text_label.configure(
@@ -849,12 +851,12 @@ class Dialog:
                 self.text_label.configure(wraplength=e.width)
 
         self.text_label.bind("<Configure>", on_label_configure, add="+")
-        self.text_label.grid(row=0, column=0, sticky="nsew")
+        self.text_label.grid(row=0, column=1, sticky="nsew")
 
         if getattr(self, "docked", False):
             from .buttonbox import ButtonBox
             self.close_btn = ButtonBox(self.header_frame, text="×", command=self.hide, style="alt")
-            self.close_btn.grid(row=0, column=1, sticky="ne")
+            self.close_btn.grid(row=0, column=2, sticky="ne")
 
         if with_top_frame:
             self.top_frame = tk.Frame(self.container)
