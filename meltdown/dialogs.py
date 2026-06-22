@@ -814,6 +814,7 @@ class Dialog:
 
         if getattr(self, "docked", False):
             from .display import display
+
             out = display.get_current_output()
             parent = out.parent if out else app.main_frame
             self.root = tk.Frame(parent, background=border)
@@ -836,7 +837,11 @@ class Dialog:
             self.container.grid_columnconfigure(0, weight=1)
 
         self.header_frame = tk.Frame(self.container, background=background)
-        self.header_frame.grid(row=0, column=0, sticky="ew", pady=(0, app.theme.dialog_title_pady))
+
+        self.header_frame.grid(
+            row=0, column=0, sticky="ew", pady=(0, app.theme.dialog_title_pady)
+        )
+
         self.header_frame.grid_columnconfigure(0, uniform="sides")
         self.header_frame.grid_columnconfigure(1, weight=1)
         self.header_frame.grid_columnconfigure(2, uniform="sides")
@@ -855,7 +860,11 @@ class Dialog:
 
         if getattr(self, "docked", False):
             from .buttonbox import ButtonBox
-            self.close_btn = ButtonBox(self.header_frame, text="×", command=self.hide, style="alt")
+
+            self.close_btn = ButtonBox(
+                self.header_frame, text="×", command=self.hide, style="alt"
+            )
+
             self.close_btn.grid(row=0, column=2, sticky="ne")
 
         if with_top_frame:
@@ -975,7 +984,9 @@ class Dialog:
         num_cmds: int = 0,
         alt_cmd: Action | None = None,
     ) -> None:
-        button = widgetutils.get_button(self.buttons_frame, text, command, wraplength=500)
+        button = widgetutils.get_button(
+            self.buttons_frame, text, command, wraplength=500
+        )
 
         if alt_cmd:
             button.set_bind("<Button-2>", alt_cmd)

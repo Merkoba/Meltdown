@@ -258,7 +258,9 @@ class MeltdownAPI:
         """Get the value of an argument"""
         return getattr(args, key)
 
-    def choose(self, title: str, options: list[tuple[str, Any]], docked: bool = True) -> Any:
+    def choose(
+        self, title: str, options: list[tuple[str, Any]], docked: bool = True
+    ) -> Any:
         """Show a dialog with action buttons and execute the chosen option
         `options` should be a list of tuples in the form (text, function)
         If docked is True then the options appear at the bottom instead of as a modal
