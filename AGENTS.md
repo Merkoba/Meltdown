@@ -37,3 +37,9 @@ m = "another line"
 Also Don't use _these_type_of variables. Don't prepend _ to them.
 
 For instance don't do self._something, always do self.something.
+
+---
+
+scripts/* are extra python files, not part of the main program.
+
+They can do things different and they don't need translation.

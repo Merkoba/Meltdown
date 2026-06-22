@@ -149,16 +149,17 @@ def game_loop(api: Any, data: dict) -> None:
             background=True,
         )
 
+        if not gm_response_raw:
+            api.print("Error: The Game Master failed to respond. Stopping.")
+            break
+
         gm_data: dict[str, Any] = {}
 
         try:
             gm_data = json.loads(clean_json_response(gm_response_raw))
         except json.JSONDecodeError:
-            api.print(
-                "Error: The Game Master got confused. Let's try to proceed anyway."
-            )
-
-            gm_data = {"options": ["Continue"]}
+            api.print("Error: The Game Master failed to output valid JSON. Stopping.")
+            break
 
         for update in gm_data.get("fact_updates", []):
             data["facts"][update["key"]] = update["value"]
@@ -189,6 +190,10 @@ def game_loop(api: Any, data: dict) -> None:
             system="You are the Storyteller. Write evocative prose.",
             background=True,
         )
+
+        if not story_prose:
+            api.print("Error: The Storyteller failed to respond. Stopping.")
+            break
 
         api.print(story_prose)
 
