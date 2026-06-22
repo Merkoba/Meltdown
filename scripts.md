@@ -27,7 +27,9 @@ Here are the available functions you can use in your scripts:
 
 `choose(self, title: 'str', options: 'list[tuple[str, Any]]') -> 'Any'`
 
-Show a dialog to choose from options and execute the chosen option
+Show a dialog with action buttons and execute the chosen option
+
+`options` should be a list of tuples in the form (text, function)
 
 ---
 
