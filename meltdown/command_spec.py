@@ -1023,7 +1023,8 @@ class CommandSpec:
         self.add_cmd(
             "submit",
             "Submit the current text in the input box as a prompt",
-            lambda a=None: inputcontrol.submit(),
+            lambda a=None: inputcontrol.submit(text=a),
+            type=str,
         )
 
         self.add_cmd(
