@@ -100,7 +100,7 @@ class Snippet(tk.Frame):
         self.language = language
         self.header = tk.Frame(self)
         self.header.configure(background=app.theme.snippet_header_background)
-        self.wrap = language in ("Thoughts", "Prompt")
+        self.wrap = (not language) or (language in ("Thoughts", "Prompt"))
 
         if language:
             if language == "Thoughts":
@@ -129,7 +129,7 @@ class Snippet(tk.Frame):
         self.text_container = tk.Frame(self)
         self.text_container.configure(background=app.theme.snippet_background)
 
-        if (not language) or self.wrap:
+        if self.wrap:
             wrap_mode: Literal["none", "char", "word"] = "word"
         else:
             wrap_mode = "none"
@@ -206,6 +206,7 @@ class Snippet(tk.Frame):
         self.text.configure(foreground=app.theme.snippet_foreground)
         self.text.configure(font=app.theme.get_snippet_font())
         self.update_size()
+        self.text.bind("<Map>", lambda e: self.update_size(), add="+")
         self.setup_bindings()
 
     def update_theme(self) -> None:
@@ -252,6 +253,9 @@ class Snippet(tk.Frame):
         self.text.configure(state=state)  # type: ignore[call-overload]
 
     def update_size(self) -> None:
+        if not self.text.winfo_ismapped():
+            return
+
         try:
             char_width = self.text.tk.call(
                 "font", "measure", self.text.cget("font"), "0"
@@ -279,34 +283,9 @@ class Snippet(tk.Frame):
         self.text.configure(width=width_chars)
 
         if self.wrap:
-            num_lines = 0
-            safe_width = max(1, width_chars)
-
-            for line in self.content.split("\n"):
-                if not line:
-                    num_lines += 1
-                    continue
-
-                current_len = 0
-
-                for w in line.split(" "):
-                    word = w
-
-                    if current_len + len(word) > safe_width:
-                        if current_len > 0:
-                            num_lines += 1
-                            current_len = 0
-
-                        while len(word) > safe_width:
-                            num_lines += 1
-                            word = word[safe_width:]
-
-                        current_len = len(word) + 1
-                    else:
-                        current_len += len(word) + 1
-
-                num_lines += 1
-
+            self.text.update_idletasks()
+            res = self.text.count("1.0", "end - 1c", "displaylines")
+            num_lines = res[0] + 1 if res else 1
             self.text.configure(height=min(num_lines, self.max_lines))
 
     def overflowed(self) -> bool:
