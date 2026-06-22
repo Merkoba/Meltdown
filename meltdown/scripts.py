@@ -270,7 +270,9 @@ class MeltdownAPI:
 
                     if action_func:
                         try:
-                            has_parameters = bool(inspect.signature(action_func).parameters)
+                            has_parameters = bool(
+                                inspect.signature(action_func).parameters
+                            )
                         except (TypeError, ValueError):
                             has_parameters = False
 
@@ -296,6 +298,7 @@ class MeltdownAPI:
 
         app.root.after(0, show_dialog)
         return result_queue.get()
+
 
 class Scripts:
     def get_script_path(self, name: str) -> Path | None:
