@@ -259,7 +259,9 @@ class MeltdownAPI:
         return getattr(args, key)
 
     def choose(self, title: str, options: list[tuple[str, Any]]) -> Any:
-        """Show a dialog to choose from options and execute the chosen option"""
+        """Show a dialog with action buttons and execute the chosen option
+        `options` should be a list of tuples in the form (text, function)
+        """
         result_queue: queue.Queue[Any] = queue.Queue()
         cmds = Commands()
 
