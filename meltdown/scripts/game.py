@@ -3,12 +3,10 @@ import json
 import sqlite3
 from typing import Any
 
-
 def load_database() -> Any:
     if os.path.exists("game.sqlite"):
         conn = sqlite3.connect("game.sqlite")
         c = conn.cursor()
-
         c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='game_state'")
 
         if c.fetchone():
@@ -22,7 +20,6 @@ def load_database() -> Any:
         conn.close()
 
     return None
-
 
 def save_database(data: Any) -> None:
     conn = sqlite3.connect("game.sqlite")
@@ -40,30 +37,53 @@ def save_database(data: Any) -> None:
     conn.commit()
     conn.close()
 
+def clean_json_response(raw: str) -> str:
+    raw = raw.strip()
+
+    if raw.startswith("```json"):
+        raw = raw[7:]
+
+    if raw.startswith("```"):
+        raw = raw[3:]
+
+    if raw.endswith("```"):
+        raw = raw[:-3]
+
+    return raw.strip()
 
 def main(api: Any) -> None:
     data = load_database()
 
     if not data:
         api.print("Starting a new game...")
-        description = api.get_input("Describe the type of game you want to play")
+        description = api.get_input("Describe the type of game you want to play (e.g. sci-fi horror, cozy fantasy)")
+
+        if not description:
+            return
+
         title = api.get_input("What's the title of this game?")
-        name = api.get_input("What's your name?")
+
+        if not title:
+            return
+
+        name = api.get_input("What's your character's name?")
+
+        if not name:
+            return
 
         data = {
             "description": description,
             "title": title,
             "name": name,
-            "facts": [],
+            "facts": {},
             "interactions": [],
             "last_answer": "",
-            "preamble": """This is a text adventure game that uses AI.
-Each turn the Game Master updates the state of the world
-Then the Storyteller writes the next step of the story"""
+            "preamble": "This is a dynamic, highly immersive text adventure game.\nYou adapt to the player's choices to craft an unpredictable, engaging narrative.\nThe Game Master tracks the world state and facts, while the Storyteller weaves rich, evocative prose."
         }
 
         save_database(data)
 
+    game_loop(api, data)
 
 def game_loop(api: Any, data: dict) -> None:
     while True:
@@ -75,25 +95,13 @@ def game_loop(api: Any, data: dict) -> None:
             You are the Game Master.
 
             Title of the game: {data['title']}
-            Description: {data['description']}
+            Setting/Description: {data['description']}
             Player Name: {data['name']}
 
-            Set up the initial facts for this world.
-
-            Return exactly this JSON:
+            Set up the initial world state and facts. Be creative and introduce a compelling hook or conflict.
+            Make sure to format your output EXACTLY as the following JSON without any extra text:
             {{
-                "fact_updates": [{{"key": "some_key", "value": "some_value"}}],
-                "input_type": "continue"
-            }}
-
-            For example:
-
-            {{
-                "fact_updates": [
-                    {{"key": "location", "value": "a mysterious forest"}},
-                    {{"key": "time", "value": "dusk"}},
-                    {{"key": "weather", "value": "foggy"}}
-                ],
+                "fact_updates": [{{"key": "location", "value": "a mysterious forest"}}],
                 "input_type": "continue"
             }}
             """
@@ -105,18 +113,24 @@ def game_loop(api: Any, data: dict) -> None:
             Recent History: {json.dumps(data['interactions'][-3:])}
             Player Action: {data['last_answer']}
 
-            Update the facts and decide the next input type ('text', 'buttons', or 'continue').
-            If 'buttons', provide an array of 2 to 4 'options'.
-            Return exactly this JSON:
+            Analyze the player's action and update the facts of the world accordingly. Decide if the next interaction should be open-ended text input, or a multiple-choice selection.
+            If 'buttons', provide an array of 2 to 4 interesting 'options' that represent distinct approaches or choices.
+            Make sure to format your output EXACTLY as the following JSON without any extra text:
             {{
-                "fact_updates": [{{"key": "some_key", "value": "some_value"}}],
-                "input_type": "text",
+                "fact_updates": [{{"key": "time", "value": "night"}}],
+                "input_type": "buttons",
                 "options": ["Option 1", "Option 2"]
             }}
             """
 
-        gm_response_raw = api.generate(gm_prompt)
-        gm_data = json.loads(gm_response_raw)
+        gm_response_raw = api.prompt(text=gm_prompt, system="You are the Game Master. Only output raw JSON.", background=True)
+        gm_data = {}
+
+        try:
+            gm_data = json.loads(clean_json_response(gm_response_raw))
+        except json.JSONDecodeError:
+            api.print("Error: The Game Master got confused. Let's try to proceed anyway.")
+            gm_data = {"input_type": "text"}
 
         for update in gm_data.get("fact_updates", []):
             data["facts"][update["key"]] = update["value"]
@@ -129,7 +143,7 @@ def game_loop(api: Any, data: dict) -> None:
             Player Name: {data['name']}
             World Facts: {json.dumps(data['facts'])}
 
-            Write the opening paragraph of the adventure.
+            Write the vivid, engaging opening paragraph of the adventure. Establish the atmosphere, describe the immediate surroundings, and set up the initial situation for the player. Speak in the second person ("You are...").
             """
         else:
             story_prompt = f"""
@@ -139,10 +153,10 @@ def game_loop(api: Any, data: dict) -> None:
             Recent History: {json.dumps(data['interactions'][-3:])}
             Player Action: {data['last_answer']}
 
-            Write the next paragraph of the adventure based on the facts and the player's action.
+            Write the next paragraph of the adventure based on the facts and the player's action. Be highly descriptive, evoke the senses, and dynamically advance the narrative based on their choice. Keep the pacing tight and exciting. Speak in the second person ("You...").
             """
 
-        story_prose = api.generate(story_prompt)
+        story_prose = api.prompt(text=story_prompt, system="You are the Storyteller. Write evocative prose.", background=True)
         api.print(story_prose)
 
         data["interactions"].append({
@@ -151,13 +165,29 @@ def game_loop(api: Any, data: dict) -> None:
         })
 
         save_database(data)
-
         input_type = gm_data.get("input_type", "text")
 
         if input_type == "continue":
             data["last_answer"] = "The player waits to see what happens next."
         elif input_type == "buttons":
             options = gm_data.get("options", ["Continue"])
-            data["last_answer"] = api.get_options(options)
+
+            def make_callback(opt_text: str) -> Any:
+                return lambda: opt_text
+
+            choose_options = [(opt, make_callback(opt)) for opt in options]
+            choice = api.choose("What do you do?", choose_options)
+
+            if not choice:
+                api.print("Game ended by the player.")
+                break
+
+            data["last_answer"] = choice
         else:
-            data["last_answer"] = api.get_input("What do you do?")
+            answer = api.get_input("What do you do?")
+
+            if not answer:
+                api.print("Game ended by the player.")
+                break
+
+            data["last_answer"] = answer
