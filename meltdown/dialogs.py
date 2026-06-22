@@ -180,13 +180,30 @@ class Dialog:
         msgbox: str | None = None,
         toggles: dict[str, Any] | None = None,
         on_hide: Action | None = None,
+        vertical_buttons: bool = False,
     ) -> None:
         from .menus import Menu
+
+        if commands and not vertical_buttons:
+            total_len = sum(len(cmd.text) for cmd in commands.items)
+
+            if total_len > 40:
+                vertical_buttons = True
+            else:
+                for cmd in commands.items:
+                    if len(cmd.text) > 25:
+                        vertical_buttons = True
+                        break
 
         if use_entry or msgbox:
             top_frame = True
 
-        dialog = Dialog(text, top_frame=top_frame, on_hide=on_hide)
+        dialog = Dialog(
+            text,
+            top_frame=top_frame,
+            on_hide=on_hide,
+            vertical_buttons=vertical_buttons,
+        )
 
         # ------
 
@@ -679,9 +696,11 @@ class Dialog:
         top_frame: bool = False,
         id_: str = "",
         on_hide: Action | None = None,
+        vertical_buttons: bool = False,
     ) -> None:
         self.id = id_
         self.on_hide_event = on_hide
+        self.vertical_buttons = vertical_buttons
         self.buttons: list[ButtonBox] = []
         self.toggles: dict[str, tk.BooleanVar] | None = None
         self.toggle_cmds: list[Any] | None = None
@@ -698,6 +717,8 @@ class Dialog:
         self.modelbox: tk.Widget | None = None
         self.root.bind("<Left>", lambda e: self.left())
         self.root.bind("<Right>", lambda e: self.right())
+        self.root.bind("<Up>", lambda e: self.left())
+        self.root.bind("<Down>", lambda e: self.right())
         self.root.bind("<Return>", lambda e: self.enter())
 
         if Dialog.dialog_stack:
@@ -911,14 +932,20 @@ class Dialog:
         num = len(self.buttons)
         div = 3
 
-        if num_cmds > self.max_buttons:
+        if self.vertical_buttons:
+            row = num
+            column = 0
+            self.buttons_frame.grid_columnconfigure(0, weight=1)
+            button.grid(row=row, column=column, padx=6, pady=4, sticky="ew")
+        elif num_cmds > self.max_buttons:
             row = num // div
             column = num % div
+            button.grid(row=row, column=column, padx=6, pady=8)
         else:
             row = 0
             column = num
+            button.grid(row=row, column=column, padx=6, pady=8)
 
-        button.grid(row=row, column=column, padx=6, pady=8)
         self.buttons.append(button)
         self.root.bind(str(num + 1), lambda e: self.run_button_command(command, e))
 
