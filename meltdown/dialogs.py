@@ -388,17 +388,17 @@ class Dialog:
                         self.update()
                         dialog.root.focus_set()
 
-                cmd = ToggleCmd(var, t_name)
+                toggle_cmd = ToggleCmd(var, t_name)
                 btn_text = t_name
 
                 btn = widgetutils.get_button(
-                    dialog.toggles_frame, btn_text, command=cmd
+                    dialog.toggles_frame, btn_text, command=toggle_cmd
                 )
 
                 btn.configure(highlightthickness=2)
-                cmd.btn = btn
-                cmd.update()
-                dialog.toggle_cmds.append(cmd)
+                toggle_cmd.btn = btn
+                toggle_cmd.update()
+                dialog.toggle_cmds.append(toggle_cmd)
 
                 if tip:
                     ToolTip(btn, tip)

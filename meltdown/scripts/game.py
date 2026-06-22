@@ -8,6 +8,7 @@ def load_database() -> Any:
     if pathlib.Path("game.sqlite").exists():
         conn = sqlite3.connect("game.sqlite")
         c = conn.cursor()
+
         c.execute(
             "SELECT name FROM sqlite_master WHERE type='table' AND name='game_state'"
         )
@@ -148,7 +149,7 @@ def game_loop(api: Any, data: dict) -> None:
             background=True,
         )
 
-        gm_data = {}
+        gm_data: dict[str, Any] = {}
 
         try:
             gm_data = json.loads(clean_json_response(gm_response_raw))
