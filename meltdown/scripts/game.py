@@ -78,7 +78,7 @@ def main(api: Any) -> None:
             "facts": {},
             "interactions": [],
             "last_answer": "",
-            "preamble": "This is a dynamic, highly immersive text adventure game.\nYou adapt to the player's choices to craft an unpredictable, engaging narrative.\nThe Game Master tracks the world state and facts, while the Storyteller weaves rich, evocative prose."
+            "preamble": "This is a dynamic, highly immersive text adventure game.\nYou adapt to the player's choices to craft an unpredictable, engaging narrative.\nThe Game Master tracks the world state and facts, while the Storyteller weaves rich, evocative prose. Don't make the chapters too long, keep them around 1-3 paragraphs."
         }
 
         save_database(data)
