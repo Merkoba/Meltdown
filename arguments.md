@@ -3967,3 +3967,19 @@ The model responsible for spelling and grammar fixes
 Default: [Empty string]
 
 Type: str
+
+---
+
+### no-show-uselinks
+
+Don't show the uselinks in the intro
+
+Action: store_false
+
+---
+
+### no-keep-uselinks
+
+Don't keep the uselinks after the intro is removed
+
+Action: store_false
