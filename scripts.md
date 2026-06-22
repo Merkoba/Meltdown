@@ -23,6 +23,14 @@ Here are the available functions you can use in your scripts:
 
 ---
 
+### choose
+
+`choose(self, title: 'str', options: 'list[tuple[str, Any]]') -> 'Any'`
+
+Show a dialog to choose from options and return the chosen option
+
+---
+
 ### command
 
 `command(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
