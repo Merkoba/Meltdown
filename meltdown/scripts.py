@@ -16,7 +16,7 @@ from .utils import utils
 from .paths import paths
 from .display import display
 from .models import models
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .formats import formats
 from .commands import commands
 from .files import files
@@ -258,6 +258,44 @@ class MeltdownAPI:
         """Get the value of an argument"""
         return getattr(args, key)
 
+    def choose(self, title: str, options: list[tuple[str, Any]]) -> Any:
+        """Show a dialog to choose from options and return the chosen option"""
+        result_queue: queue.Queue[Any] = queue.Queue()
+        cmds = Commands()
+
+        def make_action(action_func: Any) -> Any:
+            def wrapper(ans: Any) -> None:
+                def run_action() -> None:
+                    res = None
+
+                    if action_func:
+                        try:
+                            has_parameters = bool(inspect.signature(action_func).parameters)
+                        except (TypeError, ValueError):
+                            has_parameters = False
+
+                        if has_parameters:
+                            res = action_func(ans)
+                        else:
+                            res = action_func()
+
+                    result_queue.put(res)
+
+                threading.Thread(target=run_action, daemon=True).start()
+
+            return wrapper
+
+        for opt in options:
+            cmds.add(opt[0], make_action(opt[1]))
+
+        def on_hide() -> None:
+            result_queue.put(None)
+
+        def show_dialog() -> None:
+            Dialog.show_dialog(title, cmds, on_hide=on_hide)
+
+        app.root.after(0, show_dialog)
+        return result_queue.get()
 
 class Scripts:
     def get_script_path(self, name: str) -> Path | None:

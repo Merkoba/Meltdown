@@ -44,6 +44,7 @@ class Command:
             }
 
             if not self.no_hide:
+                dialog.on_hide_event = None
                 dialog.hide()
 
             func(ans)
@@ -178,13 +179,14 @@ class Dialog:
         image_width: int = 270,
         msgbox: str | None = None,
         toggles: dict[str, Any] | None = None,
+        on_hide: Action | None = None,
     ) -> None:
         from .menus import Menu
 
         if use_entry or msgbox:
             top_frame = True
 
-        dialog = Dialog(text, top_frame=top_frame)
+        dialog = Dialog(text, top_frame=top_frame, on_hide=on_hide)
 
         # ------
 

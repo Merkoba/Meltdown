@@ -23,7 +23,7 @@ class ParametersPrompt:
             "parameters",
             app.lang("title_parameters"),
             lambda a: self.action(a),
-            value=config.get_auto("parameters"),
+            value=config.parameters,
             start_maximized=maxed,
             on_right_click=self.on_right_click,
             commands=cmds,
@@ -62,7 +62,7 @@ class ParametersPrompt:
         menu.show(event)
 
     def reset(self, textbox: TextBox) -> None:
-        config.set("parameters", "auto")
+        config.reset_one("parameters")
         value = config.get_default("parameters")
         textbox.set_text(value)
         textbox.focus_end()
