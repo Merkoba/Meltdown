@@ -451,10 +451,7 @@ class ItemMenu:
 
         self.menu.clear()
         num_items = display.get_num_items()
-
-        self.menu.add(
-            text=app.lang("menu_copy"), command=lambda e: Output.copy_item()
-        )
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_item())
 
         self.menu.add(
             text=app.lang("menu_select"), command=lambda e: Output.select_item()

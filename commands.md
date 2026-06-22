@@ -980,12 +980,6 @@ Perform a web search using the currently selected text
 
 ---
 
-### copymenu
-
-Open a menu to copy specific attributes of the last message item
-
----
-
 ### copy
 
 Copy both the user prompt and AI response from the last exchange
