@@ -684,8 +684,9 @@ class Dialog:
 
     @staticmethod
     def hide_all() -> None:
-        while Dialog.dialog_stack:
-            Dialog.dialog_stack[-1].hide()
+        for dialog in list(Dialog.dialog_stack):
+            if not getattr(dialog, "docked", False):
+                dialog.hide()
 
     @staticmethod
     def focus_all() -> None:
@@ -776,6 +777,12 @@ class Dialog:
             background=background, foreground=foreground, font=app.theme.font()
         )
 
+        if hasattr(self, "header_frame"):
+            self.header_frame.configure(background=background)
+
+        if hasattr(self, "close_btn"):
+            self.close_btn.update_theme()
+
         if hasattr(self, "top_frame"):
             self.top_frame.configure(background=app.theme.dialog_top_frame)
 
@@ -810,24 +817,39 @@ class Dialog:
             out = display.get_current_output()
             parent = out.parent if out else app.main_frame
             self.root = tk.Frame(parent, background=border)
+            self.root.grid_columnconfigure(0, weight=1)
         else:
             self.root = tk.Frame(app.main_frame, background=border)
 
         self.main = tk.Frame(self.root, background=background)
         bwidth = app.theme.dialog_border_width
         self.main.grid(row=0, column=0, padx=bwidth, pady=bwidth, sticky="nsew")
+
+        if getattr(self, "docked", False):
+            self.main.grid_columnconfigure(0, weight=1)
+
         self.root.lift()
         self.container = tk.Frame(self.main, padx=10, pady=4, background=background)
         self.container.grid(row=0, column=0, sticky="nsew")
-        self.text_label = tk.Label(self.container, text=text, font=app.theme.font())
+
+        if getattr(self, "docked", False):
+            self.container.grid_columnconfigure(0, weight=1)
+
+        self.header_frame = tk.Frame(self.container, background=background)
+        self.header_frame.grid(row=0, column=0, sticky="ew", pady=(0, app.theme.dialog_title_pady))
+        self.header_frame.grid_columnconfigure(0, weight=1)
+        self.text_label = tk.Label(self.header_frame, text=text, font=app.theme.font())
 
         self.text_label.configure(
             wraplength=500, background=background, foreground=foreground
         )
 
-        self.text_label.grid(
-            row=0, column=0, sticky="nsew", pady=(0, app.theme.dialog_title_pady)
-        )
+        self.text_label.grid(row=0, column=0, sticky="nsew")
+
+        if getattr(self, "docked", False):
+            from .buttonbox import ButtonBox
+            self.close_btn = ButtonBox(self.header_frame, text="×", command=self.hide, style="alt")
+            self.close_btn.grid(row=0, column=1, sticky="ne")
 
         if with_top_frame:
             self.top_frame = tk.Frame(self.container)
@@ -842,8 +864,8 @@ class Dialog:
         self.buttons_frame.grid(row=4, column=0)
 
         def bind(widget: tk.Widget | tk.Toplevel) -> None:
-            widget.bind("<Escape>", lambda e: self.hide())
-            widget.bind("<ButtonPress-1>", lambda e: Menu.hide_all())
+            widget.bind("<Escape>", lambda e: self.hide(), add="+")
+            widget.bind("<ButtonPress-1>", lambda e: Menu.hide_all(), add="+")
 
             for child in widget.winfo_children():
                 bind(child)
