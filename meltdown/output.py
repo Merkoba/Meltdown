@@ -13,6 +13,7 @@ from .gestures import Gestures
 from .autoscroll import autoscroll
 from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol
+from .commands import commands
 from .itemops import itemops
 from .dialogs import Dialog
 from .menus import Menu
@@ -1967,7 +1968,12 @@ class Output(tk.Text):
         if not text:
             return
 
-        models.prompt(text, self.tab_id)
+        cmd, arguments = commands.split_command(text)
+
+        if cmd:
+            commands.run(cmd, arguments)
+        else:
+            models.prompt(text, self.tab_id)
 
     def tablink_click(self, event: Any) -> None:
         from .display import display

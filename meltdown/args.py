@@ -443,6 +443,8 @@ class Args:
         self.max_text_insert = 0
         self.fixer_model = ""
         self.language = "english"
+        self.show_uselinks = True
+        self.keep_uselinks = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -564,6 +566,8 @@ class Args:
             ("no_prompt_snippets", "prompt_snippets"),
             ("no_submit_on_enter", "submit_on_enter"),
             ("no_write_prompt_on_newline", "write_prompt_on_newline"),
+            ("no_show_uselinks", "show_uselinks"),
+            ("no_keep_uselinks", "keep_uselinks"),
         ]
 
         for r_item in other_name:

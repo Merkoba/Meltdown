@@ -139,7 +139,10 @@ class App:
             app.lang("intro_about"),
         ]
 
-        if uselinks:
+        self.uselinks = []
+
+        if uselinks and args.show_uselinks:
+            self.uselinks = uselinks.copy()
             uselinks.insert(0, "")
             self.intro.extend(uselinks)
 

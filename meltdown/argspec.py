@@ -2578,3 +2578,15 @@ A signals file can look like this:
             type=str,
             info="The model responsible for spelling and grammar fixes",
         )
+
+        self.add_argument(
+            "no_show_uselinks",
+            action="store_false",
+            info="Don't show the uselinks in the intro",
+        )
+
+        self.add_argument(
+            "no_keep_uselinks",
+            action="store_false",
+            info="Don't keep the uselinks after the intro is removed",
+        )

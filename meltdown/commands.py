@@ -462,5 +462,25 @@ class Commands:
 
         models.stream(obj)
 
+    def split_command(self, text: str) -> tuple[str, str | None]:
+        if not text:
+            return "", None
+
+        prefix = args.command_prefix
+
+        if not text.startswith(prefix):
+            return "", None
+
+        split = text[len(prefix) :].split(maxsplit=1)
+        cmd = split[0]
+        argument = split[1] if len(split) > 1 else None
+
+        if cmd not in self.commands and cmd not in self.aliases:
+            return "", None
+
+        return cmd, argument
+
+
+
 
 commands = Commands()

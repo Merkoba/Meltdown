@@ -396,16 +396,27 @@ class Display:
         self.loading_tab_id = ""
 
     def show_header(self, tab_id: str) -> None:
+        if not args.show_header:
+            return
+
         tabconvo = self.get_tab_convo(tab_id)
 
         if not tabconvo:
             return
 
-        if not args.show_header:
-            return
-
         nice_date = utils.to_date(tabconvo.convo.created)
         self.print(nice_date, tab_id=tab_id, modified=False)
+
+    def show_uselinks(self, tab_id: str) -> None:
+        if not args.show_uselinks:
+            return
+
+        tabconvo = self.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return
+
+        self.print("\n".join(app.uselinks))
 
     def get_current_tab(self) -> Tab | None:
         if hasattr(self, "current_tab_object"):
@@ -1014,6 +1025,10 @@ class Display:
 
                 if args.show_header:
                     self.show_header(tab_id)
+
+                if args.keep_uselinks:
+                    self.show_uselinks(tab_id)
+
 
         if to_bottom:
             self.to_bottom(tab_id)
