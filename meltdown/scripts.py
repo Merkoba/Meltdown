@@ -258,9 +258,10 @@ class MeltdownAPI:
         """Get the value of an argument"""
         return getattr(args, key)
 
-    def choose(self, title: str, options: list[tuple[str, Any]]) -> Any:
+    def choose(self, title: str, options: list[tuple[str, Any]], docked: bool = True) -> Any:
         """Show a dialog with action buttons and execute the chosen option
         `options` should be a list of tuples in the form (text, function)
+        If docked is True then the options appear at the bottom instead of as a modal
         """
         result_queue: queue.Queue[Any] = queue.Queue()
         cmds = Commands()
@@ -296,7 +297,7 @@ class MeltdownAPI:
             result_queue.put(None)
 
         def show_dialog() -> None:
-            Dialog.show_dialog(title, cmds, on_hide=on_hide)
+            Dialog.show_dialog(title, cmds, on_hide=on_hide, docked=docked)
 
         app.root.after(0, show_dialog)
         return result_queue.get()

@@ -181,6 +181,7 @@ class Dialog:
         toggles: dict[str, Any] | None = None,
         on_hide: Action | None = None,
         vertical_buttons: bool = False,
+        docked: bool = False,
     ) -> None:
         from .menus import Menu
 
@@ -203,6 +204,7 @@ class Dialog:
             top_frame=top_frame,
             on_hide=on_hide,
             vertical_buttons=vertical_buttons,
+            docked=docked,
         )
 
         # ------
@@ -697,10 +699,12 @@ class Dialog:
         id_: str = "",
         on_hide: Action | None = None,
         vertical_buttons: bool = False,
+        docked: bool = False,
     ) -> None:
         self.id = id_
         self.on_hide_event = on_hide
         self.vertical_buttons = vertical_buttons
+        self.docked = docked
         self.buttons: list[ButtonBox] = []
         self.toggles: dict[str, tk.BooleanVar] | None = None
         self.toggle_cmds: list[Any] | None = None
@@ -750,7 +754,10 @@ class Dialog:
             except tk.TclError:
                 pass
 
-        self.click_bind_id = app.root.bind("<ButtonPress-1>", on_click, add="+")
+        self.click_bind_id = ""
+
+        if not getattr(self, "docked", False):
+            self.click_bind_id = app.root.bind("<ButtonPress-1>", on_click, add="+")
 
     @classmethod
     def update_all_themes(cls) -> None:
@@ -797,7 +804,15 @@ class Dialog:
         background = app.theme.dialog_background
         foreground = app.theme.dialog_foreground
         border = app.theme.dialog_border
-        self.root = tk.Frame(app.main_frame, background=border)
+
+        if getattr(self, "docked", False):
+            from .display import display
+            out = display.get_current_output()
+            parent = out.parent if out else app.main_frame
+            self.root = tk.Frame(parent, background=border)
+        else:
+            self.root = tk.Frame(app.main_frame, background=border)
+
         self.main = tk.Frame(self.root, background=background)
         bwidth = app.theme.dialog_border_width
         self.main.grid(row=0, column=0, padx=bwidth, pady=bwidth, sticky="nsew")
@@ -837,10 +852,17 @@ class Dialog:
 
     def show(self) -> None:
         self.root.update_idletasks()
-        self.root.place(relx=0.5, rely=0.5, anchor="center")
+
+        if getattr(self, "docked", False):
+            self.root.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(4, 0))
+        else:
+            self.root.place(relx=0.5, rely=0.5, anchor="center")
+
         self.root.lift()
         self.root.focus_set()
-        self.do_grab()
+
+        if not getattr(self, "docked", False):
+            self.do_grab()
 
     def do_grab(self) -> None:
         if not self.root.winfo_exists():
