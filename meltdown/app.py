@@ -1002,14 +1002,6 @@ class App:
                 self.close_enabled = True
                 widgets.enable_close_button()
 
-            if (not display.is_modified()) or display.is_ignored():
-                if self.clear_enabled:
-                    self.clear_enabled = False
-                    widgets.disable_clear_button()
-            elif not self.clear_enabled:
-                self.clear_enabled = True
-                widgets.enable_clear_button()
-
     def on_stop_requested(self) -> None:
         from .widgets import widgets
 

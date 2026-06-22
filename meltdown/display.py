@@ -697,9 +697,7 @@ class Display:
         if tabconvo.convo.id.startswith("ignore"):
             return
 
-        if not tabconvo.convo.items:
-            if not tabconvo.tab.modified:
-                return
+        ptab_id = tabconvo.tab.tab_id
 
         def action() -> None:
             if not tabconvo:
@@ -708,13 +706,18 @@ class Display:
             session.clear(tabconvo.tab.conversation_id)
             self.reset_tab(tabconvo.tab)
 
+            if args.keep_uselinks:
+                self.show_uselinks(ptab_id)
+
             if args.auto_name:
                 name = utils.random_word()
                 name = name.capitalize()
-                self.do_rename_tab(tabconvo.tab.tab_id, name, is_auto=True)
+                self.do_rename_tab(ptab_id, name, is_auto=True)
                 tabconvo.tab.named = False
 
-        if force or (not args.confirm_clear) or self.tab_is_empty(tabconvo.tab.tab_id):
+            self.format_text(ptab_id, mode="all", force=True)
+
+        if force or (not args.confirm_clear) or self.tab_is_empty(ptab_id):
             action()
             return
 

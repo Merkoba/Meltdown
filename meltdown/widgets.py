@@ -611,14 +611,6 @@ class Widgets:
         if app.exists():
             self.close_button.set_style("disabled")
 
-    def enable_clear_button(self) -> None:
-        if app.exists():
-            self.clear_button.set_style("normal")
-
-    def disable_clear_button(self) -> None:
-        if app.exists():
-            self.clear_button.set_style("disabled")
-
     def enable_top_button(self) -> None:
         if app.exists():
             self.top_button.set_style("normal")

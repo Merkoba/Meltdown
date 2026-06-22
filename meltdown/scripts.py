@@ -303,19 +303,27 @@ class MeltdownAPI:
 
 
 class Scripts:
-    def get_script_path(self, name: str) -> Path | None:
+    def get_script_path(self, name: str, folder: Path | None = None) -> Path | None:
+        if folder is None:
+            folder = paths.scripts
+
         script_path = None
         target_name = f"{name.lower()}.py"
 
-        for file in paths.scripts.iterdir():
-            if file.is_file() and (file.name.lower() == target_name):
-                script_path = file
-                break
+        if folder.exists() and folder.is_dir():
+            for file in folder.iterdir():
+                if file.is_file() and (file.name.lower() == target_name):
+                    script_path = file
+                    break
 
         return script_path
 
     def run(self, name: str) -> None:
         script_path = self.get_script_path(name)
+
+        if not script_path:
+            folder = Path(".scripts")
+            script_path = self.get_script_path(name, folder)
 
         if not script_path:
             display.print(f"Script `{name}` not found.", do_format=True)
