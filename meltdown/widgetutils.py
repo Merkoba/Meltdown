@@ -99,8 +99,9 @@ class WidgetUtils:
         command: Command = None,
         style: str | None = None,
         width: int | None = None,
+        wraplength: int = 0,
     ) -> ButtonBox:
-        return ButtonBox(parent, text, command, style=style, width=width)
+        return ButtonBox(parent, text, command, style=style, width=width, wraplength=wraplength)
 
     def run_command(self, command: Command, event: Any) -> None:
         if not command:
@@ -118,12 +119,13 @@ class WidgetUtils:
         command: Command = None,
         style: str | None = None,
         width: int | None = None,
+        wraplength: int = 0,
     ) -> ButtonBox:
         if args.short_buttons:
             text = utils.shorten(text)
 
         widget = self.get_button(
-            frame_data.frame, text, command, style=style, width=width
+            frame_data.frame, text, command, style=style, width=width, wraplength=wraplength
         )
 
         self.do_grid(

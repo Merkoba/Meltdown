@@ -20,6 +20,7 @@ class ButtonBox(tk.Frame):
         when: str | None = None,
         style: str | None = None,
         width: int | None = None,
+        wraplength: int = 0,
     ) -> None:
         super().__init__(parent)
         self.text = text
@@ -29,6 +30,7 @@ class ButtonBox(tk.Frame):
         when = when if when else "<ButtonRelease-1>"
         self.custom_width = width is not None
         self.width = width if width else app.theme.button_width
+        self.wraplength = wraplength
         self.command = command
         self.make()
         self.set_style(style)
@@ -51,6 +53,17 @@ class ButtonBox(tk.Frame):
         self.label = tk.Label(
             self, text=text, font=app.theme.font("button"), padx=padx, pady=pady
         )
+
+        if self.wraplength > 0:
+            self.label.configure(wraplength=self.wraplength)
+
+            def on_configure(e: Any) -> None:
+                width = e.width - (padx * 2)
+
+                if width > 10:
+                    self.label.configure(wraplength=width)
+
+            self.bind("<Configure>", on_configure, add="+")
 
         self.label.grid(sticky="nsew")
         self.grid_columnconfigure(0, weight=1)

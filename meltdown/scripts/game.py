@@ -54,6 +54,15 @@ def clean_json_response(raw: str) -> str:
 def main(api: Any) -> None:
     data = load_database()
 
+    if data:
+        options = [("Continue", lambda: "continue"), ("New Game", lambda: "new")]
+        choice = api.choose("A saved game was found.", options)
+
+        if choice == "new":
+            data = None
+        elif not choice:
+            return
+
     if not data:
         api.print("Starting a new game...")
         description = api.get_input("Describe the type of game you want to play (e.g. sci-fi horror, cozy fantasy)")
@@ -78,7 +87,7 @@ def main(api: Any) -> None:
             "facts": {},
             "interactions": [],
             "last_answer": "",
-            "preamble": "This is a dynamic, highly immersive text adventure game.\nYou adapt to the player's choices to craft an unpredictable, engaging narrative.\nThe Game Master tracks the world state and facts, while the Storyteller weaves rich, evocative prose. Don't make the chapters too long, keep them around 1-3 paragraphs."
+            "preamble": "This is a dynamic, highly immersive text adventure game.\nYou adapt to the player's choices to craft an unpredictable, engaging narrative.\nThe Game Master tracks the world state and facts, while the Storyteller weaves rich, evocative prose. Don't make the chapters too long, keep them around 1-2 paragraphs."
         }
 
         save_database(data)
@@ -99,10 +108,11 @@ def game_loop(api: Any, data: dict) -> None:
             Player Name: {data['name']}
 
             Set up the initial world state and facts. Be creative and introduce a compelling hook or conflict.
+            Provide an array of 2 to 4 interesting 'options' for the player's first action.
             Make sure to format your output EXACTLY as the following JSON without any extra text:
             {{
                 "fact_updates": [{{"key": "location", "value": "a mysterious forest"}}],
-                "input_type": "continue"
+                "options": ["Look around", "Call for help"]
             }}
             """
         else:
@@ -113,12 +123,11 @@ def game_loop(api: Any, data: dict) -> None:
             Recent History: {json.dumps(data['interactions'][-3:])}
             Player Action: {data['last_answer']}
 
-            Analyze the player's action and update the facts of the world accordingly. Decide if the next interaction should be open-ended text input, or a multiple-choice selection.
-            If 'buttons', provide an array of 2 to 4 interesting 'options' that represent distinct approaches or choices.
+            Analyze the player's action and update the facts of the world accordingly.
+            Provide an array of 2 to 4 interesting 'options' that represent distinct approaches or choices for the player's next action.
             Make sure to format your output EXACTLY as the following JSON without any extra text:
             {{
                 "fact_updates": [{{"key": "time", "value": "night"}}],
-                "input_type": "buttons",
                 "options": ["Option 1", "Option 2"]
             }}
             """
@@ -130,7 +139,7 @@ def game_loop(api: Any, data: dict) -> None:
             gm_data = json.loads(clean_json_response(gm_response_raw))
         except json.JSONDecodeError:
             api.print("Error: The Game Master got confused. Let's try to proceed anyway.")
-            gm_data = {"input_type": "text"}
+            gm_data = {"options": ["Continue"]}
 
         for update in gm_data.get("fact_updates", []):
             data["facts"][update["key"]] = update["value"]
@@ -165,29 +174,16 @@ def game_loop(api: Any, data: dict) -> None:
         })
 
         save_database(data)
-        input_type = gm_data.get("input_type", "text")
+        options = gm_data.get("options", ["Continue"])
 
-        if input_type == "continue":
-            data["last_answer"] = "The player waits to see what happens next."
-        elif input_type == "buttons":
-            options = gm_data.get("options", ["Continue"])
+        def make_callback(opt_text: str) -> Any:
+            return lambda: opt_text
 
-            def make_callback(opt_text: str) -> Any:
-                return lambda: opt_text
+        choose_options = [(opt, make_callback(opt)) for opt in options]
+        choice = api.choose("What do you do?", choose_options)
 
-            choose_options = [(opt, make_callback(opt)) for opt in options]
-            choice = api.choose("What do you do?", choose_options)
+        if not choice:
+            api.print("Game ended by the player.")
+            break
 
-            if not choice:
-                api.print("Game ended by the player.")
-                break
-
-            data["last_answer"] = choice
-        else:
-            answer = api.get_input("What do you do?")
-
-            if not answer:
-                api.print("Game ended by the player.")
-                break
-
-            data["last_answer"] = answer
+        data["last_answer"] = choice

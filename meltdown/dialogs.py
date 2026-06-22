@@ -844,6 +844,11 @@ class Dialog:
             wraplength=500, background=background, foreground=foreground
         )
 
+        def on_label_configure(e: Any) -> None:
+            if e.width > 100:
+                self.text_label.configure(wraplength=e.width)
+
+        self.text_label.bind("<Configure>", on_label_configure, add="+")
         self.text_label.grid(row=0, column=0, sticky="nsew")
 
         if getattr(self, "docked", False):
@@ -968,7 +973,7 @@ class Dialog:
         num_cmds: int = 0,
         alt_cmd: Action | None = None,
     ) -> None:
-        button = widgetutils.get_button(self.buttons_frame, text, command)
+        button = widgetutils.get_button(self.buttons_frame, text, command, wraplength=500)
 
         if alt_cmd:
             button.set_bind("<Button-2>", alt_cmd)
