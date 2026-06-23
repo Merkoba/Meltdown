@@ -160,8 +160,10 @@ class Table(tk.Frame):
 
     def dim(self) -> None:
         for child in self.header.winfo_children():
-            if hasattr(child, "dim"):
-                child.dim()  # type: ignore
+            dim_method = getattr(child, "dim", None)
+
+            if callable(dim_method):
+                dim_method()
 
         for cell in self.cells:
             cell.configure(foreground="#777777")

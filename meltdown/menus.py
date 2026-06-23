@@ -597,7 +597,9 @@ class Menu:
                     Dialog.undim_timer = None
 
                     curr_non_docked = [
-                        d for d in Dialog.dialog_stack if not getattr(d, "docked", False)
+                        d
+                        for d in Dialog.dialog_stack
+                        if not getattr(d, "docked", False)
                     ]
 
                     if not curr_non_docked and not Menu.current_menu:

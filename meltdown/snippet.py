@@ -268,17 +268,21 @@ class Snippet(tk.Frame):
         self.text.tag_add("dim", "1.0", tk.END)
         self.text.tag_raise("dim")
         self.text.tag_configure("dim", foreground="#777777")
-        
+
         for child in self.header.winfo_children():
-            if hasattr(child, "dim"):
-                child.dim()  # type: ignore
+            dim_method = getattr(child, "dim", None)
+
+            if callable(dim_method):
+                dim_method()
 
     def undim(self) -> None:
         self.text.tag_remove("dim", "1.0", tk.END)
 
         for child in self.header.winfo_children():
-            if hasattr(child, "undim"):
-                child.undim()  # type: ignore
+            undim_method = getattr(child, "undim", None)
+
+            if callable(undim_method):
+                undim_method()
 
     def update_size(self) -> None:
         if not self.text.winfo_ismapped():

@@ -972,9 +972,7 @@ class Dialog:
         if self in Dialog.dialog_stack:
             Dialog.dialog_stack.remove(self)
 
-        non_docked = [
-            d for d in Dialog.dialog_stack if not getattr(d, "docked", False)
-        ]
+        non_docked = [d for d in Dialog.dialog_stack if not getattr(d, "docked", False)]
 
         if not non_docked:
             out = display.get_current_output()
@@ -990,7 +988,9 @@ class Dialog:
                     Dialog.undim_timer = None
 
                     curr_non_docked = [
-                        d for d in Dialog.dialog_stack if not getattr(d, "docked", False)
+                        d
+                        for d in Dialog.dialog_stack
+                        if not getattr(d, "docked", False)
                     ]
 
                     if not curr_non_docked:
