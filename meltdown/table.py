@@ -29,7 +29,6 @@ class Table(tk.Frame):
         self.header = tk.Frame(self, cursor="arrow")
         self.header.configure(background=app.theme.snippet_header_background)
         self.header_copy_text = SnippetButton(self.header, app.lang("menu_copy_text"))
-        self.header_copy_text.configure(cursor="arrow")
 
         self.header_copy_text.bind(
             "<Button-1>", lambda e: utils.copy(self.content), add="+"
@@ -37,19 +36,15 @@ class Table(tk.Frame):
 
         self.header_copy_text.pack(side=tk.RIGHT)
         self.header_copy_tsv = SnippetButton(self.header, app.lang("menu_copy_tsv"))
-        self.header_copy_tsv.configure(cursor="arrow")
         self.header_copy_tsv.bind("<Button-1>", lambda e: self.copy_tsv(), add="+")
         self.header_copy_tsv.pack(side=tk.RIGHT)
         self.header_copy_json = SnippetButton(self.header, app.lang("menu_copy_json"))
-        self.header_copy_json.configure(cursor="arrow")
         self.header_copy_json.bind("<Button-1>", lambda e: self.copy_json(), add="+")
         self.header_copy_json.pack(side=tk.RIGHT)
         self.header_pipe = SnippetButton(self.header, "Pipe")
-        self.header_pipe.configure(cursor="arrow")
         self.header_pipe.bind("<Button-1>", lambda e: self.pipe(), add="+")
         self.header_pipe.pack(side=tk.RIGHT)
         self.header_view = SnippetLabel(self.header, app.lang("table_data"))
-        self.header_view.configure(cursor="arrow")
         self.header_view.pack(side=tk.LEFT)
 
         if args.table_headers:
@@ -162,6 +157,17 @@ class Table(tk.Frame):
                     cell_idx += 1
 
                 row_count += 1
+
+    def dim(self) -> None:
+        for child in self.header.winfo_children():
+            if hasattr(child, "dim"):
+                child.dim()  # type: ignore
+
+        for cell in self.cells:
+            cell.configure(foreground="#777777")
+
+    def undim(self) -> None:
+        self.update_theme()
 
     def setup_bindings(self) -> None:
         scroll_widgets = (

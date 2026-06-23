@@ -43,9 +43,13 @@ class SnippetLabel(tk.Label):
         font = app.theme.get_output_font(True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
-        self.configure(font=font)
-        self.configure(foreground=fg_color)
         self.configure(background=bg_color)
+
+    def dim(self) -> None:
+        self.configure(foreground="#777777")
+
+    def undim(self) -> None:
+        self.configure(foreground=app.theme.snippet_header_foreground)
 
 
 class SnippetButton(tk.Label):
@@ -88,9 +92,13 @@ class SnippetButton(tk.Label):
         font = app.theme.get_output_font(True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
-        self.configure(font=font)
-        self.configure(foreground=fg_color)
         self.configure(background=bg_color)
+
+    def dim(self) -> None:
+        self.configure(foreground="#777777")
+
+    def undim(self) -> None:
+        self.configure(foreground=app.theme.snippet_header_foreground)
 
 
 class Snippet(tk.Frame):
@@ -251,6 +259,22 @@ class Snippet(tk.Frame):
             insert()
 
         self.text.configure(state=state)  # type: ignore[call-overload]
+
+    def dim(self) -> None:
+        self.text.tag_add("dim", "1.0", tk.END)
+        self.text.tag_raise("dim")
+        self.text.tag_configure("dim", foreground="#777777")
+        
+        for child in self.header.winfo_children():
+            if hasattr(child, "dim"):
+                child.dim()  # type: ignore
+
+    def undim(self) -> None:
+        self.text.tag_remove("dim", "1.0", tk.END)
+
+        for child in self.header.winfo_children():
+            if hasattr(child, "undim"):
+                child.undim()  # type: ignore
 
     def update_size(self) -> None:
         if not self.text.winfo_ismapped():

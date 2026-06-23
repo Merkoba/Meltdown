@@ -803,9 +803,25 @@ class Output(tk.Text):
     def dim(self) -> None:
         self.tag_add("dim", "1.0", tk.END)
         self.tag_raise("dim")
+        
+        for snippet in getattr(self, "snippets", []):
+            if hasattr(snippet, "dim"):
+                snippet.dim()
+                
+        for table in getattr(self, "table_widgets", {}).values():
+            if hasattr(table, "dim"):
+                table.dim()
 
     def undim(self) -> None:
         self.tag_remove("dim", "1.0", tk.END)
+
+        for snippet in getattr(self, "snippets", []):
+            if hasattr(snippet, "undim"):
+                snippet.undim()
+                
+        for table in getattr(self, "table_widgets", {}).values():
+            if hasattr(table, "undim"):
+                table.undim()
 
     def reset(self) -> None:
         self.set_text("")
