@@ -43,6 +43,8 @@ class SnippetLabel(tk.Label):
         font = app.theme.get_output_font(True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
+        self.configure(font=font)
+        self.configure(foreground=fg_color)
         self.configure(background=bg_color)
 
     def dim(self) -> None:
@@ -92,6 +94,8 @@ class SnippetButton(tk.Label):
         font = app.theme.get_output_font(True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
+        self.configure(font=font)
+        self.configure(foreground=fg_color)
         self.configure(background=bg_color)
 
     def dim(self) -> None:
