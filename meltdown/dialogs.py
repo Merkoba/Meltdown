@@ -76,6 +76,7 @@ class Commands:
 class Dialog:
     dialog_stack: ClassVar[list[Dialog]] = []
     hide_date: float = 0
+    undim_timer: str | None = None
 
     @classmethod
     def current(cls) -> Dialog | None:
@@ -904,6 +905,13 @@ class Dialog:
         self.root.lift()
         self.root.focus_set()
 
+        if Dialog.undim_timer:
+            try:
+                app.root.after_cancel(Dialog.undim_timer)
+            except Exception:
+                pass
+            Dialog.undim_timer = None
+
         if not getattr(self, "docked", False):
             non_docked = [
                 d for d in Dialog.dialog_stack if not getattr(d, "docked", False)
@@ -930,6 +938,7 @@ class Dialog:
     def hide(self) -> None:
         from .tooltips import ToolTip
         from .keyboard import keyboard
+        from .display import display
         from .menus import Menu
 
         if Menu.current_menu:
@@ -968,16 +977,33 @@ class Dialog:
         ]
 
         if not non_docked:
-            from .display import display
-
             out = display.get_current_output()
 
             if out:
-                out.undim()
+                if Dialog.undim_timer:
+                    try:
+                        app.root.after_cancel(Dialog.undim_timer)
+                    except Exception:
+                        pass
+
+                def do_undim() -> None:
+                    Dialog.undim_timer = None
+
+                    curr_non_docked = [
+                        d for d in Dialog.dialog_stack if not getattr(d, "docked", False)
+                    ]
+
+                    if not curr_non_docked:
+                        try:
+                            out.undim()
+                        except Exception:
+                            pass
+
+                Dialog.undim_timer = app.root.after(50, do_undim)
 
         if Dialog.dialog_stack:
             top = Dialog.dialog_stack[-1]
-            
+
             if not getattr(top, "docked", False):
                 top.do_grab()
 

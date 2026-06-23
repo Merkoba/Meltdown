@@ -515,6 +515,8 @@ class Menu:
         widget: tk.Widget | None = None,
         selected: int | None = None,
     ) -> None:
+        from .dialogs import Dialog
+
         Menu.hide_all()
 
         if not self.items:
@@ -538,7 +540,13 @@ class Menu:
             self.focus()
             self.canvas.grab_set()
 
-            from .dialogs import Dialog
+            if Dialog.undim_timer:
+                try:
+                    app.root.after_cancel(Dialog.undim_timer)
+                except Exception:
+                    pass
+
+                Dialog.undim_timer = None
 
             if not Dialog.dialog_stack:
                 from .display import display
@@ -579,7 +587,26 @@ class Menu:
             out = display.get_current_output()
 
             if out:
-                out.undim()
+                if Dialog.undim_timer:
+                    try:
+                        app.root.after_cancel(Dialog.undim_timer)
+                    except Exception:
+                        pass
+
+                def do_undim() -> None:
+                    Dialog.undim_timer = None
+
+                    curr_non_docked = [
+                        d for d in Dialog.dialog_stack if not getattr(d, "docked", False)
+                    ]
+
+                    if not curr_non_docked and not Menu.current_menu:
+                        try:
+                            out.undim()
+                        except Exception:
+                            pass
+
+                Dialog.undim_timer = app.root.after(50, do_undim)
 
         Menu.hide_date = utils.now()
 
