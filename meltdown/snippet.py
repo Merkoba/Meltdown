@@ -55,8 +55,9 @@ class SnippetLabel(tk.Label):
 
 
 class SnippetButton(tk.Label):
-    def __init__(self, parent: tk.Widget, text: str) -> None:
+    def __init__(self, parent: tk.Widget, text: str, action_id: str = "") -> None:
         super().__init__(parent, text=text)
+        self.action_id = action_id
         font = app.theme.get_output_font(True)
         fg_color = app.theme.snippet_header_foreground
         bg_color = app.theme.snippet_header_background
@@ -73,18 +74,19 @@ class SnippetButton(tk.Label):
             self.configure(font=app.theme.get_output_font(True))
 
         def on_click(event: Any) -> None:
-            self.configure(
-                background=app.theme.highlight_background,
-                foreground=app.theme.highlight_foreground,
-            )
+            if self.action_id in ["bg"]:
+                self.configure(
+                    background=app.theme.highlight_background,
+                    foreground=app.theme.highlight_foreground,
+                )
 
-            self.after(
-                150,
-                lambda: self.configure(
-                    background=app.theme.snippet_header_background,
-                    foreground=app.theme.snippet_header_foreground,
-                ),
-            )
+                self.after(
+                    150,
+                    lambda: self.configure(
+                        background=app.theme.snippet_header_background,
+                        foreground=app.theme.snippet_header_foreground,
+                    ),
+                )
 
         self.bind("<Enter>", on_enter)
         self.bind("<Leave>", on_leave)
@@ -125,7 +127,7 @@ class Snippet(tk.Frame):
             header_text = app.lang("noun_text")
 
         self.header_text = SnippetLabel(self.header, header_text)
-        self.header_copy = SnippetButton(self.header, app.lang("menu_copy"))
+        self.header_copy = SnippetButton(self.header, app.lang("menu_copy"), "bg")
         self.header_select = SnippetButton(self.header, app.lang("menu_select"))
         self.header_find = SnippetButton(self.header, app.lang("menu_find"))
 
