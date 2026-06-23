@@ -1032,7 +1032,6 @@ class Dialog:
         width = app.root.winfo_width()
 
         if width < 100:
-
             width = args.width if args.width > 0 else app.theme.width
 
         if getattr(self, "force_vertical", False):

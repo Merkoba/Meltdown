@@ -1,6 +1,7 @@
 import json
 from typing import Any
 
+
 def clean_json_response(raw: str) -> str:
     raw = raw.strip()
 
@@ -14,6 +15,7 @@ def clean_json_response(raw: str) -> str:
         raw = raw[:-3]
 
     return raw.strip()
+
 
 def main(api: Any) -> None:
     theme = api.get_config("theme")
