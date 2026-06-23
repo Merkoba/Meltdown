@@ -410,6 +410,8 @@ class Snippet(tk.Frame):
         for child in self.header.winfo_children():
             if isinstance(child, tk.Label):
                 child.configure(font=font_header)
+        
+        self.last_width = -1
         self.update_size()
 
     def scroll_left(self, event: Any = None) -> str:
