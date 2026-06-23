@@ -49,12 +49,7 @@ class Command:
 
             func(ans)
 
-        if dialog.commands:
-            num_cmds = len(dialog.commands.items)
-        else:
-            num_cmds = 0
-
-        dialog.make_button(self.text, lambda e=None: generic(self.cmd, e), num_cmds)
+        dialog.make_button(self.text, lambda e=None: generic(self.cmd, e))
 
         if self.tooltip:
             from .tooltips import ToolTip
@@ -81,6 +76,11 @@ class Dialog:
     @classmethod
     def current(cls) -> Dialog | None:
         return cls.dialog_stack[-1] if cls.dialog_stack else None
+
+    @classmethod
+    def check_all_buttons(cls) -> None:
+        for dialog in cls.dialog_stack:
+            dialog.layout_buttons()
 
     @classmethod
     def get_by_id(cls, id_: str) -> Dialog | None:
@@ -185,17 +185,6 @@ class Dialog:
         docked: bool = False,
     ) -> None:
         from .menus import Menu
-
-        if commands and not vertical_buttons:
-            total_len = sum(len(cmd.text) for cmd in commands.items)
-
-            if total_len > 40:
-                vertical_buttons = True
-            else:
-                for cmd in commands.items:
-                    if len(cmd.text) > 25:
-                        vertical_buttons = True
-                        break
 
         if use_entry or msgbox:
             top_frame = True
@@ -705,6 +694,7 @@ class Dialog:
     ) -> None:
         self.id = id_
         self.on_hide_event = on_hide
+        self.force_vertical = vertical_buttons
         self.vertical_buttons = vertical_buttons
         self.docked = docked
         self.buttons: list[ButtonBox] = []
@@ -895,6 +885,7 @@ class Dialog:
         bind(self.root)
 
     def show(self) -> None:
+        self.layout_buttons()
         self.root.update_idletasks()
 
         if getattr(self, "docked", False):
@@ -1034,11 +1025,56 @@ class Dialog:
         else:
             command()
 
+    def layout_buttons(self) -> None:
+        if not self.buttons:
+            return
+
+        width = app.root.winfo_width()
+
+        if width < 100:
+
+            width = args.width if args.width > 0 else app.theme.width
+
+        if getattr(self, "force_vertical", False):
+            self.vertical_buttons = True
+        else:
+            max_chars = max((width - 100) / 10, 1)
+            total_len = sum(len(btn.get_text()) for btn in self.buttons)
+            max_len = max((len(btn.get_text()) for btn in self.buttons), default=0)
+
+            if total_len > max_chars or max_len > max_chars / 2:
+                self.vertical_buttons = True
+            else:
+                self.vertical_buttons = False
+
+        for btn in self.buttons:
+            btn.grid_forget()
+
+        for i in range(5):
+            self.buttons_frame.grid_columnconfigure(i, weight=0)
+
+        num_cmds = len(self.buttons)
+        div = 3
+
+        for num, button in enumerate(self.buttons):
+            if self.vertical_buttons:
+                row = num
+                column = 0
+                self.buttons_frame.grid_columnconfigure(0, weight=1)
+                button.grid(row=row, column=column, padx=6, pady=4, sticky="ew")
+            elif num_cmds > self.max_buttons:
+                row = num // div
+                column = num % div
+                button.grid(row=row, column=column, padx=6, pady=8)
+            else:
+                row = 0
+                column = num
+                button.grid(row=row, column=column, padx=6, pady=8)
+
     def make_button(
         self,
         text: str,
         command: Action,
-        num_cmds: int = 0,
         alt_cmd: Action | None = None,
     ) -> None:
         button = widgetutils.get_button(
@@ -1049,22 +1085,6 @@ class Dialog:
             button.set_bind("<Button-2>", alt_cmd)
 
         num = len(self.buttons)
-        div = 3
-
-        if self.vertical_buttons:
-            row = num
-            column = 0
-            self.buttons_frame.grid_columnconfigure(0, weight=1)
-            button.grid(row=row, column=column, padx=6, pady=4, sticky="ew")
-        elif num_cmds > self.max_buttons:
-            row = num // div
-            column = num % div
-            button.grid(row=row, column=column, padx=6, pady=8)
-        else:
-            row = 0
-            column = num
-            button.grid(row=row, column=column, padx=6, pady=8)
-
         self.buttons.append(button)
         self.root.bind(str(num + 1), lambda e: self.run_button_command(command, e))
 

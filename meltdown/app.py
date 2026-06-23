@@ -281,9 +281,11 @@ class App:
     def on_geometry_change(self) -> None:
         from .display import display
         from .scrollers import scrollers
+        from .dialogs import Dialog
 
         self.clear_geometry_after()
         scrollers.check_all_buttons()
+        Dialog.check_all_buttons()
         display.refresh_format()
 
     def set_geometry(self) -> None:
