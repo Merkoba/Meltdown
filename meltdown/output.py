@@ -1913,6 +1913,14 @@ class Output(tk.Text):
         except tk.TclError:
             pass
 
+        try:
+            if hasattr(self, "table_widgets"):
+                for table in self.table_widgets.values():
+                    if hasattr(table, "update_font"):
+                        table.update_font()
+        except tk.TclError:
+            pass
+
     def scroll_action(self, *args: Any) -> None:
         self.last_scroll_args = args
         self.display.check_scroll_buttons(tab_id=self.tab_id)

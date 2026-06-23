@@ -158,6 +158,11 @@ class Table(tk.Frame):
 
                 row_count += 1
 
+    def update_font(self) -> None:
+        self.update_theme()
+        self.last_width = -1
+        self.update_size()
+
     def dim(self) -> None:
         for child in self.header.winfo_children():
             dim_method = getattr(child, "dim", None)
@@ -187,6 +192,8 @@ class Table(tk.Frame):
             widget.bind("<Button-5>", lambda e: self.scroll_down(e))
             widget.bind("<Shift-Button-4>", lambda e: self.scroll_left(e))
             widget.bind("<Shift-Button-5>", lambda e: self.scroll_right(e))
+            widget.bind("<Control-Button-4>", lambda e: self.parent.increase_font())
+            widget.bind("<Control-Button-5>", lambda e: self.parent.decrease_font())
 
             if widget in (self.canvas, self.grid_frame, self.container, self.header):
                 widget.bind("<Enter>", lambda e: self.on_enter())
@@ -570,6 +577,8 @@ class Table(tk.Frame):
                 t.bind("<Button-5>", lambda e: self.scroll_down(e))
                 t.bind("<Shift-Button-4>", lambda e: self.scroll_left(e))
                 t.bind("<Shift-Button-5>", lambda e: self.scroll_right(e))
+                t.bind("<Control-Button-4>", lambda e: self.parent.increase_font())
+                t.bind("<Control-Button-5>", lambda e: self.parent.decrease_font())
                 t.grid(row=row_count, column=c_idx, padx=1, pady=1, sticky="nsew")
                 self.grid_frame.grid_columnconfigure(c_idx, weight=w)
                 self.cells.append(t)
