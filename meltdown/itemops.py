@@ -317,6 +317,9 @@ class ItemOps:
         if item.history is not None:
             parts.append(f"{app.lang('detail_history')}: {item.history}")
 
+        if item.input_tokens:
+            parts.append(f"Input Tokens: {item.input_tokens}")
+
         if item.max_tokens is not None:
             parts.append(f"{app.lang('max_tokens')}: {item.max_tokens}")
 
@@ -325,9 +328,6 @@ class ItemOps:
 
         if item.tokens_per_second:
             parts.append(f"TPS: {item.tokens_per_second}")
-
-        if item.input_tokens:
-            parts.append(f"Input Tokens: {item.input_tokens}")
 
         if parts:
             text = "\n\n".join(parts)
