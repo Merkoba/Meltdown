@@ -28,17 +28,28 @@ class Table(tk.Frame):
         self.content = content
         self.header = tk.Frame(self, cursor="arrow")
         self.header.configure(background=app.theme.snippet_header_background)
-        self.header_copy_text = SnippetButton(self.header, app.lang("menu_copy_text"), "bg")
+
+        self.header_copy_text = SnippetButton(
+            self.header, app.lang("menu_copy_text"), "bg"
+        )
 
         self.header_copy_text.bind(
             "<Button-1>", lambda e: utils.copy(self.content), add="+"
         )
 
         self.header_copy_text.pack(side=tk.RIGHT)
-        self.header_copy_tsv = SnippetButton(self.header, app.lang("menu_copy_tsv"), "bg")
+
+        self.header_copy_tsv = SnippetButton(
+            self.header, app.lang("menu_copy_tsv"), "bg"
+        )
+
         self.header_copy_tsv.bind("<Button-1>", lambda e: self.copy_tsv(), add="+")
         self.header_copy_tsv.pack(side=tk.RIGHT)
-        self.header_copy_json = SnippetButton(self.header, app.lang("menu_copy_json"), "bg")
+
+        self.header_copy_json = SnippetButton(
+            self.header, app.lang("menu_copy_json"), "bg"
+        )
+
         self.header_copy_json.bind("<Button-1>", lambda e: self.copy_json(), add="+")
         self.header_copy_json.pack(side=tk.RIGHT)
         self.header_pipe = SnippetButton(self.header, "Pipe")

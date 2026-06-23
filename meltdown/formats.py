@@ -700,7 +700,7 @@ class Formats:
         return content
 
     def view_markdown_text(self, text: str) -> None:
-        new_tab = display.make_tab(name=f"Markdown", mode="ignore")
+        new_tab = display.make_tab(name="Markdown", mode="ignore")
 
         if not new_tab:
             return

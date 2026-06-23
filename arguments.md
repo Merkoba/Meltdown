@@ -2114,7 +2114,7 @@ Type: str
 
 Markdown mode for highlights
 
-Default: "both"
+Default: "ai"
 
 Choices: "user", "ai", "both", "none"
 
