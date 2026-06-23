@@ -38,6 +38,7 @@ class Item:
             format_=data.get("format", None),
             internal=data.get("internal", None),
             tokens_per_second=data.get("tokens_per_second", None),
+            input_tokens=data.get("input_tokens", None),
         )
 
     def __init__(
@@ -56,6 +57,7 @@ class Item:
         format_: str | None,
         internal: str | None,
         tokens_per_second: float | None,
+        input_tokens: int | None = None,
     ) -> None:
         if id_ and (id_ != "no_id"):
             self.id = id_
@@ -75,6 +77,7 @@ class Item:
         self.format = format_
         self.internal = internal
         self.tokens_per_second = tokens_per_second
+        self.input_tokens = input_tokens
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -92,6 +95,7 @@ class Item:
             "format": self.format,
             "internal": self.internal,
             "tokens_per_second": self.tokens_per_second,
+            "input_tokens": self.input_tokens,
         }
 
     def get_id(self) -> str:

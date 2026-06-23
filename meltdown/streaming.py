@@ -261,6 +261,26 @@ class StreamHandler:
         if not prompt_user:
             prompt_user = prompt_text
 
+        input_tokens = 0
+
+        for m in messages:
+            content = m.get("content", "")
+
+            if isinstance(content, str):
+                input_tokens += len(content) // 4
+            elif isinstance(content, list):
+                for c in content:
+                    if isinstance(c, dict):
+                        if c.get("type") == "text":
+                            text = c.get("text", "")
+
+                            if isinstance(text, str):
+                                input_tokens += len(text) // 4
+                        elif c.get("type") == "image_url":
+                            input_tokens += 1000
+
+        log_dict["input_tokens"] = input_tokens
+
         if not job.background:
             display.prompt(
                 "user",

@@ -326,6 +326,9 @@ class ItemOps:
         if item.tokens_per_second:
             parts.append(f"TPS: {item.tokens_per_second}")
 
+        if item.input_tokens:
+            parts.append(f"Input Tokens: {item.input_tokens}")
+
         if parts:
             text = "\n\n".join(parts)
             Dialog.show_msgbox(app.lang("title_information"), text)
