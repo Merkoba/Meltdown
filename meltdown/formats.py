@@ -310,7 +310,7 @@ class Formats:
 
                         log += "\n"
 
-            if i < len(items) - 1 and separate:
+            if (i < (len(items) - 1)) and separate:
                 log += "---\n\n"
 
         return log.strip()
@@ -698,6 +698,16 @@ class Formats:
             content = utils.strip_thoughts(content)
 
         return content
+
+    def view_markdown_text(self, text: str) -> None:
+        new_tab = display.make_tab(name=f"Markdown", mode="ignore")
+
+        if not new_tab:
+            return
+
+        display.print(text, tab_id=new_tab)
+        display.format_text(tab_id=new_tab, mode="all", force=True)
+        display.to_top(tab_id=new_tab)
 
 
 formats = Formats()

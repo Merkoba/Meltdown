@@ -440,7 +440,11 @@ class Dialog:
         Dialog.show_dialog(text, cmds)
 
     @staticmethod
-    def show_msgbox(title: str, text: str) -> None:
+    def show_msgbox(
+        title: str,
+        text: str,
+        commands: Commands | None = None,
+    ) -> None:
         def ok(ans: Answer) -> None:
             pass
 
@@ -448,6 +452,10 @@ class Dialog:
             utils.copy(ans["msgbox"])
 
         cmds = Commands()
+
+        if commands:
+            cmds.items.extend(commands.items)
+
         cmds.add(app.lang("cmd_copy"), copy)
         cmds.add(app.lang("cmd_ok"), ok)
         Dialog.show_dialog(title, commands=cmds, msgbox=text)

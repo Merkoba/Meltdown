@@ -24,6 +24,7 @@ from .dialogs import Dialog, Commands
 from .variables import variables
 from .run import run
 from .menus import Menu
+from .formats import formats
 
 
 class SnippetLabel(tk.Label):
@@ -686,7 +687,9 @@ class Snippet(tk.Frame):
     def view_text(self) -> None:
         text = self.content.strip()
         text = utils.remove_multiple_lines(text)
-        Dialog.show_msgbox(app.lang("raw_text"), text)
+        cmds = Commands()
+        cmds.add(app.lang("cmd_markdown"), lambda a: formats.view_markdown_text(text))
+        Dialog.show_msgbox(app.lang("raw_text"), text, commands=cmds)
 
     def use_menu(self, event: Any) -> None:
         menu = Menu()
