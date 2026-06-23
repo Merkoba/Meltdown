@@ -64,6 +64,7 @@ def main(api: Any) -> None:
             "topic": "the new topic"
         }}
         """
+
         response_raw = api.prompt(
             text=prompt,
             system="You are a strict JSON generator. Only output raw JSON.",
