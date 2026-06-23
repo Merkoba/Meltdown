@@ -905,7 +905,11 @@ class Dialog:
         self.root.focus_set()
 
         if not getattr(self, "docked", False):
-            if len(Dialog.dialog_stack) == 1:
+            non_docked = [
+                d for d in Dialog.dialog_stack if not getattr(d, "docked", False)
+            ]
+
+            if len(non_docked) == 1:
                 from .display import display
 
                 out = display.get_current_output()
@@ -959,7 +963,11 @@ class Dialog:
         if self in Dialog.dialog_stack:
             Dialog.dialog_stack.remove(self)
 
-        if not Dialog.dialog_stack:
+        non_docked = [
+            d for d in Dialog.dialog_stack if not getattr(d, "docked", False)
+        ]
+
+        if not non_docked:
             from .display import display
 
             out = display.get_current_output()
@@ -969,7 +977,9 @@ class Dialog:
 
         if Dialog.dialog_stack:
             top = Dialog.dialog_stack[-1]
-            top.do_grab()
+            
+            if not getattr(top, "docked", False):
+                top.do_grab()
 
             if top.textbox:
                 try:
