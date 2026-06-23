@@ -23,7 +23,7 @@ class ButtonBox(tk.Frame):
         wraplength: int = 0,
     ) -> None:
         super().__init__(parent)
-        self.text = text
+        self.text = text.replace("\n", " ").replace("\r", "")
         self.custom_color = ""
         self.hover_color = ""
         style = style if style else "normal"
@@ -191,7 +191,7 @@ class ButtonBox(tk.Frame):
         self.style = style
 
     def set_text(self, text: str) -> None:
-        self.text = text.strip()
+        self.text = text.replace("\n", " ").replace("\r", "").strip()
         text = self.prepare_text(self.text)
         self.label.configure(text=text)
 
