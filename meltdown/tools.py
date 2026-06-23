@@ -808,7 +808,7 @@ class ToolHandler:
             )
 
             gen_config = self.models.get_gen_config(
-                messages, model, tab_id=tab_id, prompt=job.prompt
+                messages, model, tab_id=tab_id, job=job
             )
 
             if has_write_clipboard:
