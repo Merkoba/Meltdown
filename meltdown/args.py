@@ -163,7 +163,7 @@ class Args:
         self.markdown_bold_asterisk = "ai"
         self.markdown_bold_underscore = "ai"
         self.markdown_tablink = "ai"
-        self.markdown_highlight = "both"
+        self.markdown_highlight = "ai"
         self.markdown_quote = "both"
         self.markdown_url = "both"
         self.markdown_link = "ai"
