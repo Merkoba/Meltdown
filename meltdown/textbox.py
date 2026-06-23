@@ -116,8 +116,8 @@ class TextBox(TextInput):
         self.bind("<Right>", lambda e: self.on_right())
         self.bind("<Prior>", lambda e: self.on_page_up())  # PageUp
         self.bind("<Next>", lambda e: self.on_page_down())  # PageDown
-        self.bind("<Button-4>", lambda e: self.on_wheel_up())
-        self.bind("<Button-5>", lambda e: self.on_wheel_down())
+        self.bind("<Control-Button-4>", lambda e: self.on_wheel_up())
+        self.bind("<Control-Button-5>", lambda e: self.on_wheel_down())
         self.bind("<Control-KeyPress-equal>", lambda e: self.on_ctrl_plus())
         self.bind("<Control-KeyPress-minus>", lambda e: self.on_ctrl_minus())
         self.bind("<Control-KeyPress-0>", lambda e: self.on_ctrl_zero())
