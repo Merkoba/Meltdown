@@ -13,7 +13,7 @@ def main(api):
     files = []
 
     for f in log_dir.rglob("*"):
-        if f.is_file() and f.name.startswith("#"):
+        if f.is_file() and f.stem != f.parent.name:
             file_mtime = f.stat().st_mtime
 
             if file_mtime >= two_hours_ago:
