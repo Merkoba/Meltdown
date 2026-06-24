@@ -408,5 +408,26 @@ class Upload:
             except Exception as e:
                 utils.error(e)
 
+    def upload_text(
+        self,
+        title: str,
+        text: str,
+        after_upload: Any = None,
+        on_fail: Any = None,
+    ) -> None:
+        tab_id = display.current_tab
+
+        if not after_upload:
+            after_upload = self.after_upload
+
+        Melt(
+            text=text,
+            title=title,
+            tab_id=tab_id,
+            after_upload=after_upload,
+            timeout=60,
+            on_fail=on_fail,
+        )
+
 
 upload = Upload()

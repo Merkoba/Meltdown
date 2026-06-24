@@ -2,7 +2,7 @@ from __future__ import annotations
 
 # Standard
 import threading
-from typing import Callable
+from typing import Callable, Any
 
 # Libraries
 import requests  # type: ignore
@@ -22,12 +22,14 @@ class Melt:
         tab_id: str,
         after_upload: Action,
         timeout: int = 60,
+        on_fail: Any = None,
     ) -> None:
         self.text = text
         self.title = title
         self.tab_id = tab_id
         self.after_upload = after_upload
         self.timeout = timeout
+        self.on_fail = on_fail
 
         self.headers = {
             "User-Agent": "Meltdown Upload Service",
@@ -52,6 +54,10 @@ class Melt:
 
             if res.status_code != 200:
                 utils.error(f"Melt returned status code {res.status_code}: {res.text}")
+
+                if self.on_fail:
+                    self.on_fail()
+
                 return
 
             data = res.json()
@@ -64,5 +70,11 @@ class Melt:
             else:
                 utils.error("Melt API returned invalid data")
 
+                if self.on_fail:
+                    self.on_fail()
+
         except Exception as e:
             utils.error(f"Upload to Melt failed: {e}")
+
+            if self.on_fail:
+                self.on_fail()

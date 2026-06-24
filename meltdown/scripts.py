@@ -20,6 +20,7 @@ from .dialogs import Dialog, Commands
 from .formats import formats
 from .commands import commands
 from .files import files
+from .upload import upload
 
 
 class MeltdownAPI:
@@ -302,6 +303,20 @@ class MeltdownAPI:
             Dialog.show_dialog(title, cmds, on_hide=on_hide, docked=docked)
 
         app.root.after(0, show_dialog)
+        return result_queue.get()
+
+    def upload(self, title: str, text: str) -> dict[str, str]:
+        """Upload text to Melt and get the URL and password"""
+        result_queue: queue.Queue[dict[str, str]] = queue.Queue()
+
+        def after(url: str, password: str, tab_id: str) -> None:
+            upload.after_upload(url, password, tab_id)
+            result_queue.put({"url": url, "password": password})
+
+        def fail() -> None:
+            result_queue.put({"url": "", "password": ""})
+
+        upload.upload_text(title, text, after, fail)
         return result_queue.get()
 
 
