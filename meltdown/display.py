@@ -19,6 +19,7 @@ from .utils import utils
 from .autoscroll import autoscroll
 from .itemops import itemops
 from .filecontrol import filecontrol
+from .shared import shared
 
 
 if TYPE_CHECKING:
@@ -1428,7 +1429,7 @@ class Display:
         self.select_tab(self.prev_tab)
 
     def prepare_name(self, name: str) -> str:
-        return utils.remove_multiple_spaces(name[: config.max_name_length])
+        return utils.remove_multiple_spaces(name[: args.max_tab_name])
 
     def update_scroll(self, tab_id: str | None = None) -> None:
         if not tab_id:
@@ -1610,7 +1611,7 @@ class Display:
             return
 
         user_text = args.say_user_message
-        ai_text = text[: config.say_limit].strip()
+        ai_text = text[: shared.say_limit].strip()
         log_dict: dict[str, Any] = {}
         log_dict["user"] = user_text
         log_dict["ai"] = ai_text

@@ -10,6 +10,7 @@ from .app import app
 from .paths import paths
 from .config import config
 from .args import args
+from .shared import shared
 
 
 class Files:
@@ -118,7 +119,7 @@ class Files:
         items = getattr(self, name)
         new_items = [item for item in items if item != text]
         new_items.insert(0, text)
-        new_items = new_items[: config.max_file_list]
+        new_items = new_items[: shared.max_file_list]
         setattr(self, name, new_items)
         path = getattr(paths, key)
         self.save(path, new_items)

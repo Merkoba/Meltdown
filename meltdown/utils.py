@@ -24,6 +24,9 @@ from collections.abc import Callable
 import q as qlib  # type: ignore
 from rich.console import Console
 
+# Modules
+from .shared import shared
+
 if TYPE_CHECKING:
     from .menus import Menu
 
@@ -62,26 +65,22 @@ class Utils:
         return matcher.ratio()
 
     def check_match(self, a: str, b: str) -> bool:
-        from .config import config
-
         if a == b:
             return True
 
-        return self.similarity(a, b) >= config.similar_threshold
+        return self.similarity(a, b) >= shared.similar_threshold
 
     def q(*args: Any) -> None:
         qlib.q(args)
 
     def most_similar(self, text: str, items: list[str]) -> str | None:
-        from .config import config
-
         best_match: str | None = None
         best_ratio = 0.0
 
         for item in items:
             ratio = self.similarity(text, item)
 
-            if ratio >= config.similar_threshold:
+            if ratio >= shared.similar_threshold:
                 if ratio > best_ratio:
                     best_ratio = ratio
                     best_match = item
@@ -561,8 +560,6 @@ class Utils:
         return re.findall(r"\w+", text)
 
     def trim_words(self, text: str, length: int) -> str:
-        from .config import config
-
         trimmed = ""
 
         if len(text) <= length:
@@ -574,7 +571,7 @@ class Utils:
             if space_index > -1:
                 diff = len(trimmed) - len(trimmed[:space_index])
 
-                if diff < config.trim_threshold:
+                if diff < shared.trim_threshold:
                     trimmed = trimmed[:space_index]
 
         return trimmed.strip()
@@ -592,10 +589,8 @@ class Utils:
         return text.split("/")[-1]
 
     def split_long(self, text: str, length: int = 0) -> str:
-        from .config import config
-
         if not length:
-            length = config.split_long_length
+            length = shared.split_long_length
 
         if len(text) >= length:
             half = len(text) // 2

@@ -12,6 +12,7 @@ from .config import config
 from .output import Output
 from .utils import utils
 from .widgets import widgets
+from .shared import shared
 
 
 @dataclass
@@ -1220,9 +1221,9 @@ class Markdown:
         in_think = False
 
         for line in lines:
-            if line == config.think_token_start:
+            if line == shared.think_token_start:
                 in_think = True
-            elif line == config.think_token_end:
+            elif line == shared.think_token_end:
                 in_think = False
             elif in_think:
                 for match in re.finditer(r"`+", line):
@@ -1231,7 +1232,7 @@ class Markdown:
         fence = "`" * max(3, max_backticks + 1)
 
         for i, line in enumerate(lines):
-            if line == config.think_token_start:
+            if line == shared.think_token_start:
                 if args.thought_snippets:
                     new_lines.append(f"{fence}Thoughts")
                 else:
@@ -1239,7 +1240,7 @@ class Markdown:
 
                 start_index = len(new_lines) - 1
                 started = True
-            elif line == config.think_token_end:
+            elif line == shared.think_token_end:
                 if started and (not content):
                     no_think = True
 
@@ -1294,13 +1295,13 @@ class Markdown:
         changed = False
 
         for line in lines:
-            if line.startswith(config.role_user_token):
+            if line.startswith(shared.role_user_token):
                 new_lines.append(user_text)
                 changed = True
-            elif line.startswith(config.role_assistant_token):
+            elif line.startswith(shared.role_assistant_token):
                 new_lines.append(assistant_text)
                 changed = True
-            elif line.startswith(config.role_system_token):
+            elif line.startswith(shared.role_system_token):
                 new_lines.append(system_text)
                 changed = True
             else:

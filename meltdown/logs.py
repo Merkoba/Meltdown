@@ -7,7 +7,6 @@ from typing import Any
 
 # Modules
 from .app import app
-from .config import config
 from .dialogs import Dialog, Commands
 from .display import display
 from .args import args
@@ -19,6 +18,7 @@ from .files import files
 from .formats import formats
 from .memory import memory
 from .signals import signals
+from .shared import shared
 
 
 class Logs:
@@ -167,7 +167,7 @@ class Logs:
             if args.clean_names:
                 name_ = utils.clean_name(name_)
 
-            name_ = name_[: config.max_file_name_length].strip(" _")
+            name_ = name_[: shared.max_file_name_length].strip(" _")
 
             last_log = self.save_file(
                 content, name_, ext, save_all, overwrite=overwrite, mode=mode

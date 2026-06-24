@@ -6,13 +6,13 @@ from typing import Any
 
 # Modules
 from .app import app
-from .config import config
+from .shared import shared
 
 
 class Changes:
     def __init__(self, widget: Any) -> None:
         self.widget = widget
-        self.changes_delay = config.changes_delay
+        self.changes_delay = shared.changes_delay
         self.changes_after = ""
         self.changes: list[Any] = [("", None)]
         self.changes_index = 0
@@ -104,7 +104,7 @@ class Changes:
         self.changes = self.changes[: self.changes_index + 1]
         self.changes.append((text, index))
 
-        if len(self.changes) > config.max_changes:
-            self.changes = self.changes[-config.max_changes :]
+        if len(self.changes) > shared.max_changes:
+            self.changes = self.changes[-shared.max_changes :]
 
         self.changes_index = len(self.changes) - 1

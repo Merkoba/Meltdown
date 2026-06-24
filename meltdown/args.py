@@ -8,6 +8,7 @@ from typing import Any
 
 # Modules
 from .app import app
+from .shared import shared
 
 
 class Args:
@@ -445,6 +446,7 @@ class Args:
         self.language = "english"
         self.show_uselinks = True
         self.keep_uselinks = True
+        self.max_tab_name = 100
 
     def parse(self) -> None:
         self.fill_functions()
@@ -873,6 +875,7 @@ class Args:
             "max_text_insert",
             "fixer_model",
             "language",
+            "max_tab_name",
         ]
 
         for n_item in normals:
@@ -1213,16 +1216,14 @@ class Args:
                     setattr(self, nkey, value)
 
     def filter_args(self, text: str) -> list[str]:
-        from .config import config
-
         raw_words = text.split(" ")
 
         words = [
             clean_w
             for w in raw_words
             if (clean_w := "".join(filter(str.isalnum, w)).lower())
-            and len(clean_w) >= config.meta_min_length
-            and clean_w not in config.meta_exclude
+            and len(clean_w) >= shared.meta_min_length
+            and clean_w not in shared.meta_exclude
         ]
 
         def check_key(key: str) -> bool:

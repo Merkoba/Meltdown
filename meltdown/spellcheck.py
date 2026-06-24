@@ -9,7 +9,7 @@ from spellchecker import SpellChecker
 # Modules
 from .app import app
 from .args import args
-from .config import config
+from .shared import shared
 from .menus import Menu
 
 
@@ -113,7 +113,7 @@ class Spellcheck:
                 if args.variable_prefix and prefix.endswith(args.variable_prefix):
                     continue
 
-                if word and len(word) >= config.spellcheck_min_length:
+                if word and len(word) >= shared.spellcheck_min_length:
                     if not self.spell.known([word]):
                         start_idx = f"{line_num}.{start_pos}"
                         end_idx = f"{line_num}.{match.end()}"

@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 # Modules
 from .app import app
-from .config import config
+from .shared import shared
 from .dialogs import Dialog
 from .menus import Menu
 from .args import args
@@ -408,8 +408,8 @@ class Commands:
             clean_w
             for w in raw_words
             if (clean_w := "".join(filter(str.isalnum, w)).lower())
-            and len(clean_w) >= config.meta_min_length
-            and clean_w not in config.meta_exclude
+            and len(clean_w) >= shared.meta_min_length
+            and clean_w not in shared.meta_exclude
         ]
 
         def check_key(key: str) -> bool:

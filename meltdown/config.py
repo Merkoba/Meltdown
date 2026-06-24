@@ -11,45 +11,13 @@ from pathlib import Path
 from .app import app
 from .utils import utils
 from .memory import memory
+from .shared import shared
 
 
 class Config:
     def __init__(self) -> None:
-        self.max_log = 50
-        self.changes_delay = 250
-        self.max_changes = 50
-        self.max_file_list = 100
-        self.save_delay = 500
         self.save_after = ""
-        self.token_limit = 0.9
-        self.max_name_length = 50
-        self.max_file_name_length = 50
-        self.similar_threshold = 0.7
-        self.trim_threshold = 15
-        self.split_long_length = 35
-        self.say_limit = 2000
-        self.think_token_start = "<think>"
-        self.think_token_end = "</think>"
-        self.role_user_token = "<|user|>"
-        self.role_assistant_token = "<|assistant|>"
-        self.role_system_token = "</|system|>"
-        self.spellcheck_min_length = 5
-        self.meta_min_length = 3
         self.model_changed_by_user = False
-
-        self.meta_exclude = [
-            "what",
-            "where",
-            "how",
-            "who",
-            "and",
-            "the",
-            "when",
-            "that",
-            "this",
-            "does",
-            "was",
-        ]
 
         self.default_system = app.lang("config_system")
         self.default_fragments = app.lang("config_fragments")
@@ -342,7 +310,7 @@ class Config:
             return
 
         self.clear_save()
-        self.save_after = app.root.after(self.save_delay, lambda: self.do_save())
+        self.save_after = app.root.after(shared.save_delay, lambda: self.do_save())
 
     def do_save(self) -> None:
         from .paths import paths

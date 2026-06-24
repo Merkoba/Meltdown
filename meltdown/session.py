@@ -10,7 +10,7 @@ from collections import OrderedDict
 from .app import app
 from .args import args
 from .utils import utils
-from .config import config
+from .shared import shared
 from .display import display
 from .paths import paths
 from .dialogs import Dialog, Commands
@@ -18,6 +18,7 @@ from .files import files as filesctrl
 from .close import close
 from .tests import tests
 from .memory import memory
+from .shared import shared
 
 
 class Item:
@@ -139,7 +140,7 @@ class Conversation:
         session.do_save()
 
     def limit(self) -> None:
-        self.items = self.items[-config.max_log :]
+        self.items = self.items[-shared.max_log :]
 
     def clear(self) -> None:
         self.last_modified = utils.now()
@@ -268,7 +269,7 @@ class Session:
             return
 
         self.clear_save()
-        self.save_after = app.root.after(config.save_delay, lambda: self.do_save())
+        self.save_after = app.root.after(shared.save_delay, lambda: self.do_save())
 
     def do_save(self) -> None:
         self.clear_save()

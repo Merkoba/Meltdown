@@ -2590,3 +2590,9 @@ A signals file can look like this:
             action="store_false",
             info="Don't keep the uselinks after the intro is removed",
         )
+
+        self.add_argument(
+            "max_tab_name",
+            type=int,
+            info="The maximum length of a tab name",
+        )
