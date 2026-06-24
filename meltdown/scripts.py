@@ -310,7 +310,6 @@ class MeltdownAPI:
         result_queue: queue.Queue[dict[str, str]] = queue.Queue()
 
         def after(url: str, password: str, tab_id: str) -> None:
-            upload.after_upload(url, password, tab_id)
             result_queue.put({"url": url, "password": password})
 
         def fail() -> None:
