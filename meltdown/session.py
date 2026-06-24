@@ -18,7 +18,6 @@ from .files import files as filesctrl
 from .close import close
 from .tests import tests
 from .memory import memory
-from .shared import shared
 
 
 class Item:

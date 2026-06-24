@@ -32,4 +32,5 @@ class Shared:
         self.max_file_list = 100
         self.save_delay = 500
 
+
 shared = Shared()

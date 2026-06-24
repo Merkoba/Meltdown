@@ -3983,3 +3983,13 @@ Action: store_false
 Don't keep the uselinks after the intro is removed
 
 Action: store_false
+
+---
+
+### max-tab-name
+
+The maximum length of a tab name
+
+Default: 100
+
+Type: int
