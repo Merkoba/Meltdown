@@ -220,3 +220,11 @@ Save a temporary file
 `textbox(self, title: 'str' = 'Enter Text') -> 'str'`
 
 Show a textbox to get input from the user
+
+---
+
+### upload
+
+`upload(self, title: 'str', text: 'str') -> 'dict[str, str]'`
+
+Upload text to Melt and get the URL and password
