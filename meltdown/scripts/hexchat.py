@@ -1,6 +1,7 @@
 import time
 from pathlib import Path
 
+
 def main(api):
     log_dir = Path("/home/yo/.config/hexchat/logs/")
     now = time.time()
@@ -23,8 +24,8 @@ def main(api):
     top_files = files[:20]
     summary_lines = []
 
-    for file_mtime, filepath in top_files:
-        with open(filepath, "r", encoding="utf-8", errors="replace") as file_obj:
+    for _file_mtime, filepath in top_files:
+        with Path(filepath).open("r", encoding="utf-8", errors="replace") as file_obj:
             lines = file_obj.readlines()
 
         last_lines = lines[-50:]

@@ -1,6 +1,7 @@
 import urllib.request
 import urllib.error
 
+
 def main(api):
     target = api.get_input("Check AUR Package")
 
