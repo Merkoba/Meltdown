@@ -13,7 +13,7 @@ def main(api):
 
 Use `api.print(text)` to show results.
 
-Use `api.command("print", text)` for temporary or progress-related messages.
+Use `api.echo(text)` for temporary or progress-related messages.
 
 Don't add linebreaks to prints.
 
@@ -67,11 +67,29 @@ Get the absolute path to the documents directory, suitable for saving generated 
 
 ---
 
+### echo
+
+`echo(self, text: 'str') -> 'None'`
+
+Print text to the user interface
+
+Use this for temporary or progress-related messages
+
+---
+
 ### get_arg
 
 `get_arg(self, key: 'str') -> 'Any'`
 
 Get the value of an argument
+
+---
+
+### get_clipboard
+
+`get_clipboard(self) -> 'str'`
+
+Get the text from the clipboard
 
 ---
 
@@ -112,6 +130,14 @@ Get the conversation in markdown format
 `get_raw(self) -> 'str'`
 
 Get the conversation in raw format
+
+---
+
+### get_selected
+
+`get_selected(self) -> 'str'`
+
+Get the selected text in the current tab
 
 ---
 
@@ -188,6 +214,14 @@ You can use background=True to get inference in a quiet way that is not shown or
 `scripts_dir(self) -> 'str'`
 
 Get the absolute path to the scripts directory, suitable for saving generated scripts.
+
+---
+
+### set_clipboard
+
+`set_clipboard(self, text: 'str') -> 'None'`
+
+Set the text to the clipboard
 
 ---
 

@@ -4003,3 +4003,13 @@ The minimum length of a word for spellcheck
 Default: 5
 
 Type: int
+
+---
+
+### deselect-on-input-click
+
+Deselect the output when clicking on the input
+
+Default: False
+
+Action: store_true
