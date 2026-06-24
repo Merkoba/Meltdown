@@ -24,7 +24,6 @@ class Shared:
         self.role_user_token = "<|user|>"
         self.role_assistant_token = "<|assistant|>"
         self.role_system_token = "</|system|>"
-        self.spellcheck_min_length = 5
         self.meta_min_length = 3
         self.max_log = 50
         self.changes_delay = 250

@@ -17,6 +17,7 @@ class Spellcheck:
     def __init__(self) -> None:
         self.language = ""
         self.spell: SpellChecker | None = None
+        self.min_length = 5
 
         self.language_map = {
             "english": "en",
@@ -113,7 +114,7 @@ class Spellcheck:
                 if args.variable_prefix and prefix.endswith(args.variable_prefix):
                     continue
 
-                if word and len(word) >= shared.spellcheck_min_length:
+                if word and len(word) >= self.min_length:
                     if not self.spell.known([word]):
                         start_idx = f"{line_num}.{start_pos}"
                         end_idx = f"{line_num}.{match.end()}"
