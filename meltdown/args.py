@@ -448,6 +448,7 @@ class Args:
         self.keep_uselinks = True
         self.max_tab_name = 100
         self.spellcheck_min_length = 5
+        self.deselect_on_input_click = False
 
     def parse(self) -> None:
         self.fill_functions()
@@ -878,6 +879,7 @@ class Args:
             "language",
             "max_tab_name",
             "spellcheck_min_length",
+            "deselect_on_input_click",
         ]
 
         for n_item in normals:

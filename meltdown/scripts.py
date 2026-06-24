@@ -251,6 +251,13 @@ class MeltdownAPI:
 
         app.root.after(0, execute)
 
+    def echo(self, text: str) -> None:
+        """Print text to the user interface
+        Use this for temporary or progress-related messages
+        """
+
+        app.root.after(0, lambda: display.print(text, do_format=True))
+
     def get_config(self, key: str) -> Any:
         """Get the value of a config"""
         return getattr(config, key)
@@ -318,6 +325,18 @@ class MeltdownAPI:
         upload.upload_text(title, text, after, fail)
         return result_queue.get()
 
+    def get_selected(self) -> str:
+        """Get the selected text in the current tab"""
+        return display.get_selected_text(self.tab_id)
+
+    def set_clipboard(self, text: str) -> None:
+        """Set the text to the clipboard"""
+        utils.copy(text)
+
+    def get_clipboard(self) -> str:
+        """Get the text from the clipboard"""
+        return utils.get_paste()
+
 
 class Scripts:
     def get_script_path(self, name: str, folder: Path | None = None) -> Path | None:
@@ -373,7 +392,7 @@ class Scripts:
         text += "    ...\n"
         text += "```\n\n"
         text += "Use `api.print(text)` to show results.\n\n"
-        text += 'Use `api.command("print", text)` for temporary or progress-related messages.\n\n'
+        text += 'Use `api.echo(text)` for temporary or progress-related messages.\n\n'
         text += "Don't add linebreaks to prints.\n\n"
         text += "## Functions\n\n"
         text += "Here are the available functions you can use in your scripts:\n\n"

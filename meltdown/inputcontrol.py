@@ -210,10 +210,12 @@ class InputBox(TextInput):
         from .display import display
 
         app.hide_all()
-        output = display.get_current_output()
 
-        if output:
-            output.deselect_all()
+        if args.deselect_on_input_click:
+            output = display.get_current_output()
+
+            if output:
+                output.deselect_all()
 
     def on_click_custom(self, event: Any) -> None:
         self.click_x = event.x

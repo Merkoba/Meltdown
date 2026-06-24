@@ -39,5 +39,5 @@ def main(api):
     summary_text = "\n\n".join(summary_lines)
     temp_file_path = api.tempfile(summary_text, "txt")
     prompt_text = "These files contain the last 50 lines of recent IRC logs. Please analyze the activity and provide a summary of what happened recently so I can catch up."
-    api.command("print", "Analyzing recent IRC activity...")
+    api.echo("Analyzing recent IRC activity...")
     api.prompt(text=prompt_text, files=[temp_file_path])

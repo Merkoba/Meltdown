@@ -2602,3 +2602,9 @@ A signals file can look like this:
             type=int,
             info="The minimum length of a word for spellcheck",
         )
+
+        self.add_argument(
+            "deselect_on_input_click",
+            action="store_true",
+            info="Deselect the output when clicking on the input",
+        )
