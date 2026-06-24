@@ -447,6 +447,7 @@ class Args:
         self.show_uselinks = True
         self.keep_uselinks = True
         self.max_tab_name = 100
+        self.spellcheck_min_length = 5
 
     def parse(self) -> None:
         self.fill_functions()
@@ -876,6 +877,7 @@ class Args:
             "fixer_model",
             "language",
             "max_tab_name",
+            "spellcheck_min_length",
         ]
 
         for n_item in normals:

@@ -3993,3 +3993,13 @@ The maximum length of a tab name
 Default: 100
 
 Type: int
+
+---
+
+### spellcheck-min-length
+
+The minimum length of a word for spellcheck
+
+Default: 5
+
+Type: int

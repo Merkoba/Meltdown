@@ -2596,3 +2596,9 @@ A signals file can look like this:
             type=int,
             info="The maximum length of a tab name",
         )
+
+        self.add_argument(
+            "spellcheck_min_length",
+            type=int,
+            info="The minimum length of a word for spellcheck",
+        )
