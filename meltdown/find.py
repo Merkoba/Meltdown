@@ -188,12 +188,14 @@ class Find:
             widget.tag_add("find", start_index, end_index)
             widget.tag_configure("find", background=app.theme.find_match_background)
             widget.tag_configure("find", foreground=app.theme.find_match_foreground)
-            end_bbox = widget.bbox(end_index)
+            widget.see(start_index)
+            bbox = widget.bbox(start_index)
 
-            if end_bbox is None:
-                widget.see(end_index)
-            else:
-                widget.see(start_index)
+            if bbox:
+                y = bbox[1]
+                height = widget.winfo_height()
+                diff = y - (height // 2)
+                widget.yview_scroll(diff, "pixels")
 
             if (self.widget != output) and (not self.snippet_focused):
                 if self.snippet == -1:
@@ -202,6 +204,14 @@ class Find:
                     self.snippet = index
 
                 output.see(self.snippet_index)
+                snippet_bbox = output.bbox(self.snippet_index)
+
+                if snippet_bbox:
+                    sy = snippet_bbox[1]
+                    sheight = output.winfo_height()
+                    sdiff = sy - (sheight // 2)
+                    output.yview_scroll(sdiff, "pixels")
+
                 self.snippet_focused = True
 
             self.current_match_reverse = widget.index(f"{start_index}-1c")
