@@ -1,21 +1,26 @@
 import dbus
 
+
 def main(api):
     bus = dbus.SessionBus()
 
     for name in bus.list_names():
-        if name.startswith('org.mpris.MediaPlayer2'):
+        if name.startswith("org.mpris.MediaPlayer2"):
             try:
-                player = bus.get_object(name, '/org/mpris/MediaPlayer2')
-                props = dbus.Interface(player, 'org.freedesktop.DBus.Properties')
-                status = props.Get('org.mpris.MediaPlayer2.Player', 'PlaybackStatus')
+                player = bus.get_object(name, "/org/mpris/MediaPlayer2")
+                props = dbus.Interface(player, "org.freedesktop.DBus.Properties")
+                status = props.Get("org.mpris.MediaPlayer2.Player", "PlaybackStatus")
 
-                if status == 'Playing':
-                    metadata = props.Get('org.mpris.MediaPlayer2.Player', 'Metadata')
-                    artist = str(metadata.get('xesam:artist', ['Unknown'])[0])
-                    title = str(metadata.get('xesam:title', 'Unknown'))
-                    album = str(metadata.get('xesam:album', 'Unknown'))
-                    api.prompt(f"Say something about what I'm playing right now.\nArtist: {artist}\nTitle: {title}\nAlbum: {album}")
+                if status == "Playing":
+                    metadata = props.Get("org.mpris.MediaPlayer2.Player", "Metadata")
+                    artist = str(metadata.get("xesam:artist", ["Unknown"])[0])
+                    title = str(metadata.get("xesam:title", "Unknown"))
+                    album = str(metadata.get("xesam:album", "Unknown"))
+
+                    api.prompt(
+                        f"Say something about what I'm playing right now.\nArtist: {artist}\nTitle: {title}\nAlbum: {album}"
+                    )
+
                     return
             except dbus.DBusException:
                 pass

@@ -391,7 +391,14 @@ class Scripts:
                 if "IN_NIX_SHELL" in env:
                     del env["IN_NIX_SHELL"]
 
-                result = subprocess.run(cmd, cwd=script_path.parent, env=env, check=True, capture_output=True)
+                result = subprocess.run(
+                    cmd,
+                    cwd=script_path.parent,
+                    env=env,
+                    check=True,
+                    capture_output=True,
+                )
+
                 env_vars = {}
                 python_path = ""
                 parsing_env = False
@@ -404,7 +411,7 @@ class Scripts:
                     "NIX_BUILD_TOP",
                     "IN_NIX_SHELL",
                     "PWD",
-                    "OLDPWD"
+                    "OLDPWD",
                 ]
 
                 for line in result.stdout.decode().splitlines():
@@ -415,12 +422,11 @@ class Scripts:
                     if not parsing_env:
                         if line.startswith("PYTHONPATH_OUTPUT="):
                             python_path = line.split("=", 1)[1]
-                    else:
-                        if "=" in line:
-                            k, v = line.split("=", 1)
+                    elif "=" in line:
+                        k, v = line.split("=", 1)
 
-                            if k not in forbidden_keys:
-                                env_vars[k] = v
+                        if k not in forbidden_keys:
+                            env_vars[k] = v
 
                 os.environ.update(env_vars)
 
@@ -454,7 +460,11 @@ class Scripts:
                     pip_path = venv_path / "bin" / "pip"
 
                 try:
-                    subprocess.run([str(pip_path), "install", "-r", str(req_path)], check=True, capture_output=True)
+                    subprocess.run(
+                        [str(pip_path), "install", "-r", str(req_path)],
+                        check=True,
+                        capture_output=True,
+                    )
                 except subprocess.CalledProcessError as e:
                     error_msg = f"Failed to install dependencies for `{name}`:\n"
                     error_msg += e.stdout.decode(errors="replace")
