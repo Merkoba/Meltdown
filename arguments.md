@@ -962,7 +962,7 @@ Type: int
 
 The delay in ms for each auto scroll tick
 
-Default: 800
+Default: 2000
 
 Type: int
 
@@ -1553,6 +1553,14 @@ Type: int
 ### no-smooth-scroll
 
 Don't smoothly scroll instead of jumping pixels
+
+Action: store_false
+
+---
+
+### no-smooth-autoscroll
+
+Don't use smooth scrolling for autoscroll
 
 Action: store_false
 
