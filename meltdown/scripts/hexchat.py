@@ -1,8 +1,9 @@
 import time
 from pathlib import Path
+from typing import Any
 
 
-def main(api):
+def main(api: Any) -> None:
     log_dir = Path("/home/yo/.config/hexchat/logs/")
     now = time.time()
     two_hours_ago = now - (2 * 3600)

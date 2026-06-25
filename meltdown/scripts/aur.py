@@ -1,8 +1,9 @@
 import urllib.request
 import urllib.error
+from typing import Any
 
 
-def main(api):
+def main(api: Any) -> None:
     target = api.get_input("Check AUR Package")
 
     if not target:

@@ -1,7 +1,8 @@
-import dbus
+import dbus  # type: ignore
+from typing import Any
 
 
-def main(api):
+def main(api: Any) -> None:
     bus = dbus.SessionBus()
 
     for name in bus.list_names():
