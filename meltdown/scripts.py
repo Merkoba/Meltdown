@@ -1,9 +1,15 @@
 from __future__ import annotations
 
 # Standard
+import os
+import sys
+import venv
 import queue
+import shutil
 import inspect
 import threading
+import subprocess
+import importlib
 import importlib.util
 from pathlib import Path
 from typing import Any, ClassVar
@@ -343,16 +349,14 @@ class Scripts:
         if folder is None:
             folder = paths.scripts
 
-        script_path = None
         target_name = f"{name.lower()}.py"
 
         if folder.exists() and folder.is_dir():
-            for file in folder.iterdir():
-                if file.is_file() and (file.name.lower() == target_name):
-                    script_path = file
-                    break
+            for file in folder.rglob(target_name):
+                if file.is_file():
+                    return file
 
-        return script_path
+        return None
 
     def run(self, name: str) -> None:
         script_path = self.get_script_path(name)
@@ -370,6 +374,111 @@ class Scripts:
             return
 
         api = MeltdownAPI(app, name)
+        flake_path = script_path.parent / "flake.nix"
+        shell_path = script_path.parent / "shell.nix"
+
+        if flake_path.exists() or shell_path.exists():
+            py_cmd = 'import sys; import os; print("PYTHONPATH_OUTPUT=" + ":".join(sys.path)); print("__ENV_START__"); [print(f"{k}={v}") for k,v in os.environ.items()]'
+
+            if flake_path.exists():
+                cmd = ["nix", "develop", "--command", "python3", "-c", py_cmd]
+            else:
+                cmd = ["nix-shell", "--run", f"python3 -c '{py_cmd}'"]
+
+            try:
+                env = os.environ.copy()
+
+                if "IN_NIX_SHELL" in env:
+                    del env["IN_NIX_SHELL"]
+
+                result = subprocess.run(cmd, cwd=script_path.parent, env=env, check=True, capture_output=True)
+                env_vars = {}
+                python_path = ""
+                parsing_env = False
+
+                forbidden_keys = [
+                    "TMP",
+                    "TMPDIR",
+                    "TEMP",
+                    "TEMPDIR",
+                    "NIX_BUILD_TOP",
+                    "IN_NIX_SHELL",
+                    "PWD",
+                    "OLDPWD"
+                ]
+
+                for line in result.stdout.decode().splitlines():
+                    if line == "__ENV_START__":
+                        parsing_env = True
+                        continue
+
+                    if not parsing_env:
+                        if line.startswith("PYTHONPATH_OUTPUT="):
+                            python_path = line.split("=", 1)[1]
+                    else:
+                        if "=" in line:
+                            k, v = line.split("=", 1)
+
+                            if k not in forbidden_keys:
+                                env_vars[k] = v
+
+                os.environ.update(env_vars)
+
+                if python_path:
+                    for p in reversed(python_path.split(":")):
+                        if p and p not in sys.path:
+                            sys.path.insert(0, p)
+
+                    importlib.invalidate_caches()
+
+            except subprocess.CalledProcessError as e:
+                error_msg = f"Failed to load nix environment for `{name}`:\n"
+                error_msg += e.stdout.decode(errors="replace")
+                error_msg += e.stderr.decode(errors="replace")
+                api.print(error_msg.strip())
+                return
+
+        req_path = script_path.parent / "requirements.txt"
+
+        if req_path.exists():
+            venv_path = script_path.parent / "venv"
+
+            if not venv_path.exists():
+                api.echo(f"Creating virtual environment for {name}...")
+                venv.create(venv_path, with_pip=True)
+                api.echo(f"Installing dependencies for {name}...")
+
+                if os.name == "nt":
+                    pip_path = venv_path / "Scripts" / "pip.exe"
+                else:
+                    pip_path = venv_path / "bin" / "pip"
+
+                try:
+                    subprocess.run([str(pip_path), "install", "-r", str(req_path)], check=True, capture_output=True)
+                except subprocess.CalledProcessError as e:
+                    error_msg = f"Failed to install dependencies for `{name}`:\n"
+                    error_msg += e.stdout.decode(errors="replace")
+                    error_msg += e.stderr.decode(errors="replace")
+                    api.print(error_msg.strip())
+                    shutil.rmtree(venv_path, ignore_errors=True)
+                    return
+
+                api.echo(f"Dependencies installed for {name}.")
+
+            if os.name == "nt":
+                site_packages = venv_path / "Lib" / "site-packages"
+            else:
+                lib_path = venv_path / "lib"
+                python_dirs = list(lib_path.glob("python3.*"))
+
+                if python_dirs:
+                    site_packages = python_dirs[0] / "site-packages"
+                else:
+                    site_packages = None
+
+            if site_packages and str(site_packages) not in sys.path:
+                sys.path.insert(0, str(site_packages))
+
         spec = importlib.util.spec_from_file_location(name, script_path)
 
         if spec and spec.loader:
