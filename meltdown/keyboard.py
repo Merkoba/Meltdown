@@ -126,7 +126,11 @@ class Keyboard:
 
         ToolTip.hide_all()
 
-        if (event.widget != inputcontrol.input) and (not is_entrybox) and (not is_textbox):
+        if (
+            (event.widget != inputcontrol.input)
+            and (not is_entrybox)
+            and (not is_textbox)
+        ):
             syms = ["Return", "Up", "Down", "Left", "Right", "BackSpace", "Delete"]
 
             if event.keysym == "c":
@@ -140,7 +144,12 @@ class Keyboard:
                     return
 
             # Focus the input and insert char
-            if (not self.ctrl) and (not self.alt) and event.char and event.char.isprintable():
+            if (
+                (not self.ctrl)
+                and (not self.alt)
+                and event.char
+                and event.char.isprintable()
+            ):
                 inputcontrol.focus()
                 inputcontrol.input.insert_text(event.char)
             elif event.keysym in syms:
