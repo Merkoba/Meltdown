@@ -59,6 +59,7 @@ class AutoScroll:
         self.direction = direction
         self.enabled = True
         tab.get_bottom().on_autoscroll_enabled()
+        tab.get_output().auto_bottom = False
         self.schedule_autoscroll()
 
     def stop(self, check: bool = False) -> None:
