@@ -949,8 +949,10 @@ class Output(tk.Text):
 
                 self.yview_scroll(1, "units")
 
-    def scroll_up(self, check: bool = False, more: bool = False) -> None:
-        if args.smart_scroll:
+    def scroll_up(self, check: bool = False, more: bool = False, is_autoscroll: bool = False) -> None:
+        if is_autoscroll and args.smooth_autoscroll:
+            self.yview_scroll(-1, "pixels")
+        elif args.smart_scroll:
             self.yview(self.index("@0,0"))
             amount = -args.smart_scroll_lines
 
@@ -980,8 +982,10 @@ class Output(tk.Text):
         if check:
             self.check_auto_bottom("up")
 
-    def scroll_down(self, check: bool = False, more: bool = False) -> None:
-        if args.smart_scroll:
+    def scroll_down(self, check: bool = False, more: bool = False, is_autoscroll: bool = False) -> None:
+        if is_autoscroll and args.smooth_autoscroll:
+            self.yview_scroll(1, "pixels")
+        elif args.smart_scroll:
             self.yview(self.index("@0,0"))
             amount = args.smart_scroll_lines
 

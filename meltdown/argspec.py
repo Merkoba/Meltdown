@@ -1072,6 +1072,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_smooth_autoscroll",
+            action="store_false",
+            info="Don't use smooth scrolling for autoscroll",
+        )
+
+        self.add_argument(
             "smart_scroll",
             action="store_true",
             info="Scroll by whole lines instead of pixels for a cleaner view",

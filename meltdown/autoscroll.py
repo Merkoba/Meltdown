@@ -13,7 +13,7 @@ class AutoScroll:
         self.delay_diff = 100
         self.delay = 1000
         self.min_delay = 100
-        self.max_delay = 2000
+        self.max_delay = 5000
         self.timer_start: str = ""
         self.timer_check: str = ""
 
@@ -110,9 +110,9 @@ class AutoScroll:
             return
 
         if self.direction == "up":
-            display.scroll_up()
+            display.scroll_up(is_autoscroll=True)
         else:
-            display.scroll_down()
+            display.scroll_down(is_autoscroll=True)
 
         self.schedule_autoscroll()
 
@@ -121,7 +121,15 @@ class AutoScroll:
             app.root.after_cancel(self.timer_check)
             self.timer_check = ""
 
-        self.timer_check = app.root.after(self.delay, lambda: self.check())
+        if args.smooth_autoscroll:
+            delay = int(self.delay / args.scroll_pixels)
+
+            if delay < 1:
+                delay = 1
+        else:
+            delay = self.delay
+
+        self.timer_check = app.root.after(delay, lambda: self.check())
 
     def faster(self) -> None:
         delay = max(self.delay - self.delay_diff, self.min_delay)

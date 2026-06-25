@@ -216,6 +216,7 @@ class Args:
         self.scroll_pixels = 50
         self.scrollbar_hover_area = 50
         self.smooth_scroll = True
+        self.smooth_autoscroll = True
         self.smart_scroll = True
         self.smart_scroll_lines = 2
         self.auto_bottom = True
@@ -265,7 +266,7 @@ class Args:
         self.border_size = 5
         self.title = ""
         self.icon = ""
-        self.autoscroll_delay = 800
+        self.autoscroll_delay = 2000
         self.autoscroll_interrupt = True
         self.show_autoscroll = True
         self.scroller_buttons = True
@@ -500,6 +501,7 @@ class Args:
             ("no_confirm_delete", "confirm_delete"),
             ("no_fill_prompt", "fill_prompt"),
             ("no_smooth_scroll", "smooth_scroll"),
+            ("no_smooth_autoscroll", "smooth_autoscroll"),
             ("no_keywords", "use_keywords"),
             ("no_labels", "show_labels"),
             ("no_syntax_highlighting", "syntax_highlighting"),

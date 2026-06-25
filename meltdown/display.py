@@ -953,6 +953,7 @@ class Display:
         tab_id: str | None = None,
         more: bool = False,
         disable_autoscroll: bool = False,
+        is_autoscroll: bool = False,
     ) -> None:
         if not tab_id:
             tab_id = self.current_tab
@@ -965,13 +966,14 @@ class Display:
         if disable_autoscroll:
             autoscroll.stop(check=True)
 
-        output.scroll_up(more=more)
+        output.scroll_up(more=more, is_autoscroll=is_autoscroll)
 
     def scroll_down(
         self,
         tab_id: str | None = None,
         more: bool = False,
         disable_autoscroll: bool = False,
+        is_autoscroll: bool = False,
     ) -> None:
         if not tab_id:
             tab_id = self.current_tab
@@ -984,7 +986,7 @@ class Display:
         if disable_autoscroll:
             autoscroll.stop(check=True)
 
-        output.scroll_down(more=more)
+        output.scroll_down(more=more, is_autoscroll=is_autoscroll)
 
     def update_session(self) -> None:
         from .session import session
