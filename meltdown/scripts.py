@@ -473,7 +473,7 @@ if __name__ == "__main__":
             if flake_path.exists():
                 cmd = ["nix", "develop", "--command", "python3", str(proxy_path), str(script_path)]
             elif shell_path.exists():
-                cmd = ["nix-shell", "--run", f"python3 {proxy_path} {script_path}"]
+                cmd = ["nix-shell", "--run", f"python3 '{proxy_path}' '{script_path}'"]
             else:
                 req_path = script_path.parent / "requirements.txt"
                 venv_path = script_path.parent / "venv"
