@@ -4,8 +4,10 @@ from __future__ import annotations
 import os
 import sys
 import venv
+import json
 import queue
 import shutil
+import socket
 import inspect
 import threading
 import subprocess
@@ -342,6 +344,78 @@ class Scripts:
 
         return None
 
+    def get_proxy_code(self) -> str:
+        methods_code = ""
+
+        for name, func in inspect.getmembers(MeltdownAPI, predicate=inspect.isfunction):
+            if name.startswith("_"):
+                continue
+
+            if isinstance(MeltdownAPI.__dict__.get(name), staticmethod):
+                continue
+
+            sig = inspect.signature(func)
+            params = []
+            kwarg_pairs = []
+
+            for param_name, param in sig.parameters.items():
+                if param_name == "self":
+                    continue
+
+                if param.default is inspect._empty:
+                    params.append(f"{param_name}")
+                else:
+                    params.append(f"{param_name}={repr(param.default)}")
+
+                kwarg_pairs.append(f'"{param_name}": {param_name}')
+
+            params_str = ", ".join(["self"] + params)
+            kwargs_str = "{" + ", ".join(kwarg_pairs) + "}"
+
+            methods_code += f'    def {name}({params_str}):\n        return self._call("{name}", **{kwargs_str})\n\n'
+
+        return f"""import sys
+import json
+import importlib.util
+
+class MeltdownAPI:
+    def __init__(self):
+        self.f_out = sys.stdout
+        self.f_in = sys.stdin
+        sys.stdout = sys.stderr
+
+    def _call(self, method, **kwargs):
+        req = json.dumps({{"method": method, "kwargs": kwargs}})
+        self.f_out.write(req + "\\n")
+        self.f_out.flush()
+        res_line = self.f_in.readline()
+
+        if not res_line:
+            sys.exit(0)
+
+        res = json.loads(res_line)
+
+        if "error" in res:
+            raise Exception(res["error"])
+
+        return res.get("result")
+
+{methods_code}
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(1)
+
+    script_path = sys.argv[1]
+    sys.argv = [script_path] + sys.argv[2:]
+    api = MeltdownAPI()
+    spec = importlib.util.spec_from_file_location("script_module", script_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    if hasattr(module, "main"):
+        module.main(api)
+"""
+
     def run(self, name: str) -> None:
         script_path = self.get_script_path(name)
 
@@ -360,8 +434,20 @@ class Scripts:
         api = MeltdownAPI(app, name)
         flake_path = script_path.parent / "flake.nix"
         shell_path = script_path.parent / "shell.nix"
-        orig_sys_path = sys.path.copy()
         clean_env = os.environ.copy()
+        proxy_path = Path(app.here) / "exportable" / "meltdown_proxy.py"
+
+        if not hasattr(self, "proxy_created") or not proxy_path.exists():
+            proxy_path.parent.mkdir(parents=True, exist_ok=True)
+            proxy_path.write_text(self.get_proxy_code())
+            self.proxy_created = True
+
+        exportable_dir = str(proxy_path.parent)
+
+        if "PYTHONPATH" in clean_env:
+            clean_env["PYTHONPATH"] = exportable_dir + os.pathsep + clean_env["PYTHONPATH"]
+        else:
+            clean_env["PYTHONPATH"] = exportable_dir
 
         try:
             if "IN_NIX_SHELL" in clean_env:
@@ -382,143 +468,97 @@ class Scripts:
             ]:
                 clean_env.pop(key, None)
 
-            env_vars = {}
+            cmd: list[str] = []
 
-            if flake_path.exists() or shell_path.exists():
-                py_cmd = 'import sys; import os; print("PYTHONPATH_OUTPUT=" + ":".join(sys.path)); print("__ENV_START__"); [print(f"{k}={v}") for k,v in os.environ.items()]'
+            if flake_path.exists():
+                cmd = ["nix", "develop", "--command", "python3", str(proxy_path), str(script_path)]
+            elif shell_path.exists():
+                cmd = ["nix-shell", "--run", f"python3 {proxy_path} {script_path}"]
+            else:
+                req_path = script_path.parent / "requirements.txt"
+                venv_path = script_path.parent / "venv"
 
-                if flake_path.exists():
-                    cmd = ["nix", "develop", "--command", "python3", "-c", py_cmd]
+                if req_path.exists():
+                    if not venv_path.exists():
+                        api.echo(f"Creating virtual environment for {name}...")
+                        venv.create(venv_path, with_pip=True)
+                        api.echo(f"Installing dependencies for {name}...")
+
+                        if os.name == "nt":
+                            pip_path = venv_path / "Scripts" / "pip.exe"
+                        else:
+                            pip_path = venv_path / "bin" / "pip"
+
+                        try:
+                            subprocess.run(
+                                [str(pip_path), "install", "-r", str(req_path)],
+                                env=clean_env,
+                                check=True,
+                                capture_output=True,
+                            )
+                        except subprocess.CalledProcessError as e:
+                            error_msg = f"Failed to install dependencies for `{name}`:\n"
+                            error_msg += e.stdout.decode(errors="replace")
+                            error_msg += e.stderr.decode(errors="replace")
+                            api.print(error_msg.strip())
+                            shutil.rmtree(venv_path, ignore_errors=True)
+                            return
+
+                        api.echo(f"Dependencies installed for {name}.")
+
+                    if os.name == "nt":
+                        python_cmd = str(venv_path / "Scripts" / "python.exe")
+                    else:
+                        python_cmd = str(venv_path / "bin" / "python")
+
+                    cmd = [python_cmd, str(proxy_path), str(script_path)]
                 else:
-                    cmd = ["nix-shell", "--run", f"python3 -c '{py_cmd}'"]
+                    cmd = ["python3", str(proxy_path), str(script_path)]
 
+            def run_subprocess() -> None:
                 try:
-                    result = subprocess.run(
+                    proc = subprocess.Popen(
                         cmd,
                         cwd=script_path.parent,
                         env=clean_env,
-                        check=True,
-                        capture_output=True,
+                        stdin=subprocess.PIPE,
+                        stdout=subprocess.PIPE,
+                        text=True,
+                        encoding="utf-8",
+                        bufsize=1
                     )
 
-                    python_path = ""
-                    parsing_env = False
-
-                    forbidden_keys = [
-                        "TMP",
-                        "TMPDIR",
-                        "TEMP",
-                        "TEMPDIR",
-                        "NIX_BUILD_TOP",
-                        "IN_NIX_SHELL",
-                        "PWD",
-                        "OLDPWD",
-                    ]
-
-                    for line in result.stdout.decode().splitlines():
-                        if line == "__ENV_START__":
-                            parsing_env = True
-                            continue
-
-                        if not parsing_env:
-                            if line.startswith("PYTHONPATH_OUTPUT="):
-                                python_path = line.split("=", 1)[1]
-                        elif "=" in line:
-                            k, v = line.split("=", 1)
-
-                            if k not in forbidden_keys:
-                                env_vars[k] = v
-
-                    if python_path:
-                        for p in reversed(python_path.split(":")):
-                            if p and p not in sys.path:
-                                sys.path.insert(0, p)
-
-                        importlib.invalidate_caches()
-
-                except subprocess.CalledProcessError as e:
-                    error_msg = f"Failed to load nix environment for `{name}`:\n"
-                    error_msg += e.stdout.decode(errors="replace")
-                    error_msg += e.stderr.decode(errors="replace")
-                    api.print(error_msg.strip())
-                    return
-
-            req_path = script_path.parent / "requirements.txt"
-
-            if req_path.exists():
-                venv_path = script_path.parent / "venv"
-
-                if not venv_path.exists():
-                    api.echo(f"Creating virtual environment for {name}...")
-                    venv.create(venv_path, with_pip=True)
-                    api.echo(f"Installing dependencies for {name}...")
-
-                    if os.name == "nt":
-                        pip_path = venv_path / "Scripts" / "pip.exe"
-                    else:
-                        pip_path = venv_path / "bin" / "pip"
-
-                    try:
-                        subprocess.run(
-                            [str(pip_path), "install", "-r", str(req_path)],
-                            env=clean_env,
-                            check=True,
-                            capture_output=True,
-                        )
-                    except subprocess.CalledProcessError as e:
-                        error_msg = f"Failed to install dependencies for `{name}`:\n"
-                        error_msg += e.stdout.decode(errors="replace")
-                        error_msg += e.stderr.decode(errors="replace")
-                        api.print(error_msg.strip())
-                        shutil.rmtree(venv_path, ignore_errors=True)
+                    if proc.stdout is None or proc.stdin is None:
                         return
 
-                    api.echo(f"Dependencies installed for {name}.")
+                    while True:
+                        line = proc.stdout.readline()
 
-                if os.name == "nt":
-                    site_packages = venv_path / "Lib" / "site-packages"
-                else:
-                    lib_path = venv_path / "lib"
-                    python_dirs = list(lib_path.glob("python3.*"))
-
-                    if python_dirs:
-                        site_packages = python_dirs[0] / "site-packages"
-                    else:
-                        site_packages = None
-
-                if site_packages and str(site_packages) not in sys.path:
-                    sys.path.insert(0, str(site_packages))
-
-            spec = importlib.util.spec_from_file_location(name, script_path)
-
-            if spec and spec.loader:
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-
-                if hasattr(module, "main"):
-
-                    def thread_target() -> None:
-                        orig_env = os.environ.copy()
-
-                        if env_vars:
-                            os.environ.update(env_vars)
+                        if not line:
+                            break
 
                         try:
-                            module.main(api)
-                        finally:
-                            if env_vars:
-                                os.environ.clear()
-                                os.environ.update(orig_env)
+                            req = json.loads(line)
+                            method_name = req["method"]
+                            kwargs = req.get("kwargs", {})
+                            method = getattr(api, method_name)
+                            res = method(**kwargs)
+                            proc.stdin.write(json.dumps({"result": res}) + "\n")
+                            proc.stdin.flush()
+                        except Exception as e:
+                            proc.stdin.write(json.dumps({"error": str(e)}) + "\n")
+                            proc.stdin.flush()
 
-                    thread = threading.Thread(target=thread_target, daemon=True)
-                    thread.start()
-                else:
-                    utils.dprint(
-                        f"Error: Script {name} is missing the main(api) function."
-                    )
-        finally:
-            sys.path.clear()
-            sys.path.extend(orig_sys_path)
+                    proc.wait()
+
+                except Exception as e:
+                    utils.dprint(f"Error running script {name}: {e}")
+
+            proc_thread = threading.Thread(target=run_subprocess, daemon=True)
+            proc_thread.start()
+
+        except Exception as e:
+            utils.dprint(f"Exception preparing script {name}: {e}")
 
     def get_scriptdoc(self) -> str:
         text = "# Scripts\n\n"

@@ -20,28 +20,29 @@ def clean_json_response(raw: str) -> str:
 def main(api: Any) -> None:
     theme = api.get_config("theme")
     covered_topics = []
+    delay = 350
 
     def incorrect():
         api.print("Incorrect!")
         api.command("theme", "red")
-        api.sleep(500)
+        api.sleep(delay)
         api.command("theme", "grey")
-        api.sleep(500)
+        api.sleep(delay)
         api.command("theme", "red")
-        api.sleep(500)
+        api.sleep(delay)
         api.command("theme", theme)
-        api.sleep(500)
+        api.sleep(delay)
 
     def correct():
         api.print("Correct!")
         api.command("theme", "green")
-        api.sleep(500)
+        api.sleep(delay)
         api.command("theme", "grey")
-        api.sleep(500)
+        api.sleep(delay)
         api.command("theme", "green")
-        api.sleep(500)
+        api.sleep(delay)
         api.command("theme", theme)
-        api.sleep(500)
+        api.sleep(delay)
 
     while True:
         api.print("Generating next question...")
@@ -89,14 +90,11 @@ def main(api: Any) -> None:
         api.print(f"**Topic**: {topic}\n\n{question}")
         choose_options = []
 
-        def make_callback(res_str: str) -> Any:
-            return lambda: res_str
-
         for i, opt in enumerate(options):
             if i == correct_index:
-                choose_options.append((str(opt), make_callback("correct")))
+                choose_options.append((str(opt), "correct"))
             else:
-                choose_options.append((str(opt), make_callback("incorrect")))
+                choose_options.append((str(opt), "incorrect"))
 
         choice = api.choose("Select an answer:", choose_options)
 

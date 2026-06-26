@@ -62,7 +62,7 @@ def main(api: Any) -> None:
     data = load_database()
 
     if data:
-        options = [("Continue", lambda: "continue"), ("New Game", lambda: "new")]
+        options = [("Continue", "continue"), ("New Game", "new")]
         choice = api.choose("A saved game was found.", options)
 
         if choice == "new":
@@ -204,10 +204,7 @@ def game_loop(api: Any, data: dict) -> None:
         save_database(data)
         options = gm_data.get("options", ["Continue"])
 
-        def make_callback(opt_text: str) -> Any:
-            return lambda: opt_text
-
-        choose_options = [(opt, make_callback(opt)) for opt in options]
+        choose_options = [(opt, opt) for opt in options]
         choice = api.choose("What do you do?", choose_options)
 
         if not choice:
