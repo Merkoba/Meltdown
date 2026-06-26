@@ -376,6 +376,16 @@ class Scripts:
         api = MeltdownAPI(app, name)
         flake_path = script_path.parent / "flake.nix"
         shell_path = script_path.parent / "shell.nix"
+        clean_env = os.environ.copy()
+
+        if "IN_NIX_SHELL" in clean_env:
+            del clean_env["IN_NIX_SHELL"]
+
+        if "LD_LIBRARY_PATH" in clean_env:
+            if "LD_LIBRARY_PATH_ORIG" in clean_env:
+                clean_env["LD_LIBRARY_PATH"] = clean_env["LD_LIBRARY_PATH_ORIG"]
+            else:
+                del clean_env["LD_LIBRARY_PATH"]
 
         if flake_path.exists() or shell_path.exists():
             py_cmd = 'import sys; import os; print("PYTHONPATH_OUTPUT=" + ":".join(sys.path)); print("__ENV_START__"); [print(f"{k}={v}") for k,v in os.environ.items()]'
@@ -386,15 +396,10 @@ class Scripts:
                 cmd = ["nix-shell", "--run", f"python3 -c '{py_cmd}'"]
 
             try:
-                env = os.environ.copy()
-
-                if "IN_NIX_SHELL" in env:
-                    del env["IN_NIX_SHELL"]
-
                 result = subprocess.run(
                     cmd,
                     cwd=script_path.parent,
-                    env=env,
+                    env=clean_env,
                     check=True,
                     capture_output=True,
                 )
@@ -462,6 +467,7 @@ class Scripts:
                 try:
                     subprocess.run(
                         [str(pip_path), "install", "-r", str(req_path)],
+                        env=clean_env,
                         check=True,
                         capture_output=True,
                     )
