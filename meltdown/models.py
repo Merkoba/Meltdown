@@ -388,8 +388,7 @@ class Models:
                         self.stop_events.pop(t_id, None)
 
                     if display.get_tab(t_id):
-                        auto_scroll = args.auto_autoscroll or job.autoscroll
-                        display.stream_ended(t_id, auto_scroll=auto_scroll)
+                        display.stream_ended(t_id, job=job)
                         app.on_stream_ended(t_id)
 
                 app.root.after(0, finalize)

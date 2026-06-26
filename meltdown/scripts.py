@@ -124,7 +124,7 @@ class MeltdownAPI:
             "system": system,
             "parameters": parameters,
             "background": background,
-            "to_bottom": scroll,
+            "scroll": scroll,
             "autoscroll": autoscroll,
         }
 

@@ -1202,7 +1202,7 @@ class Display:
         app.border_effect_on()
         self.book.highlight(tab_id)
 
-    def stream_ended(self, tab_id: str, auto_scroll: bool) -> None:
+    def stream_ended(self, tab_id: str, job: Any = None) -> None:
         from .models import models
 
         self.clear_tab_streaming(tab_id)
@@ -1212,10 +1212,27 @@ class Display:
             if not models.streaming:
                 app.border_effect_off()
 
+        if job and job.autoscroll:
+            do_autoscroll = True
+        elif args.auto_autoscroll:
+            do_autoscroll = True
+        else:
+            do_autoscroll = False
+
+        if do_autoscroll:
+            to_bottom = False
+            to_response = True
+        elif job and (not job.scroll):
+            to_bottom = False
+            to_response = False
+        else:
+            to_bottom = args.auto_scroll
+            to_response = args.auto_scroll_response
+
         self.format_text(
             tab_id,
-            to_bottom=args.auto_scroll,
-            to_response=args.auto_scroll_response,
+            to_bottom=to_bottom,
+            to_response=to_response,
         )
 
         self.update_tooltip(tab_id)
@@ -1224,7 +1241,7 @@ class Display:
             itemops.run_program(auto=True)
 
         if self.current_tab == tab_id:
-            if auto_scroll:
+            if do_autoscroll:
                 autoscroll.start(delay=args.auto_autoscroll_delay)
 
     def set_tab_streaming(self, tab_id: str) -> None:

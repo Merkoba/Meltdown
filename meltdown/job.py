@@ -22,7 +22,7 @@ class Job:
         self.parameters = prompt.get("parameters", "")
         self.custom_tools = prompt.get("custom_tools", [])
         self.custom_toolfuncs = prompt.get("custom_toolfuncs", {})
-        self.to_bottom = prompt.get("to_bottom", True)
+        self.scroll = prompt.get("scroll", True)
         self.autoscroll = prompt.get("autoscroll", False)
 
         if args.model_fallbacks and (not multiple):
