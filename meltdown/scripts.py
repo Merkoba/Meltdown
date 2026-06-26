@@ -387,7 +387,13 @@ class Scripts:
             else:
                 del clean_env["LD_LIBRARY_PATH"]
 
-        for key in ["PYTHONHOME", "PYTHONPATH", "PYTHONEXECUTABLE", "APPDIR", "APPIMAGE"]:
+        for key in [
+            "PYTHONHOME",
+            "PYTHONPATH",
+            "PYTHONEXECUTABLE",
+            "APPDIR",
+            "APPIMAGE",
+        ]:
             clean_env.pop(key, None)
 
         env_vars = {}
@@ -504,6 +510,7 @@ class Scripts:
             spec.loader.exec_module(module)
 
             if hasattr(module, "main"):
+
                 def thread_target() -> None:
                     orig_env = os.environ.copy()
 
