@@ -187,7 +187,7 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False) -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool' = True, autoscroll: 'bool' = False, show_prompt: 'bool' = True, no_history: 'bool' = False) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 
@@ -200,6 +200,14 @@ You can define a specific system prompt to use
 You can include custom tool definitions and their functions
 
 You can use background=True to get inference in a quiet way that is not shown or logged
+
+You can use scroll=False to prevent the tab from scrolling on progress and on end
+
+You can use autoscroll=True to activate autoscroll after the stream finishes
+
+You can use show_prompt=False to prevent the prompt from being shown
+
+You can use no_history=True to avoid using the conversation as context
 
 ---
 
