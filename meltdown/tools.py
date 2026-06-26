@@ -606,15 +606,15 @@ class ToolHandler:
             toolfunc = custom_toolfuncs[name]
 
             if isinstance(toolfunc, str):
-                local_vars: dict[str, Any] = {}
+                env: dict[str, Any] = {}
 
                 try:
-                    exec(toolfunc, globals(), local_vars)
+                    exec(toolfunc, env)
 
-                    if name in local_vars:
-                        toolfunc = local_vars[name]
+                    if name in env:
+                        toolfunc = env[name]
                     else:
-                        funcs = [v for v in local_vars.values() if callable(v)]
+                        funcs = [v for v in env.values() if callable(v)]
 
                         if funcs:
                             toolfunc = funcs[0]
