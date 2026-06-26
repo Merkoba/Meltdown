@@ -489,11 +489,11 @@ class Models:
             display.stream_started(tab_id)
 
             display.prompt(
-                "user", text=prompt, tab_id=tab_id, original=prompt, model=job.model
+                "user", text=prompt, tab_id=tab_id, original=prompt, model=job.model, to_bottom=job.scroll
             )
 
             display.prompt(
-                "ai", text=args.generating_text, tab_id=tab_id, model=job.model
+                "ai", text=args.generating_text, tab_id=tab_id, model=job.model, to_bottom=job.scroll
             )
 
             time_start = utils.now()
@@ -531,10 +531,10 @@ class Models:
             display.remove_last_ai(tab_id)
 
             if args.link_images:
-                display.prompt("ai", text=img_path, tab_id=tab_id, model=job.model)
+                display.prompt("ai", text=img_path, tab_id=tab_id, model=job.model, to_bottom=job.scroll)
             else:
                 display.prompt(
-                    "ai", text=app.lang("image_created"), tab_id=tab_id, model=job.model
+                    "ai", text=app.lang("image_created"), tab_id=tab_id, model=job.model, to_bottom=job.scroll
                 )
 
             log_dict: dict[str, Any] = {}

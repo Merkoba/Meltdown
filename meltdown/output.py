@@ -1054,11 +1054,6 @@ class Output(tk.Text):
             if mode == "normal":
                 return
 
-        if (not to_bottom) and (not to_response):
-            saved_yview = self.yview()
-        else:
-            saved_yview = None
-
         self.clean_text()
         self.enable()
 
@@ -1080,8 +1075,6 @@ class Output(tk.Text):
             self.after(150, lambda: self.scroll_item("last"))
         elif to_bottom:
             self.to_bottom(True)
-        elif saved_yview:
-            self.yview_moveto(saved_yview[0])
 
     def update_font(self) -> None:
         self.set_font()
@@ -1169,18 +1162,18 @@ class Output(tk.Text):
         else:
             self.copy_all()
 
-    def prompt(self, who: str, data: dict[str, Any] | None = None) -> None:
+    def prompt(self, who: str, data: dict[str, Any] | None = None, to_bottom: bool = True) -> None:
         from .display import display
 
         prompt = display.get_prompt(who, tab_id=self.tab_id, data=data)
-        self.print(prompt)
+        self.print(prompt, to_bottom=to_bottom)
         start_index = self.index(f"end - {len(prompt) + 1}c")
         d = utils.delimiter()
         n = len(d) + 2
         end_index = self.index(f"end - {n}c")
         self.tag_add(f"name_{who}", start_index, end_index)
 
-    def print(self, text: str) -> None:
+    def print(self, text: str, to_bottom: bool = True) -> None:
         left = ""
         last_line_index = self.index("end - 2l")
         elements = self.dump(last_line_index, "end - 1c", window=True)
@@ -1205,8 +1198,10 @@ class Output(tk.Text):
                     left = "\n\n"
 
         text = left + text
-        self.insert_text(text)
-        self.to_bottom(True)
+        self.insert_text(text, to_bottom=to_bottom)
+
+        if to_bottom:
+            self.to_bottom(True)
 
     def get_tagwords(self, tag: str, event: Any) -> str:
         current_index = event.widget.index(tk.CURRENT)

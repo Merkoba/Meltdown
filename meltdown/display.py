@@ -1043,7 +1043,7 @@ class Display:
                 tab.get_output().separate()
 
         data = {"tab_id": tab_id, "model": model}
-        tab.get_output().prompt(who, data)
+        tab.get_output().prompt(who, data, to_bottom=to_bottom)
 
         if text:
             if who == "user":
@@ -1051,7 +1051,7 @@ class Display:
                     text = text[: args.crop_user].strip()
 
             text = utils.clean_lines(text)
-            tab.get_output().insert_text(text)
+            tab.get_output().insert_text(text, to_bottom=to_bottom)
 
         if files:
             files_text = []
