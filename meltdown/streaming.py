@@ -289,6 +289,7 @@ class StreamHandler:
                 original=o_text,
                 files=prompt_files,
                 model=model,
+                to_bottom=job.scroll,
             )
 
             display.prompt(
@@ -296,6 +297,7 @@ class StreamHandler:
                 text=args.thinking_text,
                 tab_id=tab_id,
                 model=model,
+                to_bottom=job.scroll,
             )
 
             convo_item = tabconvo.convo.add(log_dict)
@@ -590,10 +592,12 @@ class StreamHandler:
                 return
 
             if not job.background:
+                to_bottom = job.scroll and args.auto_scroll
+
                 display.insert(
                     "".join(buffer),
                     tab_id=tab_id,
-                    to_bottom=args.auto_scroll,
+                    to_bottom=to_bottom,
                 )
 
             buffer.clear()
@@ -694,7 +698,7 @@ class StreamHandler:
                             if not is_nested or clear_on_first_token:
                                 if not job.background:
                                     display.remove_last_ai(tab_id)
-                                    display.prompt("ai", tab_id=tab_id, model=job.model)
+                                    display.prompt("ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll)
 
                             first_content = True
                             first_token_time = utils.now()
@@ -904,7 +908,7 @@ class StreamHandler:
                     desc = "Using tools..."
 
                 display.remove_last_ai(tab_id)
-                display.prompt("ai", text=desc, tab_id=tab_id, model=job.model)
+                display.prompt("ai", text=desc, tab_id=tab_id, model=job.model, to_bottom=job.scroll)
 
         content_str = "".join(tokens)
         reasoning_str = "".join(reasoning_tokens)
@@ -929,7 +933,7 @@ class StreamHandler:
                 if not first_content:
                     if not is_nested or clear_on_first_token:
                         display.remove_last_ai(tab_id)
-                        display.prompt("ai", tab_id=tab_id, model=job.model)
+                        display.prompt("ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll)
 
                     first_content = True
                 elif (
@@ -939,10 +943,12 @@ class StreamHandler:
                 ):
                     tool_response = " " + tool_response
 
+                to_bottom = job.scroll and args.auto_scroll
+
                 display.insert(
                     tool_response,
                     tab_id=tab_id,
-                    to_bottom=args.auto_scroll,
+                    to_bottom=to_bottom,
                 )
             else:
                 first_content = True
@@ -952,7 +958,7 @@ class StreamHandler:
             if not stop_event.is_set():
                 if not is_nested or clear_on_first_token:
                     display.remove_last_ai(tab_id)
-                    display.prompt("ai", tab_id=tab_id, model=job.model)
+                    display.prompt("ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll)
 
                 first_content = True
 

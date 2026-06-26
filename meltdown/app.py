@@ -631,7 +631,7 @@ class App:
             utils.msg(f"Data: {paths.data_dir}")
 
         self.set_title()
-        self.main_frame = tk.Frame(self.root)
+        self.main_frame = tk.Frame(self.root, cursor="arrow")
         self.root.grid_columnconfigure(0, weight=1)
         self.root.grid_rowconfigure(0, weight=1)
         self.root.minsize(100, 100)

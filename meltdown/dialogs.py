@@ -824,12 +824,12 @@ class Dialog:
 
             out = display.get_current_output()
             parent = out.parent.master if out else app.main_frame
-            self.root = tk.Frame(parent, background=border)
+            self.root = tk.Frame(parent, background=border, cursor="arrow")
             self.root.grid_columnconfigure(0, weight=1)
         else:
-            self.root = tk.Frame(app.main_frame, background=border)
+            self.root = tk.Frame(app.main_frame, background=border, cursor="arrow")
 
-        self.main = tk.Frame(self.root, background=background)
+        self.main = tk.Frame(self.root, background=background, cursor="arrow")
 
         if getattr(self, "docked", False):
             bwidth = app.theme.dialog_border_width_dock
@@ -842,13 +842,13 @@ class Dialog:
             self.main.grid_columnconfigure(0, weight=1)
 
         self.root.lift()
-        self.container = tk.Frame(self.main, padx=10, pady=4, background=background)
+        self.container = tk.Frame(self.main, padx=10, pady=4, background=background, cursor="arrow")
         self.container.grid(row=0, column=0, sticky="nsew")
 
         if getattr(self, "docked", False):
             self.container.grid_columnconfigure(0, weight=1)
 
-        self.header_frame = tk.Frame(self.container, background=background)
+        self.header_frame = tk.Frame(self.container, background=background, cursor="arrow")
 
         self.header_frame.grid(
             row=0, column=0, sticky="ew", pady=(0, app.theme.dialog_title_pady)
@@ -880,15 +880,15 @@ class Dialog:
             self.close_btn.grid(row=0, column=2, sticky="ne")
 
         if with_top_frame:
-            self.top_frame = tk.Frame(self.container)
+            self.top_frame = tk.Frame(self.container, cursor="arrow")
             self.top_frame.grid(row=1, column=0, sticky="nsew")
             self.top_frame.configure(background=app.theme.dialog_top_frame)
 
-        self.image_frame = tk.Frame(self.container, background=background)
+        self.image_frame = tk.Frame(self.container, background=background, cursor="arrow")
         self.image_frame.grid(row=2, column=0)
-        self.toggles_frame = tk.Frame(self.container, background=background)
+        self.toggles_frame = tk.Frame(self.container, background=background, cursor="arrow")
         self.toggles_frame.grid(row=3, column=0)
-        self.buttons_frame = tk.Frame(self.container, background=background)
+        self.buttons_frame = tk.Frame(self.container, background=background, cursor="arrow")
         self.buttons_frame.grid(row=4, column=0)
 
         def bind(widget: tk.Widget | tk.Toplevel) -> None:

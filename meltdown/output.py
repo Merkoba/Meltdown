@@ -801,6 +801,7 @@ class Output(tk.Text):
             self.to_bottom(True)
 
     def dim(self) -> None:
+        self.configure(cursor="arrow")
         self.tag_add("dim", "1.0", tk.END)
         self.tag_raise("dim")
 
@@ -813,6 +814,7 @@ class Output(tk.Text):
                 table.dim()
 
     def undim(self) -> None:
+        self.configure(cursor="xterm")
         self.tag_remove("dim", "1.0", tk.END)
 
         for snippet in getattr(self, "snippets", []):

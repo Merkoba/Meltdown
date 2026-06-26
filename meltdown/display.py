@@ -1202,7 +1202,7 @@ class Display:
         app.border_effect_on()
         self.book.highlight(tab_id)
 
-    def stream_ended(self, tab_id: str) -> None:
+    def stream_ended(self, tab_id: str, auto_scroll: bool) -> None:
         from .models import models
 
         self.clear_tab_streaming(tab_id)
@@ -1224,7 +1224,7 @@ class Display:
             itemops.run_program(auto=True)
 
         if self.current_tab == tab_id:
-            if args.auto_autoscroll:
+            if auto_scroll:
                 autoscroll.start(delay=args.auto_autoscroll_delay)
 
     def set_tab_streaming(self, tab_id: str) -> None:
