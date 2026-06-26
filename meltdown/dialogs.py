@@ -842,13 +842,19 @@ class Dialog:
             self.main.grid_columnconfigure(0, weight=1)
 
         self.root.lift()
-        self.container = tk.Frame(self.main, padx=10, pady=4, background=background, cursor="arrow")
+
+        self.container = tk.Frame(
+            self.main, padx=10, pady=4, background=background, cursor="arrow"
+        )
+
         self.container.grid(row=0, column=0, sticky="nsew")
 
         if getattr(self, "docked", False):
             self.container.grid_columnconfigure(0, weight=1)
 
-        self.header_frame = tk.Frame(self.container, background=background, cursor="arrow")
+        self.header_frame = tk.Frame(
+            self.container, background=background, cursor="arrow"
+        )
 
         self.header_frame.grid(
             row=0, column=0, sticky="ew", pady=(0, app.theme.dialog_title_pady)
@@ -884,11 +890,22 @@ class Dialog:
             self.top_frame.grid(row=1, column=0, sticky="nsew")
             self.top_frame.configure(background=app.theme.dialog_top_frame)
 
-        self.image_frame = tk.Frame(self.container, background=background, cursor="arrow")
+        self.image_frame = tk.Frame(
+            self.container, background=background, cursor="arrow"
+        )
+
         self.image_frame.grid(row=2, column=0)
-        self.toggles_frame = tk.Frame(self.container, background=background, cursor="arrow")
+
+        self.toggles_frame = tk.Frame(
+            self.container, background=background, cursor="arrow"
+        )
+
         self.toggles_frame.grid(row=3, column=0)
-        self.buttons_frame = tk.Frame(self.container, background=background, cursor="arrow")
+
+        self.buttons_frame = tk.Frame(
+            self.container, background=background, cursor="arrow"
+        )
+
         self.buttons_frame.grid(row=4, column=0)
 
         def bind(widget: tk.Widget | tk.Toplevel) -> None:

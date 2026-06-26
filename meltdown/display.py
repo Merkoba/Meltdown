@@ -1212,9 +1212,7 @@ class Display:
             if not models.streaming:
                 app.border_effect_off()
 
-        if job and job.autoscroll:
-            do_autoscroll = True
-        elif args.auto_autoscroll:
+        if (job and job.autoscroll) or args.auto_autoscroll:
             do_autoscroll = True
         else:
             do_autoscroll = False

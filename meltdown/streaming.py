@@ -698,7 +698,13 @@ class StreamHandler:
                             if not is_nested or clear_on_first_token:
                                 if not job.background:
                                     display.remove_last_ai(tab_id)
-                                    display.prompt("ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll)
+
+                                    display.prompt(
+                                        "ai",
+                                        tab_id=tab_id,
+                                        model=job.model,
+                                        to_bottom=job.scroll,
+                                    )
 
                             first_content = True
                             first_token_time = utils.now()
@@ -908,7 +914,14 @@ class StreamHandler:
                     desc = "Using tools..."
 
                 display.remove_last_ai(tab_id)
-                display.prompt("ai", text=desc, tab_id=tab_id, model=job.model, to_bottom=job.scroll)
+
+                display.prompt(
+                    "ai",
+                    text=desc,
+                    tab_id=tab_id,
+                    model=job.model,
+                    to_bottom=job.scroll,
+                )
 
         content_str = "".join(tokens)
         reasoning_str = "".join(reasoning_tokens)
@@ -933,7 +946,10 @@ class StreamHandler:
                 if not first_content:
                     if not is_nested or clear_on_first_token:
                         display.remove_last_ai(tab_id)
-                        display.prompt("ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll)
+
+                        display.prompt(
+                            "ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll
+                        )
 
                     first_content = True
                 elif (
@@ -958,7 +974,10 @@ class StreamHandler:
             if not stop_event.is_set():
                 if not is_nested or clear_on_first_token:
                     display.remove_last_ai(tab_id)
-                    display.prompt("ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll)
+
+                    display.prompt(
+                        "ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll
+                    )
 
                 first_content = True
 
