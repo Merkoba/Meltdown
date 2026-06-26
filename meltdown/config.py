@@ -40,7 +40,7 @@ class Config:
         self.default_memory_tool = "no"
         self.default_document_tool = "no"
         self.default_clipboard_tool = "no"
-        self.default_theme = "dark"
+        self.default_theme = "grey"
 
         self.system = "auto"
         self.fragments = "auto"

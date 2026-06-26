@@ -76,7 +76,7 @@ class App:
         self.details_2_frame_enabled = True
         self.file_frame_enabled = True
         self.input_frame_enabled = True
-        self.default_theme = "blue"
+        self.default_theme = "grey"
         self.running = True
 
     def clear_geometry_after(self) -> None:

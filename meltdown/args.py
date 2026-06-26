@@ -447,7 +447,7 @@ class Args:
         self.language = "english"
         self.show_uselinks = True
         self.keep_uselinks = True
-        self.max_tab_name = 100
+        self.max_tab_name = 70
         self.spellcheck_min_length = 5
         self.deselect_on_input_click = False
 
