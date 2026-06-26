@@ -25,13 +25,15 @@ Here are the available functions you can use in your scripts:
 
 ### choose
 
-`choose(self, title: 'str', options: 'list[tuple[str, Any]]', docked: 'bool' = True) -> 'Any'`
+`choose(self, title: 'str', options: 'list[Any]', docked: 'bool' = True) -> 'Any | None'`
 
 Show a dialog with action buttons and execute the chosen option
 
-`options` should be a list of tuples in the form (text, function)
+`options` should be a list of labels to present and their value
 
 If docked is True then the options appear at the bottom instead of as a modal
+
+It returns the selected option's value or None
 
 ---
 
@@ -48,14 +50,6 @@ Run any of the available commands synchronously
 `command_async(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
 
 Run any of the available commands asynchronously
-
----
-
-### conversation
-
-`conversation(self) -> 'Any'`
-
-Get the current conversation object
 
 ---
 
@@ -79,7 +73,7 @@ Use this for temporary or progress-related messages
 
 ### get_arg
 
-`get_arg(self, key: 'str') -> 'Any'`
+`get_arg(self, key: 'str') -> 'str'`
 
 Get the value of an argument
 
@@ -95,7 +89,7 @@ Get the text from the clipboard
 
 ### get_config
 
-`get_config(self, key: 'str') -> 'Any'`
+`get_config(self, key: 'str') -> 'str'`
 
 Get the value of a config
 
@@ -193,7 +187,7 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', custom_tools: 'list[dict[str, Any]] | None' = None, custom_toolfuncs: 'dict[str, Any] | None' = None, background: 'bool' = False) -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 

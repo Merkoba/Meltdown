@@ -3,6 +3,10 @@ import json
 import importlib.util
 
 
+class MeltdownError(Exception):
+    pass
+
+
 class MeltdownAPI:
     def __init__(self):
         self.f_out = sys.stdout
@@ -21,14 +25,12 @@ class MeltdownAPI:
         res = json.loads(res_line)
 
         if "error" in res:
-            raise Exception(res["error"])
+            raise MeltdownError(res["error"])
 
         return res.get("result")
 
     def choose(self, title, options, docked=True):
-        return self._call(
-            "choose", title=title, options=options, docked=docked
-        )
+        return self._call("choose", title=title, options=options, docked=docked)
 
     def command(self, cmd="", argument=None):
         return self._call("command", cmd=cmd, argument=argument)
@@ -97,7 +99,14 @@ class MeltdownAPI:
     ):
         return self._call(
             "prompt",
-            text=text, files=files, model=model, system=system, parameters=parameters, custom_tools=custom_tools, custom_toolfuncs=custom_toolfuncs, background=background,
+            text=text,
+            files=files,
+            model=model,
+            system=system,
+            parameters=parameters,
+            custom_tools=custom_tools,
+            custom_toolfuncs=custom_toolfuncs,
+            background=background,
         )
 
     def scripts_dir(self):
@@ -127,11 +136,13 @@ if __name__ == "__main__":
         sys.exit(1)
 
     script_path = sys.argv[1]
-    sys.argv = [script_path] + sys.argv[2:]
+    sys.argv = [script_path, *sys.argv[2:]]
     api = MeltdownAPI()
     spec = importlib.util.spec_from_file_location("script_module", script_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
 
-    if hasattr(module, "main"):
-        module.main(api)
+    if spec and spec.loader:
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        if hasattr(module, "main"):
+            module.main(api)

@@ -31,7 +31,7 @@ class MeltdownAPI:
     waiting_events: ClassVar[dict[str, threading.Event]] = {}
 
     @staticmethod
-    def conversation(tab_id: int) -> Any:
+    def conversation(tab_id: str) -> Any:
         """Get the current conversation object"""
         tabconvo = display.get_tab_convo(tab_id)
 
@@ -363,14 +363,16 @@ class Scripts:
 
                 kwarg_pairs.append(f'"{param_name}": {param_name}')
 
-            params_str = ", ".join(["self"] + params)
+            params_str = ", ".join(["self", *params])
             kwargs_str = "{" + ", ".join(kwarg_pairs) + "}"
-
             methods_code += f'    def {name}({params_str}):\n        return self._call("{name}", **{kwargs_str})\n\n'
 
         return f"""import sys
 import json
 import importlib.util
+
+class MeltdownError(Exception):
+    pass
 
 class MeltdownAPI:
     def __init__(self):
@@ -390,7 +392,7 @@ class MeltdownAPI:
         res = json.loads(res_line)
 
         if "error" in res:
-            raise Exception(res["error"])
+            raise MeltdownError(res["error"])
 
         return res.get("result")
 
@@ -400,14 +402,16 @@ if __name__ == "__main__":
         sys.exit(1)
 
     script_path = sys.argv[1]
-    sys.argv = [script_path] + sys.argv[2:]
+    sys.argv = [script_path, *sys.argv[2:]]
     api = MeltdownAPI()
     spec = importlib.util.spec_from_file_location("script_module", script_path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
 
-    if hasattr(module, "main"):
-        module.main(api)
+    if spec and spec.loader:
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        if hasattr(module, "main"):
+            module.main(api)
 """
 
     def run(self, name: str) -> None:
