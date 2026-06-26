@@ -3998,7 +3998,7 @@ Action: store_false
 
 The maximum length of a tab name
 
-Default: 100
+Default: 70
 
 Type: int
 
