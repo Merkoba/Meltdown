@@ -387,6 +387,11 @@ class Scripts:
             else:
                 del clean_env["LD_LIBRARY_PATH"]
 
+        for key in ["PYTHONHOME", "PYTHONPATH", "PYTHONEXECUTABLE", "APPDIR", "APPIMAGE"]:
+            clean_env.pop(key, None)
+
+        env_vars = {}
+
         if flake_path.exists() or shell_path.exists():
             py_cmd = 'import sys; import os; print("PYTHONPATH_OUTPUT=" + ":".join(sys.path)); print("__ENV_START__"); [print(f"{k}={v}") for k,v in os.environ.items()]'
 
@@ -404,7 +409,6 @@ class Scripts:
                     capture_output=True,
                 )
 
-                env_vars = {}
                 python_path = ""
                 parsing_env = False
 
@@ -432,8 +436,6 @@ class Scripts:
 
                         if k not in forbidden_keys:
                             env_vars[k] = v
-
-                os.environ.update(env_vars)
 
                 if python_path:
                     for p in reversed(python_path.split(":")):
@@ -502,7 +504,20 @@ class Scripts:
             spec.loader.exec_module(module)
 
             if hasattr(module, "main"):
-                thread = threading.Thread(target=module.main, args=(api,), daemon=True)
+                def thread_target() -> None:
+                    orig_env = os.environ.copy()
+
+                    if env_vars:
+                        os.environ.update(env_vars)
+
+                    try:
+                        module.main(api)
+                    finally:
+                        if env_vars:
+                            os.environ.clear()
+                            os.environ.update(orig_env)
+
+                thread = threading.Thread(target=thread_target, daemon=True)
                 thread.start()
             else:
                 utils.dprint(f"Error: Script {name} is missing the main(api) function.")
