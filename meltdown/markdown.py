@@ -1038,7 +1038,10 @@ class Markdown:
 
         if who in ("user", "ai"):
             if end_col > 0:
-                line = self.widget.get(f"{start_ln}.{end_col}", f"{start_ln}.end").lstrip()
+                line = self.widget.get(
+                    f"{start_ln}.{end_col}", f"{start_ln}.end"
+                ).lstrip()
+
                 lines[0] = line
 
         return lines

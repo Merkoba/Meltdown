@@ -71,7 +71,15 @@ class Details:
 
         self.make_entry(widgets, data, "avatar_user", width=4)
         self.make_entry(widgets, data, "name_user", width=self.width_1)
-        self.make_label(widgets, data, "ai", app.lang("detail_ai"), onclick=lambda: app.show_portrait())
+
+        self.make_label(
+            widgets,
+            data,
+            "ai",
+            app.lang("detail_ai"),
+            onclick=lambda: app.show_portrait(),
+        )
+
         self.make_entry(widgets, data, "avatar_ai", width=4)
         self.make_entry(widgets, data, "name_ai", width=self.width_1)
 

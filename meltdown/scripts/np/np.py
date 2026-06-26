@@ -29,7 +29,8 @@ def main(api: Any) -> None:
                         items.append(f"Album: {album}")
 
                     api.prompt(
-                        f"Say something about what I'm listening to.\n" + "\n".join(items)
+                        "Say something about what I'm listening to.\n"
+                        + "\n".join(items)
                     )
 
                     return
