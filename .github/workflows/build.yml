@@ -88,6 +88,7 @@ jobs:
             f'--add-data', f'meltdown/nouns.txt{sep}meltdown',
             f'--add-data', f'meltdown/themes{sep}meltdown/themes',
             f'--add-data', f'meltdown/langs{sep}meltdown/langs',
+            f'--add-data', f'meltdown/scripts{sep}meltdown/scripts',
             '--hidden-import', 'PIL._tkinter_finder',
             'launcher.py'
         ]
