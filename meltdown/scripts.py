@@ -2,17 +2,13 @@ from __future__ import annotations
 
 # Standard
 import os
-import sys
 import venv
 import json
 import queue
 import shutil
-import socket
 import inspect
 import threading
 import subprocess
-import importlib
-import importlib.util
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -275,9 +271,7 @@ class MeltdownAPI:
         """Get the value of an argument"""
         return str(getattr(args, key))
 
-    def choose(
-        self, title: str, options: list[Any], docked: bool = True
-    ) -> Any | None:
+    def choose(self, title: str, options: list[Any], docked: bool = True) -> Any | None:
         """Show a dialog with action buttons and execute the chosen option
         `options` should be a list of labels to present and their value
         If docked is True then the options appear at the bottom instead of as a modal
@@ -365,7 +359,7 @@ class Scripts:
                 if param.default is inspect._empty:
                     params.append(f"{param_name}")
                 else:
-                    params.append(f"{param_name}={repr(param.default)}")
+                    params.append(f"{param_name}={param.default!r}")
 
                 kwarg_pairs.append(f'"{param_name}": {param_name}')
 
@@ -445,7 +439,9 @@ if __name__ == "__main__":
         exportable_dir = str(proxy_path.parent)
 
         if "PYTHONPATH" in clean_env:
-            clean_env["PYTHONPATH"] = exportable_dir + os.pathsep + clean_env["PYTHONPATH"]
+            clean_env["PYTHONPATH"] = (
+                exportable_dir + os.pathsep + clean_env["PYTHONPATH"]
+            )
         else:
             clean_env["PYTHONPATH"] = exportable_dir
 
@@ -471,7 +467,14 @@ if __name__ == "__main__":
             cmd: list[str] = []
 
             if flake_path.exists():
-                cmd = ["nix", "develop", "--command", "python3", str(proxy_path), str(script_path)]
+                cmd = [
+                    "nix",
+                    "develop",
+                    "--command",
+                    "python3",
+                    str(proxy_path),
+                    str(script_path),
+                ]
             elif shell_path.exists():
                 cmd = ["nix-shell", "--run", f"python3 '{proxy_path}' '{script_path}'"]
             else:
@@ -497,7 +500,10 @@ if __name__ == "__main__":
                                 capture_output=True,
                             )
                         except subprocess.CalledProcessError as e:
-                            error_msg = f"Failed to install dependencies for `{name}`:\n"
+                            error_msg = (
+                                f"Failed to install dependencies for `{name}`:\n"
+                            )
+
                             error_msg += e.stdout.decode(errors="replace")
                             error_msg += e.stderr.decode(errors="replace")
                             api.print(error_msg.strip())
@@ -525,7 +531,7 @@ if __name__ == "__main__":
                         stdout=subprocess.PIPE,
                         text=True,
                         encoding="utf-8",
-                        bufsize=1
+                        bufsize=1,
                     )
 
                     if proc.stdout is None or proc.stdin is None:

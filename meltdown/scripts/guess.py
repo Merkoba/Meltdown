@@ -1,5 +1,6 @@
 from typing import Any
 
+
 def main(api: Any) -> None:
     theme = api.get_config("theme")
     delay = 350
