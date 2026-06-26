@@ -604,6 +604,24 @@ class ToolHandler:
 
         if name in custom_toolfuncs:
             toolfunc = custom_toolfuncs[name]
+
+            if isinstance(toolfunc, str):
+                local_vars: dict[str, Any] = {}
+
+                try:
+                    exec(toolfunc, globals(), local_vars)
+
+                    if name in local_vars:
+                        toolfunc = local_vars[name]
+                    else:
+                        funcs = [v for v in local_vars.values() if callable(v)]
+
+                        if funcs:
+                            toolfunc = funcs[0]
+                        else:
+                            return f"Error: No function defined in custom toolfunc string for '{name}'."
+                except Exception as e:
+                    return f"Error compiling toolfunc '{name}': {e}"
         else:
             toolfunc = self.toolfuncs.get(name)
 

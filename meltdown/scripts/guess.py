@@ -27,15 +27,20 @@ def main(api: Any) -> None:
         api.command("theme", theme)
 
     def pick():
-        api.choose(
+        ans = api.choose(
             "What's my name?",
             [
-                ("Tom", lambda: incorrect()),
-                ("Melt", lambda: correct()),
-                ("Winona", lambda: incorrect()),
-                ("Fantano", lambda: incorrect()),
-                ("Keanu", lambda: incorrect()),
+                ("Tom", "incorrect"),
+                ("Melt", "correct"),
+                ("Winona", "incorrect"),
+                ("Fantano", "incorrect"),
+                ("Keanu", "incorrect"),
             ],
         )
+
+        if ans == "correct":
+            correct()
+        else:
+            incorrect()
 
     pick()

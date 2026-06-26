@@ -32,6 +32,16 @@ from .upload import upload
 class MeltdownAPI:
     waiting_events: ClassVar[dict[str, threading.Event]] = {}
 
+    @staticmethod
+    def conversation(tab_id: int) -> Any:
+        """Get the current conversation object"""
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if (not tabconvo) or (not tabconvo.convo.items):
+            return None
+
+        return tabconvo.convo
+
     def __init__(self, app_instance: Any, name: str) -> None:
         self.tab_id = display.current_tab
         self.name = name
@@ -51,15 +61,6 @@ class MeltdownAPI:
     def scripts_dir(self) -> str:
         """Get the absolute path to the scripts directory, suitable for saving generated scripts."""
         return str(paths.scripts)
-
-    def conversation(self) -> Any:
-        """Get the current conversation object"""
-        tabconvo = display.get_tab_convo(self.tab_id)
-
-        if (not tabconvo) or (not tabconvo.convo.items):
-            return None
-
-        return tabconvo.convo
 
     def get_input(self, title: str = "Enter Text") -> str:
         """Show a dialog to get input from the user"""
@@ -94,8 +95,8 @@ class MeltdownAPI:
         model: str = "",
         system: str = "",
         parameters: str = "",
-        custom_tools: list[dict[str, Any]] | None = None,
-        custom_toolfuncs: dict[str, Any] | None = None,
+        custom_tools: list[dict[str, str]] | None = None,
+        custom_toolfuncs: dict[str, str] | None = None,
         background: bool = False,
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text
@@ -156,22 +157,22 @@ class MeltdownAPI:
 
     def get_raw(self) -> str:
         """Get the conversation in raw format"""
-        convo = self.conversation()
+        convo = self.conversation(self.tab_id)
         return formats.get_raw(convo)
 
     def get_text(self) -> str:
         """Get the conversation in text format"""
-        convo = self.conversation()
+        convo = self.conversation(self.tab_id)
         return formats.get_text(convo)
 
     def get_markdown(self) -> str:
         """Get the conversation in markdown format"""
-        convo = self.conversation()
+        convo = self.conversation(self.tab_id)
         return formats.get_markdown(convo)
 
     def get_json(self) -> str:
         """Get the conversation in json format"""
-        convo = self.conversation()
+        convo = self.conversation(self.tab_id)
         return formats.get_json(convo)
 
     def command(self, cmd: str = "", argument: str | None = None) -> None:
@@ -264,45 +265,28 @@ class MeltdownAPI:
 
         app.root.after(0, lambda: display.print(text, do_format=True))
 
-    def get_config(self, key: str) -> Any:
+    def get_config(self, key: str) -> str:
         """Get the value of a config"""
-        return getattr(config, key)
+        return str(getattr(config, key))
 
-    def get_arg(self, key: str) -> Any:
+    def get_arg(self, key: str) -> str:
         """Get the value of an argument"""
-        return getattr(args, key)
+        return str(getattr(args, key))
 
     def choose(
-        self, title: str, options: list[tuple[str, Any]], docked: bool = True
-    ) -> Any:
+        self, title: str, options: list[Any], docked: bool = True
+    ) -> Any | None:
         """Show a dialog with action buttons and execute the chosen option
-        `options` should be a list of tuples in the form (text, function)
+        `options` should be a list of labels to present and their value
         If docked is True then the options appear at the bottom instead of as a modal
+        It returns the selected option's value or None
         """
         result_queue: queue.Queue[Any] = queue.Queue()
         cmds = Commands()
 
-        def make_action(action_func: Any) -> Any:
+        def make_action(action_val: Any) -> Any:
             def wrapper(ans: Any) -> None:
-                def run_action() -> None:
-                    res = None
-
-                    if action_func:
-                        try:
-                            has_parameters = bool(
-                                inspect.signature(action_func).parameters
-                            )
-                        except (TypeError, ValueError):
-                            has_parameters = False
-
-                        if has_parameters:
-                            res = action_func(ans)
-                        else:
-                            res = action_func()
-
-                    result_queue.put(res)
-
-                threading.Thread(target=run_action, daemon=True).start()
+                result_queue.put(action_val)
 
             return wrapper
 
