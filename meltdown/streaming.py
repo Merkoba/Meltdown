@@ -57,7 +57,6 @@ class StreamHandler:
         prompt_text = job.prompt.get("text", "").strip()
         prompt_files = job.prompt.get("files", [])
         prompt_user = job.prompt.get("user", "").strip()
-        no_history = job.prompt.get("no_history", False)
         history_cutoff = job.prompt.get("history_cutoff", -1)
         internal = job.prompt.get("internal", None)
         tab_id = job.tab_id
@@ -123,7 +122,7 @@ class StreamHandler:
 
         history_items = []
 
-        if tabconvo.convo.items and config.history and (not no_history):
+        if tabconvo.convo.items and config.history and (not job.no_history):
             history_items = tabconvo.convo.items
 
         if history_items:
@@ -282,15 +281,16 @@ class StreamHandler:
         log_dict["input_tokens"] = input_tokens
 
         if not job.background:
-            display.prompt(
-                "user",
-                text=prompt_user,
-                tab_id=tab_id,
-                original=o_text,
-                files=prompt_files,
-                model=model,
-                to_bottom=job.scroll,
-            )
+            if job.show_prompt:
+                display.prompt(
+                    "user",
+                    text=prompt_user,
+                    tab_id=tab_id,
+                    original=o_text,
+                    files=prompt_files,
+                    model=model,
+                    to_bottom=job.scroll,
+                )
 
             display.prompt(
                 "ai",

@@ -1217,10 +1217,7 @@ class Display:
         else:
             do_autoscroll = False
 
-        if do_autoscroll:
-            to_bottom = False
-            to_response = True
-        elif job and (not job.scroll):
+        if job and (not job.scroll):
             to_bottom = False
             to_response = False
         else:

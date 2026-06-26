@@ -98,6 +98,8 @@ class MeltdownAPI:
         background: bool = False,
         scroll: bool = True,
         autoscroll: bool = False,
+        show_prompt: bool = True,
+        no_history: bool = False,
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text
         You can include files like [path1, path2, path3]
@@ -107,6 +109,8 @@ class MeltdownAPI:
         You can use background=True to get inference in a quiet way that is not shown or logged
         You can use scroll=False to prevent the tab from scrolling on progress and on end
         You can use autoscroll=True to activate autoscroll after the stream finishes
+        You can use show_prompt=False to prevent the prompt from being shown
+        You can use no_history=True to avoid using the conversation as context
         """
         if not model:
             if not config.models:
@@ -126,6 +130,8 @@ class MeltdownAPI:
             "background": background,
             "scroll": scroll,
             "autoscroll": autoscroll,
+            "show_prompt": show_prompt,
+            "no_history": no_history,
         }
 
         if custom_tools is not None:

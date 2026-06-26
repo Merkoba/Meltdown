@@ -24,6 +24,8 @@ class Job:
         self.custom_toolfuncs = prompt.get("custom_toolfuncs", {})
         self.scroll = prompt.get("scroll", True)
         self.autoscroll = prompt.get("autoscroll", False)
+        self.show_prompt = prompt.get("show_prompt", True)
+        self.no_history = prompt.get("no_history", False)
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True
