@@ -17,9 +17,19 @@ def main(api: Any) -> None:
                     artist = str(metadata.get("xesam:artist", ["Unknown"])[0])
                     title = str(metadata.get("xesam:title", "Unknown"))
                     album = str(metadata.get("xesam:album", "Unknown"))
+                    items = []
+
+                    if artist:
+                        items.append(f"Artist: {artist}")
+
+                    if title:
+                        items.append(f"Title: {title}")
+
+                    if album:
+                        items.append(f"Album: {album}")
 
                     api.prompt(
-                        f"Say something about what I'm playing right now.\nArtist: {artist}\nTitle: {title}\nAlbum: {album}"
+                        f"Say something about what I'm listening to.\n" + "\n".join(items)
                     )
 
                     return
