@@ -450,6 +450,7 @@ class Args:
         self.max_tab_name = 70
         self.spellcheck_min_length = 5
         self.deselect_on_input_click = False
+        self.stream_retries = 3
 
     def parse(self) -> None:
         self.fill_functions()
@@ -882,6 +883,7 @@ class Args:
             "max_tab_name",
             "spellcheck_min_length",
             "deselect_on_input_click",
+            "stream_retries",
         ]
 
         for n_item in normals:

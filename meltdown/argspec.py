@@ -2614,3 +2614,9 @@ A signals file can look like this:
             action="store_true",
             info="Deselect the output when clicking on the input",
         )
+
+        self.add_argument(
+            "stream_retries",
+            type=int,
+            info="The number of retries for streaming",
+        )

@@ -399,6 +399,7 @@ class StreamHandler:
                 output = completion(
                     **gen_config,
                     timeout=args.stream_timeout,
+                    num_retries=args.stream_retries,
                 )
             except AuthenticationError as e:
                 last_error = e
