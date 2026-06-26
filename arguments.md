@@ -4021,3 +4021,13 @@ Deselect the output when clicking on the input
 Default: False
 
 Action: store_true
+
+---
+
+### stream-retries
+
+The number of retries for streaming
+
+Default: 3
+
+Type: int
