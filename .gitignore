@@ -19,3 +19,4 @@ llama.log
 result
 *.log
 *.sqlite
+exportables/*
