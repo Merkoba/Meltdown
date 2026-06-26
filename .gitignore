@@ -19,4 +19,4 @@ llama.log
 result
 *.log
 *.sqlite
-exportables/*
+meltdown/exportables/*
