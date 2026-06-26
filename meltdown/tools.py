@@ -913,7 +913,10 @@ class ToolHandler:
                 if not is_nested:
                     display.remove_last_ai(tab_id)
                     if docs_text or images_text or scripts_text:
-                        display.prompt("ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll)
+                        display.prompt(
+                            "ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll
+                        )
+
                         clear_on_first_token = False
                     else:
                         display.prompt(
@@ -929,7 +932,11 @@ class ToolHandler:
                     docs_text or images_text or scripts_text
                 ):
                     display.remove_last_ai(tab_id)
-                    display.prompt("ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll)
+
+                    display.prompt(
+                        "ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll
+                    )
+
                     clear_on_first_token = False
 
             if docs_text:

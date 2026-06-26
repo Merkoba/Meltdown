@@ -124,7 +124,7 @@ class StreamHandler:
 
         if history_items:
             if job.history_cutoff >= 0:
-                history_items = history_items[:job.history_cutoff]
+                history_items = history_items[: job.history_cutoff]
 
             for item in history_items[-abs(config.history) :]:
                 user_value = getattr(item, "user", "")

@@ -1162,7 +1162,9 @@ class Output(tk.Text):
         else:
             self.copy_all()
 
-    def prompt(self, who: str, data: dict[str, Any] | None = None, to_bottom: bool = True) -> None:
+    def prompt(
+        self, who: str, data: dict[str, Any] | None = None, to_bottom: bool = True
+    ) -> None:
         from .display import display
 
         prompt = display.get_prompt(who, tab_id=self.tab_id, data=data)

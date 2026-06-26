@@ -66,9 +66,7 @@ setup(
             f"{program}={program}.main:main",
         ],
     },
-    extras_require={
-
-    },
+    extras_require={},
 )
 
 _post_install()
