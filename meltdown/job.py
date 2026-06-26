@@ -26,6 +26,11 @@ class Job:
         self.autoscroll = prompt.get("autoscroll", False)
         self.show_prompt = prompt.get("show_prompt", True)
         self.no_history = prompt.get("no_history", False)
+        self.files = prompt.get("files", [])
+        self.prompt_text = prompt.get("text", "").strip()
+        self.prompt_user = prompt.get("user", "").strip()
+        self.history_cutoff = prompt.get("history_cutoff", -1)
+        self.internal = prompt.get("internal", None)
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True

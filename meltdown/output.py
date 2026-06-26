@@ -1054,6 +1054,11 @@ class Output(tk.Text):
             if mode == "normal":
                 return
 
+        if (not to_bottom) and (not to_response):
+            saved_yview = self.yview()
+        else:
+            saved_yview = None
+
         self.clean_text()
         self.enable()
 
@@ -1075,6 +1080,8 @@ class Output(tk.Text):
             self.after(150, lambda: self.scroll_item("last"))
         elif to_bottom:
             self.to_bottom(True)
+        elif saved_yview:
+            self.yview_moveto(saved_yview[0])
 
     def update_font(self) -> None:
         self.set_font()

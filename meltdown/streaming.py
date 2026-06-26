@@ -54,14 +54,11 @@ class StreamHandler:
         if not model:
             return None
 
-        prompt_text = job.prompt.get("text", "").strip()
-        prompt_files = job.prompt.get("files", [])
-        prompt_user = job.prompt.get("user", "").strip()
-        history_cutoff = job.prompt.get("history_cutoff", -1)
-        internal = job.prompt.get("internal", None)
+        prompt_text = job.prompt_text
+        prompt_user = job.prompt_user
         tab_id = job.tab_id
 
-        for pf in prompt_files:
+        for pf in job.files:
             if utils.is_tab_page(pf):
                 continue
 
@@ -71,7 +68,7 @@ class StreamHandler:
 
         original_text = prompt_text
 
-        if (not prompt_text) and (not prompt_files):
+        if (not prompt_text) and (not job.files):
             return None
 
         tabconvo = display.get_tab_convo(tab_id)
@@ -85,13 +82,13 @@ class StreamHandler:
         log_dict: dict[str, Any] = {}
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
-        log_dict["files"] = prompt_files
+        log_dict["files"] = job.files
         log_dict["model"] = model
         log_dict["seed"] = config.seed
         log_dict["history"] = config.history
         log_dict["max_tokens"] = config.max_tokens
         log_dict["temperature"] = config.temperature
-        log_dict["internal"] = internal
+        log_dict["internal"] = job.internal
 
         # Temporary
         log_dict["ai"] = ""
@@ -126,8 +123,8 @@ class StreamHandler:
             history_items = tabconvo.convo.items
 
         if history_items:
-            if history_cutoff >= 0:
-                history_items = history_items[:history_cutoff]
+            if job.history_cutoff >= 0:
+                history_items = history_items[:job.history_cutoff]
 
             for item in history_items[-abs(config.history) :]:
                 user_value = getattr(item, "user", "")
@@ -150,14 +147,14 @@ class StreamHandler:
 
         prompt_text = utils.replace_keywords(prompt_text)
 
-        if (not prompt_text) and (not prompt_files):
+        if (not prompt_text) and (not job.files):
             return None
 
         tab_files = []
         image_files = []
         text_files = []
 
-        for pf in prompt_files:
+        for pf in job.files:
             is_tab = False
             is_image = False
             ext = Path(pf).suffix.lower()
@@ -229,8 +226,8 @@ class StreamHandler:
 
         ptext = prompt_text
 
-        if internal:
-            ptext = f"{internal}\n{ptext}"
+        if job.internal:
+            ptext = f"{job.internal}\n{ptext}"
 
         if image_files:
             content_items = []
@@ -287,7 +284,7 @@ class StreamHandler:
                     text=prompt_user,
                     tab_id=tab_id,
                     original=o_text,
-                    files=prompt_files,
+                    files=job.files,
                     model=model,
                     to_bottom=job.scroll,
                 )
@@ -344,10 +341,8 @@ class StreamHandler:
             f"stream start count={stream_count} tab={tab_id} model={model}"
         )
 
-        files = job.prompt.get("files", [])
-
-        if files:
-            for f in files:
+        if job.files:
+            for f in job.files:
                 filesctrl.add_file(f)
 
             if args.clear_files_on_submit:
@@ -1146,7 +1141,7 @@ class StreamHandler:
     def generate_title(self, tab_id: str, job: Job, model: str) -> None:
         import litellm
 
-        prompt = job.prompt.get("text", "").strip()
+        prompt = job.prompt_text.strip()
 
         if not prompt:
             return
