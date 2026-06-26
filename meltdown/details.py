@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 # Standard
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
+from collections.abc import Callable
 
 # Modules
 from .app import app
@@ -29,7 +30,7 @@ class Details:
         key: str,
         label: str,
         padx: tuple[int, int] | None = None,
-        onclick: callable | None = None,
+        onclick: Callable[..., Any] | None = None,
     ) -> None:
         label_wid = widgetutils.make_label(data, label, padx=padx)
         setattr(widgets, f"{key}_label", label_wid)

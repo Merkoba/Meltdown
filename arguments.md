@@ -278,6 +278,14 @@ Action: store_false
 
 ---
 
+### no-names
+
+Don't show user names
+
+Action: store_false
+
+---
+
 ### no-keyboard
 
 Disable keyboard shortcuts
