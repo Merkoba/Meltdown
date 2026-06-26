@@ -27,6 +27,7 @@ class Output(tk.Text):
     marker_thinking = "\u200d\u200c\u200b"
     marker_response = "\u200b\u200c\u200d"
     marker_space = " "
+    marker_prompt_end = "\u200b\u200b\u200c"
     clicked_who = ""
     words = ""
     url = ""
@@ -457,6 +458,7 @@ class Output(tk.Text):
         text = text.replace(Output.marker_separator, "")
         text = text.replace(Output.marker_thinking, "")
         text = text.replace(Output.marker_response, "")
+        text = text.replace(Output.marker_prompt_end, "")
         return text.replace(Output.marker_space, " ")
 
     @staticmethod
@@ -1170,10 +1172,15 @@ class Output(tk.Text):
         prompt = display.get_prompt(who, tab_id=self.tab_id, data=data)
         self.print(prompt, to_bottom=to_bottom)
         start_index = self.index(f"end - {len(prompt) + 1}c")
-        d = utils.delimiter()
-        n = len(d) + 2
-        end_index = self.index(f"end - {n}c")
-        self.tag_add(f"name_{who}", start_index, end_index)
+        end_search = self.search(Output.marker_prompt_end, start_index, stopindex="end")
+
+        if end_search:
+            self.tag_add(f"name_{who}", start_index, end_search)
+        else:
+            d = utils.delimiter()
+            n = len(d) + 2
+            end_index = self.index(f"end - {n}c")
+            self.tag_add(f"name_{who}", start_index, end_index)
 
     def print(self, text: str, to_bottom: bool = True) -> None:
         left = ""

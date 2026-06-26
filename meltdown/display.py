@@ -1712,7 +1712,7 @@ class Display:
         if markers:
             umarker = Output.get_marker(who)
 
-        return f"{umarker}{text}"
+        return f"{umarker}{text}{Output.marker_prompt_end}"
 
     def filter_text(self, tab_id: str | None = None, text: str = "") -> None:
         if not tab_id:

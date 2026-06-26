@@ -1037,8 +1037,9 @@ class Markdown:
         _, end_col = self.prompt_cols(start_ln)
 
         if who in ("user", "ai"):
-            line = lines[0][end_col - 1 :].lstrip()
-            lines[0] = line
+            if end_col > 0:
+                line = self.widget.get(f"{start_ln}.{end_col}", f"{start_ln}.end").lstrip()
+                lines[0] = line
 
         return lines
 
@@ -1059,6 +1060,16 @@ class Markdown:
         return int(self.widget.index("end").split(".")[0])
 
     def prompt_cols(self, start_ln: int) -> tuple[int, int]:
+        end_marker = Output.marker_prompt_end
+
+        start = self.widget.search(
+            end_marker, f"{start_ln}.0", stopindex=f"{start_ln}.end"
+        )
+
+        if start:
+            start_col = int(start.split(".")[1])
+            return 0, start_col + len(end_marker)
+
         d = utils.delimiter()
         marker = Output.marker_space
         end = f"{marker}{d}{marker}"
@@ -1074,17 +1085,21 @@ class Markdown:
     def insert_first(self, start_ln: int, end_ln: int, text: str) -> None:
         _, end_col = self.prompt_cols(start_ln)
 
-        self.widget_delete(
-            "first",
-            f"{start_ln}.{end_col}",
-            f"{end_ln}.end",
-        )
+        if end_col > 0:
+            self.widget_delete(
+                "first",
+                f"{start_ln}.{end_col}",
+                f"{end_ln}.end",
+            )
 
-        self.widget_insert(
-            "first",
-            f"{start_ln}.{end_col + 1}",
-            text,
-        )
+            self.widget_insert(
+                "first",
+                f"{start_ln}.{end_col}",
+                text,
+            )
+        else:
+            self.widget_delete("first", f"{start_ln}.0", f"{end_ln}.end")
+            self.widget_insert("first", f"{start_ln}.0", text)
 
     def indent_lines(self) -> None:
         lines = self.widget.get("1.0", "end").split("\n")
