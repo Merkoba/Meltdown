@@ -39,6 +39,7 @@ class Args:
         self.scrollbars = True
         self.colors = True
         self.avatars = True
+        self.names = True
         self.keyboard = True
         self.taps = True
         self.taps_command = ""
@@ -475,6 +476,7 @@ class Args:
             ("no_scrollbars", "scrollbars"),
             ("no_colors", "colors"),
             ("no_avatars", "avatars"),
+            ("no_names", "names"),
             ("no_keyboard", "keyboard"),
             ("no_tabs", "show_tabs"),
             ("no_taps", "taps"),

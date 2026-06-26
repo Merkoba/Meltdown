@@ -249,6 +249,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_names",
+            action="store_false",
+            info="Don't show user names",
+        )
+
+        self.add_argument(
             "no_keyboard",
             action="store_false",
             info="Disable keyboard shortcuts",

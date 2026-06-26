@@ -1689,7 +1689,10 @@ class Display:
         prompt = ""
 
         if args.avatars and show_avatar and avatar:
-            prompt = f"{avatar}{marker}{name}{colons}"
+            if args.names:
+                prompt = f"{avatar}{marker}{name}{colons}"
+            else:
+                prompt = f"{avatar} {marker}"
         elif name:
             prompt = f"{name}{colons}"
 

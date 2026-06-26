@@ -29,10 +29,15 @@ class Details:
         key: str,
         label: str,
         padx: tuple[int, int] | None = None,
+        onclick: callable | None = None,
     ) -> None:
         label_wid = widgetutils.make_label(data, label, padx=padx)
         setattr(widgets, f"{key}_label", label_wid)
         ToolTip(label_wid, app.lang(f"tip_{key}"))
+
+        if onclick:
+            label_wid.configure(cursor="hand2")
+            label_wid.bind("<Button-1>", lambda event: onclick())
 
     def make_entry(
         self,
@@ -66,7 +71,7 @@ class Details:
 
         self.make_entry(widgets, data, "avatar_user", width=4)
         self.make_entry(widgets, data, "name_user", width=self.width_1)
-        self.make_label(widgets, data, "ai", app.lang("detail_ai"))
+        self.make_label(widgets, data, "ai", app.lang("detail_ai"), onclick=lambda: app.show_portrait())
         self.make_entry(widgets, data, "avatar_ai", width=4)
         self.make_entry(widgets, data, "name_ai", width=self.width_1)
 
