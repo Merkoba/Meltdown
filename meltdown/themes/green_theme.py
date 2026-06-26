@@ -40,7 +40,7 @@ class GreenTheme(Theme):
         self.tab_selected_background = "#142b14"
         self.tab_selected_foreground = "#e5ffe5"
         self.tab_border = "#006400"
-        self.tabs_container_color = "#050a05"
+        self.tabs_container_color = "#0a170a"
         self.tab_picked_border = "#32cd32"
         self.system_normal = "#66ff66"
         self.system_heavy = "#99ff99"

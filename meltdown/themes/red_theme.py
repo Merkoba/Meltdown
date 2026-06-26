@@ -40,7 +40,7 @@ class RedTheme(Theme):
         self.tab_selected_background = "#2d1313"
         self.tab_selected_foreground = "#ffe5e5"
         self.tab_border = "#660000"
-        self.tabs_container_color = "#120505"
+        self.tabs_container_color = "#1e0b0b"
         self.tab_picked_border = "#ff3333"
         self.system_normal = "#ff6666"
         self.system_heavy = "#ff9999"

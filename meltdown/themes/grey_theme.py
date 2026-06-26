@@ -40,7 +40,7 @@ class GreyTheme(Theme):
         self.tab_selected_background = "#2c2e33"
         self.tab_selected_foreground = "#e0e0e0"
         self.tab_border = "#3b3e45"
-        self.tabs_container_color = "#17181c"
+        self.tabs_container_color = "#202226"
         self.tab_picked_border = "#888e99"
         self.system_normal = "#999fa8"
         self.system_heavy = "#b3b9c2"
