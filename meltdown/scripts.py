@@ -112,6 +112,7 @@ class MeltdownAPI:
         You can use show_prompt=False to prevent the prompt from being shown
         You can use no_history=True to avoid using the conversation as context
         """
+
         if not model:
             if not config.models:
                 return ""
@@ -219,6 +220,7 @@ class MeltdownAPI:
 
     def command_async(self, cmd: str = "", argument: str | None = None) -> None:
         """Run any of the available commands asynchronously"""
+
         if not cmd:
             return
 
@@ -289,6 +291,7 @@ class MeltdownAPI:
         If docked is True then the options appear at the bottom instead of as a modal
         It returns the selected option's value or None
         """
+
         result_queue: queue.Queue[Any] = queue.Queue()
         cmds = Commands()
 
