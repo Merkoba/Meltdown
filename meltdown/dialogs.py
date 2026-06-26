@@ -77,6 +77,14 @@ class Dialog:
     def current(cls) -> Dialog | None:
         return cls.dialog_stack[-1] if cls.dialog_stack else None
 
+    @staticmethod
+    def has_modal() -> bool:
+        for d in Dialog.dialog_stack:
+            if not getattr(d, "docked", False):
+                return True
+
+        return False
+
     @classmethod
     def check_all_buttons(cls) -> None:
         for dialog in cls.dialog_stack:

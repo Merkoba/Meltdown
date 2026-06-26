@@ -699,7 +699,7 @@ class InputControl:
         )
 
     def focus(self) -> None:
-        if Dialog.open():
+        if Dialog.has_modal():
             return
 
         self.input.focus_set()
