@@ -389,7 +389,13 @@ class Scripts:
                 else:
                     del clean_env["LD_LIBRARY_PATH"]
 
-            for key in ["PYTHONHOME", "PYTHONPATH", "PYTHONEXECUTABLE", "APPDIR", "APPIMAGE"]:
+            for key in [
+                "PYTHONHOME",
+                "PYTHONPATH",
+                "PYTHONEXECUTABLE",
+                "APPDIR",
+                "APPIMAGE",
+            ]:
                 clean_env.pop(key, None)
 
             env_vars = {}
@@ -506,6 +512,7 @@ class Scripts:
                 spec.loader.exec_module(module)
 
                 if hasattr(module, "main"):
+
                     def thread_target() -> None:
                         orig_env = os.environ.copy()
 
@@ -522,7 +529,9 @@ class Scripts:
                     thread = threading.Thread(target=thread_target, daemon=True)
                     thread.start()
                 else:
-                    utils.dprint(f"Error: Script {name} is missing the main(api) function.")
+                    utils.dprint(
+                        f"Error: Script {name} is missing the main(api) function."
+                    )
         finally:
             sys.path.clear()
             sys.path.extend(orig_sys_path)
