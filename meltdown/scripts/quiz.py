@@ -70,6 +70,7 @@ def main(api: Any) -> None:
             text=prompt,
             system="You are a strict JSON generator. Only output raw JSON.",
             background=True,
+            title="Python Quiz",
         )
 
         if not response_raw:
