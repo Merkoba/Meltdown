@@ -2626,3 +2626,9 @@ A signals file can look like this:
             type=int,
             info="The number of retries for streaming",
         )
+
+        self.add_argument(
+            "scroller_amount",
+            type=int,
+            info="The amount of pixels to scroll when using the scroller buttons",
+        )

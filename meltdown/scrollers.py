@@ -7,7 +7,6 @@ from .args import args
 from .tooltips import ToolTip
 from .widgetutils import widgetutils
 
-
 if TYPE_CHECKING:
     from .widgets import Widgets
 
@@ -32,6 +31,7 @@ class Scrollers:
         canvas.update_idletasks()
         canvas.configure(width=scroller.winfo_reqwidth())
         canvas.configure(height=scroller.winfo_reqheight())
+        canvas.configure(xscrollincrement=args.scroller_amount)
         left = getattr(widgets, f"scroller_button_left_{name}")
         right = getattr(widgets, f"scroller_button_right_{name}")
         left.set_bind("<Button-4>", lambda e: self.to_left(name))

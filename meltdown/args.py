@@ -452,6 +452,7 @@ class Args:
         self.spellcheck_min_length = 5
         self.deselect_on_input_click = False
         self.stream_retries = 3
+        self.scroller_amount = 25
 
     def parse(self) -> None:
         self.fill_functions()
@@ -886,6 +887,7 @@ class Args:
             "spellcheck_min_length",
             "deselect_on_input_click",
             "stream_retries",
+            "scroller_amount",
         ]
 
         for n_item in normals:

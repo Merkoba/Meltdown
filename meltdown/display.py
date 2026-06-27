@@ -1069,10 +1069,15 @@ class Display:
         do_format = (text or files) and (who == "user")
 
         if do_format or force_format:
+            if who == "ai":
+                to_resp = args.auto_scroll_response
+            else:
+                to_resp = False
+
             self.format_text(
                 tab_id,
-                to_bottom=True,
-                to_response=False,
+                to_bottom=to_bottom,
+                to_response=to_resp,
             )
 
         if args.auto_name and (who == "user") and original:

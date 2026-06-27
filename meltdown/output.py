@@ -838,6 +838,8 @@ class Output(tk.Text):
 
     def to_top(self) -> None:
         self.auto_bottom = False
+        self.target_yview_moveto = -1.0
+        self.target_scroll_amount = 0
         self.yview_moveto(0.0)
 
     def process_smooth_scroll(self) -> None:
@@ -2153,6 +2155,8 @@ class Output(tk.Text):
             return
 
         self.auto_bottom = False
+        self.target_yview_moveto = -1.0
+        self.target_scroll_amount = 0
         self.mark_set("scroll_item_mark", f"{target_line}.0")
         self.yview(f"{target_line}.0")
 
