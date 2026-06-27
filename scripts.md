@@ -1,6 +1,6 @@
 # Scripts
 
----
+How to use the MeltdownAPI in your scripts.
 
 ## Usage
 
@@ -155,6 +155,22 @@ Get the absolute path to the logs directory, suitable for storing text logs.
 
 ---
 
+### message
+
+`message(self, text: 'str') -> 'None'`
+
+Show a message dialog with the given text
+
+---
+
+### msgbox
+
+`msgbox(self, title: 'str', text: 'str') -> 'None'`
+
+Show a message box with the given title and text
+
+---
+
 ### new_tab
 
 `new_tab(self, title: 'str', position: 'str' = 'end') -> 'None'`
@@ -269,9 +285,11 @@ Save a temporary file
 
 ### textbox
 
-`textbox(self, title: 'str' = 'Enter Text') -> 'str'`
+`textbox(self, title: 'str' = 'Input Text', value: 'str' = '') -> 'str'`
 
-Show a textbox to get input from the user
+Show a textbox with the given title and value
+
+This is used to get user input
 
 ---
 

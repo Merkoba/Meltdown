@@ -73,8 +73,6 @@ class MeltdownAPI:
         app.root.after(0, show_dialog)
         return str(result_queue.get())
 
-
-
     def prompt(
         self,
         text: str = "",
@@ -362,7 +360,7 @@ class MeltdownAPI:
         result_queue.get()
 
     def message(self, text: str) -> None:
-        """Show a message box with the given text"""
+        """Show a message dialog with the given text"""
         result_queue: queue.Queue[bool] = queue.Queue()
 
         def action() -> None:
