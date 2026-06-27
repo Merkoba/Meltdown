@@ -100,6 +100,7 @@ class MeltdownAPI:
         autoscroll: bool = False,
         show_prompt: bool = True,
         no_history: bool = False,
+        title: str = "",
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text
         You can include files like [path1, path2, path3]
@@ -111,6 +112,7 @@ class MeltdownAPI:
         You can use autoscroll=True to activate autoscroll after the stream finishes
         You can use show_prompt=False to prevent the prompt from being shown
         You can use no_history=True to avoid using the conversation as context
+        You can use title to set a title for the tab
         """
 
         if not model:
@@ -129,6 +131,7 @@ class MeltdownAPI:
             "system": system,
             "parameters": parameters,
             "background": background,
+            "title": title,
             "scroll": scroll,
             "autoscroll": autoscroll,
             "show_prompt": show_prompt,

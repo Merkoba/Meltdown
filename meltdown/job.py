@@ -31,6 +31,7 @@ class Job:
         self.prompt_user = prompt.get("user", "").strip()
         self.history_cutoff = prompt.get("history_cutoff", -1)
         self.internal = prompt.get("internal", None)
+        self.title = prompt.get("title", "")
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True

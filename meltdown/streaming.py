@@ -355,7 +355,14 @@ class StreamHandler:
         with self.models.lock:
             self.models.stream_loading_tabs.add(tab_id)
 
-        if args.auto_title:
+        if job.title:
+            app.root.after(
+                0,
+                lambda t=tab_id, txt=job.title: display.do_rename_tab(  # type: ignore
+                    t, txt, is_auto=True
+                ),
+            )
+        elif args.auto_title:
             if len(tabconvo.convo.items) == 1:
                 if not tabconvo.tab.named:
                     threading.Thread(
@@ -877,9 +884,9 @@ class StreamHandler:
                     hasattr(tool_call.function, "arguments")
                     and tool_call.function.arguments
                 ):
-                    tool_calls_buffer[str_index]["function"]["arguments"] += (
-                        tool_call.function.arguments
-                    )
+                    tool_calls_buffer[str_index]["function"][
+                        "arguments"
+                    ] += tool_call.function.arguments
 
         return has_new
 
