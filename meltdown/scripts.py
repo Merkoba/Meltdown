@@ -327,8 +327,10 @@ class MeltdownAPI:
         return result_queue.get()
 
     def get_selected(self) -> str:
-        """Get the selected text in the script's tab"""
-        return display.get_selected_text(self.tab_id)
+        """Get the selected text anywhere (defaults to current tab)"""
+        from .output import Output
+
+        return Output.get_selected()
 
     def set_clipboard(self, text: str) -> None:
         """Set the text to the clipboard"""

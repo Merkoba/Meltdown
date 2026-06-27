@@ -1424,7 +1424,7 @@ class Display:
             return ""
 
         output = tabconvo.tab.get_output()
-        text = output.get_selected()
+        text = output.get_all_selected_text()
         return text.strip()
 
     def get_all_text(self, tab_id: str | None = None) -> str:

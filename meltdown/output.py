@@ -341,24 +341,24 @@ class Output(tk.Text):
 
     @staticmethod
     def get_selected() -> str:
+        from .display import display
+
         output = Output.current_output()
 
-        if not output:
-            return ""
+        if output:
+            text = output.get_all_selected_text()
 
-        text = output.get_selected_text()
+            if text:
+                return text
 
-        if not text:
-            try:
-                for snippet in output.snippets:
-                    text = snippet.get_selected_text()
+        for tab in display.tabs.values():
+            if tab.output and tab.output != output:
+                text = tab.output.get_all_selected_text()
 
-                    if text:
-                        break
-            except tk.TclError:
-                pass
+                if text:
+                    return text
 
-        return text
+        return ""
 
     @staticmethod
     def explain_selected() -> None:
@@ -1278,6 +1278,33 @@ class Output(tk.Text):
             return "\n".join(texts)
         except tk.TclError:
             return ""
+
+    def get_all_selected_text(self) -> str:
+        text = self.get_selected_text()
+
+        if not text:
+            try:
+                for snippet in self.snippets:
+                    text = snippet.get_selected_text()
+
+                    if text:
+                        break
+            except tk.TclError:
+                pass
+
+        if not text:
+            if hasattr(self, "table_widgets"):
+                for table in self.table_widgets.values():
+                    if hasattr(table, "get_selected_text"):
+                        try:
+                            text = table.get_selected_text()
+
+                            if text:
+                                break
+                        except tk.TclError:
+                            pass
+
+        return text
 
     def select_next(self, event: Any = None) -> str:
         try:

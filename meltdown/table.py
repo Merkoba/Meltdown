@@ -305,6 +305,25 @@ class Table(tk.Frame):
         for t in self.cells:
             t.tag_remove("sel", "1.0", "end")
 
+    def get_selected_text(self) -> str:
+        if not hasattr(self, "cells"):
+            return ""
+
+        for t in self.cells:
+            try:
+                ranges = t.tag_ranges(tk.SEL)
+
+                if ranges:
+                    texts = [
+                        t.get(ranges[i], ranges[i + 1]) for i in range(0, len(ranges), 2)
+                    ]
+
+                    return "\n".join(texts)
+            except tk.TclError:
+                pass
+
+        return ""
+
     def on_cell_click(self, event: tk.Event, widget: tk.Text) -> None:
         widget.focus_set()
 
