@@ -357,6 +357,22 @@ class MeltdownAPI:
 
         app.root.after(0, action)
 
+    def msgbox(self, title: str, text: str) -> None:
+        """Show a message box with the given title and text"""
+
+        def action() -> None:
+            Dialog.show_msgbox(title, text)
+
+        app.root.after(0, action)
+
+    def message(self, text: str) -> None:
+        """Show a message box with the given text"""
+
+        def action() -> None:
+            Dialog.show_message(text)
+
+        app.root.after(0, action)
+
 
 class Scripts:
     def get_script_path(self, name: str, folder: Path | None = None) -> Path | None:
@@ -609,7 +625,7 @@ if __name__ == "__main__":
 
     def get_scriptdoc(self, inst: bool = False) -> str:
         text = "# Scripts\n\n"
-        text += "---\n\n"
+        text += "How to use the MeltdownAPI in your scripts.\n\n"
         text += "## Usage\n\n"
         text += "Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.\n\n"
         text += "```python\n"
