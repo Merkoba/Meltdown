@@ -27,11 +27,13 @@ class Upload:
         full: bool = False,
         service: str = "",
     ) -> None:
+        text = display.get_selected_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if (not messages) or ignored:
-            return
+        if not text:
+            if (not messages) or ignored:
+                return
 
         self.full = full
         self.service = service
@@ -64,11 +66,13 @@ class Upload:
         Dialog.show_dialog(app.lang("title_upload_service"), commands=cmds)
 
     def upload_picker(self, tab_id: str | None = None, mode: str = "") -> None:
+        text = display.get_selected_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if (not messages) or ignored:
-            return
+        if not text:
+            if (not messages) or ignored:
+                return
 
         def action(fmt: str) -> None:
             self.title_picker(tab_id=tab_id, mode=mode, fmt=fmt)
@@ -94,8 +98,6 @@ class Upload:
                 action("raw")
                 return
 
-        text = display.get_selected_text(tab_id)
-
         if text:
             action("text")
         else:
@@ -109,11 +111,13 @@ class Upload:
     def title_picker(
         self, tab_id: str | None = None, mode: str = "", fmt: str = ""
     ) -> None:
+        text = display.get_selected_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if (not messages) or ignored:
-            return
+        if not text:
+            if (not messages) or ignored:
+                return
 
         def action(title: str) -> None:
             self.upload(tab_id=tab_id, mode=mode, format_=fmt, title=title)
@@ -148,11 +152,13 @@ class Upload:
         include_prompts: bool | None = None,
         include_thoughts: bool | None = None,
     ) -> None:
+        text = display.get_selected_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if (not messages) or ignored:
-            return
+        if not text:
+            if (not messages) or ignored:
+                return
 
         def action(is_public: bool) -> None:
             self.do_upload(
@@ -186,11 +192,13 @@ class Upload:
         format_: str = "markdown",
         title: str = "",
     ) -> None:
+        text = display.get_selected_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if (not messages) or ignored:
-            return
+        if not text:
+            if (not messages) or ignored:
+                return
 
         def procedure(
             m: str,
@@ -232,8 +240,6 @@ class Upload:
             procedure(
                 m, include_prompts=include_prompts, include_thoughts=include_thoughts
             )
-
-        text = display.get_selected_text(tab_id)
 
         if text:
             procedure("text")
@@ -316,10 +322,11 @@ class Upload:
         if not tabconvo:
             return
 
-        if not tabconvo.convo.items:
-            return
-
         text = display.get_selected_text(tab_id)
+
+        if not text:
+            if not tabconvo.convo.items:
+                return
 
         if include_prompts is None:
             include_prompts = args.upload_prompts
