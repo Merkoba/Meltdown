@@ -278,7 +278,7 @@ class MeltdownAPI:
         Use this for temporary or progress-related messages
         """
 
-        app.root.after(0, lambda: display.print(text, do_format=True))
+        app.root.after(0, lambda: display.print(text, self.tab_id, do_format=True))
 
     def get_config(self, key: str) -> str:
         """Get the value of a config"""
@@ -330,7 +330,7 @@ class MeltdownAPI:
         return result_queue.get()
 
     def get_selected(self) -> str:
-        """Get the selected text in the current tab"""
+        """Get the selected text in the script's tab"""
         return display.get_selected_text(self.tab_id)
 
     def set_clipboard(self, text: str) -> None:
@@ -340,6 +340,10 @@ class MeltdownAPI:
     def get_clipboard(self) -> str:
         """Get the text from the clipboard"""
         return utils.get_paste()
+
+    def rename_tab(self, title: str) -> None:
+        """Rename the script's tab"""
+        display.do_rename_tab(self.tab_id, title, is_auto=True)
 
 
 class Scripts:
