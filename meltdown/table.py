@@ -309,18 +309,19 @@ class Table(tk.Frame):
         if not hasattr(self, "cells"):
             return ""
 
-        for t in self.cells:
-            try:
+        try:
+            for t in self.cells:
                 ranges = t.tag_ranges(tk.SEL)
 
                 if ranges:
                     texts = [
-                        t.get(ranges[i], ranges[i + 1]) for i in range(0, len(ranges), 2)
+                        t.get(ranges[i], ranges[i + 1])
+                        for i in range(0, len(ranges), 2)
                     ]
 
                     return "\n".join(texts)
-            except tk.TclError:
-                pass
+        except tk.TclError:
+            pass
 
         return ""
 

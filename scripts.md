@@ -1,5 +1,7 @@
 # Scripts
 
+---
+
 ## Usage
 
 Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.
@@ -125,7 +127,7 @@ Get the conversation in raw format
 
 `get_selected(self) -> 'str'`
 
-Get the selected text in the current tab
+Get the selected text anywhere (defaults to current tab)
 
 ---
 
@@ -150,6 +152,16 @@ Get the absolute path to the images directory, suitable for saving generated ima
 `logs_dir(self) -> 'str'`
 
 Get the absolute path to the logs directory, suitable for storing text logs.
+
+---
+
+### new_tab
+
+`new_tab(self, title: 'str', position: 'str' = 'end') -> 'None'`
+
+Create a new tab with the given title and position
+
+Position can be "start" or "end"
 
 ---
 
@@ -204,6 +216,14 @@ You can use show_prompt=False to prevent the prompt from being shown
 You can use no_history=True to avoid using the conversation as context
 
 You can use title to set a title for the tab
+
+---
+
+### rename_tab
+
+`rename_tab(self, title: 'str') -> 'None'`
+
+Rename the script's tab
 
 ---
 
