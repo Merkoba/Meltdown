@@ -434,27 +434,36 @@ class Dialog:
         Dialog.show_dialog(text, cmds)
 
     @staticmethod
-    def show_message(text: str, copy_text: str | None = None) -> None:
+    def show_message(
+        text: str,
+        copy_text: str | None = None,
+        cmd_ok: Action | None = None,
+        on_hide: Action | None = None,
+    ) -> None:
         def ok(ans: Answer) -> None:
-            pass
+            if cmd_ok:
+                cmd_ok(ans)
 
         def copy(ans: Answer) -> None:
             ctext = copy_text or text
             utils.copy(ctext)
 
         cmds = Commands()
-        cmds.add(app.lang("cmd_copy"), copy)
+        cmds.add(app.lang("cmd_copy"), copy, True)
         cmds.add(app.lang("cmd_ok"), ok)
-        Dialog.show_dialog(text, cmds)
+        Dialog.show_dialog(text, cmds, on_hide=on_hide)
 
     @staticmethod
     def show_msgbox(
         title: str,
         text: str,
         commands: Commands | None = None,
+        cmd_ok: Action | None = None,
+        on_hide: Action | None = None,
     ) -> None:
         def ok(ans: Answer) -> None:
-            pass
+            if cmd_ok:
+                cmd_ok(ans)
 
         def copy(ans: Answer) -> None:
             utils.copy(ans["msgbox"])
@@ -464,9 +473,9 @@ class Dialog:
         if commands:
             cmds.items.extend(commands.items)
 
-        cmds.add(app.lang("cmd_copy"), copy)
+        cmds.add(app.lang("cmd_copy"), copy, True)
         cmds.add(app.lang("cmd_ok"), ok)
-        Dialog.show_dialog(title, commands=cmds, msgbox=text)
+        Dialog.show_dialog(title, commands=cmds, msgbox=text, on_hide=on_hide)
 
     @staticmethod
     def show_input(

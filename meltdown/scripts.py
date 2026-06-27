@@ -73,18 +73,7 @@ class MeltdownAPI:
         app.root.after(0, show_dialog)
         return str(result_queue.get())
 
-    def textbox(self, title: str = "Enter Text") -> str:
-        """Show a textbox to get input from the user"""
-        result_queue: queue.Queue[str] = queue.Queue()
 
-        def action(ans: dict[str, Any]) -> None:
-            result_queue.put(ans["text"])
-
-        def show_dialog() -> None:
-            Dialog.show_textbox("script_textbox", title, action)
-
-        app.root.after(0, show_dialog)
-        return str(result_queue.get())
 
     def prompt(
         self,
@@ -359,19 +348,51 @@ class MeltdownAPI:
 
     def msgbox(self, title: str, text: str) -> None:
         """Show a message box with the given title and text"""
+        result_queue: queue.Queue[bool] = queue.Queue()
 
         def action() -> None:
-            Dialog.show_msgbox(title, text)
+            Dialog.show_msgbox(
+                title,
+                text,
+                cmd_ok=lambda ans: result_queue.put(True),
+                on_hide=lambda: result_queue.put(True),
+            )
 
         app.root.after(0, action)
+        result_queue.get()
 
     def message(self, text: str) -> None:
         """Show a message box with the given text"""
+        result_queue: queue.Queue[bool] = queue.Queue()
 
         def action() -> None:
-            Dialog.show_message(text)
+            Dialog.show_message(
+                text,
+                cmd_ok=lambda ans: result_queue.put(True),
+                on_hide=lambda: result_queue.put(True),
+            )
 
         app.root.after(0, action)
+        result_queue.get()
+
+    def textbox(self, title: str = "Input Text", value: str = "") -> str:
+        """Show a textbox with the given title and value
+        This is used to get user input
+        """
+        result_queue: queue.Queue[str] = queue.Queue()
+
+        def action() -> None:
+            Dialog.show_textbox(
+                "script_textbox",
+                title,
+                lambda ans: result_queue.put(ans["text"]),
+                cmd_cancel=lambda ans: result_queue.put(""),
+                value=value,
+                on_hide=lambda: result_queue.put(""),
+            )
+
+        app.root.after(0, action)
+        return str(result_queue.get())
 
 
 class Scripts:

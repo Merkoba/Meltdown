@@ -161,17 +161,20 @@ class TextBox(TextInput):
     def ok(self) -> None:
         ans = self.get_ans()
         ans["alt"] = False
+        self.dialog.on_hide_event = None
         self.dialog.hide()
         self.cmd_ok(ans)
 
     def ok_alt(self) -> None:
         ans = self.get_ans()
         ans["alt"] = True
+        self.dialog.on_hide_event = None
         self.dialog.hide()
         self.cmd_ok(ans)
 
     def cancel(self) -> None:
         ans = self.get_ans()
+        self.dialog.on_hide_event = None
         self.dialog.hide()
 
         if self.cmd_cancel:
