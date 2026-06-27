@@ -422,11 +422,14 @@ if __name__ == "__main__":
     spec = importlib.util.spec_from_file_location("script_module", script_path)
 
     if spec and spec.loader:
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        try:
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
 
-        if hasattr(module, "main"):
-            module.main(api)
+            if hasattr(module, "main"):
+                module.main(api)
+        except KeyboardInterrupt:
+            pass
 """
 
     def run(self, name: str) -> None:
