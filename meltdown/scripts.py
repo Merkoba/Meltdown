@@ -204,7 +204,6 @@ class MeltdownAPI:
 
             def execute_async() -> None:
                 commands.run(cmd, argument)
-                self.tab_id = display.current_tab
 
             app.root.after(0, execute_async)
             event.wait()
@@ -215,7 +214,6 @@ class MeltdownAPI:
 
         def execute_command() -> None:
             commands.run(cmd, argument)
-            self.tab_id = display.current_tab
             app.root.after(50, event.set)
 
         app.root.after(0, execute_command)
@@ -229,7 +227,6 @@ class MeltdownAPI:
 
         def execute_command() -> None:
             commands.run(cmd, argument)
-            self.tab_id = display.current_tab
 
         app.root.after(0, execute_command)
 
@@ -343,7 +340,20 @@ class MeltdownAPI:
 
     def rename_tab(self, title: str) -> None:
         """Rename the script's tab"""
-        display.do_rename_tab(self.tab_id, title, is_auto=True)
+        app.root.after(
+            0, lambda: display.do_rename_tab(self.tab_id, title, is_auto=False)
+        )
+
+    def new_tab(self, title: str, position: str = "end") -> None:
+        """Create a new tab with the given title and position
+        Position can be "start" or "end"
+        """
+
+        def action() -> None:
+            if display.new_tab(title, position):
+                self.tab_id = display.current_tab
+
+        app.root.after(0, action)
 
 
 class Scripts:
@@ -597,6 +607,7 @@ if __name__ == "__main__":
 
     def get_scriptdoc(self, inst: bool = False) -> str:
         text = "# Scripts\n\n"
+        text += "---\n\n"
         text += "## Usage\n\n"
         text += "Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.\n\n"
         text += "```python\n"
