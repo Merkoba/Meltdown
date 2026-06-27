@@ -4039,3 +4039,13 @@ The number of retries for streaming
 Default: 3
 
 Type: int
+
+---
+
+### scroller-amount
+
+The amount of pixels to scroll when using the scroller buttons
+
+Default: 25
+
+Type: int
