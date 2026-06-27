@@ -1057,7 +1057,7 @@ And define `args.title_model` to a quick model that will be responsible for this
 
 ## Scripts <a name="scripts"></a>
 
-There is a script system based in python.
+There is a script system based on python.
 
 Scripts are stored in `args.scripts_dir`.
 

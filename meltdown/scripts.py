@@ -591,18 +591,15 @@ if __name__ == "__main__":
         except Exception as e:
             utils.dprint(f"Exception preparing script {name}: {e}")
 
-    def get_scriptdoc(self) -> str:
+    def get_scriptdoc(self, inst: bool = False) -> str:
         text = "# Scripts\n\n"
         text += "## Usage\n\n"
         text += "Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.\n\n"
-        text += "When saving documents, images, or other files, the absolute path must be printed for the user.\n\n"
         text += "```python\n"
         text += "def main(api):\n"
-        text += "    ...\n"
+        text += '    api.prompt("How are you?")\n'
         text += "```\n\n"
-        text += "Use `api.print(text)` to show results.\n\n"
-        text += "Use `api.echo(text)` for temporary or progress-related messages.\n\n"
-        text += "Don't add linebreaks to prints.\n\n"
+        text += "---\n\n"
         text += "## Functions\n\n"
         text += "Here are the available functions you can use in your scripts:\n\n"
         methods = inspect.getmembers(MeltdownAPI, predicate=inspect.isfunction)
@@ -627,6 +624,12 @@ if __name__ == "__main__":
             text += f"`{header}`\n\n"
             text += f"{doc}\n\n"
 
+        text += "---\n\n"
+        text += "## Instructions to AI\n\n"
+        text += "Use `api.print(text)` to show results.\n\n"
+        text += "Use `api.echo(text)` for temporary or progress-related messages.\n\n"
+        text += "Don't add linebreaks to prints.\n\n"
+        text += "When saving documents, images, or other files, the absolute path must be printed for the user.\n\n"
         text = text.strip()
 
         if text.endswith("---"):

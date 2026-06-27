@@ -4,18 +4,12 @@
 
 Every script must define a `main(api)` function as its entry point. The `api` argument is an instance of `MeltdownAPI`.
 
-When saving documents, images, or other files, the absolute path must be printed for the user.
-
 ```python
 def main(api):
-    ...
+    api.prompt("How are you?")
 ```
 
-Use `api.print(text)` to show results.
-
-Use `api.echo(text)` for temporary or progress-related messages.
-
-Don't add linebreaks to prints.
+---
 
 ## Functions
 
@@ -266,3 +260,15 @@ Show a textbox to get input from the user
 `upload(self, title: 'str', text: 'str') -> 'dict[str, str]'`
 
 Upload text to Melt and get the URL and password
+
+---
+
+## Instructions to AI
+
+Use `api.print(text)` to show results.
+
+Use `api.echo(text)` for temporary or progress-related messages.
+
+Don't add linebreaks to prints.
+
+When saving documents, images, or other files, the absolute path must be printed for the user.

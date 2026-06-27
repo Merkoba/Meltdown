@@ -4046,6 +4046,6 @@ Type: int
 
 The amount of pixels to scroll when using the scroller buttons
 
-Default: 25
+Default: 30
 
 Type: int
