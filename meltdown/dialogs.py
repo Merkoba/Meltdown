@@ -17,7 +17,6 @@ from .args import args
 from .utils import utils
 from .widgetutils import widgetutils
 
-
 Answer = dict[str, Any]
 Action = Callable[..., Any]
 
@@ -607,7 +606,6 @@ class Dialog:
         dialog.highlight_no_button()
         textbox.insert_text(value)
         textbox.focus_set()
-
         dialog.textbox = textbox
 
         if start_maximized:

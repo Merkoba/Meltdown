@@ -28,10 +28,11 @@ class Upload:
         service: str = "",
     ) -> None:
         text = display.get_selected_text(tab_id)
+        raw_text = display.get_raw_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if not text:
+        if not text and not raw_text:
             if (not messages) or ignored:
                 return
 
@@ -67,10 +68,11 @@ class Upload:
 
     def upload_picker(self, tab_id: str | None = None, mode: str = "") -> None:
         text = display.get_selected_text(tab_id)
+        raw_text = display.get_raw_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if not text:
+        if not text and not raw_text:
             if (not messages) or ignored:
                 return
 
@@ -112,10 +114,11 @@ class Upload:
         self, tab_id: str | None = None, mode: str = "", fmt: str = ""
     ) -> None:
         text = display.get_selected_text(tab_id)
+        raw_text = display.get_raw_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if not text:
+        if not text and not raw_text:
             if (not messages) or ignored:
                 return
 
@@ -153,10 +156,11 @@ class Upload:
         include_thoughts: bool | None = None,
     ) -> None:
         text = display.get_selected_text(tab_id)
+        raw_text = display.get_raw_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if not text:
+        if not text and not raw_text:
             if (not messages) or ignored:
                 return
 
@@ -193,10 +197,11 @@ class Upload:
         title: str = "",
     ) -> None:
         text = display.get_selected_text(tab_id)
+        raw_text = display.get_raw_text(tab_id)
         messages = display.has_messages()
         ignored = display.is_ignored()
 
-        if not text:
+        if not text and not raw_text:
             if (not messages) or ignored:
                 return
 
@@ -326,7 +331,12 @@ class Upload:
 
         if not text:
             if not tabconvo.convo.items:
-                return
+                raw_text = display.get_raw_text(tab_id)
+
+                if raw_text:
+                    text = raw_text
+                else:
+                    return
 
         if include_prompts is None:
             include_prompts = args.upload_prompts

@@ -21,7 +21,6 @@ from .itemops import itemops
 from .filecontrol import filecontrol
 from .shared import shared
 
-
 if TYPE_CHECKING:
     from .session import Conversation, Item
 
@@ -1435,6 +1434,15 @@ class Display:
 
         output = tabconvo.tab.get_output()
         return output.get_text().strip()
+
+    def get_raw_text(self, tab_id: str | None = None) -> str:
+        tabconvo = self.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return ""
+
+        output = tabconvo.tab.get_output()
+        return output.raw_text.strip()
 
     def goto_prev_tab(self) -> None:
         if self.prev_tab == "none":

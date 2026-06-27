@@ -485,6 +485,7 @@ class Output(tk.Text):
         self.target_scroll_amount = 0
         self.target_yview_moveto = -1.0
         self.smooth_scroll_after_id = ""
+        self.raw_text = ""
 
         self.word_tags = (
             "bold",
@@ -788,6 +789,7 @@ class Output(tk.Text):
 
     def set_text(self, text: str) -> None:
         text = self.check_text(text)
+        self.raw_text = text
         self.enable()
         self.delete("1.0", tk.END)
         self.insert("1.0", str(text))
@@ -795,6 +797,7 @@ class Output(tk.Text):
 
     def insert_text(self, text: str, to_bottom: bool = True) -> None:
         text = self.check_text(text)
+        self.raw_text += text
         self.enable()
         self.insert(tk.END, text)
         self.disable()
@@ -828,6 +831,7 @@ class Output(tk.Text):
                 table.undim()
 
     def reset(self) -> None:
+        self.raw_text = ""
         self.set_text("")
         self.snippets = []
         self.checked_markers_user = []
