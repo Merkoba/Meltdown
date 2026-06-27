@@ -31,7 +31,7 @@ class Scrollers:
         canvas.update_idletasks()
         canvas.configure(width=scroller.winfo_reqwidth())
         canvas.configure(height=scroller.winfo_reqheight())
-        canvas.configure(xscrollincrement=args.scroller_amount)
+        canvas.configure(xscrollincrement=1)
         left = getattr(widgets, f"scroller_button_left_{name}")
         right = getattr(widgets, f"scroller_button_right_{name}")
         left.set_bind("<Button-4>", lambda e: self.to_left(name))
@@ -59,7 +59,7 @@ class Scrollers:
         if scroll_pos_left <= 0.0:
             return
 
-        canvas.xview_scroll(-widgets.canvas_scroll, "units")
+        canvas.xview_scroll(-args.scroller_amount, "units")
         self.check_buttons(name)
 
     def to_right(self, name: str) -> None:
@@ -71,7 +71,7 @@ class Scrollers:
         if scroll_pos_right >= 1.0:
             return
 
-        canvas.xview_scroll(widgets.canvas_scroll, "units")
+        canvas.xview_scroll(args.scroller_amount, "units")
         self.check_buttons(name)
 
     def to_start(self, name: str) -> None:
