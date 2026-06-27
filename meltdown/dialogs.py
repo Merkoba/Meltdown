@@ -24,14 +24,17 @@ Action = Callable[..., Any]
 
 class Command:
     def __init__(
-        self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = ""
+        self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = "", effect: bool = False
     ) -> None:
         self.text = text
         self.cmd = cmd
         self.no_hide = no_hide
         self.tooltip = tooltip
+        self.effect = effect
 
     def build(self, dialog: Dialog) -> None:
+        btn_list: list[Any] = []
+
         def generic(func: Action, event: Any) -> None:
             ans = {
                 "event": event,
@@ -46,10 +49,13 @@ class Command:
             if not self.no_hide:
                 dialog.on_hide_event = None
                 dialog.hide()
+            elif self.effect and btn_list:
+                btn_list[0].trigger_effect()
 
             func(ans)
 
-        dialog.make_button(self.text, lambda e=None: generic(self.cmd, e))
+        btn = dialog.make_button(self.text, lambda e=None: generic(self.cmd, e))
+        btn_list.append(btn)
 
         if self.tooltip:
             from .tooltips import ToolTip
@@ -62,9 +68,9 @@ class Commands:
         self.items: list[Command] = []
 
     def add(
-        self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = ""
+        self, text: str, cmd: Action, no_hide: bool = False, tooltip: str = "", effect: bool = False
     ) -> None:
-        command = Command(text, cmd, no_hide, tooltip)
+        command = Command(text, cmd, no_hide, tooltip, effect)
         self.items.append(command)
 
 
@@ -449,7 +455,7 @@ class Dialog:
             utils.copy(ctext)
 
         cmds = Commands()
-        cmds.add(app.lang("cmd_copy"), copy, True)
+        cmds.add(app.lang("cmd_copy"), copy, True, effect=True)
         cmds.add(app.lang("cmd_ok"), ok)
         Dialog.show_dialog(text, cmds, on_hide=on_hide)
 
@@ -473,7 +479,7 @@ class Dialog:
         if commands:
             cmds.items.extend(commands.items)
 
-        cmds.add(app.lang("cmd_copy"), copy, True)
+        cmds.add(app.lang("cmd_copy"), copy, True, effect=True)
         cmds.add(app.lang("cmd_ok"), ok)
         Dialog.show_dialog(title, commands=cmds, msgbox=text, on_hide=on_hide)
 
@@ -1117,7 +1123,7 @@ class Dialog:
         text: str,
         command: Action,
         alt_cmd: Action | None = None,
-    ) -> None:
+    ) -> ButtonBox:
         button = widgetutils.get_button(
             self.buttons_frame, text, command, wraplength=500
         )
@@ -1128,6 +1134,7 @@ class Dialog:
         num = len(self.buttons)
         self.buttons.append(button)
         self.root.bind(str(num + 1), lambda e: self.run_button_command(command, e))
+        return button
 
     def left(self) -> None:
         if not len(self.buttons):

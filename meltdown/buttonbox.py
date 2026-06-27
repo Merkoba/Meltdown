@@ -228,3 +228,27 @@ class ButtonBox(tk.Frame):
 
     def deactivate(self) -> None:
         self.set_background(app.theme.button_background)
+
+    def trigger_effect(self) -> None:
+        steps = 5
+        delay = 80
+
+        def animate(step: int) -> None:
+            if not self.winfo_exists():
+                return
+
+            if step >= steps:
+                self.update_theme()
+                self.on_leave()
+                return
+
+            if step % 2 == 0:
+                self.set_background(app.theme.button_foreground)
+                self.label.configure(foreground=app.theme.button_background)
+            else:
+                self.set_background(app.theme.button_background)
+                self.label.configure(foreground=app.theme.button_foreground)
+
+            self.after(delay, lambda: animate(step + 1))
+
+        animate(0)
