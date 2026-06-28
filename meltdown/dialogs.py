@@ -954,11 +954,13 @@ class Dialog:
         self.root.focus_set()
 
         if sys.platform == "linux":
-            x, y = self.root.winfo_pointerxy()
+            def force_paint() -> None:
+                if self.root.winfo_exists():
+                    self.root.update_idletasks()
+                    app.update()
 
-            self.root.event_generate(
-                "<Motion>", warp=True, x=x - self.root.winfo_rootx(), y=y - self.root.winfo_rooty()
-            )
+            app.root.after(10, force_paint)
+            app.root.after(50, force_paint)
 
         if Dialog.undim_timer:
             try:

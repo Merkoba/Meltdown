@@ -541,11 +541,13 @@ class Menu:
             self.canvas.grab_set()
 
             if sys.platform == "linux":
-                x, y = self.canvas.winfo_pointerxy()
+                def force_paint() -> None:
+                    if self.root.winfo_exists():
+                        self.canvas.update_idletasks()
+                        app.update()
 
-                self.canvas.event_generate(
-                    "<Motion>", warp=True, x=x - self.canvas.winfo_rootx(), y=y - self.canvas.winfo_rooty()
-                )
+                app.root.after(10, force_paint)
+                app.root.after(50, force_paint)
 
             if Dialog.undim_timer:
                 try:
