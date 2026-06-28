@@ -60,6 +60,10 @@ class MeltdownAPI:
         """Get the absolute path to the scripts directory, suitable for saving generated scripts."""
         return str(paths.scripts)
 
+    def stash_dir(self) -> str:
+        """Get the absolute path to the stash directory, suitable for saving temporary files."""
+        return str(paths.stash)
+
     def get_input(self, title: str = "Enter Text") -> str:
         """Show a dialog to get input from the user"""
         result_queue: queue.Queue[str] = queue.Queue()

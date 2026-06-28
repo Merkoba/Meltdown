@@ -13,7 +13,9 @@ from .entrybox import EntryBox
 from .textbox import TextBox
 from .variables import variables
 from .inputcontrol import InputBox
-
+from .files import files
+from .paths import paths
+from .datamanager import datamanager
 
 InputWidget = EntryBox | TextBox | InputBox | None
 
@@ -108,34 +110,17 @@ class AutoComplete:
             return
 
         self.loaded_registered_words = True
-        from .files import files
-        from .paths import paths
-
-        if not paths.data.exists():
-            return
-
-        try:
-            data = files.load(paths.data)
-            self.registered_words = data.get("autocomplete_words", [])
-        except Exception:
-            pass
+        data = datamanager.get()
+        self.registered_words = data.get("autocomplete_words", [])
 
     def register_word(self, word: str) -> None:
-        from .files import files
-        from .paths import paths
-
         self.load_registered_words()
 
         if word not in self.registered_words:
             self.registered_words.append(word)
-
-            try:
-                data = files.load(paths.data)
-            except Exception:
-                data = {}
-
+            data = datamanager.get()
             data["autocomplete_words"] = self.registered_words
-            files.save(paths.data, data)
+            datamanager.save(data)
 
     def get_matches(self, text: str) -> None:
         from .inputcontrol import inputcontrol

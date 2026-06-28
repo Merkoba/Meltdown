@@ -1,5 +1,6 @@
+from __future__ import annotations
+
 # Standard
-import json
 from pathlib import Path
 
 # Libaries
@@ -39,6 +40,7 @@ class Paths:
         self.stash: Path
         self.custom_keys: Path
         self.data: Path
+        self.keys: Path
 
     def error(self, what: str) -> None:
         utils.msg(f"Error: Can't find or create the '{what}' directory.")
@@ -109,8 +111,7 @@ class Paths:
         self.openrouter_key = Path(self.data_dir, "openrouter_key.txt")
         self.custom_keys = Path(self.data_dir, "custom_keys")
         self.errors = Path(self.data_dir, "errors")
-
-        # Media
+        self.keys = Path(self.data_dir, "keys")
 
         if args.logs_dir:
             self.logs = Path(args.logs_dir)
@@ -146,15 +147,6 @@ class Paths:
             self.stash = Path(self.media_dir, "stash")
 
         self.stash.mkdir(parents=True, exist_ok=True)
-
-        # Data
-
-        if not self.data.exists():
-            with self.data.open("w", encoding="utf-8") as file:
-                json.dump({}, file)
-
-        # Assets
-
         self.nouns = Path(app.here, "nouns.txt")
         return True
 

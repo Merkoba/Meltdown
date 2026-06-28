@@ -3,6 +3,7 @@ from __future__ import annotations
 from .inputcontrol import inputcontrol
 from .paths import paths
 from .files import files
+from .datamanager import datamanager
 
 
 class Next:
@@ -11,21 +12,13 @@ class Next:
         self.load()
 
     def load(self) -> None:
-        try:
-            data = files.load(paths.data)
-            self.items = data.get("next_items", [])
-        except Exception:
-            pass
+        data = datamanager.get()
+        self.items = data.get("next_items", [])
 
     def save(self) -> None:
-        try:
-            data = files.load(paths.data)
-            data = {}
-        except Exception:
-            data = {}
-
+        data = datamanager.get()
         data["next_items"] = self.items
-        files.save(paths.data, data)
+        datamanager.save(data)
 
     def action(self, text: str | None) -> None:
         if text:
