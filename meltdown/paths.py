@@ -71,6 +71,7 @@ class Paths:
 
             config_dir.mkdir(parents=True, exist_ok=True)
             self.config_dir = Path(config_dir, location)
+            self.config_dir.mkdir(parents=True, exist_ok=True)
             self.config = Path(self.config_dir, "config.json")
             self.configs = Path(self.config_dir, "configs")
         except Exception:
@@ -86,11 +87,12 @@ class Paths:
                 data_dir = Path(appdirs.user_data_dir())
 
             data_dir.mkdir(parents=True, exist_ok=True)
+            self.data_dir = Path(data_dir, location)
+            self.data_dir.mkdir(parents=True, exist_ok=True)
         except Exception:
             self.error("data")
             return False
 
-        self.data_dir = Path(data_dir, location)
         self.sessions = Path(self.data_dir, "sessions")
         self.inputs = Path(self.data_dir, "inputs.json")
         self.files = Path(self.data_dir, "files.json")
@@ -104,14 +106,14 @@ class Paths:
         self.memory = Path(self.data_dir, "memory.json")
         self.data = Path(self.data_dir, "data.json")
         self.memories = Path(self.data_dir, "memories")
-        self.openai_key = Path(self.data_dir, "openai_key.txt")
-        self.google_key = Path(self.data_dir, "google_key.txt")
-        self.anthropic_key = Path(self.data_dir, "anthropic_key.txt")
-        self.moonshot_key = Path(self.data_dir, "moonshot_key.txt")
-        self.openrouter_key = Path(self.data_dir, "openrouter_key.txt")
-        self.custom_keys = Path(self.data_dir, "custom_keys")
-        self.errors = Path(self.data_dir, "errors")
         self.keys = Path(self.data_dir, "keys")
+        self.openai_key = Path(self.keys, "openai_key.txt")
+        self.google_key = Path(self.keys, "google_key.txt")
+        self.anthropic_key = Path(self.keys, "anthropic_key.txt")
+        self.moonshot_key = Path(self.keys, "moonshot_key.txt")
+        self.openrouter_key = Path(self.keys, "openrouter_key.txt")
+        self.custom_keys = Path(self.keys, "custom_keys")
+        self.errors = Path(self.data_dir, "errors")
 
         if args.logs_dir:
             self.logs = Path(args.logs_dir)
