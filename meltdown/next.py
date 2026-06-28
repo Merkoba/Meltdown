@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 from .inputcontrol import inputcontrol
-from .paths import paths
-from .files import files
 from .datamanager import datamanager
 
 

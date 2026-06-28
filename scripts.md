@@ -275,6 +275,14 @@ Save a file to the stash
 
 ---
 
+### stash_dir
+
+`stash_dir(self) -> 'str'`
+
+Get the absolute path to the stash directory, suitable for saving temporary files.
+
+---
+
 ### tempfile
 
 `tempfile(self, text: 'str', extension: 'str' = 'txt') -> 'str'`

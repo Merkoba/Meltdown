@@ -13,8 +13,6 @@ from .entrybox import EntryBox
 from .textbox import TextBox
 from .variables import variables
 from .inputcontrol import InputBox
-from .files import files
-from .paths import paths
 from .datamanager import datamanager
 
 InputWidget = EntryBox | TextBox | InputBox | None
