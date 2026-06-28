@@ -3,6 +3,7 @@ from __future__ import annotations
 # Standard
 import tkinter as tk
 import inspect
+import sys
 from tkinter import ttk
 from typing import Any, ClassVar, cast
 from collections.abc import Callable
@@ -951,6 +952,13 @@ class Dialog:
 
         self.root.lift()
         self.root.focus_set()
+
+        if sys.platform == "linux":
+            x, y = self.root.winfo_pointerxy()
+
+            self.root.event_generate(
+                "<Motion>", warp=True, x=x - self.root.winfo_rootx(), y=y - self.root.winfo_rooty()
+            )
 
         if Dialog.undim_timer:
             try:

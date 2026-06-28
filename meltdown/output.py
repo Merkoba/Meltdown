@@ -563,6 +563,9 @@ class Output(tk.Text):
             lambda e: self.on_name_click(e, "ai"),
         )
 
+        self.bind_name_hover("name_user")
+        self.bind_name_hover("name_ai")
+
         self.tag_bind(
             "name_user",
             "<ButtonRelease-2>",
@@ -1928,6 +1931,13 @@ class Output(tk.Text):
             self.tag_configure("name_user", foreground=user_color)
             self.tag_configure("name_ai", foreground=ai_color)
 
+            user_hover_color = utils.get_hover_color(user_color)
+            ai_hover_color = utils.get_hover_color(ai_color)
+            self.tag_configure("name_user_hover", foreground=user_hover_color)
+            self.tag_configure("name_ai_hover", foreground=ai_hover_color)
+            self.tag_raise("name_user_hover")
+            self.tag_raise("name_ai_hover")
+
     def add_effects(self, tag: str, size: int | None = None) -> None:
         effects = getattr(args, f"{tag}_effects").split("_")
         f_effects = ("bold", "italic")
@@ -2255,6 +2265,29 @@ class Output(tk.Text):
     def on_highlight_motion(self, event: Any, tag: str) -> None:
         self.tag_remove("highlight_hover", "1.0", "end")
         self.on_highlight_enter(event, tag)
+
+    def bind_name_hover(self, tag: str) -> None:
+        self.tag_bind(tag, "<Enter>", lambda e, t=tag: self.on_name_enter(e, t))  # type: ignore
+        self.tag_bind(tag, "<Leave>", lambda e, t=tag: self.on_name_leave(e, t))  # type: ignore
+        self.tag_bind(tag, "<Motion>", lambda e, t=tag: self.on_name_motion(e, t))  # type: ignore
+
+    def on_name_leave(self, event: Any, tag: str) -> None:
+        self.tag_remove(f"{tag}_hover", "1.0", "end")
+
+    def on_name_enter(self, event: Any, tag: str) -> None:
+        index = self.index(f"@{event.x},{event.y}")
+        prev_idx = self.tag_prevrange(tag, f"{index}+1c")
+
+        if (
+            prev_idx
+            and self.compare(prev_idx[0], "<=", index)
+            and self.compare(index, "<=", prev_idx[1])
+        ):
+            self.tag_add(f"{tag}_hover", prev_idx[0], prev_idx[1])
+
+    def on_name_motion(self, event: Any, tag: str) -> None:
+        self.tag_remove(f"{tag}_hover", "1.0", "end")
+        self.on_name_enter(event, tag)
 
     def check_text(self, text: str) -> str:
         if (args.max_text_insert > 0) and (len(text) > args.max_text_insert):

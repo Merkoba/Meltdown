@@ -540,6 +540,13 @@ class Menu:
             self.focus()
             self.canvas.grab_set()
 
+            if sys.platform == "linux":
+                x, y = self.canvas.winfo_pointerxy()
+
+                self.canvas.event_generate(
+                    "<Motion>", warp=True, x=x - self.canvas.winfo_rootx(), y=y - self.canvas.winfo_rooty()
+                )
+
             if Dialog.undim_timer:
                 try:
                     app.root.after_cancel(Dialog.undim_timer)
