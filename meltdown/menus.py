@@ -9,10 +9,10 @@ from collections.abc import Callable
 
 # Modules
 from .app import app
-from .separatorbox import SeparatorBox
 from .args import args
 from .tooltips import ToolTip
 from .utils import utils
+from .separatorbox import SeparatorBox
 
 
 class MenuItem:
@@ -553,7 +553,7 @@ class Menu:
 
                 out = display.get_current_output()
 
-                if out:
+                if out and args.dim:
                     out.dim()
 
         if selected:

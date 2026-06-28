@@ -453,6 +453,7 @@ class Args:
         self.deselect_on_input_click = False
         self.stream_retries = 3
         self.scroller_amount = 30
+        self.dim = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -578,6 +579,7 @@ class Args:
             ("no_write_prompt_on_newline", "write_prompt_on_newline"),
             ("no_show_uselinks", "show_uselinks"),
             ("no_keep_uselinks", "keep_uselinks"),
+            ("no_dim", "dim"),
         ]
 
         for r_item in other_name:

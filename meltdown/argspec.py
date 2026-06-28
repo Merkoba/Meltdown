@@ -489,6 +489,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_dim",
+            action="store_false",
+            info="Don't dim the display when dialogs or menus are open",
+        )
+
+        self.add_argument(
             "concat_logs",
             action="store_true",
             info="Concat logs when saving multiple conversations",

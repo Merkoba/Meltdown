@@ -3,7 +3,6 @@ from __future__ import annotations
 # Standard
 import tkinter as tk
 import inspect
-import sys
 from tkinter import ttk
 from typing import Any, ClassVar, cast
 from collections.abc import Callable
@@ -970,7 +969,7 @@ class Dialog:
 
                 out = display.get_current_output()
 
-                if out:
+                if out and args.dim:
                     out.dim()
 
             self.do_grab()
