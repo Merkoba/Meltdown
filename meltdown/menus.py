@@ -417,10 +417,6 @@ class Menu:
         x -= app.theme.menu_border_width * 2
         self.root.place(x=x, y=y)
 
-        if sys.platform == "linux":
-            self.root.place(x=x + 1)
-            app.root.after(50, lambda: self.root.winfo_exists() and self.root.place(x=x))
-
     def setup_keyboard(self) -> None:
         def on_key(event: Any) -> None:
             if event.keysym == "BackSpace":

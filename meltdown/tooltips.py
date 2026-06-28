@@ -2,7 +2,6 @@ from __future__ import annotations
 
 # Standard
 import re
-import sys
 import tkinter as tk
 from typing import Any, ClassVar
 
@@ -132,10 +131,6 @@ class ToolTip:
             y = event.y_root - app.main_frame.winfo_rooty() - tooltip_height - 20
 
         self.tooltip.place(x=x, y=y)
-
-        if sys.platform == "linux":
-            self.tooltip.place(x=x + 1)
-            app.root.after(50, lambda: self.tooltip and self.tooltip.winfo_exists() and self.tooltip.place(x=x))
 
     def hide(self) -> None:
         if self.tooltip:
