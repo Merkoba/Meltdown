@@ -947,20 +947,17 @@ class Dialog:
 
         if getattr(self, "docked", False):
             self.root.grid(row=3, column=0, columnspan=2, sticky="ew", pady=(4, 0))
+            if sys.platform == "linux":
+                self.root.grid(pady=(5, 0))
+                app.root.after(50, lambda: self.root.winfo_exists() and self.root.grid(pady=(4, 0)))
         else:
             self.root.place(relx=0.5, rely=0.5, anchor="center")
+            if sys.platform == "linux":
+                self.root.place(x=1)
+                app.root.after(50, lambda: self.root.winfo_exists() and self.root.place(x=0))
 
         self.root.lift()
         self.root.focus_set()
-
-        if sys.platform == "linux":
-            def force_paint() -> None:
-                if self.root.winfo_exists():
-                    self.root.update_idletasks()
-                    app.update()
-
-            app.root.after(10, force_paint)
-            app.root.after(50, force_paint)
 
         if Dialog.undim_timer:
             try:
