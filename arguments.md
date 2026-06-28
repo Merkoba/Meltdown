@@ -600,6 +600,14 @@ Action: store_false
 
 ---
 
+### no-dim
+
+Don't dim the display when dialogs or menus are open
+
+Action: store_false
+
+---
+
 ### concat-logs
 
 Concat logs when saving multiple conversations
