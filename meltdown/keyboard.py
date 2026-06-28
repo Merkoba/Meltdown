@@ -17,7 +17,6 @@ from .tooltips import ToolTip
 from .utils import utils
 from .files import files
 
-
 KbCmd = Callable[..., Any] | None
 KbHelp = str | None
 
@@ -162,7 +161,7 @@ class Keyboard:
             ):
                 inputcontrol.focus()
                 inputcontrol.input.insert_text(event.char)
-            elif event.keysym in syms:
+            elif (not self.ctrl) and (not self.shift) and (event.keysym in syms):
                 inputcontrol.focus()
 
     def on_key_release(self, event: Any) -> None:
