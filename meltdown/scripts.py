@@ -719,7 +719,7 @@ if __name__ == "__main__":
             fl = utils.mix_invisible(args.filelink)
             text += f"To make a filelink use: {fl}/some/file.txt|Label{fl}\n\n"
             tl = utils.mix_invisible(args.tablink)
-            text += f"To make a tablink use {tl}Conversation ID{tl}"
+            text += f"To make a tablink use {tl}Conversation ID|Title{tl}"
 
         text = text.strip()
 

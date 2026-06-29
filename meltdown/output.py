@@ -1273,6 +1273,17 @@ class Output(tk.Text):
 
         return None
 
+    def get_tablink_path(self, event: Any) -> str | None:
+        from .markdown import Markdown
+
+        tags = event.widget.tag_names(tk.CURRENT)
+        link_tag = next((tag for tag in tags if tag.startswith("tablink_")), None)
+
+        if link_tag:
+            return Markdown.get_tablink_path(link_tag)
+
+        return None
+
     def get_action_tag(self, tags: tuple[str, ...]) -> str:
         for tag in tags:
             if tag in self.word_tags:
@@ -2129,7 +2140,11 @@ class Output(tk.Text):
     def tablink_click(self, event: Any) -> None:
         from .display import display
 
-        convo_id = self.get_tagwords("tablink", event)
+        convo_id = self.get_tablink_path(event)
+        
+        if not convo_id:
+            return
+
         tab = display.get_tab_by_conversation_id(convo_id)
 
         if tab:

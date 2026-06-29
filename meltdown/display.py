@@ -1841,7 +1841,7 @@ class Display:
 
         if ptab:
             pname = ptab.page.name
-            ans = f"Tab: {args.tablink}{short_id}{args.tablink} {pname}"
+            ans = f"Tab: {args.tablink}{tid}|{pname}{args.tablink}"
         else:
             ans = f"Tab: {short_id} (Not found)"
 

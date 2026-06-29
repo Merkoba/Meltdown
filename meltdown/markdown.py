@@ -45,6 +45,7 @@ class Markdown:
     marker_indent_unordered = "\u200c\u200b\u200c"
     urls: ClassVar[dict[str, str]] = {}
     filelinks: ClassVar[dict[str, str]] = {}
+    tablinks: ClassVar[dict[str, str]] = {}
 
     pattern_snippets: str
     pattern_bold_aster: str
@@ -158,11 +159,16 @@ class Markdown:
         # Uselink with the special chars
         Markdown.pattern_uselink = char_regex_1(args.uselink)
 
-        # Tablink with the special chars
-        Markdown.pattern_tablink = char_regex_1(args.tablink)
+        # Tablink with special syntax args.tablink + id + | + content + args.tablink
+        tl = utils.escape_regex(args.tablink)
+
+        Markdown.pattern_tablink = (
+            rf"(?:(?<=\s)|^)(?P<all>{tl}(?P<path>[^|]+)\|(?P<content>.+?){tl})(?=\s|$)"
+        )
 
         # Filelink with special syntax args.filelink + path + | + content + args.filelink
         fl = utils.escape_regex(args.filelink)
+
         Markdown.pattern_filelink = (
             rf"(?:(?<=\s)|^)(?P<all>{fl}(?P<path>[^|]+)\|(?P<content>.+?){fl})(?=\s|$)"
         )
@@ -261,6 +267,19 @@ class Markdown:
     def get_filelink_path(filelink_id: str) -> str | None:
         filelink_id = filelink_id.replace("filelink_", "")
         return Markdown.filelinks.get(filelink_id)
+
+    @staticmethod
+    def get_tablink_id(tab_id_str: str) -> str | None:
+        for id_, value in Markdown.tablinks.items():
+            if value == tab_id_str:
+                return id_
+
+        return None
+
+    @staticmethod
+    def get_tablink_path(tablink_id: str) -> str | None:
+        tablink_id = tablink_id.replace("tablink_", "")
+        return Markdown.tablinks.get(tablink_id)
 
     def __init__(self, widget: Output) -> None:
         self.widget = widget
@@ -501,6 +520,7 @@ class Markdown:
             indices: list[IndexItem] = []
             url = ""
             fpath = ""
+            tpath = ""
 
             for item in reversed(items):
                 all_ = item.group("all")
@@ -515,6 +535,9 @@ class Markdown:
 
                 if tag == "filelink":
                     fpath = item.group("path")
+
+                if tag == "tablink":
+                    tpath = item.group("path")
 
                 search_col = 0
 
@@ -568,6 +591,15 @@ class Markdown:
                     Markdown.filelinks[f_id] = fpath
 
                 tag2 = f"{tag}_{f_id}"
+
+            if tag == "tablink":
+                t_id = Markdown.get_tablink_id(tpath)
+
+                if not t_id:
+                    t_id = f"path_{len(Markdown.tablinks)}"
+                    Markdown.tablinks[t_id] = tpath
+
+                tag2 = f"{tag}_{t_id}"
 
             for index_item in sorted_indices:
                 self.widget_delete(
