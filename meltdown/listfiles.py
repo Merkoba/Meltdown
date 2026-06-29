@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 # Standard
-import os
 from pathlib import Path
 
 # Modules
@@ -19,13 +18,14 @@ class ListFiles:
             display.print(f"Directory not found: {directory}")
             return
 
-        display.print(f"List of {title}\n{directory}\n")
+        display.print(f"List of {title}\n{directory}\n", do_format=True)
         items: list[str] = []
+        files = [i for i in directory.iterdir() if i.is_file()]
+        files.sort(key=lambda x: x.stat().st_mtime, reverse=True)
 
-        for item in sorted(directory.iterdir()):
-            if item.is_file():
-                size = item.stat().st_size / 1024
-                items.append(f"{item.name} - {size:.1f} KB")
+        for item in files:
+            size = item.stat().st_size / 1024
+            items.append(f"{item.name} - {size:.1f} KB")
 
         if items:
             display.print("\n".join(items))
