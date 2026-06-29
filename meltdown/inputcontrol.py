@@ -1216,6 +1216,8 @@ class InputControl:
         PickModelsDialog.show(on_pick, self.picked_models)
 
     def show_send_menu(self, event: Any) -> None:
+        from .display import display
+
         menu = Menu()
         text = self.get()
 
@@ -1236,7 +1238,13 @@ class InputControl:
                     command=lambda e: self.all_models(),
                 )
 
-        menu.add(text="Fork", command=lambda e: self.fork())
+        if not display.tab_is_empty():
+            menu.add(text="Fork", command=lambda e: display.fork_tab())
+
+        if len(menu.items) == 1:
+            self.pick_models()
+            return
+
         menu.show(event)
 
     def all_models(self) -> None:
@@ -1255,23 +1263,6 @@ class InputControl:
     def update_placeholder(self) -> None:
         if hasattr(self, "input"):
             self.input.update_placeholder()
-
-    def fork(self, text: str | None = None, mode: str = "normal") -> None:
-        from .display import display
-
-        source = display.current_tab
-
-        if display.tab_is_empty(source):
-            return
-
-        tab_id = display.make_tab()
-        filecontrol.tab_picked(source, background=True, mode=mode)
-
-        if not text:
-            text = self.input.get()
-
-        if text:
-            self.submit(tab_id, text)
 
     def fix(self, event: Any) -> None:
         from .models import models

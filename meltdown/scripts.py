@@ -396,6 +396,10 @@ class MeltdownAPI:
         app.root.after(0, action)
         return str(result_queue.get())
 
+    def fork(self, text: str = "") -> None:
+        """Fork the current tab into a new tab"""
+        app.root.after(0, lambda: display.fork_tab(self.tab_id, text=text))
+
 
 class Scripts:
     def get_script_path(self, name: str, folder: Path | None = None) -> Path | None:

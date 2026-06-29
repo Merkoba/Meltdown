@@ -20,6 +20,7 @@ from .autoscroll import autoscroll
 from .itemops import itemops
 from .filecontrol import filecontrol
 from .shared import shared
+from .inputcontrol import inputcontrol
 
 if TYPE_CHECKING:
     from .session import Conversation, Item
@@ -1119,7 +1120,7 @@ class Display:
 
         return bool(tabconvo.convo.items)
 
-    def tab_is_empty(self, tab_id: str) -> bool:
+    def tab_is_empty(self, tab_id: str | None = None) -> bool:
         tabconvo = self.get_tab_convo(tab_id)
 
         if not tabconvo:
@@ -1925,6 +1926,25 @@ class Display:
             modelcontrol.add_model(args.new_tab_model)
 
         config.model_changed_by_user = False
+
+    def fork_tab(
+        self, tab_id: str | None = None, text: str = "", mode: str = "normal"
+    ) -> None:
+        if not tab_id:
+            tab_id = self.current_tab
+
+        if display.tab_is_empty(tab_id):
+            return
+
+        new_tab_id = display.make_tab()
+        filecontrol.clear()
+        filecontrol.tab_picked(tab_id, background=True, mode=mode)
+
+        if not text:
+            text = inputcontrol.input.get()
+
+        if text:
+            inputcontrol.submit(new_tab_id, text)
 
 
 display = Display()

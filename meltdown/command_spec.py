@@ -1719,21 +1719,21 @@ class CommandSpec:
         self.add_cmd(
             "fork",
             "Create a new tab referencing the current one and execute a new prompt",
-            lambda a=None: inputcontrol.fork(a),
+            lambda a=None: display.fork_tab(text=a),
             type=str,
         )
 
         self.add_cmd(
             "forkfirst",
             "Create a new tab referencing the first message and execute a prompt",
-            lambda a=None: inputcontrol.fork(a, mode="first"),
+            lambda a=None: display.fork_tab(text=a, mode="first"),
             type=str,
         )
 
         self.add_cmd(
             "forklast",
             "Create a new tab referencing the last message and execute a prompt",
-            lambda a=None: inputcontrol.fork(a, mode="last"),
+            lambda a=None: display.fork_tab(text=a, mode="last"),
             type=str,
         )
 
