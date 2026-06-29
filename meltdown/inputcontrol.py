@@ -1241,10 +1241,6 @@ class InputControl:
         if not display.tab_is_empty():
             menu.add(text="Fork", command=lambda e: display.fork_tab())
 
-        if len(menu.items) == 1:
-            self.pick_models()
-            return
-
         menu.show(event)
 
     def all_models(self) -> None:
