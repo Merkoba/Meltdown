@@ -318,6 +318,14 @@ You can filter by text
 
 ---
 
+### scripts
+
+Show the documentation dialog detailing script functions
+
+You can filter by text
+
+---
+
 ### keyboard
 
 Show the documentation dialog for keyboard shortcuts

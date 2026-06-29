@@ -707,7 +707,11 @@ if __name__ == "__main__":
             text += "---\n\n"
             text += "## Instructions to AI\n\n"
             text += "Use `api.print(text)` to show results.\n\n"
-            text += "Use `api.echo(text)` for temporary or progress-related messages.\n\n"
+
+            text += (
+                "Use `api.echo(text)` for temporary or progress-related messages.\n\n"
+            )
+
             text += "Don't add linebreaks to prints.\n\n"
             text += "When saving documents, images, or other files, the absolute path must be printed for the user.\n\n"
 
