@@ -1773,43 +1773,50 @@ class CommandSpec:
         self.add_cmd(
             "listscripts",
             "List all available script files",
-            lambda a=None: listfiles.list_scripts(),
+            lambda a=None: listfiles.list_scripts(a),
+            type=str,
         )
 
         self.add_cmd(
             "listimages",
             "List all available image files",
-            lambda a=None: listfiles.list_images(),
+            lambda a=None: listfiles.list_images(a),
+            type=str,
         )
 
         self.add_cmd(
             "listdocuments",
             "List all available document files",
-            lambda a=None: listfiles.list_documents(),
+            lambda a=None: listfiles.list_documents(a),
+            type=str,
         )
 
         self.add_cmd(
             "liststash",
             "List all available stash files",
-            lambda a=None: listfiles.list_stash(),
+            lambda a=None: listfiles.list_stash(a),
+            type=str,
         )
 
         self.add_cmd(
             "listlogs",
             "List all available log files",
-            lambda a=None: listfiles.list_logs(),
+            lambda a=None: listfiles.list_logs(a),
+            type=str,
         )
 
         self.add_cmd(
             "listconfigs",
             "List all available configuration files",
-            lambda a=None: listfiles.list_configs(),
+            lambda a=None: listfiles.list_configs(a),
+            type=str,
         )
 
         self.add_cmd(
             "listsessions",
             "List all available session files",
-            lambda a=None: listfiles.list_sessions(),
+            lambda a=None: listfiles.list_sessions(a),
+            type=str,
         )
 
 

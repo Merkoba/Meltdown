@@ -13,7 +13,7 @@ class ListFiles:
     def __init__(self) -> None:
         pass
 
-    def list_dir(self, directory: Path, title: str) -> None:
+    def list_dir(self, directory: Path, title: str, query: str | None = None) -> None:
         if not directory.exists():
             display.print(f"Directory not found: {directory}")
             return
@@ -21,6 +21,11 @@ class ListFiles:
         display.print(f"List of {title}\n{directory}\n", do_format=True)
         items: list[str] = []
         files = [i for i in directory.iterdir() if i.is_file()]
+
+        if query:
+            query = query.lower()
+            files = [i for i in files if query in i.name.lower()]
+
         files.sort(key=lambda x: x.stat().st_mtime, reverse=True)
 
         for item in files:
@@ -32,27 +37,27 @@ class ListFiles:
         else:
             display.print("No files found.")
 
-    def list_scripts(self) -> None:
-        self.list_dir(paths.scripts, "Scripts (User)")
-        self.list_dir(Path(app.here, "scripts"), "Scripts (Default)")
+    def list_scripts(self, query: str | None = None) -> None:
+        self.list_dir(paths.scripts, "Scripts (User)", query)
+        self.list_dir(Path(app.here, "scripts"), "Scripts (Default)", query)
 
-    def list_images(self) -> None:
-        self.list_dir(paths.images, "Images")
+    def list_images(self, query: str | None = None) -> None:
+        self.list_dir(paths.images, "Images", query)
 
-    def list_documents(self) -> None:
-        self.list_dir(paths.documents, "Documents")
+    def list_documents(self, query: str | None = None) -> None:
+        self.list_dir(paths.documents, "Documents", query)
 
-    def list_stash(self) -> None:
-        self.list_dir(paths.stash, "Stash")
+    def list_stash(self, query: str | None = None) -> None:
+        self.list_dir(paths.stash, "Stash", query)
 
-    def list_logs(self) -> None:
-        self.list_dir(paths.logs, "Logs")
+    def list_logs(self, query: str | None = None) -> None:
+        self.list_dir(paths.logs, "Logs", query)
 
-    def list_configs(self) -> None:
-        self.list_dir(paths.configs, "Configs")
+    def list_configs(self, query: str | None = None) -> None:
+        self.list_dir(paths.configs, "Configs", query)
 
-    def list_sessions(self) -> None:
-        self.list_dir(paths.sessions, "Sessions")
+    def list_sessions(self, query: str | None = None) -> None:
+        self.list_dir(paths.sessions, "Sessions", query)
 
 
 listfiles = ListFiles()
