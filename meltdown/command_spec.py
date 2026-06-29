@@ -38,6 +38,7 @@ from .lockets import lockets
 from .next import next_fns
 from .tooltools import tooltools
 from .scripts import scripts
+from .listfiles import listfiles
 
 
 class DuplicateCommandError(Exception):
@@ -1767,6 +1768,48 @@ class CommandSpec:
             lambda a=None: scripts.make_script(a),
             type=str,
             arg_req=True,
+        )
+
+        self.add_cmd(
+            "listscripts",
+            "List all available script files",
+            lambda a=None: listfiles.list_scripts(),
+        )
+
+        self.add_cmd(
+            "listimages",
+            "List all available image files",
+            lambda a=None: listfiles.list_images(),
+        )
+
+        self.add_cmd(
+            "listdocuments",
+            "List all available document files",
+            lambda a=None: listfiles.list_documents(),
+        )
+
+        self.add_cmd(
+            "liststash",
+            "List all available stash files",
+            lambda a=None: listfiles.list_stash(),
+        )
+
+        self.add_cmd(
+            "listlogs",
+            "List all available log files",
+            lambda a=None: listfiles.list_logs(),
+        )
+
+        self.add_cmd(
+            "listconfigs",
+            "List all available configuration files",
+            lambda a=None: listfiles.list_configs(),
+        )
+
+        self.add_cmd(
+            "listsessions",
+            "List all available session files",
+            lambda a=None: listfiles.list_sessions(),
         )
 
 
