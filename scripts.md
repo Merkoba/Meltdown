@@ -326,3 +326,7 @@ Use `api.echo(text)` for temporary or progress-related messages.
 Don't add linebreaks to prints.
 
 When saving documents, images, or other files, the absolute path must be printed for the user.
+
+To make a uselink use: %​@Some prompt text%​@
+
+To make a file use: $​$/some/file.txt|Label$​$
