@@ -1,11 +1,13 @@
 # Standard
 import tkinter as tk
 from typing import Any
+from pathlib import Path
 
 # Modules
 from .app import app
 from .config import config
 from .menus import Menu
+from .paths import paths
 from .system_prompt import system_prompt
 from .parameters_prompt import parameters_prompt
 from .fragments_prompt import fragments_prompt
@@ -33,7 +35,6 @@ class MenuManager:
         self.link_menu: Any = None
         self.custom_menu: Any = None
         self.script_menu: Any = None
-        self.file_menu: Any = None
 
     @staticmethod
     def get_main_button() -> tk.Widget:
@@ -628,10 +629,13 @@ class ScriptMenu:
 
 class UrlMenu:
     def __init__(self, parent: MenuManager) -> None:
-        from .output import Output
-
         self.parent = parent
         self.menu = Menu()
+
+    def make(self) -> None:
+        from .output import Output
+
+        self.menu.clear()
         self.menu.add(text=app.lang("menu_open"), command=lambda e: Output.open_url())
         self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_url())
         self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_url())
@@ -640,7 +644,37 @@ class UrlMenu:
             text=app.lang("menu_add"), command=lambda e: Output.use_url("add")
         )
 
+        url = Output.get_url()
+
+        if url:
+            path = Path(url)
+
+            if path.suffix.lower() == ".py":
+                is_script = False
+
+                try:
+                    path.relative_to(paths.scripts)
+                    is_script = True
+                except ValueError:
+                    pass
+
+                try:
+                    path.relative_to(Path(app.here, "scripts"))
+                    is_script = True
+                except ValueError:
+                    pass
+
+                if is_script:
+                    self.menu.separator()
+
+                    self.menu.add(
+                        text=app.lang("menu_run"),
+                        command=lambda e: Output.run_url_script(),
+                    )
+
     def show(self, event: Any = None) -> None:
+        self.make()
+
         if event:
             self.menu.show(event)
         else:
@@ -699,27 +733,6 @@ class LinkMenu:
         self.show()
 
 
-class FileMenu:
-    def __init__(self, parent: MenuManager) -> None:
-        from .output import Output
-
-        self.parent = parent
-        self.menu = Menu()
-        self.menu.add(text=app.lang("menu_open"), command=lambda e: Output.open_url())
-        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_url())
-        self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_url())
-
-        self.menu.add(
-            text=app.lang("menu_add"), command=lambda e: Output.use_url("add")
-        )
-
-    def show(self, event: Any = None) -> None:
-        if event:
-            self.menu.show(event)
-        else:
-            return
-
-
 menumanager = MenuManager()
 menumanager.main_menu = MainMenu(menumanager)
 menumanager.models_menu = ModelMenu(menumanager)
@@ -739,4 +752,3 @@ menumanager.url_menu = UrlMenu(menumanager)
 menumanager.link_menu = LinkMenu(menumanager)
 menumanager.custom_menu = CustomMenu(menumanager)
 menumanager.script_menu = ScriptMenu(menumanager)
-menumanager.file_menu = FileMenu(menumanager)

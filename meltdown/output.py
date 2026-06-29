@@ -268,6 +268,19 @@ class Output(tk.Text):
         scripts.run(name)
 
     @staticmethod
+    def run_url_script() -> None:
+        from .scripts import scripts
+        from pathlib import Path
+
+        url = Output.get_url()
+
+        if not url:
+            return
+
+        name = Path(url).stem
+        scripts.run(name)
+
+    @staticmethod
     def open_script() -> None:
         from .scripts import scripts
 
@@ -2135,7 +2148,7 @@ class Output(tk.Text):
             Output.open_url()
             return
 
-        menumanager.file_menu.show(event)
+        menumanager.url_menu.show(event)
 
     def tablink_click(self, event: Any) -> None:
         from .display import display
