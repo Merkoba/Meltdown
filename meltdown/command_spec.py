@@ -414,6 +414,14 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "scripts",
+            "Show the documentation dialog detailing script functions",
+            lambda a=None: app.show_help("scripts", a),
+            extra=self.helpcmd,
+            type=str,
+        )
+
+        self.add_cmd(
             "keyboard",
             "Show the documentation dialog for keyboard shortcuts",
             lambda a=None: app.show_help("keyboard", a),

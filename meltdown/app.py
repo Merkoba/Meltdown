@@ -798,6 +798,7 @@ class App:
         from .commands import commands
         from .keyboard import keyboard
         from .args import args
+        from .scripts import scripts
 
         if what == "overview":
             p = args.command_prefix
@@ -843,6 +844,13 @@ class App:
                 return
 
             keyboard.show_help(tab_id, filter_text)
+        elif what == "scripts":
+            tab_id = display.make_tab("Scripts", mode="ignore")
+
+            if not tab_id:
+                return
+
+            scripts.show_help(tab_id, filter_text)
         else:
             return
 
