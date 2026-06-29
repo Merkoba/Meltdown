@@ -209,11 +209,11 @@ class Output(tk.Text):
         url = Output.get_url()
 
         if mode == "add":
+            filecontrol.edit_files()
             filecontrol.add_file(url)
         else:
             filecontrol.set([url])
-
-        filecontrol.edit_files()
+            filecontrol.edit_files()
 
     @staticmethod
     def use_words() -> None:
