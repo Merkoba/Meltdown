@@ -564,7 +564,7 @@ class Markdown:
                 f_id = Markdown.get_filelink_id(fpath)
 
                 if not f_id:
-                    f_id = f"filelink_{len(Markdown.filelinks)}"
+                    f_id = f"path_{len(Markdown.filelinks)}"
                     Markdown.filelinks[f_id] = fpath
 
                 tag2 = f"{tag}_{f_id}"
