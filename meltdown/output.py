@@ -2141,7 +2141,7 @@ class Output(tk.Text):
         from .display import display
 
         convo_id = self.get_tablink_path(event)
-        
+
         if not convo_id:
             return
 

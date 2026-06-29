@@ -329,4 +329,6 @@ When saving documents, images, or other files, the absolute path must be printed
 
 To make a uselink use: %​@Some prompt text%​@
 
-To make a file use: $​$/some/file.txt|Label$​$
+To make a filelink use: $​$/some/file.txt|Label$​$
+
+To make a tablink use %​|Conversation ID|Title%​|
