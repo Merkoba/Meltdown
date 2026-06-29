@@ -67,6 +67,14 @@ Use this for temporary or progress-related messages
 
 ---
 
+### fork
+
+`fork(self, text: 'str' = '') -> 'None'`
+
+Fork the current tab into a new tab
+
+---
+
 ### get_arg
 
 `get_arg(self, key: 'str') -> 'str'`
