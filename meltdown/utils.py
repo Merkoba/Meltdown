@@ -937,5 +937,9 @@ class Utils:
 
         return {}
 
+    def mix_invisible(self, text: str) -> str:
+        mid_index = len(text) // 2
+        return text[:mid_index] + "\u200b" + text[mid_index:]
+
 
 utils = Utils()

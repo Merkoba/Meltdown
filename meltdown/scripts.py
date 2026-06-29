@@ -714,6 +714,10 @@ if __name__ == "__main__":
 
             text += "Don't add linebreaks to prints.\n\n"
             text += "When saving documents, images, or other files, the absolute path must be printed for the user.\n\n"
+            ul = utils.mix_invisible(args.uselink)
+            text += f"To make a uselink use: {ul}Some prompt text{ul}\n\n"
+            fl = utils.mix_invisible(args.filelink)
+            text += f"To make a file use: {fl}/some/file.txt|Label{fl}\n\n"
 
         text = text.strip()
 
