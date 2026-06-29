@@ -665,8 +665,6 @@ class UrlMenu:
                     pass
 
                 if is_script:
-                    self.menu.separator()
-
                     self.menu.add(
                         text=app.lang("menu_run"),
                         command=lambda e: Output.run_url_script(),

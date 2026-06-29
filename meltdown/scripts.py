@@ -522,13 +522,6 @@ if __name__ == "__main__":
 
         exportable_dir = str(proxy_path.parent)
 
-        if "PYTHONPATH" in clean_env:
-            clean_env["PYTHONPATH"] = (
-                exportable_dir + os.pathsep + clean_env["PYTHONPATH"]
-            )
-        else:
-            clean_env["PYTHONPATH"] = exportable_dir
-
         try:
             if "IN_NIX_SHELL" in clean_env:
                 del clean_env["IN_NIX_SHELL"]
@@ -548,6 +541,7 @@ if __name__ == "__main__":
             ]:
                 clean_env.pop(key, None)
 
+            clean_env["PYTHONPATH"] = exportable_dir
             cmd: list[str] = []
 
             if flake_path.exists():
@@ -635,9 +629,14 @@ if __name__ == "__main__":
                             res = method(**kwargs)
                             proc.stdin.write(json.dumps({"result": res}) + "\n")
                             proc.stdin.flush()
+                        except BrokenPipeError:
+                            break
                         except Exception as e:
-                            proc.stdin.write(json.dumps({"error": str(e)}) + "\n")
-                            proc.stdin.flush()
+                            try:
+                                proc.stdin.write(json.dumps({"error": str(e)}) + "\n")
+                                proc.stdin.flush()
+                            except BrokenPipeError:
+                                break
 
                     proc.wait()
 
