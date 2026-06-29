@@ -1565,3 +1565,45 @@ Open a registered Python script file in the editor to view its code
 ### makescript
 
 Generate a new Python script to automate in-app tasks based on a prompt
+
+---
+
+### listscripts
+
+List all available script files
+
+---
+
+### listimages
+
+List all available image files
+
+---
+
+### listdocuments
+
+List all available document files
+
+---
+
+### liststash
+
+List all available stash files
+
+---
+
+### listlogs
+
+List all available log files
+
+---
+
+### listconfigs
+
+List all available configuration files
+
+---
+
+### listsessions
+
+List all available session files
