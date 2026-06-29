@@ -454,6 +454,7 @@ class Args:
         self.stream_retries = 3
         self.scroller_amount = 30
         self.dim = True
+        self.list_sort = "desc"
 
     def parse(self) -> None:
         self.fill_functions()
@@ -890,6 +891,7 @@ class Args:
             "deselect_on_input_click",
             "stream_retries",
             "scroller_amount",
+            "list_sort",
         ]
 
         for n_item in normals:

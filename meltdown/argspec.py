@@ -2638,3 +2638,10 @@ A signals file can look like this:
             type=int,
             info="The amount of pixels to scroll when using the scroller buttons",
         )
+
+        self.add_argument(
+            "list_sort",
+            type=str,
+            choices=["asc", "desc"],
+            info="Control the sort order of files in list commands (asc or desc)",
+        )

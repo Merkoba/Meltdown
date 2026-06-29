@@ -6,6 +6,7 @@ from pathlib import Path
 # Modules
 from .paths import paths
 from .display import display
+from .args import args
 from .app import app
 
 
@@ -26,7 +27,7 @@ class ListFiles:
             query = query.lower()
             files = [i for i in files if query in i.name.lower()]
 
-        files.sort(key=lambda x: x.stat().st_mtime, reverse=True)
+        files.sort(key=lambda x: x.stat().st_mtime, reverse=(args.list_sort == "desc"))
 
         for item in files:
             size = item.stat().st_size / 1024
