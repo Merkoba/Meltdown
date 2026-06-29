@@ -2109,12 +2109,22 @@ class Output(tk.Text):
             models.prompt(text, self.tab_id)
 
     def on_filelink_click(self, event: Any) -> None:
+        from .keyboard import keyboard
+        from .menumanager import menumanager
+
         path = self.get_filelink_path(event)
 
         if not path:
             return
 
-        app.open_generic(path)
+        Output.words = self.get_tagwords("filelink", event)
+        Output.url = path
+
+        if keyboard.ctrl:
+            Output.open_url()
+            return
+
+        menumanager.file_menu.show(event)
 
     def tablink_click(self, event: Any) -> None:
         from .display import display

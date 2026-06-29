@@ -33,6 +33,7 @@ class MenuManager:
         self.link_menu: Any = None
         self.custom_menu: Any = None
         self.script_menu: Any = None
+        self.file_menu: Any = None
 
     @staticmethod
     def get_main_button() -> tk.Widget:
@@ -659,6 +660,7 @@ class LinkMenu:
         self.menu.add(
             text=app.lang("menu_add"), command=lambda e: Output.use_url("add")
         )
+
         self.menu.separator()
         self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_words())
 
@@ -697,6 +699,27 @@ class LinkMenu:
         self.show()
 
 
+class FileMenu:
+    def __init__(self, parent: MenuManager) -> None:
+        from .output import Output
+
+        self.parent = parent
+        self.menu = Menu()
+        self.menu.add(text=app.lang("menu_open"), command=lambda e: Output.open_url())
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_url())
+        self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_url())
+
+        self.menu.add(
+            text=app.lang("menu_add"), command=lambda e: Output.use_url("add")
+        )
+
+    def show(self, event: Any = None) -> None:
+        if event:
+            self.menu.show(event)
+        else:
+            return
+
+
 menumanager = MenuManager()
 menumanager.main_menu = MainMenu(menumanager)
 menumanager.models_menu = ModelMenu(menumanager)
@@ -716,3 +739,4 @@ menumanager.url_menu = UrlMenu(menumanager)
 menumanager.link_menu = LinkMenu(menumanager)
 menumanager.custom_menu = CustomMenu(menumanager)
 menumanager.script_menu = ScriptMenu(menumanager)
+menumanager.file_menu = FileMenu(menumanager)
