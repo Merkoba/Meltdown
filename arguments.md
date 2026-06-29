@@ -4057,3 +4057,15 @@ The amount of pixels to scroll when using the scroller buttons
 Default: 30
 
 Type: int
+
+---
+
+### list-sort
+
+Control the sort order of files in list commands (asc or desc)
+
+Default: "desc"
+
+Choices: "asc", "desc"
+
+Type: str
