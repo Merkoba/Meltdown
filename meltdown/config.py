@@ -31,9 +31,9 @@ class Config:
         self.default_models: list[str] = []
         self.default_history = 3
         self.default_seed = -1
-        self.default_font_size = 14
-        self.default_font_size_input = 14
-        self.default_font_size_write = 14
+        self.default_font_size = 16
+        self.default_font_size_input = 16
+        self.default_font_size_write = 16
         self.default_font_family = "sans-serif"
         self.default_search_tool = "no"
         self.default_image_tool = "no"
