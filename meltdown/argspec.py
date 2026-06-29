@@ -1008,6 +1008,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "filelink",
+            type=str,
+            info="Special chars for file links",
+        )
+
+        self.add_argument(
             "tablink",
             type=str,
             info="Chars to use as tablink delimeters",
@@ -1440,6 +1446,13 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "markdown_filelink",
+            type=str,
+            choices=self.markdown_choices,
+            info="Where to parse filelink",
+        )
+
+        self.add_argument(
             "markdown_link",
             type=str,
             choices=self.markdown_choices,
@@ -1621,6 +1634,12 @@ class ArgSpec:
             "uselink_effects",
             type=str,
             info=f"Effects to apply to uselinks. {self.effects_info}",
+        )
+
+        self.add_argument(
+            "filelink_effects",
+            type=str,
+            info=f"Effects to apply to file links. {self.effects_info}",
         )
 
         self.add_argument(

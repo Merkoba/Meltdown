@@ -537,8 +537,13 @@ class Output(tk.Text):
             self.deselect_all()
             self.on_scriptlink_click(event)
 
+        def on_filelink_click(event: Any) -> None:
+            self.deselect_all()
+            self.on_filelink_click(event)
+
         self.tag_bind("uselink", "<ButtonRelease-1>", lambda e: on_uselink_click(e))
         self.tag_bind("tablink", "<ButtonRelease-1>", lambda e: on_tablink_click(e))
+        self.tag_bind("filelink", "<ButtonRelease-1>", lambda e: on_filelink_click(e))
 
         self.tag_bind(
             "scriptlink", "<ButtonRelease-1>", lambda e: on_scriptlink_click(e)
@@ -1257,12 +1262,32 @@ class Output(tk.Text):
 
         return None
 
+    def get_filelink_path(self, event: Any) -> str | None:
+        from .markdown import Markdown
+
+        tags = event.widget.tag_names(tk.CURRENT)
+        link_tag = next((tag for tag in tags if tag.startswith("filelink_")), None)
+
+        if link_tag:
+            return Markdown.get_filelink_path(link_tag)
+
+        return None
+
     def get_action_tag(self, tags: tuple[str, ...]) -> str:
         for tag in tags:
             if tag in self.word_tags:
                 return tag
 
-        for tag in ("url", "path", "link", "list", "uselink", "tablink", "scriptlink"):
+        for tag in (
+            "url",
+            "path",
+            "link",
+            "list",
+            "uselink",
+            "tablink",
+            "filelink",
+            "scriptlink",
+        ):
             if tag in tags:
                 return tag
 
@@ -1479,6 +1504,7 @@ class Output(tk.Text):
                     in [
                         "uselink",
                         "tablink",
+                        "filelink",
                         "scriptlink",
                         "response_delimiter",
                         "thinking_delimeter",
@@ -1879,6 +1905,7 @@ class Output(tk.Text):
         self.add_effects("path")
         self.add_effects("uselink")
         self.add_effects("tablink")
+        self.add_effects("filelink")
         self.add_effects("scriptlink")
         self.add_effects("header_1", app.theme.get_header_size(1))
         self.add_effects("header_2", app.theme.get_header_size(2))
@@ -2080,6 +2107,14 @@ class Output(tk.Text):
             commands.run(cmd, arguments)
         else:
             models.prompt(text, self.tab_id)
+
+    def on_filelink_click(self, event: Any) -> None:
+        path = self.get_filelink_path(event)
+
+        if not path:
+            return
+
+        app.open_generic(path)
 
     def tablink_click(self, event: Any) -> None:
         from .display import display

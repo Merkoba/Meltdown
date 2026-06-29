@@ -44,6 +44,7 @@ class Markdown:
     marker_indent_ordered = "\u200b\u200c\u200b"
     marker_indent_unordered = "\u200c\u200b\u200c"
     urls: ClassVar[dict[str, str]] = {}
+    filelinks: ClassVar[dict[str, str]] = {}
 
     pattern_snippets: str
     pattern_bold_aster: str
@@ -53,6 +54,7 @@ class Markdown:
     pattern_highlight: str
     pattern_uselink: str
     pattern_tablink: str
+    pattern_filelink: str
     pattern_quote: str
     pattern_url: str
     pattern_link: str
@@ -159,6 +161,12 @@ class Markdown:
         # Tablink with the special chars
         Markdown.pattern_tablink = char_regex_1(args.tablink)
 
+        # Filelink with special syntax args.filelink + path + | + content + args.filelink
+        fl = utils.escape_regex(args.filelink)
+        Markdown.pattern_filelink = (
+            rf"(?:(?<=\s)|^)(?P<all>{fl}(?P<path>[^|]+)\|(?P<content>.+?){fl})(?=\s|$)"
+        )
+
         # URLs with http:// | https:// | ftp:// | www.
         Markdown.pattern_url = (
             rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
@@ -240,6 +248,19 @@ class Markdown:
     def get_url(url_id: str) -> str | None:
         url_id = url_id.replace("link_", "")
         return Markdown.urls.get(url_id)
+
+    @staticmethod
+    def get_filelink_id(path: str) -> str | None:
+        for id_, value in Markdown.filelinks.items():
+            if value == path:
+                return id_
+
+        return None
+
+    @staticmethod
+    def get_filelink_path(filelink_id: str) -> str | None:
+        filelink_id = filelink_id.replace("filelink_", "")
+        return Markdown.filelinks.get(filelink_id)
 
     def __init__(self, widget: Output) -> None:
         self.widget = widget
@@ -396,6 +417,9 @@ class Markdown:
         self.do_format(start_ln, end_ln, who, Markdown.pattern_uselink, "uselink")
         self.do_format(start_ln, end_ln, who, Markdown.pattern_tablink, "tablink")
 
+        if self.enabled(who, "filelink"):
+            self.do_format(start_ln, end_ln, who, Markdown.pattern_filelink, "filelink")
+
         if self.enabled(who, "link"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_link, "link")
 
@@ -476,6 +500,7 @@ class Markdown:
             items = mtch.items
             indices: list[IndexItem] = []
             url = ""
+            fpath = ""
 
             for item in reversed(items):
                 all_ = item.group("all")
@@ -487,6 +512,9 @@ class Markdown:
 
                 if tag == "link":
                     url = item.group("url")
+
+                if tag == "filelink":
+                    fpath = item.group("path")
 
                 search_col = 0
 
@@ -531,6 +559,15 @@ class Markdown:
                     Markdown.urls[url_id] = url
 
                 tag2 = f"{tag}_{url_id}"
+
+            if tag == "filelink":
+                f_id = Markdown.get_filelink_id(fpath)
+
+                if not f_id:
+                    f_id = f"filelink_{len(Markdown.filelinks)}"
+                    Markdown.filelinks[f_id] = fpath
+
+                tag2 = f"{tag}_{f_id}"
 
             for index_item in sorted_indices:
                 self.widget_delete(
@@ -883,10 +920,7 @@ class Markdown:
         matches = []
         inner_row = r"^[ \t]*\|?[^\n|]+(?:\|[^\n|]+)+\|?[ \t]*$"
 
-        sep_row = (
-            r"^[ \t]*\|?[ \t]*:?-+:?[ \t]*"
-            r"(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$"
-        )
+        sep_row = r"^[ \t]*\|?[ \t]*:?-+:?[ \t]*" r"(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$"
 
         pattern = (
             rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+"

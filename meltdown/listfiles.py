@@ -31,10 +31,10 @@ class ListFiles:
 
         for item in files:
             size = item.stat().st_size / 1024
-            items.append(f"{item.name} - {size:.1f} KB")
+            items.append(f"$${item}|{item.name}$$ - {size:.1f} KB")
 
         if items:
-            display.print("\n".join(items))
+            display.print("\n".join(items), do_format=True)
         else:
             display.print("No files found.")
 

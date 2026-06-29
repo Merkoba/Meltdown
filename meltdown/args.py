@@ -165,6 +165,7 @@ class Args:
         self.markdown_bold_asterisk = "ai"
         self.markdown_bold_underscore = "ai"
         self.markdown_tablink = "ai"
+        self.markdown_filelink = "ai"
         self.markdown_highlight = "ai"
         self.markdown_quote = "both"
         self.markdown_url = "both"
@@ -178,6 +179,7 @@ class Args:
         self.markdown_think = "ai"
         self.markdown_roles = "ai"
         self.tablink_effects = "color"
+        self.filelink_effects = "color"
         self.bold_effects = "bold"
         self.italic_effects = "italic_color"
         self.highlight_effects = "color"
@@ -391,6 +393,7 @@ class Args:
         self.drag_and_drop = True
         self.uselink = "%@"
         self.tablink = "%|"
+        self.filelink = "$$"
         self.load_tab_debouncer = 250
         self.clear_intro = True
         self.max_output_width = 0
@@ -706,6 +709,7 @@ class Args:
             "markdown_bold_asterisk",
             "markdown_bold_underscore",
             "markdown_tablink",
+            "markdown_filelink",
             "markdown_highlight",
             "markdown_quote",
             "markdown_url",
@@ -751,6 +755,7 @@ class Args:
             "taps_command",
             "theme",
             "tablink_effects",
+            "filelink_effects",
             "bold_effects",
             "italic_effects",
             "highlight_effects",
@@ -843,6 +848,7 @@ class Args:
             "snippets_wheel_horizontal",
             "uselink",
             "tablink",
+            "filelink",
             "locket_prompt",
             "load_tab_debouncer",
             "max_output_width",
