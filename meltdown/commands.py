@@ -4,7 +4,6 @@ from __future__ import annotations
 import re
 from typing import Any
 from pathlib import Path
-from dataclasses import dataclass
 
 # Modules
 from .app import app
@@ -17,14 +16,12 @@ from .utils import utils
 from .files import files
 
 
-@dataclass
 class QueueItem:
     def __init__(self, cmd: str, argument: str) -> None:
         self.cmd = cmd
         self.argument = argument
 
 
-@dataclass
 class Queue:
     def __init__(self, items: list[QueueItem], wait: float = 0.0) -> None:
         self.items = items
@@ -247,13 +244,11 @@ class Commands:
                 except ValueError:
                     return
 
-        item = self.commands[cmd]
         item["action"](new_argument)
 
         if update_date:
             item["date"] = utils.now()
-
-        self.save_commands()
+            self.save_commands()
 
     def save_commands(self) -> None:
         cmds = {}

@@ -506,7 +506,7 @@ class Config:
 
         name = name.strip()
 
-        if not hasattr(self, name):
+        if name not in self.defaults():
             display.print("Invalid config.")
             return
 
