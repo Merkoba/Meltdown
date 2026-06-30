@@ -764,6 +764,7 @@ class Output(tk.Text):
             border=4,
             highlightthickness=0,
             relief="flat",
+            padx=0,
             pady=args.output_padding,
         )
 
