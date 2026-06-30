@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import os
+import time
 import warnings
 import logging
 
@@ -313,7 +314,12 @@ class StreamHandler:
     ) -> None:
         import litellm
         from litellm import completion
-        from litellm.exceptions import AuthenticationError
+
+        from litellm.exceptions import (
+            AuthenticationError,
+            APIConnectionError,
+            MidStreamFallbackError,
+        )
 
         litellm.telemetry = False
         litellm.drop_params = True
@@ -401,68 +407,101 @@ class StreamHandler:
 
             removed_tools = False
             last_error = None
+            success = False
+            attempts = 0
+            max_attempts = 2
 
-            try:
-                output = completion(
-                    **gen_config,
-                    timeout=args.stream_timeout,
-                    num_retries=args.stream_retries,
-                )
-            except AuthenticationError as e:
-                last_error = e
+            while attempts < max_attempts:
+                if stop_event.is_set():
+                    break
 
-                if current_model == models_to_try[-1]:
-                    utils.error(e)
+                attempts += 1
 
-                continue
-            except BaseException as e:
-                last_error = e
+                try:
+                    output = completion(
+                        **gen_config,
+                        timeout=args.stream_timeout,
+                        num_retries=args.stream_retries,
+                    )
+                except AuthenticationError as e:
+                    last_error = e
 
-                if "tools" in gen_config and self.models.tools_not_supported(e):
-                    del gen_config["tools"]
-
-                    if "tool_choice" in gen_config:
-                        del gen_config["tool_choice"]
-
-                    try:
-                        output = completion(
-                            **gen_config,
-                            timeout=args.stream_timeout,
-                        )
-
-                        removed_tools = True
-                    except BaseException as e2:
-                        last_error = e2
-
-                        if current_model == models_to_try[-1]:
-                            utils.error(e2)
-
-                        continue
-                else:
                     if current_model == models_to_try[-1]:
                         utils.error(e)
 
+                    break
+                except BaseException as e:
+                    last_error = e
+
+                    is_conn_err = (
+                        isinstance(e, (APIConnectionError, MidStreamFallbackError))
+                        or "Bad file descriptor" in str(e)
+                        or "connection" in str(e).lower()
+                    )
+
+                    if is_conn_err and (attempts < max_attempts):
+                        time.sleep(0.5)
+                        continue
+
+                    if "tools" in gen_config and self.models.tools_not_supported(e):
+                        del gen_config["tools"]
+
+                        if "tool_choice" in gen_config:
+                            del gen_config["tool_choice"]
+
+                        try:
+                            output = completion(
+                                **gen_config,
+                                timeout=args.stream_timeout,
+                            )
+
+                            removed_tools = True
+                        except BaseException as e2:
+                            last_error = e2
+
+                            if current_model == models_to_try[-1]:
+                                utils.error(e2)
+
+                            break
+                    else:
+                        if current_model == models_to_try[-1]:
+                            utils.error(e)
+
+                        break
+
+                if stop_event.is_set():
+                    break
+
+                if not output:
                     continue
 
-            if stop_event.is_set():
+                try:
+                    ans, start_gen, response_models = self.process_stream(
+                        output, job, stop_event, messages
+                    )
+
+                    success = True
+                    break
+                except BaseException as e:
+                    last_error = e
+
+                    is_conn_err = (
+                        isinstance(e, (APIConnectionError, MidStreamFallbackError))
+                        or "Bad file descriptor" in str(e)
+                        or "connection" in str(e).lower()
+                    )
+
+                    if is_conn_err and (attempts < max_attempts):
+                        time.sleep(0.5)
+                        continue
+
+                    if current_model == models_to_try[-1]:
+                        utils.error(e)
+
+                    break
+
+            if success:
                 break
-
-            if not output:
-                continue
-
-            try:
-                ans, start_gen, response_models = self.process_stream(
-                    output, job, stop_event, messages
-                )
-            except BaseException as e:
-                last_error = e
-
-                if current_model == models_to_try[-1]:
-                    utils.error(e)
-
-                continue
-
-            break
 
         with self.models.lock:
             self.models.stream_loading_tabs.discard(tab_id)
@@ -884,9 +923,9 @@ class StreamHandler:
                     hasattr(tool_call.function, "arguments")
                     and tool_call.function.arguments
                 ):
-                    tool_calls_buffer[str_index]["function"]["arguments"] += (
-                        tool_call.function.arguments
-                    )
+                    tool_calls_buffer[str_index]["function"][
+                        "arguments"
+                    ] += tool_call.function.arguments
 
         return has_new
 
