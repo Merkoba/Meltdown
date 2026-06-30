@@ -495,6 +495,18 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "tab_scroll_change",
+            action="store_true",
+            info="Change tabs when using the scroller buttons of the tab bar",
+        )
+
+        self.add_argument(
+            "tab_wheel_change",
+            action="store_true",
+            info="Change tabs when using the mousewheel on the tab bar",
+        )
+
+        self.add_argument(
             "concat_logs",
             action="store_true",
             info="Concat logs when saving multiple conversations",

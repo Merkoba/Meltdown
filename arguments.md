@@ -608,6 +608,14 @@ Action: store_false
 
 ---
 
+### no-tab-scroll-change
+
+Scroll the tab bar instead of changing tabs when clicking the book scroll arrows
+
+Action: store_false
+
+---
+
 ### concat-logs
 
 Concat logs when saving multiple conversations

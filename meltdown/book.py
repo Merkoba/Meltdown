@@ -282,9 +282,15 @@ class Book(tk.Frame):
         if ctrl:
             self.move_left()
         elif shift:
-            self.scroll_left()
+            if args.tab_wheel_change:
+                self.scroll_left()
+            else:
+                self.select_left()
         else:
-            self.select_left()
+            if args.tab_wheel_change:
+                self.select_left()
+            else:
+                self.scroll_left()
 
     def mousewheel_down(self, ctrl: bool = False, shift: bool = False) -> None:
         if not args.tabs_wheel:
@@ -293,9 +299,15 @@ class Book(tk.Frame):
         if ctrl:
             self.move_right()
         elif shift:
-            self.scroll_right()
+            if args.tab_wheel_change:
+                self.scroll_right()
+            else:
+                self.select_right()
         else:
-            self.select_right()
+            if args.tab_wheel_change:
+                self.select_right()
+            else:
+                self.scroll_right()
 
     def bind_tab_mousewheel(self, widget: tk.Widget) -> None:
         self.bind_recursive("<Button-4>", lambda e: self.mousewheel_up(), widget)
@@ -1099,21 +1111,33 @@ class Book(tk.Frame):
         from .keyboard import keyboard
 
         if keyboard.shift:
-            self.scroll_left()
+            if args.tab_scroll_change:
+                self.select_left()
+            else:
+                self.scroll_left()
         elif keyboard.ctrl:
             self.move_left()
         else:
-            self.select_left()
+            if args.tab_scroll_change:
+                self.scroll_left()
+            else:
+                self.select_left()
 
     def button_right_click(self) -> None:
         from .keyboard import keyboard
 
         if keyboard.shift:
-            self.scroll_right()
+            if args.tab_scroll_change:
+                self.select_right()
+            else:
+                self.scroll_right()
         elif keyboard.ctrl:
             self.move_right()
         else:
-            self.select_right()
+            if args.tab_scroll_change:
+                self.scroll_right()
+            else:
+                self.select_right()
 
     def sort_pins(self, mode: str = "start") -> None:
         pins = []

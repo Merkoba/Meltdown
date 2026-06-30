@@ -457,6 +457,8 @@ class Args:
         self.stream_retries = 3
         self.scroller_amount = 30
         self.dim = True
+        self.tab_scroll_change = False
+        self.tab_wheel_change = False
         self.list_sort = "desc"
         self.tables_wheel_vertical_amount = 1
         self.tables_wheel_horizontal_amount = 1
@@ -906,6 +908,8 @@ class Args:
             "tables_wheel_horizontal_amount",
             "snippets_wheel_vertical_amount",
             "snippets_wheel_horizontal_amount",
+            "tab_scroll_change",
+            "tab_wheel_change",
         ]
 
         for n_item in normals:
