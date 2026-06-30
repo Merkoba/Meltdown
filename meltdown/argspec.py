@@ -2664,3 +2664,27 @@ A signals file can look like this:
             choices=["asc", "desc"],
             info="Control the sort order of files in list commands (asc or desc)",
         )
+
+        self.add_argument(
+            "tables_wheel_vertical_amount",
+            type=int,
+            info="The amount of pixels to scroll when using the vertical wheel on tables",
+        )
+
+        self.add_argument(
+            "tables_wheel_horizontal_amount",
+            type=int,
+            info="The amount of pixels to scroll when using the horizontal wheel on tables",
+        )
+
+        self.add_argument(
+            "snippets_wheel_vertical_amount",
+            type=int,
+            info="The amount of pixels to scroll when using the vertical wheel on snippets",
+        )
+
+        self.add_argument(
+            "snippets_wheel_horizontal_amount",
+            type=int,
+            info="The amount of pixels to scroll when using the horizontal wheel on snippets",
+        )

@@ -354,7 +354,7 @@ class Snippet(tk.Frame):
             top, _ = self.text.yview()
 
             if top > 0.0:
-                self.text.yview_scroll(-3, "units")
+                self.text.yview_scroll(-args.snippets_wheel_vertical_amount, "units")
         else:
             self.parent.scroll_up()
 
@@ -370,7 +370,7 @@ class Snippet(tk.Frame):
             _, bottom = self.text.yview()
 
             if bottom < 1.0:
-                self.text.yview_scroll(3, "units")
+                self.text.yview_scroll(args.snippets_wheel_vertical_amount, "units")
         else:
             self.parent.scroll_down()
 
@@ -431,7 +431,7 @@ class Snippet(tk.Frame):
             self.parent.tab_left()
             return "break"
 
-        self.text.xview_scroll(-2, "units")
+        self.text.xview_scroll(-args.snippets_wheel_horizontal_amount, "units")
         return "break"
 
     def scroll_right(self, event: Any = None) -> str:
@@ -448,7 +448,7 @@ class Snippet(tk.Frame):
             self.parent.tab_right()
             return "break"
 
-        self.text.xview_scroll(2, "units")
+        self.text.xview_scroll(args.snippets_wheel_horizontal_amount, "units")
         return "break"
 
     def copy_all(self) -> None:

@@ -458,6 +458,10 @@ class Args:
         self.scroller_amount = 30
         self.dim = True
         self.list_sort = "desc"
+        self.tables_wheel_vertical_amount = 1
+        self.tables_wheel_horizontal_amount = 1
+        self.snippets_wheel_vertical_amount = 1
+        self.snippets_wheel_horizontal_amount = 1
 
     def parse(self) -> None:
         self.fill_functions()
@@ -898,6 +902,10 @@ class Args:
             "stream_retries",
             "scroller_amount",
             "list_sort",
+            "tables_wheel_vertical_amount",
+            "tables_wheel_horizontal_amount",
+            "snippets_wheel_vertical_amount",
+            "snippets_wheel_horizontal_amount",
         ]
 
         for n_item in normals:

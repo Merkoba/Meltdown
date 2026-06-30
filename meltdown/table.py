@@ -253,7 +253,7 @@ class Table(tk.Frame):
             top, _ = self.canvas.yview()
 
             if top > 0.0:
-                self.canvas.yview_scroll(-3, "units")
+                self.canvas.yview_scroll(-args.tables_wheel_vertical_amount, "units")
         else:
             self.parent.scroll_up()
 
@@ -269,7 +269,7 @@ class Table(tk.Frame):
             _, bottom = self.canvas.yview()
 
             if bottom < 1.0:
-                self.canvas.yview_scroll(3, "units")
+                self.canvas.yview_scroll(args.tables_wheel_vertical_amount, "units")
         else:
             self.parent.scroll_down()
 
@@ -285,7 +285,7 @@ class Table(tk.Frame):
             self.parent.tab_left()
             return "break"
 
-        self.canvas.xview_scroll(-2, "units")
+        self.canvas.xview_scroll(-args.tables_wheel_horizontal_amount, "units")
         return "break"
 
     def scroll_right(self, event: Any = None) -> str:
@@ -298,7 +298,7 @@ class Table(tk.Frame):
             self.parent.tab_right()
             return "break"
 
-        self.canvas.xview_scroll(2, "units")
+        self.canvas.xview_scroll(args.tables_wheel_horizontal_amount, "units")
         return "break"
 
     def clear_selection(self, event: tk.Event | None = None) -> None:
