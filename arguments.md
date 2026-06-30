@@ -4101,3 +4101,43 @@ Default: "desc"
 Choices: "asc", "desc"
 
 Type: str
+
+---
+
+### tables-wheel-vertical-amount
+
+The amount of pixels to scroll when using the vertical wheel on tables
+
+Default: 1
+
+Type: int
+
+---
+
+### tables-wheel-horizontal-amount
+
+The amount of pixels to scroll when using the horizontal wheel on tables
+
+Default: 1
+
+Type: int
+
+---
+
+### snippets-wheel-vertical-amount
+
+The amount of pixels to scroll when using the vertical wheel on snippets
+
+Default: 1
+
+Type: int
+
+---
+
+### snippets-wheel-horizontal-amount
+
+The amount of pixels to scroll when using the horizontal wheel on snippets
+
+Default: 1
+
+Type: int
