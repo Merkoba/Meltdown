@@ -1112,32 +1112,32 @@ class Book(tk.Frame):
 
         if keyboard.shift:
             if args.tab_scroll_change:
-                self.select_left()
-            else:
                 self.scroll_left()
+            else:
+                self.select_left()
         elif keyboard.ctrl:
             self.move_left()
         else:
             if args.tab_scroll_change:
-                self.scroll_left()
-            else:
                 self.select_left()
+            else:
+                self.scroll_left()
 
     def button_right_click(self) -> None:
         from .keyboard import keyboard
 
         if keyboard.shift:
             if args.tab_scroll_change:
-                self.select_right()
-            else:
                 self.scroll_right()
+            else:
+                self.select_right()
         elif keyboard.ctrl:
             self.move_right()
         else:
             if args.tab_scroll_change:
-                self.scroll_right()
-            else:
                 self.select_right()
+            else:
+                self.scroll_right()
 
     def sort_pins(self, mode: str = "start") -> None:
         pins = []
