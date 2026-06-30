@@ -1073,15 +1073,29 @@ class Book(tk.Frame):
 
             index = self.index(self.current_page.id)
 
-            if index == 0:
-                self.disable_button("left")
-            else:
-                self.enable_button("left")
+            if args.tab_scroll_change:
+                if index == 0:
+                    self.disable_button("left")
+                else:
+                    self.enable_button("left")
 
-            if index == len(self.pages) - 1:
-                self.disable_button("right")
+                if index == len(self.pages) - 1:
+                    self.disable_button("right")
+                else:
+                    self.enable_button("right")
             else:
-                self.enable_button("right")
+                scroll_pos_left = self.tabs_canvas.xview()[0]
+                scroll_pos_right = self.tabs_canvas.xview()[1]
+
+                if scroll_pos_left <= 0.0:
+                    self.disable_button("left")
+                else:
+                    self.enable_button("left")
+
+                if scroll_pos_right >= 1.0:
+                    self.disable_button("right")
+                else:
+                    self.enable_button("right")
         else:
             self.enable_button("left")
             self.enable_button("right")
@@ -1102,10 +1116,12 @@ class Book(tk.Frame):
     def scroll_left(self) -> None:
         if self.has_overflow():
             self.tabs_canvas.xview_scroll(-1, "units")
+            self.check_buttons()
 
     def scroll_right(self) -> None:
         if self.has_overflow():
             self.tabs_canvas.xview_scroll(1, "units")
+            self.check_buttons()
 
     def button_left_click(self) -> None:
         from .keyboard import keyboard
