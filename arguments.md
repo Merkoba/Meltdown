@@ -608,11 +608,23 @@ Action: store_false
 
 ---
 
-### no-tab-scroll-change
+### tab-scroll-change
 
-Scroll the tab bar instead of changing tabs when clicking the book scroll arrows
+Change tabs when using the scroller buttons of the tab bar
 
-Action: store_false
+Default: False
+
+Action: store_true
+
+---
+
+### tab-wheel-change
+
+Change tabs when using the mousewheel on the tab bar
+
+Default: False
+
+Action: store_true
 
 ---
 

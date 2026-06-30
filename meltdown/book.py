@@ -144,12 +144,14 @@ class Book(tk.Frame):
         )
 
         ToolTip(self.button_left, text=app.lang("tip_tabs_left"))
-        self.button_left.set_bind("<Button-2>", lambda e: self.select_first())
+        self.button_left.set_bind("<Button-2>", lambda e: self.btn_middle_click_left(e))
         self.button_left.set_bind("<Button-3>", lambda e: self.btn_right_click(e))
         self.bind_tab_mousewheel(self.button_left)
 
         ToolTip(self.button_right, text=app.lang("tip_tabs_right"))
-        self.button_right.set_bind("<Button-2>", lambda e: self.select_last())
+        self.button_right.set_bind(
+            "<Button-2>", lambda e: self.btn_middle_click_right(e)
+        )
         self.button_right.set_bind("<Button-3>", lambda e: self.btn_right_click(e))
         self.bind_tab_mousewheel(self.button_right)
 
@@ -286,11 +288,10 @@ class Book(tk.Frame):
                 self.scroll_left()
             else:
                 self.select_left()
+        elif args.tab_wheel_change:
+            self.select_left()
         else:
-            if args.tab_wheel_change:
-                self.select_left()
-            else:
-                self.scroll_left()
+            self.scroll_left()
 
     def mousewheel_down(self, ctrl: bool = False, shift: bool = False) -> None:
         if not args.tabs_wheel:
@@ -303,11 +304,10 @@ class Book(tk.Frame):
                 self.scroll_right()
             else:
                 self.select_right()
+        elif args.tab_wheel_change:
+            self.select_right()
         else:
-            if args.tab_wheel_change:
-                self.select_right()
-            else:
-                self.scroll_right()
+            self.scroll_right()
 
     def bind_tab_mousewheel(self, widget: tk.Widget) -> None:
         self.bind_recursive("<Button-4>", lambda e: self.mousewheel_up(), widget)
@@ -1104,6 +1104,20 @@ class Book(tk.Frame):
         if self.on_button_right_click:
             self.on_button_right_click(event)
 
+    def btn_middle_click_left(self, event: Any) -> None:
+        if args.tab_scroll_change:
+            self.select_first()
+        else:
+            self.tabs_canvas.xview_moveto(0.0)
+            self.check_buttons()
+
+    def btn_middle_click_right(self, event: Any) -> None:
+        if args.tab_scroll_change:
+            self.select_last()
+        else:
+            self.tabs_canvas.xview_moveto(1.0)
+            self.check_buttons()
+
     def has_overflow(self) -> bool:
         bbox = self.tabs_canvas.bbox("all")
 
@@ -1133,11 +1147,10 @@ class Book(tk.Frame):
                 self.select_left()
         elif keyboard.ctrl:
             self.move_left()
+        elif args.tab_scroll_change:
+            self.select_left()
         else:
-            if args.tab_scroll_change:
-                self.select_left()
-            else:
-                self.scroll_left()
+            self.scroll_left()
 
     def button_right_click(self) -> None:
         from .keyboard import keyboard
@@ -1149,11 +1162,10 @@ class Book(tk.Frame):
                 self.select_right()
         elif keyboard.ctrl:
             self.move_right()
+        elif args.tab_scroll_change:
+            self.select_right()
         else:
-            if args.tab_scroll_change:
-                self.select_right()
-            else:
-                self.scroll_right()
+            self.scroll_right()
 
     def sort_pins(self, mode: str = "start") -> None:
         pins = []
