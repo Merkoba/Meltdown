@@ -270,9 +270,7 @@ class MoreMenu:
             disabled=nomsg,
         )
 
-        self.menu.add(
-            app.lang("make_pdf"), lambda e: logs.make_pdf(), disabled=nomsg
-        )
+        self.menu.add(app.lang("make_pdf"), lambda e: logs.make_pdf(), disabled=nomsg)
 
     def show(self, event: Any = None) -> None:
         self.make()

@@ -732,6 +732,14 @@ Action: store_false
 
 ---
 
+### no-pdf-details
+
+Don't include details in PDF
+
+Action: store_false
+
+---
+
 ### pdf-thoughts
 
 Include thoughts in PDF

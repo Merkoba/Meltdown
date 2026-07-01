@@ -17,8 +17,6 @@ from .display import display
 from .files import files
 from .dialogs import Dialog, Commands
 from .output import Output
-from .paths import paths
-from .memory import memory
 
 
 class Formats:

@@ -377,8 +377,8 @@ class Logs:
 
         if include_details:
             return self.markdown_details(text, conversation)
-        else:
-            return text
+
+        return text
 
     def markdown_details(
         self,
