@@ -1223,10 +1223,10 @@ class App:
         files.write(path, text)
         return path
 
-    def temp_file_name(self) -> str:
+    def temp_file_name(self, tag: str = "file") -> str:
         date = utils.now_int()
         word = utils.random_word()
-        return f"mlt_file_{date}_{word}"
+        return f"mlt_{tag}_{date}_{word}"
 
     def update_input(self) -> None:
         from .inputcontrol import inputcontrol

@@ -489,7 +489,7 @@ class Logs:
         html = markdown.markdown(text, extensions=["fenced_code", "tables"])
 
         def make_name() -> str:
-            return f"mlt_conv_{utils.now_int()}.pdf"
+            return f"{app.temp_file_name()}.pdf"
 
         if not name:
             name = make_name()
