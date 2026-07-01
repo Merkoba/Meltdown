@@ -579,6 +579,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_pdf_open",
+            action="store_false",
+            info="Don't open PDF automatically",
+        )
+
+        self.add_argument(
             "durations",
             action="store_true",
             info="Show the amount of seconds that took to produce a response",

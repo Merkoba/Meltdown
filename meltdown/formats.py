@@ -750,7 +750,10 @@ class Formats:
         memory.set_value("last_pdf", name)
         out_path = Path(paths.documents, name)
         weasyprint.HTML(string=html).write_pdf(str(out_path))
-        app.open_generic(str(out_path))
+        utils.saved_path(out_path)
+
+        if args.pdf_open:
+            app.open_generic(str(out_path))
 
 
 formats = Formats()
