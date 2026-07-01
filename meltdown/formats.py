@@ -424,7 +424,7 @@ class Formats:
                         value = value.replace("<think>", f"{thinking}\n")
                         value = value.replace("</think>", "\n---")
 
-                if value.startswith("#") and (not log.endswith("\n")):
+                if re.match(r"^#{1,6}\s", value) and (not log.endswith("\n")):
                     log += "\n\n"
 
                 if value.startswith("```") and (not extra_info):
