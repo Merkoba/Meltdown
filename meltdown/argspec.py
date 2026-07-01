@@ -579,6 +579,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_pdf_feedback",
+            action="store_false",
+            info="Don't include feedback in PDF",
+        )
+
+        self.add_argument(
             "pdf_thoughts",
             action="store_true",
             info="Include thoughts in PDF",
@@ -2723,4 +2729,10 @@ A signals file can look like this:
             "snippets_wheel_horizontal_amount",
             type=int,
             info="The amount of pixels to scroll when using the horizontal wheel on snippets",
+        )
+
+        self.add_argument(
+            "open_log",
+            action="store_true",
+            info="Open the log file after creation",
         )

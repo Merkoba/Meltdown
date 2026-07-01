@@ -134,6 +134,8 @@ class Logs:
 
             if cmd:
                 app.run_program(cmd, str(file_path))
+            elif args.open_log:
+                app.open_generic(str(file_path))
 
             if (mode == "text") and args.log_signal_text:
                 signal = args.log_signal_text
@@ -510,9 +512,11 @@ class Logs:
 
         memory.set_value("last_pdf", out_path.name)
         weasyprint.HTML(string=html).write_pdf(str(out_path))
-        utils.saved_path(out_path)
 
-        if getattr(args, "pdf_open", False):
+        if not args.quiet and args.pdf_feedback:
+            utils.saved_path(out_path)
+
+        if args.pdf_open:
             app.open_generic(str(out_path))
 
 

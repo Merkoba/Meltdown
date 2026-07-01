@@ -67,6 +67,7 @@ class Args:
         self.log_signal_text = ""
         self.log_signal_json = ""
         self.log_signal_markdown = ""
+        self.open_log = False
         self.on_copy = ""
         self.f1 = ""
         self.f2 = ""
@@ -314,6 +315,7 @@ class Args:
         self.pdf_thoughts = False
         self.pdf_open = True
         self.pdf_details = True
+        self.pdf_feedback = True
         self.signals = ""
         self.config_dir = ""
         self.data_dir = ""
@@ -597,6 +599,7 @@ class Args:
             ("no_pdf_prompts", "pdf_prompts"),
             ("no_pdf_open", "pdf_open"),
             ("no_pdf_details", "pdf_details"),
+            ("no_pdf_feedback", "pdf_feedback"),
         ]
 
         for r_item in other_name:
@@ -678,6 +681,7 @@ class Args:
             "on_log_text",
             "on_log_json",
             "on_log_markdown",
+            "open_log",
             "log_signal",
             "log_signal_text",
             "log_signal_json",
@@ -918,6 +922,7 @@ class Args:
             "snippets_wheel_horizontal_amount",
             "tab_scroll_change",
             "tab_wheel_change",
+            "open_log",
         ]
 
         for n_item in normals:
