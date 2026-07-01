@@ -354,7 +354,11 @@ class Logs:
         return formats.get_json(conversation, include_thoughts=include_thoughts)
 
     def get_markdown(
-        self, conversation: Conversation, include_thoughts: bool = False
+        self,
+        conversation: Conversation,
+        include_thoughts: bool = False,
+        include_prompts: bool = True,
+        include_details: bool = True,
     ) -> str:
         if not conversation:
             return ""
@@ -362,12 +366,19 @@ class Logs:
         if not conversation.items:
             return ""
 
-        text = formats.get_markdown(conversation, include_thoughts=include_thoughts)
+        text = formats.get_markdown(
+            conversation,
+            include_thoughts=include_thoughts,
+            include_prompts=include_prompts,
+        )
 
         if not text:
             return ""
 
-        return self.markdown_details(text, conversation)
+        if include_details:
+            return self.markdown_details(text, conversation)
+        else:
+            return text
 
     def markdown_details(
         self,
@@ -452,6 +463,48 @@ class Logs:
         cmds.add(app.lang("cmd_no"), lambda a: callback("off"))
         cmds.add(app.lang("cmd_auto"), lambda a: callback("auto"))
         Dialog.show_dialog(app.lang("include_thoughts"), cmds)
+
+    def make_pdf(self, tab_id: str | None = None, name: str | None = None) -> None:
+        import markdown
+        import weasyprint
+
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return
+
+        if not tabconvo.convo.items:
+            return
+
+        text = self.get_markdown(
+            tabconvo.convo,
+            include_prompts=args.pdf_prompts,
+            include_thoughts=args.pdf_thoughts,
+            include_details=args.pdf_details,
+        )
+
+        if not text:
+            return
+
+        html = markdown.markdown(text, extensions=["fenced_code", "tables"])
+
+        def make_name() -> str:
+            return f"mlt_conv_{utils.now_int()}.pdf"
+
+        if not name:
+            name = make_name()
+        elif name == "last":
+            name = memory.last_pdf or make_name()
+        else:
+            name = f"{name}.pdf"
+
+        memory.set_value("last_pdf", name)
+        out_path = Path(paths.documents, name)
+        weasyprint.HTML(string=html).write_pdf(str(out_path))
+        utils.saved_path(out_path)
+
+        if getattr(args, "pdf_open", False):
+            app.open_generic(str(out_path))
 
 
 logs = Logs()

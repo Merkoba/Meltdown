@@ -1822,7 +1822,7 @@ class CommandSpec:
         self.add_cmd(
             "pdf",
             "Make a PDF document of the current conversation and save it to the documents folder",
-            lambda a=None: formats.make_pdf(name=a),
+            lambda a=None: logs.make_pdf(name=a),
             extra=self.state_info,
             type=str,
         )

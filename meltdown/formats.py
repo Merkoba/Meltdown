@@ -714,46 +714,5 @@ class Formats:
         display.format_text(tab_id=new_tab, mode="all", force=True)
         display.to_top(tab_id=new_tab)
 
-    def make_pdf(self, tab_id: str | None = None, name: str | None = None) -> None:
-        import markdown
-        import weasyprint
-
-        tabconvo = display.get_tab_convo(tab_id)
-
-        if not tabconvo:
-            return
-
-        if not tabconvo.convo.items:
-            return
-
-        text = self.get_markdown(
-            tabconvo.convo,
-            include_prompts=args.pdf_prompts,
-            include_thoughts=args.pdf_thoughts,
-        )
-
-        if not text:
-            return
-
-        html = markdown.markdown(text, extensions=["fenced_code", "tables"])
-
-        def make_name() -> str:
-            return f"mlt_conv_{utils.now_int()}.pdf"
-
-        if not name:
-            name = make_name()
-        elif name == "last":
-            name = memory.last_pdf or make_name()
-        else:
-            name = f"{name}.pdf"
-
-        memory.set_value("last_pdf", name)
-        out_path = Path(paths.documents, name)
-        weasyprint.HTML(string=html).write_pdf(str(out_path))
-        utils.saved_path(out_path)
-
-        if args.pdf_open:
-            app.open_generic(str(out_path))
-
 
 formats = Formats()

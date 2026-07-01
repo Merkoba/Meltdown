@@ -240,6 +240,7 @@ class MoreMenu:
         from .display import display
         from .findmanager import findmanager
         from .formats import formats
+        from .logs import logs
 
         self.menu.clear()
         num_tabs = display.num_tabs()
@@ -270,7 +271,7 @@ class MoreMenu:
         )
 
         self.menu.add(
-            app.lang("make_pdf"), lambda e: formats.make_pdf(), disabled=nomsg
+            app.lang("make_pdf"), lambda e: logs.make_pdf(), disabled=nomsg
         )
 
     def show(self, event: Any = None) -> None:

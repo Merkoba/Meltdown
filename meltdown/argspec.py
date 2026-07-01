@@ -573,6 +573,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_pdf_details",
+            action="store_false",
+            info="Don't include details in PDF",
+        )
+
+        self.add_argument(
             "pdf_thoughts",
             action="store_true",
             info="Include thoughts in PDF",

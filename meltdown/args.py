@@ -313,6 +313,7 @@ class Args:
         self.pdf_prompts = True
         self.pdf_thoughts = False
         self.pdf_open = True
+        self.pdf_details = True
         self.signals = ""
         self.config_dir = ""
         self.data_dir = ""
@@ -595,6 +596,7 @@ class Args:
             ("no_dim", "dim"),
             ("no_pdf_prompts", "pdf_prompts"),
             ("no_pdf_open", "pdf_open"),
+            ("no_pdf_details", "pdf_details"),
         ]
 
         for r_item in other_name:
