@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-cd meltdown
+cd "$(dirname "$0")/.." || exit
 clear &&
 ruff format && ruff check --fix &&
-mypy --strict --strict --strict --fix main.py &&
+mypy --strict -m meltdown &&
 pyright
