@@ -610,7 +610,7 @@ class Menu:
                             out.undim()
                         except Exception:
                             pass
-                            
+
                         try:
                             out.on_motion()
                         except Exception:
