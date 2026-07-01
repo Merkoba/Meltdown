@@ -389,6 +389,7 @@ og oppdater widgetene"""
         self.noun_prompt = "Prompt"
         self.verb_fix = "Fiks"
         self.fixing = "Fikser"
+        self.make_pdf = "Lag PDF"
         self.tip_main_menu = "Åpne hovedmenyen"
         self.tip_models_menu = "Åpne modellmenyen"
         self.tip_tab_menu = """Vis fanemenyen

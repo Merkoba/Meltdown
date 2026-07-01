@@ -385,6 +385,7 @@ och uppdatera widgetarna"""
         self.noun_prompt = "Prompt"
         self.verb_fix = "Fixa"
         self.fixing = "Fixar"
+        self.make_pdf = "Skapa PDF"
         self.tip_main_menu = "Öppna huvudmenyn"
         self.tip_models_menu = "Öppna modellmenyn"
         self.tip_tab_menu = """Visa flikmenyn

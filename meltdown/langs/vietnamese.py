@@ -388,6 +388,7 @@ Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều n�
         self.noun_prompt = "Lời nhắc"
         self.verb_fix = "Sửa"
         self.fixing = "Đang sửa"
+        self.make_pdf = "Tạo PDF"
         middleprev = "Nhấp chuột giữa để tìm cái trước"
         scroll = "Nhấp chuột phải để cuộn một bước. Cuộn chuột để cuộn. Nhấp chuột giữa để tự động cuộn"
         tab_btns = "Shift + nhấp để cuộn. Ctrl + nhấp để di chuyển"
