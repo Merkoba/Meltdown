@@ -1607,3 +1607,9 @@ List all available configuration files
 ### listsessions
 
 List all available session files
+
+---
+
+### pdf
+
+Make a PDF document of the current conversation and save it to the documents folder

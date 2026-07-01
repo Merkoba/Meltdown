@@ -724,6 +724,24 @@ Action: store_false
 
 ---
 
+### no-pdf-prompts
+
+Don't include user prompts in PDF
+
+Action: store_false
+
+---
+
+### pdf-thoughts
+
+Include thoughts in PDF
+
+Default: False
+
+Action: store_true
+
+---
+
 ### durations
 
 Show the amount of seconds that took to produce a response
