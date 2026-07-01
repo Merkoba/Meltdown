@@ -13,3 +13,5 @@ litellm
 pyspellchecker
 tkinterdnd2
 pypdf
+markdown
+weasyprint

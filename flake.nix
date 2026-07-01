@@ -78,6 +78,8 @@
           pyspellchecker
           xlib
           pypdf
+          markdown
+          weasyprint
         ]);
 
         # Helper function to build the application
