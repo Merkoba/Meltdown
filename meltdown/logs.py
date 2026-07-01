@@ -87,24 +87,30 @@ class Logs:
 
         Dialog.show_dialog(app.lang("save_all_conversations"), cmds)
 
-    def save_file(
-        self, text: str, name: str, ext: str, save_all: bool, overwrite: bool, mode: str
-    ) -> str:
-        text = text.strip()
-        paths.logs.mkdir(parents=True, exist_ok=True)
-        file_name = name + f".{ext}"
-        file_path = Path(paths.logs, file_name)
+    def get_save_path(
+        self, base_dir: Path, name: str, ext: str, overwrite: bool
+    ) -> Path:
+        base_dir.mkdir(parents=True, exist_ok=True)
+        file_name = f"{name}.{ext}"
+        file_path = base_dir / file_name
         num = 2
 
         if (not overwrite) and args.increment_logs:
             while file_path.exists():
                 file_name = f"{name}_{num}.{ext}"
-                file_path = Path(paths.logs, file_name)
+                file_path = base_dir / file_name
                 num += 1
 
                 if num > 9999:
                     break
 
+        return file_path
+
+    def save_file(
+        self, text: str, name: str, ext: str, save_all: bool, overwrite: bool, mode: str
+    ) -> str:
+        text = text.strip()
+        file_path = self.get_save_path(paths.logs, name, ext, overwrite)
         files.write(file_path, text)
 
         if not save_all:
@@ -488,18 +494,21 @@ class Logs:
 
         html = markdown.markdown(text, extensions=["fenced_code", "tables"])
 
-        def make_name() -> str:
-            return f"{app.temp_file_name()}.pdf"
-
-        if not name:
-            name = make_name()
-        elif name == "last":
-            name = memory.last_pdf or make_name()
+        if name == "last" and memory.last_pdf:
+            out_path = Path(paths.documents, memory.last_pdf)
         else:
-            name = f"{name}.pdf"
+            overwrite = bool(name) and (name != "last")
 
-        memory.set_value("last_pdf", name)
-        out_path = Path(paths.documents, name)
+            if not name or (name == "last"):
+                name = tabconvo.convo.name
+
+            if args.clean_names:
+                name = utils.clean_name(name)
+
+            name = name[: shared.max_file_name_length].strip(" _")
+            out_path = self.get_save_path(paths.documents, name, "pdf", overwrite)
+
+        memory.set_value("last_pdf", out_path.name)
         weasyprint.HTML(string=html).write_pdf(str(out_path))
         utils.saved_path(out_path)
 
