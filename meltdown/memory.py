@@ -10,6 +10,7 @@ class Memory:
         self.last_program = ""
         self.last_config = ""
         self.last_session = ""
+        self.last_pdf = ""
 
     def load(self) -> None:
         from .paths import paths
