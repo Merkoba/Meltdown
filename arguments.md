@@ -740,6 +740,14 @@ Action: store_false
 
 ---
 
+### no-pdf-feedback
+
+Don't show feedback on PDF
+
+Action: store_false
+
+---
+
 ### pdf-thoughts
 
 Include thoughts in PDF
@@ -4195,3 +4203,13 @@ The amount of pixels to scroll when using the horizontal wheel on snippets
 Default: 1
 
 Type: int
+
+---
+
+### open-log
+
+Open the log file after creation
+
+Default: False
+
+Action: store_true

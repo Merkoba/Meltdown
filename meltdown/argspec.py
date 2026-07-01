@@ -581,7 +581,7 @@ class ArgSpec:
         self.add_argument(
             "no_pdf_feedback",
             action="store_false",
-            info="Don't include feedback in PDF",
+            info="Don't show feedback on PDF",
         )
 
         self.add_argument(
