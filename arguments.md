@@ -742,6 +742,14 @@ Action: store_true
 
 ---
 
+### no-pdf-open
+
+Don't open PDF automatically
+
+Action: store_false
+
+---
+
 ### durations
 
 Show the amount of seconds that took to produce a response
