@@ -567,6 +567,18 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_pdf_prompts",
+            action="store_false",
+            info="Don't include user prompts in PDF",
+        )
+
+        self.add_argument(
+            "pdf_thoughts",
+            action="store_true",
+            info="Include thoughts in PDF",
+        )
+
+        self.add_argument(
             "durations",
             action="store_true",
             info="Show the amount of seconds that took to produce a response",

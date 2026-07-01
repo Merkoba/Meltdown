@@ -310,6 +310,8 @@ class Args:
         self.upload_privacy = ""
         self.upload_prompts = True
         self.upload_thoughts = False
+        self.pdf_prompts = True
+        self.pdf_thoughts = False
         self.signals = ""
         self.config_dir = ""
         self.data_dir = ""
@@ -590,6 +592,7 @@ class Args:
             ("no_show_uselinks", "show_uselinks"),
             ("no_keep_uselinks", "keep_uselinks"),
             ("no_dim", "dim"),
+            ("no_pdf_prompts", "pdf_prompts"),
         ]
 
         for r_item in other_name:
@@ -598,6 +601,7 @@ class Args:
         # Add values or enablers
         normals = [
             "debug",
+            "pdf_thoughts",
             "debug_litellm",
             "maximize",
             "width",

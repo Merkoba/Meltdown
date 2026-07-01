@@ -725,7 +725,11 @@ class Formats:
         if not tabconvo.convo.items:
             return
 
-        text = self.get_markdown(tabconvo.convo)
+        text = self.get_markdown(
+            tabconvo.convo,
+            include_prompts=args.pdf_prompts,
+            include_thoughts=args.pdf_thoughts,
+        )
 
         if not text:
             return
