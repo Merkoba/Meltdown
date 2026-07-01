@@ -522,6 +522,9 @@ class Menu:
         if not self.items:
             return
 
+        if (utils.now() - Menu.hide_date) < 0.3:
+            return
+
         if event:
             self.coords = {"x": event.x_root, "y": event.y_root}
         elif widget:
