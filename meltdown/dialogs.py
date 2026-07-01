@@ -1045,6 +1045,11 @@ class Dialog:
                             out.undim()
                         except Exception:
                             pass
+                            
+                        try:
+                            out.on_motion()
+                        except Exception:
+                            pass
 
                 Dialog.undim_timer = app.root.after(50, do_undim)
 

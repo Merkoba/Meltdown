@@ -618,6 +618,7 @@ class Output(tk.Text):
         )
 
         self.bind("<Motion>", lambda e: self.on_motion(e))
+        self.bind("<Enter>", lambda e: self.on_motion(e))
 
         def mousewheel_up() -> str:
             self.scroll_up(True)
@@ -1500,7 +1501,7 @@ class Output(tk.Text):
 
         menumanager.word_menu.show(event)
 
-    def on_motion(self, event: Any) -> None:
+    def on_motion(self, event: Any = None) -> None:
         current_index = self.index(tk.CURRENT)
         char = self.get(current_index)
 
