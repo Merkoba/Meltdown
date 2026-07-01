@@ -1819,5 +1819,12 @@ class CommandSpec:
             type=str,
         )
 
+        self.add_cmd(
+            "pdf",
+            "Make a PDF document of the current conversation and save it to the documents folder",
+            lambda a=None: formats.make_pdf(name=a),
+            type=str,
+        )
+
 
 command_spec = CommandSpec()

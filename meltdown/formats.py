@@ -713,7 +713,7 @@ class Formats:
         display.format_text(tab_id=new_tab, mode="all", force=True)
         display.to_top(tab_id=new_tab)
 
-    def make_pdf(self, tab_id: str | None = None) -> None:
+    def make_pdf(self, tab_id: str | None = None, name: str | None = None) -> None:
         import markdown
         import weasyprint
 
@@ -735,7 +735,12 @@ class Formats:
             return
 
         html = markdown.markdown(text, extensions=["fenced_code", "tables"])
-        name = f"mlt_conv_{utils.now_int()}.pdf"
+
+        if not name:
+            name = f"mlt_conv_{utils.now_int()}.pdf"
+        else:
+            name = f"{name}.pdf"
+
         out_path = Path(paths.documents, name)
         weasyprint.HTML(string=html).write_pdf(str(out_path))
         app.open_generic(str(out_path))
