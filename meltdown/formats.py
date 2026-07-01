@@ -18,6 +18,7 @@ from .files import files
 from .dialogs import Dialog, Commands
 from .output import Output
 from .paths import paths
+from .memory import memory
 
 
 class Formats:
@@ -736,11 +737,17 @@ class Formats:
 
         html = markdown.markdown(text, extensions=["fenced_code", "tables"])
 
+        def make_name() -> str:
+            return f"mlt_conv_{utils.now_int()}.pdf"
+
         if not name:
-            name = f"mlt_conv_{utils.now_int()}.pdf"
+            name = make_name()
+        elif name == "last":
+            name = memory.last_pdf or make_name()
         else:
             name = f"{name}.pdf"
 
+        memory.set_value("last_pdf", name)
         out_path = Path(paths.documents, name)
         weasyprint.HTML(string=html).write_pdf(str(out_path))
         app.open_generic(str(out_path))
