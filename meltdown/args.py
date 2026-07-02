@@ -311,7 +311,6 @@ class Args:
         self.upload_name_ai = ""
         self.upload_title = ""
         self.upload_format = ""
-        self.upload_privacy = ""
         self.upload_prompts = True
         self.upload_thoughts = False
         self.pdf_prompts = True
@@ -849,7 +848,6 @@ class Args:
             "upload_name_ai",
             "upload_format",
             "upload_title",
-            "upload_privacy",
             "say_user_message",
             "task_debounce_delay",
             "case_insensitive_highlights",

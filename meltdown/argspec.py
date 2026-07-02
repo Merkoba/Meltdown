@@ -1867,12 +1867,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "upload_privacy",
-            type=str,
-            info="Default upload privacy to use directly (public or private)",
-        )
-
-        self.add_argument(
             "no_upload_prompts",
             action="store_false",
             info="Don't include the user prompts in the uploads",

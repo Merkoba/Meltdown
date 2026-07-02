@@ -2840,14 +2840,6 @@ Type: str
 
 ---
 
-### upload-service
-
-Default upload service to use directly
-
-Type: str
-
----
-
 ### upload-format
 
 Default upload format to use directly [text, json, markdown, raw]
@@ -2871,8 +2863,6 @@ Type: str
 ### upload-privacy
 
 Default upload privacy to use directly (public or private)
-
-Default: [Empty string]
 
 Type: str
 
