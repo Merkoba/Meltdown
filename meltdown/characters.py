@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-# Standard
-import re
-
 # Modules
 from .config import config
 

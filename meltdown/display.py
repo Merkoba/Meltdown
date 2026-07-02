@@ -1678,6 +1678,7 @@ class Display:
         data: dict[str, Any] | None = None,
     ) -> str:
         name = ""
+        avatar = ""
 
         if data:
             if not name_ai:

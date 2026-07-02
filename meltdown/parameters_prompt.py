@@ -82,9 +82,7 @@ type = "json_object"
 
 Consult documentation or an AI on how and when to use this."""
 
-        Dialog.show_msgbox(
-            app.lang("title_information"), information
-        )
+        Dialog.show_msgbox(app.lang("title_information"), information)
 
 
 parameters_prompt = ParametersPrompt()

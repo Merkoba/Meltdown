@@ -940,9 +940,9 @@ class StreamHandler:
                     hasattr(tool_call.function, "arguments")
                     and tool_call.function.arguments
                 ):
-                    tool_calls_buffer[str_index]["function"][
-                        "arguments"
-                    ] += tool_call.function.arguments
+                    tool_calls_buffer[str_index]["function"]["arguments"] += (
+                        tool_call.function.arguments
+                    )
 
         return has_new
 

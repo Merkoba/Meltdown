@@ -82,9 +82,7 @@ You can inject multiple fragments in the same prompt.
 
 Fragments can also be added to the System Prompt."""
 
-        Dialog.show_msgbox(
-            app.lang("title_information"), information
-        )
+        Dialog.show_msgbox(app.lang("title_information"), information)
 
 
 fragments_prompt = FragmentsPrompt()
