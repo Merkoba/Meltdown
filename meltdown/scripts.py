@@ -94,8 +94,8 @@ class MeltdownAPI:
         title: str = "",
         prepend: str = "",
         append: str = "",
-        ai_name: str = "",
-        ai_avatar: str = "",
+        name_ai: str = "",
+        avatar_ai: str = "",
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text
         You can include files like [path1, path2, path3]
@@ -110,8 +110,8 @@ class MeltdownAPI:
         You can use title to set a title for the tab
         You can use prepend for text that is prepended to the prompt internally
         You can use append for text that is appended to the prompt internally
-        You can use ai_name to set a custom AI name for the message
-        You can use ai_avatar to set a custom AI avatar for the message
+        You can use name_ai to set a custom AI name for the message
+        You can use avatar_ai to set a custom AI avatar for the message
         """
 
         if not model:
@@ -137,8 +137,8 @@ class MeltdownAPI:
             "no_history": no_history,
             "prepend": prepend,
             "append": append,
-            "ai_name": ai_name,
-            "ai_avatar": ai_avatar,
+            "name_ai": name_ai,
+            "avatar_ai": avatar_ai,
         }
 
         if custom_tools is not None:

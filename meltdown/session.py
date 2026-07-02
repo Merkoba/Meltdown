@@ -36,8 +36,8 @@ class Item:
             max_tokens=data.get("max_tokens", None),
             temperature=data.get("temperature", None),
             format_=data.get("format", None),
-            ai_name=data.get("ai_name", None),
-            ai_avatar=data.get("ai_avatar", None),
+            name_ai=data.get("name_ai", None),
+            avatar_ai=data.get("avatar_ai", None),
             prepend=data.get("prepend", None),
             append=data.get("append", None),
             tokens_per_second=data.get("tokens_per_second", None),
@@ -58,8 +58,8 @@ class Item:
         max_tokens: int | None,
         temperature: float | None,
         format_: str | None,
-        ai_name: str | None,
-        ai_avatar: str | None,
+        name_ai: str | None,
+        avatar_ai: str | None,
         prepend: str | None,
         append: str | None,
         tokens_per_second: float | None,
@@ -81,8 +81,8 @@ class Item:
         self.max_tokens = max_tokens
         self.temperature = temperature
         self.format = format_
-        self.ai_name = ai_name
-        self.ai_avatar = ai_avatar
+        self.name_ai = name_ai
+        self.avatar_ai = avatar_ai
         self.prepend = prepend
         self.append = append
         self.tokens_per_second = tokens_per_second
@@ -103,8 +103,8 @@ class Item:
             "temperature": self.temperature,
             "format": self.format,
             "prepend": self.prepend,
-            "ai_name": self.ai_name,
-            "ai_avatar": self.ai_avatar,
+            "name_ai": self.name_ai,
+            "avatar_ai": self.avatar_ai,
             "append": self.append,
             "tokens_per_second": self.tokens_per_second,
             "input_tokens": self.input_tokens,

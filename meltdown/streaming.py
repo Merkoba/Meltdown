@@ -82,9 +82,6 @@ class StreamHandler:
         if tabconvo.tab.mode == "ignore":
             return None
 
-        ai_name = job.ai_name or config.name_ai
-        ai_avatar = job.ai_avatar or config.avatar_ai
-
         log_dict: dict[str, Any] = {}
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
@@ -96,8 +93,8 @@ class StreamHandler:
         log_dict["temperature"] = config.temperature
         log_dict["prepend"] = job.prepend
         log_dict["append"] = job.append
-        log_dict["ai_name"] = ai_name
-        log_dict["ai_avatar"] = ai_avatar
+        log_dict["name_ai"] = job.name_ai
+        log_dict["avatar_ai"] = job.avatar_ai
 
         # Temporary
         log_dict["ai"] = ""
@@ -112,10 +109,10 @@ class StreamHandler:
             system = system_prompt.get_system(prompt_text)
             messages.append({"role": "system", "content": system})
 
-        character = characters.get_character(ai_name)
+        character = characters.get_character(job.name_ai)
 
         if character:
-            char_info = f"The following is the description/character/personality of {ai_name}:\n\n{character}"
+            char_info = f"The following is the description/character/personality of {job.name_ai}:\n\n{character}"
             messages.append({"role": "system", "content": char_info})
 
         if config.memory_tool == "yes":
@@ -312,6 +309,8 @@ class StreamHandler:
                 text=args.thinking_text,
                 tab_id=tab_id,
                 model=model,
+                name_ai=job.name_ai,
+                avatar_ai=job.avatar_ai,
                 to_bottom=job.scroll,
             )
 
@@ -762,6 +761,8 @@ class StreamHandler:
                                         "ai",
                                         tab_id=tab_id,
                                         model=job.model,
+                                        name_ai=job.name_ai,
+                                        avatar_ai=job.avatar_ai,
                                         to_bottom=job.scroll,
                                     )
 
@@ -979,6 +980,8 @@ class StreamHandler:
                     text=desc,
                     tab_id=tab_id,
                     model=job.model,
+                    name_ai=job.name_ai,
+                    avatar_ai=job.avatar_ai,
                     to_bottom=job.scroll,
                 )
 
@@ -1007,7 +1010,12 @@ class StreamHandler:
                         display.remove_last_ai(tab_id)
 
                         display.prompt(
-                            "ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll
+                            "ai",
+                            tab_id=tab_id,
+                            model=job.model,
+                            name_ai=job.name_ai,
+                            avatar_ai=job.avatar_ai,
+                            to_bottom=job.scroll,
                         )
 
                     first_content = True
@@ -1035,7 +1043,12 @@ class StreamHandler:
                     display.remove_last_ai(tab_id)
 
                     display.prompt(
-                        "ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll
+                        "ai",
+                        tab_id=tab_id,
+                        model=job.model,
+                        name_ai=job.name_ai,
+                        avatar_ai=job.avatar_ai,
+                        to_bottom=job.scroll,
                     )
 
                 first_content = True

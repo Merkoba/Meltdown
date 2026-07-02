@@ -1,5 +1,6 @@
 from typing import Any
 from .args import args
+from .config import config
 
 PromptArg = dict[str, Any]
 
@@ -33,8 +34,8 @@ class Job:
         self.prepend = prompt.get("prepend", None)
         self.append = prompt.get("append", None)
         self.title = prompt.get("title", "")
-        self.ai_name = prompt.get("ai_name", "")
-        self.ai_avatar = prompt.get("ai_avatar", "")
+        self.name_ai = prompt.get("ai_name", config.name_ai)
+        self.avatar_ai = prompt.get("ai_avatar", config.avatar_ai)
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True

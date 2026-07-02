@@ -1017,6 +1017,8 @@ class Display:
         original: str | None = None,
         files: list[str] | None = None,
         model: str | None = None,
+        name_ai: str | None = None,
+        avatar_ai: str | None = None,
         force_format: bool = False,
     ) -> None:
         if not tab_id:
@@ -1046,7 +1048,13 @@ class Display:
             if tab.modified:
                 tab.get_output().separate()
 
-        data = {"tab_id": tab_id, "model": model}
+        data = {
+            "tab_id": tab_id,
+            "model": model,
+            "name_ai": name_ai,
+            "avatar_ai": avatar_ai,
+        }
+
         tab.get_output().prompt(who, data, to_bottom=to_bottom)
 
         if text:
@@ -1665,10 +1673,18 @@ class Display:
         generic: bool = False,
         name_user: str = "",
         name_ai: str = "",
+        avatar_ai: str = "",
         tab_id: str | None = None,
         data: dict[str, Any] | None = None,
     ) -> str:
         name = ""
+
+        if data:
+            if not name_ai:
+                name_ai = data["name_ai"]
+
+            if not avatar_ai:
+                avatar_ai = data["avatar_ai"]
 
         if generic:
             if who == "user":
@@ -1693,7 +1709,11 @@ class Display:
             if not name:
                 name = getattr(config, f"name_{who}")
 
-        avatar = getattr(config, f"avatar_{who}")
+        if who == "user":
+            avatar = config.avatar_user
+        elif who == "ai":
+            avatar = avatar_ai or config.avatar_ai
+
         marker = Output.marker_space
         d = utils.delimiter()
         colons = ""
