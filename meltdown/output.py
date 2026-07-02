@@ -174,6 +174,13 @@ class Output(tk.Text):
                 app.open_generic(url)
 
     @staticmethod
+    def open_email() -> None:
+        email = Output.get_words()
+
+        if email:
+            app.open_generic(f"mailto:{email}")
+
+    @staticmethod
     def repeat_prompt(history_mode: str = "normal") -> None:
         output = Output.current_output()
 
@@ -256,6 +263,17 @@ class Output(tk.Text):
         url = Output.get_url()
         output.deselect_all()
         utils.copy(url, command=True)
+
+    @staticmethod
+    def copy_email() -> None:
+        output = Output.current_output()
+
+        if not output:
+            return
+
+        email = Output.get_words()
+        output.deselect_all()
+        utils.copy(email, command=True)
 
     @staticmethod
     def run_script() -> None:
@@ -607,6 +625,9 @@ class Output(tk.Text):
         if args.url_menu:
             self.tag_bind("url", "<ButtonRelease-1>", lambda e: self.on_url_click(e))
 
+        if args.email_menu:
+            self.tag_bind("email", "<ButtonRelease-1>", lambda e: self.on_email_click(e))
+
         if args.link_menu:
             self.tag_bind("link", "<ButtonRelease-1>", lambda e: self.on_link_click(e))
 
@@ -781,6 +802,7 @@ class Output(tk.Text):
 
         for tag in (
             *self.word_tags,
+            "email",
             "url",
             "path",
             "name_user",
@@ -2097,6 +2119,21 @@ class Output(tk.Text):
             return
 
         menumanager.url_menu.show(event)
+
+    def on_email_click(self, event: Any) -> None:
+        from .keyboard import keyboard
+        from .menumanager import menumanager
+
+        if not args.email_menu:
+            return
+
+        Output.words = self.get_tagwords("email", event)
+
+        if keyboard.ctrl:
+            Output.open_email()
+            return
+
+        menumanager.email_menu.show(event)
 
     def on_scriptlink_click(self, event: Any) -> None:
         from .menumanager import menumanager

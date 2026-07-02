@@ -801,12 +801,12 @@ class App:
             lc = "$^"
 
             help_message = (
-                f"Meltdown v{version}\n\n"
-                "This is an LLM client to interface with remote providers or local servers.\n"
-                f"Check {lc}/commands|/commands{lc}, {lc}/arguments|/arguments{lc}, {lc}/keyboard|/keyboard{lc}, {lc}/scripts|/scripts{lc}.\n\n"
+                f"{self.manifest['title']} v{version}\n"
+                "This is an LLM client and platform.\n"
                 f"Website: {website}\n"
                 f"Readme: {readme}\n"
-                f"For support, contact `{email}`"
+                f"See: {lc}/commands|/commands{lc}, {lc}/arguments|/arguments{lc}, {lc}/keyboard|/keyboard{lc}, and {lc}/scripts|/scripts{lc}.\n"
+                f"For support, contact {email}"
             )
 
             display.print(

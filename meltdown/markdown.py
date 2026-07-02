@@ -59,6 +59,7 @@ class Markdown:
     pattern_tablink: str
     pattern_filelink: str
     pattern_commandlink: str
+    pattern_email: str
     pattern_quote: str
     pattern_url: str
     pattern_link: str
@@ -181,6 +182,9 @@ class Markdown:
         Markdown.pattern_url = (
             rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
         )
+
+        # Email
+        Markdown.pattern_email = r"(?:(?<=\s)|^)(?P<all>(?P<content>[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+))(?=[\s.,!?]|$)"
 
         # Script link (e.g. script:name)
         Markdown.pattern_scriptlink = r"(?:(?<=\s)|^)(?P<all>`?(?P<content>script:[A-Za-z0-9_-]+)`?)(?=[\s.,!?]|$)"
@@ -465,6 +469,9 @@ class Markdown:
             self.do_format(start_ln, end_ln, who, Markdown.pattern_link, "link")
 
         self.do_format(start_ln, end_ln, who, Markdown.pattern_scriptlink, "scriptlink")
+
+        if self.enabled(who, "email"):
+            self.do_format(start_ln, end_ln, who, Markdown.pattern_email, "email")
 
         if self.enabled(who, "url"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_url, "url")

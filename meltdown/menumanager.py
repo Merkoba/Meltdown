@@ -31,6 +31,7 @@ class MenuManager:
         self.item_menu: Any = None
         self.word_menu: Any = None
         self.selection_menu: Any = None
+        self.email_menu: Any = None
         self.url_menu: Any = None
         self.link_menu: Any = None
         self.custom_menu: Any = None
@@ -630,6 +631,27 @@ class ScriptMenu:
             return
 
 
+class EmailMenu:
+    def __init__(self, parent: MenuManager) -> None:
+        self.parent = parent
+        self.menu = Menu()
+
+    def make(self) -> None:
+        from .output import Output
+
+        self.menu.clear()
+        self.menu.add(text=app.lang("menu_email"), command=lambda e: Output.open_email())
+        self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_email())
+
+    def show(self, event: Any = None) -> None:
+        self.make()
+
+        if event:
+            self.menu.show(event)
+        else:
+            return
+
+
 class UrlMenu:
     def __init__(self, parent: MenuManager) -> None:
         self.parent = parent
@@ -749,6 +771,7 @@ menumanager.font_menu = FontMenu(menumanager)
 menumanager.item_menu = ItemMenu(menumanager)
 menumanager.word_menu = WordMenu(menumanager)
 menumanager.selection_menu = SelectionMenu(menumanager)
+menumanager.email_menu = EmailMenu(menumanager)
 menumanager.url_menu = UrlMenu(menumanager)
 menumanager.link_menu = LinkMenu(menumanager)
 menumanager.custom_menu = CustomMenu(menumanager)

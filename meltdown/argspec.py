@@ -207,6 +207,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_email_menu",
+            action="store_false",
+            info="Don't show a menu when clicking emails",
+        )
+
+        self.add_argument(
             "no_url_menu",
             action="store_false",
             info="Don't show a menu when clicking URLs",
@@ -1487,6 +1493,13 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "markdown_email",
+            type=str,
+            choices=self.markdown_choices,
+            info="Markdown mode for emails",
+        )
+
+        self.add_argument(
             "markdown_url",
             type=str,
             choices=self.markdown_choices,
@@ -1731,6 +1744,12 @@ class ArgSpec:
             "list_effects",
             type=str,
             info=f"Effects to apply to list characters on the left. {self.effects_info}",
+        )
+
+        self.add_argument(
+            "email_effects",
+            type=str,
+            info=f"Effects to apply to emails. {self.effects_info}",
         )
 
         self.add_argument(

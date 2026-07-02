@@ -170,6 +170,7 @@ class Args:
         self.markdown_commandlink = "ai"
         self.markdown_highlight = "ai"
         self.markdown_quote = "both"
+        self.markdown_email = "both"
         self.markdown_url = "both"
         self.markdown_link = "ai"
         self.markdown_path = "both"
@@ -190,6 +191,7 @@ class Args:
         self.uselink_effects = "color"
         self.quote_effects = "color"
         self.list_effects = "color"
+        self.email_effects = "color"
         self.url_effects = "underline"
         self.link_effects = "underline"
         self.path_effects = "underline"
@@ -246,6 +248,7 @@ class Args:
         self.item_numbers = False
         self.name_menu = True
         self.word_menu = True
+        self.email_menu = True
         self.url_menu = True
         self.link_menu = True
         self.path_menu = True
@@ -535,6 +538,7 @@ class Args:
             ("no_auto_bottom", "auto_bottom"),
             ("no_name_menu", "name_menu"),
             ("no_word_menu", "word_menu"),
+            ("no_email_menu", "email_menu"),
             ("no_url_menu", "url_menu"),
             ("no_link_menu", "link_menu"),
             ("no_path_menu", "path_menu"),
@@ -734,6 +738,7 @@ class Args:
             "markdown_commandlink",
             "markdown_highlight",
             "markdown_quote",
+            "markdown_email",
             "markdown_url",
             "markdown_link",
             "markdown_path",
@@ -786,6 +791,7 @@ class Args:
             "uselink_effects",
             "quote_effects",
             "list_effects",
+            "email_effects",
             "url_effects",
             "link_effects",
             "path_effects",
