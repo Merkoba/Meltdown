@@ -727,6 +727,8 @@ if __name__ == "__main__":
             text += f"To make a tablink use: {tl}Conversation ID|Label{tl}"
             cl = utils.mix_invisible(args.commandlink)
             text += f"To make a commandlink use: {cl}Command|Label{cl}"
+            sl = utils.mix_invisible(args.scriptlink)
+            text += f"To make a scriptlink use: {sl}Script Name|Label{sl}"
 
         text = text.strip()
 
