@@ -1157,7 +1157,6 @@ class StreamHandler:
         filesctrl.add_fragments(fragments or config.fragments)
         filesctrl.add_parameters(parameters or config.parameters)
         filesctrl.add_characters(characters or config.characters)
-        filesctrl.add_files(prompt.get("files", []))
 
         for m in models:
             if m.startswith("Script ("):
