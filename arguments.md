@@ -1528,6 +1528,16 @@ Type: str
 
 ---
 
+### commandlink
+
+Special chars for command links
+
+Default: "$^"
+
+Type: str
+
+---
+
 ### tablink
 
 Chars to use as tablink delimeters
@@ -2254,6 +2264,18 @@ Type: str
 
 ---
 
+### markdown-commandlink
+
+Where to parse commandlink
+
+Default: "ai"
+
+Choices: "user", "ai", "both", "none"
+
+Type: str
+
+---
+
 ### markdown-link
 
 Markdown mode for links like [Click here](https://example.com)
@@ -2551,6 +2573,16 @@ Type: str
 ### filelink-effects
 
 Effects to apply to file links. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "color"
+
+Type: str
+
+---
+
+### commandlink-effects
+
+Effects to apply to command links. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
 
 Default: "color"
 

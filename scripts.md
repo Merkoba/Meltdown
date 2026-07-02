@@ -331,4 +331,4 @@ To make a uselink use: %​@Some prompt text%​@
 
 To make a filelink use: $​$/some/file.txt|Label$​$
 
-To make a tablink use: %​|Conversation ID|Title%​|
+To make a tablink use: %​|Conversation ID|Label%​|To make a commandlink use: $​^Command|Label$​^

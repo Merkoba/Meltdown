@@ -794,7 +794,6 @@ class App:
         from .scripts import scripts
 
         if what == "overview":
-            p = args.command_prefix
             version = self.manifest["version"]
             website = self.manifest["website"]
             readme = self.manifest["readme"]
