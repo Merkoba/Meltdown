@@ -276,7 +276,7 @@ Consult documentation or an AI on how and when to use this."""
         self.intro_welcome = "Welcome to"
         self.intro_write = "Write a `prompt` and press Enter."
         self.intro_about = (
-            "Check $^/about|/about$^, $^/help|/help$^, $^/portrait|/portrait$^."
+            "$^/about|/about$^ - $^/help|/help$^ - $^/portrait|/portrait$^"
         )
         self.uselink_1 = "How are you?"
         self.uselink_2 = "Show me a python function"
