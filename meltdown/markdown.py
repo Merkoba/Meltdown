@@ -179,7 +179,7 @@ class Markdown:
 
         # URLs with http:// | https:// | ftp:// | www.
         Markdown.pattern_url = (
-            rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=[\s.,!?]|$)"
+            rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
         )
 
         # Script link (e.g. script:name)

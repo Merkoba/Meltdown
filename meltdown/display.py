@@ -367,6 +367,10 @@ class Display:
             return
 
         text = "\n".join(app.intro)
+
+        if app.uselinks and args.show_uselinks:
+            text += "\n\n" + "\n".join(app.uselinks)
+
         self.print(text, tab_id=tab_id, modified=False)
         self.format_text(tab_id, mode="all", force=True)
 
@@ -707,8 +711,8 @@ class Display:
             session.clear(tabconvo.tab.conversation_id)
             self.reset_tab(tabconvo.tab)
 
-            if args.keep_uselinks:
-                self.show_uselinks(ptab_id)
+            if args.show_intro:
+                self.show_intro(ptab_id)
 
             if args.auto_name:
                 name = utils.random_word()

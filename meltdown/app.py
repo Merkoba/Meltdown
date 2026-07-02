@@ -130,21 +130,14 @@ class App:
                 app.lang("uselink_3"),
             ]
 
-        ul = args.uselink
-        uselinks = [f"{ul}{prompt}{ul}" for prompt in uselinks]
-
         self.intro = [
             f"{app.lang('intro_welcome')} {title}.",
             app.lang("intro_write"),
             app.lang("intro_about"),
         ]
 
-        self.uselinks = []
-
-        if uselinks and args.show_uselinks:
-            self.uselinks = uselinks.copy()
-            uselinks.insert(0, "")
-            self.intro.extend(uselinks)
+        ul = args.uselink
+        self.uselinks = [f"{ul}{prompt}{ul}" for prompt in uselinks]
 
     def setup(self, time_started: float) -> None:
 
@@ -811,7 +804,7 @@ class App:
             help_message = (
                 f"Meltdown v{version}\n\n"
                 "This is an LLM client to interface with remote providers or local servers.\n"
-                f"Check {lc}/commands|/commands{lc}, {lc}/arguments|/arguments{lc}, {lc}/keyboard|/keyboard{lc}, and {lc}/scripts|/scripts{lc}.\n\n"
+                f"Check {lc}/commands|/commands{lc}, {lc}/arguments|/arguments{lc}, {lc}/keyboard|/keyboard{lc}, {lc}/scripts|/scripts{lc}.\n\n"
                 f"Website: {website}\n"
                 f"Readme: {readme}\n"
                 f"For support, contact `{email}`"
