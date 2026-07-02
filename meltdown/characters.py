@@ -40,9 +40,7 @@ class Characters:
 
     def get_character(self, text: str) -> str:
         character_dict = self.parse_characters()
-        matches = re.findall(r"\[\[([a-zA-Z0-9_]+)\]\]", text)
-        chars = [character_dict[match] for match in matches if match in character_dict]
-        return chars[0] if chars else ""
+        return character_dict.get(text, "")
 
     def replace(self, text: str) -> str:
         character_dict = self.parse_characters()
