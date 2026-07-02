@@ -10,6 +10,8 @@ It does not try to do everything AI-related; instead, it focuses on doing a few 
 
 Tkinter's limitations encourage an unconventional design, requiring custom widgets and creative solutions to everyday interface problems. The result is a utilitarian interface that lets you view and manipulate text in many different ways.
 
+It is also a platform to develop scripts via Python and the API. Scripts can automate workflows, ranging from very simple to fairly complex.
+
 **Meltdown** is named after the album by *Vinnie Moore*.
 
 ---
@@ -389,23 +391,13 @@ Use variations such as `/logtext2` to toggle the inclusion of the AI's thought p
 
 ## Upload <a name="upload"></a>
 
-Conversations can be uploaded to text hosting services.
-
-Current services are:
-
-- melt (default, it should work without configuration)
-
-- rentry (should work without configuration)
-
-- harambe (needs account info to work)
+Conversations can be uploaded to Melt.
 
 Check the args for all the upload-related arguments.
 
 After uploading, a message appears with the URL and password for easy copying. Both are also printed in the conversation window.
 
-You can upload the entire conversation or just the last message.
-
-![](img/upload.jpg)
+You can upload the entire conversation or just some messages.
 
 ---
 
