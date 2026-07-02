@@ -2012,6 +2012,8 @@ class Output(tk.Text):
             self.tag_configure("highlight_hover", underline=True)
 
         self.tag_raise("highlight_hover")
+        self.tag_configure("hover_underline", underline=True)
+        self.tag_raise("hover_underline")
         self.tag_configure("separator", font=app.theme.get_separator_font())
         ind1 = "0c"
         ind2 = "0.33c"
@@ -2412,6 +2414,7 @@ class Output(tk.Text):
 
     def on_highlight_leave(self, event: Any) -> None:
         self.tag_remove("highlight_hover", "1.0", "end")
+        self.tag_remove("hover_underline", "1.0", "end")
 
     def on_highlight_enter(self, event: Any, tag: str) -> None:
         index = self.index(f"@{event.x},{event.y}")
@@ -2422,10 +2425,25 @@ class Output(tk.Text):
             and self.compare(prev_idx[0], "<=", index)
             and self.compare(index, "<=", prev_idx[1])
         ):
-            self.tag_add("highlight_hover", prev_idx[0], prev_idx[1])
+            sel_ranges = self.tag_ranges("sel")
+            has_overlap = False
+
+            for i in range(0, len(sel_ranges), 2):
+                sel_start = sel_ranges[i]
+                sel_end = sel_ranges[i + 1]
+
+                if self.compare(sel_start, "<", prev_idx[1]) and self.compare(sel_end, ">", prev_idx[0]):
+                    has_overlap = True
+                    break
+
+            if has_overlap:
+                self.tag_add("hover_underline", prev_idx[0], prev_idx[1])
+            else:
+                self.tag_add("highlight_hover", prev_idx[0], prev_idx[1])
 
     def on_highlight_motion(self, event: Any, tag: str) -> None:
         self.tag_remove("highlight_hover", "1.0", "end")
+        self.tag_remove("hover_underline", "1.0", "end")
         self.on_highlight_enter(event, tag)
 
     def bind_name_hover(self, tag: str) -> None:
@@ -2435,6 +2453,7 @@ class Output(tk.Text):
 
     def on_name_leave(self, event: Any, tag: str) -> None:
         self.tag_remove(f"{tag}_hover", "1.0", "end")
+        self.tag_remove("hover_underline", "1.0", "end")
 
     def on_name_enter(self, event: Any, tag: str) -> None:
         index = self.index(f"@{event.x},{event.y}")
@@ -2445,10 +2464,25 @@ class Output(tk.Text):
             and self.compare(prev_idx[0], "<=", index)
             and self.compare(index, "<=", prev_idx[1])
         ):
-            self.tag_add(f"{tag}_hover", prev_idx[0], prev_idx[1])
+            sel_ranges = self.tag_ranges("sel")
+            has_overlap = False
+
+            for i in range(0, len(sel_ranges), 2):
+                sel_start = sel_ranges[i]
+                sel_end = sel_ranges[i + 1]
+
+                if self.compare(sel_start, "<", prev_idx[1]) and self.compare(sel_end, ">", prev_idx[0]):
+                    has_overlap = True
+                    break
+
+            if has_overlap:
+                self.tag_add("hover_underline", prev_idx[0], prev_idx[1])
+            else:
+                self.tag_add(f"{tag}_hover", prev_idx[0], prev_idx[1])
 
     def on_name_motion(self, event: Any, tag: str) -> None:
         self.tag_remove(f"{tag}_hover", "1.0", "end")
+        self.tag_remove("hover_underline", "1.0", "end")
         self.on_name_enter(event, tag)
 
     def check_text(self, text: str) -> str:
