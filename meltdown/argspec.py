@@ -1068,6 +1068,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "scriptlink",
+            type=str,
+            info="Special chars for script links",
+        )
+
+        self.add_argument(
             "tablink",
             type=str,
             info="Chars to use as tablink delimeters",
@@ -1476,6 +1482,13 @@ class ArgSpec:
             type=str,
             choices=self.markdown_choices,
             info="Markdown mode for text between tab markers",
+        )
+
+        self.add_argument(
+            "markdown_scriptlink",
+            type=str,
+            choices=self.markdown_choices,
+            info="Markdown mode for text between script markers",
         )
 
         self.add_argument(

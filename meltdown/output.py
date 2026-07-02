@@ -282,8 +282,7 @@ class Output(tk.Text):
         if not Output.script_name:
             return
 
-        name = Output.script_name.replace("script:", "").strip()
-        scripts.run(name)
+        scripts.run(Output.script_name)
 
     @staticmethod
     def run_url_script() -> None:
@@ -305,16 +304,15 @@ class Output(tk.Text):
         if not Output.script_name:
             return
 
-        name = Output.script_name.replace("script:", "").strip()
-        scripts.open(name)
+        scripts.open(Output.script_name)
 
     @staticmethod
     def copy_script() -> None:
         if not Output.script_name:
             return
 
-        name = Output.script_name.replace("script:", "").strip()
-        utils.copy(name, command=True)
+        text = f"{Output.words} ({Output.script_name})"
+        utils.copy(text, command=True)
 
     @staticmethod
     def copy_selection() -> None:
@@ -1342,6 +1340,17 @@ class Output(tk.Text):
 
         return None
 
+    def get_scriptlink_path(self, event: Any) -> str | None:
+        from .markdown import Markdown
+
+        tags = event.widget.tag_names(tk.CURRENT)
+        link_tag = next((tag for tag in tags if tag.startswith("scriptlink_")), None)
+
+        if link_tag:
+            return Markdown.get_scriptlink_path(link_tag)
+
+        return None
+
     def get_action_tag(self, tags: tuple[str, ...]) -> str:
         for tag in tags:
             if tag in self.word_tags:
@@ -2142,7 +2151,13 @@ class Output(tk.Text):
     def on_scriptlink_click(self, event: Any) -> None:
         from .menumanager import menumanager
 
-        Output.script_name = self.get_tagwords("scriptlink", event)
+        path = self.get_scriptlink_path(event)
+
+        if not path:
+            return
+
+        Output.words = self.get_tagwords("scriptlink", event).strip()
+        Output.script_name = path
         menumanager.script_menu.show(event)
 
     def on_link_click(self, event: Any) -> None:

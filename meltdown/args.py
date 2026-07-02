@@ -168,6 +168,7 @@ class Args:
         self.markdown_tablink = "ai"
         self.markdown_filelink = "ai"
         self.markdown_commandlink = "ai"
+        self.markdown_scriptlink = "ai"
         self.markdown_highlight = "ai"
         self.markdown_quote = "both"
         self.markdown_email = "both"
@@ -398,6 +399,7 @@ class Args:
         self.tablink = "%|"
         self.filelink = "$$"
         self.commandlink = "$^"
+        self.scriptlink = "@$"
         self.load_tab_debouncer = 250
         self.clear_intro = True
         self.max_output_width = 0
@@ -728,6 +730,7 @@ class Args:
             "markdown_tablink",
             "markdown_filelink",
             "markdown_commandlink",
+            "markdown_scriptlink",
             "markdown_highlight",
             "markdown_quote",
             "markdown_email",
@@ -863,6 +866,7 @@ class Args:
             "tablink",
             "filelink",
             "commandlink",
+            "scriptlink",
             "locket_prompt",
             "load_tab_debouncer",
             "max_output_width",

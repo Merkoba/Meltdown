@@ -48,6 +48,7 @@ class Markdown:
     filelinks: ClassVar[dict[str, str]] = {}
     tablinks: ClassVar[dict[str, str]] = {}
     commandlinks: ClassVar[dict[str, str]] = {}
+    scriptlinks: ClassVar[dict[str, str]] = {}
 
     pattern_snippets: str
     pattern_bold_aster: str
@@ -183,11 +184,13 @@ class Markdown:
             rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
         )
 
+        # Scriptlink with special syntax args.scriptlink + path + | + content + args.scriptlink
+        sl = utils.escape_regex(args.scriptlink)
+
+        Markdown.pattern_scriptlink = rf"(?:(?<=\s)|^)(?P<all>{sl}(?P<path>[^|]+)\|(?P<content>.+?){sl})(?=[\s.,!?]|$)"
+
         # Email
         Markdown.pattern_email = r"(?:(?<=\s)|^)(?P<all>(?P<content>[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+))(?=[\s.,!?]|$)"
-
-        # Script link (e.g. script:name)
-        Markdown.pattern_scriptlink = r"(?:(?<=\s)|^)(?P<all>`?(?P<content>script:[A-Za-z0-9_-]+)`?)(?=[\s.,!?]|$)"
 
         # Unix paths like /home/user/file.txt or ~/folder
         # Avoid matching single-segment chat-style commands like "/about" by
@@ -301,6 +304,19 @@ class Markdown:
     def get_commandlink_path(commandlink_id: str) -> str | None:
         commandlink_id = commandlink_id.replace("commandlink_", "")
         return Markdown.commandlinks.get(commandlink_id)
+
+    @staticmethod
+    def get_scriptlink_id(path: str) -> str | None:
+        for id_, value in Markdown.scriptlinks.items():
+            if value == path:
+                return id_
+
+        return None
+
+    @staticmethod
+    def get_scriptlink_path(scriptlink_id: str) -> str | None:
+        scriptlink_id = scriptlink_id.replace("scriptlink_", "")
+        return Markdown.scriptlinks.get(scriptlink_id)
 
     def __init__(self, widget: Output) -> None:
         self.widget = widget
@@ -596,6 +612,16 @@ class Markdown:
                         Markdown.commandlinks[c_id] = cpath
 
                     tag2 = f"{tag}_{c_id}"
+
+                if tag == "scriptlink":
+                    spath = item.group("path")
+                    s_id = Markdown.get_scriptlink_id(spath)
+
+                    if not s_id:
+                        s_id = f"path_{len(Markdown.scriptlinks)}"
+                        Markdown.scriptlinks[s_id] = spath
+
+                    tag2 = f"{tag}_{s_id}"
 
                 search_col = 0
 
