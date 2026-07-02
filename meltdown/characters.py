@@ -40,7 +40,12 @@ class Characters:
 
     def get_character(self, text: str) -> str:
         character_dict = self.parse_characters()
-        return character_dict.get(text, "")
+
+        for key, value in character_dict.items():
+            if key.lower() == text.lower():
+                return value
+
+        return ""
 
     def replace(self, text: str) -> str:
         character_dict = self.parse_characters()
