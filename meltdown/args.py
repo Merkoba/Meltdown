@@ -307,11 +307,9 @@ class Args:
         self.stash_dir = ""
         self.log_name_user = ""
         self.log_name_ai = ""
-        self.upload_password = ""
         self.upload_name_user = ""
         self.upload_name_ai = ""
         self.upload_title = ""
-        self.upload_service = ""
         self.upload_format = ""
         self.upload_privacy = ""
         self.upload_prompts = True
@@ -360,11 +358,6 @@ class Args:
         self.font_family_sans = "sans-serif"
         self.font_family_mono = "monospace"
         self.melt_site = "https://melt.merkoba.com"
-        self.rentry_site = "https://rentry.org"
-        self.harambe_site = "https://harambe.merkoba.com"
-        self.harambe_endpoint = "apiupload"
-        self.harambe_username = ""
-        self.harambe_password = ""
         self.say_user_message = "Say this"
         self.task_debounce = True
         self.task_debounce_delay = 5
@@ -852,15 +845,8 @@ class Args:
             "font_family_sans",
             "font_family_mono",
             "melt_site",
-            "rentry_site",
-            "harambe_site",
-            "harambe_endpoint",
-            "harambe_username",
-            "harambe_password",
-            "upload_password",
             "upload_name_user",
             "upload_name_ai",
-            "upload_service",
             "upload_format",
             "upload_title",
             "upload_privacy",

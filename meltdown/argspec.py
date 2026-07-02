@@ -1843,12 +1843,6 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "upload_password",
-            type=str,
-            info="The password to be able to edit an upload. Else it will use a random word",
-        )
-
-        self.add_argument(
             "upload_name_user",
             type=str,
             info="Name to use for the user name on uploads",
@@ -1858,12 +1852,6 @@ class ArgSpec:
             "upload_name_ai",
             type=str,
             info="Name to use for the AI name on uploads",
-        )
-
-        self.add_argument(
-            "upload_service",
-            type=str,
-            info="Default upload service to use directly",
         )
 
         self.add_argument(
@@ -2135,36 +2123,6 @@ A signals file can look like this:
             "melt_site",
             type=str,
             info="The Melt site to use for uploads",
-        )
-
-        self.add_argument(
-            "rentry_site",
-            type=str,
-            info="The Rentry site to use for uploads",
-        )
-
-        self.add_argument(
-            "harambe_site",
-            type=str,
-            info="The Harambe site to use for uploads",
-        )
-
-        self.add_argument(
-            "harambe_endpoint",
-            type=str,
-            info="The Harambe endpoint to use for uploads",
-        )
-
-        self.add_argument(
-            "harambe_username",
-            type=str,
-            info="Username for Harambe uploads",
-        )
-
-        self.add_argument(
-            "harambe_password",
-            type=str,
-            info="Password for Harambe uploads",
         )
 
         self.add_argument(

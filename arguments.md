@@ -2820,16 +2820,6 @@ Type: str
 
 ---
 
-### upload-password
-
-The password to be able to edit an upload. Else it will use a random word
-
-Default: [Empty string]
-
-Type: str
-
----
-
 ### upload-name-user
 
 Name to use for the user name on uploads
@@ -2853,8 +2843,6 @@ Type: str
 ### upload-service
 
 Default upload service to use directly
-
-Default: [Empty string]
 
 Type: str
 
@@ -3285,56 +3273,6 @@ Type: str
 The Melt site to use for uploads
 
 Default: "https://melt.merkoba.com"
-
-Type: str
-
----
-
-### rentry-site
-
-The Rentry site to use for uploads
-
-Default: "https://rentry.org"
-
-Type: str
-
----
-
-### harambe-site
-
-The Harambe site to use for uploads
-
-Default: "https://harambe.merkoba.com"
-
-Type: str
-
----
-
-### harambe-endpoint
-
-The Harambe endpoint to use for uploads
-
-Default: "apiupload"
-
-Type: str
-
----
-
-### harambe-username
-
-Username for Harambe uploads
-
-Default: [Empty string]
-
-Type: str
-
----
-
-### harambe-password
-
-Password for Harambe uploads
-
-Default: [Empty string]
 
 Type: str
 

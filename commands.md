@@ -1180,31 +1180,13 @@ Show a general information dialog about the current context
 
 ### upload
 
-Open the upload menu to send the conversation to a service. Optional 'all' or 'last' argument
+Open the upload menu to send the conversation to Melt. Optional 'all' or 'last' argument
 
 ---
 
 ### uploadfull
 
 Start a full comprehensive upload process for the conversation. Optional 'all' or 'last' argument
-
----
-
-### uploadharambe
-
-Upload the conversation directly to the Harambe hosting service. Optional 'all' or 'last' argument
-
----
-
-### uploadrentry
-
-Upload the conversation directly to the Rentry hosting service. Optional 'all' or 'last' argument
-
----
-
-### uploadmelt
-
-Upload the conversation directly to the Melt hosting service. Optional 'all' or 'last' argument
 
 ---
 
