@@ -775,5 +775,24 @@ if __name__ == "__main__":
 
         app.open_generic(str(script_path))
 
+    def is_script(self, url: str) -> bool:
+        path = Path(url)
+        is_script = False
+
+        if path.suffix.lower() == ".py":
+            try:
+                path.relative_to(paths.scripts)
+                is_script = True
+            except ValueError:
+                pass
+
+            try:
+                path.relative_to(Path(app.here, "scripts"))
+                is_script = True
+            except ValueError:
+                pass
+
+        return is_script
+
 
 scripts = Scripts()

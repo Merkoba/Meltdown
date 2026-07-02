@@ -1559,6 +1559,7 @@ class Output(tk.Text):
                 self.configure(cursor="xterm")
             elif (
                 (args.word_menu and any(tag in self.word_tags for tag in tags))
+                or (args.email_menu and any(tag in ["email"] for tag in tags))
                 or (args.url_menu and any(tag in ["url"] for tag in tags))
                 or (args.link_menu and any(tag in ["link"] for tag in tags))
                 or (args.path_menu and any(tag in ["path"] for tag in tags))
@@ -1968,6 +1969,7 @@ class Output(tk.Text):
         self.add_effects("highlight")
         self.add_effects("quote")
         self.add_effects("list")
+        self.add_effects("email")
         self.add_effects("url")
         self.add_effects("link")
         self.add_effects("uselink")

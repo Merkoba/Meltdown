@@ -13,6 +13,7 @@ from .parameters_prompt import parameters_prompt
 from .fragments_prompt import fragments_prompt
 from .filecontrol import filecontrol
 from .modelcontrol import modelcontrol
+from .scripts import scripts
 
 
 class MenuManager:
@@ -640,7 +641,7 @@ class EmailMenu:
         from .output import Output
 
         self.menu.clear()
-        self.menu.add(text=app.lang("menu_email"), command=lambda e: Output.open_email())
+        self.menu.add(text="Email", command=lambda e: Output.open_email())
         self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_email())
 
     def show(self, event: Any = None) -> None:
@@ -661,6 +662,14 @@ class UrlMenu:
         from .output import Output
 
         self.menu.clear()
+        url = Output.get_url()
+
+        if url and scripts.is_script(url):
+            self.menu.add(
+                text=app.lang("menu_run"),
+                command=lambda e: Output.run_url_script(),
+            )
+
         self.menu.add(text=app.lang("menu_open"), command=lambda e: Output.open_url())
         self.menu.add(text=app.lang("menu_copy"), command=lambda e: Output.copy_url())
         self.menu.add(text=app.lang("menu_use"), command=lambda e: Output.use_url())
@@ -668,32 +677,6 @@ class UrlMenu:
         self.menu.add(
             text=app.lang("menu_add"), command=lambda e: Output.use_url("add")
         )
-
-        url = Output.get_url()
-
-        if url:
-            path = Path(url)
-
-            if path.suffix.lower() == ".py":
-                is_script = False
-
-                try:
-                    path.relative_to(paths.scripts)
-                    is_script = True
-                except ValueError:
-                    pass
-
-                try:
-                    path.relative_to(Path(app.here, "scripts"))
-                    is_script = True
-                except ValueError:
-                    pass
-
-                if is_script:
-                    self.menu.add(
-                        text=app.lang("menu_run"),
-                        command=lambda e: Output.run_url_script(),
-                    )
 
     def show(self, event: Any = None) -> None:
         self.make()
