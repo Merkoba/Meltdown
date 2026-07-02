@@ -61,7 +61,7 @@ Data:
 
 {result}"""
 
-        models.stream({"text": text, "internal": internal})
+        models.stream({"text": text, "prepend": internal})
 
 
 lockets = Lockets()

@@ -1310,12 +1310,12 @@ class Args:
         items = self.filter_args(text)
         args = "\n\n".join(items)
         args_path = str(app.save_temp_file(args))
-        internal = app.lang("meta_internal")
+        prepend = app.lang("meta_internal")
         tab_id = display.current_tab
 
         obj = {
             "text": text,
-            "internal": internal,
+            "prepend": prepend,
             "tab_id": tab_id,
             "files": [args_path],
         }

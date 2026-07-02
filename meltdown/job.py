@@ -30,7 +30,8 @@ class Job:
         self.prompt_text = prompt.get("text", "").strip()
         self.prompt_user = prompt.get("user", "").strip()
         self.history_cutoff = prompt.get("history_cutoff", -1)
-        self.internal = prompt.get("internal", None)
+        self.prepend = prompt.get("prepend", None)
+        self.append = prompt.get("append", None)
         self.title = prompt.get("title", "")
 
         if args.model_fallbacks and (not multiple):

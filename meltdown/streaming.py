@@ -90,7 +90,8 @@ class StreamHandler:
         log_dict["history"] = config.history
         log_dict["max_tokens"] = config.max_tokens
         log_dict["temperature"] = config.temperature
-        log_dict["internal"] = job.internal
+        log_dict["prepend"] = job.prepend
+        log_dict["append"] = job.append
 
         # Temporary
         log_dict["ai"] = ""
@@ -228,8 +229,11 @@ class StreamHandler:
 
         ptext = prompt_text
 
-        if job.internal:
-            ptext = f"{job.internal}\n{ptext}"
+        if job.prepend:
+            ptext = f"{job.prepend}\n\n{ptext}"
+
+        if job.append:
+            ptext = f"{ptext}\n\n{job.append}"
 
         if image_files:
             content_items = []
@@ -923,9 +927,9 @@ class StreamHandler:
                     hasattr(tool_call.function, "arguments")
                     and tool_call.function.arguments
                 ):
-                    tool_calls_buffer[str_index]["function"]["arguments"] += (
-                        tool_call.function.arguments
-                    )
+                    tool_calls_buffer[str_index]["function"][
+                        "arguments"
+                    ] += tool_call.function.arguments
 
         return has_new
 

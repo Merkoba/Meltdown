@@ -92,6 +92,8 @@ class MeltdownAPI:
         show_prompt: bool = True,
         no_history: bool = False,
         title: str = "",
+        prepend: str = "",
+        append: str = "",
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text
         You can include files like [path1, path2, path3]
@@ -104,6 +106,8 @@ class MeltdownAPI:
         You can use show_prompt=False to prevent the prompt from being shown
         You can use no_history=True to avoid using the conversation as context
         You can use title to set a title for the tab
+        You can use prepend for text that is prepended to the prompt internally
+        You can use append for text that is appended to the prompt internally
         """
 
         if not model:
@@ -127,6 +131,8 @@ class MeltdownAPI:
             "autoscroll": autoscroll,
             "show_prompt": show_prompt,
             "no_history": no_history,
+            "prepend": prepend,
+            "append": append,
         }
 
         if custom_tools is not None:
@@ -744,7 +750,7 @@ if __name__ == "__main__":
         utils.msg(msg)
 
     def make_script(self, text: str) -> None:
-        internal = "Use the MeltdownAPI and Commands to make a script based on the user request. Save it using the save_script tool."
+        prepend = "Use the MeltdownAPI and Commands to make a script based on the user request. Save it using the save_script tool."
         api_spec = self.get_scriptdoc()
         api_file = str(app.save_temp_file(api_spec))
         cmd_spec = commands.get_commandtext()
@@ -752,7 +758,7 @@ if __name__ == "__main__":
 
         prompt_data: dict[str, Any] = {
             "text": text,
-            "internal": internal,
+            "prepend": prepend,
             "custom_tools": models.tools.script_tool_def,
             "files": [api_file, cmd_file],
         }

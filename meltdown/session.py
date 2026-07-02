@@ -36,7 +36,8 @@ class Item:
             max_tokens=data.get("max_tokens", None),
             temperature=data.get("temperature", None),
             format_=data.get("format", None),
-            internal=data.get("internal", None),
+            prepend=data.get("prepend", None),
+            append=data.get("append", None),
             tokens_per_second=data.get("tokens_per_second", None),
             input_tokens=data.get("input_tokens", None),
         )
@@ -55,7 +56,8 @@ class Item:
         max_tokens: int | None,
         temperature: float | None,
         format_: str | None,
-        internal: str | None,
+        prepend: str | None,
+        append: str | None,
         tokens_per_second: float | None,
         input_tokens: int | None = None,
     ) -> None:
@@ -75,7 +77,8 @@ class Item:
         self.max_tokens = max_tokens
         self.temperature = temperature
         self.format = format_
-        self.internal = internal
+        self.prepend = prepend
+        self.append = append
         self.tokens_per_second = tokens_per_second
         self.input_tokens = input_tokens
 
@@ -93,7 +96,8 @@ class Item:
             "max_tokens": self.max_tokens,
             "temperature": self.temperature,
             "format": self.format,
-            "internal": self.internal,
+            "prepend": self.prepend,
+            "append": self.append,
             "tokens_per_second": self.tokens_per_second,
             "input_tokens": self.input_tokens,
         }
