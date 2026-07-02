@@ -806,11 +806,12 @@ class App:
             website = self.manifest["website"]
             readme = self.manifest["readme"]
             email = self.manifest["email"]
+            lc = "$^"
 
             help_message = (
                 f"Meltdown v{version}\n\n"
                 "This is an LLM client to interface with remote providers or local servers.\n"
-                f"Run `{p}commands`, `{p}arguments`, or `{p}keyboard` for usage details.\n\n"
+                f"Check {lc}/commands|/commands{lc}, {lc}/arguments|/arguments{lc}, {lc}/keyboard|/keyboard{lc}, and {lc}/scripts|/scripts{lc}.\n\n"
                 f"Website: {website}\n"
                 f"Readme: {readme}\n"
                 f"For support, contact `{email}`"

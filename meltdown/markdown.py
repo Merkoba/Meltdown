@@ -33,10 +33,11 @@ class MatchItem:
 
 @dataclass
 class IndexItem:
-    def __init__(self, start: str, end: str, content: str) -> None:
+    def __init__(self, start: str, end: str, content: str, tag2: str = "") -> None:
         self.start = start
         self.end = end
         self.content = content
+        self.tag2 = tag2
 
 
 class Markdown:
@@ -164,27 +165,21 @@ class Markdown:
         # Tablink with special syntax args.tablink + id + | + content + args.tablink
         tl = utils.escape_regex(args.tablink)
 
-        Markdown.pattern_tablink = (
-            rf"(?:(?<=\s)|^)(?P<all>{tl}(?P<path>[^|]+)\|(?P<content>.+?){tl})(?=\s|$)"
-        )
+        Markdown.pattern_tablink = rf"(?:(?<=\s)|^)(?P<all>{tl}(?P<path>[^|]+)\|(?P<content>.+?){tl})(?=[\s.,!?]|$)"
 
         # Filelink with special syntax args.filelink + path + | + content + args.filelink
         fl = utils.escape_regex(args.filelink)
 
-        Markdown.pattern_filelink = (
-            rf"(?:(?<=\s)|^)(?P<all>{fl}(?P<path>[^|]+)\|(?P<content>.+?){fl})(?=\s|$)"
-        )
+        Markdown.pattern_filelink = rf"(?:(?<=\s)|^)(?P<all>{fl}(?P<path>[^|]+)\|(?P<content>.+?){fl})(?=[\s.,!?]|$)"
 
         # Commandlink with special syntax args.commandlink + path + | + content + args.commandlink
         cl = utils.escape_regex(args.commandlink)
 
-        Markdown.pattern_commandlink = (
-            rf"(?:(?<=\s)|^)(?P<all>{cl}(?P<path>[^|]+)\|(?P<content>.+?){cl})(?=\s|$)"
-        )
+        Markdown.pattern_commandlink = rf"(?:(?<=\s)|^)(?P<all>{cl}(?P<path>[^|]+)\|(?P<content>.+?){cl})(?=[\s.,!?]|$)"
 
         # URLs with http:// | https:// | ftp:// | www.
         Markdown.pattern_url = (
-            rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
+            rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=[\s.,!?]|$)"
         )
 
         # Script link (e.g. script:name)
@@ -199,7 +194,7 @@ class Markdown:
         p_any = r"[^\s\/—\"',;!?*<>|]"
         p_end = r"[^\s\/—\"',;!?.*<>|]"
         comp = rf"(?:{p_any}*{p_end})"
-        lb = r"(?:[\s—\"',;!?*<>|]|$)"
+        lb = r"(?:[\s—\"',;!?*<>|.]|$)"
         branch1 = rf"~/{comp}(?:/{comp})*"
         branch2 = rf"/{comp}(?:/{comp})+"
         branch3 = rf"/(?![A-Za-z]+{lb}){comp}"
@@ -462,7 +457,9 @@ class Markdown:
             self.do_format(start_ln, end_ln, who, Markdown.pattern_filelink, "filelink")
 
         if self.enabled(who, "commandlink"):
-            self.do_format(start_ln, end_ln, who, Markdown.pattern_commandlink, "commandlink")
+            self.do_format(
+                start_ln, end_ln, who, Markdown.pattern_commandlink, "commandlink"
+            )
 
         if self.enabled(who, "link"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_link, "link")
@@ -543,11 +540,6 @@ class Markdown:
         for mtch in reversed(matches):
             items = mtch.items
             indices: list[IndexItem] = []
-            url = ""
-            fpath = ""
-            tpath = ""
-            cpath = ""
-
             for item in reversed(items):
                 all_ = item.group("all")
 
@@ -556,17 +548,47 @@ class Markdown:
                 else:
                     content = item.group("content")
 
+                tag2 = ""
+
                 if tag == "link":
                     url = item.group("url")
+                    url_id = Markdown.get_url_id(url)
+
+                    if not url_id:
+                        url_id = f"url_{len(Markdown.urls)}"
+                        Markdown.urls[url_id] = url
+
+                    tag2 = f"{tag}_{url_id}"
 
                 if tag == "filelink":
                     fpath = item.group("path")
+                    f_id = Markdown.get_filelink_id(fpath)
+
+                    if not f_id:
+                        f_id = f"path_{len(Markdown.filelinks)}"
+                        Markdown.filelinks[f_id] = fpath
+
+                    tag2 = f"{tag}_{f_id}"
 
                 if tag == "tablink":
                     tpath = item.group("path")
+                    t_id = Markdown.get_tablink_id(tpath)
+
+                    if not t_id:
+                        t_id = f"path_{len(Markdown.tablinks)}"
+                        Markdown.tablinks[t_id] = tpath
+
+                    tag2 = f"{tag}_{t_id}"
 
                 if tag == "commandlink":
                     cpath = item.group("path")
+                    c_id = Markdown.get_commandlink_id(cpath)
+
+                    if not c_id:
+                        c_id = f"path_{len(Markdown.commandlinks)}"
+                        Markdown.commandlinks[c_id] = cpath
+
+                    tag2 = f"{tag}_{c_id}"
 
                 search_col = 0
 
@@ -595,49 +617,11 @@ class Markdown:
                     if not end:
                         break
 
-                    indices.append(IndexItem(start, end, content))
+                    indices.append(IndexItem(start, end, content, tag2))
 
             sorted_indices = sorted(
                 indices, key=lambda x: int(x.start.split(".")[1]), reverse=True
             )
-
-            tag2 = ""
-
-            if tag == "link":
-                url_id = Markdown.get_url_id(url)
-
-                if not url_id:
-                    url_id = f"url_{len(Markdown.urls)}"
-                    Markdown.urls[url_id] = url
-
-                tag2 = f"{tag}_{url_id}"
-
-            if tag == "filelink":
-                f_id = Markdown.get_filelink_id(fpath)
-
-                if not f_id:
-                    f_id = f"path_{len(Markdown.filelinks)}"
-                    Markdown.filelinks[f_id] = fpath
-
-                tag2 = f"{tag}_{f_id}"
-
-            if tag == "tablink":
-                t_id = Markdown.get_tablink_id(tpath)
-
-                if not t_id:
-                    t_id = f"path_{len(Markdown.tablinks)}"
-                    Markdown.tablinks[t_id] = tpath
-
-                tag2 = f"{tag}_{t_id}"
-
-            if tag == "commandlink":
-                c_id = Markdown.get_commandlink_id(cpath)
-
-                if not c_id:
-                    c_id = f"path_{len(Markdown.commandlinks)}"
-                    Markdown.commandlinks[c_id] = cpath
-
-                tag2 = f"{tag}_{c_id}"
 
             for index_item in sorted_indices:
                 self.widget_delete(
@@ -658,9 +642,9 @@ class Markdown:
                     f"{index_item.start} + {len(index_item.content)}c",
                 )
 
-                if tag2:
+                if index_item.tag2:
                     self.widget.tag_add(
-                        tag2,
+                        index_item.tag2,
                         index_item.start,
                         f"{index_item.start} + {len(index_item.content)}c",
                     )
