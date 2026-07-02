@@ -199,7 +199,13 @@ class Conversation:
 
             if item.ai or (not has_user):
                 display.prompt(
-                    "ai", item.ai, tab_id=tab.tab_id, to_bottom=False, model=item.model
+                    "ai",
+                    item.ai,
+                    tab_id=tab.tab_id,
+                    to_bottom=False,
+                    model=item.model,
+                    name_ai=item.name_ai,
+                    avatar_ai=item.avatar_ai,
                 )
 
                 if replay:
