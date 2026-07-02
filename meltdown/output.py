@@ -2432,7 +2432,9 @@ class Output(tk.Text):
                 sel_start = sel_ranges[i]
                 sel_end = sel_ranges[i + 1]
 
-                if self.compare(sel_start, "<", prev_idx[1]) and self.compare(sel_end, ">", prev_idx[0]):
+                if self.compare(sel_start, "<", prev_idx[1]) and self.compare(
+                    sel_end, ">", prev_idx[0]
+                ):
                     has_overlap = True
                     break
 
@@ -2471,7 +2473,9 @@ class Output(tk.Text):
                 sel_start = sel_ranges[i]
                 sel_end = sel_ranges[i + 1]
 
-                if self.compare(sel_start, "<", prev_idx[1]) and self.compare(sel_end, ">", prev_idx[0]):
+                if self.compare(sel_start, "<", prev_idx[1]) and self.compare(
+                    sel_end, ">", prev_idx[0]
+                ):
                     has_overlap = True
                     break
 
