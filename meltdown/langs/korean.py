@@ -11,45 +11,6 @@ class LanguageKorean(Language):
             "인사할 필요 없이 답변만 하세요.\n"
             "하지만 필요한 만큼 자세히 설명하세요."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "스크립트에는 python을 사용하세요.\n"
-            "snake case를 사용하세요.\n"
-            "세미콜론을 추가하지 마세요.\n"
-            "\n"
-            "[[news]]\n"
-            "BBC에서 뉴스를 가져오세요.\n"
-            "유료 사이트는 피하세요.\n"
-            "스페인어 뉴스도 괜찮습니다.\n"
-        )
-        self.fragments_information = """조각은 삽입할 수 있는 시스템 프롬프트의 조각입니다.
-
-예를 들어 일반적이고 중립적인 시스템 프롬프트를 유지하고 싶지만 때로는 코딩 관련 질문이 있는 경우 [[code]]를 사용하여 '코드' 조각을 삽입할 수 있습니다.
-
-예를 들어 프롬프트는 다음과 같습니다.
-
-[[code]] 재귀의 예를 보여주세요
-
-그러면 기본 시스템 프롬프트가 사용되지만 Fragments Editor의 [[code]] 아래에 정의한 내용이 추가됩니다.
-
-동일한 프롬프트에 여러 조각을 삽입할 수 있습니다.
-
-시스템 프롬프트에 조각을 추가할 수도 있습니다."""
-
-        self.parameters_information = """모델의 매개변수입니다.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-이것을 언제 어떻게 사용할지에 대해서는 문서나 AI를 참조하십시오."""
-
         self.arg_help_prompt = "도움이 필요해!"
         self.arg_explain_prompt = "설명해줘: ((words))"
         self.arg_elaborate_prompt = "자세히 설명해줘: ((words))"

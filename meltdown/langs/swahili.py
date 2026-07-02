@@ -11,45 +11,6 @@ class LanguageSwahili(Language):
             "Hakuna haja ya kunisalimia, jibu tu.\n"
             "Lakini fafanua kadiri unavyohitaji."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Tumia python kwa scripts.\n"
-            "Tumia snake case.\n"
-            "Usiweke semicolons.\n"
-            "\n"
-            "[[news]]\n"
-            "Pata habari kutoka BBC.\n"
-            "Epuka tovuti zinazotoza pesa.\n"
-            "Habari kwa kihispania ni sawa.\n"
-        )
-        self.fragments_information = """Vipande ni vipande vya haraka vya mfumo unaweza kuingiza.
-
-Kwa mfano ikiwa ungependa kuweka haraka mfumo wa kawaida na usioegemea upande wowote, lakini wakati mwingine unauliza maswali ya usimbaji, unaweza kuingiza kipande cha 'msimbo' kwa kutumia [[code]].
-
-Kwa mfano haraka inaweza kuonekana kama:
-
-[[code]] nionyeshe mfano wa kujirudia
-
-Hii itatumia kidokezo cha mfumo chaguo-msingi lakini itaambatanisha ulichofafanua chini ya [[code]] katika kihariri cha Fragments.
-
-Unaweza kuingiza vipande vingi kwa haraka sawa.
-
-Vipande vinaweza pia kuongezwa kwa Uhakika wa Mfumo."""
-
-        self.parameters_information = """Vigezo vya miundo.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Wasiliana na hati au AI kuhusu jinsi na wakati wa kutumia hii."""
-
         self.arg_help_prompt = "Nahitaji msaada!"
         self.arg_explain_prompt = "Eleza ((words))"
         self.arg_elaborate_prompt = "Fafanua kuhusu ((words))"

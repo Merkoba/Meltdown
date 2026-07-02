@@ -11,45 +11,6 @@ class LanguageNorwegian(Language):
             "Du trenger ikke hilse på meg, bare svar.\n"
             "Men utfør så mye du trenger."
         )
-        self.config_fragments = (
-            "[[code]] \n"
-            "Bruk python for skript.\n"
-            "Bruk slangetui.\n"
-            "Ikke legg til semikolon.\n"
-            "\n"
-            " [[news]] \n"
-            "Hent nyheter fra BBC.\n"
-            "Unngå nettsteder med betalingsmur.\n"
-            "Nyheter på spansk er ok."
-        )
-        self.fragments_information = """Fragmenter er deler av systemmeldingen du kan injisere.
-
-Hvis du for eksempel vil beholde en generisk og nøytral systemforespørsel, men noen ganger lager kodespørsmål, kan du injisere 'kode'-fragmentet ved å bruke [[kode]].
-
-For eksempel kan en forespørsel se slik ut:
-
-[[kode]] vis meg et eksempel på rekursjon
-
-Dette vil bruke standard systemprompt, men vil legge til det du definerte under [[kode]] i Fragments-editoren.
-
-Du kan injisere flere fragmenter i samme ledetekst.
-
-Fragmenter kan også legges til i systemledeteksten."""
-
-        self.parameters_information = """Parametere for modellene.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Konsulter dokumentasjon eller en AI om hvordan og når du skal bruke dette."""
-
         self.arg_help_prompt = "Jeg trenger hjelp!"
         self.arg_explain_prompt = "Forklar ((words))"
         self.arg_elaborate_prompt = "Utdype ((words))"

@@ -11,45 +11,6 @@ class LanguageDutch(Language):
             "Je hoeft me niet te begroeten, geef gewoon antwoord.\n"
             "Maar weid uit zoveel als nodig is."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Gebruik python voor scripts.\n"
-            "Gebruik snake case.\n"
-            "Voeg geen puntkomma's toe.\n"
-            "\n"
-            "[[news]]\n"
-            "Haal nieuws op van de BBC.\n"
-            "Vermijd sites met betaalmuren.\n"
-            "Nieuws in het Spaans is oké.\n"
-        )
-        self.fragments_information = """Fragmenten zijn stukjes van de systeemprompt die u kunt injecteren.
-
-Als u bijvoorbeeld een generieke en neutrale systeemprompt wilt behouden, maar soms codeervragen stelt, kunt u het 'code'-fragment injecteren door [[code]] te gebruiken.
-
-Een prompt kan er bijvoorbeeld als volgt uitzien:
-
-[[code]] laat me een voorbeeld van recursie zien
-
-Hierbij wordt de standaardsysteemprompt gebruikt, maar wordt toegevoegd wat u hebt gedefinieerd onder [[code]] in de Fragmenteneditor.
-
-U kunt meerdere fragmenten in dezelfde prompt injecteren.
-
-Fragmenten kunnen ook aan de systeemprompt worden toegevoegd."""
-
-        self.parameters_information = """Parameters voor de modellen.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Raadpleeg de documentatie of een AI over hoe en wanneer je dit moet gebruiken."""
-
         self.arg_help_prompt = "Ik heb hulp nodig!"
         self.arg_explain_prompt = "Leg uit ((words))"
         self.arg_elaborate_prompt = "Weid uit over ((words))"

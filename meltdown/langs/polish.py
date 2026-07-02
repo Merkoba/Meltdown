@@ -11,45 +11,6 @@ class LanguagePolish(Language):
             "Nie musisz się witać, po prostu odpowiedz.\n"
             "Ale rozwiń tak bardzo, jak potrzebujesz."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Używaj pythona do skryptów.\n"
-            "Używaj snake case.\n"
-            "Nie dodawaj średników.\n"
-            "\n"
-            "[[news]]\n"
-            "Pobieraj wiadomości z BBC.\n"
-            "Unikaj płatnych stron.\n"
-            "Wiadomości po hiszpańsku są w porządku.\n"
-        )
-        self.fragments_information = """Fragmenty to fragmenty podpowiedzi systemowych, które można wstrzyknąć.
-
-Na przykład, jeśli chcesz zachować ogólny i neutralny monit systemowy, ale czasami zadajesz pytania dotyczące kodowania, możesz wstrzyknąć fragment „kodu” za pomocą [[kod]].
-
-Na przykład zachęta może wyglądać następująco:
-
-[[code]] pokaż mi przykład rekurencji
-
-Spowoduje to użycie domyślnego monitu systemowego, ale doda to, co zdefiniowałeś w [[kod]] w edytorze fragmentów.
-
-Możesz wstrzyknąć wiele fragmentów w tym samym wierszu.
-
-Fragmenty można także dodawać do podpowiedzi systemowych."""
-
-        self.parameters_information = """Parametry dla modeli.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Skonsultuj się z dokumentacją lub AI, jak i kiedy tego używać."""
-
         self.arg_help_prompt = "Potrzebuję pomocy!"
         self.arg_explain_prompt = "Wyjaśnij ((words))"
         self.arg_elaborate_prompt = "Rozwiń ((words))"

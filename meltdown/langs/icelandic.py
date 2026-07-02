@@ -11,45 +11,6 @@ class LanguageIcelandic(Language):
             "Engin þörf á að heilsa mér, bara svara.\n"
             "En útskýrðu eins mikið og þú þarft."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Notaðu python fyrir forskriftir.\n"
-            "Notaðu snake case.\n"
-            "Bættu ekki við semikommum.\n"
-            "\n"
-            "[[news]]\n"
-            "Sæktu fréttir frá BBC.\n"
-            "Forðastu vefsíður með greiðsluvegg.\n"
-            "Fréttir á spænsku eru í lagi.\n"
-        )
-        self.fragments_information = """Brot eru hluti af kerfishvetjunni sem þú getur sprautað inn.
-
-Til dæmis ef þú vilt halda almennri og hlutlausri kerfishvöt, en stundum gerir þú kóðunarspurningar, geturðu sprautað 'kóða' brotinu með því að nota [[kóða]].
-
-Til dæmis getur kvaðning litið svona út:
-
-[[kóði]] sýndu mér dæmi um endurkomu
-
-Þetta mun nota sjálfgefna kerfishvetningu en mun bæta við það sem þú skilgreindir undir [[kóða]] í Fragments ritlinum.
-
-Þú getur sprautað mörgum brotum í sömu leiðbeiningunum.
-
-Einnig er hægt að bæta brotum við System Prompt."""
-
-        self.parameters_information = """Færibreytur fyrir líkönin.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Ráðfærðu þig við skjöl eða gervigreind um hvernig og hvenær á að nota þetta."""
-
         self.arg_help_prompt = "Ég þarf hjálp!"
         self.arg_explain_prompt = "Útskýrðu ((words))"
         self.arg_elaborate_prompt = "Farðu nánar út í ((words))"

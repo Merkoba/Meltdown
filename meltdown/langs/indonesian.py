@@ -11,45 +11,6 @@ class LanguageIndonesian(Language):
             "Tidak perlu menyapa saya, cukup jawab.\n"
             "Tapi jelaskan sebanyak yang Anda butuhkan."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Gunakan python untuk skrip.\n"
-            "Gunakan snake case.\n"
-            "Jangan tambahkan titik koma.\n"
-            "\n"
-            "[[news]]\n"
-            "Ambil berita dari BBC.\n"
-            "Hindari situs berbayar.\n"
-            "Berita dalam bahasa Spanyol tidak masalah.\n"
-        )
-        self.fragments_information = """Fragmen adalah bagian dari prompt sistem yang dapat Anda masukkan.
-
-Misalnya jika Anda ingin mempertahankan prompt sistem yang umum dan netral, tetapi terkadang Anda membuat pertanyaan pengkodean, Anda dapat memasukkan fragmen 'kode' dengan menggunakan [[kode]].
-
-Misalnya promptnya akan terlihat seperti:
-
-[[kode]] tunjukkan contoh rekursi
-
-Ini akan menggunakan prompt sistem default tetapi akan menambahkan apa yang Anda tetapkan di bawah [[kode]] di editor Fragmen.
-
-Anda dapat memasukkan beberapa fragmen dalam prompt yang sama.
-
-Fragmen juga dapat ditambahkan ke System Prompt."""
-
-        self.parameters_information = """Parameter untuk model.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini."""
-
         self.arg_help_prompt = "Saya butuh bantuan!"
         self.arg_explain_prompt = "Jelaskan ((words))"
         self.arg_elaborate_prompt = "Uraikan tentang ((words))"

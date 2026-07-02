@@ -11,45 +11,6 @@ class LanguageChinese(Language):
             "无需向我问好，直接回答即可。\n"
             "但请尽可能详细说明。"
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "使用 python 编写脚本。\n"
-            "使用 snake case。\n"
-            "不要添加分号。\n"
-            "\n"
-            "[[news]]\n"
-            "从 BBC 获取新闻。\n"
-            "避免付费网站。\n"
-            "西班牙语新闻也可以。\n"
-        )
-        self.fragments_information = """片段是您可以注入的系统提示符的片段。
-
-例如，如果您想保持通用且中性的系统提示，但有时您会提出编码问题，则可以使用 [[code]] 注入“代码”片段。
-
-例如，提示可能如下所示：
-
-[[code]] 给我看一个递归的例子
-
-这将使用默认的系统提示符，但会附加您在片段编辑器中的 [[code]] 下定义的内容。
-
-您可以在同一提示中注入多个片段。
-
-片段也可以添加到系统提示中。"""
-
-        self.parameters_information = """模型参数。
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-请查阅文档或向AI了解如何及何时使用此功能。"""
-
         self.arg_help_prompt = "我需要帮助！"
         self.arg_explain_prompt = "解释 ((words))"
         self.arg_elaborate_prompt = "详细说明 ((words))"

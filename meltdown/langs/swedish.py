@@ -11,45 +11,6 @@ class LanguageSwedish(Language):
             "Du behöver inte hälsa på mig, svara bara.\n"
             "Men utveckla så mycket du behöver."
         )
-        self.config_fragments = (
-            "[[code]] \n"
-            "Använd python för skript.\n"
-            "Använd ormfodral.\n"
-            "Lägg inte till semikolon.\n"
-            "\n"
-            " [[news]] \n"
-            "Hämta nyheter från BBC.\n"
-            "Undvik webbplatser med betalvägg.\n"
-            "Nyheter på spanska är ok."
-        )
-        self.fragments_information = """Fragment är delar av systemprompten som du kan injicera.
-
-Om du till exempel vill ha en generisk och neutral systemprompt, men ibland ställer kodningsfrågor, kan du injicera "kod"-fragmentet genom att använda [[kod]].
-
-En prompt kan till exempel se ut så här:
-
-[[kod]] visa mig ett exempel på rekursion
-
-Detta kommer att använda standardsystemprompten men lägger till det du definierade under [[kod]] i Fragments-redigeraren.
-
-Du kan injicera flera fragment i samma prompt.
-
-Fragment kan också läggas till i systemprompten."""
-
-        self.parameters_information = """Parametrar för modellerna.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Konsultera dokumentationen eller en AI om hur och när du ska använda detta."""
-
         self.arg_help_prompt = "Jag behöver hjälp!"
         self.arg_explain_prompt = "Förklara ((words))"
         self.arg_elaborate_prompt = "Utveckla om ((words))"

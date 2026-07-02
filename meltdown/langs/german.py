@@ -11,45 +11,6 @@ class LanguageGerman(Language):
             "Du musst mich nicht begrüßen, antworte einfach.\n"
             "Aber führe so viel aus, wie du musst."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Verwende Python für Skripte.\n"
-            "Verwende snake_case.\n"
-            "Füge keine Semikolons hinzu.\n"
-            "\n"
-            "[[news]]\n"
-            "Hole Nachrichten von der BBC.\n"
-            "Vermeide kostenpflichtige Seiten.\n"
-            "Nachrichten auf Spanisch sind in Ordnung.\n"
-        )
-        self.fragments_information = """Fragmente sind Teile der Systemaufforderung, die Sie einfügen können.
-
-Wenn Sie beispielsweise eine generische und neutrale Systemaufforderung beibehalten möchten, aber manchmal Fragen zur Codierung stellen, können Sie das „Code“-Fragment mit [[code]] einfügen.
-
-Eine Eingabeaufforderung kann beispielsweise so aussehen:
-
-[[code]] zeigt mir ein Beispiel für eine Rekursion
-
-Dabei wird die Standard-Systemeingabeaufforderung verwendet, aber das angehängt, was Sie unter [[Code]] im Fragment-Editor definiert haben.
-
-Sie können mehrere Fragmente in derselben Eingabeaufforderung einfügen.
-
-Fragmente können auch zur Systemeingabeaufforderung hinzugefügt werden."""
-
-        self.parameters_information = """Parameter für die Modelle.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Konsultieren Sie die Dokumentation oder eine KI, wie und wann Sie dies verwenden sollten."""
-
         self.arg_help_prompt = "Ich brauche Hilfe!"
         self.arg_explain_prompt = "Erkläre ((words))"
         self.arg_elaborate_prompt = "Gehe näher ein auf ((words))"

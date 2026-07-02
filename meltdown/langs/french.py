@@ -11,45 +11,6 @@ class LanguageFrench(Language):
             "Pas besoin de me saluer, réponds simplement.\n"
             "Mais développe autant que nécessaire."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Utilise python pour les scripts.\n"
-            "Utilise le snake case.\n"
-            "N'ajoute pas de points-virgules.\n"
-            "\n"
-            "[[news]]\n"
-            "Récupère les nouvelles de la BBC.\n"
-            "Évite les sites payants.\n"
-            "Les nouvelles en espagnol sont ok.\n"
-        )
-        self.fragments_information = """Les fragments sont des éléments de l'invite système que vous pouvez injecter.
-
-Par exemple, si vous souhaitez conserver une invite système générique et neutre, mais que vous posez parfois des questions de codage, vous pouvez injecter le fragment « code » en utilisant [[code]].
-
-Par exemple, une invite peut ressembler à :
-
-[[code]] montre-moi un exemple de récursivité
-
-Cela utilisera l'invite système par défaut mais ajoutera ce que vous avez défini sous [[code]] dans l'éditeur de fragments.
-
-Vous pouvez injecter plusieurs fragments dans la même invite.
-
-Des fragments peuvent également être ajoutés à l'invite système."""
-
-        self.parameters_information = """Paramètres pour les modèles.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Consultez la documentation ou une IA sur comment et quand utiliser ceci."""
-
         self.arg_help_prompt = "J'ai besoin d'aide !"
         self.arg_explain_prompt = "Expliquez ((words))"
         self.arg_elaborate_prompt = "Élaborez sur ((words))"

@@ -11,45 +11,6 @@ class LanguageVietnamese(Language):
             "Không cần chào tôi, chỉ cần trả lời.\n"
             "Nhưng hãy giải thích chi tiết nhất có thể."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Sử dụng python cho các tập lệnh.\n"
-            "Sử dụng snake case.\n"
-            "Không thêm dấu chấm phẩy.\n"
-            "\n"
-            "[[news]]\n"
-            "Lấy tin tức từ BBC.\n"
-            "Tránh các trang web có tường phí.\n"
-            "Tin tức bằng tiếng Tây Ban Nha cũng được.\n"
-        )
-        self.fragments_information = """Các đoạn là các phần của lời nhắc hệ thống mà bạn có thể đưa vào.
-
-Ví dụ: nếu bạn muốn giữ lại lời nhắc chung và trung lập của hệ thống, nhưng đôi khi bạn đặt câu hỏi về mã hóa, bạn có thể chèn đoạn 'mã' bằng cách sử dụng [[code]].
-
-Ví dụ: một lời nhắc có thể trông giống như:
-
-[[code]] chỉ cho tôi một ví dụ về đệ quy
-
-Thao tác này sẽ sử dụng lời nhắc hệ thống mặc định nhưng sẽ thêm những gì bạn đã xác định trong [[code]] trong trình chỉnh sửa Phân đoạn.
-
-Bạn có thể chèn nhiều đoạn vào cùng một dấu nhắc.
-
-Các đoạn cũng có thể được thêm vào Dấu nhắc hệ thống."""
-
-        self.parameters_information = """Các tham số cho mô hình.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều này."""
-
         self.arg_help_prompt = "Tôi cần giúp đỡ!"
         self.arg_explain_prompt = "Giải thích ((words))"
         self.arg_elaborate_prompt = "Nói rõ hơn về ((words))"

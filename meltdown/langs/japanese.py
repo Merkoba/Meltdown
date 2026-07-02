@@ -11,45 +11,6 @@ class LanguageJapanese(Language):
             "挨拶は不要です、ただ答えてください。\n"
             "ただし、必要なだけ詳しく説明してください。"
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "スクリプトには python を使用してください。\n"
-            "snake case を使用してください。\n"
-            "セミコロンを追加しないでください。\n"
-            "\n"
-            "[[news]]\n"
-            "BBC からニュースを取得してください。\n"
-            "ペイウォールのあるサイトは避けてください。\n"
-            "スペイン語のニュースでも構いません。\n"
-        )
-        self.fragments_information = """フラグメントは、注入できるシステム プロンプトの一部です。
-
-たとえば、一般的で中立的なシステム プロンプトを維持したいが、時々コーディングに関する質問がある場合は、[[code]] を使用して「コード」フラグメントを挿入できます。
-
-たとえば、プロンプトは次のようになります。
-
-[[コード]] 再帰の例を見せてください
-
-これにより、デフォルトのシステム プロンプトが使用されますが、フラグメント エディターの [[code]] で定義した内容が追加されます。
-
-同じプロンプトに複数のフラグメントを挿入できます。
-
-フラグメントはシステム プロンプトに追加することもできます。"""
-
-        self.parameters_information = """モデルのパラメータ。
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-これのいつ、どのように使うかについては、ドキュメントやAIにご相談ください。"""
-
         self.arg_help_prompt = "助けが必要です！"
         self.arg_explain_prompt = "((words))を説明してください"
         self.arg_elaborate_prompt = "((words))について詳しく説明してください"

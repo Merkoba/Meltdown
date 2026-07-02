@@ -11,45 +11,6 @@ class LanguagePortuguese(Language):
             "Não precisa me cumprimentar, apenas responda.\n"
             "Mas elabore o quanto precisar."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Use python para scripts.\n"
-            "Use snake case.\n"
-            "Não adicione ponto e vírgula.\n"
-            "\n"
-            "[[news]]\n"
-            "Busque notícias da BBC.\n"
-            "Evite sites com paywall.\n"
-            "Notícias em espanhol estão ok.\n"
-        )
-        self.fragments_information = """Fragmentos são partes do prompt do sistema que você pode injetar.
-
-Por exemplo, se você deseja manter um prompt de sistema genérico e neutro, mas às vezes faz perguntas sobre codificação, você pode injetar o fragmento 'código' usando [[código]].
-
-Por exemplo, um prompt pode ser parecido com:
-
-[[código]] mostre-me um exemplo de recursão
-
-Isso usará o prompt padrão do sistema, mas anexará o que você definiu em [[código]] no editor de Fragmentos.
-
-Você pode injetar vários fragmentos no mesmo prompt.
-
-Fragmentos também podem ser adicionados ao prompt do sistema."""
-
-        self.parameters_information = """Parâmetros para os modelos.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Consulte a documentação ou uma IA sobre como e quando usar isso."""
-
         self.arg_help_prompt = "Preciso de ajuda!"
         self.arg_explain_prompt = "Explique ((words))"
         self.arg_elaborate_prompt = "Elabore sobre ((words))"

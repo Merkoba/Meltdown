@@ -11,45 +11,6 @@ class LanguageSpanish(Language):
             "No necesitas saludarme, solo responde.\n"
             "Pero detalla tanto como necesites."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Usa python para scripts.\n"
-            "Usa snake case.\n"
-            "No añadas punto y coma.\n"
-            "\n"
-            "[[news]]\n"
-            "Obtén noticias de la BBC.\n"
-            "Evita sitios con muro de pago.\n"
-            "Noticias en español están bien.\n"
-        )
-        self.fragments_information = """Los fragmentos son piezas del mensaje del sistema que puedes inyectar.
-
-Por ejemplo, si desea mantener un mensaje de sistema genérico y neutral, pero a veces hace preguntas de codificación, puede inyectar el fragmento de 'código' usando [[código]].
-
-Por ejemplo, un mensaje puede verse así:
-
-[[código]] muéstrame un ejemplo de recursividad
-
-Esto utilizará el mensaje predeterminado del sistema pero agregará lo que definiste en [[código]] en el editor de Fragmentos.
-
-Puede inyectar varios fragmentos en el mismo mensaje.
-
-También se pueden agregar fragmentos al mensaje del sistema."""
-
-        self.parameters_information = """Parámetros para los modelos.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Consulta la documentación o a una IA sobre cómo y cuándo usar esto."""
-
         self.arg_help_prompt = "¡Necesito ayuda!"
         self.arg_explain_prompt = "Explica ((words))"
         self.arg_elaborate_prompt = "Profundiza en ((words))"

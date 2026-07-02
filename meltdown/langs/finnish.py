@@ -11,45 +11,6 @@ class LanguageFinnish(Language):
             "Ei tarvitse tervehtiä, vastaa vain.\n"
             "Mutta tarkenna niin paljon kuin tarvitset."
         )
-        self.config_fragments = (
-            "[[code]] \n"
-            "Käytä skripteihin python-ohjelmaa.\n"
-            "Käytä käärmekoteloa.\n"
-            "Älä lisää puolipisteitä.\n"
-            "\n"
-            " [[news]] \n"
-            "Hae uutisia BBC:ltä.\n"
-            "Vältä maksullisia sivustoja.\n"
-            "Uutiset espanjaksi ovat ok."
-        )
-        self.fragments_information = """Fragmentit ovat osia järjestelmäkehotteesta, jotka voit pistää.
-
-Jos esimerkiksi haluat säilyttää yleisen ja neutraalin järjestelmäkehotteen, mutta joskus teet koodauskysymyksiä, voit syöttää koodifragmentin käyttämällä [[koodi]].
-
-Esimerkiksi kehote voi näyttää tältä:
-
-[[koodi]] näytä minulle esimerkki rekursiosta
-
-Tämä käyttää oletusarvoista järjestelmäkehotetta, mutta lisää sen, minkä määritit Fragments-editorin kohdassa [[code]].
-
-Voit pistää useita fragmentteja samaan kehotteeseen.
-
-Fragmentteja voidaan myös lisätä järjestelmäkehotteeseen."""
-
-        self.parameters_information = """Mallien parametrit.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Katso dokumentaatiosta tai tekoälyltä ohjeet tämän käyttöön."""
-
         self.arg_help_prompt = "Tarvitsen apua!"
         self.arg_explain_prompt = "Selitä ((words))"
         self.arg_elaborate_prompt = "Tarkenna ((words))"

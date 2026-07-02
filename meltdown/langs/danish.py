@@ -11,45 +11,6 @@ class LanguageDanish(Language):
             "Ingen grund til at hilse på mig, bare svar.\n"
             "Men uddyb så meget du har brug for."
         )
-        self.config_fragments = (
-            "[[code]] \n"
-            "Brug python til scripts.\n"
-            "Brug slangetui.\n"
-            "Tilføj ikke semikolon.\n"
-            "\n"
-            " [[news]] \n"
-            "Hent nyheder fra BBC.\n"
-            "Undgå websteder med betalingsmur.\n"
-            "Nyheter på spansk er ok."
-        )
-        self.fragments_information = """Fragmenter er dele af systemprompten, du kan injicere.
-
-Hvis du for eksempel vil beholde en generisk og neutral systemprompt, men nogle gange laver du kodningsspørgsmål, kan du indsprøjte 'kode'-fragmentet ved at bruge [[kode]].
-
-For eksempel kan en prompt se ud:
-
-[[kode]] vis mig et eksempel på rekursion
-
-Dette vil bruge standardsystemprompten, men vil tilføje det, du definerede under [[kode]] i Fragments-editoren.
-
-Du kan injicere flere fragmenter i samme prompt.
-
-Fragmenter kan også tilføjes til systemprompten."""
-
-        self.parameters_information = """Parametre for modellerne.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Konsulter dokumentationen eller en AI om hvordan og hvornår du skal bruge dette."""
-
         self.arg_help_prompt = "Jeg har brug for hjælp!"
         self.arg_explain_prompt = "Forklar ((words))"
         self.arg_elaborate_prompt = "Uddyb ((words))"

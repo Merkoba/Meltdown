@@ -11,45 +11,6 @@ class LanguageTurkish(Language):
             "Beni selamlamana gerek yok, sadece cevap ver.\n"
             "Ancak gerektiği kadar detaylandır."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Betikler için python kullan.\n"
-            "Snake case kullan.\n"
-            "Noktalı virgül ekleme.\n"
-            "\n"
-            "[[news]]\n"
-            "Haberleri BBC'den al.\n"
-            "Ödeme duvarı olan sitelerden kaçın.\n"
-            "İspanyolca haberler uygundur.\n"
-        )
-        self.fragments_information = """Parçalar, enjekte edebileceğiniz sistem isteminin parçalarıdır.
-
-Örneğin, genel ve tarafsız bir sistem istemi tutmak istiyorsanız, ancak bazen kodlama soruları yapıyorsanız, 'kod' parçasını [[code]] kullanarak enjekte edebilirsiniz.
-
-Örneğin bir bilgi istemi şöyle görünebilir:
-
-[[code]] bana bir özyineleme örneği göster
-
-Bu, varsayılan sistem istemini kullanacak ancak Parçalar düzenleyicisinde [[kod]] altında tanımladığınız şeyi ekleyecektir.
-
-Aynı istemde birden fazla parça enjekte edebilirsiniz.
-
-Sistem İstemine parçalar da eklenebilir."""
-
-        self.parameters_information = """Modeller için parametreler.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Bunu nasıl ve ne zaman kullanacağınız konusunda belgelere veya bir yapay zekaya danışın."""
-
         self.arg_help_prompt = "Yardıma ihtiyacım var!"
         self.arg_explain_prompt = "Açıkla: ((words))"
         self.arg_elaborate_prompt = "Detaylandır: ((words))"

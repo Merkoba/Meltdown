@@ -11,45 +11,6 @@ class LanguageItalian(Language):
             "Non c'è bisogno di salutarmi, rispondi e basta.\n"
             "Ma elabora quanto ti serve."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Usa python per gli script.\n"
-            "Usa snake case.\n"
-            "Non aggiungere punti e virgola.\n"
-            "\n"
-            "[[news]]\n"
-            "Ottieni notizie dalla BBC.\n"
-            "Evita i siti a pagamento.\n"
-            "Le notizie in spagnolo vanno bene.\n"
-        )
-        self.fragments_information = """I frammenti sono parti del prompt di sistema che puoi inserire.
-
-Ad esempio, se desideri mantenere un prompt di sistema generico e neutro, ma a volte poni domande di codifica, puoi inserire il frammento "codice" utilizzando [[codice]].
-
-Ad esempio, un prompt può assomigliare a:
-
-[[codice]] mostrami un esempio di ricorsione
-
-Questo utilizzerà il prompt di sistema predefinito ma aggiungerà ciò che hai definito in [[codice]] nell'editor dei frammenti.
-
-Puoi inserire più frammenti nello stesso prompt.
-
-È inoltre possibile aggiungere frammenti al prompt di sistema."""
-
-        self.parameters_information = """Parametri per i modelli.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Consulta la documentazione o un'IA su come e quando usarlo."""
-
         self.arg_help_prompt = "Ho bisogno di aiuto!"
         self.arg_explain_prompt = "Spiega ((words))"
         self.arg_elaborate_prompt = "Elabora su ((words))"

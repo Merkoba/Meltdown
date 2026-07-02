@@ -9,44 +9,6 @@ Kunan p'unchawqa ((date)) kachkan.
 Amaqam sutiykita willawaychu.
 Amaqam napaykuwaychu, kutichiwaylla.
 Ichaqa tukuy ima munasqaykitapas niway."""
-        self.config_fragments = """[[code]]
-Python scriptkunapaq llamk'achiy.
-Snake case llamk'achiy.
-Amaqam semicolonkunata yapaychu.
-
-[[news]]
-BBCmanta noticiakunata apamuy.
-Qullqi quna web p'anqakunata ama qhawaychu.
-Español simipi noticiakunaqa allinllam.
-"""
-        self.fragments_information = """Fragmentos nisqaqa sistema prompt nisqamanta pedazokunam inyectar atisqayki.
-
-Ejemplopaq sichus huk genérico chaymanta neutral sistema tapuyta waqaychayta munanki, ichaqa wakin kuti codificación tapuykunata ruwanki, ‘código’ fragmentota inyectayta atikunki [[código]] llamk'achispa.
-
-Ejemplopaq, huk tapuyqa kayhinam rikchakunman:
-
-[[código]] rikuchiway huk ejemplota recursión nisqamanta
-
-Kayqa ñawpaqmanta ruwasqa llamkana tapuyta llamk'achinqa ichataq [[codigo]] nisqapi sut'inchasqaykita Fragmentos llamk'achiqpi yapanqa.
-
-Huk tapuypi achka t'aqakunata inyectayta atinki.
-
-Fragmentos nisqapas Sistema Prompt nisqaman yapasqa kanman."""
-
-        self.parameters_information = """Tupuykuna modelokunapaq.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Qillqakunata utaq AI nisqata tapukuy imayna chaymanta hayk'aq kayta llamk'achinapaq."""
-
         self.arg_help_prompt = "Yanapaykuway!"
         self.arg_explain_prompt = "((words)) sut'inchay"
         self.arg_elaborate_prompt = "((words))manta astawan willaway"
