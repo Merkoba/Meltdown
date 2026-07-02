@@ -46,6 +46,7 @@ class Markdown:
     urls: ClassVar[dict[str, str]] = {}
     filelinks: ClassVar[dict[str, str]] = {}
     tablinks: ClassVar[dict[str, str]] = {}
+    commandlinks: ClassVar[dict[str, str]] = {}
 
     pattern_snippets: str
     pattern_bold_aster: str
@@ -56,6 +57,7 @@ class Markdown:
     pattern_uselink: str
     pattern_tablink: str
     pattern_filelink: str
+    pattern_commandlink: str
     pattern_quote: str
     pattern_url: str
     pattern_link: str
@@ -173,6 +175,13 @@ class Markdown:
             rf"(?:(?<=\s)|^)(?P<all>{fl}(?P<path>[^|]+)\|(?P<content>.+?){fl})(?=\s|$)"
         )
 
+        # Commandlink with special syntax args.commandlink + path + | + content + args.commandlink
+        cl = utils.escape_regex(args.commandlink)
+
+        Markdown.pattern_commandlink = (
+            rf"(?:(?<=\s)|^)(?P<all>{cl}(?P<path>[^|]+)\|(?P<content>.+?){cl})(?=\s|$)"
+        )
+
         # URLs with http:// | https:// | ftp:// | www.
         Markdown.pattern_url = (
             rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
@@ -280,6 +289,19 @@ class Markdown:
     def get_tablink_path(tablink_id: str) -> str | None:
         tablink_id = tablink_id.replace("tablink_", "")
         return Markdown.tablinks.get(tablink_id)
+
+    @staticmethod
+    def get_commandlink_id(path: str) -> str | None:
+        for id_, value in Markdown.commandlinks.items():
+            if value == path:
+                return id_
+
+        return None
+
+    @staticmethod
+    def get_commandlink_path(commandlink_id: str) -> str | None:
+        commandlink_id = commandlink_id.replace("commandlink_", "")
+        return Markdown.commandlinks.get(commandlink_id)
 
     def __init__(self, widget: Output) -> None:
         self.widget = widget
@@ -439,6 +461,9 @@ class Markdown:
         if self.enabled(who, "filelink"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_filelink, "filelink")
 
+        if self.enabled(who, "commandlink"):
+            self.do_format(start_ln, end_ln, who, Markdown.pattern_commandlink, "commandlink")
+
         if self.enabled(who, "link"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_link, "link")
 
@@ -521,6 +546,7 @@ class Markdown:
             url = ""
             fpath = ""
             tpath = ""
+            cpath = ""
 
             for item in reversed(items):
                 all_ = item.group("all")
@@ -538,6 +564,9 @@ class Markdown:
 
                 if tag == "tablink":
                     tpath = item.group("path")
+
+                if tag == "commandlink":
+                    cpath = item.group("path")
 
                 search_col = 0
 
@@ -600,6 +629,15 @@ class Markdown:
                     Markdown.tablinks[t_id] = tpath
 
                 tag2 = f"{tag}_{t_id}"
+
+            if tag == "commandlink":
+                c_id = Markdown.get_commandlink_id(cpath)
+
+                if not c_id:
+                    c_id = f"path_{len(Markdown.commandlinks)}"
+                    Markdown.commandlinks[c_id] = cpath
+
+                tag2 = f"{tag}_{c_id}"
 
             for index_item in sorted_indices:
                 self.widget_delete(

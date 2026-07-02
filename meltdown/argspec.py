@@ -1056,6 +1056,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "commandlink",
+            type=str,
+            info="Special chars for command links",
+        )
+
+        self.add_argument(
             "tablink",
             type=str,
             info="Chars to use as tablink delimeters",
@@ -1495,6 +1501,13 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "markdown_commandlink",
+            type=str,
+            choices=self.markdown_choices,
+            info="Where to parse commandlink",
+        )
+
+        self.add_argument(
             "markdown_link",
             type=str,
             choices=self.markdown_choices,
@@ -1682,6 +1695,12 @@ class ArgSpec:
             "filelink_effects",
             type=str,
             info=f"Effects to apply to file links. {self.effects_info}",
+        )
+
+        self.add_argument(
+            "commandlink_effects",
+            type=str,
+            info=f"Effects to apply to command links. {self.effects_info}",
         )
 
         self.add_argument(
