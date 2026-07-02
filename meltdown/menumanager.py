@@ -1,13 +1,11 @@
 # Standard
 import tkinter as tk
 from typing import Any
-from pathlib import Path
 
 # Modules
 from .app import app
 from .config import config
 from .menus import Menu
-from .paths import paths
 from .system_prompt import system_prompt
 from .parameters_prompt import parameters_prompt
 from .fragments_prompt import fragments_prompt

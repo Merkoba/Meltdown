@@ -626,7 +626,9 @@ class Output(tk.Text):
             self.tag_bind("url", "<ButtonRelease-1>", lambda e: self.on_url_click(e))
 
         if args.email_menu:
-            self.tag_bind("email", "<ButtonRelease-1>", lambda e: self.on_email_click(e))
+            self.tag_bind(
+                "email", "<ButtonRelease-1>", lambda e: self.on_email_click(e)
+            )
 
         if args.link_menu:
             self.tag_bind("link", "<ButtonRelease-1>", lambda e: self.on_link_click(e))

@@ -222,6 +222,14 @@ Action: store_false
 
 ---
 
+### no-email-menu
+
+Don't show a menu when clicking emails
+
+Action: store_false
+
+---
+
 ### no-url-menu
 
 Don't show a menu when clicking URLs
@@ -2240,6 +2248,18 @@ Type: str
 
 ---
 
+### markdown-email
+
+Markdown mode for emails
+
+Default: "both"
+
+Choices: "user", "ai", "both", "none"
+
+Type: str
+
+---
+
 ### markdown-url
 
 Markdown mode for URLs
@@ -2633,6 +2653,16 @@ Type: str
 ### list-effects
 
 Effects to apply to list characters on the left. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+
+Default: "color"
+
+Type: str
+
+---
+
+### email-effects
+
+Effects to apply to emails. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
 
 Default: "color"
 
