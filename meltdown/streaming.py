@@ -1135,6 +1135,7 @@ class StreamHandler:
         system = prompt.get("system", "")
         parameters = prompt.get("parameters", "")
         fragments = prompt.get("fragments", "")
+        characters = prompt.get("characters", "")
         all_models = self.models.get_models()
 
         if not all_models:
@@ -1155,6 +1156,8 @@ class StreamHandler:
         filesctrl.add_system(system or config.system)
         filesctrl.add_fragments(fragments or config.fragments)
         filesctrl.add_parameters(parameters or config.parameters)
+        filesctrl.add_characters(characters or config.characters)
+        filesctrl.add_files(prompt.get("files", []))
 
         for m in models:
             if m.startswith("Script ("):

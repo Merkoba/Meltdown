@@ -20,6 +20,7 @@ class Files:
         self.systems_list: list[str] = []
         self.fragments_list: list[str] = []
         self.parameters_list: list[str] = []
+        self.characters_list: list[str] = []
         self.files_list: list[str] = []
 
         self.models_loaded = False
@@ -27,6 +28,7 @@ class Files:
         self.systems_loaded = False
         self.fragments_loaded = False
         self.parameters_loaded = False
+        self.characters_loaded = False
         self.files_loaded = False
 
     def save(self, path: Path, dictionary: Any) -> None:
@@ -87,6 +89,15 @@ class Files:
 
     def remove_fragments(self, text: str) -> None:
         self.remove_from_list("fragments", text)
+
+    def add_characters(self, text: str) -> None:
+        if text == config.default_characters:
+            return
+
+        self.add_to_list("characters", text)
+
+    def remove_characters(self, text: str) -> None:
+        self.remove_from_list("characters", text)
 
     def add_parameters(self, text: str) -> None:
         if text == config.default_parameters:

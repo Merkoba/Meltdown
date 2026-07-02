@@ -103,6 +103,7 @@ class Paths:
         self.systems = Path(self.data_dir, "systems.json")
         self.parameters = Path(self.data_dir, "parameters.json")
         self.fragments = Path(self.data_dir, "fragments.json")
+        self.characters = Path(self.data_dir, "characters.json")
         self.memory = Path(self.data_dir, "memory.json")
         self.data = Path(self.data_dir, "data.json")
         self.memories = Path(self.data_dir, "memories")
