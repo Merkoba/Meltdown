@@ -23,7 +23,7 @@ class FragmentsPrompt:
             "fragments",
             app.lang("title_fragments"),
             lambda a: self.action(a),
-            value=config.get_auto("fragments"),
+            value=config.fragments,
             start_maximized=maxed,
             on_right_click=self.on_right_click,
             commands=cmds,
@@ -62,14 +62,28 @@ class FragmentsPrompt:
         menu.show(event)
 
     def reset(self, textbox: TextBox) -> None:
-        config.set("fragments", "auto")
+        config.reset_one("fragments")
         value = config.get_default("fragments")
         textbox.set_text(value)
         textbox.focus_end()
 
     def show_info(self) -> None:
+        information = """Fragments are pieces of the system prompt you can inject.
+
+For instance if you want to keep a generic and neutral system prompt, but sometimes you make coding questions, you can inject the 'code' fragment by using [[code]].
+
+For instance a prompt can look like:
+
+[[code]] show me an example of recursion
+
+This will use the default system prompt but will append what you defined under [[code]] in the Fragments editor.
+
+You can inject multiple fragments in the same prompt.
+
+Fragments can also be added to the System Prompt."""
+
         Dialog.show_msgbox(
-            app.lang("title_information"), app.lang("fragments_information")
+            app.lang("title_information"), information
         )
 
 

@@ -80,9 +80,6 @@ class Files:
         self.remove_from_list("systems", text)
 
     def add_fragments(self, text: str) -> None:
-        if text == "auto":
-            return
-
         if text == config.default_fragments:
             return
 

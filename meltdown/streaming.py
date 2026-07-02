@@ -39,6 +39,7 @@ from .filecontrol import filecontrol
 from .modelcontrol import modelcontrol
 from .system_prompt import system_prompt
 from .job import Job, PromptArg
+from .characters import characters
 
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
@@ -81,6 +82,9 @@ class StreamHandler:
         if tabconvo.tab.mode == "ignore":
             return None
 
+        ai_name = job.ai_name or config.name_ai
+        ai_avatar = job.ai_avatar or config.avatar_ai
+
         log_dict: dict[str, Any] = {}
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
@@ -92,6 +96,8 @@ class StreamHandler:
         log_dict["temperature"] = config.temperature
         log_dict["prepend"] = job.prepend
         log_dict["append"] = job.append
+        log_dict["ai_name"] = ai_name
+        log_dict["ai_avatar"] = ai_avatar
 
         # Temporary
         log_dict["ai"] = ""
@@ -105,6 +111,12 @@ class StreamHandler:
         elif config.system:
             system = system_prompt.get_system(prompt_text)
             messages.append({"role": "system", "content": system})
+
+        character = characters.get_character(ai_name)
+
+        if character:
+            char_info = f"The following is the description/character/personality of {ai_name}:\n\n{character}"
+            messages.append({"role": "system", "content": char_info})
 
         if config.memory_tool == "yes":
             try:
@@ -927,9 +939,9 @@ class StreamHandler:
                     hasattr(tool_call.function, "arguments")
                     and tool_call.function.arguments
                 ):
-                    tool_calls_buffer[str_index]["function"]["arguments"] += (
-                        tool_call.function.arguments
-                    )
+                    tool_calls_buffer[str_index]["function"][
+                        "arguments"
+                    ] += tool_call.function.arguments
 
         return has_new
 

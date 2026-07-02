@@ -68,8 +68,22 @@ class ParametersPrompt:
         textbox.focus_end()
 
     def show_info(self) -> None:
+        information = """Parameters for the models.
+
+The format is TOML:
+
+stream = true
+presence_penalty = 1.5
+stop = ["\\n\\n", "User:"]
+logit_bias = {"50256" = -100, "11234" = 10}
+
+[response_format]
+type = "json_object"
+
+Consult documentation or an AI on how and when to use this."""
+
         Dialog.show_msgbox(
-            app.lang("title_information"), app.lang("parameters_information")
+            app.lang("title_information"), information
         )
 
 

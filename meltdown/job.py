@@ -33,6 +33,8 @@ class Job:
         self.prepend = prompt.get("prepend", None)
         self.append = prompt.get("append", None)
         self.title = prompt.get("title", "")
+        self.ai_name = prompt.get("ai_name", "")
+        self.ai_avatar = prompt.get("ai_avatar", "")
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True

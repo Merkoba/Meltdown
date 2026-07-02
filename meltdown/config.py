@@ -20,7 +20,8 @@ class Config:
         self.model_changed_by_user = False
 
         self.default_system = app.lang("config_system")
-        self.default_fragments = app.lang("config_fragments")
+        self.default_fragments = ""
+        self.default_characters = ""
         self.default_parameters = ""
         self.default_avatar_user = "🥶"
         self.default_avatar_ai = "🫠"
@@ -43,7 +44,8 @@ class Config:
         self.default_theme = "grey"
 
         self.system = "auto"
-        self.fragments = "auto"
+        self.fragments = ""
+        self.characters = ""
         self.parameters = ""
         self.models = self.default_models
         self.name_user = self.default_name_user
@@ -79,6 +81,7 @@ class Config:
             "avatar_user",
             "avatar_ai",
             "fragments",
+            "characters",
             "parameters",
         ]
 
@@ -88,7 +91,6 @@ class Config:
 
         self.auto_keys = [
             "system",
-            "fragments",
         ]
 
         self.tools = [

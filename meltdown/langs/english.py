@@ -17,43 +17,6 @@ class LanguageEnglish(Language):
             "No need to greet me, just answer.\n"
             "But elaborate as much as you need."
         )
-        self.config_fragments = (
-            "[[code]]\n"
-            "Use python for scripts.\n"
-            "Use snake case.\n"
-            "Don't add semicolons.\n"
-            "\n"
-            "[[news]]\n"
-            "Fetch news from BBC.\n"
-            "Avoid paywalled sites.\n"
-            "News in spanish is ok.\n"
-        )
-        self.fragments_information = """Fragments are pieces of the system prompt you can inject.
-
-For instance if you want to keep a generic and neutral system prompt, but sometimes you make coding questions, you can inject the 'code' fragment by using [[code]].
-
-For instance a prompt can look like:
-
-[[code]] show me an example of recursion
-
-This will use the default system prompt but will append what you defined under [[code]] in the Fragments editor.
-
-You can inject multiple fragments in the same prompt.
-
-Fragments can also be added to the System Prompt."""
-        self.parameters_information = """Parameters for the models.
-
-The format is TOML:
-
-stream = true
-presence_penalty = 1.5
-stop = ["\\n\\n", "User:"]
-logit_bias = {"50256" = -100, "11234" = 10}
-
-[response_format]
-type = "json_object"
-
-Consult documentation or an AI on how and when to use this."""
         self.arg_help_prompt = "I need help!"
         self.arg_explain_prompt = "Explain ((words))"
         self.arg_elaborate_prompt = "Elaborate on ((words))"
@@ -100,6 +63,7 @@ Consult documentation or an AI on how and when to use this."""
         self.menu_system = "System"
         self.menu_fragments = "Fragments"
         self.menu_parameters = "Parameters"
+        self.menu_characters = "Characters"
         self.menu_configs = "Configs"
         self.menu_sessions = "Sessions"
         self.menu_logs = "Logs"
@@ -182,6 +146,7 @@ Consult documentation or an AI on how and when to use this."""
         self.title_information = "Information"
         self.title_system_prompt = "System Prompt"
         self.title_fragments = "Fragments"
+        self.title_characters = "Characters"
         self.title_parameters = "Parameters"
         self.title_logs_menu = "Logs Menu"
         self.title_sessions_menu = "Sessions Menu"
