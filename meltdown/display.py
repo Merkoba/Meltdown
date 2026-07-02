@@ -421,7 +421,7 @@ class Display:
         if not tabconvo:
             return
 
-        self.print("\n".join(app.uselinks))
+        self.print("\n".join(app.uselinks), do_format=True)
 
     def get_current_tab(self) -> Tab | None:
         if hasattr(self, "current_tab_object"):

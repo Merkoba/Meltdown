@@ -1546,6 +1546,16 @@ Type: str
 
 ---
 
+### scriptlink
+
+Special chars for script links
+
+Default: "@$"
+
+Type: str
+
+---
+
 ### tablink
 
 Chars to use as tablink delimeters
@@ -2215,6 +2225,18 @@ Type: str
 ### markdown-tablink
 
 Markdown mode for text between tab markers
+
+Default: "ai"
+
+Choices: "user", "ai", "both", "none"
+
+Type: str
+
+---
+
+### markdown-scriptlink
+
+Markdown mode for text between script markers
 
 Default: "ai"
 
