@@ -577,7 +577,7 @@ class Table(tk.Frame):
                     highlightthickness=0,
                     padx=6,
                     pady=4,
-                    cursor="arrow" if is_header else "xterm",
+                    cursor="hand2" if is_header else "xterm",
                 )
 
                 t.insert("1.0", "\n".join(lines))

@@ -149,7 +149,7 @@ class Widgets:
         self.upload_button = widgetutils.make_button(
             frame_data_buttons,
             app.lang("btn_upload"),
-            lambda: upload.service_picker(mode="markdown", service="melt"),
+            lambda: upload.upload_picker(mode="markdown"),
         )
 
         ToolTip(self.upload_button, app.lang("tip_upload_button"))

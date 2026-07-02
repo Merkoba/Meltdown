@@ -1330,36 +1330,15 @@ class CommandSpec:
 
         self.add_cmd(
             "upload",
-            f"Open the upload menu to send the conversation to a service. {self.upload_info}",
-            lambda a=None: upload.service_picker(mode=a),
+            f"Open the upload menu to send the conversation to Melt. {self.upload_info}",
+            lambda a=None: upload.upload_picker(mode=a),
             type=str,
         )
 
         self.add_cmd(
             "uploadfull",
             f"Start a full comprehensive upload process for the conversation. {self.upload_info}",
-            lambda a=None: upload.service_picker(mode=a, full=True),
-            type=str,
-        )
-
-        self.add_cmd(
-            "uploadharambe",
-            f"Upload the conversation directly to the Harambe hosting service. {self.upload_info}",
-            lambda a=None: upload.service_picker(mode=a, service="harambe"),
-            type=str,
-        )
-
-        self.add_cmd(
-            "uploadrentry",
-            f"Upload the conversation directly to the Rentry hosting service. {self.upload_info}",
-            lambda a=None: upload.service_picker(mode=a, service="rentry"),
-            type=str,
-        )
-
-        self.add_cmd(
-            "uploadmelt",
-            f"Upload the conversation directly to the Melt hosting service. {self.upload_info}",
-            lambda a=None: upload.service_picker(mode=a, service="melt"),
+            lambda a=None: upload.upload_picker(mode=a, full=True),
             type=str,
         )
 
