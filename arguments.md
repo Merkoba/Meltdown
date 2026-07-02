@@ -2860,14 +2860,6 @@ Type: str
 
 ---
 
-### upload-privacy
-
-Default upload privacy to use directly (public or private)
-
-Type: str
-
----
-
 ### no-upload-prompts
 
 Don't include the user prompts in the uploads
