@@ -42,6 +42,7 @@ class Item:
             append=data.get("append", None),
             tokens_per_second=data.get("tokens_per_second", None),
             input_tokens=data.get("input_tokens", None),
+            show_prompt=data.get("show_prompt", True),
         )
 
     def __init__(
@@ -64,6 +65,7 @@ class Item:
         append: str | None,
         tokens_per_second: float | None,
         input_tokens: int | None = None,
+        show_prompt: bool = True,
     ) -> None:
         if id_ and (id_ != "no_id"):
             self.id = id_
@@ -87,6 +89,7 @@ class Item:
         self.append = append
         self.tokens_per_second = tokens_per_second
         self.input_tokens = input_tokens
+        self.show_prompt = show_prompt
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -108,6 +111,7 @@ class Item:
             "append": self.append,
             "tokens_per_second": self.tokens_per_second,
             "input_tokens": self.input_tokens,
+            "show_prompt": self.show_prompt,
         }
 
     def get_id(self) -> str:
@@ -185,17 +189,18 @@ class Conversation:
             has_user = bool(item.user) or bool(item.files)
 
             if has_user:
-                display.prompt(
-                    "user",
-                    item.user,
-                    tab_id=tab.tab_id,
-                    to_bottom=False,
-                    files=item.files,
-                    model=item.model,
-                )
+                if item.show_prompt:
+                    display.prompt(
+                        "user",
+                        item.user,
+                        tab_id=tab.tab_id,
+                        to_bottom=False,
+                        files=item.files,
+                        model=item.model,
+                    )
 
-                if replay:
-                    display.format_text(tab.tab_id)
+                    if replay:
+                        display.format_text(tab.tab_id)
 
             if item.ai or (not has_user):
                 display.prompt(

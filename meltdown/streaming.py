@@ -95,6 +95,7 @@ class StreamHandler:
         log_dict["append"] = job.append
         log_dict["name_ai"] = job.name_ai
         log_dict["avatar_ai"] = job.avatar_ai
+        log_dict["show_prompt"] = job.show_prompt
 
         # Temporary
         log_dict["ai"] = ""
