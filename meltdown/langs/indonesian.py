@@ -271,7 +271,6 @@ Konsultasikan dengan dokumentasi atau AI tentang cara dan kapan menggunakan ini.
         self.color_contrast = "Kontras"
         self.intro_welcome = "Selamat datang di"
         self.intro_write = "Tulis `prompt` dan tekan Enter."
-        self.intro_about = "Ketik /about untuk mempelajari lebih lanjut."
         self.uselink_1 = "Apa kabar?"
         self.uselink_2 = "Tunjukkan fungsi python"
         self.uselink_3 = "Buat tabel -| dengan data acak"

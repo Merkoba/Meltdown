@@ -133,7 +133,7 @@ class App:
         self.intro = [
             f"{app.lang('intro_welcome')} {title}.",
             app.lang("intro_write"),
-            app.lang("intro_about"),
+            "$^/about|/about$^ - $^/help|/help$^ - $^/portrait|/portrait$^",
         ]
 
         ul = args.uselink

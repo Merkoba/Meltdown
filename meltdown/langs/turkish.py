@@ -271,7 +271,6 @@ Bunu nasıl ve ne zaman kullanacağınız konusunda belgelere veya bir yapay zek
         self.color_contrast = "Kontrast"
         self.intro_welcome = "Hoş geldiniz"
         self.intro_write = "Bir `istem` yazın ve Enter'a basın."
-        self.intro_about = "Daha fazlası için /about yazın."
         self.uselink_1 = "Nasılsın?"
         self.uselink_2 = "Bana bir python işlevi göster"
         self.uselink_3 = "Rastgele verilerle bir -| tablosu yap"

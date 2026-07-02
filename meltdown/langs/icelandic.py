@@ -271,7 +271,6 @@ Ráðfærðu þig við skjöl eða gervigreind um hvernig og hvenær á að nota
         self.color_contrast = "Andstæða"
         self.intro_welcome = "Velkomin/n í"
         self.intro_write = "Skrifaðu kvaðningu (`prompt`) og ýttu á Enter."
-        self.intro_about = "Sláðu inn /about til að læra meira."
         self.uselink_1 = "Hvernig hefurðu það?"
         self.uselink_2 = "Sýndu mér python fall"
         self.uselink_3 = "Búðu til -| töflu með slembigögnum"

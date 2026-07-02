@@ -271,7 +271,6 @@ Tham khảo tài liệu hoặc AI về cách và khi nào sử dụng điều n�
         self.color_contrast = "Tương phản"
         self.intro_welcome = "Chào mừng đến với"
         self.intro_write = "Viết `lời nhắc` và nhấn Enter."
-        self.intro_about = "Nhập /about để tìm hiểu thêm."
         self.uselink_1 = "Bạn khỏe không?"
         self.uselink_2 = "Cho tôi xem một hàm python"
         self.uselink_3 = "Tạo bảng -| với dữ liệu ngẫu nhiên"

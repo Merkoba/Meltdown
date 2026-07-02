@@ -271,7 +271,6 @@ Konsultieren Sie die Dokumentation oder eine KI, wie und wann Sie dies verwenden
         self.color_contrast = "Kontrast"
         self.intro_welcome = "Willkommen bei"
         self.intro_write = "Schreibe einen `prompt` und drücke Enter."
-        self.intro_about = "Tippe /about, um mehr zu erfahren."
         self.uselink_1 = "Wie geht es dir?"
         self.uselink_2 = "Zeig mir eine Python-Funktion"
         self.uselink_3 = "Erstelle eine -| Tabelle mit zufälligen Daten"

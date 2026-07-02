@@ -271,7 +271,6 @@ Katso dokumentaatiosta tai tekoälyltä ohjeet tämän käyttöön."""
         self.color_contrast = "Kontrasti"
         self.intro_welcome = "Tervetuloa"
         self.intro_write = 'Kirjoita "kehote" ja paina Enter.'
-        self.intro_about = "Kirjoita /about saadaksesi lisätietoja."
         self.uselink_1 = "Mitä kuuluu?"
         self.uselink_2 = "Näytä minulle python-funktio"
         self.uselink_3 = "Tee -| taulukko satunnaisilla tiedoilla"

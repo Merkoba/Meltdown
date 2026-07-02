@@ -271,7 +271,6 @@ Konsulter dokumentationen eller en AI om hvordan og hvornår du skal bruge dette
         self.color_contrast = "Kontrast"
         self.intro_welcome = "Velkommen til"
         self.intro_write = 'Skriv en "prompt", og tryk på Enter.'
-        self.intro_about = "Skriv /about for at lære mere."
         self.uselink_1 = "Hvordan har du det?"
         self.uselink_2 = "Vis mig en python-funktion"
         self.uselink_3 = "Lav en -| tabel med tilfældige data"

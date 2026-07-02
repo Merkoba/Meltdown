@@ -275,9 +275,6 @@ Consult documentation or an AI on how and when to use this."""
         self.color_contrast = "Contrast"
         self.intro_welcome = "Welcome to"
         self.intro_write = "Write a `prompt` and press Enter."
-        self.intro_about = (
-            "$^/about|/about$^ - $^/help|/help$^ - $^/portrait|/portrait$^"
-        )
         self.uselink_1 = "How are you?"
         self.uselink_2 = "Show me a python function"
         self.uselink_3 = "Make a -| table with random data"

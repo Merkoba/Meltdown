@@ -268,7 +268,6 @@ Qillqakunata utaq AI nisqata tapukuy imayna chaymanta hayk'aq kayta llamk'achina
         self.color_contrast = "Chimpapurachiy"
         self.intro_welcome = "Allin hamusqa"
         self.intro_write = "Huk `prompt` qillqay hinaspa Enter ñit'iy."
-        self.intro_about = "/about qillqay astawan yachanaykipaq."
         self.uselink_1 = "Imaynallam kachkanki?"
         self.uselink_2 = "Huk python rurayta qawachiway"
         self.uselink_3 = "Huk -| qillqasqata ruway mayqin willakuykunawanpas"
