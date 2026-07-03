@@ -113,7 +113,7 @@ class StreamHandler:
         character = characters.get_character(job.name_ai)
 
         if character:
-            char_info = f"The following is the description/character/personality of `{job.name_ai}` (that's you):\n\n{character}"
+            char_info = f"Adopt the following persona and behavioral guidelines for all your responses:\n\n{character}"
             messages.append({"role": "system", "content": char_info})
 
         if config.memory_tool == "yes":
