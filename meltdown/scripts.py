@@ -671,6 +671,18 @@ if __name__ == "__main__":
                     if self.running_scripts.get(api.tab_id) == proc:
                         self.running_scripts.pop(api.tab_id, None)
 
+                    if proc.stdin:
+                        try:
+                            proc.stdin.close()
+                        except Exception:
+                            pass
+
+                    if proc.stdout:
+                        try:
+                            proc.stdout.close()
+                        except Exception:
+                            pass
+
             proc_thread = threading.Thread(target=run_subprocess, daemon=True)
             proc_thread.start()
 

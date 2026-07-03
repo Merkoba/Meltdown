@@ -241,7 +241,7 @@ class CommandSpec:
         self.add_cmd(
             "stop",
             "Immediately interrupt and stop the current AI response stream",
-            lambda a=None: models.stop_stream(),
+            lambda a=None: widgets.stop_stream(),
         )
 
         self.add_cmd(
