@@ -101,6 +101,7 @@ class Models:
         ]
 
         self.kimis: list[tuple[str, str]] = [
+            ("kimi-k2.7", "Kimi K2.7"),
             ("kimi-k2.6", "Kimi K2.6"),
             ("kimi-k2.5", "Kimi K2.5"),
             ("moonshot-v1-128k", "Moonshot 128K"),

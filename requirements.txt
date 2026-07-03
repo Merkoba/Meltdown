@@ -10,6 +10,7 @@ watchdog
 GitPython
 beautifulsoup4
 litellm
+tenacity
 pyspellchecker
 tkinterdnd2
 pypdf

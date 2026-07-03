@@ -74,6 +74,7 @@
           gitpython
           beautifulsoup4
           litellm
+          tenacity
           tkinter
           pyspellchecker
           xlib
