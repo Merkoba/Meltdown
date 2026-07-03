@@ -623,6 +623,8 @@ if __name__ == "__main__":
                     cmd = ["python3", str(proxy_path), str(script_path)]
 
             def run_subprocess() -> None:
+                proc = None
+
                 try:
                     proc = subprocess.Popen(
                         cmd,
@@ -668,20 +670,21 @@ if __name__ == "__main__":
                 except Exception as e:
                     utils.dprint(f"Error running script {name}: {e}")
                 finally:
-                    if self.running_scripts.get(api.tab_id) == proc:
-                        self.running_scripts.pop(api.tab_id, None)
+                    if proc:
+                        if self.running_scripts.get(api.tab_id) == proc:
+                            self.running_scripts.pop(api.tab_id, None)
 
-                    if proc.stdin:
-                        try:
-                            proc.stdin.close()
-                        except Exception:
-                            pass
+                        if proc.stdin:
+                            try:
+                                proc.stdin.close()
+                            except Exception:
+                                pass
 
-                    if proc.stdout:
-                        try:
-                            proc.stdout.close()
-                        except Exception:
-                            pass
+                        if proc.stdout:
+                            try:
+                                proc.stdout.close()
+                            except Exception:
+                                pass
 
             proc_thread = threading.Thread(target=run_subprocess, daemon=True)
             proc_thread.start()
