@@ -153,12 +153,8 @@ class AutoScroll:
     def update_text(self) -> None:
         from .display import display
 
-        tab = display.get_current_tab()
-
-        if not tab:
-            return
-
-        tab.get_bottom().autoscroll_button.set_text(self.get_text())
+        for tab in display.get_tabs():
+            tab.get_bottom().autoscroll_button.set_text(self.get_text())
 
     def get_text(self) -> str:
         a = self.delay - self.min_delay
