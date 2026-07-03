@@ -641,6 +641,45 @@ class Book(tk.Frame):
         self.check_hide_tabs()
         self.check_num_tabs_change()
 
+    def close_tabs(self, ids: list[str]) -> None:
+        pages_to_remove = []
+
+        for id_ in ids:
+            page = self.get_page_by_id(id_)
+
+            if page:
+                pages_to_remove.append(page)
+
+        if not pages_to_remove:
+            return
+
+        was_current = self.current_page in pages_to_remove
+        next_index = 0
+
+        if was_current and self.current_page:
+            try:
+                next_index = self.pages.index(self.current_page)
+            except ValueError:
+                pass
+
+        for page in pages_to_remove:
+            page.tab.frame.grid_forget()
+            page.content.grid_forget()
+            self.pages.remove(page)
+
+        if not self.pages:
+            self.current_page = None
+        elif was_current:
+            if next_index >= len(self.pages):
+                self.select(self.pages[-1].id)
+            else:
+                self.select(self.pages[next_index].id)
+
+        self.update_tab_columns()
+        self.discover()
+        self.check_hide_tabs()
+        self.check_num_tabs_change()
+
     def do_tab_drag(self, event: Any, page: Page) -> None:
         from .keyboard import keyboard
 

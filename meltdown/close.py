@@ -225,10 +225,29 @@ class Close:
         )
         Dialog.show_dialog(msg, cmds)
 
+    def close_tabs(self, tab_ids: list[str], make_empty: bool = True) -> None:
+        if not tab_ids:
+            return
+
+        valid_ids = [tid for tid in tab_ids if display.get_tab(tid)]
+
+        if not valid_ids:
+            return
+
+        display.book.close_tabs(valid_ids)
+
+        for tab_id in valid_ids:
+            display.remove_tab(tab_id)
+
+        display.update_current_tab()
+
+        if display.num_tabs() == 0:
+            if make_empty:
+                display.make_tab()
+
     def close_all(self, force: bool = False, make_empty: bool = True) -> None:
         def action() -> None:
-            for tab_id in display.tab_ids():
-                self.close(tab_id=tab_id, force=True, make_empty=make_empty)
+            self.close_tabs(display.tab_ids(), make_empty=make_empty)
 
         if force or (not args.confirm_close):
             action()
@@ -249,8 +268,7 @@ class Close:
             return
 
         def action() -> None:
-            for tab in tabs:
-                self.close(tab_id=tab.tab_id, force=True, make_empty=True)
+            self.close_tabs([t.tab_id for t in tabs], make_empty=True)
 
         if force or (not args.confirm_close):
             action()
@@ -266,8 +284,7 @@ class Close:
         tab_ids = self.get_other_tabs(tab_id)
 
         def action() -> None:
-            for tab_id in tab_ids:
-                self.close(tab_id, force=True)
+            self.close_tabs(tab_ids, make_empty=True)
 
         if force or (not args.confirm_close):
             action()
@@ -286,8 +303,7 @@ class Close:
             return
 
         def action() -> None:
-            for tab_id in tab_ids:
-                self.close(tab_id=tab_id, force=True)
+            self.close_tabs(tab_ids, make_empty=True)
 
         if force or (not args.confirm_close):
             action()
@@ -306,8 +322,7 @@ class Close:
             return
 
         def action() -> None:
-            for tab_id in tab_ids:
-                self.close(tab_id=tab_id, force=True)
+            self.close_tabs(tab_ids, make_empty=True)
 
         if force or (not args.confirm_close):
             action()
@@ -326,8 +341,7 @@ class Close:
             return
 
         def action() -> None:
-            for tab_id in tab_ids:
-                self.close(tab_id=tab_id, force=True)
+            self.close_tabs(tab_ids, make_empty=True)
 
         if force or (not args.confirm_close):
             action()
@@ -346,8 +360,7 @@ class Close:
             return
 
         def action() -> None:
-            for tab_id in tab_ids:
-                self.close(tab_id=tab_id, force=True)
+            self.close_tabs(tab_ids, make_empty=True)
 
         if force or (not args.confirm_close):
             action()
@@ -368,8 +381,7 @@ class Close:
             return
 
         def action() -> None:
-            for tab in tabs:
-                self.close(tab_id=tab.tab_id, force=True, make_empty=True)
+            self.close_tabs([t.tab_id for t in tabs], make_empty=True)
 
         if force or (not args.confirm_close):
             action()
@@ -385,9 +397,7 @@ class Close:
             return
 
         def action() -> None:
-            for tab in tabs:
-                self.close(tab_id=tab.tab_id, force=True, make_empty=True)
-
+            self.close_tabs([t.tab_id for t in tabs], make_empty=True)
             display.unpick()
 
         if force or (not args.confirm_close):
@@ -438,8 +448,7 @@ class Close:
             return
 
         def action() -> None:
-            for tab in tabs:
-                self.close(tab_id=tab.tab_id, force=True, make_empty=True)
+            self.close_tabs([t.tab_id for t in tabs], make_empty=True)
 
         if force:
             action()
