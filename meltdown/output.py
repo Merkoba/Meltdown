@@ -574,7 +574,10 @@ class Output(tk.Text):
             self.deselect_all()
             self.on_commandlink_click(event)
 
-        self.tag_bind("promptlink", "<ButtonRelease-1>", lambda e: on_promptlink_click(e))
+        self.tag_bind(
+            "promptlink", "<ButtonRelease-1>", lambda e: on_promptlink_click(e)
+        )
+
         self.tag_bind("tablink", "<ButtonRelease-1>", lambda e: on_tablink_click(e))
         self.tag_bind("filelink", "<ButtonRelease-1>", lambda e: on_filelink_click(e))
 

@@ -1518,8 +1518,6 @@ Type: str
 
 Add a custom uselink to the intro
 
-Default: "%@"
-
 Action: append
 
 Type: str
@@ -1528,7 +1526,7 @@ Type: str
 
 ### filelink
 
-Special chars for file links
+Chars to use as filelink delimeters
 
 Default: "$$"
 
@@ -1538,7 +1536,7 @@ Type: str
 
 ### commandlink
 
-Special chars for command links
+Chars to use as commandlink delimeters
 
 Default: "$^"
 
@@ -1548,7 +1546,7 @@ Type: str
 
 ### scriptlink
 
-Special chars for script links
+Chars to use as scriptlink delimeters
 
 Default: "@$"
 
@@ -1561,6 +1559,16 @@ Type: str
 Chars to use as tablink delimeters
 
 Default: "%|"
+
+Type: str
+
+---
+
+### promptlink
+
+Chars to use as promptlink delimeters
+
+Default: "%@"
 
 Type: str
 
@@ -2318,6 +2326,18 @@ Type: str
 
 ---
 
+### markdown-promptlink
+
+Where to parse promptlink
+
+Default: "ai"
+
+Choices: "user", "ai", "both", "none"
+
+Type: str
+
+---
+
 ### markdown-link
 
 Markdown mode for links like [Click here](https://example.com)
@@ -2602,9 +2622,9 @@ Type: str
 
 ---
 
-### uselink-effects
+### promptlink-effects
 
-Effects to apply to uselinks. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
+Effects to apply to promptlinks. bold, italic, color, underline, monospace. Separated by _, for example: "bold_color"
 
 Default: "color"
 

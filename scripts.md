@@ -163,6 +163,46 @@ Get the absolute path to the logs directory, suitable for storing text logs.
 
 ---
 
+### make_commandlink
+
+`make_commandlink(self, command: 'str', label: 'str') -> 'str'`
+
+Make a commandlink for the given command and label
+
+---
+
+### make_filelink
+
+`make_filelink(self, path: 'str', label: 'str') -> 'str'`
+
+Make a filelink for the given path and label
+
+---
+
+### make_promptlink
+
+`make_promptlink(self, prompt: 'str', label: 'str') -> 'str'`
+
+Make a promptlink for the given text
+
+---
+
+### make_scriptlink
+
+`make_scriptlink(self, script_name: 'str', label: 'str') -> 'str'`
+
+Make a scriptlink for the given script_name and label
+
+---
+
+### make_tablink
+
+`make_tablink(self, tab_id: 'str', label: 'str') -> 'str'`
+
+Make a tablink for the given tab_id and label
+
+---
+
 ### message
 
 `message(self, text: 'str') -> 'None'`
@@ -330,13 +370,3 @@ Upload text to Melt and get the URL and password
 Use `api.print(text)` to show results.
 
 Use `api.echo(text)` for temporary or progress-related messages.
-
-Don't add linebreaks to prints.
-
-When saving documents, images, or other files, the absolute path must be printed for the user.
-
-To make a uselink use: %​@Some prompt text%​@
-
-To make a filelink use: $​$/some/file.txt|Label$​$
-
-To make a tablink use: %​|Conversation ID|Label%​|To make a commandlink use: $​^Command|Label$​^To make a scriptlink use: @​$Script Name|Label@​$
