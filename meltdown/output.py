@@ -691,6 +691,7 @@ class Output(tk.Text):
 
         self.gestures = Gestures(self, self, self.on_right_click)
         self.bind("<Button-1>", lambda e: self.on_click_custom(e))
+        self.bind("<Shift-Button-1>", lambda e: self.focus_set())
         self.bind("<B1-Motion>", lambda e: self.on_drag_custom(e))
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
         self.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
@@ -2106,7 +2107,7 @@ class Output(tk.Text):
             self.scroll_action(*self.last_scroll_args)
 
     def on_scrollbar_click(self) -> None:
-        self.on_click()
+        app.hide_all()
         autoscroll.stop(check=True)
 
     def on_scrollbar_release(self) -> None:
