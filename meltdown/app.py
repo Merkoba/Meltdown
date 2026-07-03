@@ -133,10 +133,10 @@ class App:
         self.intro = [
             f"{app.lang('intro_welcome')} {title}.",
             app.lang("intro_write"),
-            "$^/about|/about$^ - $^/help|/help$^ - $^/portrait|/portrait$^",
+            f"{utils.make_commandlink('/about')} - {utils.make_commandlink('/help')} - {utils.make_commandlink('/portrait')}",
         ]
 
-        self.uselinks = [utils.make_promptlink(prompt, prompt) for prompt in uselinks]
+        self.uselinks = [utils.make_promptlink(prompt) for prompt in uselinks]
 
     def setup(self, time_started: float) -> None:
 

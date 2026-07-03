@@ -941,32 +941,47 @@ class Utils:
         mid_index = len(text) // 2
         return text[:mid_index] + "\u200b" + text[mid_index:]
 
-    def make_promptlink(self, prompt: str, label: str) -> str:
+    def make_promptlink(self, prompt: str, label: str = "") -> str:
         from .args import args
+
+        if not label:
+            label = prompt
 
         pl = args.promptlink
         return f"{pl}{prompt}{pl}{label}{pl}"
 
-    def make_filelink(self, path: str, label: str) -> str:
+    def make_filelink(self, path: str, label: str = "") -> str:
         from .args import args
+
+        if not label:
+            label = path
 
         fl = args.filelink
         return f"{fl}{path}{fl}{label}{fl}"
 
-    def make_tablink(self, tab_id: str, label: str) -> str:
+    def make_tablink(self, tab_id: str, label: str = "") -> str:
         from .args import args
+
+        if not label:
+            label = tab_id
 
         tl = args.tablink
         return f"{tl}{tab_id}{tl}{label}{tl}"
 
-    def make_commandlink(self, command: str, label: str) -> str:
+    def make_commandlink(self, command: str, label: str = "") -> str:
         from .args import args
+
+        if not label:
+            label = command
 
         cl = args.commandlink
         return f"{cl}{command}{cl}{label}{cl}"
 
-    def make_scriptlink(self, script_name: str, label: str) -> str:
+    def make_scriptlink(self, script_name: str, label: str = "") -> str:
         from .args import args
+
+        if not label:
+            label = script_name
 
         sl = args.scriptlink
         return f"{sl}{script_name}{sl}{label}{sl}"
