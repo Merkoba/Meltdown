@@ -419,6 +419,26 @@ class MeltdownAPI:
         """Fork the current tab into a new tab"""
         app.root.after(0, lambda: display.fork_tab(self.tab_id, text=text))
 
+    def make_promptlink(self, prompt: str, label: str) -> str:
+        """Make a promptlink for the given text"""
+        return utils.make_promptlink(prompt, label)
+
+    def make_filelink(self, path: str, label: str) -> str:
+        """Make a filelink for the given path and label"""
+        return utils.make_filelink(path, label)
+
+    def make_tablink(self, tab_id: str, label: str) -> str:
+        """Make a tablink for the given tab_id and label"""
+        return utils.make_tablink(tab_id, label)
+
+    def make_commandlink(self, command: str, label: str) -> str:
+        """Make a commandlink for the given command and label"""
+        return utils.make_commandlink(command, label)
+
+    def make_scriptlink(self, script_name: str, label: str) -> str:
+        """Make a scriptlink for the given script_name and label"""
+        return utils.make_scriptlink(script_name, label)
+
 
 class Scripts:
     def __init__(self) -> None:
@@ -753,19 +773,6 @@ if __name__ == "__main__":
             text += (
                 "Use `api.echo(text)` for temporary or progress-related messages.\n\n"
             )
-
-            text += "Don't add linebreaks to prints.\n\n"
-            text += "When saving documents, images, or other files, the absolute path must be printed for the user.\n\n"
-            ul = utils.mix_invisible(args.uselink)
-            text += f"To make a uselink use: {ul}Some prompt text{ul}\n\n"
-            fl = utils.mix_invisible(args.filelink)
-            text += f"To make a filelink use: {fl}/some/file.txt|Label{fl}\n\n"
-            tl = utils.mix_invisible(args.tablink)
-            text += f"To make a tablink use: {tl}Conversation ID|Label{tl}"
-            cl = utils.mix_invisible(args.commandlink)
-            text += f"To make a commandlink use: {cl}Command|Label{cl}"
-            sl = utils.mix_invisible(args.scriptlink)
-            text += f"To make a scriptlink use: {sl}Script Name|Label{sl}"
 
         text = text.strip()
 

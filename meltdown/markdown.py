@@ -49,6 +49,7 @@ class Markdown:
     tablinks: ClassVar[dict[str, str]] = {}
     commandlinks: ClassVar[dict[str, str]] = {}
     scriptlinks: ClassVar[dict[str, str]] = {}
+    promptlinks: ClassVar[dict[str, str]] = {}
 
     pattern_snippets: str
     pattern_bold_aster: str
@@ -56,7 +57,7 @@ class Markdown:
     pattern_italic_aster: str
     pattern_italic_under: str
     pattern_highlight: str
-    pattern_uselink: str
+    pattern_promptlink: str
     pattern_tablink: str
     pattern_filelink: str
     pattern_commandlink: str
@@ -161,33 +162,35 @@ class Markdown:
         # Allow optional leading whitespace before closing backticks to support indented fences.
         Markdown.pattern_snippets = rf"^{opt_m_resp}\s*(?P<fence>{tick}{{3,}})(?P<language>[^`\n]*)(?:\n|(?P=fence))(?=(?P<content>(?:(?![ \t]*(?P=fence))[^{tick}\n]+|\n|(?!^{opt_m_resp}\s*(?P=fence)){tick}+|(?!(?P=fence)[^{tick}])(?P=fence))*))(?P=content)\s*(?:(?P=fence)|$)\s*$"
 
-        # Uselink with the special chars
-        Markdown.pattern_uselink = char_regex_1(args.uselink)
+        # Promptlink with special syntax args.promptlink + path + args.promptlink + content + args.promptlink
+        pl = utils.escape_regex(args.promptlink)
 
-        # Tablink with special syntax args.tablink + id + | + content + args.tablink
+        Markdown.pattern_promptlink = rf"(?:(?<=\s)|^)(?P<all>{pl}(?P<path>.+?){pl}(?P<content>.+?){pl})(?=[\s.,!?]|$)"
+
+        # Tablink with special syntax args.tablink + id + args.tablink + content + args.tablink
         tl = utils.escape_regex(args.tablink)
 
-        Markdown.pattern_tablink = rf"(?:(?<=\s)|^)(?P<all>{tl}(?P<path>[^|]+)\|(?P<content>.+?){tl})(?=[\s.,!?]|$)"
+        Markdown.pattern_tablink = rf"(?:(?<=\s)|^)(?P<all>{tl}(?P<path>.+?){tl}(?P<content>.+?){tl})(?=[\s.,!?]|$)"
 
-        # Filelink with special syntax args.filelink + path + | + content + args.filelink
+        # Filelink with special syntax args.filelink + path + args.filelink + content + args.filelink
         fl = utils.escape_regex(args.filelink)
 
-        Markdown.pattern_filelink = rf"(?:(?<=\s)|^)(?P<all>{fl}(?P<path>[^|]+)\|(?P<content>.+?){fl})(?=[\s.,!?]|$)"
+        Markdown.pattern_filelink = rf"(?:(?<=\s)|^)(?P<all>{fl}(?P<path>.+?){fl}(?P<content>.+?){fl})(?=[\s.,!?]|$)"
 
-        # Commandlink with special syntax args.commandlink + path + | + content + args.commandlink
+        # Commandlink with special syntax args.commandlink + path + args.commandlink + content + args.commandlink
         cl = utils.escape_regex(args.commandlink)
 
-        Markdown.pattern_commandlink = rf"(?:(?<=\s)|^)(?P<all>{cl}(?P<path>[^|]+)\|(?P<content>.+?){cl})(?=[\s.,!?]|$)"
+        Markdown.pattern_commandlink = rf"(?:(?<=\s)|^)(?P<all>{cl}(?P<path>.+?){cl}(?P<content>.+?){cl})(?=[\s.,!?]|$)"
 
         # URLs with http:// | https:// | ftp:// | www.
         Markdown.pattern_url = (
             rf"(?:(?<=\s)|^)(?P<all>(?P<content>({protocols})([^\s]+?)))(?=\s|$)"
         )
 
-        # Scriptlink with special syntax args.scriptlink + path + | + content + args.scriptlink
+        # Scriptlink with special syntax args.scriptlink + path + args.scriptlink + content + args.scriptlink
         sl = utils.escape_regex(args.scriptlink)
 
-        Markdown.pattern_scriptlink = rf"(?:(?<=\s)|^)(?P<all>{sl}(?P<path>[^|]+)\|(?P<content>.+?){sl})(?=[\s.,!?]|$)"
+        Markdown.pattern_scriptlink = rf"(?:(?<=\s)|^)(?P<all>{sl}(?P<path>.+?){sl}(?P<content>.+?){sl})(?=[\s.,!?]|$)"
 
         # Email
         Markdown.pattern_email = r"(?:(?<=\s)|^)(?P<all>(?P<content>[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+))(?=[\s.,!?]|$)"
@@ -265,6 +268,19 @@ class Markdown:
     def get_url(url_id: str) -> str | None:
         url_id = url_id.replace("link_", "")
         return Markdown.urls.get(url_id)
+
+    @staticmethod
+    def get_promptlink_id(path: str) -> str | None:
+        for id_, value in Markdown.promptlinks.items():
+            if value == path:
+                return id_
+
+        return None
+
+    @staticmethod
+    def get_promptlink_path(promptlink_id: str) -> str | None:
+        promptlink_id = promptlink_id.replace("promptlink_", "")
+        return Markdown.promptlinks.get(promptlink_id)
 
     @staticmethod
     def get_filelink_id(path: str) -> str | None:
@@ -470,7 +486,7 @@ class Markdown:
         if self.enabled(who, "quote"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_quote, "quote", True)
 
-        self.do_format(start_ln, end_ln, who, Markdown.pattern_uselink, "uselink")
+        self.do_format(start_ln, end_ln, who, Markdown.pattern_promptlink, "promptlink")
         self.do_format(start_ln, end_ln, who, Markdown.pattern_tablink, "tablink")
 
         if self.enabled(who, "filelink"):
@@ -592,6 +608,16 @@ class Markdown:
                         Markdown.filelinks[f_id] = fpath
 
                     tag2 = f"{tag}_{f_id}"
+
+                if tag == "promptlink":
+                    ppath = item.group("path")
+                    p_id = Markdown.get_promptlink_id(ppath)
+
+                    if not p_id:
+                        p_id = f"path_{len(Markdown.promptlinks)}"
+                        Markdown.promptlinks[p_id] = ppath
+
+                    tag2 = f"{tag}_{p_id}"
 
                 if tag == "tablink":
                     tpath = item.group("path")

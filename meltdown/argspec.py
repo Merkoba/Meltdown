@@ -1058,25 +1058,31 @@ class ArgSpec:
         self.add_argument(
             "filelink",
             type=str,
-            info="Special chars for file links",
+            info="Chars to use as filelink delimeters",
         )
 
         self.add_argument(
             "commandlink",
             type=str,
-            info="Special chars for command links",
+            info="Chars to use as commandlink delimeters",
         )
 
         self.add_argument(
             "scriptlink",
             type=str,
-            info="Special chars for script links",
+            info="Chars to use as scriptlink delimeters",
         )
 
         self.add_argument(
             "tablink",
             type=str,
             info="Chars to use as tablink delimeters",
+        )
+
+        self.add_argument(
+            "promptlink",
+            type=str,
+            info="Chars to use as promptlink delimeters",
         )
 
         self.add_argument(
@@ -1534,6 +1540,13 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "markdown_promptlink",
+            type=str,
+            choices=self.markdown_choices,
+            info="Where to parse promptlink",
+        )
+
+        self.add_argument(
             "markdown_link",
             type=str,
             choices=self.markdown_choices,
@@ -1712,9 +1725,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "uselink_effects",
+            "promptlink_effects",
             type=str,
-            info=f"Effects to apply to uselinks. {self.effects_info}",
+            info=f"Effects to apply to promptlinks. {self.effects_info}",
         )
 
         self.add_argument(

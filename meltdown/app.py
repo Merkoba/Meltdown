@@ -136,8 +136,7 @@ class App:
             "$^/about|/about$^ - $^/help|/help$^ - $^/portrait|/portrait$^",
         ]
 
-        ul = args.uselink
-        self.uselinks = [f"{ul}{prompt}{ul}" for prompt in uselinks]
+        self.uselinks = [utils.make_promptlink(prompt, prompt) for prompt in uselinks]
 
     def setup(self, time_started: float) -> None:
 

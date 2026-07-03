@@ -166,6 +166,7 @@ class Args:
         self.markdown_bold_asterisk = "ai"
         self.markdown_bold_underscore = "ai"
         self.markdown_tablink = "ai"
+        self.markdown_promptlink = "ai"
         self.markdown_filelink = "ai"
         self.markdown_commandlink = "ai"
         self.markdown_scriptlink = "ai"
@@ -189,7 +190,7 @@ class Args:
         self.italic_effects = "italic_color"
         self.highlight_effects = "color"
         self.highlight_2_effects = "background"
-        self.uselink_effects = "color"
+        self.promptlink_effects = "color"
         self.quote_effects = "color"
         self.list_effects = "color"
         self.email_effects = "color"
@@ -395,7 +396,7 @@ class Args:
         self.recent_file_add = True
         self.drop_file_add = True
         self.drag_and_drop = True
-        self.uselink = "%@"
+        self.promptlink = "%@"
         self.tablink = "%|"
         self.filelink = "$$"
         self.commandlink = "$^"
@@ -728,6 +729,7 @@ class Args:
             "markdown_bold_asterisk",
             "markdown_bold_underscore",
             "markdown_tablink",
+            "markdown_promptlink",
             "markdown_filelink",
             "markdown_commandlink",
             "markdown_scriptlink",
@@ -783,7 +785,7 @@ class Args:
             "italic_effects",
             "highlight_effects",
             "highlight_2_effects",
-            "uselink_effects",
+            "promptlink_effects",
             "quote_effects",
             "list_effects",
             "email_effects",

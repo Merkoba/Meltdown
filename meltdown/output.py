@@ -554,9 +554,9 @@ class Output(tk.Text):
             for tag in self.word_tags:
                 self.tag_bind(tag, "<ButtonRelease-1>", lambda e: on_tag_click(e))
 
-        def on_uselink_click(event: Any) -> None:
+        def on_promptlink_click(event: Any) -> None:
             self.deselect_all()
-            self.uselink_click(event)
+            self.promptlink_click(event)
 
         def on_tablink_click(event: Any) -> None:
             self.deselect_all()
@@ -574,7 +574,7 @@ class Output(tk.Text):
             self.deselect_all()
             self.on_commandlink_click(event)
 
-        self.tag_bind("uselink", "<ButtonRelease-1>", lambda e: on_uselink_click(e))
+        self.tag_bind("promptlink", "<ButtonRelease-1>", lambda e: on_promptlink_click(e))
         self.tag_bind("tablink", "<ButtonRelease-1>", lambda e: on_tablink_click(e))
         self.tag_bind("filelink", "<ButtonRelease-1>", lambda e: on_filelink_click(e))
 
@@ -806,6 +806,12 @@ class Output(tk.Text):
             "email",
             "url",
             "path",
+            "link",
+            "promptlink",
+            "tablink",
+            "filelink",
+            "commandlink",
+            "scriptlink",
             "name_user",
             "name_ai",
             "response_delimiter",
@@ -1319,6 +1325,17 @@ class Output(tk.Text):
 
         return None
 
+    def get_promptlink_path(self, event: Any) -> str | None:
+        from .markdown import Markdown
+
+        tags = event.widget.tag_names(tk.CURRENT)
+        link_tag = next((tag for tag in tags if tag.startswith("promptlink_")), None)
+
+        if link_tag:
+            return Markdown.get_promptlink_path(link_tag)
+
+        return None
+
     def get_tablink_path(self, event: Any) -> str | None:
         from .markdown import Markdown
 
@@ -1362,7 +1379,7 @@ class Output(tk.Text):
             "path",
             "link",
             "list",
-            "uselink",
+            "promptlink",
             "tablink",
             "filelink",
             "commandlink",
@@ -1583,7 +1600,7 @@ class Output(tk.Text):
                 or any(
                     tag
                     in [
-                        "uselink",
+                        "promptlink",
                         "tablink",
                         "filelink",
                         "commandlink",
@@ -1984,7 +2001,7 @@ class Output(tk.Text):
         self.add_effects("email")
         self.add_effects("url")
         self.add_effects("link")
-        self.add_effects("uselink")
+        self.add_effects("promptlink")
         self.add_effects("tablink")
         self.add_effects("filelink")
         self.add_effects("commandlink")
@@ -2199,10 +2216,10 @@ class Output(tk.Text):
 
         menumanager.url_menu.show(event)
 
-    def uselink_click(self, event: Any) -> None:
+    def promptlink_click(self, event: Any) -> None:
         from .models import models
 
-        text = self.get_tagwords("uselink", event).strip()
+        text = self.get_promptlink_path(event)
 
         if not text:
             return
