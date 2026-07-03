@@ -32,7 +32,10 @@ class ListFiles:
 
         for item in files:
             size = item.stat().st_size / 1024
-            items.append(utils.make_filelink(item, item.name) + f" - {size:.1f} KB")
+
+            items.append(
+                utils.make_filelink(str(item), item.name) + f" - {size:.1f} KB"
+            )
 
         if items:
             display.print("\n".join(items), do_format=True)
