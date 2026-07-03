@@ -15,7 +15,14 @@ class ListFiles:
     def __init__(self) -> None:
         pass
 
-    def list_dir(self, directory: Path, title: str, query: str | None = None, extensions: list[str] | None = None, max_depth: int | None = None) -> None:
+    def list_dir(
+        self,
+        directory: Path,
+        title: str,
+        query: str | None = None,
+        extensions: list[str] | None = None,
+        max_depth: int | None = None,
+    ) -> None:
         if not directory.exists():
             display.print(f"Directory not found: {directory}")
             return
@@ -48,7 +55,8 @@ class ListFiles:
             size = item.stat().st_size / 1024
 
             items.append(
-                utils.make_filelink(str(item), str(item.relative_to(directory))) + f" - {size:.1f} KB"
+                utils.make_filelink(str(item), str(item.relative_to(directory)))
+                + f" - {size:.1f} KB"
             )
 
         if items:
@@ -57,8 +65,17 @@ class ListFiles:
             display.print("No files found.")
 
     def list_scripts(self, query: str | None = None) -> None:
-        self.list_dir(paths.scripts, "Scripts (User)", query, extensions=["py"], max_depth=1)
-        self.list_dir(Path(app.here, "scripts"), "Scripts (Default)", query, extensions=["py"], max_depth=1)
+        self.list_dir(
+            paths.scripts, "Scripts (User)", query, extensions=["py"], max_depth=1
+        )
+
+        self.list_dir(
+            Path(app.here, "scripts"),
+            "Scripts (Default)",
+            query,
+            extensions=["py"],
+            max_depth=1,
+        )
 
     def list_images(self, query: str | None = None) -> None:
         self.list_dir(paths.images, "Images", query)
