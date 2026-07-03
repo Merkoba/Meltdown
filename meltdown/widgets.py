@@ -33,6 +33,7 @@ from .widgetutils import widgetutils
 from .combobux import ComboBux
 from .logs import logs
 from .upload import upload
+from .scripts import scripts
 
 
 ListBox = (FileBox, ModelBox)
@@ -626,10 +627,8 @@ class Widgets:
         widget.state(["disabled"])  # type: ignore
 
     def stop_stream(self) -> None:
-        from .display import display
-
-        display.to_bottom()
         models.stop_stream()
+        scripts.stop_script()
 
     def copy(self, key: str, text: str | None = None) -> None:
         widget = self.get_widget(key)
@@ -742,7 +741,9 @@ class Widgets:
         if display.select_active_tab():
             return
 
-        if models.streaming:
+        is_scripting = display.current_tab in scripts.running_scripts
+
+        if models.streaming or is_scripting:
             self.stop_stream()
             return
 

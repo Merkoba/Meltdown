@@ -983,10 +983,13 @@ class App:
         from .models import models
         from .widgets import widgets
         from .display import display
+        from .scripts import scripts
 
         is_current_streaming = display.current_tab in models.streaming_tabs
+        is_current_scripting = display.current_tab in scripts.running_scripts
+        is_busy = is_current_streaming or is_current_scripting
 
-        if is_current_streaming:
+        if is_busy:
             if not self.streaming:
                 self.streaming = True
                 self.stop_requested = False

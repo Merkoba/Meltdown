@@ -355,8 +355,15 @@ class MeltdownAPI:
         """
 
         def action() -> None:
+            old_id = self.tab_id
+
             if display.new_tab(title, position):
                 self.tab_id = display.current_tab
+                proc = scripts.running_scripts.get(old_id)
+
+                if proc:
+                    scripts.running_scripts.pop(old_id, None)
+                    scripts.running_scripts[self.tab_id] = proc
 
         app.root.after(0, action)
 
@@ -414,6 +421,9 @@ class MeltdownAPI:
 
 
 class Scripts:
+    def __init__(self) -> None:
+        self.running_scripts: dict[str, Any] = {}
+
     def get_script_path(self, name: str, folder: Path | None = None) -> Path | None:
         if folder is None:
             folder = paths.scripts
@@ -522,6 +532,7 @@ if __name__ == "__main__":
             return
 
         api = MeltdownAPI(app, name)
+        self.stop_script(api.tab_id)
         flake_path = script_path.parent / "flake.nix"
         shell_path = script_path.parent / "shell.nix"
         clean_env = os.environ.copy()
@@ -624,6 +635,8 @@ if __name__ == "__main__":
                         bufsize=1,
                     )
 
+                    self.running_scripts[api.tab_id] = proc
+
                     if proc.stdout is None or proc.stdin is None:
                         return
 
@@ -654,6 +667,9 @@ if __name__ == "__main__":
 
                 except Exception as e:
                     utils.dprint(f"Error running script {name}: {e}")
+                finally:
+                    if self.running_scripts.get(api.tab_id) == proc:
+                        self.running_scripts.pop(api.tab_id, None)
 
             proc_thread = threading.Thread(target=run_subprocess, daemon=True)
             proc_thread.start()
@@ -807,6 +823,25 @@ if __name__ == "__main__":
                 pass
 
         return is_script
+
+    def stop_script(self, tab_id: str | None = None) -> None:
+        if not tab_id:
+            tab_id = display.current_tab
+
+        proc = self.running_scripts.get(tab_id)
+
+        if proc:
+            try:
+                proc.terminate()
+            except Exception:
+                pass
+
+            try:
+                proc.kill()
+            except Exception:
+                pass
+
+            self.running_scripts.pop(tab_id, None)
 
 
 scripts = Scripts()
