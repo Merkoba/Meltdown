@@ -1226,6 +1226,7 @@ class Display:
 
         if args.tab_highlight:
             self.book.remove_highlight(tab_id)
+
             if not models.streaming:
                 app.border_effect_off()
 
