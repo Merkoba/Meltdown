@@ -1866,7 +1866,7 @@ class Display:
 
         if ptab:
             pname = ptab.page.name
-            ans = f"Tab: {args.tablink}{tid}|{pname}{args.tablink}"
+            ans = utils.make_tablink(tid, pname)
         else:
             ans = f"Tab: {short_id} (Not found)"
 
