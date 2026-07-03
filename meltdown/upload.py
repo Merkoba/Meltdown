@@ -208,7 +208,6 @@ class Upload:
         tab_id: str | None = None,
         mode: str = "all",
         format_: str = "markdown",
-        public: bool = False,
         title: str = "",
         include_prompts: bool | None = None,
         include_thoughts: bool | None = None,
@@ -216,10 +215,34 @@ class Upload:
         if not tab_id:
             tab_id = display.current_tab
 
+        text = self.get_text(mode, format_, include_prompts, include_thoughts, tab_id)
+
+        if not text:
+            return
+
+        try:
+            Melt(
+                text=text,
+                title=title,
+                tab_id=tab_id,
+                after_upload=self.after_upload,
+                timeout=60,
+            )
+        except Exception as e:
+            utils.error(e)
+
+    def get_text(
+        self,
+        mode: str = "all",
+        format_: str = "markdown",
+        include_prompts: bool | None = None,
+        include_thoughts: bool | None = None,
+        tab_id: str | None = None,
+    ) -> str:
         tabconvo = display.get_tab_convo(tab_id)
 
         if not tabconvo:
-            return
+            return ""
 
         text = display.get_selected_text(tab_id)
 
@@ -230,7 +253,7 @@ class Upload:
                 if raw_text:
                     text = raw_text
                 else:
-                    return
+                    return ""
 
         if include_prompts is None:
             include_prompts = args.upload_prompts
@@ -276,16 +299,7 @@ class Upload:
 
                 text = logs.markdown_details(text, tabconvo.convo, include_title=False)
 
-        try:
-            Melt(
-                text=text,
-                title=title,
-                tab_id=tab_id,
-                after_upload=self.after_upload,
-                timeout=60,
-            )
-        except Exception as e:
-            utils.error(e)
+        return text
 
     def upload_text(
         self,

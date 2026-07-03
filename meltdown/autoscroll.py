@@ -20,26 +20,34 @@ class AutoScroll:
     def setup(self) -> None:
         self.delay = utils.clamp(args.autoscroll_delay, self.min_delay, self.max_delay)
 
-    def start(self, direction: str | None = None, delay: int | None = None) -> None:
+    def start(
+        self,
+        direction: str | None = None,
+        delay: int | None = None,
+        tab_id: str | None = None,
+    ) -> None:
         if self.timer_start:
             app.root.after_cancel(self.timer_start)
             self.timer_start = ""
 
         def action() -> None:
-            self.do_start(direction)
+            self.do_start(direction, tab_id=tab_id)
 
         if delay:
             self.timer_start = app.root.after(delay, lambda: action())
         else:
             action()
 
-    def do_start(self, direction: str | None = None) -> None:
+    def do_start(self, direction: str | None = None, tab_id: str | None = None) -> None:
         from .display import display
 
         if self.enabled:
             return
 
-        tab = display.get_current_tab()
+        if tab_id:
+            tab = display.get_tab(tab_id)
+        else:
+            tab = display.get_current_tab()
 
         if not tab:
             return
@@ -62,7 +70,7 @@ class AutoScroll:
         tab.get_output().auto_bottom = False
         self.schedule_autoscroll()
 
-    def stop(self, check: bool = False) -> None:
+    def stop(self, check: bool = False, tab_id: str | None = None) -> None:
         from .display import display
 
         if check:
@@ -81,7 +89,11 @@ class AutoScroll:
             return
 
         self.enabled = False
-        tab = display.get_current_tab()
+
+        if tab_id:
+            tab = display.get_tab(tab_id)
+        else:
+            tab = display.get_current_tab()
 
         if not tab:
             return

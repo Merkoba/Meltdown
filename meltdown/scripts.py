@@ -25,6 +25,7 @@ from .formats import formats
 from .commands import commands
 from .files import files
 from .upload import upload
+from .autoscroll import autoscroll
 
 
 class MeltdownAPI:
@@ -316,8 +317,22 @@ class MeltdownAPI:
         app.root.after(0, show_dialog)
         return result_queue.get()
 
-    def upload(self, title: str, text: str) -> dict[str, str]:
-        """Upload text to Melt and get the URL and password"""
+    def upload(
+        self,
+        title: str,
+        text: str = "",
+        mode: str = "all",
+        format_: str = "markdown",
+        include_prompt: bool = True,
+        include_thoughts: bool = False,
+    ) -> dict[str, str]:
+        """Upload text to Melt and get the URL and password
+        If given text it will upload that directly else it uses the conversation
+        mode can be 'all' or 'first' or 'last' in terms of messages
+        format_ can  be 'markdown' or 'text' or 'json' or 'raw'
+        include_prompt controls whether the user prompt is included
+        include_thoughts controls whether the AI thoughts are included
+        """
         result_queue: queue.Queue[dict[str, str]] = queue.Queue()
 
         def after(url: str, password: str, tab_id: str) -> None:
@@ -325,6 +340,18 @@ class MeltdownAPI:
 
         def fail() -> None:
             result_queue.put({"url": "", "password": ""})
+
+        if not text:
+            text = upload.get_text(
+                mode=mode,
+                format_=format_,
+                include_prompts=include_prompt,
+                include_thoughts=include_thoughts,
+                tab_id=self.tab_id,
+            )
+
+        if not text:
+            return {"url": "", "password": ""}
 
         upload.upload_text(title, text, after, fail)
         return result_queue.get()
@@ -366,6 +393,24 @@ class MeltdownAPI:
                     scripts.running_scripts[self.tab_id] = proc
 
         app.root.after(0, action)
+
+    def start_autoscroll(
+        self, direction: str = "down", delay: int | None = None
+    ) -> None:
+        """Start autoscroll in the script's tab
+        Direction can be "up" or "down"
+        Delay controls the speed, the higher it is the slower it will scroll
+        """
+        app.root.after(
+            0,
+            lambda: autoscroll.start(
+                direction=direction, delay=delay, tab_id=self.tab_id
+            ),
+        )
+
+    def stop_autoscroll(self) -> None:
+        """Stop autoscroll in the script's tab"""
+        app.root.after(0, lambda: autoscroll.stop(tab_id=self.tab_id))
 
     def msgbox(self, title: str, text: str) -> None:
         """Show a message box with the given title and text"""
