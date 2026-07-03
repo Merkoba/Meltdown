@@ -1362,13 +1362,14 @@ class Markdown:
         for line in lines:
             if line == shared.think_token_start:
                 in_think = True
-            elif line == shared.think_token_end:
+            elif line == shared.think_token_end and in_think:
                 in_think = False
             elif in_think:
                 for match in re.finditer(r"`+", line):
                     max_backticks = max(max_backticks, len(match.group(0)))
 
         fence = "`" * max(3, max_backticks + 1)
+        currently_in_think = False
 
         for i, line in enumerate(lines):
             if line == shared.think_token_start:
@@ -1379,7 +1380,8 @@ class Markdown:
 
                 start_index = len(new_lines) - 1
                 started = True
-            elif line == shared.think_token_end:
+                currently_in_think = True
+            elif line == shared.think_token_end and currently_in_think:
                 if started and (not content):
                     no_think = True
 
@@ -1397,6 +1399,7 @@ class Markdown:
                 new_lines.append(token)
                 end_index = len(new_lines) - 1
                 ended = True
+                currently_in_think = False
             else:
                 if started and (not ended):
                     if not content and line.strip() == "":
