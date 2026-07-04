@@ -7,10 +7,11 @@ from .utils import utils
 
 
 class AutoScrollJob:
-    def __init__(self, tab_id: str, delay: int | None = None) -> None:
+    def __init__(self, tab_id: str, delay: int | None = None, persistent: bool = False) -> None:
         self.tab_id = tab_id
         self.enabled = False
         self.direction = "down"
+        self.persistent = persistent
         self.timer_start: str | None = None
         self.timer_check: str | None = None
 
@@ -68,6 +69,7 @@ class AutoScroll:
         start_delay: int | None = None,
         delay: int | None = None,
         tab_id: str | None = None,
+        persistent: bool = False,
     ) -> None:
         tab_id = self.get_tab_id(tab_id)
 
@@ -83,7 +85,7 @@ class AutoScroll:
             if old_job.timer_check:
                 app.root.after_cancel(old_job.timer_check)
 
-        job = AutoScrollJob(tab_id, delay=delay)
+        job = AutoScrollJob(tab_id, delay=delay, persistent=persistent)
         self.jobs[tab_id] = job
         self.update_text(tab_id=tab_id)
 
@@ -118,10 +120,12 @@ class AutoScroll:
 
         if direction == "up":
             if tab.get_output().yview()[0] <= 0.0001:
-                return
+                if not job.persistent:
+                    return
         elif direction == "down":
             if tab.get_output().is_at_bottom():
-                return
+                if not job.persistent:
+                    return
         else:
             return
 
@@ -131,7 +135,7 @@ class AutoScroll:
         tab.get_output().auto_bottom = False
         self.schedule_autoscroll(tab_id=tab_id)
 
-    def stop(self, check: bool = False, tab_id: str | None = None) -> None:
+    def stop(self, check: bool = False, tab_id: str | None = None, force: bool = False) -> None:
         from .display import display
 
         if check:
@@ -144,6 +148,9 @@ class AutoScroll:
             return
 
         job = self.get_job(tab_id)
+
+        if job.persistent and (not force):
+            return
 
         if job.timer_start:
             app.root.after_cancel(job.timer_start)
@@ -164,7 +171,7 @@ class AutoScroll:
 
         tab.get_bottom().on_autoscroll_disabled()
 
-    def toggle(self, direction: str | None = None, tab_id: str | None = None) -> None:
+    def toggle(self, direction: str | None = None, tab_id: str | None = None, force: bool = False) -> None:
         tab_id = self.get_tab_id(tab_id)
 
         if not tab_id:
@@ -180,7 +187,7 @@ class AutoScroll:
                 job.direction = direction
                 return
 
-            self.stop(tab_id=tab_id)
+            self.stop(tab_id=tab_id, force=force)
         else:
             self.start(direction=direction, tab_id=tab_id)
 
@@ -196,6 +203,21 @@ class AutoScroll:
 
         if not job.enabled:
             return
+
+        tab = display.get_tab(tab_id)
+
+        if not tab:
+            return
+
+        if job.persistent:
+            if job.direction == "up":
+                if tab.get_output().yview()[0] <= 0.0001:
+                    self.schedule_autoscroll(tab_id=tab_id)
+                    return
+            elif job.direction == "down":
+                if tab.get_output().is_at_bottom():
+                    self.schedule_autoscroll(tab_id=tab_id)
+                    return
 
         if job.direction == "up":
             display.scroll_up(tab_id=tab_id, is_autoscroll=True)

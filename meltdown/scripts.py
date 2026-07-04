@@ -399,11 +399,13 @@ class MeltdownAPI:
         direction: str = "down",
         start_delay: int | None = None,
         delay: int | None = None,
+        persistent: bool = False,
     ) -> None:
         """Start autoscroll in the script's tab
         Direction can be "up" or "down"
         Start delay is the time in milliseconds to wait before starting autoscroll
         Delay is the time in milliseconds between scroll steps
+        If persistent is True, autoscroll will not stop when reaching boundaries or when scrolled
         """
         app.root.after(
             0,
@@ -412,12 +414,13 @@ class MeltdownAPI:
                 start_delay=start_delay,
                 delay=delay,
                 tab_id=self.tab_id,
+                persistent=persistent,
             ),
         )
 
     def stop_autoscroll(self) -> None:
         """Stop autoscroll in the script's tab"""
-        app.root.after(0, lambda: autoscroll.stop(tab_id=self.tab_id))
+        app.root.after(0, lambda: autoscroll.stop(tab_id=self.tab_id, force=True))
 
     def msgbox(self, title: str, text: str) -> None:
         """Show a message box with the given title and text"""

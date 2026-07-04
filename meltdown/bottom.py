@@ -50,7 +50,7 @@ class Bottom(tk.Frame):
         self.autoscroll_button = ButtonBox(
             self,
             text=autoscroll.get_text(tab_id),
-            command=self.autoscroll_down,
+            command=lambda a: self.autoscroll_down(True),
             style="alt",
         )
 
@@ -188,8 +188,8 @@ class Bottom(tk.Frame):
     def autoscroll_up(self) -> None:
         autoscroll.toggle("up", tab_id=self.tab_id)
 
-    def autoscroll_down(self) -> None:
-        autoscroll.toggle("down", tab_id=self.tab_id)
+    def autoscroll_down(self, force: bool = False) -> None:
+        autoscroll.toggle("down", tab_id=self.tab_id, force=force)
 
     def check_enabled(self) -> bool:
         return self.visible and self.buttons_enabled and app.exists()

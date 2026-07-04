@@ -1205,7 +1205,7 @@ class CommandSpec:
         self.add_cmd(
             "autoscroll",
             "Toggle the automatic scrolling behavior for new incoming text",
-            lambda a=None: autoscroll.toggle(a),
+            lambda a=None: autoscroll.toggle(a, force=True),
             extra=self.autoscroll,
             type=str,
         )
@@ -1225,9 +1225,17 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "autoscrollhard",
+            "Auto scroll in persistent mode so it keeps being active",
+            lambda a=None: autoscroll.start(a, persistent=True),
+            extra=self.autoscroll,
+            type=str,
+        )
+
+        self.add_cmd(
             "autoscrollstop",
             "Force stop the automatic scrolling behavior",
-            lambda a=None: autoscroll.stop(),
+            lambda a=None: autoscroll.stop(force=True),
         )
 
         self.add_cmd(
