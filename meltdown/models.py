@@ -128,6 +128,20 @@ class Models:
         self.stream_handler = StreamHandler(self)
         self.tools.setup_tools()
 
+        self.title_prompt = (
+            "You are a strict tab title generator for a chat interface. "
+            "Your ONLY task is to generate a concise label for the user's input.\n\n"
+            "STRICT RULES:\n"
+            "- Output ONLY plain alphanumeric text.\n"
+            "- Maximum length is 5 words.\n"
+            "- Use the exact same language as the user's input.\n"
+            "- Focus strictly on the core subject or question asked.\n"
+            "- Do not answer questions; only label them.\n"
+            "- Never use markdown, quotes, formatting, or punctuation.\n\n"
+            "Example Input: Why is the sky blue and how does light scatter?\n"
+            "Example Output: Sky Color and Light Scattering"
+        )
+
     def debug_print(self, message: str) -> None:
         if not args.debug:
             return
