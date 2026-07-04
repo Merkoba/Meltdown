@@ -13,7 +13,10 @@ class AutoScrollJob:
         self.direction = "down"
         self.timer_start: str | None = None
         self.timer_check: str | None = None
-        self.delay = utils.clamp(delay or args.autoscroll_delay, AutoScroll.min_delay, AutoScroll.max_delay)
+
+        self.delay = utils.clamp(
+            delay or args.autoscroll_delay, AutoScroll.min_delay, AutoScroll.max_delay
+        )
 
 
 class AutoScroll:
