@@ -33,6 +33,14 @@ It returns the selected option's value or None
 
 ---
 
+### clear
+
+`clear(self) -> 'None'`
+
+Clear the conversation in the script's tab
+
+---
+
 ### command
 
 `command(self, cmd: 'str' = '', argument: 'str | None' = None) -> 'None'`
