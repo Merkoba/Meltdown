@@ -31,7 +31,6 @@ from .console import console
 from .listener import listener
 from .tasks import tasks
 from .memory import memory
-from .autoscroll import autoscroll
 from .variables import variables
 from .lockets import lockets
 from .spellcheck import spellcheck
@@ -68,7 +67,6 @@ def main() -> None:
     config.load()
     app.prepare()
     widgets.make()
-    autoscroll.setup()
     models.setup()
     display.make()
     session.load()

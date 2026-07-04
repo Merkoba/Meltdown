@@ -814,6 +814,7 @@ class Display:
         if tab.mode != "ignore":
             session.remove(tab.conversation_id)
 
+        autoscroll.remove(tab_id)
         del self.tabs[tab_id]
 
     def check_scroll_buttons(self, tab_id: str | None = None) -> None:
