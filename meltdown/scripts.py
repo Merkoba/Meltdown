@@ -494,7 +494,7 @@ class MeltdownAPI:
     def log(
         self, format_: str = "text", thoughts: str = "auto", silent: bool = False
     ) -> str:
-        """Save a log file with the conversation"
+        """Save a log file with the conversation and get its path"
         format_ can be text, markdown, or json
         thoughts can be auto, on, off, or toggle
         If silent is True then it will not show feedback
