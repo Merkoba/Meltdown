@@ -48,6 +48,20 @@ class StreamHandler:
     def __init__(self, models: Models) -> None:
         self.models = models
 
+        self.title_prompt = (
+            "You are a strict tab title generator for a chat interface. "
+            "Your ONLY task is to generate a concise label for the user's input.\n\n"
+            "STRICT RULES:\n"
+            "- Output ONLY plain alphanumeric text.\n"
+            "- Maximum length is 5 words.\n"
+            "- Use the exact same language as the user's input.\n"
+            "- Focus strictly on the core subject or question asked.\n"
+            "- Do not answer questions; only label them.\n"
+            "- Never use markdown, quotes, formatting, or punctuation.\n\n"
+            "Example Input: Why is the sky blue and how does light scatter?\n"
+            "Example Output: Sky Color and Light Scattering"
+        )
+
     def prepare_stream(
         self,
         job: Job,
@@ -1242,7 +1256,7 @@ class StreamHandler:
             title_messages = [
                 {
                     "role": "system",
-                    "content": "Generate a short 1-8 word label that describes the TOPIC or SUBJECT of the user's request. Do not answer the question. Summarize what the conversation is about. Return ONLY the title, without quotes, explanations, or punctuation. Use the same language as the user's prompt. If it's a question don't answer what you think the answer or topic is, focus on what the question was.",
+                    "content": self.title_prompt,
                 },
                 {"role": "user", "content": prompt},
             ]
