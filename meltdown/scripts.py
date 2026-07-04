@@ -491,7 +491,9 @@ class MeltdownAPI:
         """Make a scriptlink for the given script_name and label"""
         return utils.make_scriptlink(script_name, label)
 
-    def log(self, format_: str = "text", thoughts: str = "auto", silent: bool = False) -> str:
+    def log(
+        self, format_: str = "text", thoughts: str = "auto", silent: bool = False
+    ) -> str:
         """Save a log file with the conversation"
         format_ can be text, markdown, or json
         thoughts can be auto, on, off, or toggle
@@ -500,13 +502,20 @@ class MeltdownAPI:
         saved_paths = []
 
         if format_ == "text":
-            saved_paths = logs.to_text(tab_id=self.tab_id, thoughts=thoughts, silent=silent)
+            saved_paths = logs.to_text(
+                tab_id=self.tab_id, thoughts=thoughts, silent=silent
+            )
         elif format_ == "markdown":
-            saved_paths = logs.to_markdown(tab_id=self.tab_id, thoughts=thoughts, silent=silent)
+            saved_paths = logs.to_markdown(
+                tab_id=self.tab_id, thoughts=thoughts, silent=silent
+            )
         elif format_ == "json":
-            saved_paths = logs.to_json(tab_id=self.tab_id, thoughts=thoughts, silent=silent)
+            saved_paths = logs.to_json(
+                tab_id=self.tab_id, thoughts=thoughts, silent=silent
+            )
 
         return saved_paths[0] if saved_paths else ""
+
 
 class Scripts:
     def __init__(self) -> None:

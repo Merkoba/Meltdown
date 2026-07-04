@@ -107,7 +107,14 @@ class Logs:
         return file_path
 
     def save_file(
-        self, text: str, name: str, ext: str, save_all: bool, overwrite: bool, mode: str, silent: bool = False
+        self,
+        text: str,
+        name: str,
+        ext: str,
+        save_all: bool,
+        overwrite: bool,
+        mode: str,
+        silent: bool = False,
     ) -> str:
         text = text.strip()
         file_path = self.get_save_path(paths.logs, name, ext, overwrite)
@@ -180,7 +187,13 @@ class Logs:
             name_ = name_[: shared.max_file_name_length].strip(" _")
 
             last_log = self.save_file(
-                content, name_, ext, save_all, overwrite=overwrite, mode=mode, silent=silent
+                content,
+                name_,
+                ext,
+                save_all,
+                overwrite=overwrite,
+                mode=mode,
+                silent=silent,
             )
 
             saved_paths.append(last_log)
@@ -274,7 +287,12 @@ class Logs:
         include_thoughts = self.include_thoughts(thoughts)
 
         return self.save(
-            "text", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts, silent=silent
+            "text",
+            save_all,
+            name,
+            tab_id=tab_id,
+            include_thoughts=include_thoughts,
+            silent=silent,
         )
 
     def to_json(
@@ -288,7 +306,12 @@ class Logs:
         include_thoughts = self.include_thoughts(thoughts)
 
         return self.save(
-            "json", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts, silent=silent
+            "json",
+            save_all,
+            name,
+            tab_id=tab_id,
+            include_thoughts=include_thoughts,
+            silent=silent,
         )
 
     def to_markdown(
@@ -302,7 +325,12 @@ class Logs:
         include_thoughts = self.include_thoughts(thoughts)
 
         return self.save(
-            "markdown", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts, silent=silent
+            "markdown",
+            save_all,
+            name,
+            tab_id=tab_id,
+            include_thoughts=include_thoughts,
+            silent=silent,
         )
 
     def get_text(
