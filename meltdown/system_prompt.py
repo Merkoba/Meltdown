@@ -83,11 +83,11 @@ class SystemPrompt:
         return "\n\n".join(utils.replace_keywords(x) for x in items)
 
     def frag_system(self, system: str | None = None) -> str:
-        if system is None:
+        if not system:
             system = config.get_auto("system")
 
-        system = system.strip()
-        return fragments.replace(str(system))
+        system = str(system).strip()
+        return fragments.replace(system)
 
 
 system_prompt = SystemPrompt()
