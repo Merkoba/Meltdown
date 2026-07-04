@@ -929,7 +929,9 @@ class Utils:
         return text + ". "
 
     def parse_toml(self, value: str) -> Any:
-        if not value.strip():
+        value = value.strip()
+
+        if not value:
             return {}
 
         try:

@@ -86,6 +86,7 @@ class SystemPrompt:
         if system is None:
             system = config.get_auto("system")
 
+        system = system.strip()
         return fragments.replace(str(system))
 
 
