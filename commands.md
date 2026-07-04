@@ -1082,6 +1082,14 @@ Optional up or down argument
 
 ---
 
+### autoscrollhard
+
+Auto scroll in persistent mode so it keeps being active
+
+Optional up or down argument
+
+---
+
 ### autoscrollstop
 
 Force stop the automatic scrolling behavior

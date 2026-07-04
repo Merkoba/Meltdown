@@ -4237,3 +4237,13 @@ Open the log file after creation
 Default: False
 
 Action: store_true
+
+---
+
+### hard-autoscroll
+
+Make autoscroll persistent by default
+
+Default: False
+
+Action: store_true

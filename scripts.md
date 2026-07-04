@@ -339,7 +339,7 @@ Sleep this amount of milliseconds before continuing
 
 ### start_autoscroll
 
-`start_autoscroll(self, direction: 'str' = 'down', start_delay: 'int | None' = None, delay: 'int | None' = None) -> 'None'`
+`start_autoscroll(self, direction: 'str' = 'down', start_delay: 'int | None' = None, delay: 'int | None' = None, persistent: 'bool' = False) -> 'None'`
 
 Start autoscroll in the script's tab
 
@@ -348,6 +348,8 @@ Direction can be "up" or "down"
 Start delay is the time in milliseconds to wait before starting autoscroll
 
 Delay is the time in milliseconds between scroll steps
+
+If persistent is True, autoscroll will not stop when reaching boundaries or when scrolled
 
 ---
 
