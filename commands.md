@@ -326,6 +326,24 @@ You can filter by text
 
 ---
 
+### running
+
+List all running scripts and their tab IDs
+
+---
+
+### stopscripts
+
+Stop all running scripts
+
+---
+
+### stopscript
+
+Stop a specific script by providing its tab ID
+
+---
+
 ### keyboard
 
 Show the documentation dialog for keyboard shortcuts
