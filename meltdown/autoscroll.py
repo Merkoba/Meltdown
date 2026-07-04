@@ -11,7 +11,7 @@ class AutoScrollJob:
         self.tab_id = tab_id
         self.enabled = False
         self.direction = "down"
-        self.persistent = persistent
+        self.persistent = persistent or args.hard_autoscroll
         self.timer_start: str | None = None
         self.timer_check: str | None = None
 

@@ -471,6 +471,7 @@ class Args:
         self.tables_wheel_horizontal_amount = 1
         self.snippets_wheel_vertical_amount = 1
         self.snippets_wheel_horizontal_amount = 1
+        self.hard_autoscroll = False
 
     def parse(self) -> None:
         self.fill_functions()
@@ -925,6 +926,7 @@ class Args:
             "tab_scroll_change",
             "tab_wheel_change",
             "open_log",
+            "hard_autoscroll",
         ]
 
         for n_item in normals:

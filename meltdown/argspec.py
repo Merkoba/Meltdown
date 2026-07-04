@@ -2752,3 +2752,9 @@ A signals file can look like this:
             action="store_true",
             info="Open the log file after creation",
         )
+
+        self.add_argument(
+            "hard_autoscroll",
+            action="store_true",
+            info="Make autoscroll persistent by default",
+        )
