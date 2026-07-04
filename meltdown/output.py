@@ -873,6 +873,24 @@ class Output(tk.Text):
         self.tag_add("dim", "1.0", tk.END)
         self.tag_raise("dim")
 
+        try:
+            for tag in [
+                "url",
+                "email",
+                "link",
+                "promptlink",
+                "tablink",
+                "filelink",
+                "commandlink",
+                "scriptlink",
+                "path",
+                "highlight_hover",
+                "hover_underline",
+            ]:
+                self.tag_configure(tag, underlinefg="#777777")
+        except tk.TclError:
+            pass
+
         for snippet in getattr(self, "snippets", []):
             if hasattr(snippet, "dim"):
                 snippet.dim()
@@ -884,6 +902,24 @@ class Output(tk.Text):
     def undim(self) -> None:
         self.configure(cursor="xterm")
         self.tag_remove("dim", "1.0", tk.END)
+
+        try:
+            for tag in [
+                "url",
+                "email",
+                "link",
+                "promptlink",
+                "tablink",
+                "filelink",
+                "commandlink",
+                "scriptlink",
+                "path",
+                "highlight_hover",
+                "hover_underline",
+            ]:
+                self.tag_configure(tag, underlinefg="")
+        except tk.TclError:
+            pass
 
         for snippet in getattr(self, "snippets", []):
             if hasattr(snippet, "undim"):
@@ -1994,7 +2030,10 @@ class Output(tk.Text):
             foreground=app.theme.output_selection_foreground,
         )
 
-        self.tag_configure("dim", foreground="#777777")
+        try:
+            self.tag_configure("dim", foreground="#777777", underlinefg="#777777")
+        except tk.TclError:
+            self.tag_configure("dim", foreground="#777777")
 
         self.add_effects("bold")
         self.add_effects("italic")
