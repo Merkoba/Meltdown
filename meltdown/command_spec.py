@@ -423,6 +423,26 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "running",
+            "List all running scripts and their tab IDs",
+            lambda a=None: scripts.show_running(),
+        )
+
+        self.add_cmd(
+            "stopscripts",
+            "Stop all running scripts",
+            lambda a=None: scripts.stop_all(),
+        )
+
+        self.add_cmd(
+            "stopscript",
+            "Stop a specific script by providing its tab ID",
+            lambda a=None: scripts.stop_script(a),
+            type=str,
+            arg_req=True,
+        )
+
+        self.add_cmd(
             "keyboard",
             "Show the documentation dialog for keyboard shortcuts",
             lambda a=None: app.show_help("keyboard", a),

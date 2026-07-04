@@ -945,5 +945,25 @@ if __name__ == "__main__":
 
             self.running_scripts.pop(tab_id, None)
 
+    def stop_all(self) -> None:
+        tab_ids = list(self.running_scripts.keys())
+
+        for tab_id in tab_ids:
+            self.stop_script(tab_id)
+
+    def show_running(self) -> None:
+        count = len(self.running_scripts)
+
+        if count == 0:
+            display.print("There are no running scripts.")
+            return
+
+        text = f"There are {count} running scripts:\n\n"
+
+        for tab_id in self.running_scrtipts.keys():
+            text += f"- Tab ID: {tab_id}\n"
+
+        display.print(text)
+
 
 scripts = Scripts()
