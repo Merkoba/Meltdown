@@ -107,14 +107,14 @@ class Logs:
         return file_path
 
     def save_file(
-        self, text: str, name: str, ext: str, save_all: bool, overwrite: bool, mode: str
+        self, text: str, name: str, ext: str, save_all: bool, overwrite: bool, mode: str, silent: bool = False
     ) -> str:
         text = text.strip()
         file_path = self.get_save_path(paths.logs, name, ext, overwrite)
         files.write(file_path, text)
 
         if not save_all:
-            if not args.quiet and args.log_feedback:
+            if (not silent) and (not args.quiet) and args.log_feedback:
                 utils.saved_path(file_path)
 
             cmd = ""
@@ -158,11 +158,13 @@ class Logs:
         name: str | None = None,
         tab_id: str | None = None,
         include_thoughts: bool = False,
-    ) -> None:
+        silent: bool = False,
+    ) -> list[str]:
         num = 0
         last_log = ""
         ext = formats.get_ext(mode)
         overwrite = bool(name)
+        saved_paths: list[str] = []
 
         def save(content: str, name_: str) -> None:
             nonlocal num, last_log
@@ -178,8 +180,10 @@ class Logs:
             name_ = name_[: shared.max_file_name_length].strip(" _")
 
             last_log = self.save_file(
-                content, name_, ext, save_all, overwrite=overwrite, mode=mode
+                content, name_, ext, save_all, overwrite=overwrite, mode=mode, silent=silent
             )
+
+            saved_paths.append(last_log)
 
         if save_all:
             conversations = [
@@ -189,7 +193,7 @@ class Logs:
             tabconvo = display.get_tab_convo(tab_id)
 
             if not tabconvo:
-                return
+                return saved_paths
 
             conversations = [tabconvo.convo]
 
@@ -242,8 +246,8 @@ class Logs:
                 save(content, name_)
 
         if save_all:
-            if args.quiet or (not args.log_feedback):
-                return
+            if silent or args.quiet or (not args.log_feedback):
+                return saved_paths
 
             f_type = formats.get_name(mode)
 
@@ -257,17 +261,20 @@ class Logs:
         if last_log:
             memory.set_value("last_log", last_log)
 
+        return saved_paths
+
     def to_text(
         self,
         save_all: bool = False,
         name: str | None = None,
         tab_id: str | None = None,
         thoughts: str = "auto",
-    ) -> None:
+        silent: bool = False,
+    ) -> list[str]:
         include_thoughts = self.include_thoughts(thoughts)
 
-        self.save(
-            "text", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts
+        return self.save(
+            "text", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts, silent=silent
         )
 
     def to_json(
@@ -276,11 +283,12 @@ class Logs:
         name: str | None = None,
         tab_id: str | None = None,
         thoughts: str = "auto",
-    ) -> None:
+        silent: bool = False,
+    ) -> list[str]:
         include_thoughts = self.include_thoughts(thoughts)
 
-        self.save(
-            "json", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts
+        return self.save(
+            "json", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts, silent=silent
         )
 
     def to_markdown(
@@ -289,11 +297,12 @@ class Logs:
         name: str | None = None,
         tab_id: str | None = None,
         thoughts: str = "auto",
-    ) -> None:
+        silent: bool = False,
+    ) -> list[str]:
         include_thoughts = self.include_thoughts(thoughts)
 
-        self.save(
-            "markdown", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts
+        return self.save(
+            "markdown", save_all, name, tab_id=tab_id, include_thoughts=include_thoughts, silent=silent
         )
 
     def get_text(
