@@ -989,9 +989,12 @@ class Utils:
         return f"{sl}{script_name}{sl}{label}{sl}"
 
     def get_section(self, section: str, text: str) -> str:
+        section = section.strip()
+        text = text.strip()
         section_dict = self.parse_section(section)
 
         for key, value in section_dict.items():
+            print(key, value, text, 88)
             if key.lower() == text.lower():
                 return value
 

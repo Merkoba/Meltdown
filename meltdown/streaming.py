@@ -39,7 +39,6 @@ from .filecontrol import filecontrol
 from .modelcontrol import modelcontrol
 from .system_prompt import system_prompt
 from .job import Job, PromptArg
-from .characters import characters
 
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
@@ -103,13 +102,8 @@ class StreamHandler:
         log_dict["tokens_per_second"] = 0
 
         messages: list[dict[str, Any]] = []
-
-        if job.system:
-            messages.append({"role": "system", "content": job.system})
-        elif config.system:
-            system = system_prompt.get_system(prompt_text)
-            messages.append({"role": "system", "content": system})
-
+        system = system_prompt.get_system(prompt_text, job.system)
+        messages.append({"role": "system", "content": system})
         character = utils.get_section(job.characters, job.name_ai)
 
         if character:
@@ -1308,7 +1302,7 @@ class StreamHandler:
         if config.max_tokens:
             gen_config["max_tokens"] = config.max_tokens
 
-        custom_parameters = utils.parse_toml(job.parameters or config.parameters)
+        custom_parameters = utils.parse_toml(job.parameters)
 
         if custom_parameters:
             gen_config.update(custom_parameters)

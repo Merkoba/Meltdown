@@ -1,4 +1,9 @@
+from __future__ import annotations
+
+# Standard
 from typing import Any
+
+# Modules
 from .args import args
 from .config import config
 
@@ -18,25 +23,25 @@ class Job:
         self.model = model
         self.is_image = False
         self.multiple = multiple
-        self.background = prompt.get("background", False)
-        self.system = prompt.get("system", "")
-        self.parameters = prompt.get("parameters", "")
-        self.custom_tools = prompt.get("custom_tools", [])
-        self.custom_toolfuncs = prompt.get("custom_toolfuncs", {})
+        self.background = prompt.get("background") or False
+        self.system = prompt.get("system") or config.get_auto("system")
+        self.parameters = prompt.get("parameters") or config.parameters
+        self.custom_tools = prompt.get("custom_tools") or []
+        self.custom_toolfuncs = prompt.get("custom_toolfuncs") or {}
         self.scroll = prompt.get("scroll", True)
-        self.autoscroll = prompt.get("autoscroll", False)
+        self.autoscroll = prompt.get("autoscroll") or False
         self.show_prompt = prompt.get("show_prompt", True)
-        self.no_history = prompt.get("no_history", False)
-        self.files = prompt.get("files", [])
-        self.prompt_text = prompt.get("text", "").strip()
-        self.prompt_user = prompt.get("user", "").strip()
+        self.no_history = prompt.get("no_history") or False
+        self.files = prompt.get("files") or []
+        self.prompt_text = prompt.get("text") or ""
+        self.prompt_user = prompt.get("user") or ""
         self.history_cutoff = prompt.get("history_cutoff", -1)
-        self.prepend = prompt.get("prepend", None)
-        self.append = prompt.get("append", None)
-        self.title = prompt.get("title", "")
-        self.name_ai = prompt.get("name_ai", config.name_ai)
-        self.avatar_ai = prompt.get("avatar_ai", config.avatar_ai)
-        self.characters = prompt.get("characters", config.characters)
+        self.prepend = prompt.get("prepend") or None
+        self.append = prompt.get("append") or None
+        self.title = prompt.get("title") or ""
+        self.name_ai = prompt.get("name_ai") or config.name_ai
+        self.avatar_ai = prompt.get("avatar_ai") or config.avatar_ai
+        self.characters = prompt.get("characters") or config.characters
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True
