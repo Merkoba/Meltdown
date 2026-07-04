@@ -834,10 +834,7 @@ class Display:
             if autoscroll.is_enabled(tab.tab_id) and (
                 autoscroll.get_direction(tab.tab_id) == "down"
             ):
-                job = autoscroll.get_job(tab.tab_id)
-
-                if not job.persistent:
-                    autoscroll.stop(tab_id=tab.tab_id)
+                autoscroll.stop(tab_id=tab.tab_id)
 
             tab.get_bottom().hide()
         else:
@@ -845,10 +842,7 @@ class Display:
                 if autoscroll.is_enabled(tab.tab_id) and (
                     autoscroll.get_direction(tab.tab_id) == "up"
                 ):
-                    job = autoscroll.get_job(tab.tab_id)
-
-                    if not job.persistent:
-                        autoscroll.stop(tab_id=tab.tab_id)
+                    autoscroll.stop(tab_id=tab.tab_id)
 
             tab.get_bottom().show()
 
