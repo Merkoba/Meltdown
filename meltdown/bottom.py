@@ -48,7 +48,10 @@ class Bottom(tk.Frame):
         )
 
         self.autoscroll_button = ButtonBox(
-            self, text=autoscroll.get_text(tab_id), command=self.autoscroll_down, style="alt"
+            self,
+            text=autoscroll.get_text(tab_id),
+            command=self.autoscroll_down,
+            style="alt",
         )
 
         self.autoscroll_faster_button = ButtonBox(
@@ -72,7 +75,10 @@ class Bottom(tk.Frame):
             self.autoscroll_button.grid(row=0, column=5, sticky="nsew")
             self.autoscroll_faster_button.grid(row=0, column=6, sticky="nsew")
 
-        self.autoscroll_button.set_bind("<Button-2>", lambda e: autoscroll.reset(tab_id))
+        self.autoscroll_button.set_bind(
+            "<Button-2>", lambda e: autoscroll.reset(tab_id)
+        )
+
         self.autoscroll_button.set_bind("<Button-3>", lambda e: self.autoscroll_up())
 
         def autoscroll_wheel(button: Any) -> None:

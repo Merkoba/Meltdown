@@ -7,13 +7,16 @@ from .utils import utils
 
 
 class AutoScrollJob:
-    def __init__(self, tab_id: str) -> None:
+    def __init__(self, tab_id: str, delay: int | None = None) -> None:
         self.tab_id = tab_id
         self.enabled = False
         self.direction = "down"
-        self.delay = 1000
+        self.delay = delay or args.autoscroll_delay
         self.timer_start: str = ""
         self.timer_check: str = ""
+
+    def get_delay(self, delay: int | None = None) -> int:
+        return utils.clamp(self.delay, self.min_delay, self.max_delay)
 
 
 class AutoScroll:
@@ -23,10 +26,9 @@ class AutoScroll:
         self.max_delay = 5000
         self.jobs: dict[str, AutoScrollJob] = {}
 
-    def get_job(self, tab_id: str) -> AutoScrollJob:
+    def get_job(self, tab_id: str, delay: int | None = None) -> AutoScrollJob:
         if tab_id not in self.jobs:
-            job = AutoScrollJob(tab_id)
-            job.delay = self.get_delay()
+            job = AutoScrollJob(tab_id, delay=delay)
             self.jobs[tab_id] = job
 
         return self.jobs[tab_id]
@@ -38,6 +40,7 @@ class AutoScroll:
         from .display import display
 
         tab_id = display.current_tab
+        return None
 
     def is_enabled(self, tab_id: str | None = None) -> bool:
         tab_id = self.get_tab_id(tab_id)
@@ -62,6 +65,7 @@ class AutoScroll:
         self,
         direction: str | None = None,
         start_delay: int | None = None,
+        delay: int | None = None,
         tab_id: str | None = None,
     ) -> None:
         tab_id = self.get_tab_id(tab_id)
@@ -69,7 +73,7 @@ class AutoScroll:
         if not tab_id:
             return
 
-        job = self.get_job(tab_id)
+        job = self.get_job(tab_id, delay=delay)
 
         if job.timer_start:
             app.root.after_cancel(job.timer_start)
@@ -265,7 +269,9 @@ class AutoScroll:
             if not tab:
                 continue
 
-            tab.get_bottom().autoscroll_button.set_text(self.get_text(tab_id=tab.tab_id))
+            tab.get_bottom().autoscroll_button.set_text(
+                self.get_text(tab_id=tab.tab_id)
+            )
 
     def get_text(self, tab_id: str | None = None) -> str:
         tab_id = self.get_tab_id(tab_id)
@@ -285,12 +291,8 @@ class AutoScroll:
         if not tab_id:
             return
 
-        job = self.get_job(tab_id)
-        job.delay = self.get_delay()
+        self.get_job(tab_id)
         self.update_text(tab_id=tab_id)
-
-    def get_delay(self) -> int:
-        return utils.clamp(args.autoscroll_delay, self.min_delay, self.max_delay)
 
 
 autoscroll = AutoScroll()

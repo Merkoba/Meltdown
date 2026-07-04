@@ -256,6 +256,7 @@ class MeltdownAPI:
         """Print text to the user interface
         Use this for results or text that needs to be persistent
         """
+
         def execute() -> None:
             display.prompt(who="ai", text=text, tab_id=self.tab_id, force_format=True)
             tabconvo = display.get_tab_convo(self.tab_id)
@@ -373,6 +374,7 @@ class MeltdownAPI:
         """Create a new tab with the given title and position
         Position can be "start" or "end"
         """
+
         def action() -> None:
             old_id = self.tab_id
 
@@ -386,7 +388,12 @@ class MeltdownAPI:
 
         app.root.after(0, action)
 
-    def start_autoscroll(self, direction: str = "down", start_delay: int | None = None, delay: int | None = None) -> None:
+    def start_autoscroll(
+        self,
+        direction: str = "down",
+        start_delay: int | None = None,
+        delay: int | None = None,
+    ) -> None:
         """Start autoscroll in the script's tab
         Direction can be "up" or "down"
         Start delay is the time in milliseconds to wait before starting autoscroll
@@ -394,7 +401,12 @@ class MeltdownAPI:
         """
         app.root.after(
             0,
-            lambda: autoscroll.start(direction=direction, tab_id=self.tab_id),
+            lambda: autoscroll.start(
+                direction=direction,
+                start_delay=start_delay,
+                delay=delay,
+                tab_id=self.tab_id,
+            ),
         )
 
     def stop_autoscroll(self) -> None:

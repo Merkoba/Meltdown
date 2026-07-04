@@ -830,13 +830,17 @@ class Display:
         yview = tab.get_output().yview()
 
         if tab.get_output().is_at_bottom():
-            if autoscroll.is_enabled(tab.tab_id) and (autoscroll.get_direction(tab.tab_id) == "down"):
+            if autoscroll.is_enabled(tab.tab_id) and (
+                autoscroll.get_direction(tab.tab_id) == "down"
+            ):
                 autoscroll.stop(tab_id=tab.tab_id)
 
             tab.get_bottom().hide()
         else:
             if yview[0] <= 0.0001:
-                if autoscroll.is_enabled(tab.tab_id) and (autoscroll.get_direction(tab.tab_id) == "up"):
+                if autoscroll.is_enabled(tab.tab_id) and (
+                    autoscroll.get_direction(tab.tab_id) == "up"
+                ):
                     autoscroll.stop(tab_id=tab.tab_id)
 
             tab.get_bottom().show()
