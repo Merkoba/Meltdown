@@ -323,6 +323,20 @@ Sleep this amount of milliseconds before continuing
 
 ---
 
+### start_autoscroll
+
+`start_autoscroll(self, direction: 'str' = 'down', start_delay: 'int | None' = None, delay: 'int | None' = None) -> 'None'`
+
+Start autoscroll in the script's tab
+
+Direction can be "up" or "down"
+
+Start delay is the time in milliseconds to wait before starting autoscroll
+
+Delay is the time in milliseconds between scroll steps
+
+---
+
 ### stash
 
 `stash(self, text: 'str', extension: 'str' = 'txt') -> 'str'`
@@ -336,6 +350,14 @@ Save a file to the stash
 `stash_dir(self) -> 'str'`
 
 Get the absolute path to the stash directory, suitable for saving temporary files.
+
+---
+
+### stop_autoscroll
+
+`stop_autoscroll(self) -> 'None'`
+
+Stop autoscroll in the script's tab
 
 ---
 
@@ -359,9 +381,21 @@ This is used to get user input
 
 ### upload
 
-`upload(self, title: 'str', text: 'str') -> 'dict[str, str]'`
+`upload(self, title: 'str' = 'Upload', text: 'str' = '', mode: 'str' = 'all', format_: 'str' = 'markdown', include_prompt: 'bool' = True, include_thoughts: 'bool' = False, silent: 'bool' = False) -> 'dict[str, str]'`
 
 Upload text to Melt and get the URL and password
+
+If given text it will upload that directly else it uses the conversation
+
+mode can be 'all' or 'first' or 'last' in terms of messages
+
+format_ can  be 'markdown' or 'text' or 'json' or 'raw'
+
+include_prompt controls whether the user prompt is included
+
+include_thoughts controls whether the AI thoughts are included
+
+if silent is True then it will not show any dialogs or messages
 
 ---
 
