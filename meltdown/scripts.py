@@ -960,7 +960,7 @@ if __name__ == "__main__":
 
         text = f"There are {count} running scripts:\n\n"
 
-        for tab_id in self.running_scrtipts.keys():
+        for tab_id in self.running_scripts:
             text += f"- Tab ID: {tab_id}\n"
 
         display.print(text)
