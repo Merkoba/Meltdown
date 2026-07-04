@@ -914,6 +914,18 @@ class Utils:
         hb = min(int((b >> 8) * factor), 255)
         return f"#{hr:02x}{hg:02x}{hb:02x}"
 
+    def get_dim_color(self, color: str) -> str:
+        from .app import app
+
+        try:
+            r, g, b = app.root.winfo_rgb(color)
+            hr = min(int((r >> 8) * 0.5), 255)
+            hg = min(int((g >> 8) * 0.5), 255)
+            hb = min(int((b >> 8) * 0.5), 255)
+            return f"#{hr:02x}{hg:02x}{hb:02x}"
+        except tk.TclError:
+            return color
+
     def slug(self, text: str) -> str:
         return text.replace(" ", "-")
 

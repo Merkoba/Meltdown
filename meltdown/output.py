@@ -899,6 +899,19 @@ class Output(tk.Text):
         except tk.TclError:
             pass
 
+        try:
+            dim_bg = utils.get_dim_color(app.theme.output_selection_background)
+            dim_fg = utils.get_dim_color(app.theme.output_selection_foreground)
+            self.tag_configure("sel", background=dim_bg, foreground=dim_fg)
+
+            self.configure(
+                selectbackground=dim_bg,
+                selectforeground=dim_fg,
+                inactiveselectbackground=dim_bg,
+            )
+        except tk.TclError:
+            pass
+
         for snippet in getattr(self, "snippets", []):
             if hasattr(snippet, "dim"):
                 snippet.dim()
@@ -926,6 +939,21 @@ class Output(tk.Text):
                 "hover_underline",
             ]:
                 self.tag_configure(tag, underlinefg="")
+        except tk.TclError:
+            pass
+
+        try:
+            self.tag_configure(
+                "sel",
+                background=app.theme.output_selection_background,
+                foreground=app.theme.output_selection_foreground,
+            )
+
+            self.configure(
+                selectbackground=app.theme.output_selection_background,
+                selectforeground=app.theme.output_selection_foreground,
+                inactiveselectbackground=app.theme.output_selection_background,
+            )
         except tk.TclError:
             pass
 
