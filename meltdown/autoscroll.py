@@ -11,12 +11,11 @@ class AutoScrollJob:
         self.tab_id = tab_id
         self.enabled = False
         self.direction = "down"
-        self.delay = delay or args.autoscroll_delay
-        self.timer_start: str = ""
-        self.timer_check: str = ""
-
-    def get_delay(self, delay: int | None = None) -> int:
-        return utils.clamp(self.delay, self.min_delay, self.max_delay)
+        self.min_delay = 100
+        self.max_delay = 5000
+        self.timer_start = ""
+        self.timer_check = ""
+        self.delay = utils.clamp(delay or args.autoscroll_delay, self.min_delay, self.max_delay)
 
 
 class AutoScroll:
@@ -39,7 +38,11 @@ class AutoScroll:
 
         from .display import display
 
-        tab_id = display.current_tab
+        tab = display.get_current_tab()
+
+        if tab:
+            return tab.tab_id
+
         return None
 
     def is_enabled(self, tab_id: str | None = None) -> bool:
@@ -73,11 +76,18 @@ class AutoScroll:
         if not tab_id:
             return
 
-        job = self.get_job(tab_id, delay=delay)
+        if tab_id in self.jobs:
+            old_job = self.jobs[tab_id]
 
-        if job.timer_start:
-            app.root.after_cancel(job.timer_start)
-            job.timer_start = ""
+            if old_job.timer_start:
+                app.root.after_cancel(old_job.timer_start)
+
+            if old_job.timer_check:
+                app.root.after_cancel(old_job.timer_check)
+
+        job = AutoScrollJob(tab_id, delay=delay)
+        self.jobs[tab_id] = job
+        self.update_text(tab_id=tab_id)
 
         def action() -> None:
             self.do_start(direction, tab_id=tab_id)
@@ -211,13 +221,15 @@ class AutoScroll:
             app.root.after_cancel(job.timer_check)
             job.timer_check = ""
 
+        job_delay = job.delay
+
         if args.smooth_autoscroll:
-            delay = int(job.delay / args.scroll_pixels)
+            delay = int(job_delay / args.scroll_pixels)
 
             if delay < 1:
                 delay = 1
         else:
-            delay = job.delay
+            delay = job_delay
 
         job.timer_check = app.root.after(delay, lambda: self.check(tab_id=tab_id))
 
@@ -291,7 +303,8 @@ class AutoScroll:
         if not tab_id:
             return
 
-        self.get_job(tab_id)
+        job = self.get_job(tab_id)
+        job.delay = utils.clamp(args.autoscroll_delay, self.min_delay, self.max_delay)
         self.update_text(tab_id=tab_id)
 
 
