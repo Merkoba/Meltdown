@@ -575,6 +575,10 @@ class SelectionMenu:
 
         self.menu.add(text="Copy", command=lambda e: Output.copy_selection())
 
+        self.menu.add(
+            text=app.lang("menu_prompt"), command=lambda e: Output.prompt_selection()
+        )
+
     def show(self, event: Any = None) -> None:
         if event:
             self.menu.show(event)

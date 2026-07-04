@@ -361,7 +361,15 @@ class Output(tk.Text):
     @staticmethod
     def prompt_words() -> None:
         words = Output.get_words()
+        Output.do_prompt(words)
 
+    @staticmethod
+    def prompt_selection() -> None:
+        words = Output.get_selected()
+        Output.do_prompt(words)
+
+    @staticmethod
+    def do_prompt(words: str) -> None:
         def action(s: str) -> None:
             text = f"`{words}` > {s}"
             Output.custom_prompt(text)
@@ -1731,7 +1739,8 @@ class Output(tk.Text):
     def on_right_click(self, event: Any, widget: tk.Text | None = None) -> None:
         from .menumanager import menumanager
 
-        menumanager.tab_menu.show(event)
+        if not self.show_word_menu(event, widget, consider_tags=False):
+            menumanager.tab_menu.show(event)
 
     def on_click(self) -> None:
         app.root.focus_set()
