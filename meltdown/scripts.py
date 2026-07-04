@@ -519,6 +519,10 @@ class MeltdownAPI:
 
         return saved_paths[0] if saved_paths else ""
 
+    def clear(self) -> None:
+        """Clear the conversation in the script's tab"""
+        app.root.after(0, lambda: display.clear(self.tab_id, force=True))
+
 
 class Scripts:
     def __init__(self) -> None:
