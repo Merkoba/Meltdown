@@ -313,12 +313,13 @@ class MeltdownAPI:
 
     def upload(
         self,
-        title: str,
+        title: str = "Upload",
         text: str = "",
         mode: str = "all",
         format_: str = "markdown",
         include_prompt: bool = True,
         include_thoughts: bool = False,
+        silent: bool = False,
     ) -> dict[str, str]:
         """Upload text to Melt and get the URL and password
         If given text it will upload that directly else it uses the conversation
@@ -326,10 +327,14 @@ class MeltdownAPI:
         format_ can  be 'markdown' or 'text' or 'json' or 'raw'
         include_prompt controls whether the user prompt is included
         include_thoughts controls whether the AI thoughts are included
+        if silent is True then it will not show any dialogs or messages
         """
         result_queue: queue.Queue[dict[str, str]] = queue.Queue()
 
         def after(url: str, password: str, tab_id: str) -> None:
+            if not silent:
+                upload.after_upload(url, password, tab_id=self.tab_id)
+
             result_queue.put({"url": url, "password": password})
 
         def fail() -> None:
