@@ -994,7 +994,6 @@ class Utils:
         section_dict = self.parse_section(section)
 
         for key, value in section_dict.items():
-            print(key, value, text, 88)
             if key.lower() == text.lower():
                 return value
 
@@ -1015,7 +1014,9 @@ class Utils:
                 if current_key:
                     section_dict[current_key] = "\n".join(current_value).strip()
 
-                current_key = line[len(self.section_start) : -len(self.section_end)].strip()
+                current_key = line[
+                    len(self.section_start) : -len(self.section_end)
+                ].strip()
                 current_value = []
             elif current_key:
                 current_value.append(line)

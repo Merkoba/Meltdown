@@ -99,7 +99,6 @@ class MeltdownAPI:
         append: str = "",
         name_ai: str = "",
         avatar_ai: str = "",
-
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text
         Text is the prompt text to send to the model
