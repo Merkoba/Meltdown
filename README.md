@@ -387,6 +387,8 @@ By default, logs are stored in the data directory; this is configurable. After s
 
 Use variations such as `/logtext2` to toggle the inclusion of the AI's thought process.
 
+`PDF` documents can be made as well with `/pdf` or through the More menu.
+
 ---
 
 ## Upload <a name="upload"></a>
@@ -720,6 +722,9 @@ Activate it by clicking **Autoscroll** in the **Go To Bottom** panel, with `/aut
 
 Side buttons adjust the scroll speed. The button changes color while autoscroll is active and automatically disables when the end is reached or when you scroll manually. Use `--no-autoscroll-interrupt` to prevent manual scrolling from stopping it.
 
+Autoscroll can be persitant when using `/autoscrollhard`.
+This keep autoscroll always without being interrupted until manually disabled again.
+
 ---
 
 ## Join Lines <a name="join"></a>
@@ -815,11 +820,15 @@ Special keywords can be used in commands, inputs, and the system prompt.
 
 When enabled, the AI can use a search engine to look up information online. Availability depends on the model.
 
+This allows the AI to stay up-to-date with current events or retrieve specific factual data that it might not have in its training set. You can toggle this feature directly in the interface or via the `--search` argument. When triggered, the AI formulates search queries, retrieves the results, and incorporates the findings seamlessly into its response.
+
 ---
 
 ## Memory <a name="memory"></a>
 
 An experimental tool that lets the AI read and write files to store information across conversations. The AI may need explicit instructions to use it.
+
+When enabled, the model can actively choose to save facts, user preferences, or ongoing summaries into a persistent memory store. On subsequent requests, the AI can query this memory to recall past context, creating a more personalized and continuous long-term interaction without needing to endlessly paste previous conversation logs.
 
 ---
 
@@ -831,13 +840,15 @@ Queue prompts for later without interrupting your current task.
 /next What is the speed of a falcon?
 ```
 
-When you are ready, run `/next` again to populate the input box with the saved prompt. Any number of items can be queued; they are removed after use.
+When you are ready, run `/next` again to populate the input box with the saved prompt. Any number of items can be queued; they are removed after use. This feature is excellent for jotting down follow-up questions while the AI is currently generating a long response, ensuring you don't lose your train of thought while waiting.
 
 ---
 
 ## Up & Down <a name="updown"></a>
 
 The **Up** and **Down** buttons at the bottom jump between major steps in the conversation: user prompts, AI responses, and the points immediately after `thinking` blocks.
+
+Instead of scrolling endlessly through long chat histories, these buttons let you snap directly to the start of each message. This makes navigating lengthy debates or code generation sessions significantly faster and less tedious.
 
 ---
 
@@ -847,13 +858,15 @@ The AI's thought process can be shown or hidden; control this via arguments.
 
 Meltdown supports models such as **DeepSeek** that embed thoughts directly in the response, as well as models such as **Kimi** that expose thoughts through `reasoning_content`.
 
-You can also configure whether logs and uploads include the thought process.
+When visible, the thought block appears before the actual message, giving you insight into how the model reached its conclusion. You can also configure whether logs and uploads include this thought process, allowing you to share the final polished output while keeping the messy reasoning steps private.
 
 ---
 
 ## Tool Calling <a name="toolcalling"></a>
 
-Meltdown supports tool calling for compatible models. Currently available: an **Internet Search** tool. Enable or disable it directly in the interface.
+Meltdown supports tool calling for compatible models. Currently available: an **Internet Search** tool, a **Document Creator**, a **Clipboard Reader/Writer**, and **Memory Storage**. Enable or disable them directly in the interface.
+
+Models that support tool calling (like `gpt-4o` or `gemini-1.5-pro`) will autonomously decide when to use these tools based on your prompts. For instance, if you ask "What is the latest news?", the model will recognize it needs real-time data, invoke the search tool, and then read the results before responding.
 
 ---
 
@@ -922,35 +935,29 @@ The content of the tab being summarized is not shown.
 
 Multiple model tasks can run at the same time.
 
-At the same time if remote, and locked/queued if local.
+Remote APIs can be queried simultaneously. For instance, you can ask different questions in separate tabs, or ping different providers at once, and all responses will stream back concurrently without blocking the UI. Local models might be locked/queued depending on your backend (e.g. `llama.cpp` single-slot setups), ensuring that the server isn't overloaded.
 
 ---
 
 ## Models <a name="models"></a>
 
-There is a widget to list models.
+There is a widget to list available models.
 
-The first model is the one used by default.
-
-Right clicking `Send` shows a menu to use specific models or all of them at once.
+The first model is the one used by default. Alt-clicking the **Send** button reveals a menu allowing you to bypass the default and query a specific model for that prompt, or even blast the prompt to all listed models simultaneously to compare their outputs.
 
 ---
 
 ## Documents <a name="documents"></a>
 
-There is a tool to instruct the AI to create documents.
+There is a tool to instruct the AI to create documents on your local filesystem.
 
-These can be simple text files that don't require special programs to build.
-
-The path is printed and they can be opened.
-
----
+These can be simple text files, markdown files, or code scripts that don't require special programs to build. Once the model finishes generating the file, the path is printed in the chat as a clickable link. Clicking the link will instantly open the document in your system's default viewer or editor.
 
 ## Clipboard <a name="clipboard"></a>
 
-There is a tool to allow the AI to read from and write to your clipboard.
+There is a tool to allow the AI to read from and write to your system's clipboard.
 
-Enable this if you want the AI to read your copied text or place text directly into your clipboard.
+Enable this if you want the AI to read your copied text or place text directly into your clipboard. For example, you can tell the AI, "Refactor the code I just copied", and it will fetch the clipboard contents automatically. Or you can say, "Write a polite email and copy it to my clipboard", saving you a manual highlight-and-copy step.
 
 ---
 
@@ -976,9 +983,7 @@ ASCII tables get transformed into an embedded widget.
 
 ![](img/tables.png)
 
-It support copying json, raw, and tab separated values.
-
-There is a pipe button to run a command with the data, which spawns a terminal.
+It supports copying the table data as JSON, raw text, or tab-separated values directly from the widget menu. There is also a pipe button to run a system command with the table data, which spawns a terminal. This is highly useful for integrating AI-generated tabular data with other command-line tools and scripts.
 
 ---
 
@@ -1000,85 +1005,70 @@ The translations might not be perfect, but they can help, and be perfected over 
 
 ## Select Next <a name="selectnext"></a>
 
-When a word is highlighted, doing `ctrl+d` highlights the next occurrences.
+When a word is highlighted, pressing `Ctrl+D` highlights the next occurrences of that word in the view. Similar to modern code editors, this allows you to quickly find and review repetitive text or variables throughout long responses or code snippets. It provides a lightweight, focused search without needing to open the main Find panel.
 
 ---
 
 ## Model Fallbacks <a name="modelfallbacks"></a>
 
-If `--model-fallbacks` is used, then the whole model list is considered if the first model fails.
+If `--model-fallbacks` is used, then the entire model list acts as a fallback chain.
 
-For instance if the first model fails for some reason, the second model is used, and so on.
+If the first model fails due to a network error, API rate limit, or server downtime, Meltdown automatically attempts the request using the second model, and so on. This ensures a smooth, uninterrupted chatting experience even when your preferred provider is experiencing issues.
 
 ---
 
 ## Model Names <a name="modelnames"></a>
 
-If `--model-as-name` is used, the name of the model is used as the prompt name,
-instead of using the `ai name`.
+If `--model-as-name` is used, the literal name of the model is used as the conversational prompt name, instead of a generic AI label.
 
 For instance:
 
 🫠 grok-4.20 : ¡Hola!
 
+This is especially helpful when you are testing multiple models in the same tab, or using the "Send to all" feature, making it immediately visually obvious which provider generated which response.
+
 ---
 
 ## Back Button <a name="backbutton"></a>
 
-There is a `Back` button to go back to recently visited tabs.
+There is a **Back** button to navigate to recently visited tabs.
 
-So you can view some conversation and press it to go back to where you were.
+This behaves just like a web browser's back button. If you switch tabs to reference an older conversation, you can press Back to instantly jump to where you just were. If you press it multiple times, it traverses your entire tab history.
 
-If you press it multiple times it keeps going back in history.
-
-To adjust the debouncer delay for this you can use `--back-delay`.
-
-Can also use the `/back` command.
+To adjust the debouncer delay for this you can use `--back-delay`. You can also use the `/back` command.
 
 ---
 
 ## Auto Title <a name="autotitle"></a>
 
-The tab's title can be set automatically.
+The tab's title can be set automatically based on the conversation's context.
 
-To do this, enable `args.auto_title`.
-
-And define `args.title_model` to a quick model that will be responsible for this.
+To do this, enable `args.auto_title`. You must also define `args.title_model` to point to a fast, cheap model (like `gpt-4o-mini` or `llama-3-8b`) that will be responsible for summarizing the initial prompt into a concise title. This replaces the random string identifier with a readable name, making it much easier to find old tabs.
 
 ---
 
 ## Scripts <a name="scripts"></a>
 
-There is a script system based on python.
+There is a robust scripting system based on Python.
 
-Scripts are stored in `args.scripts_dir`.
+Scripts are stored in `args.scripts_dir` (e.g., `~/meltdown/scripts`). A script can execute any standard Python code, but it can also interface directly with the Meltdown client to automate workflows, manipulate tabs, run commands, or interact with active conversations. Scripts can be executed in the background and are managed on a per-tab basis.
 
-This could  be `~/meltdown/scripts`.
-
-The script can do whatever python can do, but also interface with the client.
-
-Check the api [here.](scripts.md)
+Check the API [here.](scripts.md)
 
 ---
 
 ## Smart Scrolling <a name="smartscrolling"></a>
 
-Snippets and Tables by default don't scroll on wheel.
+Snippets and Tables by default don't capture the mouse wheel scroll.
 
-This is to not interrupt the normal wheel scroll of the document.
+This prevents the annoying behavior where you are scrolling down the conversation and your cursor accidentally enters a large code block or table, interrupting the document scroll to scroll the internal widget instead.
 
 This can be controlled with:
 
 `args.snippets_wheel_vertical`
-
 `args.snippets_wheel_horizontal`
-
 `args.tables_wheel_horizontal`
 
-`args.tabels_wheel_horizontal`
+However, there is a "scroll zone" at the scrollbars to allow normal scrolling on the wheel when intended. For instance, the mouse just has to be close to the scrollbar for the internal wheel scroll to activate.
 
-However there is a scroll zone at the scrollbars to allow normal scroll on wheel.
-
-For instance the mouse just has to be close to the scrollbar for wheel to work.
-
-This is controlled by `args.scrollbar_hover_area`
+This detection area is controlled by `args.scrollbar_hover_area`
