@@ -654,42 +654,42 @@ class Output(tk.Text):
 
         def mousewheel_up() -> str:
             self.scroll_up(True)
-            autoscroll.stop(check=True)
+            autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def mousewheel_down() -> str:
             self.scroll_down(True)
-            autoscroll.stop(check=True)
+            autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_up(more: bool = False) -> str:
             self.scroll_up(True, more=more)
-            autoscroll.stop(check=True)
+            autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_down(more: bool = False) -> str:
             self.scroll_down(True, more=more)
-            autoscroll.stop(check=True)
+            autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_item_up() -> str:
             self.scroll_item("up")
-            autoscroll.stop(check=True)
+            autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_item_down() -> str:
             self.scroll_item("down")
-            autoscroll.stop(check=True)
+            autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def home() -> str:
             self.to_top()
-            autoscroll.stop()
+            autoscroll.stop(tab_id=self.tab_id)
             return "break"
 
         def end() -> str:
             self.to_bottom()
-            autoscroll.stop()
+            autoscroll.stop(tab_id=self.tab_id)
             return "break"
 
         self.gestures = Gestures(self, self, self.on_right_click)
@@ -2128,7 +2128,7 @@ class Output(tk.Text):
 
     def on_scrollbar_click(self) -> None:
         app.hide_all()
-        autoscroll.stop(check=True)
+        autoscroll.stop(check=True, tab_id=self.tab_id)
 
     def on_scrollbar_release(self) -> None:
         if args.smart_scroll:
@@ -2391,7 +2391,7 @@ class Output(tk.Text):
         self.auto_bottom = False
 
         try:
-            autoscroll.stop()
+            autoscroll.stop(tab_id=self.tab_id)
         except Exception:
             pass
 
@@ -2412,7 +2412,7 @@ class Output(tk.Text):
         self.auto_bottom = False
 
         try:
-            autoscroll.stop()
+            autoscroll.stop(tab_id=self.tab_id)
         except Exception:
             pass
 

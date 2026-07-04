@@ -114,7 +114,6 @@ class MeltdownAPI:
         You can use name_ai to set a custom AI name for the message
         You can use avatar_ai to set a custom AI avatar for the message
         """
-
         if not model:
             if not config.models:
                 return ""
@@ -195,7 +194,6 @@ class MeltdownAPI:
 
     def command(self, cmd: str = "", argument: str | None = None) -> None:
         """Run any of the available commands synchronously"""
-
         if not cmd:
             return
 
@@ -225,7 +223,6 @@ class MeltdownAPI:
 
     def command_async(self, cmd: str = "", argument: str | None = None) -> None:
         """Run any of the available commands asynchronously"""
-
         if not cmd:
             return
 
@@ -244,7 +241,6 @@ class MeltdownAPI:
 
     def sleep(self, ms: int = 0) -> None:
         """Sleep this amount of milliseconds before continuing"""
-
         if ms < 1:
             return
 
@@ -260,7 +256,6 @@ class MeltdownAPI:
         """Print text to the user interface
         Use this for results or text that needs to be persistent
         """
-
         def execute() -> None:
             display.prompt(who="ai", text=text, tab_id=self.tab_id, force_format=True)
             tabconvo = display.get_tab_convo(self.tab_id)
@@ -278,7 +273,6 @@ class MeltdownAPI:
         """Print text to the user interface
         Use this for temporary or progress-related messages
         """
-
         app.root.after(0, lambda: display.print(text, self.tab_id, do_format=True))
 
     def get_config(self, key: str) -> str:
@@ -295,7 +289,6 @@ class MeltdownAPI:
         If docked is True then the options appear at the bottom instead of as a modal
         It returns the selected option's value or None
         """
-
         result_queue: queue.Queue[Any] = queue.Queue()
         cmds = Commands()
 
@@ -380,7 +373,6 @@ class MeltdownAPI:
         """Create a new tab with the given title and position
         Position can be "start" or "end"
         """
-
         def action() -> None:
             old_id = self.tab_id
 
@@ -394,18 +386,15 @@ class MeltdownAPI:
 
         app.root.after(0, action)
 
-    def start_autoscroll(
-        self, direction: str = "down", delay: int | None = None
-    ) -> None:
+    def start_autoscroll(self, direction: str = "down", start_delay: int | None = None, delay: int | None = None) -> None:
         """Start autoscroll in the script's tab
         Direction can be "up" or "down"
-        Delay controls the speed, the higher it is the slower it will scroll
+        Start delay is the time in milliseconds to wait before starting autoscroll
+        Delay is the time in milliseconds between scroll steps
         """
         app.root.after(
             0,
-            lambda: autoscroll.start(
-                direction=direction, delay=delay, tab_id=self.tab_id
-            ),
+            lambda: autoscroll.start(direction=direction, tab_id=self.tab_id),
         )
 
     def stop_autoscroll(self) -> None:

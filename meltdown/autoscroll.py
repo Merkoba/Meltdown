@@ -6,48 +6,97 @@ from .args import args
 from .utils import utils
 
 
-class AutoScroll:
-    def __init__(self) -> None:
+class AutoScrollJob:
+    def __init__(self, tab_id: str) -> None:
+        self.tab_id = tab_id
         self.enabled = False
         self.direction = "down"
-        self.delay_diff = 100
         self.delay = 1000
-        self.min_delay = 100
-        self.max_delay = 5000
         self.timer_start: str = ""
         self.timer_check: str = ""
 
+
+class AutoScroll:
+    def __init__(self) -> None:
+        self.delay_diff = 100
+        self.min_delay = 100
+        self.max_delay = 5000
+        self.jobs: dict[str, AutoScrollJob] = {}
+
+    def get_job(self, tab_id: str) -> AutoScrollJob:
+        if tab_id not in self.jobs:
+            job = AutoScrollJob(tab_id)
+            job.delay = self.get_delay()
+            self.jobs[tab_id] = job
+
+        return self.jobs[tab_id]
+
+    def get_tab_id(self, tab_id: str | None = None) -> str | None:
+        if tab_id:
+            return tab_id
+
+        from .display import display
+
+        tab_id = display.current_tab
+
+    def is_enabled(self, tab_id: str | None = None) -> bool:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
+            return False
+
+        return self.get_job(tab_id).enabled
+
+    def get_direction(self, tab_id: str | None = None) -> str:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
+            return "down"
+
+        return self.get_job(tab_id).direction
+
     def setup(self) -> None:
-        self.delay = utils.clamp(args.autoscroll_delay, self.min_delay, self.max_delay)
+        pass
 
     def start(
         self,
         direction: str | None = None,
-        delay: int | None = None,
+        start_delay: int | None = None,
         tab_id: str | None = None,
     ) -> None:
-        if self.timer_start:
-            app.root.after_cancel(self.timer_start)
-            self.timer_start = ""
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
+            return
+
+        job = self.get_job(tab_id)
+
+        if job.timer_start:
+            app.root.after_cancel(job.timer_start)
+            job.timer_start = ""
 
         def action() -> None:
             self.do_start(direction, tab_id=tab_id)
 
-        if delay:
-            self.timer_start = app.root.after(delay, lambda: action())
+        if start_delay:
+            job.timer_start = app.root.after(start_delay, lambda: action())
         else:
             action()
 
     def do_start(self, direction: str | None = None, tab_id: str | None = None) -> None:
         from .display import display
 
-        if self.enabled:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
             return
 
-        if tab_id:
-            tab = display.get_tab(tab_id)
-        else:
-            tab = display.get_current_tab()
+        job = self.get_job(tab_id)
+
+        if job.enabled:
+            return
+
+        tab = display.get_tab(tab_id)
 
         if not tab:
             return
@@ -64,11 +113,11 @@ class AutoScroll:
         else:
             return
 
-        self.direction = direction
-        self.enabled = True
+        job.direction = direction
+        job.enabled = True
         tab.get_bottom().on_autoscroll_enabled()
         tab.get_output().auto_bottom = False
-        self.schedule_autoscroll()
+        self.schedule_autoscroll(tab_id=tab_id)
 
     def stop(self, check: bool = False, tab_id: str | None = None) -> None:
         from .display import display
@@ -77,106 +126,171 @@ class AutoScroll:
             if not args.autoscroll_interrupt:
                 return
 
-        if self.timer_start:
-            app.root.after_cancel(self.timer_start)
-            self.timer_start = ""
+        tab_id = self.get_tab_id(tab_id)
 
-        if self.timer_check:
-            app.root.after_cancel(self.timer_check)
-            self.timer_check = ""
-
-        if not self.enabled:
+        if not tab_id:
             return
 
-        self.enabled = False
+        job = self.get_job(tab_id)
 
-        if tab_id:
-            tab = display.get_tab(tab_id)
-        else:
-            tab = display.get_current_tab()
+        if job.timer_start:
+            app.root.after_cancel(job.timer_start)
+            job.timer_start = ""
+
+        if job.timer_check:
+            app.root.after_cancel(job.timer_check)
+            job.timer_check = ""
+
+        if not job.enabled:
+            return
+
+        job.enabled = False
+        tab = display.get_tab(tab_id)
 
         if not tab:
             return
 
         tab.get_bottom().on_autoscroll_disabled()
 
-    def toggle(self, direction: str | None = None) -> None:
+    def toggle(self, direction: str | None = None, tab_id: str | None = None) -> None:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
+            return
+
+        job = self.get_job(tab_id)
+
         if not direction:
             direction = "down"
 
-        if self.enabled:
-            if direction != self.direction:
-                self.direction = direction
+        if job.enabled:
+            if direction != job.direction:
+                job.direction = direction
                 return
 
-            self.stop()
+            self.stop(tab_id=tab_id)
         else:
-            self.start(direction=direction)
+            self.start(direction=direction, tab_id=tab_id)
 
-    def check(self) -> None:
+    def check(self, tab_id: str | None = None) -> None:
         from .display import display
 
-        if self.delay < 100:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
             return
 
-        if not self.enabled:
+        job = self.get_job(tab_id)
+
+        if job.delay < 100:
             return
 
-        if self.direction == "up":
-            display.scroll_up(is_autoscroll=True)
+        if not job.enabled:
+            return
+
+        if job.direction == "up":
+            display.scroll_up(tab_id=tab_id, is_autoscroll=True)
         else:
-            display.scroll_down(is_autoscroll=True)
+            display.scroll_down(tab_id=tab_id, is_autoscroll=True)
 
-        self.schedule_autoscroll()
+        self.schedule_autoscroll(tab_id=tab_id)
 
-    def schedule_autoscroll(self) -> None:
-        if self.timer_check:
-            app.root.after_cancel(self.timer_check)
-            self.timer_check = ""
+    def schedule_autoscroll(self, tab_id: str | None = None) -> None:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
+            return
+
+        job = self.get_job(tab_id)
+
+        if job.timer_check:
+            app.root.after_cancel(job.timer_check)
+            job.timer_check = ""
 
         if args.smooth_autoscroll:
-            delay = int(self.delay / args.scroll_pixels)
+            delay = int(job.delay / args.scroll_pixels)
 
             if delay < 1:
                 delay = 1
         else:
-            delay = self.delay
+            delay = job.delay
 
-        self.timer_check = app.root.after(delay, lambda: self.check())
+        job.timer_check = app.root.after(delay, lambda: self.check(tab_id=tab_id))
 
-    def faster(self) -> None:
-        delay = max(self.delay - self.delay_diff, self.min_delay)
-        self.update_delay(delay)
+    def faster(self, tab_id: str | None = None) -> None:
+        tab_id = self.get_tab_id(tab_id)
 
-    def slower(self) -> None:
-        delay = min(self.delay + self.delay_diff, self.max_delay)
-        self.update_delay(delay)
+        if not tab_id:
+            return
 
-    def slowest(self) -> None:
-        self.update_delay(self.max_delay)
+        job = self.get_job(tab_id)
+        delay = max(job.delay - self.delay_diff, self.min_delay)
+        self.update_delay(delay, tab_id=tab_id)
 
-    def fastest(self) -> None:
-        self.update_delay(self.min_delay)
+    def slower(self, tab_id: str | None = None) -> None:
+        tab_id = self.get_tab_id(tab_id)
 
-    def update_delay(self, delay: int) -> None:
-        self.delay = delay
-        self.update_text()
+        if not tab_id:
+            return
 
-    def update_text(self) -> None:
+        job = self.get_job(tab_id)
+        delay = min(job.delay + self.delay_diff, self.max_delay)
+        self.update_delay(delay, tab_id=tab_id)
+
+    def slowest(self, tab_id: str | None = None) -> None:
+        self.update_delay(self.max_delay, tab_id=tab_id)
+
+    def fastest(self, tab_id: str | None = None) -> None:
+        self.update_delay(self.min_delay, tab_id=tab_id)
+
+    def update_delay(self, delay: int, tab_id: str | None = None) -> None:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
+            return
+
+        job = self.get_job(tab_id)
+        job.delay = delay
+        self.update_text(tab_id=tab_id)
+
+    def update_text(self, tab_id: str | None = None) -> None:
         from .display import display
 
-        for tab in display.get_tabs():
-            tab.get_bottom().autoscroll_button.set_text(self.get_text())
+        if tab_id:
+            tabs = [display.get_tab(tab_id)]
+        else:
+            tabs = display.get_tabs()
 
-    def get_text(self) -> str:
-        a = self.delay - self.min_delay
+        for tab in tabs:
+            if not tab:
+                continue
+
+            tab.get_bottom().autoscroll_button.set_text(self.get_text(tab_id=tab.tab_id))
+
+    def get_text(self, tab_id: str | None = None) -> str:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
+            return ""
+
+        job = self.get_job(tab_id)
+        a = job.delay - self.min_delay
         b = self.max_delay - self.min_delay
         perc = 100 - int((a / b) * 100)
         return f"{app.lang('autoscroll')} ({perc})"
 
-    def reset(self) -> None:
-        self.setup()
-        self.update_text()
+    def reset(self, tab_id: str | None = None) -> None:
+        tab_id = self.get_tab_id(tab_id)
+
+        if not tab_id:
+            return
+
+        job = self.get_job(tab_id)
+        job.delay = self.get_delay()
+        self.update_text(tab_id=tab_id)
+
+    def get_delay(self) -> int:
+        return utils.clamp(args.autoscroll_delay, self.min_delay, self.max_delay)
 
 
 autoscroll = AutoScroll()

@@ -355,7 +355,6 @@ class Display:
                     args.load_tab_debouncer, self.do_load_tab, tab.tab_id
                 )
 
-        autoscroll.stop()
         tab.get_output().reset_drag()
         self.check_scroll_buttons()
 
@@ -656,7 +655,7 @@ class Display:
         if not tab:
             return
 
-        autoscroll.stop()
+        autoscroll.stop(tab_id=tab.tab_id)
         tab.get_output().to_top()
 
     def to_bottom(self, tab_id: str | None = None) -> None:
@@ -668,7 +667,7 @@ class Display:
         if not tab:
             return
 
-        autoscroll.stop()
+        autoscroll.stop(tab_id=tab.tab_id)
         tab.get_output().to_bottom()
         tab.get_bottom().hide()
 
@@ -831,14 +830,14 @@ class Display:
         yview = tab.get_output().yview()
 
         if tab.get_output().is_at_bottom():
-            if autoscroll.enabled and (autoscroll.direction == "down"):
-                autoscroll.stop()
+            if autoscroll.is_enabled(tab.tab_id) and (autoscroll.get_direction(tab.tab_id) == "down"):
+                autoscroll.stop(tab_id=tab.tab_id)
 
             tab.get_bottom().hide()
         else:
             if yview[0] <= 0.0001:
-                if autoscroll.enabled and (autoscroll.direction == "up"):
-                    autoscroll.stop()
+                if autoscroll.is_enabled(tab.tab_id) and (autoscroll.get_direction(tab.tab_id) == "up"):
+                    autoscroll.stop(tab_id=tab.tab_id)
 
             tab.get_bottom().show()
 
@@ -968,7 +967,7 @@ class Display:
             return
 
         if disable_autoscroll:
-            autoscroll.stop(check=True)
+            autoscroll.stop(check=True, tab_id=tab_id)
 
         output.scroll_up(more=more, is_autoscroll=is_autoscroll)
 
@@ -988,7 +987,7 @@ class Display:
             return
 
         if disable_autoscroll:
-            autoscroll.stop(check=True)
+            autoscroll.stop(check=True, tab_id=tab_id)
 
         output.scroll_down(more=more, is_autoscroll=is_autoscroll)
 
@@ -1255,7 +1254,7 @@ class Display:
 
         if self.current_tab == tab_id:
             if do_autoscroll:
-                autoscroll.start(delay=args.auto_autoscroll_delay)
+                autoscroll.start(start_delay=args.auto_autoscroll_delay, tab_id=tab_id)
 
     def set_tab_streaming(self, tab_id: str) -> None:
         for key, values in self.tabs.items():

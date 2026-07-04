@@ -44,23 +44,23 @@ class Bottom(tk.Frame):
         ToolTip(self.down_button, app.lang("tip_bottom_button_down"))
 
         self.autoscroll_slower_button = ButtonBox(
-            self, text="-", command=autoscroll.slower, style="alt"
+            self, text="-", command=lambda: autoscroll.slower(tab_id), style="alt"
         )
 
         self.autoscroll_button = ButtonBox(
-            self, text=autoscroll.get_text(), command=self.autoscroll_down, style="alt"
+            self, text=autoscroll.get_text(tab_id), command=self.autoscroll_down, style="alt"
         )
 
         self.autoscroll_faster_button = ButtonBox(
-            self, text="+", command=autoscroll.faster, style="alt"
+            self, text="+", command=lambda: autoscroll.faster(tab_id), style="alt"
         )
 
         self.autoscroll_slower_button.set_bind(
-            "<Button-2>", lambda e: autoscroll.slowest()
+            "<Button-2>", lambda e: autoscroll.slowest(tab_id)
         )
 
         self.autoscroll_faster_button.set_bind(
-            "<Button-2>", lambda e: autoscroll.fastest()
+            "<Button-2>", lambda e: autoscroll.fastest(tab_id)
         )
 
         ToolTip(self.autoscroll_slower_button, app.lang("tip_autoscroll_slower"))
@@ -72,12 +72,12 @@ class Bottom(tk.Frame):
             self.autoscroll_button.grid(row=0, column=5, sticky="nsew")
             self.autoscroll_faster_button.grid(row=0, column=6, sticky="nsew")
 
-        self.autoscroll_button.set_bind("<Button-2>", lambda e: autoscroll.reset())
+        self.autoscroll_button.set_bind("<Button-2>", lambda e: autoscroll.reset(tab_id))
         self.autoscroll_button.set_bind("<Button-3>", lambda e: self.autoscroll_up())
 
         def autoscroll_wheel(button: Any) -> None:
-            button.set_bind("<Button-4>", lambda e: autoscroll.faster())
-            button.set_bind("<Button-5>", lambda e: autoscroll.slower())
+            button.set_bind("<Button-4>", lambda e: autoscroll.faster(tab_id))
+            button.set_bind("<Button-5>", lambda e: autoscroll.slower(tab_id))
 
         autoscroll_wheel(self.autoscroll_slower_button)
         autoscroll_wheel(self.autoscroll_button)
@@ -124,7 +124,7 @@ class Bottom(tk.Frame):
             self.up_button.set_text("Up")
             self.down_button.set_style("normal")
             self.down_button.set_text("Down")
-            self.autoscroll_button.set_text(autoscroll.get_text())
+            self.autoscroll_button.set_text(autoscroll.get_text(self.tab_id))
             self.check_autoscroll()
             self.buttons_enabled = True
             self.place_forget()
@@ -180,10 +180,10 @@ class Bottom(tk.Frame):
         self.bottom_button.set_text(text)
 
     def autoscroll_up(self) -> None:
-        autoscroll.toggle("up")
+        autoscroll.toggle("up", tab_id=self.tab_id)
 
     def autoscroll_down(self) -> None:
-        autoscroll.toggle("down")
+        autoscroll.toggle("down", tab_id=self.tab_id)
 
     def check_enabled(self) -> bool:
         return self.visible and self.buttons_enabled and app.exists()
@@ -201,7 +201,7 @@ class Bottom(tk.Frame):
         self.autoscroll_button.set_style("alt")
 
     def check_autoscroll(self) -> None:
-        if autoscroll.enabled:
+        if autoscroll.is_enabled(self.tab_id):
             self.autoscroll_button.set_style("active")
         else:
             self.autoscroll_button.set_style("alt")
