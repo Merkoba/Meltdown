@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Modules
+from .utils import utils
 from .config import config
 
 
@@ -10,39 +11,8 @@ class Characters:
         self.tag_end = "]]"
 
     def parse_characters(self) -> dict[str, str]:
-        character_dict: dict[str, str] = {}
         characters = config.get_auto("characters")
-
-        if not characters:
-            return character_dict
-
-        lines = characters.split("\n")
-        current_key = None
-        current_value: list[str] = []
-
-        for line in lines:
-            if line.startswith(self.tag_start) and line.endswith(self.tag_end):
-                if current_key:
-                    character_dict[current_key] = "\n".join(current_value).strip()
-
-                current_key = line[len(self.tag_start) : -len(self.tag_end)].strip()
-                current_value = []
-            elif current_key:
-                current_value.append(line)
-
-        if current_key:
-            character_dict[current_key] = "\n".join(current_value).strip()
-
-        return character_dict
-
-    def get_character(self, text: str) -> str:
-        character_dict = self.parse_characters()
-
-        for key, value in character_dict.items():
-            if key.lower() == text.lower():
-                return value
-
-        return ""
+        return utils.parse_section(characters)
 
     def replace(self, text: str) -> str:
         character_dict = self.parse_characters()

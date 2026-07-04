@@ -39,6 +39,8 @@ class Utils:
         self.protocols = ("https://", "http://")
         self.dprint_texts: list[str] = []
         self.last_dprint = 0
+        self.section_start = "[["
+        self.section_end = "]]"
 
     def get_linux_display(self) -> str:
         # XDG_SESSION_TYPE is a modern and reliable way to check.
@@ -985,6 +987,40 @@ class Utils:
 
         sl = args.scriptlink
         return f"{sl}{script_name}{sl}{label}{sl}"
+
+    def get_section(self, section: str, text: str) -> str:
+        section_dict = self.parse_section(section)
+
+        for key, value in section_dict.items():
+            if key.lower() == text.lower():
+                return value
+
+        return ""
+
+    def parse_section(self, section: str) -> dict[str, str]:
+        section_dict: dict[str, str] = {}
+
+        if not section:
+            return section_dict
+
+        lines = section.split("\n")
+        current_key = None
+        current_value: list[str] = []
+
+        for line in lines:
+            if line.startswith(self.section_start) and line.endswith(self.section_end):
+                if current_key:
+                    section_dict[current_key] = "\n".join(current_value).strip()
+
+                current_key = line[len(self.section_start) : -len(self.section_end)].strip()
+                current_value = []
+            elif current_key:
+                current_value.append(line)
+
+        if current_key:
+            section_dict[current_key] = "\n".join(current_value).strip()
+
+        return section_dict
 
 
 utils = Utils()

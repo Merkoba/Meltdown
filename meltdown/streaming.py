@@ -110,7 +110,7 @@ class StreamHandler:
             system = system_prompt.get_system(prompt_text)
             messages.append({"role": "system", "content": system})
 
-        character = characters.get_character(job.name_ai)
+        character = utils.get_section(job.characters, job.name_ai)
 
         if character:
             char_info = f"Adopt the following persona and behavioral guidelines for all your responses:\n\n{character}"

@@ -36,6 +36,7 @@ class Job:
         self.title = prompt.get("title", "")
         self.name_ai = prompt.get("name_ai", config.name_ai)
         self.avatar_ai = prompt.get("avatar_ai", config.avatar_ai)
+        self.characters = prompt.get("characters", config.characters)
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True
