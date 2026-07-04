@@ -7,7 +7,9 @@ from .utils import utils
 
 
 class AutoScrollJob:
-    def __init__(self, tab_id: str, delay: int | None = None, persistent: bool = False) -> None:
+    def __init__(
+        self, tab_id: str, delay: int | None = None, persistent: bool = False
+    ) -> None:
         self.tab_id = tab_id
         self.enabled = False
         self.direction = "down"
@@ -135,7 +137,9 @@ class AutoScroll:
         tab.get_output().auto_bottom = False
         self.schedule_autoscroll(tab_id=tab_id)
 
-    def stop(self, check: bool = False, tab_id: str | None = None, force: bool = False) -> None:
+    def stop(
+        self, check: bool = False, tab_id: str | None = None, force: bool = False
+    ) -> None:
         from .display import display
 
         if check:
@@ -171,7 +175,12 @@ class AutoScroll:
 
         tab.get_bottom().on_autoscroll_disabled()
 
-    def toggle(self, direction: str | None = None, tab_id: str | None = None, force: bool = False) -> None:
+    def toggle(
+        self,
+        direction: str | None = None,
+        tab_id: str | None = None,
+        force: bool = False,
+    ) -> None:
         tab_id = self.get_tab_id(tab_id)
 
         if not tab_id:
