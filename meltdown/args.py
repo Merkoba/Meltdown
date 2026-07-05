@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import sys
+import shlex
 import appdirs  # type: ignore
 from pathlib import Path
 from typing import Any
@@ -480,6 +481,8 @@ class Args:
         for attr_name, attr_value in vars(self).items():
             app.argspec.defaults[attr_name] = attr_value
 
+        self.load_argfile()
+
         # Add here accumulative or negation
         other_name = [
             ("alias", "aliases"),
@@ -940,8 +943,6 @@ class Args:
         for ns_item in no_strip:
             app.arguments.get_value(ns_item, no_strip=True)
 
-        self.load_argfile()
-
         if not sys.stdin.isatty():
             self.input = sys.stdin.read()
         else:
@@ -1242,29 +1243,21 @@ class Args:
         display.print(f"Arg: `{name}` set to `{svalue}`", do_format=True)
 
     def load_argfile(self) -> None:
-        from .files import files
+        argfile = app.arguments.args.argfile
 
-        if self.argfile:
-            path = Path(self.argfile)
+        if argfile:
+            path = Path(argfile)
         else:
             name = app.manifest["program"]
-            path = Path(appdirs.user_config_dir(), name, "args.json")
+            path = Path(appdirs.user_config_dir(), name, "args.txt")
 
         if not path.exists():
             return
 
-        obj = files.load(path)
-
-        for key, value in obj.items():
-            nkey = key.replace("-", "_")
-            nkey = nkey.replace(" ", "_")
-
-            if hasattr(self, nkey):
-                arg = getattr(self, nkey)
-                vtype = arg.__class__
-
-                if isinstance(value, vtype):
-                    setattr(self, nkey, value)
+        text = path.read_text(encoding="utf-8")
+        file_args = shlex.split(text, comments=True)
+        combined_args = file_args + sys.argv[1:]
+        app.arguments.args = app.arguments.parser.parse_args(combined_args)
 
     def filter_args(self, text: str) -> list[str]:
         raw_words = text.split(" ")
