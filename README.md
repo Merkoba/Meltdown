@@ -540,7 +540,7 @@ Most arguments are set at launch, but many can be changed while the program is r
 
 ## Argfile <a name="argfile"></a>
 
-Point to a JSON file that overrides default arguments:
+Point to a text file that overrides default arguments:
 
 ```text
 --argfile ~/args.json
@@ -549,28 +549,28 @@ Point to a JSON file that overrides default arguments:
 Example:
 
 ```json
-{
-    "aliases": [
-        "gpt /loadconfig gpt",
-        "gem /loadconfig gem",
-        "pro /loadconfig pro",
-        "think /promptforce Tell something interesting you thought about ((noun))...",
-        "listen /notify Listen to this",
-        "talk /listen & /think"
-    ],
-    "custom_prompts": [
-        "In Spanish = Explain ((words)) in spanish",
-        "In Japanese = Explain ((words)) in japanese"
-    ],
-    "tasks": [
-        "2h /talk"
-    ],
-    "variables": [
-        "name George",
-        "num 1200"
-    ]
-}
+--alias "listen /notify Listen to this"
+--alias "talk /listen & /think"
+--alias "irc /script irc"
+--alias "np /script np"
+
+--custom-prompt "In Spanish = Explain ((words)) in spanish"
+--custom-prompt "In Japanse = Explain ((words)) in japanese"
+
+--fourget-instance "https://4g.moonscape.nexus"
+--fourget-instance "https://search.yonderly.org"
+
+--top-button "Grok /model openrouter/x-ai/grok green"
+--top-button "Claude /model openrouter/anthropic/claude-sonnet-5 orange"
+--top-button "Llama /model openrouter/meta-llama/llama-3.1 purple"
+
+--task "1.5h /talk"
+--no-header
+--minimal-info
+--errors
 ```
+
+If no `--argfile` is provided it still checks `~/.config/meltdown/args.txt`
 
 ---
 
