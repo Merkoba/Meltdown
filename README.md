@@ -549,8 +549,6 @@ Point to a text file that overrides default arguments:
 Example:
 
 ```json
---alias "listen /notify Listen to this"
---alias "talk /listen & /think"
 --alias "irc /script irc"
 --alias "np /script np"
 
