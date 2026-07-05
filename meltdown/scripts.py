@@ -744,6 +744,7 @@ if __name__ == "__main__":
                         text=True,
                         encoding="utf-8",
                         bufsize=1,
+                        start_new_session=True,
                     )
 
                     self.running_scripts[api.tab_id] = proc
@@ -759,18 +760,29 @@ if __name__ == "__main__":
 
                         try:
                             req = json.loads(line)
+
+                        except json.JSONDecodeError:
+                            if line.strip():
+                                utils.dprint("Script stdout ignored:", line.strip())
+
+                            continue
+
+                        try:
                             method_name = req["method"]
                             kwargs = req.get("kwargs", {})
                             method = getattr(api, method_name)
                             res = method(**kwargs)
                             proc.stdin.write(json.dumps({"result": res}) + "\n")
                             proc.stdin.flush()
+
                         except BrokenPipeError:
                             break
+
                         except Exception as e:
                             try:
                                 proc.stdin.write(json.dumps({"error": str(e)}) + "\n")
                                 proc.stdin.flush()
+
                             except BrokenPipeError:
                                 break
 
@@ -942,6 +954,20 @@ if __name__ == "__main__":
         proc = self.running_scripts.get(tab_id)
 
         if proc:
+            if os.name == "nt":
+                try:
+                    subprocess.call(["taskkill", "/F", "/T", "/PID", str(proc.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                except Exception:
+                    pass
+
+            else:
+                import signal
+
+                try:
+                    os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+                except Exception:
+                    pass
+
             try:
                 proc.terminate()
             except Exception:
