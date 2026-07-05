@@ -43,6 +43,7 @@ ignore = [
     "TRY300",
     "ERA001",
     "RUF001",
+    "TRY003",
 ]
 
 exclude = [

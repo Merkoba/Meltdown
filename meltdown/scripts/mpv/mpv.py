@@ -1,7 +1,7 @@
 import json
-import os
 import socket
 from PIL import Image, ImageChops, ImageStat
+import pathlib
 
 SOCKET_PATH = "/tmp/mpvsocket"
 FRAME_PATH = "/tmp/live_frame.jpg"
@@ -12,8 +12,8 @@ PREV_FRAME = "/tmp/prev_frame.jpg"
 
 
 def send_mpv_command(command_list):
-    if not os.path.exists(SOCKET_PATH):
-        raise FileNotFoundError(f"Socket not found at {SOCKET_PATH}. Is Haruna/mpv running?")
+    if not pathlib.Path(SOCKET_PATH).exists():
+        raise FileNotFoundError("Socket Error")
 
     client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 
@@ -22,8 +22,7 @@ def send_mpv_command(command_list):
         payload = json.dumps({"command": command_list}) + "\n"
         client.sendall(payload.encode("utf-8"))
         response_bytes = client.recv(4096)
-        response = json.loads(response_bytes.decode("utf-8"))
-        return response
+        return json.loads(response_bytes.decode("utf-8"))
     finally:
         client.close()
 
@@ -31,38 +30,36 @@ def send_mpv_command(command_list):
 def grab_current_frame(output_path=FRAME_PATH, include_subtitles=True):
     flag = "subtitles" if include_subtitles else "video"
 
-    if os.path.exists(output_path):
-        os.remove(output_path)
+    if pathlib.Path(output_path).exists():
+        pathlib.Path(output_path).unlink()
 
     res = send_mpv_command(["screenshot-to-file", output_path, flag])
 
     if res.get("error") == "success":
         return output_path
-    else:
-        raise RuntimeError(f"Failed to capture screenshot: {res.get('error')}")
+    raise RuntimeError("Capture Error")
 
 
 def calculate_visual_delta(img1_path, img2_path):
-    if not os.path.exists(img1_path) or not os.path.exists(img2_path):
+    if not pathlib.Path(img1_path).exists() or not pathlib.Path(img2_path).exists():
         return 1.0
 
     img1 = Image.open(img1_path).convert("L").resize((32, 32))
     img2 = Image.open(img2_path).convert("L").resize((32, 32))
     diff = ImageChops.difference(img1, img2)
     stat = ImageStat.Stat(diff)
-    avg_diff = stat.mean[0] / 255.0
-    return avg_diff
+    return stat.mean[0] / 255.0
 
 
 def main(api):
     api.sleep(1000)
 
     while True:
-        if os.path.exists(FRAME_PATH):
-            if os.path.exists(PREV_FRAME):
-                os.remove(PREV_FRAME)
+        if pathlib.Path(FRAME_PATH).exists():
+            if pathlib.Path(PREV_FRAME).exists():
+                pathlib.Path(PREV_FRAME).unlink()
 
-            os.rename(FRAME_PATH, PREV_FRAME)
+            pathlib.Path(FRAME_PATH).rename(PREV_FRAME)
 
         frame = grab_current_frame()
         delta = calculate_visual_delta(frame, PREV_FRAME)
