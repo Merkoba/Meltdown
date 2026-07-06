@@ -58,6 +58,10 @@ class Bottom(tk.Frame):
             self, text="+", command=lambda: autoscroll.faster(tab_id), style="alt"
         )
 
+        self.autoscroll_hard_button = ButtonBox(
+            self, text="▼", command=lambda: autoscroll.start(tab_id=tab_id, persistent=True), style="alt"
+        )
+
         self.autoscroll_slower_button.set_bind(
             "<Button-2>", lambda e: autoscroll.slowest(tab_id)
         )
@@ -69,11 +73,13 @@ class Bottom(tk.Frame):
         ToolTip(self.autoscroll_slower_button, app.lang("tip_autoscroll_slower"))
         ToolTip(self.autoscroll_button, app.lang("tip_autoscroll"))
         ToolTip(self.autoscroll_faster_button, app.lang("tip_autoscroll_faster"))
+        ToolTip(self.autoscroll_hard_button, app.lang("tip_autoscroll_persistent"))
 
         if args.show_autoscroll:
             self.autoscroll_slower_button.grid(row=0, column=4, sticky="nsew")
             self.autoscroll_button.grid(row=0, column=5, sticky="nsew")
             self.autoscroll_faster_button.grid(row=0, column=6, sticky="nsew")
+            self.autoscroll_hard_button.grid(row=0, column=7, sticky="nsew")
 
         self.autoscroll_button.set_bind(
             "<Button-2>", lambda e: autoscroll.reset(tab_id)
@@ -88,6 +94,7 @@ class Bottom(tk.Frame):
         autoscroll_wheel(self.autoscroll_slower_button)
         autoscroll_wheel(self.autoscroll_button)
         autoscroll_wheel(self.autoscroll_faster_button)
+        autoscroll_wheel(self.autoscroll_hard_button)
         self.grid_rowconfigure(0, weight=1)
         self.grid_columnconfigure(0, weight=1)
         self.parent = parent
@@ -235,3 +242,4 @@ class Bottom(tk.Frame):
         self.autoscroll_slower_button.update_theme()
         self.autoscroll_button.update_theme()
         self.autoscroll_faster_button.update_theme()
+        self.autoscroll_hard_button.update_theme()

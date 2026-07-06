@@ -487,6 +487,7 @@ class LanguagePolish(Language):
         self.tip_autoscroll_faster = (
             "Zwiększ prędkość przewijania. Kliknij środkowym dla max prędkości"
         )
+        self.tip_autoscroll_persistent = "Twarde automatyczne przewijanie - Przewijaj w sposób ciągły"
         self.tip_tabs_left = f"Przejdź do karty po lewej. Kliknij środkowym, aby przejść do pierwszej. {tab_btns}"
         self.tip_tabs_right = f"Przejdź do karty po prawej. Kliknij środkowym, aby przejść do ostatniej. {tab_btns}"
         self.tip_go_back_button = "Wróć do poprzednich kart"

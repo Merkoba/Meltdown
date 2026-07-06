@@ -479,6 +479,7 @@ class LanguageFrench(Language):
         self.tip_autoscroll_slower = "Diminuer la vitesse de défilement automatique. Clic central pour la vitesse min"
         self.tip_autoscroll = "Basculer le défilement automatique. Clic central pour réinitialiser le délai. Clic droit pour défiler vers le haut"
         self.tip_autoscroll_faster = "Augmenter la vitesse de défilement automatique. Clic central pour la vitesse max"
+        self.tip_autoscroll_persistent = "Défilement automatique dur - Faire défiler de manière persistante"
         self.tip_tabs_left = f"Aller à l'onglet de gauche. Clic central pour aller au premier onglet. {tab_btns}"
         self.tip_tabs_right = f"Aller à l'onglet de droite. Clic central pour aller au dernier onglet. {tab_btns}"
         self.tip_go_back_button = "Retour aux onglets précédents"
