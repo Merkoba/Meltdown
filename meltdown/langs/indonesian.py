@@ -481,7 +481,9 @@ class LanguageIndonesian(Language):
         self.tip_autoscroll_faster = (
             "Tingkatkan kecepatan gulir otomatis. Klik tengah untuk kecepatan maksimal"
         )
-        self.tip_autoscroll_persistent = "Autoscroll Keras - Menggulung secara terus-menerus"
+        self.tip_autoscroll_persistent = (
+            "Autoscroll Keras - Menggulung secara terus-menerus"
+        )
         self.tip_tabs_left = f"Pergi ke tab di sebelah kiri. Klik tengah untuk pergi ke tab pertama. {tab_btns}"
         self.tip_tabs_right = f"Pergi ke tab di sebelah kanan. Klik tengah untuk pergi ke tab terakhir. {tab_btns}"
         self.tip_go_back_button = "Kembali ke tab sebelumnya"

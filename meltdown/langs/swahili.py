@@ -484,7 +484,9 @@ class LanguageSwahili(Language):
         self.tip_autoscroll_faster = (
             "Ongeza kasi ya kusogeza otomatiki. Bofya katikati kwa kasi ya juu"
         )
-        self.tip_autoscroll_persistent = "Usozi wa Kiotomatiki Mgumu - Tembeza kwa njia inayoendelea"
+        self.tip_autoscroll_persistent = (
+            "Usozi wa Kiotomatiki Mgumu - Tembeza kwa njia inayoendelea"
+        )
         self.tip_tabs_left = f"Nenda kwenye kichupo upande wa kushoto. Bofya katikati kwenda kwenye kichupo cha kwanza. {tab_btns}"
         self.tip_tabs_right = f"Nenda kwenye kichupo upande wa kulia. Bofya katikati kwenda kwenye kichupo cha mwisho. {tab_btns}"
         self.tip_go_back_button = "Rudi kwenye vichupo vilivyopita"

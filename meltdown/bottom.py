@@ -59,7 +59,10 @@ class Bottom(tk.Frame):
         )
 
         self.autoscroll_hard_button = ButtonBox(
-            self, text="▼", command=lambda: autoscroll.start(tab_id=tab_id, persistent=True), style="alt"
+            self,
+            text="▼",
+            command=lambda: autoscroll.start(tab_id=tab_id, persistent=True),
+            style="alt",
         )
 
         self.autoscroll_slower_button.set_bind(
@@ -71,7 +74,8 @@ class Bottom(tk.Frame):
         )
 
         self.autoscroll_hard_button.set_bind(
-            "<Button-2>", lambda e: autoscroll.start(direction="up", tab_id=tab_id, persistent=True)
+            "<Button-2>",
+            lambda e: autoscroll.start(direction="up", tab_id=tab_id, persistent=True),
         )
 
         ToolTip(self.autoscroll_slower_button, app.lang("tip_autoscroll_slower"))

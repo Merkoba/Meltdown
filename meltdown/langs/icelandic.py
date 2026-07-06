@@ -480,7 +480,9 @@ class LanguageIcelandic(Language):
         self.tip_autoscroll_faster = (
             "Auka hraða sjálfskrununar. Miðjusmella fyrir mesta hraða"
         )
-        self.tip_autoscroll_persistent = "Erfitt sjálfvirkt skrun - Skruna á viðvarandi hátt"
+        self.tip_autoscroll_persistent = (
+            "Erfitt sjálfvirkt skrun - Skruna á viðvarandi hátt"
+        )
         self.tip_tabs_left = f"Fara á flipann til vinstri. Miðjusmella til að fara á fyrsta flipann. {tab_btns}"
         self.tip_tabs_right = f"Fara á flipann til hægri. Miðjusmella til að fara á síðasta flipann. {tab_btns}"
         self.tip_go_back_button = "Fara til baka á fyrri flipa"

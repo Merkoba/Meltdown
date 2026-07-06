@@ -481,7 +481,9 @@ class LanguageRussian(Language):
         self.tip_autoscroll_faster = (
             "Увеличить скорость автопрокрутки. Средний клик для макс скорости"
         )
-        self.tip_autoscroll_persistent = "Жесткая автопрокрутка - Прокрутка в постоянном режиме"
+        self.tip_autoscroll_persistent = (
+            "Жесткая автопрокрутка - Прокрутка в постоянном режиме"
+        )
         self.tip_tabs_left = f"Перейти на вкладку слева. Средний клик для перехода на первую вкладку. {tab_btns}"
         self.tip_tabs_right = f"Перейти на вкладку справа. Средний клик для перехода на последнюю вкладку. {tab_btns}"
         self.tip_go_back_button = "Вернуться к предыдущим вкладкам"
