@@ -490,7 +490,9 @@ class LanguageEnglish(Language):
         self.tip_autoscroll_faster = (
             "Increase autoscroll speed. Middle click for max speed"
         )
-        self.tip_autoscroll_persistent = "Hard Autoscroll. Scroll in a persistent way. Middle click to autoscroll up"
+        self.tip_autoscroll_persistent = (
+            "Hard Autoscroll. Scroll in a persistent way. Middle click to autoscroll up"
+        )
         self.tip_tabs_left = f"Go to the tab on the left. Middle click to go to the first tab. {tab_btns}"
         self.tip_tabs_right = f"Go to the tab on the right. Middle click to go to the last tab. {tab_btns}"
         self.tip_go_back_button = "Go back to previous tabs"

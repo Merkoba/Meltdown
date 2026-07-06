@@ -797,7 +797,6 @@ class App:
             website = self.manifest["website"]
             readme = self.manifest["readme"]
             email = self.manifest["email"]
-            lc = "$^"
 
             help_message = (
                 f"{self.manifest['title']} v{version}\n"
