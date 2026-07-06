@@ -17,8 +17,13 @@ class AutoScrollJob:
         self.timer_start: str | None = None
         self.timer_check: str | None = None
 
+        if AutoScroll.last_delay is not None:
+            default_delay = AutoScroll.last_delay
+        else:
+            default_delay = args.autoscroll_delay
+
         self.delay = utils.clamp(
-            delay or args.autoscroll_delay, AutoScroll.min_delay, AutoScroll.max_delay
+            delay or default_delay, AutoScroll.min_delay, AutoScroll.max_delay
         )
 
 
@@ -26,6 +31,7 @@ class AutoScroll:
     delay_diff = 100
     min_delay = 100
     max_delay = 5000
+    last_delay: int | None = None
 
     def __init__(self) -> None:
         self.jobs: dict[str, AutoScrollJob] = {}
@@ -284,6 +290,7 @@ class AutoScroll:
 
         job = self.get_job(tab_id)
         job.delay = delay
+        AutoScroll.last_delay = delay
         self.update_text(tab_id=tab_id)
 
     def update_text(self, tab_id: str | None = None) -> None:
@@ -321,7 +328,8 @@ class AutoScroll:
             return
 
         job = self.get_job(tab_id)
-        job.delay = utils.clamp(args.autoscroll_delay, self.min_delay, self.max_delay)
+        delay = args.autoscroll_delay
+        job.delay = utils.clamp(delay, self.min_delay, self.max_delay)
         self.update_text(tab_id=tab_id)
 
     def remove(self, tab_id: str) -> None:
