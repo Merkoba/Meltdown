@@ -192,10 +192,6 @@ class AutoScroll:
             direction = "down"
 
         if job.enabled:
-            if direction != job.direction:
-                job.direction = direction
-                return
-
             self.stop(tab_id=tab_id, force=force)
         else:
             self.start(direction=direction, tab_id=tab_id)

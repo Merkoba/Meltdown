@@ -70,6 +70,10 @@ class Bottom(tk.Frame):
             "<Button-2>", lambda e: autoscroll.fastest(tab_id)
         )
 
+        self.autoscroll_hard_button.set_bind(
+            "<Button-2>", lambda e: autoscroll.start(direction="up", tab_id=tab_id, persistent=True)
+        )
+
         ToolTip(self.autoscroll_slower_button, app.lang("tip_autoscroll_slower"))
         ToolTip(self.autoscroll_button, app.lang("tip_autoscroll"))
         ToolTip(self.autoscroll_faster_button, app.lang("tip_autoscroll_faster"))
