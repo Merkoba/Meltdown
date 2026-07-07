@@ -512,7 +512,10 @@ class Markdown:
                 start_ln, end_ln, who, Markdown.pattern_italic_under, "italic"
             )
 
-        # ---
+        if self.enabled(who, "highlight"):
+            self.do_format(
+                start_ln, end_ln, who, Markdown.pattern_highlight, "highlight"
+            )
 
         if self.enabled(who, "quote"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_quote, "quote", True)
@@ -541,11 +544,6 @@ class Markdown:
 
         if self.enabled(who, "path"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_path, "path")
-
-        if self.enabled(who, "highlight"):
-            self.do_format(
-                start_ln, end_ln, who, Markdown.pattern_highlight, "highlight"
-            )
 
         if self.enabled(who, "header"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_header_1, "header_1")
@@ -592,6 +590,7 @@ class Markdown:
         tag: str,
         no_replace: bool = False,
     ) -> None:
+        skip_highlighted = tag not in ("highlight", "highlight_2")
         matches: list[MatchItem] = []
         lines = self.get_lines(start_ln, end_ln, who)
 
@@ -702,6 +701,10 @@ class Markdown:
                     if repeated:
                         continue
 
+                    if skip_highlighted and ("highlight" in self.widget.tag_names(start)):
+                        search_col = int(start.split(".")[1]) + len(all_)
+                        continue
+
                     end = self.widget.index(f"{start} + {len(all_)}c")
 
                     if not end:
@@ -714,6 +717,8 @@ class Markdown:
             )
 
             for index_item in sorted_indices:
+                existing_tags = self.widget.tag_names(index_item.start)
+
                 self.widget_delete(
                     "do_format",
                     index_item.start,
@@ -725,6 +730,14 @@ class Markdown:
                     index_item.start,
                     index_item.content,
                 )
+
+                for extag in existing_tags:
+                    if extag not in ["sel"]:
+                        self.widget.tag_add(
+                            extag,
+                            index_item.start,
+                            f"{index_item.start} + {len(index_item.content)}c",
+                        )
 
                 self.widget.tag_add(
                     tag,
