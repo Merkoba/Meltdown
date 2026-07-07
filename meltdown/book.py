@@ -823,7 +823,11 @@ class Book(tk.Frame):
         content_right = bbox[2]
         content_width = content_right - content_left
 
-        if canvas_width <= 0 or content_width <= canvas_width:
+        if canvas_width <= 0:
+            return
+
+        if content_width <= canvas_width:
+            self.tabs_canvas.xview_moveto(0)
             return
 
         x_left = page.tab.frame.winfo_x()
