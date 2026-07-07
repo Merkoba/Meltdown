@@ -149,9 +149,11 @@ class Book(tk.Frame):
         self.bind_tab_mousewheel(self.button_left)
 
         ToolTip(self.button_right, text=app.lang("tip_tabs_right"))
+
         self.button_right.set_bind(
             "<Button-2>", lambda e: self.btn_middle_click_right(e)
         )
+
         self.button_right.set_bind("<Button-3>", lambda e: self.btn_right_click(e))
         self.bind_tab_mousewheel(self.button_right)
 
@@ -163,7 +165,6 @@ class Book(tk.Frame):
 
         self.tabs_canvas.configure(background=app.theme.tabs_container_color)
         self.bind_tab_mousewheel(self.tabs_canvas)
-
         tabs_scrollbar = tk.Scrollbar(self.tabs_frame, orient="horizontal")
         self.tabs_canvas.configure(xscrollcommand=tabs_scrollbar.set)
         tabs_scrollbar.configure(command=self.tabs_canvas.xview)
@@ -179,39 +180,34 @@ class Book(tk.Frame):
         self.tabs_container.bind("<Configure>", lambda e: self.update_tabs())
         self.tabs_container.configure(background=app.theme.tabs_container_color)
         self.panel.configure(background=app.theme.tabs_container_color)
+        self.tabs_canvas.grid(row=0, column=0, sticky="ew")
 
         if args.show_tabs:
-            self.tabs_canvas.grid(row=0, column=0, sticky="ew")
+            self.panel.grid(row=0, column=0, sticky="ew")
+        else:
+            self.tabs_enabled = False
 
-        self.panel.grid(row=0, column=0, sticky="ew")
         self.panel.grid_columnconfigure(0, weight=0)
         self.panel.grid_columnconfigure(1, weight=1)
         self.panel.grid_columnconfigure(2, weight=0)
-
         self.button_left.grid(row=0, column=0, sticky="ew", padx=(0, 10))
         self.button_right.grid(row=0, column=2, sticky="ew", padx=(10, 0))
-
         self.tabs_frame.grid(row=0, column=1, sticky="ew")
         self.tabs_frame.grid_propagate(True)
-
         self.tabs_frame.configure(background=app.theme.tabs_container_color)
         self.tabs_frame.grid_rowconfigure(0, weight=0)
         self.tabs_frame.grid_columnconfigure(0, weight=1)
         self.tabs_frame.bind("<Configure>", lambda e: self.on_tabs_configure())
-
         self.content_container = tk.Frame(self)
         self.content_container.grid(row=1, column=0, sticky="nsew")
         self.content_container.grid_columnconfigure(0, weight=1)
         self.content_container.grid_rowconfigure(0, weight=1)
-
         self.current_page: Page | None = None
         self.drag_page: Page | None = None
         self.dragging = False
         self.drag_index = 0
-
         padx = app.theme.padx
         pady = app.theme.pady
-
         self.grid(row=0, column=0, sticky="nsew", padx=padx, pady=pady)
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=0)
@@ -232,7 +228,6 @@ class Book(tk.Frame):
         self.on_reorder: Callable[..., Any] | None = None
         self.on_num_tabs_change: Callable[..., Any] | None = None
         self.on_button_right_click: Callable[..., Any] | None = None
-
         self.discover_debouncer = ""
         self.discover_delay = 250
         self.num_tabs_after = ""
@@ -968,6 +963,9 @@ class Book(tk.Frame):
 
     def check_hide_tabs(self) -> None:
         if self.tabs_manual:
+            return
+
+        if not args.show_tabs:
             return
 
         if args.tabs_always:
