@@ -701,7 +701,9 @@ class Markdown:
                     if repeated:
                         continue
 
-                    if skip_highlighted and ("highlight" in self.widget.tag_names(start)):
+                    if skip_highlighted and (
+                        "highlight" in self.widget.tag_names(start)
+                    ):
                         search_col = int(start.split(".")[1]) + len(all_)
                         continue
 

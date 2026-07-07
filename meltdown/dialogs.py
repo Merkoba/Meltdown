@@ -886,7 +886,10 @@ class Dialog:
         self.header_frame.grid_columnconfigure(0, uniform="sides")
         self.header_frame.grid_columnconfigure(1, weight=1)
         self.header_frame.grid_columnconfigure(2, uniform="sides")
-        self.text_label = tk.Label(self.header_frame, text=text, font=app.theme.font("dialog_title"))
+
+        self.text_label = tk.Label(
+            self.header_frame, text=text, font=app.theme.font("dialog_title")
+        )
 
         self.text_label.configure(
             wraplength=500, background=background, foreground=foreground
