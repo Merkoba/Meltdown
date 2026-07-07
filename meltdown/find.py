@@ -111,14 +111,10 @@ class Find:
         if not output:
             return []
 
-        widgets: list[tk.Text] = []
-
-        for snippet in reversed(output.snippets):
-            widgets.append(snippet.text)
+        widgets: list[tk.Text] = [snippet.text for snippet in reversed(output.snippets)]
 
         for table in reversed(list(getattr(output, "table_widgets", {}).values())):
-            for cell in table.cells:
-                widgets.append(cell)
+            widgets.extend(table.cells)
 
         return widgets
 
@@ -335,9 +331,7 @@ class Find:
         elif retries < max_retries:
             widget.after(
                 50,
-                lambda: self.scroll_to_match(
-                    widget, output, start_index, retries + 1
-                ),
+                lambda: self.scroll_to_match(widget, output, start_index, retries + 1),
             )
 
             return
@@ -351,9 +345,7 @@ class Find:
             self.scroll_output_to_snippet(output, retries)
             self.snippet_focused = True
 
-    def scroll_output_to_snippet(
-        self, output: Output, retries: int = 0
-    ) -> None:
+    def scroll_output_to_snippet(self, output: Output, retries: int = 0) -> None:
         max_retries = 10
         output.auto_bottom = False
         output.target_yview_moveto = -1.0

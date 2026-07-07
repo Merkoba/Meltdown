@@ -2032,6 +2032,26 @@ Type: int
 
 ---
 
+### menu-font-diff
+
+Add or subtract this from menu font sizes
+
+Default: 0
+
+Type: int
+
+---
+
+### dialog-title-font-diff
+
+Add or subtract this from dialog title font sizes
+
+Default: 0
+
+Type: int
+
+---
+
 ### snippets-font
 
 The font to use in snippets
