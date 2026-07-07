@@ -243,10 +243,13 @@ class Theme:
             return (fam, self.font_tab_highlight_size + diff, "underline")
 
         if name == "menu":
-            return (fam, self.font_menu_size + diff, "normal")
+            return (fam, self.font_menu_size + diff + args.menu_font_diff, "normal")
 
         if name == "menu_underline":
-            return (fam, self.font_menu_size + diff, "underline")
+            return (fam, self.font_menu_size + diff + args.menu_font_diff, "underline")
+
+        if name == "dialog_title":
+            return (fam, self.font_size + diff + args.dialog_title_font_diff, "normal")
 
         if name == "tooltips":
             return (fam, self.font_tooltips_size + diff, "normal")

@@ -151,6 +151,8 @@ class Args:
         self.file_manager = ""
         self.wrap_textbox = True
         self.font_diff = 0
+        self.menu_font_diff = 0
+        self.dialog_title_font_diff = 0
         self.tabs_wheel = True
         self.display_wheel = True
         self.ordered_char = "."
@@ -683,6 +685,8 @@ class Args:
             "browser",
             "file_manager",
             "font_diff",
+            "menu_font_diff",
+            "dialog_title_font_diff",
             "on_log",
             "on_log_text",
             "on_log_json",

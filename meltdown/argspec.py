@@ -1367,6 +1367,18 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "menu_font_diff",
+            type=int,
+            info="Add or subtract this from menu font sizes",
+        )
+
+        self.add_argument(
+            "dialog_title_font_diff",
+            type=int,
+            info="Add or subtract this from dialog title font sizes",
+        )
+
+        self.add_argument(
             "snippets_font",
             type=str,
             info="The font to use in snippets",
