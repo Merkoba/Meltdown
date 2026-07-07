@@ -125,10 +125,15 @@ class FindManager:
 
                     if find(value):
                         if not tab.loaded:
+                            tab.modified = True
                             display.load_tab(tab.tab_id)
                             app.update()
 
                         display.select_tab(tab.tab_id)
+                        output = tab.get_output()
+                        output.auto_bottom = False
+                        output.target_yview_moveto = -1.0
+                        output.target_scroll_amount = 0
                         tab.get_find().show(query=query)
                         return True
 

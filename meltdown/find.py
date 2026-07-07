@@ -105,6 +105,23 @@ class Find:
 
         return display.get_output(self.tab_id)
 
+    def get_searchable_widgets(self) -> list[tk.Text]:
+        output = self.get_output()
+
+        if not output:
+            return []
+
+        widgets: list[tk.Text] = []
+
+        for snippet in reversed(output.snippets):
+            widgets.append(snippet.text)
+
+        for table in reversed(list(getattr(output, "table_widgets", {}).values())):
+            for cell in table.cells:
+                widgets.append(cell)
+
+        return widgets
+
     def find_next(
         self,
         case_insensitive: bool = True,
@@ -188,32 +205,7 @@ class Find:
             widget.tag_add("find", start_index, end_index)
             widget.tag_configure("find", background=app.theme.find_match_background)
             widget.tag_configure("find", foreground=app.theme.find_match_foreground)
-            widget.see(start_index)
-            bbox = widget.bbox(start_index)
-
-            if bbox:
-                y = bbox[1]
-                height = widget.winfo_height()
-                diff = y - (height // 2)
-                widget.yview_scroll(diff, "pixels")
-
-            if (self.widget != output) and (not self.snippet_focused):
-                if self.snippet == -1:
-                    pos, index = output.get_snippet_index_2(self.widget)
-                    self.snippet_index = pos
-                    self.snippet = index
-
-                output.see(self.snippet_index)
-                snippet_bbox = output.bbox(self.snippet_index)
-
-                if snippet_bbox:
-                    sy = snippet_bbox[1]
-                    sheight = output.winfo_height()
-                    sdiff = sy - (sheight // 2)
-                    output.yview_scroll(sdiff, "pixels")
-
-                self.snippet_focused = True
-
+            self.scroll_to_match(widget, output, start_index)
             self.current_match_reverse = widget.index(f"{start_index}-1c")
             self.current_match = end_index
         else:
@@ -239,16 +231,20 @@ class Find:
 
     def next_snippet(self) -> bool:
         self.snippet += 1
+        widgets = self.get_searchable_widgets()
+
+        if not widgets:
+            return False
+
+        if self.snippet >= len(widgets):
+            return False
+
         output = self.get_output()
 
         if not output:
             return False
 
-        if self.snippet >= len(output.snippets):
-            return False
-
-        snippets = list(reversed(output.snippets))
-        self.widget = snippets[self.snippet].text
+        self.widget = widgets[self.snippet]
         self.snippet_index = output.get_snippet_index(self.snippet)
         self.snippet_focused = False
         return True
@@ -316,3 +312,62 @@ class Find:
         self.snippet = -1
         self.snippet_focused = False
         self.snippet_index = "1.0"
+
+    def scroll_to_match(
+        self,
+        widget: tk.Text,
+        output: Output,
+        start_index: str,
+        retries: int = 0,
+    ) -> None:
+        max_retries = 10
+        output.auto_bottom = False
+        output.target_yview_moveto = -1.0
+        output.target_scroll_amount = 0
+        widget.see(start_index)
+        bbox = widget.bbox(start_index)
+
+        if bbox:
+            y = bbox[1]
+            height = widget.winfo_height()
+            diff = y - (height // 2)
+            widget.yview_scroll(diff, "pixels")
+        elif retries < max_retries:
+            widget.after(
+                50,
+                lambda: self.scroll_to_match(
+                    widget, output, start_index, retries + 1
+                ),
+            )
+
+            return
+
+        if (widget != output) and (not self.snippet_focused):
+            if self.snippet == -1:
+                pos, index = output.get_snippet_index_2(widget)
+                self.snippet_index = pos
+                self.snippet = index
+
+            self.scroll_output_to_snippet(output, retries)
+            self.snippet_focused = True
+
+    def scroll_output_to_snippet(
+        self, output: Output, retries: int = 0
+    ) -> None:
+        max_retries = 10
+        output.auto_bottom = False
+        output.target_yview_moveto = -1.0
+        output.target_scroll_amount = 0
+        output.see(self.snippet_index)
+        snippet_bbox = output.bbox(self.snippet_index)
+
+        if snippet_bbox:
+            sy = snippet_bbox[1]
+            sheight = output.winfo_height()
+            sdiff = sy - (sheight // 2)
+            output.yview_scroll(sdiff, "pixels")
+        elif retries < max_retries:
+            output.after(
+                50,
+                lambda: self.scroll_output_to_snippet(output, retries + 1),
+            )
