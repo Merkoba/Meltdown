@@ -344,29 +344,13 @@ class Markdown:
             "unordered",
         ]
 
-    def format_all(self) -> None:
-        start_ln = 1
-        end_ln = self.last_line()
-        self.format_section("nobody", start_ln, end_ln)
-        self.indent_lines()
-
-    def format_last(self) -> None:
-        start_ln = int(self.widget.index("end - 1l").split(".")[0])
-        end_ln = self.last_line()
-        self.format_section("nobody", start_ln, end_ln)
-        self.indent_lines()
-
-    def format_lines(self, start_ln: int) -> None:
-        end_ln = self.last_line()
-        self.format_section("nobody", start_ln, end_ln)
-        self.indent_lines()
-
-    def format(self) -> None:
-        if args.markdown == "none":
-            return
-
+    def get_ranges(self) -> list[tuple[str, int, int]]:
         markers = self.widget.get_markers()
         ranges: list[tuple[str, int, int]] = []
+
+        if not markers:
+            ranges.append(("nobody", 1, self.last_line()))
+            return ranges
 
         def add(who: str, start_ln: int, end_ln: int) -> None:
             if (not ranges) and (start_ln > 1):
@@ -376,15 +360,6 @@ class Markdown:
 
         for i, item in enumerate(markers):
             who = item["who"]
-
-            if args.markdown != "both":
-                if args.markdown == "user":
-                    if who != "user":
-                        continue
-                elif args.markdown == "ai":
-                    if who != "ai":
-                        continue
-
             start_ln = item["line"]
 
             if i < (len(markers) - 1):
@@ -394,7 +369,52 @@ class Markdown:
 
             add(who, start_ln, end_ln)
 
-        for who, start_ln, end_ln in reversed(ranges):
+        return ranges
+
+    def format_all(self) -> None:
+        for who, start_ln, end_ln in reversed(self.get_ranges()):
+            self.format_section(who, start_ln, end_ln)
+
+        self.indent_lines()
+
+    def format_last(self) -> None:
+        start_ln = int(self.widget.index("end - 1l").split(".")[0])
+        end_ln = self.last_line()
+
+        for who, sec_start, sec_end in reversed(self.get_ranges()):
+            if sec_end < start_ln or sec_start > end_ln:
+                continue
+
+            overlap_start = max(start_ln, sec_start)
+            overlap_end = min(end_ln, sec_end)
+            self.format_section(who, overlap_start, overlap_end)
+        self.indent_lines()
+
+    def format_lines(self, start_ln: int) -> None:
+        end_ln = self.last_line()
+
+        for who, sec_start, sec_end in reversed(self.get_ranges()):
+            if sec_end < start_ln or sec_start > end_ln:
+                continue
+
+            overlap_start = max(start_ln, sec_start)
+            overlap_end = min(end_ln, sec_end)
+            self.format_section(who, overlap_start, overlap_end)
+        self.indent_lines()
+
+    def format(self) -> None:
+        if args.markdown == "none":
+            return
+
+        for who, start_ln, end_ln in reversed(self.get_ranges()):
+            if args.markdown != "both":
+                if args.markdown == "user":
+                    if who != "user":
+                        continue
+                elif args.markdown == "ai":
+                    if who != "ai":
+                        continue
+
             self.format_section(who, start_ln, end_ln)
 
         self.indent_lines()
@@ -425,12 +445,18 @@ class Markdown:
         return False
 
     def format_section(self, who: str, start_ln: int, end_ln: int) -> None:
+        prompt_replaced = False
+
         if (who == "user") and args.prompt_snippets:
             if self.replace_prompt(start_ln, end_ln, who):
+                prompt_replaced = True
                 end_ln = self.next_marker(start_ln)
+
+        think_replaced = False
 
         if self.enabled(who, "think"):
             if self.replace_think(start_ln, end_ln, who):
+                think_replaced = True
                 end_ln = self.next_marker(start_ln)
 
         if self.enabled(who, "roles"):
@@ -445,7 +471,12 @@ class Markdown:
             if self.join_lines(start_ln, end_ln, who):
                 end_ln = self.next_marker(start_ln)
 
-        if self.enabled(who, "snippets"):
+        enable_snippets = self.enabled(who, "snippets")
+
+        if prompt_replaced or (think_replaced and args.thought_snippets):
+            enable_snippets = True
+
+        if enable_snippets:
             snip_done, _ = self.format_snippets(start_ln, end_ln, who)
 
             if snip_done:
