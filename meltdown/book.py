@@ -147,7 +147,6 @@ class Book(tk.Frame):
         self.button_left.set_bind("<Button-2>", lambda e: self.btn_middle_click_left(e))
         self.button_left.set_bind("<Button-3>", lambda e: self.btn_right_click(e))
         self.bind_tab_mousewheel(self.button_left)
-
         ToolTip(self.button_right, text=app.lang("tip_tabs_right"))
 
         self.button_right.set_bind(
@@ -156,7 +155,6 @@ class Book(tk.Frame):
 
         self.button_right.set_bind("<Button-3>", lambda e: self.btn_right_click(e))
         self.bind_tab_mousewheel(self.button_right)
-
         self.tabs_frame = tk.Frame(self.panel)
 
         self.tabs_canvas = tk.Canvas(
