@@ -308,6 +308,7 @@ class LanguageChinese(Language):
         self.private = "私密"
         self.prompts = "提示词"
         self.thoughts = "想法"
+        self.names = "名称"
         self.uploaded = "已上传"
         self.save_config = "保存配置"
         self.load_config = "加载配置"
@@ -372,6 +373,7 @@ class LanguageChinese(Language):
         self.tip_upload_button = "上传对话"
         self.tip_upload_prompts = "包含用户提示"
         self.tip_upload_thoughts = "包含思考过程"
+        self.tip_upload_names = "包含用户和AI名称"
         self.tip_user = "个性化你自己"
         self.tip_ai = "个性化AI"
         self.tip_input = (

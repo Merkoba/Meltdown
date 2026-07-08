@@ -311,6 +311,7 @@ class LanguageIcelandic(Language):
         self.private = "Einkamál"
         self.prompts = "Kvaðningar"
         self.thoughts = "Hugsanir"
+        self.names = "Nöfn"
         self.uploaded = "Hlaðið upp"
         self.save_config = "Vista stillingu"
         self.load_config = "Hlaða stillingu"
@@ -376,6 +377,7 @@ class LanguageIcelandic(Language):
         self.tip_upload_button = "Hlaða upp samtalinu"
         self.tip_upload_prompts = "Hafa með kvaðningar notanda"
         self.tip_upload_thoughts = "Hafa með hugsunarferlið"
+        self.tip_upload_names = "Hafa með nöfn notanda og gervigreindar"
         self.tip_user = "Sérsníða sjálfan þig"
         self.tip_ai = "Sérsníða gervigreindina"
         self.tip_input = (

@@ -316,6 +316,7 @@ class LanguageJapanese(Language):
         self.private = "非公開"
         self.prompts = "プロンプト"
         self.thoughts = "思考"
+        self.names = "名前"
         self.uploaded = "アップロード済み"
         self.save_config = "設定を保存"
         self.load_config = "設定を読み込む"
@@ -380,6 +381,7 @@ class LanguageJapanese(Language):
         self.tip_upload_button = "会話をアップロードする"
         self.tip_upload_prompts = "ユーザーのプロンプトを含める"
         self.tip_upload_thoughts = "思考プロセスを含める"
+        self.tip_upload_names = "ユーザーとAIの名前を含める"
         self.tip_user = "自分をパーソナライズする"
         self.tip_ai = "AIをパーソナライズする"
         self.tip_input = (

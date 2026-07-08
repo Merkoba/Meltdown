@@ -312,6 +312,7 @@ class LanguageVietnamese(Language):
         self.private = "Riêng tư"
         self.prompts = "Lời nhắc"
         self.thoughts = "Suy nghĩ"
+        self.names = "Tên"
         self.uploaded = "Đã tải lên"
         self.save_config = "Lưu Cấu Hình"
         self.load_config = "Tải Cấu Hình"
@@ -382,6 +383,7 @@ class LanguageVietnamese(Language):
         self.tip_upload_button = "Tải lên cuộc trò chuyện"
         self.tip_upload_prompts = "Bao gồm lời nhắc của người dùng"
         self.tip_upload_thoughts = "Bao gồm quá trình suy nghĩ"
+        self.tip_upload_names = "Bao gồm tên người dùng và AI"
         self.tip_user = "Cá nhân hóa bản thân"
         self.tip_ai = "Cá nhân hóa AI"
         self.tip_input = (

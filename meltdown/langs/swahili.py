@@ -313,6 +313,7 @@ class LanguageSwahili(Language):
         self.private = "Binafsi"
         self.prompts = "Swaida"
         self.thoughts = "Mawazo"
+        self.names = "Majina"
         self.uploaded = "Imepakiwa"
         self.save_config = "Hifadhi Mipangilio"
         self.load_config = "Pakia Mipangilio"
@@ -380,6 +381,7 @@ class LanguageSwahili(Language):
         self.tip_upload_button = "Pakia mazungumzo"
         self.tip_upload_prompts = "Jumuisha swaida za mtumiaji"
         self.tip_upload_thoughts = "Jumuisha mchakato wa kufikiri"
+        self.tip_upload_names = "Jumuisha majina ya mtumiaji na AI"
         self.tip_user = "Personalize yourself"
         self.tip_ai = "Personalize the AI"
         self.tip_input = (

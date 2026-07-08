@@ -313,6 +313,7 @@ class LanguageDutch(Language):
         self.private = "Privé"
         self.prompts = "Prompts"
         self.thoughts = "Gedachten"
+        self.names = "Namen"
         self.uploaded = "Geüpload"
         self.save_config = "Config Opslaan"
         self.load_config = "Config Laden"
@@ -386,6 +387,7 @@ class LanguageDutch(Language):
         self.tip_upload_button = "Upload het gesprek"
         self.tip_upload_prompts = "Neem de gebruikersprompts op"
         self.tip_upload_thoughts = "Neem het denkproces op"
+        self.tip_upload_names = "Gebruikers- en AI-namen opnemen"
         self.tip_user = "Personaliseer jezelf"
         self.tip_ai = "Personaliseer de AI"
         self.tip_input = (

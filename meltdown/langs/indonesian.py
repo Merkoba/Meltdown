@@ -312,6 +312,7 @@ class LanguageIndonesian(Language):
         self.private = "Pribadi"
         self.prompts = "Prompt"
         self.thoughts = "Pikiran"
+        self.names = "Nama"
         self.uploaded = "Diunggah"
         self.save_config = "Simpan Konfigurasi"
         self.load_config = "Muat Konfigurasi"
@@ -380,6 +381,7 @@ class LanguageIndonesian(Language):
         self.tip_upload_button = "Unggah percakapan"
         self.tip_upload_prompts = "Sertakan perintah pengguna"
         self.tip_upload_thoughts = "Sertakan proses pemikiran"
+        self.tip_upload_names = "Sertakan nama pengguna dan AI"
         self.tip_user = "Personalisasikan diri Anda"
         self.tip_ai = "Personalisasikan AI"
         self.tip_input = (

@@ -310,6 +310,7 @@ class LanguageRussian(Language):
         self.private = "Приватный"
         self.prompts = "Промпты"
         self.thoughts = "Мысли"
+        self.names = "Имена"
         self.uploaded = "Загружено"
         self.save_config = "Сохранить конфигурацию"
         self.load_config = "Загрузить конфигурацию"
@@ -378,6 +379,7 @@ class LanguageRussian(Language):
         self.tip_upload_button = "Загрузить беседу в сеть"
         self.tip_upload_prompts = "Включить пользовательские запросы"
         self.tip_upload_thoughts = "Включить процесс мышления"
+        self.tip_upload_names = "Включить имена пользователя и ИИ"
         self.tip_user = "Персонализировать себя"
         self.tip_ai = "Персонализировать ИИ"
         self.tip_input = (

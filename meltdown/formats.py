@@ -136,6 +136,7 @@ class Formats:
         name_mode: str = "normal",
         include_thoughts: bool = False,
         include_prompts: bool = True,
+        generic: bool | None = None,
     ) -> str:
         ensure_ascii = args.ascii_logs
 
@@ -146,6 +147,7 @@ class Formats:
             name_mode=name_mode,
             include_thoughts=include_thoughts,
             include_prompts=include_prompts,
+            generic=generic,
         )
 
     def to_json(
@@ -156,11 +158,11 @@ class Formats:
         name_mode: str = "normal",
         include_thoughts: bool = False,
         include_prompts: bool = True,
+        generic: bool | None = None,
     ) -> str:
         obj = conversation.to_dict()
         items = self.get_items(conversation, mode)
         obj["items"] = [item.to_dict() for item in items]
-
         header_labels, ref_map = self.build_model_refs(conversation)
         use_refs = False
 
@@ -187,6 +189,13 @@ class Formats:
 
         name_user, name_ai = self.get_names(name_mode)
 
+        if generic is None:
+            generic = self.get_generic(name_mode)
+
+        if generic:
+            name_user = "User"
+            name_ai = "AI"
+
         if config.name_user and include_prompts:
             obj["name_user"] = name_user
 
@@ -208,17 +217,22 @@ class Formats:
         name_mode: str = "normal",
         include_thoughts: bool = False,
         include_prompts: bool = True,
+        generic: bool | None = None,
     ) -> str:
         if mode == "minimal":
             avatars = False
             separate = False
             files = False
-            generic = True
+
+            if generic is None:
+                generic = True
         else:
             avatars = self.get_avatars(name_mode)
             separate = self.get_separate(name_mode)
             files = self.get_files(name_mode)
-            generic = self.get_generic(name_mode)
+
+            if generic is None:
+                generic = self.get_generic(name_mode)
 
         return self.to_text(
             conversation,
@@ -322,11 +336,14 @@ class Formats:
         name_mode: str = "normal",
         include_thoughts: bool = False,
         include_prompts: bool = True,
+        generic: bool | None = None,
     ) -> str:
         avatars = self.get_avatars(name_mode)
         separate = self.get_separate(name_mode)
         files = self.get_files(name_mode)
-        generic = self.get_generic(name_mode)
+
+        if generic is None:
+            generic = self.get_generic(name_mode)
 
         return self.to_markdown(
             conversation,
@@ -450,6 +467,7 @@ class Formats:
         name_mode: str = "normal",
         include_thoughts: bool = False,
         include_prompts: bool = True,
+        generic: bool | None = None,
     ) -> str:
         items = self.get_items(conversation, mode)
         text = ""

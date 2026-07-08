@@ -308,6 +308,7 @@ class LanguageHindi(Language):
         self.private = "निजी"
         self.prompts = "प्रॉम्प्ट्स"
         self.thoughts = "विचार"
+        self.names = "नाम"
         self.uploaded = "अपलोड किया गया"
         self.save_config = "कॉन्फ़िगरेशन सहेजें"
         self.load_config = "कॉन्फ़िगरेशन लोड करें"
@@ -370,6 +371,7 @@ class LanguageHindi(Language):
         self.tip_upload_button = "बातचीत अपलोड करें"
         self.tip_upload_prompts = "उपयोगकर्ता प्रॉम्प्ट शामिल करें"
         self.tip_upload_thoughts = "विचार प्रक्रिया शामिल करें"
+        self.tip_upload_names = "उपयोगकर्ता और AI के नाम शामिल करें"
         self.tip_user = "स्वयं को वैयक्तिकृत करें"
         self.tip_ai = "AI को वैयक्तिकृत करें"
         self.tip_input = (

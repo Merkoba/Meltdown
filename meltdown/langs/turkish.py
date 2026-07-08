@@ -312,6 +312,7 @@ class LanguageTurkish(Language):
         self.private = "Gizli"
         self.prompts = "Komutlar"
         self.thoughts = "Düşünceler"
+        self.names = "İsimler"
         self.uploaded = "Yüklendi"
         self.save_config = "Yapılandırmayı Kaydet"
         self.load_config = "Yapılandırmayı Yükle"
@@ -380,6 +381,7 @@ class LanguageTurkish(Language):
         self.tip_upload_button = "Sohbeti yükle"
         self.tip_upload_prompts = "Kullanıcı istemlerini dahil et"
         self.tip_upload_thoughts = "Düşünce sürecini dahil et"
+        self.tip_upload_names = "Kullanıcı ve yapay zeka isimlerini dahil et"
         self.tip_user = "Kendini kişiselleştir"
         self.tip_ai = "YZ'yi kişiselleştir"
         self.tip_input = (

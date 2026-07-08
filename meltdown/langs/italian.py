@@ -310,6 +310,7 @@ class LanguageItalian(Language):
         self.private = "Privato"
         self.prompts = "Prompt"
         self.thoughts = "Pensieri"
+        self.names = "Nomi"
         self.uploaded = "Caricato"
         self.save_config = "Salva Configurazione"
         self.load_config = "Carica Configurazione"
@@ -378,6 +379,7 @@ class LanguageItalian(Language):
         self.tip_upload_button = "Carica la conversazione"
         self.tip_upload_prompts = "Includi i prompt dell'utente"
         self.tip_upload_thoughts = "Includi il processo di pensiero"
+        self.tip_upload_names = "Includi i nomi dell'utente e dell'IA"
         self.tip_user = "Personalizza te stesso"
         self.tip_ai = "Personalizza l'IA"
         self.tip_input = (

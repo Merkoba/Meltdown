@@ -310,6 +310,7 @@ class LanguagePolish(Language):
         self.private = "Prywatny"
         self.prompts = "Prompty"
         self.thoughts = "Myśli"
+        self.names = "Nazwy"
         self.uploaded = "Przesłano"
         self.save_config = "Zapisz Konfigurację"
         self.load_config = "Wczytaj Konfigurację"
@@ -384,6 +385,7 @@ class LanguagePolish(Language):
         self.tip_upload_button = "Prześlij konwersację"
         self.tip_upload_prompts = "Dołącz zapytania użytkownika"
         self.tip_upload_thoughts = "Dołącz proces myślowy"
+        self.tip_upload_names = "Dołącz nazwy użytkownika i AI"
         self.tip_user = "Spersonalizuj siebie"
         self.tip_ai = "Spersonalizuj AI"
         self.tip_input = (

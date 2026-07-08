@@ -310,6 +310,7 @@ class LanguageGerman(Language):
         self.private = "Privat"
         self.prompts = "Prompts"
         self.thoughts = "Gedanken"
+        self.names = "Namen"
         self.uploaded = "Hochgeladen"
         self.save_config = "Konfiguration Speichern"
         self.load_config = "Konfiguration Laden"
@@ -384,6 +385,7 @@ class LanguageGerman(Language):
         self.tip_upload_button = "Die Unterhaltung hochladen"
         self.tip_upload_prompts = "Die Benutzereingaben einschließen"
         self.tip_upload_thoughts = "Den Denkprozess einschließen"
+        self.tip_upload_names = "Benutzer- und KI-Namen einbeziehen"
         self.tip_user = "Passe dich selbst an"
         self.tip_ai = "Passe die KI an"
         self.tip_input = (

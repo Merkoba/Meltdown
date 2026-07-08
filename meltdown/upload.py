@@ -114,6 +114,7 @@ class Upload:
             fmt: str = "",
             include_prompts: bool | None = None,
             include_thoughts: bool | None = None,
+            generic: bool | None = None,
         ) -> None:
             fmt = fmt or format_
 
@@ -124,6 +125,7 @@ class Upload:
                 title=title,
                 include_prompts=include_prompts,
                 include_thoughts=include_thoughts,
+                generic=generic,
             )
 
         if mode in ["first", "last", "all"]:
@@ -135,9 +137,11 @@ class Upload:
             toggles = ans.get("toggles", {})
             include_prompts = toggles.get(app.lang("prompts"))
             include_thoughts = toggles.get(app.lang("thoughts"))
+            names = toggles.get(app.lang("names"))
+            generic = not names if names is not None else None
 
             procedure(
-                m, include_prompts=include_prompts, include_thoughts=include_thoughts
+                m, include_prompts=include_prompts, include_thoughts=include_thoughts, generic=generic
             )
 
         if text:
@@ -158,6 +162,10 @@ class Upload:
             app.lang("thoughts"): (
                 args.upload_thoughts,
                 app.lang("tip_upload_thoughts"),
+            ),
+            app.lang("names"): (
+                not args.generic_names_uploads,
+                app.lang("tip_upload_names"),
             ),
         }
 
@@ -211,11 +219,12 @@ class Upload:
         title: str = "",
         include_prompts: bool | None = None,
         include_thoughts: bool | None = None,
+        generic: bool | None = None,
     ) -> None:
         if not tab_id:
             tab_id = display.current_tab
 
-        text = self.get_text(mode, format_, include_prompts, include_thoughts, tab_id)
+        text = self.get_text(mode, format_, include_prompts, include_thoughts, generic, tab_id)
 
         if not text:
             return
@@ -237,6 +246,7 @@ class Upload:
         format_: str = "markdown",
         include_prompts: bool | None = None,
         include_thoughts: bool | None = None,
+        generic: bool | None = None,
         tab_id: str | None = None,
     ) -> str:
         tabconvo = display.get_tab_convo(tab_id)
@@ -261,6 +271,9 @@ class Upload:
         if include_thoughts is None:
             include_thoughts = args.upload_thoughts
 
+        if generic is None:
+            generic = args.generic_names_uploads
+
         if not text:
             if format_ == "raw":
                 text = formats.get_raw(
@@ -269,6 +282,7 @@ class Upload:
                     name_mode="upload",
                     include_prompts=include_prompts,
                     include_thoughts=include_thoughts,
+                    generic=generic,
                 )
             elif format_ == "text":
                 text = formats.get_text(
@@ -277,6 +291,7 @@ class Upload:
                     name_mode="upload",
                     include_prompts=include_prompts,
                     include_thoughts=include_thoughts,
+                    generic=generic,
                 )
 
                 text = logs.text_details(text, tabconvo.convo, include_title=False)
@@ -287,6 +302,7 @@ class Upload:
                     name_mode="upload",
                     include_prompts=include_prompts,
                     include_thoughts=include_thoughts,
+                    generic=generic,
                 )
             elif format_ == "markdown":
                 text = formats.get_markdown(
@@ -295,6 +311,7 @@ class Upload:
                     name_mode="upload",
                     include_prompts=include_prompts,
                     include_thoughts=include_thoughts,
+                    generic=generic,
                 )
 
                 text = logs.markdown_details(text, tabconvo.convo, include_title=False)

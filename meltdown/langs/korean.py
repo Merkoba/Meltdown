@@ -314,6 +314,7 @@ class LanguageKorean(Language):
         self.private = "비공개"
         self.prompts = "프롬프트"
         self.thoughts = "생각"
+        self.names = "이름"
         self.uploaded = "업로드됨"
         self.save_config = "설정 저장"
         self.load_config = "설정 불러오기"
@@ -378,6 +379,7 @@ class LanguageKorean(Language):
         self.tip_upload_button = "대화 업로드"
         self.tip_upload_prompts = "사용자 프롬프트 포함"
         self.tip_upload_thoughts = "생각 과정 포함"
+        self.tip_upload_names = "사용자 및 AI 이름 포함"
         self.tip_user = "자신을 개인화하십시오"
         self.tip_ai = "AI를 개인화하십시오"
         self.tip_input = (

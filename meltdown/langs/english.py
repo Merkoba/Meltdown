@@ -319,6 +319,7 @@ class LanguageEnglish(Language):
         self.private = "Private"
         self.prompts = "Prompts"
         self.thoughts = "Thoughts"
+        self.names = "Names"
         self.uploaded = "Uploaded"
         self.save_config = "Save Config"
         self.load_config = "Load Config"
@@ -384,6 +385,7 @@ class LanguageEnglish(Language):
         self.tip_upload_button = "Upload the conversation"
         self.tip_upload_prompts = "Include the user prompts"
         self.tip_upload_thoughts = "Include the thought process"
+        self.tip_upload_names = "Include user and AI names"
         self.tip_user = "Personalize yourself"
         self.tip_ai = "Personalize the AI"
         self.tip_input = (
