@@ -585,6 +585,7 @@ class Widgets:
     def add_generic_menus(self) -> None:
         def show_menu(key: str, event: Any) -> None:
             if key in ["avatar_user", "avatar_ai", "name_user", "name_ai"]:
+
                 def cmd(s: str) -> None:
                     config.set(key, s)
                     widget = self.get_widget(key)
