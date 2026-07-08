@@ -1152,6 +1152,10 @@ class StreamHandler:
         filesctrl.add_fragments(fragments or config.fragments)
         filesctrl.add_parameters(parameters or config.parameters)
         filesctrl.add_characters(characters or config.characters)
+        filesctrl.add_avatar_user(prompt.get("avatar_user") or config.avatar_user)
+        filesctrl.add_avatar_ai(prompt.get("avatar_ai") or config.avatar_ai)
+        filesctrl.add_name_user(prompt.get("name_user") or config.name_user)
+        filesctrl.add_name_ai(prompt.get("name_ai") or config.name_ai)
 
         for m in models:
             if m.startswith("Script ("):

@@ -232,6 +232,10 @@ class Widgets:
         self.systems_menu = Menu()
         self.files_menu = Menu()
         self.inputs_menu = Menu()
+        self.avatar_user_menu = Menu()
+        self.avatar_ai_menu = Menu()
+        self.name_user_menu = Menu()
+        self.name_ai_menu = Menu()
 
     def update_theme(self) -> None:
         self.buttons_frame.configure(background=app.theme.background_color)
@@ -580,9 +584,42 @@ class Widgets:
 
     def add_generic_menus(self) -> None:
         def show_menu(key: str, event: Any) -> None:
-            menu = Menu()
-            self.add_common_commands(menu, key)
-            menu.show(event)
+            if key in ["avatar_user", "avatar_ai", "name_user", "name_ai"]:
+                def cmd(s: str) -> None:
+                    config.set(key, s)
+                    widget = self.get_widget(key)
+
+                    if widget and isinstance(widget, EntryBox):
+                        widget.set_text(s)
+                        widget.focus_end()
+
+                def alt_cmd(s: str) -> None:
+                    method = getattr(files, f"remove_{key}", None)
+
+                    if method:
+                        method(s)
+
+                    self.show_menu_items(
+                        key_config=key,
+                        key_list=key,
+                        cmd=cmd,
+                        event=event,
+                        alt_cmd=alt_cmd,
+                        mode="full",
+                    )
+
+                self.show_menu_items(
+                    key_config=key,
+                    key_list=key,
+                    cmd=cmd,
+                    event=event,
+                    alt_cmd=alt_cmd,
+                    mode="full",
+                )
+            else:
+                menu = Menu()
+                self.add_common_commands(menu, key)
+                menu.show(event)
 
         def bind_menu(key: str) -> None:
             widget = self.get_widget(key)

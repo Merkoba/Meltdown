@@ -19,6 +19,10 @@ class Paths:
         self.inputs: Path
         self.systems: Path
         self.files: Path
+        self.avatar_user: Path
+        self.avatar_ai: Path
+        self.name_user: Path
+        self.name_ai: Path
         self.session: Path
         self.commands: Path
         self.autocomplete: Path
@@ -96,6 +100,10 @@ class Paths:
         self.sessions = Path(self.data_dir, "sessions")
         self.inputs = Path(self.data_dir, "inputs.json")
         self.files = Path(self.data_dir, "files.json")
+        self.avatar_user = Path(self.data_dir, "avatar_user.json")
+        self.avatar_ai = Path(self.data_dir, "avatar_ai.json")
+        self.name_user = Path(self.data_dir, "name_user.json")
+        self.name_ai = Path(self.data_dir, "name_ai.json")
         self.session = Path(self.data_dir, "session.json")
         self.autocomplete = Path(self.data_dir, "autocomplete.json")
         self.commands = Path(self.data_dir, "commands.json")

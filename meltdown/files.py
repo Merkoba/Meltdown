@@ -22,6 +22,10 @@ class Files:
         self.parameters_list: list[str] = []
         self.characters_list: list[str] = []
         self.files_list: list[str] = []
+        self.avatar_user_list: list[str] = []
+        self.avatar_ai_list: list[str] = []
+        self.name_user_list: list[str] = []
+        self.name_ai_list: list[str] = []
 
         self.models_loaded = False
         self.inputs_loaded = False
@@ -30,6 +34,10 @@ class Files:
         self.parameters_loaded = False
         self.characters_loaded = False
         self.files_loaded = False
+        self.avatar_user_loaded = False
+        self.avatar_ai_loaded = False
+        self.name_user_loaded = False
+        self.name_ai_loaded = False
 
     def save(self, path: Path, dictionary: Any) -> None:
         with path.open("w", encoding="utf-8") as file:
@@ -113,6 +121,30 @@ class Files:
 
     def remove_file(self, text: str) -> None:
         self.remove_from_list("files", text)
+
+    def add_avatar_user(self, text: str) -> None:
+        self.add_to_list("avatar_user", text)
+
+    def remove_avatar_user(self, text: str) -> None:
+        self.remove_from_list("avatar_user", text)
+
+    def add_avatar_ai(self, text: str) -> None:
+        self.add_to_list("avatar_ai", text)
+
+    def remove_avatar_ai(self, text: str) -> None:
+        self.remove_from_list("avatar_ai", text)
+
+    def add_name_user(self, text: str) -> None:
+        self.add_to_list("name_user", text)
+
+    def remove_name_user(self, text: str) -> None:
+        self.remove_from_list("name_user", text)
+
+    def add_name_ai(self, text: str) -> None:
+        self.add_to_list("name_ai", text)
+
+    def remove_name_ai(self, text: str) -> None:
+        self.remove_from_list("name_ai", text)
 
     def add_to_list(self, key: str, text: str) -> None:
         if not text:

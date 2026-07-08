@@ -261,6 +261,11 @@ class ItemOps:
 
         parts = []
 
+        if item.date:
+            parts.append(
+                f"{utils.to_date(item.date, minimal=args.minimal_info)} - {utils.time_ago(item.date, utils.now())}"
+            )
+
         if item.model:
             model_name = modelcontrol.replace_llama_text(item.model)
 
@@ -271,11 +276,6 @@ class ItemOps:
 
         if item.format:
             parts.append(f"{app.lang('format_noun')}: {item.format}")
-
-        if item.date:
-            parts.append(
-                f"{utils.to_date(item.date, minimal=args.minimal_info)}\n{utils.time_ago(item.date, utils.now())}"
-            )
 
         if item.duration:
             parts.append(f"{app.lang('duration')}: {item.duration:.2f} seconds")
@@ -330,7 +330,7 @@ class ItemOps:
             parts.append(f"TPS: {item.tokens_per_second}")
 
         if parts:
-            text = "\n\n".join(parts)
+            text = "\n".join(parts)
             Dialog.show_msgbox(app.lang("title_information"), text)
 
     def last_item(self) -> Item | None:
