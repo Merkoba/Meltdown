@@ -1012,7 +1012,7 @@ class Output(tk.Text):
         if self.target_yview_moveto >= 0:
             current_y = self.yview()[0]
 
-            if self.target_yview_moveto == 1.0:
+            if self.target_yview_moveto > 0.5:
                 if self.is_at_bottom():
                     self.target_yview_moveto = -1.0
                     self.see("end")
@@ -1023,7 +1023,7 @@ class Output(tk.Text):
                         self.yview_scroll(1, "units")
                     else:
                         self.yview_moveto(current_y + diff * 0.2)
-            elif self.target_yview_moveto == 0.0:
+            elif self.target_yview_moveto < 0.5:
                 if current_y <= 0.0:
                     self.target_yview_moveto = -1.0
                     self.yview_moveto(0.0)

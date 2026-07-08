@@ -371,10 +371,7 @@ class Dialog:
                                 highlightcolor=app.theme.dialog_border,
                             )
 
-                            self.btn.label.configure(
-                                foreground=app.theme.dialog_border
-                            )
-
+                            self.btn.label.configure(foreground=app.theme.dialog_border)
                             self.btn.on_enter = lambda: None
                             self.btn.on_leave = lambda: None
                             return
@@ -457,11 +454,11 @@ class Dialog:
                     continue
 
                 def make_watcher(dep: Any, parent: Any) -> Callable[..., Any]:
-                    def watcher(*a: Any) -> None:
+                    def _watcher(*a: Any) -> None:
                         dep.disabled = not parent.v.get()
                         dep.update()
 
-                    return watcher
+                    return _watcher
 
                 watcher = make_watcher(tc, req)
                 watcher()

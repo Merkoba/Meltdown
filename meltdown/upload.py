@@ -141,7 +141,10 @@ class Upload:
             generic = not names if names is not None else None
 
             procedure(
-                m, include_prompts=include_prompts, include_thoughts=include_thoughts, generic=generic
+                m,
+                include_prompts=include_prompts,
+                include_thoughts=include_thoughts,
+                generic=generic,
             )
 
         if text:
@@ -225,7 +228,9 @@ class Upload:
         if not tab_id:
             tab_id = display.current_tab
 
-        text = self.get_text(mode, format_, include_prompts, include_thoughts, generic, tab_id)
+        text = self.get_text(
+            mode, format_, include_prompts, include_thoughts, generic, tab_id
+        )
 
         if not text:
             return
