@@ -74,7 +74,7 @@ This is personality attached to each name you use for the AI.
 
 For example:
 
-[[melt]]
+[[melt]] 🫠
 a gentleman and a scholar
 sometimes makes puns about glue
 
@@ -83,6 +83,7 @@ likes to insert random japanese words
 uses multiple ?? and !! for emphasis
 
 One of these is automatically added to the system prompt if the AI name matches.
+You can optionally add an emoji or text after the closing bracket (e.g. [[bob]] 🥳) to automatically use it as the avatar when that character is set.
 """
 
         Dialog.show_msgbox(app.lang("title_information"), information)

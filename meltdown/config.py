@@ -432,6 +432,14 @@ class Config:
                 app.set_title()
                 inputcontrol.update_placeholder()
                 self.model_changed_by_user = by == "user"
+            elif key in ("name_user", "name_ai"):
+                from .characters import characters
+
+                extra = characters.parse_characters()
+
+                if value in extra and extra[value].get("extra"):
+                    avatar_key = "avatar_user" if key == "name_user" else "avatar_ai"
+                    self.set(avatar_key, extra[value]["extra"])
 
         return True
 

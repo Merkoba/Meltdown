@@ -1009,12 +1009,12 @@ class Utils:
 
         for key, value in section_dict.items():
             if key.lower() == text.lower():
-                return value
+                return value["value"]
 
         return ""
 
-    def parse_section(self, section: str) -> dict[str, str]:
-        section_dict: dict[str, str] = {}
+    def parse_section(self, section: str) -> dict[str, dict[str, str]]:
+        section_dict: dict[str, dict[str, str]] = {}
 
         if not section:
             return section_dict
@@ -1024,19 +1024,19 @@ class Utils:
         current_value: list[str] = []
 
         for line in lines:
-            if line.startswith(self.section_start) and line.endswith(self.section_end):
+            if line.startswith(self.section_start) and (self.section_end in line):
                 if current_key:
-                    section_dict[current_key] = "\n".join(current_value).strip()
+                    section_dict[current_key]["value"] = "\n".join(current_value).strip()
 
-                current_key = line[
-                    len(self.section_start) : -len(self.section_end)
-                ].strip()
+                part1, part2 = line.split(self.section_end, 1)
+                current_key = part1[len(self.section_start):].strip()
+                section_dict[current_key] = {"value": "", "extra": part2.strip()}
                 current_value = []
             elif current_key:
                 current_value.append(line)
 
         if current_key:
-            section_dict[current_key] = "\n".join(current_value).strip()
+            section_dict[current_key]["value"] = "\n".join(current_value).strip()
 
         return section_dict
 
