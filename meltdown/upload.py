@@ -159,13 +159,13 @@ class Upload:
                 args.upload_prompts,
                 app.lang("tip_upload_prompts"),
             ),
-            app.lang("thoughts"): (
-                args.upload_thoughts,
-                app.lang("tip_upload_thoughts"),
-            ),
             app.lang("names"): (
                 not args.generic_names_uploads,
                 app.lang("tip_upload_names"),
+            ),
+            app.lang("thoughts"): (
+                args.upload_thoughts,
+                app.lang("tip_upload_thoughts"),
             ),
         }
 

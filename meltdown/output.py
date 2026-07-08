@@ -977,9 +977,17 @@ class Output(tk.Text):
 
     def to_top(self) -> None:
         self.auto_bottom = False
-        self.target_yview_moveto = -1.0
-        self.target_scroll_amount = 0
-        self.yview_moveto(0.0)
+
+        if args.smooth_scroll:
+            self.target_scroll_amount = 0
+            self.target_yview_moveto = 0.0
+
+            if not self.smooth_scroll_after_id:
+                self.process_smooth_scroll()
+        else:
+            self.target_yview_moveto = -1.0
+            self.target_scroll_amount = 0
+            self.yview_moveto(0.0)
 
     def process_smooth_scroll(self) -> None:
         if not self.winfo_exists():
@@ -1004,16 +1012,28 @@ class Output(tk.Text):
         if self.target_yview_moveto >= 0:
             current_y = self.yview()[0]
 
-            if self.is_at_bottom():
-                self.target_yview_moveto = -1.0
-                self.see("end")
-            else:
-                diff = self.target_yview_moveto - current_y
-
-                if diff < 0.001:
-                    self.yview_scroll(1, "units")
+            if self.target_yview_moveto == 1.0:
+                if self.is_at_bottom():
+                    self.target_yview_moveto = -1.0
+                    self.see("end")
                 else:
-                    self.yview_moveto(current_y + diff * 0.2)
+                    diff = 1.0 - current_y
+
+                    if diff < 0.001:
+                        self.yview_scroll(1, "units")
+                    else:
+                        self.yview_moveto(current_y + diff * 0.2)
+            elif self.target_yview_moveto == 0.0:
+                if current_y <= 0.0:
+                    self.target_yview_moveto = -1.0
+                    self.yview_moveto(0.0)
+                else:
+                    diff = current_y
+
+                    if diff < 0.001:
+                        self.yview_scroll(-1, "units")
+                    else:
+                        self.yview_moveto(current_y - diff * 0.3)
 
         if self.target_scroll_amount != 0 or self.target_yview_moveto >= 0:
             self.smooth_scroll_after_id = app.root.after(
@@ -1025,10 +1045,17 @@ class Output(tk.Text):
             return
 
         self.auto_bottom = True
-        self.target_yview_moveto = 1.0
 
-        if not self.smooth_scroll_after_id:
-            self.process_smooth_scroll()
+        if args.smooth_scroll:
+            self.target_scroll_amount = 0
+            self.target_yview_moveto = 1.0
+
+            if not self.smooth_scroll_after_id:
+                self.process_smooth_scroll()
+        else:
+            self.target_yview_moveto = -1.0
+            self.target_scroll_amount = 0
+            self.see("end")
 
     def is_at_bottom(self) -> bool:
         if self.yview()[1] < 0.9999:
