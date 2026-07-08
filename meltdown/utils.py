@@ -1026,10 +1026,12 @@ class Utils:
         for line in lines:
             if line.startswith(self.section_start) and (self.section_end in line):
                 if current_key:
-                    section_dict[current_key]["value"] = "\n".join(current_value).strip()
+                    section_dict[current_key]["value"] = "\n".join(
+                        current_value
+                    ).strip()
 
                 part1, part2 = line.split(self.section_end, 1)
-                current_key = part1[len(self.section_start):].strip()
+                current_key = part1[len(self.section_start) :].strip()
                 section_dict[current_key] = {"value": "", "extra": part2.strip()}
                 current_value = []
             elif current_key:

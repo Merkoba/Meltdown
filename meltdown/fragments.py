@@ -20,7 +20,10 @@ class Fragments:
     def get_fragments(self, text: str) -> list[str]:
         fragment_dict = self.parse_fragments()
         matches = re.findall(r"\[\[([a-zA-Z0-9_]+)\]\]", text)
-        return [fragment_dict[match]["value"] for match in matches if match in fragment_dict]
+
+        return [
+            fragment_dict[match]["value"] for match in matches if match in fragment_dict
+        ]
 
     def replace(self, text: str) -> str:
         fragment_dict = self.parse_fragments()
