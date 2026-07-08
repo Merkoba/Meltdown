@@ -570,6 +570,8 @@ Example:
 
 If no `--argfile` is provided it still checks `~/.config/meltdown/args.txt`
 
+`--argfile` can also be a remote `http` or `https` file.
+
 ---
 
 ## Loading <a name="loading"></a>

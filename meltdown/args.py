@@ -4,6 +4,7 @@ from __future__ import annotations
 import sys
 import shlex
 import appdirs  # type: ignore
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -1248,17 +1249,28 @@ class Args:
 
     def load_argfile(self) -> None:
         argfile = app.arguments.args.argfile
+        text = ""
 
-        if argfile:
-            path = Path(argfile)
+        if argfile and argfile.startswith(("http://", "https://")):
+            try:
+                with urllib.request.urlopen(argfile, timeout=10) as response:
+                    text = response.read().decode("utf-8")
+            except Exception as e:
+                from .utils import utils
+                utils.msg(f"Failed to load remote argfile: {e}")
+                return
         else:
-            name = app.manifest["program"]
-            path = Path(appdirs.user_config_dir(), name, "args.txt")
+            if argfile:
+                path = Path(argfile)
+            else:
+                name = app.manifest["program"]
+                path = Path(appdirs.user_config_dir(), name, "args.txt")
 
-        if not path.exists():
-            return
+            if not path.exists():
+                return
 
-        text = path.read_text(encoding="utf-8")
+            text = path.read_text(encoding="utf-8")
+
         file_args = shlex.split(text, comments=True)
         combined_args = file_args + sys.argv[1:]
         app.arguments.args = app.arguments.parser.parse_args(combined_args)
