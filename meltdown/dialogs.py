@@ -336,8 +336,14 @@ class Dialog:
             dialog.toggle_cmds = []
 
             for i, (t_name, t_val) in enumerate(toggles.items()):
+                requires = ""
+
                 if isinstance(t_val, tuple):
-                    val, tip = t_val
+                    val = t_val[0]
+                    tip = t_val[1] if len(t_val) > 1 else ""
+
+                    if len(t_val) > 2:
+                        requires = t_val[2]
                 else:
                     val = t_val
                     tip = ""
@@ -346,13 +352,31 @@ class Dialog:
                 dialog.toggles[t_name] = var
 
                 class ToggleCmd:
-                    def __init__(self, v: tk.BooleanVar, n: str):
+                    def __init__(self, v: tk.BooleanVar, n: str, req: str):
                         self.v = v
                         self.n = n
+                        self.requires = req
                         self.btn: Any = None
+                        self.disabled = False
 
                     def update(self) -> None:
                         if not self.btn:
+                            return
+
+                        if self.disabled:
+                            self.btn.set_background(app.theme.dialog_background)
+
+                            self.btn.configure(
+                                highlightbackground=app.theme.dialog_border,
+                                highlightcolor=app.theme.dialog_border,
+                            )
+
+                            self.btn.label.configure(
+                                foreground=app.theme.dialog_border
+                            )
+
+                            self.btn.on_enter = lambda: None
+                            self.btn.on_leave = lambda: None
                             return
 
                         if self.v.get():
@@ -397,11 +421,14 @@ class Dialog:
                             self.btn.on_leave = on_leave_inactive
 
                     def __call__(self, e: Any = None) -> None:
+                        if self.disabled:
+                            return
+
                         self.v.set(not self.v.get())
                         self.update()
                         dialog.root.focus_set()
 
-                toggle_cmd = ToggleCmd(var, t_name)
+                toggle_cmd = ToggleCmd(var, t_name, requires)
                 btn_text = t_name
 
                 btn = widgetutils.get_button(
@@ -417,6 +444,28 @@ class Dialog:
                     ToolTip(btn, tip)
 
                 btn.grid(row=0, column=i, padx=6, pady=8)
+
+            cmds_by_name = {t.n: t for t in dialog.toggle_cmds}
+
+            for tc in dialog.toggle_cmds:
+                if not tc.requires:
+                    continue
+
+                req = cmds_by_name.get(tc.requires)
+
+                if not req:
+                    continue
+
+                def make_watcher(dep: Any, parent: Any) -> Callable[..., Any]:
+                    def watcher(*a: Any) -> None:
+                        dep.disabled = not parent.v.get()
+                        dep.update()
+
+                    return watcher
+
+                watcher = make_watcher(tc, req)
+                watcher()
+                req.v.trace_add("write", watcher)
 
         dialog.build_commands(dialog, commands)
         dialog.show()
