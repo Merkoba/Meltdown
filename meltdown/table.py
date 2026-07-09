@@ -16,6 +16,7 @@ from .utils import utils
 from .dialogs import Dialog, Commands
 from .snippet import SnippetLabel, SnippetButton
 from .gestures import Gestures
+from .datamanager import datamanager
 
 
 class Table(tk.Frame):
@@ -815,6 +816,10 @@ class Table(tk.Frame):
             if not entry_text:
                 return
 
+            data_m = datamanager.get()
+            data_m["last_pipe_cmd_table"] = entry_text
+            datamanager.save(data_m)
+
             if "{json}" in entry_text:
                 if len(data) > 1:
                     headers = data[0]
@@ -871,9 +876,11 @@ class Table(tk.Frame):
             else:
                 app.run_command([term_cmd, "-e", user_shell, "-c", cmd])
 
+        data_m = datamanager.get()
+        last_pipe = data_m.get("last_pipe_cmd_table", "")
         cmds = Commands()
         cmds.add(app.lang("cmd_info"), lambda a: self.show_pipe_info())
-        Dialog.show_input(app.lang("btn_run_cmd"), ok_action, commands=cmds)
+        Dialog.show_input(app.lang("btn_run_cmd"), ok_action, commands=cmds, value=last_pipe)
 
     def show_pipe_info(self) -> None:
         msg = """Pipe this data into a command.

@@ -25,6 +25,7 @@ from .variables import variables
 from .run import run
 from .menus import Menu
 from .formats import formats
+from .datamanager import datamanager
 
 
 class SnippetLabel(tk.Label):
@@ -709,6 +710,9 @@ class Snippet(tk.Frame):
             if not entry_text:
                 return
 
+            data_m = datamanager.get()
+            data_m["last_pipe_cmd_snippet"] = entry_text
+            datamanager.save(data_m)
             path = app.save_temp_file(data, "txt")
             safe_path = shlex.quote(str(path))
             user_shell = utils.get_shell()
@@ -734,9 +738,11 @@ class Snippet(tk.Frame):
             else:
                 app.run_command([term_cmd, "-e", user_shell, "-c", cmd])
 
+        data_m = datamanager.get()
+        last_pipe = data_m.get("last_pipe_cmd_snippet", "")
         cmds = Commands()
         cmds.add(app.lang("cmd_info"), lambda a: self.show_pipe_info())
-        Dialog.show_input(app.lang("btn_run_cmd"), ok_action, commands=cmds)
+        Dialog.show_input(app.lang("btn_run_cmd"), ok_action, commands=cmds, value=last_pipe)
 
     def show_pipe_info(self) -> None:
         msg = """Use this to pipe data to programs.
