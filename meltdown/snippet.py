@@ -742,7 +742,10 @@ class Snippet(tk.Frame):
         last_pipe = data_m.get("last_pipe_cmd_snippet", "")
         cmds = Commands()
         cmds.add(app.lang("cmd_info"), lambda a: self.show_pipe_info())
-        Dialog.show_input(app.lang("btn_run_cmd"), ok_action, commands=cmds, value=last_pipe)
+
+        Dialog.show_input(
+            app.lang("btn_run_cmd"), ok_action, commands=cmds, value=last_pipe
+        )
 
     def show_pipe_info(self) -> None:
         msg = """Use this to pipe data to programs.
