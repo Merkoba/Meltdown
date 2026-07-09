@@ -4267,3 +4267,11 @@ Make autoscroll persistent by default
 Default: False
 
 Action: store_true
+
+---
+
+### no-show-files
+
+Don't show the used files in the prompts
+
+Action: store_false
