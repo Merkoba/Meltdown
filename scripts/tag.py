@@ -26,7 +26,7 @@ try:
         )
 
         sys.exit(1)
-except git.exc.GitCommandError:
+except git.exc.GitCommandError:  # type: ignore
     print(
         "Warning: Could not verify unpushed commits (upstream tracking branch might not be set)."
     )
