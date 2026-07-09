@@ -2770,3 +2770,9 @@ A signals file can look like this:
             action="store_true",
             info="Make autoscroll persistent by default",
         )
+
+        self.add_argument(
+            "no_show_files",
+            action="store_false",
+            info="Don't show the used files in the prompts",
+        )

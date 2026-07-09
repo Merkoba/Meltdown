@@ -1069,7 +1069,10 @@ class Display:
             text = utils.clean_lines(text)
             tab.get_output().insert_text(text, to_bottom=to_bottom)
 
-        if files:
+        files_shown = False
+
+        if files and args.show_files:
+            files_shown = True
             files_text = []
 
             for f in files:
@@ -1082,7 +1085,7 @@ class Display:
             tab.get_output().print(file_text)
 
         tab.modified = True
-        do_format = (text or files) and (who == "user")
+        do_format = (text or files_shown) and (who == "user")
 
         if do_format or force_format:
             if who == "ai":

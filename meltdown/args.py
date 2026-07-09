@@ -476,6 +476,7 @@ class Args:
         self.snippets_wheel_vertical_amount = 1
         self.snippets_wheel_horizontal_amount = 1
         self.hard_autoscroll = False
+        self.show_files = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -609,6 +610,7 @@ class Args:
             ("no_pdf_open", "pdf_open"),
             ("no_pdf_details", "pdf_details"),
             ("no_pdf_feedback", "pdf_feedback"),
+            ("no_show_files", "show_files"),
         ]
 
         for r_item in other_name:
