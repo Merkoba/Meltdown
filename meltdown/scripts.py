@@ -90,7 +90,7 @@ class MeltdownAPI:
         custom_tools: list[dict[str, str]] | None = None,
         custom_toolfuncs: dict[str, str] | None = None,
         background: bool = False,
-        scroll: bool = True,
+        scroll: bool | None = None,
         scroll_anchor: bool | None = None,
         autoscroll: bool = False,
         show_prompt: bool = True,
@@ -129,6 +129,8 @@ class MeltdownAPI:
 
         if not files:
             files = []
+
+        scroll = scroll if scroll is not None else args.auto_scroll
 
         scroll_anchor = (
             scroll_anchor if scroll_anchor is not None else args.auto_scroll_anchor

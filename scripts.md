@@ -279,7 +279,7 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool' = True, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '') -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '') -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 

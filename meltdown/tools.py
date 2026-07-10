@@ -940,9 +940,7 @@ class ToolHandler:
                     clear_on_first_token = False
 
             if docs_text:
-                display.insert(
-                    docs_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
-                )
+                display.insert(docs_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll)
 
             if images_text:
                 display.insert(
