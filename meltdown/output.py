@@ -1011,8 +1011,11 @@ class Output(tk.Text):
                 self.target_yview_moveto = -1.0
                 self.target_scroll_amount = 0
                 self.yview("scroll_anchor_mark")
-                self.scroll_anchor = ""
-                self.scroll_anchor_reached = True
+                new_top_line = int(self.index("@0,0").split(".")[0])
+
+                if new_top_line >= anchor_line:
+                    self.scroll_anchor = ""
+                    self.scroll_anchor_reached = True
 
                 try:
                     autoscroll.stop(tab_id=self.tab_id)
