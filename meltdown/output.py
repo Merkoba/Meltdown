@@ -1279,6 +1279,17 @@ class Output(tk.Text):
 
         self.clean_text()
         self.enable()
+        is_anchored = False
+
+        if self.scroll_anchor_reached:
+            try:
+                anchor_line = int(self.index("scroll_anchor_mark").split(".")[0])
+                top_line = int(self.index("@0,0").split(".")[0])
+
+                if abs(top_line - anchor_line) <= 5:
+                    is_anchored = True
+            except tk.TclError:
+                pass
 
         if mode == "all":
             self.markdown.format_all()
@@ -1293,6 +1304,15 @@ class Output(tk.Text):
         self.disable()
         self.update_idletasks()
         self.count("1.0", "end", "update")
+
+        if is_anchored:
+            def restore_anchor() -> None:
+                try:
+                    self.yview("scroll_anchor_mark")
+                except tk.TclError:
+                    pass
+
+            self.after(50, restore_anchor)
 
         if to_response:
             if self.scroll_anchor_reached:
