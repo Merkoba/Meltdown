@@ -130,7 +130,9 @@ class MeltdownAPI:
         if not files:
             files = []
 
-        scroll_anchor = scroll_anchor if scroll_anchor is not None else args.auto_scroll_anchor
+        scroll_anchor = (
+            scroll_anchor if scroll_anchor is not None else args.auto_scroll_anchor
+        )
 
         prompt_data: dict[str, Any] = {
             "text": text,
