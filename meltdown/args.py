@@ -379,7 +379,7 @@ class Args:
         self.tooltip_count = True
         self.auto_scroll = True
         self.auto_scroll_anchor = True
-        self.auto_scroll_response = True
+        self.auto_scroll_response = False
         self.show_thinking = True
         self.strip_thoughts = True
         self.strip_thoughts_logs = True
@@ -573,7 +573,6 @@ class Args:
             ("no_tooltip_count", "tooltip_count"),
             ("no_auto_scroll", "auto_scroll"),
             ("no_auto_scroll_anchor", "auto_scroll_anchor"),
-            ("no_auto_scroll_response", "auto_scroll_response"),
             ("no_show_thinking", "show_thinking"),
             ("no_strip_thoughts", "strip_thoughts"),
             ("no_strip_thoughts_logs", "strip_thoughts_logs"),
@@ -939,6 +938,7 @@ class Args:
             "tab_wheel_change",
             "open_log",
             "hard_autoscroll",
+            "auto_scroll_response",
         ]
 
         for n_item in normals:

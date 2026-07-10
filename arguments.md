@@ -552,11 +552,13 @@ Action: store_false
 
 ---
 
-### no-auto-scroll-response
+### auto-scroll-response
 
-Don't scroll to the response point when thinking is done
+Scroll to the response point when thinking is done
 
-Action: store_false
+Default: False
+
+Action: store_true
 
 ---
 

@@ -453,9 +453,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "no_auto_scroll_response",
-            action="store_false",
-            info="Don't scroll to the response point when thinking is done",
+            "auto_scroll_response",
+            action="store_true",
+            info="Scroll to the response point when thinking is done",
         )
 
         self.add_argument(
