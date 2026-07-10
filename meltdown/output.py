@@ -1286,7 +1286,7 @@ class Output(tk.Text):
                 anchor_line = int(self.index("scroll_anchor_mark").split(".")[0])
                 top_line = int(self.index("@0,0").split(".")[0])
 
-                if abs(top_line - anchor_line) <= 5:
+                if abs(top_line - anchor_line) <= 2:
                     is_anchored = True
             except tk.TclError:
                 pass
