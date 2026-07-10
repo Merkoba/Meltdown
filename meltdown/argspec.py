@@ -447,6 +447,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "no_auto_scroll_anchor",
+            action="store_false",
+            info="Don't stop auto-scrolling when the response reaches the top of the viewport",
+        )
+
+        self.add_argument(
             "no_auto_scroll_response",
             action="store_false",
             info="Don't scroll to the response point when thinking is done",

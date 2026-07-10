@@ -761,6 +761,9 @@ class StreamHandler:
                                         to_bottom=job.scroll,
                                     )
 
+                                    if job.scroll and job.scroll_anchor:
+                                        display.set_scroll_anchor(tab_id)
+
                             first_content = True
                             first_token_time = utils.now()
 
@@ -979,6 +982,9 @@ class StreamHandler:
                     avatar_ai=job.avatar_ai,
                     to_bottom=job.scroll,
                 )
+
+                if job.scroll and job.scroll_anchor:
+                    display.set_scroll_anchor(tab_id)
 
         content_str = "".join(tokens)
         reasoning_str = "".join(reasoning_tokens)

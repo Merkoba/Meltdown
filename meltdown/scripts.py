@@ -91,6 +91,7 @@ class MeltdownAPI:
         custom_toolfuncs: dict[str, str] | None = None,
         background: bool = False,
         scroll: bool = True,
+        scroll_anchor: bool = True,
         autoscroll: bool = False,
         show_prompt: bool = True,
         no_history: bool = False,
@@ -110,6 +111,7 @@ class MeltdownAPI:
         You can include custom tool definitions and their functions
         You can use background=True to get inference in a quiet way that is not shown or logged
         You can use scroll=False to prevent the tab from scrolling on progress and on end
+        You can use scroll_anchor=False to prevent the scroll anchor from stopping auto-scroll when reaching the top
         You can use autoscroll=True to activate autoscroll after the stream finishes
         You can use show_prompt=False to prevent the prompt from being shown
         You can use no_history=True to avoid using the conversation as context
@@ -138,6 +140,7 @@ class MeltdownAPI:
             "background": background,
             "title": title,
             "scroll": scroll,
+            "scroll_anchor": scroll_anchor,
             "autoscroll": autoscroll,
             "show_prompt": show_prompt,
             "no_history": no_history,

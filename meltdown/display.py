@@ -1158,6 +1158,17 @@ class Display:
 
         tab.get_output().scroll_item("last")
 
+    def set_scroll_anchor(self, tab_id: str | None = None) -> None:
+        if not tab_id:
+            tab_id = self.current_tab
+
+        tab = self.get_tab(tab_id)
+
+        if not tab:
+            return
+
+        tab.get_output().set_scroll_anchor()
+
     def format_text(
         self,
         tab_id: str | None = None,

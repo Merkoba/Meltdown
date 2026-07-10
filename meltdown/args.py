@@ -378,6 +378,7 @@ class Args:
         self.input_placeholder = app.lang("arg_input_placeholder")
         self.tooltip_count = True
         self.auto_scroll = True
+        self.auto_scroll_anchor = True
         self.auto_scroll_response = True
         self.show_thinking = True
         self.strip_thoughts = True
@@ -571,6 +572,7 @@ class Args:
             ("no_log_references", "log_references"),
             ("no_tooltip_count", "tooltip_count"),
             ("no_auto_scroll", "auto_scroll"),
+            ("no_auto_scroll_anchor", "auto_scroll_anchor"),
             ("no_auto_scroll_response", "auto_scroll_response"),
             ("no_show_thinking", "show_thinking"),
             ("no_strip_thoughts", "strip_thoughts"),

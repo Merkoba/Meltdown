@@ -523,6 +523,8 @@ class Output(tk.Text):
         self.target_yview_moveto = -1.0
         self.smooth_scroll_after_id = ""
         self.raw_text = ""
+        self.scroll_anchor = ""
+        self.scroll_anchor_reached = False
 
         self.word_tags = (
             "bold",
@@ -874,7 +876,10 @@ class Output(tk.Text):
         self.disable()
 
         if to_bottom:
-            self.to_bottom(True)
+            if self.scroll_anchor and self.check_scroll_anchor():
+                pass
+            else:
+                self.to_bottom(True)
 
     def dim(self) -> None:
         self.configure(cursor="arrow")
@@ -974,6 +979,51 @@ class Output(tk.Text):
         self.original_tables: dict[str, str] = {}
         self.table_widgets: dict[str, Any] = {}
         self.table_counter = 0
+        self.scroll_anchor = ""
+        self.scroll_anchor_reached = False
+
+    def set_scroll_anchor(self) -> None:
+        lines = self.get_text().split("\n")
+        marker_lines = []
+
+        for i, line in enumerate(lines):
+            if line.startswith((Output.marker_user, Output.marker_ai)):
+                marker_lines.append(i + 1)
+
+        if not marker_lines:
+            return
+
+        target_line = marker_lines[-1]
+        self.scroll_anchor = f"{target_line}.0"
+        self.scroll_anchor_reached = False
+        self.mark_set("scroll_anchor_mark", self.scroll_anchor)
+
+    def check_scroll_anchor(self) -> bool:
+        if not self.scroll_anchor:
+            return False
+
+        try:
+            anchor_line = int(self.index("scroll_anchor_mark").split(".")[0])
+            top_line = int(self.index("@0,0").split(".")[0])
+
+            if top_line >= anchor_line - 1:
+                self.auto_bottom = False
+                self.target_yview_moveto = -1.0
+                self.target_scroll_amount = 0
+                self.yview("scroll_anchor_mark")
+                self.scroll_anchor = ""
+                self.scroll_anchor_reached = True
+
+                try:
+                    autoscroll.stop(tab_id=self.tab_id)
+                except Exception:
+                    pass
+
+                return True
+        except tk.TclError:
+            pass
+
+        return False
 
     def to_top(self) -> None:
         self.auto_bottom = False
@@ -1242,7 +1292,10 @@ class Output(tk.Text):
         self.count("1.0", "end", "update")
 
         if to_response:
-            self.after(150, lambda: self.scroll_item("last"))
+            if self.scroll_anchor_reached:
+                self.scroll_anchor_reached = False
+            else:
+                self.after(150, lambda: self.scroll_item("last"))
         elif to_bottom:
             self.to_bottom(True)
 
