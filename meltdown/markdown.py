@@ -388,6 +388,7 @@ class Markdown:
             overlap_start = max(start_ln, sec_start)
             overlap_end = min(end_ln, sec_end)
             self.format_section(who, overlap_start, overlap_end)
+
         self.indent_lines()
 
     def format_lines(self, start_ln: int) -> None:
@@ -400,6 +401,7 @@ class Markdown:
             overlap_start = max(start_ln, sec_start)
             overlap_end = min(end_ln, sec_end)
             self.format_section(who, overlap_start, overlap_end)
+
         self.indent_lines()
 
     def format(self) -> None:
