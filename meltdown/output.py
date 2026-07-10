@@ -1306,6 +1306,7 @@ class Output(tk.Text):
         self.count("1.0", "end", "update")
 
         if is_anchored:
+
             def restore_anchor() -> None:
                 try:
                     self.yview("scroll_anchor_mark")
