@@ -91,7 +91,7 @@ class MeltdownAPI:
         custom_toolfuncs: dict[str, str] | None = None,
         background: bool = False,
         scroll: bool = True,
-        scroll_anchor: bool = True,
+        scroll_anchor: bool | None = None,
         autoscroll: bool = False,
         show_prompt: bool = True,
         no_history: bool = False,
@@ -129,6 +129,8 @@ class MeltdownAPI:
 
         if not files:
             files = []
+
+        scroll_anchor = scroll_anchor if scroll_anchor is not None else args.auto_scroll_anchor
 
         prompt_data: dict[str, Any] = {
             "text": text,
