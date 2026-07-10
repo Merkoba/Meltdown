@@ -941,17 +941,17 @@ class ToolHandler:
 
             if docs_text:
                 display.insert(
-                    docs_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll
+                    docs_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
                 )
 
             if images_text:
                 display.insert(
-                    images_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll
+                    images_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
                 )
 
             if scripts_text:
                 display.insert(
-                    scripts_text + "\n\n", tab_id=tab_id, to_bottom=args.auto_scroll
+                    scripts_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
                 )
 
             if stop_event.is_set():

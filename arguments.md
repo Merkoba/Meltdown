@@ -544,6 +544,14 @@ Action: store_false
 
 ---
 
+### no-auto-scroll-anchor
+
+Don't stop auto-scrolling when the response reaches the top of the viewport
+
+Action: store_false
+
+---
+
 ### no-auto-scroll-response
 
 Don't scroll to the response point when thinking is done

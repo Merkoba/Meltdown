@@ -279,7 +279,7 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool' = True, autoscroll: 'bool' = False, show_prompt: 'bool' = True, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '') -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool' = True, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '') -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 
@@ -300,6 +300,8 @@ You can include custom tool definitions and their functions
 You can use background=True to get inference in a quiet way that is not shown or logged
 
 You can use scroll=False to prevent the tab from scrolling on progress and on end
+
+You can use scroll_anchor=False to prevent the scroll anchor from stopping auto-scroll when reaching the top
 
 You can use autoscroll=True to activate autoscroll after the stream finishes
 

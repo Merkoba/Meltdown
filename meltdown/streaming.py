@@ -645,12 +645,10 @@ class StreamHandler:
                 return
 
             if not job.background:
-                to_bottom = job.scroll and args.auto_scroll
-
                 display.insert(
                     "".join(buffer),
                     tab_id=tab_id,
-                    to_bottom=to_bottom,
+                    to_bottom=job.scroll,
                 )
 
             buffer.clear()
@@ -1027,12 +1025,10 @@ class StreamHandler:
                 ):
                     tool_response = " " + tool_response
 
-                to_bottom = job.scroll and args.auto_scroll
-
                 display.insert(
                     tool_response,
                     tab_id=tab_id,
-                    to_bottom=to_bottom,
+                    to_bottom=job.scroll,
                 )
             else:
                 first_content = True

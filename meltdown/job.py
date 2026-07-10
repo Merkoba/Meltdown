@@ -28,7 +28,7 @@ class Job:
         self.parameters = prompt.get("parameters") or config.parameters
         self.custom_tools = prompt.get("custom_tools") or []
         self.custom_toolfuncs = prompt.get("custom_toolfuncs") or {}
-        self.scroll = prompt.get("scroll", True)
+        self.scroll = prompt.get("scroll", args.auto_scroll)
         self.scroll_anchor = prompt.get("scroll_anchor", args.auto_scroll_anchor)
         self.autoscroll = prompt.get("autoscroll") or False
         self.show_prompt = prompt.get("show_prompt", True)
