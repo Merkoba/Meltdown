@@ -178,8 +178,8 @@ more text""",
 | Real Estate    |        420 | Appreciating|
 | Crypto Wallet  |        180 | Volatile AF |
 | Private Equity |        690 | Locked In   |
-| Yacht (don't ask)|      35 | Depreciating|"""
-            }
+| Yacht (don't ask)|      35 | Depreciating|""",
+            },
         ],
     }
 

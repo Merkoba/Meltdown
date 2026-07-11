@@ -349,28 +349,30 @@ class Table(tk.Frame):
         raw_lines = content.strip().split("\n")
         filtered_lines = []
 
-        for line in raw_lines:
-            if Output.marker_prompt_end in line:
-                idx = line.rfind(Output.marker_prompt_end)
-                line = line[idx + len(Output.marker_prompt_end) :]
+        for raw_line in raw_lines:
+            clean_line = raw_line
 
-            line = line.strip()
+            if Output.marker_prompt_end in clean_line:
+                idx = clean_line.rfind(Output.marker_prompt_end)
+                clean_line = clean_line[idx + len(Output.marker_prompt_end) :]
 
-            if not line:
+            clean_line = clean_line.strip()
+
+            if not clean_line:
                 continue
 
             # Discard line if it's purely a stray marker without table content
             is_stray_marker = False
 
             for marker in (Output.marker_user, Output.marker_ai, Output.marker_space):
-                if line.startswith(marker) and "|" not in line:
+                if clean_line.startswith(marker) and "|" not in clean_line:
                     is_stray_marker = True
                     break
 
             if is_stray_marker:
                 continue
 
-            filtered_lines.append(line)
+            filtered_lines.append(clean_line)
 
         raw_lines = filtered_lines
         rows: list[list[str]] = []
