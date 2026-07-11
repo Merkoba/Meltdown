@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import re
 import tkinter as tk
 from tkinter import ttk
 from typing import Any
@@ -17,6 +18,7 @@ from .commands import commands
 from .itemops import itemops
 from .dialogs import Dialog
 from .menus import Menu
+from .shared import shared
 
 
 class Output(tk.Text):
@@ -1345,6 +1347,28 @@ class Output(tk.Text):
 
         ai_text = "\n".join(lines[last_ai_line - 1:])
         boundary = ai_text.rfind("\n\n")
+        think_start = ai_text.rfind(shared.think_token_start)
+        think_end = ai_text.rfind(shared.think_token_end)
+
+        if think_start > think_end:
+            if boundary > think_start:
+                boundary = think_start
+        elif think_start != -1 and think_start < think_end:
+            if think_start < boundary < think_end:
+                boundary = think_end + len(shared.think_token_end)
+
+        fences = [m for m in re.finditer(r"^\s*`{3,}", ai_text, flags=re.MULTILINE)]
+        if len(fences) % 2 != 0:
+            last_fence = fences[-1].start()
+
+            if boundary > last_fence:
+                boundary = last_fence
+        elif len(fences) > 0:
+            last_fence_start = fences[-2].start()
+            last_fence_end = fences[-1].end()
+
+            if last_fence_start < boundary < last_fence_end:
+                boundary = last_fence_end
 
         if boundary < 0:
             return

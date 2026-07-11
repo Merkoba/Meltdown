@@ -1458,6 +1458,7 @@ class Markdown:
 
         fence = "`" * max(3, max_backticks + 1)
         currently_in_think = False
+        skip_empty = False
 
         for i, line in enumerate(lines):
             if line == shared.think_token_start:
@@ -1469,6 +1470,7 @@ class Markdown:
                 start_index = len(new_lines) - 1
                 started = True
                 currently_in_think = True
+                skip_empty = False
             elif line == shared.think_token_end and currently_in_think:
                 if started and (not content):
                     no_think = True
@@ -1480,14 +1482,14 @@ class Markdown:
                     token = fence
                 else:
                     token = f"{Output.marker_response}{end}"
-
-                if ((i + 1) < len(lines)) and lines[i + 1].strip():
-                    token += "\n"
+                    if ((i + 1) < len(lines)) and lines[i + 1].strip():
+                        token += "\n"
 
                 new_lines.append(token)
                 end_index = len(new_lines) - 1
                 ended = True
                 currently_in_think = False
+                skip_empty = True
             else:
                 if started and (not ended):
                     if not content and line.strip() == "":
@@ -1495,6 +1497,11 @@ class Markdown:
 
                     if line.strip():
                         content = True
+                elif ended and skip_empty:
+                    if line.strip() == "":
+                        continue
+                    else:
+                        skip_empty = False
 
                 new_lines.append(line)
 
