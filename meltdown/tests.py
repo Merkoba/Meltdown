@@ -171,6 +171,15 @@ more text""",
 	* Top each pear with a generous amount of gingerbread crumble and glazed walnuts.
 	* Serve immediately, and enjoy the symphony of flavors and textures in this glue-inspired dessert.""",
             },
+            {
+                "user": """Table Test""",
+                "ai": """| Asset          | Value ($M) | Status      |
+|----------------|-----------:|-------------|
+| Real Estate    |        420 | Appreciating|
+| Crypto Wallet  |        180 | Volatile AF |
+| Private Equity |        690 | Locked In   |
+| Yacht (don't ask)|      35 | Depreciating|"""
+            }
         ],
     }
 

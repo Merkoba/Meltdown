@@ -343,8 +343,36 @@ class Table(tk.Frame):
         self.update_content(self.content, fast_sort=True)
 
     def update_content(self, content: str, fast_sort: bool = False) -> None:
+        from .output import Output
+
         self.content = content
         raw_lines = content.strip().split("\n")
+        filtered_lines = []
+
+        for line in raw_lines:
+            if Output.marker_prompt_end in line:
+                idx = line.rfind(Output.marker_prompt_end)
+                line = line[idx + len(Output.marker_prompt_end) :]
+
+            line = line.strip()
+
+            if not line:
+                continue
+
+            # Discard line if it's purely a stray marker without table content
+            is_stray_marker = False
+
+            for marker in (Output.marker_user, Output.marker_ai, Output.marker_space):
+                if line.startswith(marker) and "|" not in line:
+                    is_stray_marker = True
+                    break
+
+            if is_stray_marker:
+                continue
+
+            filtered_lines.append(line)
+
+        raw_lines = filtered_lines
         rows: list[list[str]] = []
         is_separator_row = []
 
