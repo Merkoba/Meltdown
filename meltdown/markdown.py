@@ -1500,8 +1500,7 @@ class Markdown:
                 elif ended and skip_empty:
                     if line.strip() == "":
                         continue
-                    else:
-                        skip_empty = False
+                    skip_empty = False
 
                 new_lines.append(line)
 

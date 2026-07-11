@@ -1360,7 +1360,7 @@ class Output(tk.Text):
         if last_ai_line == 0:
             return
 
-        ai_text = "\n".join(lines[last_ai_line - 1:])
+        ai_text = "\n".join(lines[last_ai_line - 1 :])
         boundary = ai_text.rfind("\n\n")
         think_start = ai_text.rfind(shared.think_token_start)
         think_end = ai_text.rfind(shared.think_token_end)
@@ -1372,7 +1372,8 @@ class Output(tk.Text):
             if think_start < boundary < think_end:
                 boundary = think_end + len(shared.think_token_end)
 
-        fences = [m for m in re.finditer(r"^\s*`{3,}", ai_text, flags=re.MULTILINE)]
+        fences = list(re.finditer(r"^\s*`{3,}", ai_text, flags=re.MULTILINE))
+
         if len(fences) % 2 != 0:
             last_fence = fences[-1].start()
 

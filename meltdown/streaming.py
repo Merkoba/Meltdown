@@ -790,7 +790,10 @@ class StreamHandler:
                             if format_counter >= args.format_streaming_interval:
                                 format_counter = 0
                                 t = tab_id
-                                app.root.after(0, lambda t=t: display.format_streaming(t))
+
+                                app.root.after(
+                                    0, lambda t=t: display.format_streaming(t)
+                                )
 
             if in_thinking_block and args.show_thinking:
                 closing_tag = "\n</think>\n"

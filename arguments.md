@@ -4285,3 +4285,21 @@ Action: store_true
 Don't show the used files in the prompts
 
 Action: store_false
+
+---
+
+### no-format-streaming
+
+Don't format the streaming output
+
+Action: store_false
+
+---
+
+### format-streaming-interval
+
+The interval in milliseconds for formatting the streaming output
+
+Default: 20
+
+Type: int
