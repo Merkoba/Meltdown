@@ -93,6 +93,7 @@ class Output(tk.Text):
             return
 
         output.auto_bottom = False
+        output.clear_scroll_anchor()
         output.mark_set("scroll_item_mark", f"{start_ln}.0")
         output.yview(f"{start_ln}.0")
 
@@ -666,41 +667,49 @@ class Output(tk.Text):
 
         def mousewheel_up() -> str:
             self.scroll_up(True)
+            self.clear_scroll_anchor()
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def mousewheel_down() -> str:
             self.scroll_down(True)
+            self.clear_scroll_anchor()
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_up(more: bool = False) -> str:
             self.scroll_up(True, more=more)
+            self.clear_scroll_anchor()
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_down(more: bool = False) -> str:
             self.scroll_down(True, more=more)
+            self.clear_scroll_anchor()
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_item_up() -> str:
             self.scroll_item("up")
+            self.clear_scroll_anchor()
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_item_down() -> str:
             self.scroll_item("down")
+            self.clear_scroll_anchor()
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def home() -> str:
             self.to_top()
+            self.clear_scroll_anchor()
             autoscroll.stop(tab_id=self.tab_id)
             return "break"
 
         def end() -> str:
             self.to_bottom()
+            self.clear_scroll_anchor()
             autoscroll.stop(tab_id=self.tab_id)
             return "break"
 
@@ -789,6 +798,8 @@ class Output(tk.Text):
             self.scroll_action(*args)
 
         def on_scrollbar_move(*args: Any) -> None:
+            self.clear_scroll_anchor()
+
             if self.yview()[1] <= 0.96:
                 self.auto_bottom = False
             else:
@@ -981,6 +992,10 @@ class Output(tk.Text):
         self.original_tables: dict[str, str] = {}
         self.table_widgets: dict[str, Any] = {}
         self.table_counter = 0
+        self.scroll_anchor = ""
+        self.scroll_anchor_reached = False
+
+    def clear_scroll_anchor(self) -> None:
         self.scroll_anchor = ""
         self.scroll_anchor_reached = False
 
@@ -2000,8 +2015,10 @@ class Output(tk.Text):
 
         if event.y < 0:
             self.yview_scroll(-1, "units")
+            self.clear_scroll_anchor()
         elif event.y > self.winfo_height():
             self.yview_scroll(1, "units")
+            self.clear_scroll_anchor()
 
         return ""
 
@@ -2656,6 +2673,7 @@ class Output(tk.Text):
     def scroll_to_ai(self, event: Any) -> None:
         self.deselect_all()
         self.auto_bottom = False
+        self.clear_scroll_anchor()
 
         try:
             autoscroll.stop(tab_id=self.tab_id)
@@ -2677,6 +2695,7 @@ class Output(tk.Text):
     def on_think_click(self, event: Any) -> None:
         self.deselect_all()
         self.auto_bottom = False
+        self.clear_scroll_anchor()
 
         try:
             autoscroll.stop(tab_id=self.tab_id)
