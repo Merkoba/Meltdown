@@ -344,17 +344,28 @@ class Markdown:
             "unordered",
         ]
 
-    def get_ranges(self) -> list[tuple[str, int, int]]:
-        markers = self.widget.get_markers()
+    def get_ranges(self, force_all: bool = False) -> list[tuple[str, int, int]]:
+        has_checked = bool(
+            self.widget.checked_markers_user or self.widget.checked_markers_ai
+        )
+
+        if force_all:
+            markers = self.widget.get_markers(True, append=False)
+        else:
+            markers = self.widget.get_markers()
+
         ranges: list[tuple[str, int, int]] = []
 
         if not markers:
-            ranges.append(("nobody", 1, self.last_line()))
+            if force_all or not has_checked:
+                ranges.append(("nobody", 1, self.last_line()))
+
             return ranges
 
         def add(who: str, start_ln: int, end_ln: int) -> None:
             if (not ranges) and (start_ln > 1):
-                ranges.append(("nobody", 1, start_ln - 1))
+                if force_all or not has_checked:
+                    ranges.append(("nobody", 1, start_ln - 1))
 
             ranges.append((who, start_ln, end_ln))
 
@@ -405,7 +416,7 @@ class Markdown:
         self.indent_lines()
 
     def format_streaming(self, safe_end_ln: int) -> None:
-        for who, start_ln, end_ln in reversed(self.get_ranges()):
+        for who, start_ln, end_ln in reversed(self.get_ranges(True)):
             if who != "ai":
                 continue
 
@@ -415,6 +426,7 @@ class Markdown:
                 continue
 
             self.format_section(who, start_ln, capped_end)
+            break
 
         self.indent_lines()
 
