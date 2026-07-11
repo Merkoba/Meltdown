@@ -1323,6 +1323,69 @@ class Output(tk.Text):
         elif to_bottom:
             self.to_bottom(True)
 
+    def format_streaming(self) -> None:
+        tab = self.get_tab()
+
+        if not tab:
+            return
+
+        if not tab.streaming:
+            return
+
+        text = self.get_text()
+        lines = text.split("\n")
+        last_ai_line = 0
+
+        for i, line in enumerate(lines):
+            if line.startswith(Output.marker_ai):
+                last_ai_line = i + 1
+
+        if last_ai_line == 0:
+            return
+
+        ai_text = "\n".join(lines[last_ai_line - 1:])
+        boundary = ai_text.rfind("\n\n")
+
+        if boundary < 0:
+            return
+
+        boundary_lines = ai_text[:boundary].count("\n")
+        safe_end_ln = last_ai_line + boundary_lines
+
+        if safe_end_ln <= last_ai_line:
+            return
+
+        self.clean_text()
+        self.enable()
+        is_anchored = False
+
+        if self.scroll_anchor_reached:
+            try:
+                anchor_line = int(self.index("scroll_anchor_mark").split(".")[0])
+                top_line = int(self.index("@0,0").split(".")[0])
+
+                if abs(top_line - anchor_line) <= 2:
+                    is_anchored = True
+            except tk.TclError:
+                pass
+
+        self.markdown.format_streaming(safe_end_ln)
+        self.disable()
+        self.update_idletasks()
+        self.count("1.0", "end", "update")
+
+        if is_anchored:
+
+            def restore_anchor() -> None:
+                try:
+                    self.yview("scroll_anchor_mark")
+                except tk.TclError:
+                    pass
+
+            self.after(50, restore_anchor)
+        elif self.auto_bottom:
+            self.to_bottom(True)
+
     def update_font(self) -> None:
         self.set_font()
         self.configure_tags()

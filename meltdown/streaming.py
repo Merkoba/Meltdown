@@ -633,6 +633,7 @@ class StreamHandler:
         response_models: set[str] = set()
         max_tokens_reached = False
         tool_call_logged = False
+        format_counter = 0
         process_count = self.models.next_debug_count("process_stream")
 
         self.models.debug_print(
@@ -782,6 +783,14 @@ class StreamHandler:
                         if (now - buffer_date) >= args.delay:
                             print_buffer()
                             buffer_date = now
+
+                        if args.format_streaming and (not job.background):
+                            format_counter += 1
+
+                            if format_counter >= args.format_streaming_interval:
+                                format_counter = 0
+                                t = tab_id
+                                app.root.after(0, lambda t=t: display.format_streaming(t))
 
             if in_thinking_block and args.show_thinking:
                 closing_tag = "\n</think>\n"

@@ -404,6 +404,20 @@ class Markdown:
 
         self.indent_lines()
 
+    def format_streaming(self, safe_end_ln: int) -> None:
+        for who, start_ln, end_ln in reversed(self.get_ranges()):
+            if who != "ai":
+                continue
+
+            capped_end = min(end_ln, safe_end_ln)
+
+            if capped_end < start_ln:
+                continue
+
+            self.format_section(who, start_ln, capped_end)
+
+        self.indent_lines()
+
     def format(self) -> None:
         if args.markdown == "none":
             return

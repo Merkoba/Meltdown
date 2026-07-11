@@ -108,6 +108,8 @@ class Args:
         self.tab_highlight = True
         self.quiet = False
         self.delay = 0.1
+        self.format_streaming = True
+        self.format_streaming_interval = 20
         self.command_prefix = "/"
         self.andchar = "&"
         self.commands = True
@@ -612,6 +614,7 @@ class Args:
             ("no_pdf_details", "pdf_details"),
             ("no_pdf_feedback", "pdf_feedback"),
             ("no_show_files", "show_files"),
+            ("no_format_streaming", "format_streaming"),
         ]
 
         for r_item in other_name:
@@ -939,6 +942,7 @@ class Args:
             "open_log",
             "hard_autoscroll",
             "auto_scroll_response",
+            "format_streaming_interval",
         ]
 
         for n_item in normals:
