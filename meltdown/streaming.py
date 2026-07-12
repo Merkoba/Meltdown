@@ -3,6 +3,7 @@ from __future__ import annotations
 # Standard
 import os
 import time
+import random
 import warnings
 import logging
 
@@ -1562,31 +1563,15 @@ class StreamHandler:
                     )
 
                     time.sleep(0.05)
-                    words = item.ai.split(" ")
-                    buffer: list[str] = []
+                    text_length = len(item.ai)
+                    current_idx = 0
 
-                    for i, word in enumerate(words):
-                        if i > 0:
-                            word = " " + word
-
-                        buffer.append(word)
-
-                        if len(buffer) >= 3 or "\n" in word:
-                            display.insert(
-                                "".join(buffer),
-                                tab_id=tabconvo.tab.tab_id,
-                                to_bottom=False,
-                            )
-
-                            buffer.clear()
-                            time.sleep(0.02)
-
-                    if buffer:
-                        display.insert(
-                            "".join(buffer),
-                            tab_id=tabconvo.tab.tab_id,
-                            to_bottom=False,
-                        )
+                    while current_idx < text_length:
+                        token_length = random.randint(1, 8)
+                        token = item.ai[current_idx : current_idx + token_length]
+                        display.insert(token, tab_id=tabconvo.tab.tab_id, to_bottom=False)
+                        current_idx += token_length
+                        time.sleep(random.uniform(0.005, 0.03))
 
                 display.format_text(tabconvo.tab.tab_id)
                 time.sleep(0.1)
