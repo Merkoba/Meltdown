@@ -480,7 +480,7 @@ class Markdown:
 
             if self.replace_prompt(start_ln, end_ln, who):
                 prompt_replaced = True
-                end_ln += (self.last_line() - lines_before)
+                end_ln += self.last_line() - lines_before
 
         think_replaced = False
 
@@ -489,25 +489,25 @@ class Markdown:
 
             if self.replace_think(start_ln, end_ln, who):
                 think_replaced = True
-                end_ln += (self.last_line() - lines_before)
+                end_ln += self.last_line() - lines_before
 
         if self.enabled(who, "roles"):
             lines_before = self.last_line()
 
             if self.replace_roles(start_ln, end_ln, who):
-                end_ln += (self.last_line() - lines_before)
+                end_ln += self.last_line() - lines_before
 
         if self.enabled(who, "clean"):
             lines_before = self.last_line()
 
             if self.clean_lines(start_ln, end_ln, who):
-                end_ln += (self.last_line() - lines_before)
+                end_ln += self.last_line() - lines_before
 
         if self.enabled(who, "join"):
             lines_before = self.last_line()
 
             if self.join_lines(start_ln, end_ln, who):
-                end_ln += (self.last_line() - lines_before)
+                end_ln += self.last_line() - lines_before
 
         enable_snippets = self.enabled(who, "snippets")
 
@@ -519,7 +519,7 @@ class Markdown:
             snip_done, _ = self.format_snippets(start_ln, end_ln, who)
 
             if snip_done:
-                end_ln += (self.last_line() - lines_before)
+                end_ln += self.last_line() - lines_before
 
         # Lists
 
@@ -1049,7 +1049,10 @@ class Markdown:
             )
 
             content_below = content_below_raw.strip()
-            is_list_below = content_below_raw.startswith((self.marker_indent_ordered, self.marker_indent_unordered))
+
+            is_list_below = content_below_raw.startswith(
+                (self.marker_indent_ordered, self.marker_indent_unordered)
+            )
 
             if start_line.startswith("1."):
                 content_above = ""
@@ -1061,7 +1064,10 @@ class Markdown:
                 )
 
                 content_above = content_above_raw.strip()
-                is_list_above = content_above_raw.startswith((self.marker_indent_ordered, self.marker_indent_unordered))
+
+                is_list_above = content_above_raw.startswith(
+                    (self.marker_indent_ordered, self.marker_indent_unordered)
+                )
 
             if content_above and (not is_list_above):
                 txt = f"\n{txt}"

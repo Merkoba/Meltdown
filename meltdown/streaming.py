@@ -1582,7 +1582,8 @@ class StreamHandler:
                                 t = tabconvo.tab.tab_id
 
                                 app.root.after(
-                                    0, lambda t=t: display.format_streaming(t, force=True)
+                                    0,
+                                    lambda t=t: display.format_streaming(t, force=True),
                                 )
 
                         current_idx += token_length
