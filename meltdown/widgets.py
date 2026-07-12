@@ -592,7 +592,6 @@ class Widgets:
 
                     if widget and isinstance(widget, EntryBox):
                         widget.set_text(s)
-                        widget.focus_end()
 
                 def alt_cmd(s: str) -> None:
                     method = getattr(files, f"remove_{key}", None)
