@@ -443,6 +443,7 @@ class Markdown:
                     if who != "ai":
                         continue
 
+            print("format", start_ln, end_ln, who)
             self.format_section(who, start_ln, end_ln)
 
         self.indent_lines()
@@ -1047,15 +1048,25 @@ class Markdown:
             if content_below:
                 txt += "\n"
 
+            delete_start = f"{start_line} linestart"
+            insert_pos = start_line
+
+            if line_1 == 0 and who in ("user", "ai"):
+                _, end_col = self.prompt_cols(start_ln)
+
+                if end_col > 0:
+                    delete_start = f"{start_line} + {end_col}c"
+                    insert_pos = f"{start_line} + {end_col}c"
+
             self.widget_delete(
                 "lists",
-                f"{start_line} linestart",
+                delete_start,
                 f"{end_line} lineend",
             )
 
             self.widget_insert(
                 "lists",
-                start_line,
+                insert_pos,
                 txt,
             )
 
