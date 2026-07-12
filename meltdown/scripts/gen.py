@@ -1,14 +1,14 @@
 import json
-import time
 import platform
 import urllib.request
+
 
 def main(api):
     api.prompt("Generating live system and network report...", generator=True)
     sys_info = platform.system()
     sys_rel = platform.release()
     sys_ver = platform.version()
-    api.generator_insert(f"## System Information\n\n")
+    api.generator_insert("## System Information\n\n")
     api.sleep(500)
     api.generator_insert(f"- **OS:** {sys_info} {sys_rel}\n")
     api.sleep(300)
@@ -36,7 +36,7 @@ def main(api):
         title = story.get("title", "No Title")
         link = story.get("url", "")
         score = story.get("score", 0)
-        api.generator_insert(f"{i+1}. **[{title}]({link})** (Score: {score})\n")
+        api.generator_insert(f"{i + 1}. **[{title}]({link})** (Score: {score})\n")
         api.sleep(800)
 
     api.generator_insert("\n**Report complete!**")

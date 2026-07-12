@@ -276,6 +276,12 @@ Replay the conversation history one message at a time (useful for debugging)
 
 ---
 
+### stream
+
+Simulate streaming the conversation history for debugging
+
+---
+
 ### new
 
 Open a new, empty conversation tab. Optionally provide a name

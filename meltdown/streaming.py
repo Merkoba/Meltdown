@@ -1520,7 +1520,6 @@ class StreamHandler:
 
         return "".join(visible), in_block, pending
 
-
     def simulate_stream(self, tab_id: str | None = None) -> None:
         if not tab_id:
             tab_id = display.current_tab
@@ -1569,7 +1568,11 @@ class StreamHandler:
                     while current_idx < text_length:
                         token_length = random.randint(3, 12)
                         token = item.ai[current_idx : current_idx + token_length]
-                        display.insert(token, tab_id=tabconvo.tab.tab_id, to_bottom=False)
+
+                        display.insert(
+                            token, tab_id=tabconvo.tab.tab_id, to_bottom=False
+                        )
+
                         current_idx += token_length
                         time.sleep(random.uniform(0.005, 0.03))
 
