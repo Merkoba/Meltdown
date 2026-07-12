@@ -83,6 +83,22 @@ Fork the current tab into a new tab
 
 ---
 
+### generator_end
+
+`generator_end(self, background: 'bool' = False) -> 'str'`
+
+End a running generator response started with generator_start and return the full text
+
+---
+
+### generator_insert
+
+`generator_insert(self, text: 'str') -> 'None'`
+
+Insert text into a running generator response started with generator_start
+
+---
+
 ### get_arg
 
 `get_arg(self, key: 'str') -> 'str'`
@@ -279,7 +295,7 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '') -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '', generator: 'bool' = False) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 
@@ -318,6 +334,8 @@ You can use append for text that is appended to the prompt internally
 You can use name_ai to set a custom AI name for the message
 
 You can use avatar_ai to set a custom AI avatar for the message
+
+You can use generator to run the prompt as a text generator
 
 ---
 
