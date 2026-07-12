@@ -791,7 +791,10 @@ class StreamHandler:
                             buffer_date = now
 
                         if args.format_streaming and (not job.background):
-                            format_counter += 1
+                            if getattr(job, "generator", False):
+                                format_counter += args.format_streaming_interval
+                            else:
+                                format_counter += 1
 
                             if format_counter >= args.format_streaming_interval:
                                 format_counter = 0

@@ -666,50 +666,50 @@ class Output(tk.Text):
         self.bind("<Enter>", lambda e: self.on_motion(e))
 
         def mousewheel_up() -> str:
-            self.scroll_up(True)
             self.clear_scroll_anchor()
+            self.scroll_up(True)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def mousewheel_down() -> str:
-            self.scroll_down(True)
             self.clear_scroll_anchor()
+            self.scroll_down(True)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_up(more: bool = False) -> str:
-            self.scroll_up(True, more=more)
             self.clear_scroll_anchor()
+            self.scroll_up(True, more=more)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_down(more: bool = False) -> str:
-            self.scroll_down(True, more=more)
             self.clear_scroll_anchor()
+            self.scroll_down(True, more=more)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_item_up() -> str:
-            self.scroll_item("up")
             self.clear_scroll_anchor()
+            self.scroll_item("up")
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_item_down() -> str:
-            self.scroll_item("down")
             self.clear_scroll_anchor()
+            self.scroll_item("down")
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def home() -> str:
-            self.to_top()
             self.clear_scroll_anchor()
+            self.to_top()
             autoscroll.stop(tab_id=self.tab_id)
             return "break"
 
         def end() -> str:
-            self.to_bottom()
             self.clear_scroll_anchor()
+            self.to_bottom()
             autoscroll.stop(tab_id=self.tab_id)
             return "break"
 
@@ -998,6 +998,8 @@ class Output(tk.Text):
     def clear_scroll_anchor(self) -> None:
         self.scroll_anchor = ""
         self.scroll_anchor_reached = False
+        self.target_yview_moveto = -1.0
+        self.target_scroll_amount = 0
 
     def set_scroll_anchor(self) -> None:
         lines = self.get_text().split("\n")
