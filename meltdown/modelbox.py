@@ -95,6 +95,9 @@ class ModelBox(tk.Frame):
     ) -> None:
         from .modelcontrol import modelcontrol
 
+        if modelcontrol.is_special(model_name):
+            return
+
         models = self.get_models()
 
         if model_name in models:

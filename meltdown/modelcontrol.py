@@ -202,6 +202,9 @@ class ModelControl:
                     bind_rc(child)
 
     def add_model(self, model: str, by: str = "normal") -> None:
+        if self.is_special(model):
+            return
+
         box = self.get_modelbox()
 
         if box:
