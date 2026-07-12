@@ -172,12 +172,8 @@ class MeltdownAPI:
         event = threading.Event()
         MeltdownAPI.waiting_events[tab_id] = event
 
-        if generator and tab_id in models.generator_queues:
-            while not models.generator_queues[tab_id].empty():
-                try:
-                    models.generator_queues[tab_id].get_nowait()
-                except queue.Empty:
-                    break
+        if generator:
+            models.generator_queues[tab_id] = queue.Queue()
 
         app.root.after(0, lambda: models.stream(prompt_data, tab_id=tab_id))
 

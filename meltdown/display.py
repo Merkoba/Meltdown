@@ -21,7 +21,6 @@ from .itemops import itemops
 from .filecontrol import filecontrol
 from .shared import shared
 from .inputcontrol import inputcontrol
-from .modelcontrol import modelcontrol
 
 if TYPE_CHECKING:
     from .session import Conversation, Item
@@ -1705,6 +1704,8 @@ class Display:
         tab_id: str | None = None,
         data: dict[str, Any] | None = None,
     ) -> str:
+        from .modelcontrol import modelcontrol
+
         name = ""
         avatar = ""
 
