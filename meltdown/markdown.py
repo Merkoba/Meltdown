@@ -443,7 +443,6 @@ class Markdown:
                     if who != "ai":
                         continue
 
-            print("format", start_ln, end_ln, who)
             self.format_section(who, start_ln, end_ln)
 
         self.indent_lines()

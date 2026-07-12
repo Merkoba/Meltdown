@@ -443,7 +443,10 @@ class Config:
                     original_key = extra_lower[value_lower]
 
                     if extra[original_key].get("extra"):
-                        avatar_key = "avatar_user" if key == "name_user" else "avatar_ai"
+                        avatar_key = (
+                            "avatar_user" if key == "name_user" else "avatar_ai"
+                        )
+
                         self.set(avatar_key, extra[original_key]["extra"])
 
         return True
