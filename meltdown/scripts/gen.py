@@ -9,7 +9,7 @@ def main(api):
     sys_rel = platform.release()
     sys_ver = platform.version()
     api.generator_insert("## System Information\n\n")
-    api.sleep(500)
+    api.sleep(300)
     api.generator_insert(f"- **OS:** {sys_info} {sys_rel}\n")
     api.sleep(300)
     api.generator_insert(f"- **Version:** {sys_ver}\n")
@@ -19,7 +19,7 @@ def main(api):
     api.generator_insert(f"- **Machine:** {machine}\n")
     api.sleep(300)
     api.generator_insert(f"- **Processor:** {proc}\n\n")
-    api.sleep(500)
+    api.sleep(300)
     api.generator_insert("## Network Data (Hacker News Top 3)\n\n")
     api.generator_insert("Fetching top stories...\n\n")
     url = "https://hacker-news.firebaseio.com/v0/topstories.json"
@@ -37,7 +37,7 @@ def main(api):
         link = story.get("url", "")
         score = story.get("score", 0)
         api.generator_insert(f"{i + 1}. **[{title}]({link})** (Score: {score})\n")
-        api.sleep(800)
+        api.sleep(300)
 
-    api.generator_insert("\n**Report complete!**")
+    api.generator_insert("**Report complete!**")
     api.generator_end()

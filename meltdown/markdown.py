@@ -476,28 +476,38 @@ class Markdown:
         prompt_replaced = False
 
         if (who == "user") and args.prompt_snippets:
+            lines_before = self.last_line()
+
             if self.replace_prompt(start_ln, end_ln, who):
                 prompt_replaced = True
-                end_ln = self.next_marker(start_ln)
+                end_ln += (self.last_line() - lines_before)
 
         think_replaced = False
 
         if self.enabled(who, "think"):
+            lines_before = self.last_line()
+
             if self.replace_think(start_ln, end_ln, who):
                 think_replaced = True
-                end_ln = self.next_marker(start_ln)
+                end_ln += (self.last_line() - lines_before)
 
         if self.enabled(who, "roles"):
+            lines_before = self.last_line()
+
             if self.replace_roles(start_ln, end_ln, who):
-                end_ln = self.next_marker(start_ln)
+                end_ln += (self.last_line() - lines_before)
 
         if self.enabled(who, "clean"):
+            lines_before = self.last_line()
+
             if self.clean_lines(start_ln, end_ln, who):
-                end_ln = self.next_marker(start_ln)
+                end_ln += (self.last_line() - lines_before)
 
         if self.enabled(who, "join"):
+            lines_before = self.last_line()
+
             if self.join_lines(start_ln, end_ln, who):
-                end_ln = self.next_marker(start_ln)
+                end_ln += (self.last_line() - lines_before)
 
         enable_snippets = self.enabled(who, "snippets")
 
@@ -505,20 +515,25 @@ class Markdown:
             enable_snippets = True
 
         if enable_snippets:
+            lines_before = self.last_line()
             snip_done, _ = self.format_snippets(start_ln, end_ln, who)
 
             if snip_done:
-                end_ln = self.next_marker(start_ln) - 1
+                end_ln += (self.last_line() - lines_before)
 
         # Lists
 
         if self.enabled(who, "ordered"):
+            lines_before = self.last_line()
+
             if self.format_lists(start_ln, end_ln, who, "ordered"):
-                end_ln = self.next_marker(start_ln)
+                end_ln += self.last_line() - lines_before
 
         if self.enabled(who, "unordered"):
+            lines_before = self.last_line()
+
             if self.format_lists(start_ln, end_ln, who, "unordered"):
-                end_ln = self.next_marker(start_ln)
+                end_ln += self.last_line() - lines_before
 
         # Bold (two chars)
 
@@ -1029,22 +1044,29 @@ class Markdown:
             else:
                 txt = "\n".join(items)
 
-            content_below = self.widget.get(
+            content_below_raw = self.widget.get(
                 f"{end_line} +1 lines linestart", f"{end_line} +1 lines lineend"
-            ).strip()
+            )
+
+            content_below = content_below_raw.strip()
+            is_list_below = content_below_raw.startswith((self.marker_indent_ordered, self.marker_indent_unordered))
 
             if start_line.startswith("1."):
                 content_above = ""
+                is_list_above = False
             else:
-                content_above = self.widget.get(
+                content_above_raw = self.widget.get(
                     f"{start_line} - 1 lines linestart",
                     f"{start_line} - 1 lines lineend",
-                ).strip()
+                )
 
-            if content_above:
+                content_above = content_above_raw.strip()
+                is_list_above = content_above_raw.startswith((self.marker_indent_ordered, self.marker_indent_unordered))
+
+            if content_above and (not is_list_above):
                 txt = f"\n{txt}"
 
-            if content_below:
+            if content_below and (not is_list_below):
                 txt += "\n"
 
             delete_start = f"{start_line} linestart"
