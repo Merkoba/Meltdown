@@ -163,11 +163,19 @@ class Models:
                 self.model = "Generator"
                 self.choices = choices
 
+        first = True
+
         while True:
             chunk_text = q.get()
 
             if chunk_text is None:
                 break
+
+            if first:
+                first = False
+                ui_ready = threading.Event()
+                app.root.after(50, ui_ready.set)
+                ui_ready.wait()
 
             yield Chunk([Choice(Delta(chunk_text))])
 
