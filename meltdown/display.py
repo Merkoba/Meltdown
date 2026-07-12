@@ -1192,13 +1192,13 @@ class Display:
     def select_first_tab(self) -> None:
         self.book.select_first()
 
-    def format_streaming(self, tab_id: str) -> None:
+    def format_streaming(self, tab_id: str, force: bool = False) -> None:
         tab = self.get_tab(tab_id)
 
         if not tab:
             return
 
-        tab.get_output().format_streaming()
+        tab.get_output().format_streaming(force=force)
 
     def select_last_tab(self) -> None:
         self.book.select_last()

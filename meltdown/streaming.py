@@ -1564,6 +1564,7 @@ class StreamHandler:
                     time.sleep(0.05)
                     text_length = len(item.ai)
                     current_idx = 0
+                    format_counter = 0
 
                     while current_idx < text_length:
                         token_length = random.randint(3, 12)
@@ -1572,6 +1573,17 @@ class StreamHandler:
                         display.insert(
                             token, tab_id=tabconvo.tab.tab_id, to_bottom=False
                         )
+
+                        if args.format_streaming:
+                            format_counter += 1
+
+                            if format_counter >= args.format_streaming_interval:
+                                format_counter = 0
+                                t = tabconvo.tab.tab_id
+
+                                app.root.after(
+                                    0, lambda t=t: display.format_streaming(t, force=True)
+                                )
 
                         current_idx += token_length
                         time.sleep(random.uniform(0.005, 0.03))

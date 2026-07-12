@@ -1342,13 +1342,13 @@ class Output(tk.Text):
         elif to_bottom:
             self.to_bottom(True)
 
-    def format_streaming(self) -> None:
+    def format_streaming(self, force: bool = False) -> None:
         tab = self.get_tab()
 
         if not tab:
             return
 
-        if not tab.streaming:
+        if (not force) and (not tab.streaming):
             return
 
         text = self.get_text()
