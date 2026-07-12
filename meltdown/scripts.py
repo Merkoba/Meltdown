@@ -100,6 +100,7 @@ class MeltdownAPI:
         append: str = "",
         name_ai: str = "",
         avatar_ai: str = "",
+        generator: bool = False,
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text
         Text is the prompt text to send to the model
@@ -120,12 +121,16 @@ class MeltdownAPI:
         You can use append for text that is appended to the prompt internally
         You can use name_ai to set a custom AI name for the message
         You can use avatar_ai to set a custom AI avatar for the message
+        You can use generator to run the prompt as a text generator
         """
         if not model:
             if not config.models:
                 return ""
 
             model = config.models[0]
+
+        if generator:
+            model = "Generator"
 
         if not files:
             files = []
@@ -154,6 +159,7 @@ class MeltdownAPI:
             "append": append,
             "name_ai": name_ai,
             "avatar_ai": avatar_ai,
+            "generator": generator,
         }
 
         if custom_tools is not None:
@@ -165,9 +171,48 @@ class MeltdownAPI:
         tab_id = self.tab_id
         event = threading.Event()
         MeltdownAPI.waiting_events[tab_id] = event
+
+        if generator and tab_id in models.generator_queues:
+            while not models.generator_queues[tab_id].empty():
+                try:
+                    models.generator_queues[tab_id].get_nowait()
+                except queue.Empty:
+                    break
+
         app.root.after(0, lambda: models.stream(prompt_data, tab_id=tab_id))
+
+        if generator:
+            return ""
+
         event.wait()
         MeltdownAPI.waiting_events.pop(tab_id, None)
+
+        if background:
+            return models.tab_responses.pop(tab_id, "")
+
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if tabconvo and tabconvo.convo.items:
+            return tabconvo.convo.items[-1].ai
+
+        return ""
+
+    def generator_insert(self, text: str) -> None:
+        """Insert text into a running generator response started with generator_start"""
+        q = models.generator_queues.setdefault(self.tab_id, queue.Queue())
+        q.put(text)
+
+    def generator_end(self, background: bool = False) -> str:
+        """End a running generator response started with generator_start and return the full text"""
+        q = models.generator_queues.setdefault(self.tab_id, queue.Queue())
+        q.put(None)
+
+        tab_id = self.tab_id
+        event = MeltdownAPI.waiting_events.get(tab_id)
+
+        if event:
+            event.wait()
+            MeltdownAPI.waiting_events.pop(tab_id, None)
 
         if background:
             return models.tab_responses.pop(tab_id, "")

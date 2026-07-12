@@ -239,7 +239,7 @@ class ModelControl:
     def last_model(self) -> None:
         model = display.last_model()
 
-        if model and (not model.startswith("Script (")):
+        if model and (not modelcontrol.is_special(model)):
             self.add_model(model)
 
     def update_theme(self) -> None:
@@ -321,6 +321,9 @@ class ModelControl:
             pass
 
         return []
+
+    def is_special(self, model_name: str) -> bool:
+        return model_name.startswith(("Script (", "Generator"))
 
 
 modelcontrol = ModelControl()

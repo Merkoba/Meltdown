@@ -428,11 +428,14 @@ class StreamHandler:
                 attempts += 1
 
                 try:
-                    output = completion(
-                        **gen_config,
-                        timeout=args.stream_timeout,
-                        num_retries=args.stream_retries,
-                    )
+                    if current_model == "Generator":
+                        output = self.models.get_generator_output(tab_id)
+                    else:
+                        output = completion(
+                            **gen_config,
+                            timeout=args.stream_timeout,
+                            num_retries=args.stream_retries,
+                        )
                 except AuthenticationError as e:
                     last_error = e
 
@@ -460,10 +463,13 @@ class StreamHandler:
                             del gen_config["tool_choice"]
 
                         try:
-                            output = completion(
-                                **gen_config,
-                                timeout=args.stream_timeout,
-                            )
+                            if current_model == "Generator":
+                                output = self.models.get_generator_output(tab_id)
+                            else:
+                                output = completion(
+                                    **gen_config,
+                                    timeout=args.stream_timeout,
+                                )
 
                             removed_tools = True
                         except BaseException as e2:
@@ -1172,7 +1178,7 @@ class StreamHandler:
         filesctrl.add_name_ai(prompt.get("name_ai") or config.name_ai)
 
         for m in models:
-            if m.startswith("Script ("):
+            if modelcontrol.is_special(m):
                 continue
 
             filesctrl.add_model(m)

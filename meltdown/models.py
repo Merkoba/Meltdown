@@ -6,6 +6,7 @@ import os
 os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 
 import io
+import queue
 import base64
 import threading
 from pathlib import Path
@@ -57,6 +58,7 @@ class Models:
         self.lock = threading.RLock()
         self.stop_events: dict[str, threading.Event] = {}
         self.stream_threads: dict[str, threading.Thread] = {}
+        self.generator_queues: dict[str, queue.Queue[str | None]] = {}
         self.streaming_tabs: set[str] = set()
         self.stream_loading_tabs: set[str] = set()
         self.load_thread = threading.Thread()
@@ -141,6 +143,33 @@ class Models:
             "Example Input: Why is the sky blue and how does light scatter?\n"
             "Example Output: Sky Color and Light Scattering"
         )
+
+    def get_generator_output(self, tab_id: str) -> Any:
+        q = self.generator_queues.setdefault(tab_id, queue.Queue())
+
+        class Delta:
+            def __init__(self, content: str) -> None:
+                self.content = content
+                self.tool_calls = None
+                self.reasoning_content = None
+
+        class Choice:
+            def __init__(self, delta: Any) -> None:
+                self.delta = delta
+                self.finish_reason = None
+
+        class Chunk:
+            def __init__(self, choices: list[Any]) -> None:
+                self.model = "Generator"
+                self.choices = choices
+
+        while True:
+            chunk_text = q.get()
+
+            if chunk_text is None:
+                break
+
+            yield Chunk([Choice(Delta(chunk_text))])
 
     def debug_print(self, message: str) -> None:
         if not args.debug:

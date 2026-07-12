@@ -21,6 +21,7 @@ from .itemops import itemops
 from .filecontrol import filecontrol
 from .shared import shared
 from .inputcontrol import inputcontrol
+from .modelcontrol import modelcontrol
 
 if TYPE_CHECKING:
     from .session import Conversation, Item
@@ -1728,7 +1729,11 @@ class Display:
                 if data:
                     model = data.get("model", "")
 
-                if model and args.model_as_name and (not model.startswith("Script (")):
+                if (
+                    model
+                    and args.model_as_name
+                    and (not modelcontrol.is_special(model))
+                ):
                     name = utils.model_name(model)
 
                 if not name:

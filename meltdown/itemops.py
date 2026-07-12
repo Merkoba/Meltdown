@@ -269,7 +269,7 @@ class ItemOps:
         if item.model:
             model_name = modelcontrol.replace_llama_text(item.model)
 
-            if model_name.startswith("Script ("):
+            if modelcontrol.is_special(model_name):
                 parts.append(utils.no_break(model_name))
             else:
                 parts.append(utils.no_break(f"{app.lang('model')}: {model_name}"))

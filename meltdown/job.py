@@ -23,6 +23,7 @@ class Job:
         self.model = model
         self.is_image = False
         self.multiple = multiple
+        self.generator = prompt.get("generator") or False
         self.background = prompt.get("background") or False
         self.system = prompt.get("system") or config.get_auto("system")
         self.parameters = prompt.get("parameters") or config.parameters
