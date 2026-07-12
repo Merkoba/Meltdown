@@ -436,10 +436,15 @@ class Config:
                 from .characters import characters
 
                 extra = characters.parse_characters()
+                extra_lower = {k.lower(): k for k in extra}
+                value_lower = value.lower()
 
-                if value in extra and extra[value].get("extra"):
-                    avatar_key = "avatar_user" if key == "name_user" else "avatar_ai"
-                    self.set(avatar_key, extra[value]["extra"])
+                if value_lower in extra_lower:
+                    original_key = extra_lower[value_lower]
+
+                    if extra[original_key].get("extra"):
+                        avatar_key = "avatar_user" if key == "name_user" else "avatar_ai"
+                        self.set(avatar_key, extra[original_key]["extra"])
 
         return True
 
