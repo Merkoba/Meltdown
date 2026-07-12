@@ -1364,6 +1364,14 @@ class Output(tk.Text):
 
         ai_text = "\n".join(lines[last_ai_line - 1 :])
         boundary = ai_text.rfind("\n\n")
+
+        # Add a fallback for lists/single newlines if boundary is stuck too far back
+        single_boundary = ai_text.rfind("\n")
+
+        if single_boundary > boundary and (ai_text.count("\n") > 2):
+            # Advance boundary safely if we're generating line-by-line lists
+            boundary = single_boundary
+
         think_start = ai_text.rfind(shared.think_token_start)
         think_end = ai_text.rfind(shared.think_token_end)
 

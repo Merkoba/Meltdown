@@ -1567,7 +1567,7 @@ class StreamHandler:
                     current_idx = 0
 
                     while current_idx < text_length:
-                        token_length = random.randint(1, 8)
+                        token_length = random.randint(3, 12)
                         token = item.ai[current_idx : current_idx + token_length]
                         display.insert(token, tab_id=tabconvo.tab.tab_id, to_bottom=False)
                         current_idx += token_length
