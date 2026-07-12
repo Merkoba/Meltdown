@@ -371,6 +371,12 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "stream",
+            "Simulate streaming the conversation history for debugging",
+            lambda a=None: models.simulate_stream(),
+        )
+
+        self.add_cmd(
             "new",
             "Open a new, empty conversation tab. Optionally provide a name",
             lambda a=None: display.new_tab(name=a),

@@ -1518,3 +1518,80 @@ class StreamHandler:
             break
 
         return "".join(visible), in_block, pending
+
+
+    def simulate_stream(self, tab_id: str | None = None) -> None:
+        if not tab_id:
+            tab_id = display.current_tab
+
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return
+
+        items = list(tabconvo.convo.items)
+        display.reset_tab(tabconvo.tab)
+
+        if not args.auto_bottom:
+            display.disable_auto_bottom(tabconvo.tab.tab_id)
+
+        def stream_thread() -> None:
+            for item in items:
+                has_user = bool(item.user) or bool(item.files)
+
+                if has_user:
+                    if item.show_prompt:
+                        display.prompt(
+                            "user",
+                            item.user,
+                            tab_id=tabconvo.tab.tab_id,
+                            to_bottom=False,
+                            files=item.files,
+                            model=item.model,
+                        )
+
+                if item.ai or (not has_user):
+                    display.prompt(
+                        "ai",
+                        "",
+                        tab_id=tabconvo.tab.tab_id,
+                        to_bottom=False,
+                        model=item.model,
+                        name_ai=item.name_ai,
+                        avatar_ai=item.avatar_ai,
+                    )
+
+                    time.sleep(0.05)
+                    words = item.ai.split(" ")
+                    buffer: list[str] = []
+
+                    for i, word in enumerate(words):
+                        if i > 0:
+                            word = " " + word
+
+                        buffer.append(word)
+
+                        if len(buffer) >= 3 or "\n" in word:
+                            display.insert(
+                                "".join(buffer),
+                                tab_id=tabconvo.tab.tab_id,
+                                to_bottom=False,
+                            )
+
+                            buffer.clear()
+                            time.sleep(0.02)
+
+                    if buffer:
+                        display.insert(
+                            "".join(buffer),
+                            tab_id=tabconvo.tab.tab_id,
+                            to_bottom=False,
+                        )
+
+                display.format_text(tabconvo.tab.tab_id)
+                time.sleep(0.1)
+
+            display.enable_auto_bottom(tabconvo.tab.tab_id)
+            display.check_scroll_buttons(tabconvo.tab.tab_id)
+
+        threading.Thread(target=stream_thread, daemon=True).start()

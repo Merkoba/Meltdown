@@ -41,6 +41,9 @@ class Models:
     def stop_stream(self, *args: Any, **kwargs: Any) -> Any:
         return self.stream_handler.stop_stream(*args, **kwargs)
 
+    def simulate_stream(self, *args: Any, **kwargs: Any) -> Any:
+        return self.stream_handler.simulate_stream(*args, **kwargs)
+
     def prompt(self, *args: Any, **kwargs: Any) -> Any:
         return self.stream_handler.prompt(*args, **kwargs)
 
