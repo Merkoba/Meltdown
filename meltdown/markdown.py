@@ -1231,7 +1231,10 @@ class Markdown:
                             f"{line_to_check}.1", start_index
                         )
 
-                        if not text_between.strip():
+                        clean_between = Output.remove_markers(text_between)
+                        clean_between = clean_between.replace(" ", "").replace("\t", "")
+
+                        if clean_between in ("", "\n"):
                             table_tag = found_tag
 
                         break
@@ -1284,6 +1287,14 @@ class Markdown:
                 end_tag_index = f"{insertion_line}.0 + 1c"
                 self.widget.tag_add("table", f"{insertion_line}.0", end_tag_index)
                 self.widget.tag_add(table_tag, f"{insertion_line}.0", end_tag_index)
+
+                # Ensure exactly one visually empty line AFTER the widget
+                after_idx = insertion_line + 1
+                after_text = self.widget.get(f"{after_idx}.0", f"{after_idx}.end")
+                clean_text = Output.remove_markers(after_text)
+
+                if clean_text.strip():
+                    self.widget_insert("tables", f"{after_idx}.0", "\n")
 
         return True
 
