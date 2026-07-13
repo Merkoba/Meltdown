@@ -1250,7 +1250,7 @@ class Markdown:
 
                 if table_widget:
                     table_widget.update_content(original_mtch)
-                    self.widget_delete("tables", start_index, end_index)
+                    self.widget_delete("tables", start_index, f"{end_index} + 1c")
             else:
                 original_mtch = mtch
                 table_tag = f"table_id_{self.widget.table_counter}"
