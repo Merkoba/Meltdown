@@ -1362,7 +1362,8 @@ class Output(tk.Text):
         if last_ai_line == 0:
             return
 
-        ai_text = "\n".join(lines[last_ai_line - 1 :])
+        ai_lines = self.markdown.get_lines(last_ai_line, self.markdown.last_line(), "ai")
+        ai_text = "\n".join(ai_lines)
         boundary = ai_text.rfind("\n\n")
         think_start = ai_text.rfind(shared.think_token_start)
         think_end = ai_text.rfind(shared.think_token_end)
@@ -1375,12 +1376,14 @@ class Output(tk.Text):
                 boundary = think_end + len(shared.think_token_end)
 
         fences = list(re.finditer(r"^\s*`{3,}", ai_text, flags=re.MULTILINE))
+        is_open_fence = False
 
         if len(fences) % 2 != 0:
             last_fence = fences[-1].start()
 
             if boundary > last_fence:
                 boundary = last_fence
+                is_open_fence = True
         elif len(fences) > 0:
             last_fence_start = fences[-2].start()
             last_fence_end = fences[-1].end()
@@ -1393,6 +1396,9 @@ class Output(tk.Text):
 
         boundary_lines = ai_text[:boundary].count("\n")
         safe_end_ln = last_ai_line + boundary_lines
+
+        if is_open_fence:
+            safe_end_ln -= 1
 
         if safe_end_ln <= last_ai_line:
             return
