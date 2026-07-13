@@ -160,7 +160,7 @@ class Markdown:
         # (when immediately followed by the closing fence). Restrict only backticks
         # and newlines here to avoid breaking fence detection.
         # Allow optional leading whitespace before closing backticks to support indented fences.
-        Markdown.pattern_snippets = rf"^{opt_m_resp}\s*(?P<fence>{tick}{{3,}})(?P<language>[^`\n]*)(?:\n|(?P=fence))(?=(?P<content>(?:(?![ \t]*(?P=fence))[^{tick}\n]+|\n|(?!^{opt_m_resp}\s*(?P=fence)){tick}+)*))(?P=content)\s*(?:(?P=fence)|$)\s*$"
+        Markdown.pattern_snippets = rf"^{opt_m_resp}[ \t]*(?P<fence>{tick}{{3,}})(?P<language>[^`\n]*)(?:\n|(?P=fence))(?=(?P<content>(?:(?![ \t]*(?P=fence))[^{tick}\n]+|\n|(?!^{opt_m_resp}[ \t]*(?P=fence)){tick}+)*))(?P=content)\s*(?:(?P=fence)|$)\s*$"
 
         # Promptlink with special syntax args.promptlink + path + args.promptlink + content + args.promptlink
         pl = utils.escape_regex(args.promptlink)
@@ -600,7 +600,10 @@ class Markdown:
             self.format_separators(start_ln, end_ln, who)
 
         if self.enabled(who, "table"):
-            self.format_tables(start_ln, end_ln, who)
+            lines_before = self.last_line()
+
+            if self.format_tables(start_ln, end_ln, who):
+                end_ln += self.last_line() - lines_before
 
         self.tag_response_markers(start_ln, end_ln)
         self.tag_thinking_markers(start_ln, end_ln)
@@ -814,7 +817,7 @@ class Markdown:
         opt_m = rf"(?:{m_resp_esc})?" if m_resp_esc else ""
 
         for fence_match in re.finditer(
-            rf"^{opt_m}\s*`{{3,}}", ctext, flags=re.MULTILINE
+            rf"^{opt_m}[ \t]*`{{3,}}", ctext, flags=re.MULTILINE
         ):
             fence_pos = fence_match.start()
             fence_ranges.append(fence_pos)
