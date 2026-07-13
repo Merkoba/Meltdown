@@ -1394,6 +1394,16 @@ class Output(tk.Text):
             if boundary < last_fence_end:
                 boundary = last_fence_end
 
+        # Protect tables from being parsed while streaming
+        table_matches = list(re.finditer(r"(?:^[ \t]*\|.*\|[ \t]*\n?)+", ai_text, flags=re.MULTILINE))
+
+        if table_matches:
+            last_table = table_matches[-1]
+
+            if last_table.end() == len(ai_text):
+                if boundary > last_table.start():
+                    boundary = last_table.start() - 1
+
         if boundary < 0:
             return
 

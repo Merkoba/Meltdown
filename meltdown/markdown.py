@@ -943,37 +943,20 @@ class Markdown:
                 # Case: "ai: ```python..."
                 # We want:
                 # 1. ai:        (preserved line)
-                # 2.            (blank line)
-                # 3. [Widget]
+                # 2. [Widget]
 
-                # Insert TWO newlines at the end of the preserved prompt line
-                self.widget_insert("snippets", f"{insertion_line}.end", "\n\n")
-                insertion_line += 2
-            else:
-                # Case: Code block starts on its own line
-                # Ensure exactly one empty line ABOVE the widget
-                above_idx = insertion_line - 1
-                if above_idx >= 1:
-                    above_col = int(self.widget.index(f"{above_idx}.end").split(".")[1])
-                    if above_col > 0:
-                        self.widget_insert("snippets", f"{above_idx}.end", "\n")
-                        insertion_line += 1
+                # Insert ONE newline at the end of the preserved prompt line
+                self.widget_insert("snippets", f"{insertion_line}.end", "\n")
+                insertion_line += 1
 
             # Create and insert the snippet widget
             snippet = Snippet(self.widget, match.content, match.language)
             widgets.window(self.widget, insertion_line, snippet)
             self.widget.snippets.append(snippet)
 
-            # Ensure exactly one empty line AFTER the widget
-            after_idx = insertion_line + 1
-            after_col = int(self.widget.index(f"{after_idx}.end").split(".")[1])
-
-            if after_col > 0:
-                self.widget_insert("snippets", f"{after_idx}.0", "\n")
-
             # Re-insert trailing text if any
             if trailing_text:
-                self.widget_insert("snippets", f"{insertion_line + 2}.0", trailing_text)
+                self.widget_insert("snippets", f"{insertion_line + 1}.0", trailing_text)
 
         return len(matches) > 0, num_lines
 
@@ -1147,9 +1130,9 @@ class Markdown:
         text = "\n".join(lines)
         matches = []
         inner_row = r"^[ \t]*\|?[^\n|]+(?:\|[^\n|]+)+\|?[ \t]*$"
-
         sep_row = r"^[ \t]*\|?[ \t]*:?-+:?[ \t]*" r"(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$"
 
+        # Only match fully formed tables
         pattern = (
             rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+"
             rf"(?:(?:{inner_row}|{sep_row})\n?)*"
@@ -1193,103 +1176,35 @@ class Markdown:
                 start_index = f"{start_line_num}.0"
 
             end_index = f"{end_line_num}.end"
-            tags = self.widget.tag_names(start_index)
-            table_tag = None
 
-            for tag in tags:
-                if tag.startswith("table_id_"):
-                    table_tag = tag
-                    break
+            # Generate new table elements
+            original_mtch = mtch
+            table_tag = f"table_id_{self.widget.table_counter}"
+            self.widget.table_counter += 1
+            self.widget.original_tables[table_tag] = original_mtch
 
-            if not table_tag:
-                for i in range(1, 6):
-                    line_to_check = start_line_num - i
+            self.widget_delete("tables", start_index, end_index)
+            table_widget = Table(self.widget, original_mtch)
+            self.widget.table_widgets[table_tag] = table_widget
 
-                    if line_to_check < 1:
-                        break
+            text_before = start_line_content[:pipe_idx] if pipe_idx > 0 else ""
+            m_resp_raw = Output.marker_response
 
-                    line_start = f"{line_to_check}.0"
+            if m_resp_raw and text_before.startswith(m_resp_raw):
+                text_before = text_before[len(m_resp_raw) :]
 
-                    tags_on_line = self.widget.tag_names(line_start)
-                    found_tag = None
+            is_inline_start = bool(text_before.strip())
+            insertion_line = start_line_num
 
-                    for tag in tags_on_line:
-                        if tag.startswith("table_id_"):
-                            found_tag = tag
-                            break
+            if is_inline_start:
+                self.widget_insert("tables", f"{insertion_line}.end", "\n")
+                insertion_line += 1
 
-                    if found_tag:
-                        text_between = self.widget.get(
-                            f"{line_to_check}.1", start_index
-                        )
+            widgets.window(self.widget, insertion_line, table_widget)
 
-                        if not text_between.strip():
-                            table_tag = found_tag
-
-                        break
-
-            if table_tag and table_tag in self.widget.original_tables:
-                original_mtch = self.widget.original_tables[table_tag]
-                clean_mtch = mtch.strip()
-
-                if clean_mtch:
-                    original_mtch = original_mtch.rstrip() + "\n" + clean_mtch
-                    self.widget.original_tables[table_tag] = original_mtch
-
-                table_widget = self.widget.table_widgets.get(table_tag)
-
-                if table_widget:
-                    table_widget.update_content(original_mtch)
-                    self.widget_delete("tables", start_index, end_index)
-            else:
-                original_mtch = mtch
-                table_tag = f"table_id_{self.widget.table_counter}"
-                self.widget.table_counter += 1
-                self.widget.original_tables[table_tag] = original_mtch
-                self.widget_delete("tables", start_index, end_index)
-                table_widget = Table(self.widget, original_mtch)
-                self.widget.table_widgets[table_tag] = table_widget
-                text_before = start_line_content[:pipe_idx] if pipe_idx > 0 else ""
-                m_resp_raw = Output.marker_response
-
-                if m_resp_raw and text_before.startswith(m_resp_raw):
-                    text_before = text_before[len(m_resp_raw) :]
-
-                is_inline_start = bool(text_before.strip())
-                insertion_line = start_line_num
-
-                if is_inline_start:
-                    self.widget_insert("tables", f"{insertion_line}.end", "\n\n")
-                    insertion_line += 2
-                else:
-                    above_idx = insertion_line - 1
-
-                    if above_idx >= 1:
-                        try:
-                            above_col = int(
-                                self.widget.index(f"{above_idx}.end").split(".")[1]
-                            )
-
-                            if above_col > 0:
-                                self.widget_insert("tables", f"{above_idx}.end", "\n")
-                                insertion_line += 1
-                        except Exception:
-                            pass
-
-                widgets.window(self.widget, insertion_line, table_widget)
-                after_idx = insertion_line + 1
-
-                try:
-                    after_col = int(self.widget.index(f"{after_idx}.end").split(".")[1])
-
-                    if after_col > 0:
-                        self.widget_insert("tables", f"{after_idx}.0", "\n")
-                except Exception:
-                    pass
-
-                end_tag_index = f"{insertion_line}.0 + 1c"
-                self.widget.tag_add("table", f"{insertion_line}.0", end_tag_index)
-                self.widget.tag_add(table_tag, f"{insertion_line}.0", end_tag_index)
+            end_tag_index = f"{insertion_line}.0 + 1c"
+            self.widget.tag_add("table", f"{insertion_line}.0", end_tag_index)
+            self.widget.tag_add(table_tag, f"{insertion_line}.0", end_tag_index)
 
         return True
 
