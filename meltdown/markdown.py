@@ -940,13 +940,14 @@ class Markdown:
             insertion_line = match.line_num
 
             if is_inline_start:
-                # Case: "ai: ```python..."
-                # We want:
-                # 1. ai:        (preserved line)
-                # 2. [Widget]
-
-                # Insert ONE newline at the end of the preserved prompt line
-                self.widget_insert("snippets", f"{insertion_line}.end", "\n")
+                if insertion_line == start_ln:
+                    self.widget_insert("snippets", f"{insertion_line}.end", "\n\n")
+                    insertion_line += 2
+                else:
+                    self.widget_insert("snippets", f"{insertion_line}.end", "\n")
+                    insertion_line += 1
+            elif insertion_line == start_ln + 1:
+                self.widget_insert("snippets", f"{insertion_line}.0", "\n")
                 insertion_line += 1
 
             # Create and insert the snippet widget
@@ -1269,7 +1270,14 @@ class Markdown:
                 insertion_line = start_line_num
 
                 if is_inline_start:
-                    self.widget_insert("tables", f"{insertion_line}.end", "\n")
+                    if insertion_line == start_ln:
+                        self.widget_insert("tables", f"{insertion_line}.end", "\n\n")
+                        insertion_line += 2
+                    else:
+                        self.widget_insert("tables", f"{insertion_line}.end", "\n")
+                        insertion_line += 1
+                elif insertion_line == start_ln + 1:
+                    self.widget_insert("tables", f"{insertion_line}.0", "\n")
                     insertion_line += 1
 
                 widgets.window(self.widget, insertion_line, table_widget)
