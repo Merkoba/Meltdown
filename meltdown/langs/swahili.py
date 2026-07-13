@@ -236,7 +236,7 @@ class LanguageSwahili(Language):
         self.intro_write = "Andika `swaida` kisha ubonyeze Enter."
         self.uselink_1 = "U hali gani?"
         self.uselink_2 = "Nionyeshe kazi ya python"
-        self.uselink_3 = "Tengeneza jedwali la -| na data nasibu"
+        self.uselink_3 = "Tengeneza markdown pipe table"
         self.model_interrupted = "< Imeingiliwa >"
         self.model_max_tokens = "< Kikomo cha upeo wa tokens kimefikiwa >"
         self.tab_limit = (

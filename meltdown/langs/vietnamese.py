@@ -236,7 +236,7 @@ class LanguageVietnamese(Language):
         self.intro_write = "Viết `lời nhắc` và nhấn Enter."
         self.uselink_1 = "Bạn khỏe không?"
         self.uselink_2 = "Cho tôi xem một hàm python"
-        self.uselink_3 = "Tạo bảng -| với dữ liệu ngẫu nhiên"
+        self.uselink_3 = "Tạo một markdown pipe table"
         self.model_interrupted = "< Đã bị gián đoạn >"
         self.model_max_tokens = "< Đã đạt giới hạn token tối đa >"
         self.tab_limit = (

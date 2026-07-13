@@ -238,7 +238,7 @@ class LanguageKorean(Language):
         self.intro_write = "`프롬프트`를 입력하고 Enter를 누르세요."
         self.uselink_1 = "어떻게 지내세요?"
         self.uselink_2 = "파이썬 함수를 보여주세요"
-        self.uselink_3 = "무작위 데이터로 -| 표를 만들어주세요"
+        self.uselink_3 = "markdown pipe table 을 만들어주세요"
         self.model_interrupted = "< 중단됨 >"
         self.model_max_tokens = "< 최대 토큰 제한에 도달했습니다 >"
         self.tab_limit = (

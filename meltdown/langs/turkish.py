@@ -236,7 +236,7 @@ class LanguageTurkish(Language):
         self.intro_write = "Bir `istem` yazın ve Enter'a basın."
         self.uselink_1 = "Nasılsın?"
         self.uselink_2 = "Bana bir python işlevi göster"
-        self.uselink_3 = "Rastgele verilerle bir -| tablosu yap"
+        self.uselink_3 = "Bir markdown pipe table yap"
         self.model_interrupted = "< Kesildi >"
         self.model_max_tokens = "< Maksimum token sınırına ulaşıldı >"
         self.tab_limit = "Sınır: Maksimum öğeye ulaşıldı. Yeni bir sekme açın veya sohbeti temizleyin."

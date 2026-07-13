@@ -238,7 +238,7 @@ class LanguageJapanese(Language):
         self.intro_write = "`プロンプト` を書いてEnterを押してください。"
         self.uselink_1 = "お元気ですか？"
         self.uselink_2 = "Pythonの関数を見せて"
-        self.uselink_3 = "ランダムなデータで -| テーブルを作成して"
+        self.uselink_3 = "markdown pipe table を作成して"
         self.model_interrupted = "< 中断されました >"
         self.model_max_tokens = "< 最大トークン制限に達しました >"
         self.tab_limit = (

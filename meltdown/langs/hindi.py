@@ -236,7 +236,7 @@ class LanguageHindi(Language):
         self.intro_write = "एक `प्रॉम्प्ट` लिखें और Enter दबाएं."
         self.uselink_1 = "आप कैसे हैं?"
         self.uselink_2 = "मुझे एक पायथन फ़ंक्शन दिखाएं"
-        self.uselink_3 = "यादृच्छिक डेटा के साथ एक -| तालिका बनाएं"
+        self.uselink_3 = "एक markdown pipe table बनाएं"
         self.model_interrupted = "< बाधित >"
         self.model_max_tokens = "< अधिकतम टोकन सीमा तक पहुँच गया >"
         self.tab_limit = "सीमा: अधिकतम आइटम तक पहुंच गया. नया टैब बनाएं या बातचीत साफ़ करें."

@@ -236,7 +236,7 @@ class LanguageDanish(Language):
         self.intro_write = 'Skriv en "prompt", og tryk på Enter.'
         self.uselink_1 = "Hvordan har du det?"
         self.uselink_2 = "Vis mig en python-funktion"
-        self.uselink_3 = "Lav en -| tabel med tilfældige data"
+        self.uselink_3 = "Lav en markdown pipe table"
         self.model_interrupted = "< Afbrudt >"
         self.model_max_tokens = "< Maks. grænse for tokens nået >"
         self.tab_limit = (

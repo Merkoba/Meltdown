@@ -236,7 +236,7 @@ class LanguageNorwegian(Language):
         self.intro_write = 'Skriv en "forespørsel" og trykk Enter.'
         self.uselink_1 = "Hvordan har du det?"
         self.uselink_2 = "Vis meg en python-funksjon"
-        self.uselink_3 = "Lag en -| tabell med tilfeldige data"
+        self.uselink_3 = "Lag en markdown pipe table"
         self.model_interrupted = "< Avbrutt >"
         self.model_max_tokens = "< Maks. grense for tokens nådd >"
         self.tab_limit = (

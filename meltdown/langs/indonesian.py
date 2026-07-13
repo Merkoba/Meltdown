@@ -236,7 +236,7 @@ class LanguageIndonesian(Language):
         self.intro_write = "Tulis `prompt` dan tekan Enter."
         self.uselink_1 = "Apa kabar?"
         self.uselink_2 = "Tunjukkan fungsi python"
-        self.uselink_3 = "Buat tabel -| dengan data acak"
+        self.uselink_3 = "Buat markdown pipe table"
         self.model_interrupted = "< Terputus >"
         self.model_max_tokens = "< Batas token maksimal tercapai >"
         self.tab_limit = (

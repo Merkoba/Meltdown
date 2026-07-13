@@ -236,7 +236,7 @@ class LanguageIcelandic(Language):
         self.intro_write = "Skrifaðu kvaðningu (`prompt`) og ýttu á Enter."
         self.uselink_1 = "Hvernig hefurðu það?"
         self.uselink_2 = "Sýndu mér python fall"
-        self.uselink_3 = "Búðu til -| töflu með slembigögnum"
+        self.uselink_3 = "Búðu til markdown pipe table"
         self.model_interrupted = "< Truflað >"
         self.model_max_tokens = "< Hámarksfjölda teikna náð >"
         self.tab_limit = "Takmörk: Hámarksfjölda hluta náð. Búðu til nýjan flipa eða hreinsaðu samtalið."

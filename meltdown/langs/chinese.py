@@ -236,7 +236,7 @@ class LanguageChinese(Language):
         self.intro_write = "输入一个 `prompt` 并按 Enter。"
         self.uselink_1 = "你好吗？"
         self.uselink_2 = "向我展示一个Python函数"
-        self.uselink_3 = "用随机数据生成一个 -| 表格"
+        self.uselink_3 = "生成一个 markdown pipe table"
         self.model_interrupted = "< 已中断 >"
         self.model_max_tokens = "< 已达到最大Token限制 >"
         self.tab_limit = "限制：达到最大项数。请新建标签或清除对话。"

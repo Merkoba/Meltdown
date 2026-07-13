@@ -242,7 +242,7 @@ class LanguageEnglish(Language):
         self.intro_write = "Write a `prompt` and press Enter."
         self.uselink_1 = "How are you?"
         self.uselink_2 = "Show me a python function"
-        self.uselink_3 = "Make a -| table with random data"
+        self.uselink_3 = "Make a markdown pipe table"
         self.model_interrupted = "< Interrupted >"
         self.model_max_tokens = "< Max tokens limit reached >"
         self.tab_limit = (

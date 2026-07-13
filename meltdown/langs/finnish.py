@@ -236,7 +236,7 @@ class LanguageFinnish(Language):
         self.intro_write = 'Kirjoita "kehote" ja paina Enter.'
         self.uselink_1 = "Mitä kuuluu?"
         self.uselink_2 = "Näytä minulle python-funktio"
-        self.uselink_3 = "Tee -| taulukko satunnaisilla tiedoilla"
+        self.uselink_3 = "Tee markdown pipe table"
         self.model_interrupted = "<keskeytetty>"
         self.model_max_tokens = "< Tokenien enimmäisraja saavutettu >"
         self.tab_limit = "Raja: Tuotteiden enimmäismäärä saavutettu. Luo uusi välilehti tai tyhjennä keskustelu."

@@ -236,7 +236,7 @@ class LanguageDutch(Language):
         self.intro_write = "Schrijf een `prompt` en druk op Enter."
         self.uselink_1 = "Hoe gaat het?"
         self.uselink_2 = "Laat me een python functie zien"
-        self.uselink_3 = "Maak een -| tabel met willekeurige gegevens"
+        self.uselink_3 = "Maak een markdown pipe table"
         self.model_interrupted = "< Onderbroken >"
         self.model_max_tokens = "< Max aantal tokens bereikt >"
         self.tab_limit = (

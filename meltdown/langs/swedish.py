@@ -236,7 +236,7 @@ class LanguageSwedish(Language):
         self.intro_write = 'Skriv en "prompt" och tryck på Enter.'
         self.uselink_1 = "Hur mår du?"
         self.uselink_2 = "Visa mig en python-funktion"
-        self.uselink_3 = "Gör en -| tabell med slumpmässig data"
+        self.uselink_3 = "Gör en markdown pipe table"
         self.model_interrupted = "< Avbruten >"
         self.model_max_tokens = "< Max tokens gräns nådd >"
         self.tab_limit = "Gräns: Max antal objekt har uppnåtts. Skapa en ny flik eller rensa konversationen."

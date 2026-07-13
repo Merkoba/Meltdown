@@ -236,7 +236,7 @@ class LanguageRussian(Language):
         self.intro_write = "Напишите `prompt` и нажмите Enter."
         self.uselink_1 = "Как дела?"
         self.uselink_2 = "Покажи мне функцию на python"
-        self.uselink_3 = "Сделай таблицу -| со случайными данными"
+        self.uselink_3 = "Сделай markdown pipe table"
         self.model_interrupted = "< Прервано >"
         self.model_max_tokens = "< Достигнут максимальный лимит токенов >"
         self.tab_limit = (
