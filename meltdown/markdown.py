@@ -79,6 +79,10 @@ class Markdown:
     pattern_list_unordered: str
 
     @staticmethod
+    def tk_len(text: str) -> int:
+        return len(text.encode("utf-16-le")) // 2
+
+    @staticmethod
     def build_patterns() -> None:
         protocols_list = ["https://", "http://", "www.", "ftp://", "sftp://", "ssh://"]
         protocols_string = Markdown.escape_chars(protocols_list, "|")
@@ -741,7 +745,9 @@ class Markdown:
 
                     for index in indices:
                         if (index.start == start) and (index.content == content):
-                            search_col = int(start.split(".")[1]) + len(all_)
+                            search_col = int(start.split(".")[1]) + Markdown.tk_len(
+                                all_
+                            )
                             repeated = True
 
                     if repeated:
@@ -750,10 +756,10 @@ class Markdown:
                     if skip_highlighted and (
                         "highlight" in self.widget.tag_names(start)
                     ):
-                        search_col = int(start.split(".")[1]) + len(all_)
+                        search_col = int(start.split(".")[1]) + Markdown.tk_len(all_)
                         continue
 
-                    end = self.widget.index(f"{start} + {len(all_)}c")
+                    end = self.widget.index(f"{start} + {Markdown.tk_len(all_)}c")
 
                     if not end:
                         break
@@ -784,20 +790,20 @@ class Markdown:
                         self.widget.tag_add(
                             extag,
                             index_item.start,
-                            f"{index_item.start} + {len(index_item.content)}c",
+                            f"{index_item.start} + {Markdown.tk_len(index_item.content)}c",
                         )
 
                 self.widget.tag_add(
                     tag,
                     index_item.start,
-                    f"{index_item.start} + {len(index_item.content)}c",
+                    f"{index_item.start} + {Markdown.tk_len(index_item.content)}c",
                 )
 
                 if index_item.tag2:
                     self.widget.tag_add(
                         index_item.tag2,
                         index_item.start,
-                        f"{index_item.start} + {len(index_item.content)}c",
+                        f"{index_item.start} + {Markdown.tk_len(index_item.content)}c",
                     )
 
     def format_snippets(self, start_ln: int, end_ln: int, who: str) -> tuple[bool, int]:
@@ -878,14 +884,14 @@ class Markdown:
                 end_index = f"{real_end_line}.end"
             else:
                 # Single-line block
-                start_char_index = (
-                    full_match_start_idx
-                    - ctext.rfind("\n", 0, full_match_start_idx)
-                    - 1
+                line_start_idx = ctext.rfind("\n", 0, full_match_start_idx) + 1
+                start_char_index = Markdown.tk_len(
+                    ctext[line_start_idx:full_match_start_idx]
                 )
 
-                end_char_index = (
-                    full_match_end_idx - ctext.rfind("\n", 0, full_match_end_idx) - 1
+                line_start_idx = ctext.rfind("\n", 0, full_match_end_idx) + 1
+                end_char_index = Markdown.tk_len(
+                    ctext[line_start_idx:full_match_end_idx]
                 )
 
                 start_index = f"{real_start_line}.{start_char_index}"
@@ -911,7 +917,7 @@ class Markdown:
 
             if tick_index != -1:
                 # Use the actual position of backticks in the widget
-                actual_start_index = f"{match.start_line.split('.')[0]}.{tick_index}"
+                actual_start_index = f"{match.start_line.split('.')[0]}.{Markdown.tk_len(line_content[:tick_index])}"
             else:
                 # Fallback (unlikely)
                 actual_start_index = match.start_line
@@ -1152,7 +1158,7 @@ class Markdown:
             self.widget.tag_add(
                 "separator",
                 f"{start_ln + i}.0",
-                f"{start_ln + i}.0 + {len(insert_text)}c",
+                f"{start_ln + i}.0 + {Markdown.tk_len(insert_text)}c",
             )
 
     def format_tables(self, start_ln: int, end_ln: int, who: str) -> bool:
@@ -1206,7 +1212,8 @@ class Markdown:
             pipe_idx = start_line_content.find("|")
 
             if pipe_idx != -1:
-                start_index = f"{start_line_num}.{pipe_idx}"
+                tk_col = Markdown.tk_len(start_line_content[:pipe_idx])
+                start_index = f"{start_line_num}.{tk_col}"
             else:
                 start_index = f"{start_line_num}.0"
 
@@ -1358,7 +1365,7 @@ class Markdown:
 
         if start:
             start_col = int(start.split(".")[1])
-            return 0, start_col + len(end_marker)
+            return 0, start_col + Markdown.tk_len(end_marker)
 
         d = utils.delimiter()
         marker = Output.marker_space
@@ -1369,7 +1376,7 @@ class Markdown:
             return 0, 0
 
         start_col = int(start.split(".")[1])
-        end_col = start_col + len(end)
+        end_col = start_col + Markdown.tk_len(end)
         return 0, end_col
 
     def insert_first(self, start_ln: int, end_ln: int, text: str) -> None:
@@ -1404,8 +1411,9 @@ class Markdown:
 
                 try:
                     space = lines[line - 1].index(" ")
+                    tk_space = Markdown.tk_len(lines[line - 1][:space])
                     ln = f"{line}.0"
-                    ln_end = f"{line}.{space}"
+                    ln_end = f"{line}.{tk_space}"
                     self.widget.tag_add("list", ln, ln_end)
                 except BaseException:
                     pass

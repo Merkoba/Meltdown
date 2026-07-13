@@ -290,31 +290,41 @@ class StreamHandler:
 
         if not job.background:
             if job.show_prompt:
-                display.prompt(
-                    "user",
-                    text=prompt_user,
-                    tab_id=tab_id,
-                    original=o_text,
-                    files=job.files,
-                    model=model,
-                    to_bottom=job.scroll,
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=prompt_user, orig=o_text, f=job.files, m=model, b=job.scroll: (
+                        display.prompt(
+                            "user",
+                            text=txt,
+                            tab_id=t,
+                            original=orig,
+                            files=f,
+                            model=m,
+                            to_bottom=b,
+                        )
+                    ),
                 )
 
-            display.prompt(
-                "ai",
-                text=args.thinking_text,
-                tab_id=tab_id,
-                model=model,
-                name_ai=job.name_ai,
-                avatar_ai=job.avatar_ai,
-                to_bottom=job.scroll,
+            app.root.after(
+                0,
+                lambda t=tab_id, txt=args.thinking_text, m=model, n=job.name_ai, a=job.avatar_ai, b=job.scroll: (
+                    display.prompt(
+                        "ai",
+                        text=txt,
+                        tab_id=t,
+                        model=m,
+                        name_ai=n,
+                        avatar_ai=a,
+                        to_bottom=b,
+                    )
+                ),
             )
 
             convo_item = tabconvo.convo.add(log_dict)
         else:
             convo_item = Item.from_dict(log_dict)
 
-        display.stream_started(tab_id)
+        app.root.after(0, lambda t=tab_id: display.stream_started(t))
         return messages, convo_item
 
     def do_stream(
@@ -1575,7 +1585,7 @@ class StreamHandler:
 
         return "".join(visible), in_block, pending
 
-    def simulate_stream(self, tab_id: str | None = None) -> None:
+    def simulate_stream(self, tab_id: str | None = None, seed: Any = None) -> None:
         if not tab_id:
             tab_id = display.current_tab
 
@@ -1591,30 +1601,32 @@ class StreamHandler:
             display.disable_auto_bottom(tabconvo.tab.tab_id)
 
         def stream_thread() -> None:
+            rng = random.Random(seed) if seed is not None else random
+
             for item in items:
                 has_user = bool(item.user) or bool(item.files)
 
                 if has_user:
                     if item.show_prompt:
-                        display.prompt(
+                        app.root.after(0, lambda u=item.user, t=tabconvo.tab.tab_id, f=item.files, m=item.model: display.prompt(
                             "user",
-                            item.user,
-                            tab_id=tabconvo.tab.tab_id,
+                            u,
+                            tab_id=t,
                             to_bottom=False,
-                            files=item.files,
-                            model=item.model,
-                        )
+                            files=f,
+                            model=m,
+                        ))
 
                 if item.ai or (not has_user):
-                    display.prompt(
+                    app.root.after(0, lambda t=tabconvo.tab.tab_id, m=item.model, n=item.name_ai, a=item.avatar_ai: display.prompt(
                         "ai",
                         "",
-                        tab_id=tabconvo.tab.tab_id,
+                        tab_id=t,
                         to_bottom=False,
-                        model=item.model,
-                        name_ai=item.name_ai,
-                        avatar_ai=item.avatar_ai,
-                    )
+                        model=m,
+                        name_ai=n,
+                        avatar_ai=a,
+                    ))
 
                     time.sleep(0.05)
                     text_length = len(item.ai)
@@ -1622,12 +1634,12 @@ class StreamHandler:
                     format_counter = 0
 
                     while current_idx < text_length:
-                        token_length = random.randint(3, 12)
+                        token_length = rng.randint(3, 12)
                         token = item.ai[current_idx : current_idx + token_length]
 
-                        display.insert(
-                            token, tab_id=tabconvo.tab.tab_id, to_bottom=False
-                        )
+                        app.root.after(0, lambda tk=token, t=tabconvo.tab.tab_id: display.insert(
+                            tk, tab_id=t, to_bottom=False
+                        ))
 
                         if args.format_streaming:
                             format_counter += 1
@@ -1642,12 +1654,12 @@ class StreamHandler:
                                 )
 
                         current_idx += token_length
-                        time.sleep(random.uniform(0.005, 0.03))
+                        time.sleep(rng.uniform(0.005, 0.03))
 
-                display.format_text(tabconvo.tab.tab_id)
+                app.root.after(0, lambda t=tabconvo.tab.tab_id: display.format_text(t))
                 time.sleep(0.1)
 
-            display.enable_auto_bottom(tabconvo.tab.tab_id)
-            display.check_scroll_buttons(tabconvo.tab.tab_id)
+            app.root.after(0, lambda t=tabconvo.tab.tab_id: display.enable_auto_bottom(t))
+            app.root.after(0, lambda t=tabconvo.tab.tab_id: display.check_scroll_buttons(t))
 
         threading.Thread(target=stream_thread, daemon=True).start()
