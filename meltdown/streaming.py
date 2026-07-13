@@ -872,8 +872,8 @@ class StreamHandler:
             if not job.background:
                 app.root.after(
                     0,
-                    lambda t=tab_id, txt=app.lang("model_overloaded"): display.print(
-                        txt,
+                    lambda t=tab_id: display.print(
+                        app.lang("model_overloaded"),
                         tab_id=t,
                     ),
                 )
@@ -888,8 +888,8 @@ class StreamHandler:
             if not job.background:
                 app.root.after(
                     0,
-                    lambda t=tab_id, txt=app.lang("model_not_found"): display.print(
-                        txt,
+                    lambda t=tab_id: display.print(
+                        app.lang("model_not_found"),
                         tab_id=t,
                     ),
                 )
@@ -904,8 +904,8 @@ class StreamHandler:
             if not job.background:
                 app.root.after(
                     0,
-                    lambda t=tab_id, txt=app.lang("model_rate_limit"): display.print(
-                        txt,
+                    lambda t=tab_id: display.print(
+                        app.lang("model_rate_limit"),
                         tab_id=t,
                     ),
                 )
@@ -920,8 +920,8 @@ class StreamHandler:
             if not job.background:
                 app.root.after(
                     0,
-                    lambda t=tab_id, txt=app.lang("model_timeout"): display.print(
-                        txt,
+                    lambda t=tab_id: display.print(
+                        app.lang("model_timeout"),
                         tab_id=t,
                     ),
                 )
@@ -950,8 +950,8 @@ class StreamHandler:
             if max_tokens_reached and (not job.background):
                 app.root.after(
                     0,
-                    lambda t=tab_id, txt=app.lang("model_max_tokens"): display.print(
-                        txt, tab_id=t
+                    lambda t=tab_id: display.print(
+                        app.lang("model_max_tokens"), tab_id=t
                     ),
                 )
 
