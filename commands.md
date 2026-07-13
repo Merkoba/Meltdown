@@ -278,7 +278,7 @@ Replay the conversation history one message at a time (useful for debugging)
 
 ### stream
 
-Simulate streaming the conversation history for debugging
+Simulate streaming the conversation history for debugging. Accepts a seed to get predictable results
 
 ---
 

@@ -372,7 +372,7 @@ class CommandSpec:
 
         self.add_cmd(
             "stream",
-            "Simulate streaming the conversation history for debugging",
+            "Simulate streaming the conversation history for debugging. Accepts a seed to get predictable results",
             lambda a=None: models.simulate_stream(seed=a),
             type=str,
         )
