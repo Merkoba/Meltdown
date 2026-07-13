@@ -653,10 +653,15 @@ class StreamHandler:
                 return
 
             if not job.background:
-                display.insert(
-                    "".join(buffer),
-                    tab_id=tab_id,
-                    to_bottom=job.scroll,
+                text_to_insert = "".join(buffer)
+
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=text_to_insert, tb=job.scroll: display.insert(
+                        txt,
+                        tab_id=t,
+                        to_bottom=tb,
+                    ),
                 )
 
             buffer.clear()
@@ -756,19 +761,31 @@ class StreamHandler:
                         if not first_content:
                             if not is_nested or clear_on_first_token:
                                 if not job.background:
-                                    display.remove_last_ai(tab_id)
+                                    app.root.after(
+                                        0, lambda t=tab_id: display.remove_last_ai(t)
+                                    )
 
-                                    display.prompt(
-                                        "ai",
-                                        tab_id=tab_id,
-                                        model=job.model,
-                                        name_ai=job.name_ai,
-                                        avatar_ai=job.avatar_ai,
-                                        to_bottom=job.scroll,
+                                    app.root.after(
+                                        0,
+                                        lambda t=tab_id, m=job.model, n=job.name_ai, a=job.avatar_ai, s=job.scroll: (
+                                            display.prompt(
+                                                "ai",
+                                                tab_id=t,
+                                                model=m,
+                                                name_ai=n,
+                                                avatar_ai=a,
+                                                to_bottom=s,
+                                            )
+                                        ),
                                     )
 
                                     if job.scroll and job.scroll_anchor:
-                                        display.set_scroll_anchor(tab_id)
+                                        app.root.after(
+                                            0,
+                                            lambda t=tab_id: display.set_scroll_anchor(
+                                                t
+                                            ),
+                                        )
 
                             first_content = True
                             first_token_time = utils.now()
@@ -853,9 +870,12 @@ class StreamHandler:
             utils.error(e)
 
             if not job.background:
-                display.print(
-                    app.lang("model_overloaded"),
-                    tab_id=tab_id,
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=app.lang("model_overloaded"): display.print(
+                        txt,
+                        tab_id=t,
+                    ),
                 )
 
             broken = True
@@ -866,9 +886,12 @@ class StreamHandler:
             utils.error(e)
 
             if not job.background:
-                display.print(
-                    app.lang("model_not_found"),
-                    tab_id=tab_id,
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=app.lang("model_not_found"): display.print(
+                        txt,
+                        tab_id=t,
+                    ),
                 )
 
             broken = True
@@ -879,9 +902,12 @@ class StreamHandler:
             utils.error(e)
 
             if not job.background:
-                display.print(
-                    app.lang("model_rate_limit"),
-                    tab_id=tab_id,
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=app.lang("model_rate_limit"): display.print(
+                        txt,
+                        tab_id=t,
+                    ),
                 )
 
             broken = True
@@ -892,9 +918,12 @@ class StreamHandler:
             utils.error(e)
 
             if not job.background:
-                display.print(
-                    app.lang("model_timeout"),
-                    tab_id=tab_id,
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=app.lang("model_timeout"): display.print(
+                        txt,
+                        tab_id=t,
+                    ),
                 )
 
             broken = True
@@ -905,9 +934,12 @@ class StreamHandler:
             utils.error(e)
 
             if not job.background:
-                display.print(
-                    f"Error: {e}",
-                    tab_id=tab_id,
+                app.root.after(
+                    0,
+                    lambda t=tab_id, err=str(e): display.print(
+                        f"Error: {err}",
+                        tab_id=t,
+                    ),
                 )
 
             broken = True
@@ -916,7 +948,12 @@ class StreamHandler:
             print_buffer()
 
             if max_tokens_reached and (not job.background):
-                display.print(app.lang("model_max_tokens"), tab_id=tab_id)
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=app.lang("model_max_tokens"): display.print(
+                        txt, tab_id=t
+                    ),
+                )
 
         self.models.debug_print(
             f"process_stream end count={process_count} tab={tab_id} "
@@ -991,20 +1028,25 @@ class StreamHandler:
                 if not desc:
                     desc = "Using tools..."
 
-                display.remove_last_ai(tab_id)
+                app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))
 
-                display.prompt(
-                    "ai",
-                    text=desc,
-                    tab_id=tab_id,
-                    model=job.model,
-                    name_ai=job.name_ai,
-                    avatar_ai=job.avatar_ai,
-                    to_bottom=job.scroll,
+                app.root.after(
+                    0,
+                    lambda t=tab_id, m=job.model, n=job.name_ai, a=job.avatar_ai, s=job.scroll, txt=desc: (
+                        display.prompt(
+                            "ai",
+                            text=txt,
+                            tab_id=t,
+                            model=m,
+                            name_ai=n,
+                            avatar_ai=a,
+                            to_bottom=s,
+                        )
+                    ),
                 )
 
                 if job.scroll and job.scroll_anchor:
-                    display.set_scroll_anchor(tab_id)
+                    app.root.after(0, lambda t=tab_id: display.set_scroll_anchor(t))
 
         content_str = "".join(tokens)
         reasoning_str = "".join(reasoning_tokens)
@@ -1028,15 +1070,20 @@ class StreamHandler:
             if not was_streamed:
                 if not first_content:
                     if not is_nested or clear_on_first_token:
-                        display.remove_last_ai(tab_id)
+                        app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))
 
-                        display.prompt(
-                            "ai",
-                            tab_id=tab_id,
-                            model=job.model,
-                            name_ai=job.name_ai,
-                            avatar_ai=job.avatar_ai,
-                            to_bottom=job.scroll,
+                        app.root.after(
+                            0,
+                            lambda t=tab_id, m=job.model, n=job.name_ai, a=job.avatar_ai, s=job.scroll: (
+                                display.prompt(
+                                    "ai",
+                                    tab_id=t,
+                                    model=m,
+                                    name_ai=n,
+                                    avatar_ai=a,
+                                    to_bottom=s,
+                                )
+                            ),
                         )
 
                     first_content = True
@@ -1047,10 +1094,13 @@ class StreamHandler:
                 ):
                     tool_response = " " + tool_response
 
-                display.insert(
-                    tool_response,
-                    tab_id=tab_id,
-                    to_bottom=job.scroll,
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=tool_response, s=job.scroll: display.insert(
+                        txt,
+                        tab_id=t,
+                        to_bottom=s,
+                    ),
                 )
             else:
                 first_content = True
@@ -1059,15 +1109,20 @@ class StreamHandler:
         elif not first_content:
             if not stop_event.is_set():
                 if not is_nested or clear_on_first_token:
-                    display.remove_last_ai(tab_id)
+                    app.root.after(0, lambda t=tab_id: display.remove_last_ai(t))
 
-                    display.prompt(
-                        "ai",
-                        tab_id=tab_id,
-                        model=job.model,
-                        name_ai=job.name_ai,
-                        avatar_ai=job.avatar_ai,
-                        to_bottom=job.scroll,
+                    app.root.after(
+                        0,
+                        lambda t=tab_id, m=job.model, n=job.name_ai, a=job.avatar_ai, s=job.scroll: (
+                            display.prompt(
+                                "ai",
+                                tab_id=t,
+                                model=m,
+                                name_ai=n,
+                                avatar_ai=a,
+                                to_bottom=s,
+                            )
+                        ),
                     )
 
                 first_content = True
