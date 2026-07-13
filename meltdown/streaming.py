@@ -1601,7 +1601,7 @@ class StreamHandler:
         display.reset_tab(tabconvo.tab)
 
         if args.debug:
-            print(f"Stream simulation seed: {seed}")
+            utils.msg(f"Stream simulation seed: {seed}")
 
         if not args.auto_bottom:
             display.disable_auto_bottom(tabconvo.tab.tab_id)
