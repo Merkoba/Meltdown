@@ -1169,7 +1169,9 @@ class Markdown:
                 text, content_end - (1 if text[content_end - 1] == "\n" else 0)
             )
 
-            matches.append((start_ln + line_1, start_ln + line_2, match_.group(0), is_full))
+            matches.append(
+                (start_ln + line_1, start_ln + line_2, match_.group(0), is_full)
+            )
 
         if not matches:
             return False
