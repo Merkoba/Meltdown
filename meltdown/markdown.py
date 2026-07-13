@@ -949,6 +949,16 @@ class Markdown:
             elif insertion_line == start_ln + 1:
                 self.widget_insert("snippets", f"{insertion_line}.0", "\n")
                 insertion_line += 1
+            elif insertion_line > start_ln + 1:
+                prev_line = self.widget.get(
+                    f"{insertion_line - 1}.0", f"{insertion_line - 1}.end"
+                )
+
+                clean_prev = Output.remove_markers(prev_line)
+
+                if clean_prev.strip():
+                    self.widget_insert("snippets", f"{insertion_line}.0", "\n")
+                    insertion_line += 1
 
             # Create and insert the snippet widget
             snippet = Snippet(self.widget, match.content, match.language)
@@ -1282,6 +1292,16 @@ class Markdown:
                 elif insertion_line == start_ln + 1:
                     self.widget_insert("tables", f"{insertion_line}.0", "\n")
                     insertion_line += 1
+                elif insertion_line > start_ln + 1:
+                    prev_line = self.widget.get(
+                        f"{insertion_line - 1}.0", f"{insertion_line - 1}.end"
+                    )
+
+                    clean_prev = Output.remove_markers(prev_line)
+
+                    if clean_prev.strip():
+                        self.widget_insert("tables", f"{insertion_line}.0", "\n")
+                        insertion_line += 1
 
                 widgets.window(self.widget, insertion_line, table_widget)
                 end_tag_index = f"{insertion_line}.0 + 1c"
