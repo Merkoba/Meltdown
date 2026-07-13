@@ -1395,7 +1395,9 @@ class Output(tk.Text):
                 boundary = last_fence_end
 
         # Protect tables from being parsed while streaming
-        table_matches = list(re.finditer(r"(?:^[ \t]*\|.*\|[ \t]*\n?)+", ai_text, flags=re.MULTILINE))
+        table_matches = list(
+            re.finditer(r"(?:^[ \t]*\|.*\|[ \t]*\n?)+", ai_text, flags=re.MULTILINE)
+        )
 
         if table_matches:
             last_table = table_matches[-1]
