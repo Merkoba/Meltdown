@@ -1398,7 +1398,10 @@ class Output(tk.Text):
         inner_row = r"^[ \t]*\|?[^\n|]+(?:\|[^\n|]+)+\|?[ \t]*$"
         sep_row = r"^[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$"
         table_block_pattern = rf"(?:(?:{inner_row}|{sep_row})\n?)+"
-        table_matches = list(re.finditer(table_block_pattern, ai_text, flags=re.MULTILINE))
+
+        table_matches = list(
+            re.finditer(table_block_pattern, ai_text, flags=re.MULTILINE)
+        )
 
         if table_matches:
             last_table = table_matches[-1]

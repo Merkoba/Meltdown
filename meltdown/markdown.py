@@ -963,7 +963,14 @@ class Markdown:
             after_text = self.widget.get(f"{after_idx}.0", f"{after_idx}.end")
             clean_text = after_text
 
-            for m in [Output.marker_user, Output.marker_ai, Output.marker_separator, Output.marker_thinking, Output.marker_response, Output.marker_prompt_end]:
+            for m in [
+                Output.marker_user,
+                Output.marker_ai,
+                Output.marker_separator,
+                Output.marker_thinking,
+                Output.marker_response,
+                Output.marker_prompt_end,
+            ]:
                 if m:
                     clean_text = clean_text.replace(m, "")
 
@@ -1144,13 +1151,16 @@ class Markdown:
         inner_row = r"^[ \t]*\|?[^\n|]+(?:\|[^\n|]+)+\|?[ \t]*$"
         sep_row = r"^[ \t]*\|?[ \t]*:?-+:?[ \t]*" r"(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$"
 
-        # Only match fully formed tables
-        pattern = (
+        full_table = (
             rf"(?:{inner_row}\n?)+(?:{sep_row}\n?)+"
             rf"(?:(?:{inner_row}|{sep_row})\n?)*"
         )
 
+        just_rows = rf"(?:{inner_row}\n?)+"
+        pattern = rf"(?P<full>{full_table})|(?P<rows>{just_rows})"
+
         for match_ in re.finditer(pattern, text, flags=re.MULTILINE):
+            is_full = match_.group("full") is not None
             content_start = match_.start(0)
             line_1 = self.get_line_number(text, content_start)
             content_end = match_.end(0)
@@ -1159,7 +1169,7 @@ class Markdown:
                 text, content_end - (1 if text[content_end - 1] == "\n" else 0)
             )
 
-            matches.append((start_ln + line_1, start_ln + line_2, match_.group(0)))
+            matches.append((start_ln + line_1, start_ln + line_2, match_.group(0), is_full))
 
         if not matches:
             return False
@@ -1175,7 +1185,7 @@ class Markdown:
         if not hasattr(self.widget, "table_counter"):
             self.widget.table_counter = 0
 
-        for start_line_num, end_line_num, mtch in reversed(matches):
+        for start_line_num, end_line_num, mtch, is_full in reversed(matches):
             start_line_content = self.widget.get(
                 f"{start_line_num}.0", f"{start_line_num}.end"
             )
@@ -1188,47 +1198,82 @@ class Markdown:
                 start_index = f"{start_line_num}.0"
 
             end_index = f"{end_line_num}.end"
+            tags = self.widget.tag_names(start_index)
+            table_tag = None
 
-            # Generate new table elements
-            original_mtch = mtch
-            table_tag = f"table_id_{self.widget.table_counter}"
-            self.widget.table_counter += 1
-            self.widget.original_tables[table_tag] = original_mtch
+            for tag in tags:
+                if tag.startswith("table_id_"):
+                    table_tag = tag
+                    break
 
-            self.widget_delete("tables", start_index, end_index)
-            table_widget = Table(self.widget, original_mtch)
-            self.widget.table_widgets[table_tag] = table_widget
+            if not table_tag:
+                for i in range(1, 6):
+                    line_to_check = start_line_num - i
 
-            text_before = start_line_content[:pipe_idx] if pipe_idx > 0 else ""
-            m_resp_raw = Output.marker_response
+                    if line_to_check < 1:
+                        break
 
-            if m_resp_raw and text_before.startswith(m_resp_raw):
-                text_before = text_before[len(m_resp_raw) :]
+                    line_start = f"{line_to_check}.0"
 
-            is_inline_start = bool(text_before.strip())
-            insertion_line = start_line_num
+                    tags_on_line = self.widget.tag_names(line_start)
+                    found_tag = None
 
-            if is_inline_start:
-                self.widget_insert("tables", f"{insertion_line}.end", "\n")
-                insertion_line += 1
+                    for tag in tags_on_line:
+                        if tag.startswith("table_id_"):
+                            found_tag = tag
+                            break
 
-            widgets.window(self.widget, insertion_line, table_widget)
+                    if found_tag:
+                        text_between = self.widget.get(
+                            f"{line_to_check}.1", start_index
+                        )
 
-            end_tag_index = f"{insertion_line}.0 + 1c"
-            self.widget.tag_add("table", f"{insertion_line}.0", end_tag_index)
-            self.widget.tag_add(table_tag, f"{insertion_line}.0", end_tag_index)
+                        if not text_between.strip():
+                            table_tag = found_tag
 
-            # Ensure exactly one visually empty line AFTER the widget
-            after_idx = insertion_line + 1
-            after_text = self.widget.get(f"{after_idx}.0", f"{after_idx}.end")
-            clean_text = after_text
+                        break
 
-            for m in [Output.marker_user, Output.marker_ai, Output.marker_separator, Output.marker_thinking, Output.marker_response, Output.marker_prompt_end]:
-                if m:
-                    clean_text = clean_text.replace(m, "")
+            if not table_tag and not is_full:
+                continue
 
-            if clean_text.strip():
-                self.widget_insert("tables", f"{after_idx}.0", "\n")
+            if table_tag and table_tag in self.widget.original_tables:
+                original_mtch = self.widget.original_tables[table_tag]
+                clean_mtch = mtch.strip()
+
+                if clean_mtch:
+                    original_mtch = original_mtch.rstrip() + "\n" + clean_mtch
+                    self.widget.original_tables[table_tag] = original_mtch
+
+                table_widget = self.widget.table_widgets.get(table_tag)
+
+                if table_widget:
+                    table_widget.update_content(original_mtch)
+                    self.widget_delete("tables", start_index, end_index)
+            else:
+                original_mtch = mtch
+                table_tag = f"table_id_{self.widget.table_counter}"
+                self.widget.table_counter += 1
+                self.widget.original_tables[table_tag] = original_mtch
+                self.widget_delete("tables", start_index, end_index)
+                table_widget = Table(self.widget, original_mtch)
+                self.widget.table_widgets[table_tag] = table_widget
+                text_before = start_line_content[:pipe_idx] if pipe_idx > 0 else ""
+                m_resp_raw = Output.marker_response
+
+                if m_resp_raw and text_before.startswith(m_resp_raw):
+                    text_before = text_before[len(m_resp_raw) :]
+
+                is_inline_start = bool(text_before.strip())
+                insertion_line = start_line_num
+
+                if is_inline_start:
+                    self.widget_insert("tables", f"{insertion_line}.end", "\n")
+                    insertion_line += 1
+
+                widgets.window(self.widget, insertion_line, table_widget)
+                end_tag_index = f"{insertion_line}.0 + 1c"
+                self.widget.tag_add("table", f"{insertion_line}.0", end_tag_index)
+                self.widget.tag_add(table_tag, f"{insertion_line}.0", end_tag_index)
 
         return True
 
