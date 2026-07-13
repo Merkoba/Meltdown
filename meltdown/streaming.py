@@ -1594,14 +1594,20 @@ class StreamHandler:
         if not tabconvo:
             return
 
+        if seed is None:
+            seed = random.randint(0, 9999)
+
         items = list(tabconvo.convo.items)
         display.reset_tab(tabconvo.tab)
+
+        if args.debug:
+            print(f"Stream simulation seed: {seed}")
 
         if not args.auto_bottom:
             display.disable_auto_bottom(tabconvo.tab.tab_id)
 
         def stream_thread() -> None:
-            rng = random.Random(seed) if seed is not None else random
+            rng = random.Random(str(seed))
 
             for item in items:
                 has_user = bool(item.user) or bool(item.files)

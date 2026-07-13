@@ -164,7 +164,7 @@ class Markdown:
         # (when immediately followed by the closing fence). Restrict only backticks
         # and newlines here to avoid breaking fence detection.
         # Allow optional leading whitespace before closing backticks to support indented fences.
-        Markdown.pattern_snippets = rf"^{opt_m_resp}[ \t]*(?P<fence>{tick}{{3,}})(?P<language>[^`\n]*)(?:\n|(?P=fence))(?=(?P<content>(?:(?![ \t]*(?P=fence))[^{tick}\n]+|\n|(?!^{opt_m_resp}[ \t]*(?P=fence)){tick}+)*))(?P=content)\s*(?:(?P=fence)|$)\s*$"
+        Markdown.pattern_snippets = rf"^{opt_m_resp}[ \t]*(?P<fence>{tick}{{3,}})(?P<language>[^`\n]*)(?:\n|(?P=fence))(?=(?P<content>(?:(?![ \t]*(?P=fence))[^{tick}\n]+|\n|(?!^{opt_m_resp}[ \t]*(?P=fence)){tick}+)*))(?P=content)\s*(?:(?P=fence)|$)[ \t]*$"
 
         # Promptlink with special syntax args.promptlink + path + args.promptlink + content + args.promptlink
         pl = utils.escape_regex(args.promptlink)
