@@ -958,6 +958,18 @@ class Markdown:
             if trailing_text:
                 self.widget_insert("snippets", f"{insertion_line + 1}.0", trailing_text)
 
+            # Ensure exactly one visually empty line AFTER the widget
+            after_idx = insertion_line + 1
+            after_text = self.widget.get(f"{after_idx}.0", f"{after_idx}.end")
+            clean_text = after_text
+
+            for m in [Output.marker_user, Output.marker_ai, Output.marker_separator, Output.marker_thinking, Output.marker_response, Output.marker_prompt_end]:
+                if m:
+                    clean_text = clean_text.replace(m, "")
+
+            if clean_text.strip():
+                self.widget_insert("snippets", f"{after_idx}.0", "\n")
+
         return len(matches) > 0, num_lines
 
     def format_lists(self, start_ln: int, end_ln: int, who: str, mode: str) -> bool:
@@ -1205,6 +1217,18 @@ class Markdown:
             end_tag_index = f"{insertion_line}.0 + 1c"
             self.widget.tag_add("table", f"{insertion_line}.0", end_tag_index)
             self.widget.tag_add(table_tag, f"{insertion_line}.0", end_tag_index)
+
+            # Ensure exactly one visually empty line AFTER the widget
+            after_idx = insertion_line + 1
+            after_text = self.widget.get(f"{after_idx}.0", f"{after_idx}.end")
+            clean_text = after_text
+
+            for m in [Output.marker_user, Output.marker_ai, Output.marker_separator, Output.marker_thinking, Output.marker_response, Output.marker_prompt_end]:
+                if m:
+                    clean_text = clean_text.replace(m, "")
+
+            if clean_text.strip():
+                self.widget_insert("tables", f"{after_idx}.0", "\n")
 
         return True
 
