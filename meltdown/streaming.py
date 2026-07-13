@@ -1608,25 +1608,35 @@ class StreamHandler:
 
                 if has_user:
                     if item.show_prompt:
-                        app.root.after(0, lambda u=item.user, t=tabconvo.tab.tab_id, f=item.files, m=item.model: display.prompt(
-                            "user",
-                            u,
-                            tab_id=t,
-                            to_bottom=False,
-                            files=f,
-                            model=m,
-                        ))
+                        app.root.after(
+                            0,
+                            lambda u=item.user, t=tabconvo.tab.tab_id, f=item.files, m=item.model: (
+                                display.prompt(
+                                    "user",
+                                    u,
+                                    tab_id=t,
+                                    to_bottom=False,
+                                    files=f,
+                                    model=m,
+                                )
+                            ),
+                        )
 
                 if item.ai or (not has_user):
-                    app.root.after(0, lambda t=tabconvo.tab.tab_id, m=item.model, n=item.name_ai, a=item.avatar_ai: display.prompt(
-                        "ai",
-                        "",
-                        tab_id=t,
-                        to_bottom=False,
-                        model=m,
-                        name_ai=n,
-                        avatar_ai=a,
-                    ))
+                    app.root.after(
+                        0,
+                        lambda t=tabconvo.tab.tab_id, m=item.model, n=item.name_ai, a=item.avatar_ai: (
+                            display.prompt(
+                                "ai",
+                                "",
+                                tab_id=t,
+                                to_bottom=False,
+                                model=m,
+                                name_ai=n,
+                                avatar_ai=a,
+                            )
+                        ),
+                    )
 
                     time.sleep(0.05)
                     text_length = len(item.ai)
@@ -1637,9 +1647,12 @@ class StreamHandler:
                         token_length = rng.randint(3, 12)
                         token = item.ai[current_idx : current_idx + token_length]
 
-                        app.root.after(0, lambda tk=token, t=tabconvo.tab.tab_id: display.insert(
-                            tk, tab_id=t, to_bottom=False
-                        ))
+                        app.root.after(
+                            0,
+                            lambda tk=token, t=tabconvo.tab.tab_id: display.insert(
+                                tk, tab_id=t, to_bottom=False
+                            ),
+                        )
 
                         if args.format_streaming:
                             format_counter += 1
@@ -1659,7 +1672,12 @@ class StreamHandler:
                 app.root.after(0, lambda t=tabconvo.tab.tab_id: display.format_text(t))
                 time.sleep(0.1)
 
-            app.root.after(0, lambda t=tabconvo.tab.tab_id: display.enable_auto_bottom(t))
-            app.root.after(0, lambda t=tabconvo.tab.tab_id: display.check_scroll_buttons(t))
+            app.root.after(
+                0, lambda t=tabconvo.tab.tab_id: display.enable_auto_bottom(t)
+            )
+
+            app.root.after(
+                0, lambda t=tabconvo.tab.tab_id: display.check_scroll_buttons(t)
+            )
 
         threading.Thread(target=stream_thread, daemon=True).start()
