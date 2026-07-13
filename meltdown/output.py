@@ -1362,7 +1362,10 @@ class Output(tk.Text):
         if last_ai_line == 0:
             return
 
-        ai_lines = self.markdown.get_lines(last_ai_line, self.markdown.last_line(), "ai")
+        ai_lines = self.markdown.get_lines(
+            last_ai_line, self.markdown.last_line(), "ai"
+        )
+
         ai_text = "\n".join(ai_lines)
         boundary = ai_text.rfind("\n\n")
         think_start = ai_text.rfind(shared.think_token_start)
