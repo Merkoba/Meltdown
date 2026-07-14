@@ -905,7 +905,9 @@ Fetch news from the BBC.
 Avoid paywalled sites.
 ```
 
-Here, `code` and `news` are fragment names. Typing `[[code]] write a function` injects the `[[code]]` lines into the system prompt for that request only. Multiple fragments can be combined in a single prompt.
+Here, `code` and `news` are fragment names. Typing `{{code}} write a function` injects the `[[code]]` lines into the system prompt for that request only. Multiple fragments can be combined in a single prompt.
+
+Fragments can also be added to the System Prompt and Characters.
 
 ---
 

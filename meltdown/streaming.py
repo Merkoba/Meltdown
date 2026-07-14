@@ -40,6 +40,7 @@ from .filecontrol import filecontrol
 from .modelcontrol import modelcontrol
 from .system_prompt import system_prompt
 from .job import Job, PromptArg
+from .fragments import fragments
 
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
@@ -108,6 +109,7 @@ class StreamHandler:
         character = utils.get_section(job.characters, job.name_ai)
 
         if character:
+            character = fragments.replace(character)
             char_info = f"Adopt the following persona and behavioral guidelines for all your responses:\n\n{character}"
             messages.append({"role": "system", "content": char_info})
 
