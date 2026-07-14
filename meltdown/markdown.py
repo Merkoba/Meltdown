@@ -1019,6 +1019,28 @@ class Markdown:
 
         for start_line, end_line, content_start, mtch in reversed(matches):
             line_1 = text[:content_start].count("\n")
+
+            # --- START NEW GUARD ---
+            # Prevent list parsing if the text was already styled by another formatter (e.g. stripped bold text)
+            base_idx = start_line
+
+            if line_1 == 0 and who in ("user", "ai"):
+                _, end_col = self.prompt_cols(start_ln)
+
+                if end_col > 0:
+                    base_idx = f"{start_line} + {end_col}c"
+
+            first_line = mtch.split("\n")[0]
+            leading_spaces = len(first_line) - len(first_line.lstrip())
+            tk_offset = Markdown.tk_len(first_line[:leading_spaces])
+            check_idx = f"{base_idx} + {tk_offset}c"
+            existing_tags = self.widget.tag_names(check_idx)
+
+            if any(t in self.widget.word_tags for t in existing_tags):
+                len_matches -= 1
+                continue
+            # --- END NEW GUARD ---
+
             line_2 = len(mtch.split("\n"))
             line_end = line_1 + line_2
             sliced = lines[line_1:line_end]
