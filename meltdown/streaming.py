@@ -1621,7 +1621,7 @@ class StreamHandler:
                                     "user",
                                     u,
                                     tab_id=t,
-                                    to_bottom=False,
+                                    to_bottom=True,
                                     files=f,
                                     model=m,
                                 )
@@ -1636,7 +1636,7 @@ class StreamHandler:
                                 "ai",
                                 "",
                                 tab_id=t,
-                                to_bottom=False,
+                                to_bottom=True,
                                 model=m,
                                 name_ai=n,
                                 avatar_ai=a,
@@ -1656,7 +1656,7 @@ class StreamHandler:
                         app.root.after(
                             0,
                             lambda tk=token, t=tabconvo.tab.tab_id: display.insert(
-                                tk, tab_id=t, to_bottom=False
+                                tk, tab_id=t, to_bottom=True
                             ),
                         )
 
