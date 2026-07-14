@@ -492,7 +492,7 @@ class LanguageDutch(Language):
         self.tip_autoscroll_faster = (
             "Verhoog automatisch scrollen snelheid. Middelklik voor maximale snelheid"
         )
-        self.tip_autoscroll_persistent = "Harde Autoscroll. Scroll op een aanhoudende manier. Middelklik om omhoog te autoscrollen"
+        self.tip_autoscroll_persistent = "Harde Autoscroll. Scroll op een aanhoudende manier. Rechtsklik om omhoog te autoscrollen"
         self.tip_tabs_left = f"Ga naar het tabblad aan de linkerkant. Middelklik om naar het eerste tabblad te gaan. {tab_btns}"
         self.tip_tabs_right = f"Ga naar het tabblad aan de rechterkant. Middelklik om naar het laatste tabblad te gaan. {tab_btns}"
         self.tip_go_back_button = "Ga terug naar eerdere tabbladen"

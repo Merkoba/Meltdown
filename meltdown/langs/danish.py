@@ -434,7 +434,7 @@ Middle click to upload"""
         self.tip_autoscroll_faster = (
             "Increase autoscroll speed. Middle click for max speed"
         )
-        self.tip_autoscroll_persistent = "Hård Autoscroll. Rul på en vedvarende måde. Midterklik for at autoscrolle op"
+        self.tip_autoscroll_persistent = "Hård Autoscroll. Rul på en vedvarende måde. Højreklik for at autoscrolle op"
         self.tip_tabs_left = "Go to the tab on the left. Middle click to go to the first tab. Shift click to scroll. Ctrl click to move"
         self.tip_tabs_right = "Go to the tab on the right. Middle click to go to the last tab. Shift click to scroll. Ctrl click to move"
         self.tip_go_back_button = "Go back to previous tabs"

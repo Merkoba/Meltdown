@@ -428,7 +428,7 @@ Mittklicka för att ladda upp"""
         self.tip_autoscroll_faster = (
             "Öka den automatiska rullningshastigheten. Mittklick för maxhastighet"
         )
-        self.tip_autoscroll_persistent = "Hård autoscroll. Rulla på ett ihållande sätt. Mittenklicka för att autoscrolla uppåt"
+        self.tip_autoscroll_persistent = "Hård autoscroll. Rulla på ett ihållande sätt. Högerklicka för att autoscrolla uppåt"
         self.tip_tabs_left = "Gå till fliken till vänster. Mellanklicka för att gå till den första fliken. Skift-klicka för att rulla. Ctrl-klicka för att flytta"
         self.tip_tabs_right = "Gå till fliken till höger. Mittklicka för att gå till den sista fliken. Skift-klicka för att rulla. Ctrl-klicka för att flytta"
         self.tip_go_back_button = "Gå tillbaka till tidigare flikar"

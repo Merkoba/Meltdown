@@ -484,7 +484,7 @@ class LanguageJapanese(Language):
         self.tip_autoscroll_faster = (
             "自動スクロール速度を上げる。ミドルクリックで最大速度"
         )
-        self.tip_autoscroll_persistent = "ハードオートスクロール。継続的にスクロールします。上へオートスクロールするには中クリック"
+        self.tip_autoscroll_persistent = "ハードオートスクロール。継続的にスクロールします。上へオートスクロールするには右クリック"
         self.tip_tabs_left = (
             f"左のタブに移動。ミドルクリックで最初のタブに移動。{tab_btns}"
         )

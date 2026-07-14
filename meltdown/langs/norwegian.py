@@ -428,7 +428,7 @@ Midtklikk for å laste opp"""
         self.tip_autoscroll_faster = (
             "Øk autoscrollhastigheten. Midtklikk for maks hastighet"
         )
-        self.tip_autoscroll_persistent = "Hard autoscroll. Rull på en vedvarende måte. Midtklikk for å autoscrolle opp"
+        self.tip_autoscroll_persistent = "Hard autoscroll. Rull på en vedvarende måte. Høyreklikk for å autoscrolle opp"
         self.tip_tabs_left = "Gå til fanen til venstre. Midtklikk for å gå til den første fanen. Shift klikk for å bla. Ctrl-klikk for å flytte"
         self.tip_tabs_right = "Gå til fanen til høyre. Midtklikk for å gå til siste fane. Shift klikk for å bla. Ctrl-klikk for å flytte"
         self.tip_go_back_button = "Gå tilbake til forrige faner"

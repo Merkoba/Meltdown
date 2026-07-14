@@ -487,7 +487,7 @@ class LanguageSwahili(Language):
             "Ongeza kasi ya kusogeza otomatiki. Bofya katikati kwa kasi ya juu"
         )
         self.tip_autoscroll_persistent = (
-            "Usogezi Haraka. Sogeza kwa njia inayoendelea. Bofya katikati kusogeza juu"
+            "Usogezi Haraka. Sogeza kwa njia inayoendelea. Bofya kulia kusogeza juu"
         )
         self.tip_tabs_left = f"Nenda kwenye kichupo upande wa kushoto. Bofya katikati kwenda kwenye kichupo cha kwanza. {tab_btns}"
         self.tip_tabs_right = f"Nenda kwenye kichupo upande wa kulia. Bofya katikati kwenda kwenye kichupo cha mwisho. {tab_btns}"

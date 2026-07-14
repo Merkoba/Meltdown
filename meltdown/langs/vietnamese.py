@@ -493,7 +493,7 @@ class LanguageVietnamese(Language):
         self.tip_autoscroll_faster = (
             "Tăng tốc độ tự động cuộn. Nhấp chuột giữa để có tốc độ tối đa"
         )
-        self.tip_autoscroll_persistent = "Cuộn tự động cứng. Cuộn một cách bền bỉ. Nhấp chuột giữa để cuộn tự động lên trên"
+        self.tip_autoscroll_persistent = "Cuộn tự động cứng. Cuộn một cách bền bỉ. Nhấp chuột phải để cuộn tự động lên trên"
         self.tip_tabs_left = (
             f"Chuyển đến tab bên trái. Nhấp chuột giữa để đến tab đầu tiên. {tab_btns}"
         )

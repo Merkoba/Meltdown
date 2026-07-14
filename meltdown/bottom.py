@@ -74,7 +74,7 @@ class Bottom(tk.Frame):
         )
 
         self.autoscroll_hard_button.set_bind(
-            "<Button-2>",
+            "<Button-3>",
             lambda e: autoscroll.start(direction="up", tab_id=tab_id, persistent=True),
         )
 

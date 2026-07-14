@@ -475,7 +475,7 @@ class LanguagePortuguese(Language):
         self.tip_autoscroll_slower = "Diminuir a velocidade de rolagem automática. Clique do meio para velocidade min"
         self.tip_autoscroll = "Alternar rolagem automática. Clique do meio para resetar atraso. Clique direito para rolar para cima"
         self.tip_autoscroll_faster = "Aumentar a velocidade de rolagem automática. Clique do meio para velocidade máx"
-        self.tip_autoscroll_persistent = "Rolagem automática dura. Rolar de forma persistente. Clique com o botão do meio para rolar para cima"
+        self.tip_autoscroll_persistent = "Rolagem automática dura. Rolar de forma persistente. Clique com o botão direito para rolar para cima"
         self.tip_tabs_left = f"Ir para a guia da esquerda. Clique do meio para ir para a primeira guia. {tab_btns}"
         self.tip_tabs_right = f"Ir para a guia da direita. Clique do meio para ir para a última guia. {tab_btns}"
         self.tip_go_back_button = "Voltar para guias anteriores"

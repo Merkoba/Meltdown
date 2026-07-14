@@ -473,7 +473,7 @@ class LanguageItalian(Language):
         self.tip_autoscroll_slower = "Riduci la velocità di scorrimento automatico. Clic centrale per la velocità minima"
         self.tip_autoscroll = "Attiva/disattiva scorrimento automatico. Clic centrale per ripristinare il ritardo. Clic destro per scorrere verso l'alto"
         self.tip_autoscroll_faster = "Aumenta la velocità di scorrimento automatico. Clic centrale per la velocità massima"
-        self.tip_autoscroll_persistent = "Scorrimento automatico duro. Scorri in modo persistente. Clic centrale per scorrere verso l'alto"
+        self.tip_autoscroll_persistent = "Scorrimento automatico duro. Scorri in modo persistente. Clic destro per scorrere verso l'alto"
         self.tip_tabs_left = f"Vai alla scheda a sinistra. Clic centrale per andare alla prima scheda. {tab_btns}"
         self.tip_tabs_right = f"Vai alla scheda a destra. Clic centrale per andare all'ultima scheda. {tab_btns}"
         self.tip_go_back_button = "Torna alle schede precedenti"

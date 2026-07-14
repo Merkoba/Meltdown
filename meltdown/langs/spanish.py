@@ -475,7 +475,7 @@ class LanguageSpanish(Language):
         self.tip_autoscroll_slower = "Disminuir la velocidad de desplazamiento automático. Clic central para velocidad mínima"
         self.tip_autoscroll = "Alternar desplazamiento automático. Clic central para restablecer el retraso. Clic derecho para desplazar arriba"
         self.tip_autoscroll_faster = "Aumentar la velocidad de desplazamiento automático. Clic central para velocidad máxima"
-        self.tip_autoscroll_persistent = "Desplazamiento automático duro. Desplazarse de forma persistente. Clic central para desplazar hacia arriba"
+        self.tip_autoscroll_persistent = "Desplazamiento automático duro. Desplazarse de forma persistente. Clic derecho para desplazar hacia arriba"
         self.tip_tabs_left = f"Ir a la pestaña de la izquierda. Clic central para ir a la primera pestaña. {tab_btns}"
         self.tip_tabs_right = f"Ir a la pestaña de la derecha. Clic central para ir a la última pestaña. {tab_btns}"
         self.tip_go_back_button = "Volver a pestañas anteriores"

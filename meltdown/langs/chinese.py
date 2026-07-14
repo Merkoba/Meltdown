@@ -463,7 +463,7 @@ class LanguageChinese(Language):
         self.tip_autoscroll = "切换自动滚动。中键点击重置延迟。右键点击向上滚动"
         self.tip_autoscroll_faster = "加快自动滚动速度。中键点击设为最大速度"
         self.tip_autoscroll_persistent = (
-            "硬自动滚动。以持久的方式滚动。中键单击向上自动滚动"
+            "硬自动滚动。以持久的方式滚动。右键单击向上自动滚动"
         )
         self.tip_tabs_left = f"转到左侧标签页。中键点击转到第一个标签页。{tab_btns}"
         self.tip_tabs_right = f"转到右侧标签页。中键点击转到最后一个标签页。{tab_btns}"

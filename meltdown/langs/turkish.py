@@ -482,7 +482,7 @@ class LanguageTurkish(Language):
         self.tip_autoscroll_faster = (
             "Otomatik kaydırma hızını artır. Maks hız için orta tıkla"
         )
-        self.tip_autoscroll_persistent = "Sert Otomatik Kaydırma. Kalıcı bir şekilde kaydırın. Yukarı otomatik kaydırmak için orta tıklayın"
+        self.tip_autoscroll_persistent = "Sert Otomatik Kaydırma. Kalıcı bir şekilde kaydırın. Yukarı otomatik kaydırmak için sağ tıklayın"
         self.tip_tabs_left = (
             f"Soldaki sekmeye git. İlk sekmeye gitmek için orta tıkla. {tab_btns}"
         )

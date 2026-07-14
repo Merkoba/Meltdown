@@ -477,7 +477,7 @@ class LanguageKorean(Language):
         self.tip_autoscroll_slower = "자동 스크롤 속도 감소. 최소 속도는 가운데 클릭"
         self.tip_autoscroll = "자동 스크롤 켜기/끄기. 지연을 재설정하려면 가운데 클릭. 위로 스크롤하려면 우클릭"
         self.tip_autoscroll_faster = "자동 스크롤 속도 증가. 최대 속도는 가운데 클릭"
-        self.tip_autoscroll_persistent = "하드 자동 스크롤. 지속적인 방식으로 스크롤합니다. 가운데 클릭하여 위로 자동 스크롤"
+        self.tip_autoscroll_persistent = "하드 자동 스크롤. 지속적인 방식으로 스크롤합니다. 우클릭하여 위로 자동 스크롤"
         self.tip_tabs_left = (
             f"왼쪽 탭으로 이동. 첫 번째 탭으로 이동하려면 가운데 클릭. {tab_btns}"
         )

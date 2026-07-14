@@ -484,7 +484,7 @@ Ichaqa tukuy ima munasqaykitapas niway."""
             "Autoscroll utqayta yapay. Chawpi ñit'iy max utqaypaq"
         )
         self.tip_autoscroll_persistent = (
-            "Sinchi kikillan kuyuq. Hinalla kuyuypa. Chawpi ñitiy pata lawman kuyuypa"
+            "Sinchi kikillan kuyuq. Hinalla kuyuypa. Paña ñitiy pata lawman kuyuypa"
         )
         self.tip_tabs_left = f"Lluq'i pestañaman riy. Chawpi ñit'iy ñawpaq pestañaman rinapaq. {tab_btns}"
         self.tip_tabs_right = (
