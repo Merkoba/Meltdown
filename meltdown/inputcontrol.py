@@ -1450,12 +1450,21 @@ class PickModelsDialog:
             item_frame.bind("<Button-5>", on_mousewheel)
             item_frame.bind("<MouseWheel>", on_mousewheel)
 
+        original_models = list(picked_models)
+
+        def on_toggle(*args: Any) -> None:
+            selected = [m for m, v in vars_dict.items() if v.get()]
+            submit_callback(selected)
+
+        for var in vars_dict.values():
+            var.trace_add("write", on_toggle)
+
         def on_ok(ans: Any = None) -> None:
             selected = [m for m, v in vars_dict.items() if v.get()]
             submit_callback(selected)
 
         def on_cancel(ans: Any = None) -> None:
-            pass
+            submit_callback(original_models)
 
         state = {"is_maximized": False}
 
