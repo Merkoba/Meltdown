@@ -82,12 +82,13 @@ class Keyboard:
         is_shift = event.keysym == "Shift_L" or event.keysym == "Shift_R"
         is_alt = event.keysym == "Alt_L" or event.keysym == "Alt_R"
         is_esc = event.keysym == "Escape"
-        is_entrybox = isinstance(event.widget, EntryBox)
+        is_entrybox = isinstance(event.widget, (EntryBox, tk.Entry))
         is_textbox = isinstance(event.widget, TextBox)
 
         if is_entrybox or is_textbox:
             if not self.ctrl:
-                event.widget.changes.on_change()
+                if hasattr(event.widget, "changes"):
+                    event.widget.changes.on_change()
 
         if not is_ctrl:
             self.ctrl_date = 0.0
@@ -120,7 +121,9 @@ class Keyboard:
             autocomplete.reset()
 
         if event.keysym == "Delete":
-            if inputcontrol.on_delete():
+            if is_entrybox and (event.widget != inputcontrol.input):
+                pass
+            elif inputcontrol.on_delete():
                 return
 
         ToolTip.hide_all()
