@@ -4293,13 +4293,3 @@ Action: store_false
 Don't format the streaming output
 
 Action: store_false
-
----
-
-### format-streaming-interval
-
-The interval in milliseconds for formatting the streaming output
-
-Default: 20
-
-Type: int

@@ -1404,7 +1404,7 @@ class Output(tk.Text):
 
         if table_matches:
             last_table = table_matches[-1]
-            trailing_text = ai_text[last_table.end():]
+            trailing_text = ai_text[last_table.end() :]
 
             if trailing_text.count("\n") < 2:
                 if boundary > last_table.start():

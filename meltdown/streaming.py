@@ -680,9 +680,7 @@ class StreamHandler:
                 )
 
                 if args.format_streaming:
-                    app.root.after(
-                        0, lambda t=tab_id: display.format_streaming(t)
-                    )
+                    app.root.after(0, lambda t=tab_id: display.format_streaming(t))
 
             buffer.clear()
 
