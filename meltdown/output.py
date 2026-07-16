@@ -1348,7 +1348,7 @@ class Output(tk.Text):
         if not tab:
             return
 
-        if not force and not tab.streaming:
+        if (not force) and (not tab.streaming):
             return
 
         text = self.get_text()
@@ -1367,21 +1367,21 @@ class Output(tk.Text):
         )
 
         ai_text = "\n".join(ai_lines)
-        boundary = ai_text.rfind("\n\n")
+        boundary = ai_text.rfind("\n")
         think_start = ai_text.rfind(shared.think_token_start)
         think_end = ai_text.rfind(shared.think_token_end)
 
         if think_start > think_end:
             if boundary > think_start:
                 boundary = think_start
-        elif think_start != -1 and think_start < think_end:
+        elif (think_start != -1) and (think_start < think_end):
             if think_start < boundary < think_end:
                 boundary = think_end + len(shared.think_token_end)
 
         fences = list(re.finditer(r"^[ \t]*`{3,}", ai_text, flags=re.MULTILINE))
         is_open_fence = False
 
-        if len(fences) % 2 != 0:
+        if (len(fences) % 2) != 0:
             last_fence = fences[-1].start()
 
             if boundary > last_fence:
@@ -1394,7 +1394,6 @@ class Output(tk.Text):
             if boundary < last_fence_end:
                 boundary = last_fence_end
 
-        # Use the exact same regex components from markdown.py
         inner_row = r"^[ \t]*\|?[^\n|]+(?:\|[^\n|]+)+\|?[ \t]*$"
         sep_row = r"^[ \t]*\|?[ \t]*:?-+:?[ \t]*(?:\|[ \t]*:?-+:?[ \t]*)+\|?[ \t]*$"
         table_block_pattern = rf"(?:(?:{inner_row}|{sep_row})\n?)+"
@@ -1419,7 +1418,7 @@ class Output(tk.Text):
         if is_open_fence:
             safe_end_ln -= 1
 
-        if safe_end_ln <= last_ai_line:
+        if safe_end_ln < last_ai_line:
             return
 
         self.clean_text()

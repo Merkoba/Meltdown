@@ -109,7 +109,6 @@ class Args:
         self.quiet = False
         self.delay = 0.1
         self.format_streaming = True
-        self.format_streaming_interval = 20
         self.command_prefix = "/"
         self.andchar = "&"
         self.commands = True
@@ -942,7 +941,6 @@ class Args:
             "open_log",
             "hard_autoscroll",
             "auto_scroll_response",
-            "format_streaming_interval",
         ]
 
         for n_item in normals:

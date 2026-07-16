@@ -656,7 +656,6 @@ class StreamHandler:
         response_models: set[str] = set()
         max_tokens_reached = False
         tool_call_logged = False
-        format_counter = 0
         process_count = self.models.next_debug_count("process_stream")
 
         self.models.debug_print(
@@ -679,6 +678,11 @@ class StreamHandler:
                         to_bottom=tb,
                     ),
                 )
+
+                if args.format_streaming:
+                    app.root.after(
+                        0, lambda t=tab_id: display.format_streaming(t)
+                    )
 
             buffer.clear()
 
@@ -823,20 +827,6 @@ class StreamHandler:
                         if (now - buffer_date) >= args.delay:
                             print_buffer()
                             buffer_date = now
-
-                        if args.format_streaming and (not job.background):
-                            if getattr(job, "generator", False):
-                                format_counter += args.format_streaming_interval
-                            else:
-                                format_counter += 1
-
-                            if format_counter >= args.format_streaming_interval:
-                                format_counter = 0
-                                t = tab_id
-
-                                app.root.after(
-                                    0, lambda t=t: display.format_streaming(t)
-                                )
 
             if in_thinking_block and args.show_thinking:
                 closing_tag = "\n</think>\n"
@@ -1653,7 +1643,6 @@ class StreamHandler:
                     time.sleep(0.05)
                     text_length = len(item.ai)
                     current_idx = 0
-                    format_counter = 0
 
                     while current_idx < text_length:
                         token_length = rng.randint(3, 12)
@@ -1666,17 +1655,20 @@ class StreamHandler:
                             ),
                         )
 
-                        if args.format_streaming:
-                            format_counter += 1
+                        last_format = 0.0
 
-                            if format_counter >= args.format_streaming_interval:
-                                format_counter = 0
+                        if args.format_streaming:
+                            now = utils.now()
+
+                            if (now - last_format) >= args.delay:
                                 t = tabconvo.tab.tab_id
 
                                 app.root.after(
                                     0,
                                     lambda t=t: display.format_streaming(t, force=True),
                                 )
+
+                                last_format = now
 
                         current_idx += token_length
                         time.sleep(rng.uniform(0.005, 0.03))

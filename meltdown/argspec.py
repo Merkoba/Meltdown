@@ -2788,9 +2788,3 @@ A signals file can look like this:
             action="store_false",
             info="Don't format the streaming output",
         )
-
-        self.add_argument(
-            "format_streaming_interval",
-            type=int,
-            info="The interval in milliseconds for formatting the streaming output",
-        )
