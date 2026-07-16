@@ -76,5 +76,3 @@ class Job:
             self.fallbacks = True
         else:
             self.fallbacks = False
-
-        print(self.seed, self.history, self.max_tokens, self.temperature)

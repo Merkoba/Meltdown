@@ -83,8 +83,6 @@ class StreamHandler:
         if tabconvo.tab.mode == "ignore":
             return None
 
-        print(job.history)
-
         log_dict: dict[str, Any] = {}
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
