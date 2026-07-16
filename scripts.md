@@ -217,6 +217,14 @@ Make a filelink for the given path and label
 
 ---
 
+### make_image
+
+`make_image(self, prompt: 'str') -> 'str'`
+
+Generate an image from a prompt
+
+---
+
 ### make_promptlink
 
 `make_promptlink(self, prompt: 'str', label: 'str') -> 'str'`
@@ -295,7 +303,7 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '', generator: 'bool' = False, history: 'int | None' = None, max_tokens: 'int | None' = None, temperature: 'float | None' = None, seed: 'int | None' = None) -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, skip_history: 'bool' = False, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '', generator: 'bool' = False, history: 'int | None' = None, max_tokens: 'int | None' = None, temperature: 'float | None' = None, seed: 'int | None' = None) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 
@@ -344,6 +352,8 @@ You can use max_tokens to set the maximum number of tokens for the model
 You can use temperature to set the sampling temperature for the model
 
 You can use seed to set the random seed for the model
+
+You can use skip_history=True to create items that are not considered in the context
 
 ---
 
