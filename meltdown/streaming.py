@@ -138,7 +138,7 @@ class StreamHandler:
                 history_items = history_items[: job.history_cutoff]
 
             for item in history_items[-abs(job.history) :]:
-                if item.skip_history:
+                if item.skip_history or item.is_image:
                     continue
 
                 user_value = getattr(item, "user", "")

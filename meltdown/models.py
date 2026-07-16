@@ -621,7 +621,7 @@ class Models:
             log_dict["history"] = job.history
             log_dict["max_tokens"] = job.max_tokens
             log_dict["temperature"] = job.temperature
-            log_dict["skip_history"] = job.skip_history
+            log_dict["is_image"] = True
             log_dict["files"] = []
             tabconvo.convo.add(log_dict)
             tabconvo.convo.update()

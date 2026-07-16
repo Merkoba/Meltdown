@@ -1970,12 +1970,18 @@ class Display:
         return tabconvo.convo.items[-1]
 
     def last_model(self, tab_id: str | None = None) -> str | None:
-        item = self.last_item(tab_id)
+        tabconvo = self.get_tab_convo(tab_id)
 
-        if not item:
+        if (not tabconvo) or (not tabconvo.convo.items):
             return None
 
-        return item.model
+        for item in reversed(tabconvo.convo.items):
+            if item.is_image:
+                continue
+
+            return item.model
+
+        return None
 
     def check_new_tab_model(self) -> None:
         from .modelcontrol import modelcontrol
