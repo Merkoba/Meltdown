@@ -1367,7 +1367,7 @@ class Output(tk.Text):
         )
 
         ai_text = "\n".join(ai_lines)
-        boundary = ai_text.rfind("\n")
+        boundary = ai_text.rfind("\n\n")
         think_start = ai_text.rfind(shared.think_token_start)
         think_end = ai_text.rfind(shared.think_token_end)
 
@@ -1404,7 +1404,7 @@ class Output(tk.Text):
 
         if table_matches:
             last_table = table_matches[-1]
-            trailing_text = ai_text[last_table.end() :]
+            trailing_text = ai_text[last_table.end():]
 
             if trailing_text.count("\n") < 2:
                 if boundary > last_table.start():
