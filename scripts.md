@@ -221,7 +221,7 @@ Make a filelink for the given path and label
 
 `make_image(self, prompt: 'str') -> 'str'`
 
-Generate an image from a prompt
+Generate an image from a prompt and return the response
 
 ---
 

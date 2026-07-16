@@ -235,7 +235,7 @@ class MeltdownAPI:
         return ""
 
     def make_image(self, prompt: str) -> str:
-        """Generate an image from a prompt"""
+        """Generate an image from a prompt and return the response"""
         tab_id = self.tab_id
         event = threading.Event()
         MeltdownAPI.waiting_events[tab_id] = event
