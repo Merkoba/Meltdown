@@ -43,6 +43,7 @@ class Item:
             tokens_per_second=data.get("tokens_per_second", None),
             input_tokens=data.get("input_tokens", None),
             show_prompt=data.get("show_prompt", True),
+            skip_history=data.get("skip_history", False),
         )
 
     def __init__(
@@ -66,6 +67,7 @@ class Item:
         tokens_per_second: float | None,
         input_tokens: int | None = None,
         show_prompt: bool = True,
+        skip_history: bool = False,
     ) -> None:
         if id_ and (id_ != "no_id"):
             self.id = id_
@@ -90,6 +92,7 @@ class Item:
         self.tokens_per_second = tokens_per_second
         self.input_tokens = input_tokens
         self.show_prompt = show_prompt
+        self.skip_history = skip_history
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -112,6 +115,7 @@ class Item:
             "tokens_per_second": self.tokens_per_second,
             "input_tokens": self.input_tokens,
             "show_prompt": self.show_prompt,
+            "skip_history": self.skip_history,
         }
 
     def get_id(self) -> str:

@@ -33,6 +33,7 @@ class Job:
         self.scroll_anchor = prompt.get("scroll_anchor", args.auto_scroll_anchor)
         self.autoscroll = prompt.get("autoscroll") or False
         self.show_prompt = prompt.get("show_prompt", True)
+        self.skip_history = prompt.get("skip_history") or False
         self.no_history = prompt.get("no_history") or False
         self.files = prompt.get("files") or []
         self.prompt_text = prompt.get("text") or ""

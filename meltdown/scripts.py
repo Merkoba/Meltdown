@@ -94,6 +94,7 @@ class MeltdownAPI:
         scroll_anchor: bool | None = None,
         autoscroll: bool = False,
         show_prompt: bool = True,
+        skip_history: bool = False,
         no_history: bool = False,
         title: str = "",
         prepend: str = "",
@@ -130,6 +131,7 @@ class MeltdownAPI:
         You can use max_tokens to set the maximum number of tokens for the model
         You can use temperature to set the sampling temperature for the model
         You can use seed to set the random seed for the model
+        You can use skip_history=True to create items that are not considered in the context
         """
         if not model:
             if not config.models:
@@ -162,6 +164,7 @@ class MeltdownAPI:
             "scroll_anchor": scroll_anchor,
             "autoscroll": autoscroll,
             "show_prompt": show_prompt,
+            "skip_history": skip_history,
             "no_history": no_history,
             "prepend": prepend,
             "append": append,

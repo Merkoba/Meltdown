@@ -97,6 +97,7 @@ class StreamHandler:
         log_dict["name_ai"] = job.name_ai
         log_dict["avatar_ai"] = job.avatar_ai
         log_dict["show_prompt"] = job.show_prompt
+        log_dict["skip_history"] = job.skip_history
 
         # Temporary
         log_dict["ai"] = ""
@@ -137,6 +138,9 @@ class StreamHandler:
                 history_items = history_items[: job.history_cutoff]
 
             for item in history_items[-abs(job.history) :]:
+                if item.skip_history:
+                    continue
+
                 user_value = getattr(item, "user", "")
                 ai_value = getattr(item, "ai", "")
 
