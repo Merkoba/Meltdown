@@ -1411,10 +1411,7 @@ class Output(tk.Text):
                     boundary = last_table.start() - 1
 
         list_pattern = r"(?:^[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+(?:\n{1,2}(?:[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+))*)"
-
-        list_matches = list(
-            re.finditer(list_pattern, ai_text, flags=re.MULTILINE)
-        )
+        list_matches = list(re.finditer(list_pattern, ai_text, flags=re.MULTILINE))
 
         if list_matches:
             last_list = list_matches[-1]
