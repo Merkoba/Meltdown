@@ -1410,6 +1410,20 @@ class Output(tk.Text):
                 if boundary > last_table.start():
                     boundary = last_table.start() - 1
 
+        list_pattern = r"(?:^[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+(?:\n{1,2}(?:[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+))*)"
+
+        list_matches = list(
+            re.finditer(list_pattern, ai_text, flags=re.MULTILINE)
+        )
+
+        if list_matches:
+            last_list = list_matches[-1]
+            trailing_text = ai_text[last_list.end() :]
+
+            if not trailing_text.strip():
+                if boundary > last_list.start():
+                    boundary = last_list.start() - 1
+
         if boundary < 0:
             return
 
