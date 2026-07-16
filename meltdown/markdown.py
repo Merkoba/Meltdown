@@ -1019,16 +1019,13 @@ class Markdown:
 
         for start_line, end_line, content_start, mtch in reversed(matches):
             line_1 = text[:content_start].count("\n")
-
-            # --- START NEW GUARD ---
-            # Prevent list parsing if the text was already styled by another formatter (e.g. stripped bold text)
             base_idx = start_line
 
             if line_1 == 0 and who in ("user", "ai"):
                 _, end_col = self.prompt_cols(start_ln)
 
                 if end_col > 0:
-                    base_idx = f"{start_line} + {end_col}c"
+                    base_idx = f"{start_ln}.{end_col}"
 
             first_line = mtch.split("\n")[0]
             leading_spaces = len(first_line) - len(first_line.lstrip())
@@ -1039,7 +1036,6 @@ class Markdown:
             if any(t in self.widget.word_tags for t in existing_tags):
                 len_matches -= 1
                 continue
-            # --- END NEW GUARD ---
 
             line_2 = len(mtch.split("\n"))
             line_end = line_1 + line_2
@@ -1069,7 +1065,12 @@ class Markdown:
             for line in sliced:
                 if re.match(r"^\d+[.)]", line):
                     m_ord = re.match(r"^(\d+)[.)]", line)
-                    num = m_ord.group(1) if m_ord else n
+
+                    if m_ord:
+                        num = m_ord.group(1)
+                    else:
+                        num = n
+
                     left = f"{space_1}{num}{ord_char}{space_2}"
                     c_line = re.sub(r"^\d+[.)]\s*", "", line).strip()
                     items.append(f"{self.marker_indent_ordered}{left}{c_line}")
@@ -1098,7 +1099,16 @@ class Markdown:
                 (self.marker_indent_ordered, self.marker_indent_unordered)
             )
 
-            if start_line.startswith("1."):
+            is_inline = False
+            end_col = 0
+
+            if line_1 == 0 and who in ("user", "ai"):
+                _, end_col = self.prompt_cols(start_ln)
+
+                if end_col > 0:
+                    is_inline = True
+
+            if start_line.split(".")[0] == "1":
                 content_above = ""
                 is_list_above = False
             else:
@@ -1113,7 +1123,9 @@ class Markdown:
                     (self.marker_indent_ordered, self.marker_indent_unordered)
                 )
 
-            if content_above and (not is_list_above):
+            if is_inline:
+                txt = f"\n\n{txt}"
+            elif content_above and (not is_list_above):
                 txt = f"\n{txt}"
 
             if content_below and (not is_list_below):
@@ -1122,12 +1134,9 @@ class Markdown:
             delete_start = f"{start_line} linestart"
             insert_pos = start_line
 
-            if line_1 == 0 and who in ("user", "ai"):
-                _, end_col = self.prompt_cols(start_ln)
-
-                if end_col > 0:
-                    delete_start = f"{start_line} + {end_col}c"
-                    insert_pos = f"{start_line} + {end_col}c"
+            if is_inline:
+                delete_start = f"{start_ln}.{end_col}"
+                insert_pos = f"{start_ln}.{end_col}"
 
             self.widget_delete(
                 "lists",
