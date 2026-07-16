@@ -217,7 +217,6 @@ class MeltdownAPI:
         """End a running generator response started with generator_start and return the full text"""
         q = models.generator_queues.setdefault(self.tab_id, queue.Queue())
         q.put(None)
-
         tab_id = self.tab_id
         event = MeltdownAPI.waiting_events.get(tab_id)
 
@@ -228,6 +227,21 @@ class MeltdownAPI:
         if background:
             return models.tab_responses.pop(tab_id, "")
 
+        tabconvo = display.get_tab_convo(tab_id)
+
+        if tabconvo and tabconvo.convo.items:
+            return tabconvo.convo.items[-1].ai
+
+        return ""
+
+    def make_image(self, prompt: str) -> str:
+        """Generate an image from a prompt"""
+        tab_id = self.tab_id
+        event = threading.Event()
+        MeltdownAPI.waiting_events[tab_id] = event
+        app.root.after(0, lambda: models.generate_image(prompt, tab_id=tab_id))
+        event.wait()
+        MeltdownAPI.waiting_events.pop(tab_id, None)
         tabconvo = display.get_tab_convo(tab_id)
 
         if tabconvo and tabconvo.convo.items:
