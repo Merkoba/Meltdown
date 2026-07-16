@@ -44,8 +44,37 @@ class Job:
         self.name_ai = prompt.get("name_ai") or config.name_ai
         self.avatar_ai = prompt.get("avatar_ai") or config.avatar_ai
         self.characters = prompt.get("characters") or config.characters
+        history = prompt.get("history")
+
+        if history == None:
+            self.history = config.history
+        else:
+            self.history = history
+
+        max_tokens = prompt.get("max_tokens")
+
+        if max_tokens == None:
+            self.max_tokens = config.max_tokens
+        else:
+            self.max_tokens = max_tokens
+
+        temperature = prompt.get("temperature")
+
+        if temperature == None:
+            self.temperature = config.temperature
+        else:
+            self.temperature = temperature
+
+        seed = prompt.get("seed")
+
+        if seed == None:
+            self.seed = config.seed
+        else:
+            self.seed = seed
 
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True
         else:
             self.fallbacks = False
+
+        print(self.seed, self.history, self.max_tokens, self.temperature)

@@ -617,10 +617,10 @@ class Models:
             log_dict["date"] = time_end
             log_dict["duration"] = time_diff
             log_dict["model"] = job.model
-            log_dict["seed"] = config.seed
-            log_dict["history"] = config.history
-            log_dict["max_tokens"] = config.max_tokens
-            log_dict["temperature"] = config.temperature
+            log_dict["seed"] = job.seed
+            log_dict["history"] = job.history
+            log_dict["max_tokens"] = job.max_tokens
+            log_dict["temperature"] = job.temperature
             log_dict["files"] = []
             tabconvo.convo.add(log_dict)
             tabconvo.convo.update()

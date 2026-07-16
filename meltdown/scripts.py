@@ -101,6 +101,10 @@ class MeltdownAPI:
         name_ai: str = "",
         avatar_ai: str = "",
         generator: bool = False,
+        history: int | None = None,
+        max_tokens: int | None = None,
+        temperature: float | None = None,
+        seed: int | None = None,
     ) -> str:
         """Prompt a model and block until the stream finishes, returning the text
         Text is the prompt text to send to the model
@@ -122,6 +126,10 @@ class MeltdownAPI:
         You can use name_ai to set a custom AI name for the message
         You can use avatar_ai to set a custom AI avatar for the message
         You can use generator to run the prompt as a text generator
+        You can use history to set the number of messages to keep in history
+        You can use max_tokens to set the maximum number of tokens for the model
+        You can use temperature to set the sampling temperature for the model
+        You can use seed to set the random seed for the model
         """
         if not model:
             if not config.models:
@@ -160,6 +168,10 @@ class MeltdownAPI:
             "name_ai": name_ai,
             "avatar_ai": avatar_ai,
             "generator": generator,
+            "history": history,
+            "max_tokens": max_tokens,
+            "temperature": temperature,
+            "seed": seed,
         }
 
         if custom_tools is not None:

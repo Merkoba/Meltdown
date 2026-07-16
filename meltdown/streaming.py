@@ -83,15 +83,17 @@ class StreamHandler:
         if tabconvo.tab.mode == "ignore":
             return None
 
+        print(job.history)
+
         log_dict: dict[str, Any] = {}
         log_dict["date"] = utils.now()
         log_dict["user"] = prompt_user if prompt_user else prompt_text
         log_dict["files"] = job.files
         log_dict["model"] = model
-        log_dict["seed"] = config.seed
-        log_dict["history"] = config.history
-        log_dict["max_tokens"] = config.max_tokens
-        log_dict["temperature"] = config.temperature
+        log_dict["seed"] = job.seed
+        log_dict["history"] = job.history
+        log_dict["max_tokens"] = job.max_tokens
+        log_dict["temperature"] = job.temperature
         log_dict["prepend"] = job.prepend
         log_dict["append"] = job.append
         log_dict["name_ai"] = job.name_ai
@@ -129,14 +131,14 @@ class StreamHandler:
 
         history_items = []
 
-        if tabconvo.convo.items and config.history and (not job.no_history):
+        if tabconvo.convo.items and job.history and (not job.no_history):
             history_items = tabconvo.convo.items
 
         if history_items:
             if job.history_cutoff >= 0:
                 history_items = history_items[: job.history_cutoff]
 
-            for item in history_items[-abs(config.history) :]:
+            for item in history_items[-abs(job.history) :]:
                 user_value = getattr(item, "user", "")
                 ai_value = getattr(item, "ai", "")
 
@@ -1388,14 +1390,14 @@ class StreamHandler:
         gen_config = {
             "messages": messages,
             "stream": True,
-            "temperature": config.temperature,
+            "temperature": job.temperature,
         }
 
-        if config.seed >= 0:
-            gen_config["seed"] = config.seed
+        if job.seed >= 0:
+            gen_config["seed"] = job.seed
 
-        if config.max_tokens:
-            gen_config["max_tokens"] = config.max_tokens
+        if job.max_tokens:
+            gen_config["max_tokens"] = job.max_tokens
 
         custom_parameters = utils.parse_toml(job.parameters)
 
