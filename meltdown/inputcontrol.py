@@ -1265,8 +1265,13 @@ class InputControl:
         menu.show(event)
 
     def insert_fragment(self, key: str) -> None:
-        left_text = self.input.get("1.0", tk.INSERT)
-        right_text = self.input.get(tk.INSERT, "end-1c")
+        if self.input.placeholder_active:
+            left_text = ""
+            right_text = ""
+        else:
+            left_text = self.input.get("1.0", tk.INSERT)
+            right_text = self.input.get(tk.INSERT, "end-1c")
+
         text = f"{fragments.tag_start}{key}{fragments.tag_end}"
         text = utils.smart_spacing(left_text, text, right_text)
         self.input.insert_text(text)
