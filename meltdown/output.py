@@ -1121,6 +1121,9 @@ class Output(tk.Text):
 
         self.auto_bottom = True
 
+        if not check:
+            self.clear_scroll_anchor()
+
         if args.smooth_scroll:
             self.target_scroll_amount = 0
             self.target_yview_moveto = 1.0
