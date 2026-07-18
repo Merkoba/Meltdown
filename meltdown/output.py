@@ -1433,9 +1433,22 @@ class Output(tk.Text):
         if safe_end_ln < last_ai_line:
             return
 
+        is_anchored = False
+        saved_view = ""
+        top_y_before = 0
+
+        if not self.auto_bottom:
+            try:
+                saved_view = self.index("@0,0")
+                dinfo = self.dlineinfo(saved_view)
+
+                if dinfo:
+                    top_y_before = dinfo[1]
+            except tk.TclError:
+                pass
+
         self.clean_text()
         self.enable()
-        is_anchored = False
 
         if self.scroll_anchor_reached:
             try:
@@ -1463,6 +1476,19 @@ class Output(tk.Text):
             self.after(50, restore_anchor)
         elif self.auto_bottom:
             self.to_bottom(True)
+        elif saved_view:
+            try:
+                self.yview(saved_view)
+                dinfo = self.dlineinfo(saved_view)
+
+                if dinfo:
+                    top_y_after = dinfo[1]
+                    diff = top_y_after - top_y_before
+
+                    if diff != 0:
+                        self.yview_scroll(diff, "pixels")
+            except tk.TclError:
+                pass
 
     def update_font(self) -> None:
         self.set_font()
