@@ -1107,8 +1107,7 @@ class Output(tk.Text):
                     else:
                         self.yview_moveto(current_y - diff * 0.3)
 
-        if self.scroll_anchor and self.check_scroll_anchor():
-            pass
+        self.scroll_anchor and self.check_scroll_anchor()
 
         if self.target_scroll_amount != 0 or self.target_yview_moveto >= 0:
             self.smooth_scroll_after_id = app.root.after(
@@ -1133,7 +1132,7 @@ class Output(tk.Text):
         else:
             self.target_yview_moveto = -1.0
             self.target_scroll_amount = 0
-            
+
             if self.scroll_anchor:
                 self.yview("scroll_anchor_mark")
                 self.check_scroll_anchor()
