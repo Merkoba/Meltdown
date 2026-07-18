@@ -558,6 +558,15 @@ class Utils:
         text = " ".join(text.split("\n"))
         return self.remove_multiple_spaces(text)
 
+    def smart_spacing(self, left: str, text: str, right: str) -> str:
+        if left and not left[-1].isspace():
+            text = f" {text}"
+
+        if right and not right[0].isspace():
+            text = f"{text} "
+
+        return text
+
     def get_words(self, text: str) -> list[str]:
         return re.findall(r"\w+", text)
 
