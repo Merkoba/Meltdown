@@ -1256,11 +1256,8 @@ class InputControl:
         menu = Menu()
         fragment_dict = fragments.parse_fragments()
 
-        for key in fragment_dict.keys():
-            menu.add(
-                text=key,
-                command=lambda e, k=key: self.insert_fragment(k)
-            )
+        for key in fragment_dict:
+            menu.add(text=key, command=lambda e, k=key: self.insert_fragment(k))
 
         menu.show(event)
 
