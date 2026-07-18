@@ -1107,6 +1107,9 @@ class Output(tk.Text):
                     else:
                         self.yview_moveto(current_y - diff * 0.3)
 
+        if self.scroll_anchor and self.check_scroll_anchor():
+            pass
+
         if self.target_scroll_amount != 0 or self.target_yview_moveto >= 0:
             self.smooth_scroll_after_id = app.root.after(
                 16, lambda: self.process_smooth_scroll()
@@ -1127,7 +1130,12 @@ class Output(tk.Text):
         else:
             self.target_yview_moveto = -1.0
             self.target_scroll_amount = 0
-            self.see("end")
+            
+            if self.scroll_anchor:
+                self.yview("scroll_anchor_mark")
+                self.check_scroll_anchor()
+            else:
+                self.see("end")
 
     def is_at_bottom(self) -> bool:
         if self.yview()[1] < 0.9999:
