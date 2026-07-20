@@ -1075,7 +1075,6 @@ class Output(tk.Text):
 
             self.yview_scroll(step, "pixels")
             self.target_scroll_amount -= step
-
             y = self.yview()
 
             if ((step < 0) and (y[0] <= 0.0)) or ((step > 0) and self.is_at_bottom()):
@@ -1107,7 +1106,7 @@ class Output(tk.Text):
                     else:
                         self.yview_moveto(current_y - diff * 0.3)
 
-        self.scroll_anchor and self.check_scroll_anchor()
+        self.check_scroll_anchor()
 
         if self.target_scroll_amount != 0 or self.target_yview_moveto >= 0:
             self.smooth_scroll_after_id = app.root.after(
