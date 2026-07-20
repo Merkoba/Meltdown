@@ -1546,7 +1546,7 @@ class Markdown:
 
         fence = "`" * max(3, max_backticks + 1)
         new_lines = ["", f"{fence}Prompt", *lines, fence]
-        text = "\n".join(new_lines).rstrip() + "\n"
+        text = "\n".join(new_lines).rstrip()
         self.insert_first(start_ln, end_ln, text)
         return True
 
