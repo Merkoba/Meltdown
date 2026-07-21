@@ -205,10 +205,10 @@ class Markdown:
         # Real paths with multiple segments (e.g., /etc/hosts) or tilde paths
         # (~/folder) still match.
         # Stops at space or typical punctuation like commas, quotes, or dashes.
-        p_any = r"[^\s\/—\"',;!?*<>|()]"
-        p_end = r"[^\s\/—\"',;!?.*<>|()]"
+        p_any = r"[^\s\/—\"',;!?*<>|(){}\[\]]"
+        p_end = r"[^\s\/—\"',;!?.*<>|(){}\[\]]"
         comp = rf"(?:{p_any}*{p_end})"
-        lb = r"(?:[\s—\"',;!?*<>|().]|$)"
+        lb = r"(?:[\s—\"',;!?*<>|().{}\[\]]|$)"
         branch1 = rf"~/{comp}(?:/{comp})*"
         branch2 = rf"/{comp}(?:/{comp})+"
         branch3 = rf"/(?![A-Za-z]+{lb}){comp}"
