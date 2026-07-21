@@ -205,14 +205,14 @@ class Markdown:
         # Real paths with multiple segments (e.g., /etc/hosts) or tilde paths
         # (~/folder) still match.
         # Stops at space or typical punctuation like commas, quotes, or dashes.
-        p_any = r"[^\s\/—\"',;!?*<>|]"
-        p_end = r"[^\s\/—\"',;!?.*<>|]"
+        p_any = r"[^\s\/—\"',;!?*<>|()]"
+        p_end = r"[^\s\/—\"',;!?.*<>|()]"
         comp = rf"(?:{p_any}*{p_end})"
-        lb = r"(?:[\s—\"',;!?*<>|.]|$)"
+        lb = r"(?:[\s—\"',;!?*<>|().]|$)"
         branch1 = rf"~/{comp}(?:/{comp})*"
         branch2 = rf"/{comp}(?:/{comp})+"
         branch3 = rf"/(?![A-Za-z]+{lb}){comp}"
-        Markdown.pattern_path = rf"(?:(?<=\s)|^)(?!\/[A-Za-z]{{1,4}}\/{lb})(?P<all>(?P<content>{branch1}|{branch2}|{branch3}))"
+        Markdown.pattern_path = rf"(?:(?<=[\s(\[{{])|^)(?!\/[A-Za-z]{{1,4}}\/{lb})(?P<all>(?P<content>{branch1}|{branch2}|{branch3}))"
 
         # Header with one hash
         Markdown.pattern_header_1 = rf"^(?P<all>{hash_}{{1}}\s+(?P<content>.*))$"
