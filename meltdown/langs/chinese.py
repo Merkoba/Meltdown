@@ -469,3 +469,4 @@ class LanguageChinese(Language):
         self.tip_tabs_right = f"转到右侧标签页。中键点击转到最后一个标签页。{tab_btns}"
         self.tip_go_back_button = "返回上一个标签页"
         self.tip_fix = "修复语法和拼写"
+        self.tip_find_all = "在所有标签页中查找。中键单击查找上一个"

@@ -487,3 +487,4 @@ class LanguageIcelandic(Language):
         self.tip_tabs_right = f"Fara á flipann til hægri. Miðjusmella til að fara á síðasta flipann. {tab_btns}"
         self.tip_go_back_button = "Fara til baka á fyrri flipa"
         self.tip_fix = "Laga málfræði og stafsetningu"
+        self.tip_find_all = "Leita í öllum flipum. Miðjusmelltu til að leita að fyrri"

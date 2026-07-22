@@ -494,3 +494,4 @@ class LanguagePolish(Language):
         self.tip_tabs_right = f"Przejdź do karty po prawej. Kliknij środkowym, aby przejść do ostatniej. {tab_btns}"
         self.tip_go_back_button = "Wróć do poprzednich kart"
         self.tip_fix = "Popraw gramatykę i pisownię"
+        self.tip_find_all = "Szukaj we wszystkich kartach. Środkowy przycisk myszy, aby znaleźć poprzedni"

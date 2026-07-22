@@ -502,3 +502,4 @@ class LanguageVietnamese(Language):
         )
         self.tip_go_back_button = "Quay lại các tab trước đó"
         self.tip_fix = "Sửa ngữ pháp và chính tả"
+        self.tip_find_all = "Tìm trong tất cả các tab. Nhấp chuột giữa để tìm cái trước"

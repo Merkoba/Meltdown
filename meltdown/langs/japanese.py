@@ -493,3 +493,4 @@ class LanguageJapanese(Language):
         )
         self.tip_go_back_button = "前のタブに戻る"
         self.tip_fix = "文法とスペルを修正"
+        self.tip_find_all = "すべてのタブを検索。中クリックで前を検索"

@@ -478,3 +478,4 @@ class LanguageItalian(Language):
         self.tip_tabs_right = f"Vai alla scheda a destra. Clic centrale per andare all'ultima scheda. {tab_btns}"
         self.tip_go_back_button = "Torna alle schede precedenti"
         self.tip_fix = "Correggi grammatica e ortografia"
+        self.tip_find_all = "Cerca tra tutte le schede. Clic centrale per cercare il precedente"

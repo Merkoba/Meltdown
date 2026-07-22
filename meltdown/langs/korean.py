@@ -486,3 +486,4 @@ class LanguageKorean(Language):
         )
         self.tip_go_back_button = "이전 탭으로 돌아가기"
         self.tip_fix = "문법 및 맞춤법 수정"
+        self.tip_find_all = "모든 탭에서 찾기. 가운데 클릭하여 이전 찾기"

@@ -486,3 +486,4 @@ class LanguageFrench(Language):
         self.tip_tabs_right = f"Aller à l'onglet de droite. Clic central pour aller au dernier onglet. {tab_btns}"
         self.tip_go_back_button = "Retour aux onglets précédents"
         self.tip_fix = "Corriger la grammaire et l'orthographe"
+        self.tip_find_all = "Rechercher parmi tous les onglets. Clic du milieu pour rechercher le précédent"

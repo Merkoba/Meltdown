@@ -491,3 +491,4 @@ class LanguageTurkish(Language):
         )
         self.tip_go_back_button = "Önceki sekmelere geri dön"
         self.tip_fix = "Dilbilgisi ve yazımı düzelt"
+        self.tip_find_all = "Tüm sekmelerde bul. Öncekini bulmak için orta tıklayın"

@@ -492,3 +492,4 @@ Ichaqa tukuy ima munasqaykitapas niway."""
         )
         self.tip_go_back_button = "Ñawpaq pestañakunaman kutiy"
         self.tip_fix = "Qillqayta allichay"
+        self.tip_find_all = "Tukuy khipukunapi maskay. Chawpi ñitiy ñawpaqta maskanapaq"

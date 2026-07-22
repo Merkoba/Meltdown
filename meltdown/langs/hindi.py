@@ -481,3 +481,4 @@ class LanguageHindi(Language):
         )
         self.tip_go_back_button = "पिछले टैब पर वापस जाएं"
         self.tip_fix = "व्याकरण और वर्तनी ठीक करें"
+        self.tip_find_all = "सभी टैब में खोजें। पिछला खोजने के लिए मध्य क्लिक करें"

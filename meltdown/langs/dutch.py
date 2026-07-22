@@ -497,3 +497,4 @@ class LanguageDutch(Language):
         self.tip_tabs_right = f"Ga naar het tabblad aan de rechterkant. Middelklik om naar het laatste tabblad te gaan. {tab_btns}"
         self.tip_go_back_button = "Ga terug naar eerdere tabbladen"
         self.tip_fix = "Verbeter grammatica en spelling"
+        self.tip_find_all = "Zoek in alle tabbladen. Middelklik om vorige te zoeken"

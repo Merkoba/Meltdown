@@ -486,3 +486,4 @@ class LanguageGerman(Language):
         self.tip_tabs_right = f"Gehe zum Tab auf der rechten Seite. Mittelklick, um zum letzten Tab zu gehen. {tab_btns}"
         self.tip_go_back_button = "Zurück zu vorherigen Tabs"
         self.tip_fix = "Grammatik und Rechtschreibung korrigieren"
+        self.tip_find_all = "In allen Tabs suchen. Mittelklick, um vorherigen zu finden"

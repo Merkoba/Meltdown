@@ -480,3 +480,4 @@ class LanguagePortuguese(Language):
         self.tip_tabs_right = f"Ir para a guia da direita. Clique do meio para ir para a última guia. {tab_btns}"
         self.tip_go_back_button = "Voltar para guias anteriores"
         self.tip_fix = "Corrigir gramática e ortografia"
+        self.tip_find_all = "Procurar em todas as abas. Clique do meio para procurar o anterior"

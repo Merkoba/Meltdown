@@ -488,3 +488,4 @@ class LanguageIndonesian(Language):
         self.tip_tabs_right = f"Pergi ke tab di sebelah kanan. Klik tengah untuk pergi ke tab terakhir. {tab_btns}"
         self.tip_go_back_button = "Kembali ke tab sebelumnya"
         self.tip_fix = "Perbaiki tata bahasa dan ejaan"
+        self.tip_find_all = "Cari di semua tab. Klik tengah untuk mencari sebelumnya"
