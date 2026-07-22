@@ -109,6 +109,7 @@ class Args:
         self.quiet = False
         self.delay = 0.1
         self.format_streaming = True
+        self.format_pause = 3.0
         self.command_prefix = "/"
         self.andchar = "&"
         self.commands = True
@@ -621,6 +622,7 @@ class Args:
 
         # Add values or enablers
         normals = [
+            "format_pause",
             "debug",
             "pdf_thoughts",
             "debug_litellm",

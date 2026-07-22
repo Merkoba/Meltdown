@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import re
+import time
 import tkinter as tk
 from tkinter import ttk
 from typing import Any
@@ -528,6 +529,7 @@ class Output(tk.Text):
         self.raw_text = ""
         self.scroll_anchor = ""
         self.scroll_anchor_reached = False
+        self.pause_formatting_until = 0.0
 
         self.word_tags = (
             "bold",
@@ -666,48 +668,56 @@ class Output(tk.Text):
         self.bind("<Enter>", lambda e: self.on_motion(e))
 
         def mousewheel_up() -> str:
+            self.pause_formatting()
             self.clear_scroll_anchor()
             self.scroll_up(True)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def mousewheel_down() -> str:
+            self.pause_formatting()
             self.clear_scroll_anchor()
             self.scroll_down(True)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_up(more: bool = False) -> str:
+            self.pause_formatting()
             self.clear_scroll_anchor()
             self.scroll_up(True, more=more)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_down(more: bool = False) -> str:
+            self.pause_formatting()
             self.clear_scroll_anchor()
             self.scroll_down(True, more=more)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_item_up() -> str:
+            self.pause_formatting()
             self.clear_scroll_anchor()
             self.scroll_item("up")
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_item_down() -> str:
+            self.pause_formatting()
             self.clear_scroll_anchor()
             self.scroll_item("down")
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def home() -> str:
+            self.pause_formatting()
             self.clear_scroll_anchor()
             self.to_top()
             autoscroll.stop(tab_id=self.tab_id)
             return "break"
 
         def end() -> str:
+            self.pause_formatting()
             self.clear_scroll_anchor()
             self.to_bottom()
             autoscroll.stop(tab_id=self.tab_id)
@@ -798,6 +808,7 @@ class Output(tk.Text):
             self.scroll_action(*args)
 
         def on_scrollbar_move(*args: Any) -> None:
+            self.pause_formatting()
             self.clear_scroll_anchor()
 
             if self.yview()[1] <= 0.96:
@@ -1351,7 +1362,13 @@ class Output(tk.Text):
         elif to_bottom:
             self.to_bottom(True)
 
+    def pause_formatting(self) -> None:
+        self.pause_formatting_until = time.time() + args.format_pause
+
     def format_streaming(self, force: bool = False) -> None:
+        if not force and time.time() < self.pause_formatting_until:
+            return
+
         tab = self.get_tab()
 
         if not tab:

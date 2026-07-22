@@ -1216,6 +1216,12 @@ class ArgSpec:
         )
 
         self.add_argument(
+            "format_pause",
+            type=float,
+            info="Seconds to pause Markdown parsing after manual scrolling",
+        )
+
+        self.add_argument(
             "command_prefix",
             type=str,
             info="Character used to prefix commands like /",
