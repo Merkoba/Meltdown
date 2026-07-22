@@ -10,6 +10,7 @@ from .buttonbox import ButtonBox
 from .entrybox import EntryBox
 from .tooltips import ToolTip
 from .output import Output
+from .findmanager import findmanager
 
 
 class Find:
@@ -314,8 +315,11 @@ class Find:
             self.show()
 
     def do_find_all(self, reverse: bool = False) -> None:
-        from .findmanager import findmanager
         query = self.entry.get().strip()
+
+        if not query:
+            return
+
         findmanager.find_all(query, reverse=reverse)
 
     def reset(self) -> None:
