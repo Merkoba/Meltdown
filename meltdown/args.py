@@ -109,7 +109,7 @@ class Args:
         self.quiet = False
         self.delay = 0.1
         self.format_streaming = True
-        self.format_pause = 3.0
+        self.format_pause = 2.0
         self.command_prefix = "/"
         self.andchar = "&"
         self.commands = True

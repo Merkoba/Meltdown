@@ -1032,6 +1032,9 @@ class Output(tk.Text):
         if not self.scroll_anchor:
             return False
 
+        if time.time() < self.pause_formatting_until:
+            return False
+
         try:
             anchor_line = int(self.index("scroll_anchor_mark").split(".")[0])
             top_line = int(self.index("@0,0").split(".")[0])
@@ -1320,7 +1323,7 @@ class Output(tk.Text):
         self.enable()
         is_anchored = False
 
-        if self.scroll_anchor_reached:
+        if self.scroll_anchor_reached and (time.time() >= self.pause_formatting_until):
             try:
                 anchor_line = int(self.index("scroll_anchor_mark").split(".")[0])
                 top_line = int(self.index("@0,0").split(".")[0])
@@ -1476,7 +1479,7 @@ class Output(tk.Text):
         self.clean_text()
         self.enable()
 
-        if self.scroll_anchor_reached:
+        if self.scroll_anchor_reached and (time.time() >= self.pause_formatting_until):
             try:
                 anchor_line = int(self.index("scroll_anchor_mark").split(".")[0])
                 top_line = int(self.index("@0,0").split(".")[0])
