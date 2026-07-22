@@ -530,6 +530,7 @@ class Output(tk.Text):
         self.scroll_anchor = ""
         self.scroll_anchor_reached = False
         self.pause_formatting_until = 0.0
+        self.format_after_id = ""
 
         self.word_tags = (
             "bold",
@@ -1307,6 +1308,9 @@ class Output(tk.Text):
         to_bottom: bool = True,
         to_response: bool = False,
     ) -> None:
+        if not self.winfo_exists():
+            return
+
         tab = self.get_tab()
 
         if not tab:
@@ -1315,10 +1319,32 @@ class Output(tk.Text):
         if (not force) and (not tab.modified):
             return
 
+        # If the format is paused when this was called
+        # then schedule this to run again after the pause is over
+        if (not force) and (time.time() < self.pause_formatting_until):
+            delay = int((self.pause_formatting_until - time.time()) * 1000)
+
+            if delay > 0:
+                if self.format_after_id:
+                    try:
+                        self.after_cancel(self.format_after_id)
+                    except Exception:
+                        pass
+
+                self.format_after_id = self.after(
+                    delay,
+                    lambda m=mode, f=force, tb=to_bottom, tr=to_response: self.format_text(
+                        mode=m, force=f, to_bottom=tb, to_response=tr
+                    ),
+                )
+
+                return
+
         if tab.mode == "ignore":
             if mode == "normal":
                 return
 
+        self.format_after_id = ""
         self.clean_text()
         self.enable()
         is_anchored = False
