@@ -90,15 +90,8 @@ class Find:
 
         ToolTip(self.bound_button, app.lang("tip_find_bound"))
         self.bound_button.grid(row=0, column=4, sticky="ew", padx=padx_button)
-
-        self.all_button = ButtonBox(
-            self.inner, "All", lambda: self.do_find_all()
-        )
-
-        self.all_button.set_bind(
-            "<Button-2>", lambda _: self.do_find_all(reverse=True)
-        )
-
+        self.all_button = ButtonBox(self.inner, "All", lambda: self.do_find_all())
+        self.all_button.set_bind("<Button-2>", lambda _: self.do_find_all(reverse=True))
         ToolTip(self.all_button, app.lang("tip_find_all"))
         self.all_button.grid(row=0, column=5, sticky="ew", padx=padx_button)
 

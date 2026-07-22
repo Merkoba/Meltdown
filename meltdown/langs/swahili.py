@@ -493,4 +493,6 @@ class LanguageSwahili(Language):
         self.tip_tabs_right = f"Nenda kwenye kichupo upande wa kulia. Bofya katikati kwenda kwenye kichupo cha mwisho. {tab_btns}"
         self.tip_go_back_button = "Rudi kwenye vichupo vilivyopita"
         self.tip_fix = "Rekebisha sarufi na tahajia"
-        self.tip_find_all = "Tafuta kwenye tabo zote. Bofya katikati kutafuta iliyotangulia"
+        self.tip_find_all = (
+            "Tafuta kwenye tabo zote. Bofya katikati kutafuta iliyotangulia"
+        )

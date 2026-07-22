@@ -480,4 +480,6 @@ class LanguageSpanish(Language):
         self.tip_tabs_right = f"Ir a la pestaña de la derecha. Clic central para ir a la última pestaña. {tab_btns}"
         self.tip_go_back_button = "Volver a pestañas anteriores"
         self.tip_fix = "Corregir gramática y ortografía"
-        self.tip_find_all = "Buscar en todas las pestañas. Clic central para buscar el anterior"
+        self.tip_find_all = (
+            "Buscar en todas las pestañas. Clic central para buscar el anterior"
+        )
