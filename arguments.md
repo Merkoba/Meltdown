@@ -1780,6 +1780,16 @@ Type: float
 
 ---
 
+### format-pause
+
+Seconds to pause Markdown parsing after manual scrolling
+
+Default: 2.0
+
+Type: float
+
+---
+
 ### command-prefix
 
 Character used to prefix commands like /

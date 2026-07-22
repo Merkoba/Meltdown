@@ -1333,8 +1333,8 @@ class Output(tk.Text):
 
                 self.format_after_id = self.after(
                     delay,
-                    lambda m=mode, f=force, tb=to_bottom, tr=to_response: self.format_text(
-                        mode=m, force=f, to_bottom=tb, to_response=tr
+                    lambda m=mode, f=force, tb=to_bottom, tr=to_response: (
+                        self.format_text(mode=m, force=f, to_bottom=tb, to_response=tr)
                     ),
                 )
 
