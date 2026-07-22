@@ -90,12 +90,23 @@ class Find:
         ToolTip(self.bound_button, app.lang("tip_find_bound"))
         self.bound_button.grid(row=0, column=4, sticky="ew", padx=padx_button)
 
+        self.all_button = ButtonBox(
+            self.inner, "All", lambda: self.do_find_all()
+        )
+
+        self.all_button.set_bind(
+            "<Button-2>", lambda _: self.do_find_all(reverse=True)
+        )
+
+        ToolTip(self.all_button, app.lang("tip_find_all"))
+        self.all_button.grid(row=0, column=5, sticky="ew", padx=padx_button)
+
         self.hide_button = ButtonBox(
             self.inner, f"{app.lang('find_hide')}", lambda: self.hide()
         )
 
         ToolTip(self.hide_button, app.lang("tip_find_hide"))
-        self.hide_button.grid(row=0, column=5, sticky="ew", padx=padx_button)
+        self.hide_button.grid(row=0, column=6, sticky="ew", padx=padx_button)
         self.inner.grid(row=0, column=0, sticky="ew", padx=4, pady=4)
         self.root.grid(row=0, column=0, sticky="ew")
         self.root.grid_remove()
@@ -301,6 +312,11 @@ class Find:
             self.hide()
         else:
             self.show()
+
+    def do_find_all(self, reverse: bool = False) -> None:
+        from .findmanager import findmanager
+        query = self.entry.get().strip()
+        findmanager.find_all(query, reverse=reverse)
 
     def reset(self) -> None:
         self.current_match = None
