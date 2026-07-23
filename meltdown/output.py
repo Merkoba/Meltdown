@@ -2006,10 +2006,13 @@ class Output(tk.Text):
 
     def get_snippet_index_2(self, snippet: tk.Widget) -> tuple[str, int]:
         index = 0
+        snippet_str = str(snippet)
 
         for element in self.dump("1.0", "end"):
             if element[0] == "window":
-                if element[1] in str(snippet):
+                window_name = element[1]
+
+                if snippet_str == window_name or snippet_str.startswith(window_name + "."):
                     return element[2], index
 
                 index += 1

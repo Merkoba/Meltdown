@@ -186,6 +186,8 @@ class Find:
         else:
             nocase = False
 
+        count_var = tk.IntVar()
+
         match_ = self.widget.search(
             full_query,
             start_pos,
@@ -193,6 +195,7 @@ class Find:
             regexp=True,
             nocase=nocase,
             backwards=reverse,
+            count=count_var,
         )
 
         output = self.get_output()
@@ -202,8 +205,14 @@ class Find:
 
         if match_:
             start_index = widget.index(match_)
-            end_index = widget.index(f"{start_index}+{len(query)}c")
+            match_length = count_var.get()
+
+            if match_length == 0:
+                match_length = len(query)
+
+            end_index = widget.index(f"{start_index}+{match_length}c")
             widget.tag_add("find", start_index, end_index)
+            widget.tag_raise("find")
             widget.tag_configure("find", background=app.theme.find_match_background)
             widget.tag_configure("find", foreground=app.theme.find_match_foreground)
             self.scroll_to_match(widget, output, start_index)
@@ -246,7 +255,7 @@ class Find:
             return False
 
         self.widget = widgets[self.snippet]
-        self.snippet_index = output.get_snippet_index(self.snippet)
+        self.snippet_index = output.get_snippet_index_2(self.widget)[0]
         self.snippet_focused = False
         return True
 
@@ -351,9 +360,12 @@ class Find:
 
         if (widget != output) and (not self.snippet_focused):
             if self.snippet == -1:
-                pos, index = output.get_snippet_index_2(widget)
+                pos, _ = output.get_snippet_index_2(widget)
                 self.snippet_index = pos
-                self.snippet = index
+                widgets = self.get_searchable_widgets()
+
+                if widget in widgets:
+                    self.snippet = widgets.index(widget)
 
             self.scroll_output_to_snippet(output, retries)
             self.snippet_focused = True
