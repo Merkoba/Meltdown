@@ -1704,7 +1704,7 @@ Action: store_false
 
 Scroll by whole lines instead of pixels for a cleaner view
 
-Default: True
+Default: False
 
 Action: store_true
 
