@@ -387,7 +387,7 @@ class Markdown:
         return ranges
 
     def format_all(self) -> None:
-        for who, start_ln, end_ln in reversed(self.get_ranges(True)):
+        for who, start_ln, end_ln in reversed(self.get_ranges()):
             self.format_section(who, start_ln, end_ln)
 
         self.indent_lines()
