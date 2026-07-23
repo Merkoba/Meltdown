@@ -2012,7 +2012,9 @@ class Output(tk.Text):
             if element[0] == "window":
                 window_name = element[1]
 
-                if snippet_str == window_name or snippet_str.startswith(window_name + "."):
+                if snippet_str == window_name or snippet_str.startswith(
+                    window_name + "."
+                ):
                     return element[2], index
 
                 index += 1
