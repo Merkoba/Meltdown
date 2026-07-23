@@ -952,18 +952,23 @@ class ToolHandler:
                     scripts_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
                 )
 
-            prepend_space = False
-
-            if (
-                content
-                and (not content[-1].isspace())
-                and (not (docs_text or images_text or scripts_text))
-                and (not clear_on_first_token)
-            ):
-                prepend_space = True
-
             if stop_event.is_set():
                 return "", response_models, False
+
+            needs_space = (
+                content
+                and (not content[-1].isspace())
+                and (not clear_on_first_token)
+                and (not (docs_text or images_text or scripts_text))
+            )
+
+            if needs_space:
+                app.root.after(
+                    0,
+                    lambda t=tab_id, s=job.scroll: display.insert(
+                        " ", tab_id=t, to_bottom=s
+                    ),
+                )
 
             try:
                 follow_up_count = self.models.next_debug_count("follow_up_stream")
@@ -985,11 +990,13 @@ class ToolHandler:
                         iteration=iteration + 1,
                         is_nested=True,
                         clear_on_first_token=clear_on_first_token,
-                        prepend_space_if_needed=prepend_space,
                     )
                 )
 
                 response_models.update(response_models_nested)
+
+                if needs_space and ans:
+                    ans = " " + ans
 
                 if docs_text:
                     ans = f"{docs_text}\n\n{ans}" if ans else docs_text

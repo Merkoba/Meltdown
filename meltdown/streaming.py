@@ -631,7 +631,6 @@ class StreamHandler:
         iteration: int = 0,
         is_nested: bool = False,
         clear_on_first_token: bool = False,
-        prepend_space_if_needed: bool = False,
     ) -> tuple[str, float, set[str]]:
         from litellm.exceptions import (
             InternalServerError,
@@ -809,24 +808,14 @@ class StreamHandler:
                             first_content = True
                             first_token_time = utils.now()
 
+                        if token == "\n":
+                            if not token_printed:
+                                continue
+
                         c_token = token
 
                         if not token_printed:
-                            if not is_nested or clear_on_first_token:
-                                if token == "\n":
-                                    continue
-
-                                c_token = token.lstrip()
-
-                                if not c_token:
-                                    continue
-                            elif (
-                                prepend_space_if_needed
-                                and c_token
-                                and not c_token[0].isspace()
-                            ):
-                                c_token = " " + c_token
-
+                            c_token = token.lstrip()
                             token_printed = True
 
                         add_token(c_token)
