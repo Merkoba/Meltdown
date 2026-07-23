@@ -952,6 +952,16 @@ class ToolHandler:
                     scripts_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
                 )
 
+            prepend_space = False
+
+            if (
+                content
+                and (not content[-1].isspace())
+                and (not (docs_text or images_text or scripts_text))
+                and (not clear_on_first_token)
+            ):
+                prepend_space = True
+
             if stop_event.is_set():
                 return "", response_models, False
 
@@ -975,6 +985,7 @@ class ToolHandler:
                         iteration=iteration + 1,
                         is_nested=True,
                         clear_on_first_token=clear_on_first_token,
+                        prepend_space_if_needed=prepend_space,
                     )
                 )
 
