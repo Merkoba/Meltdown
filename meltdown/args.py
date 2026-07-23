@@ -233,7 +233,7 @@ class Args:
         self.scrollbar_hover_area = 50
         self.smooth_scroll = True
         self.smooth_autoscroll = True
-        self.smart_scroll = True
+        self.smart_scroll = False
         self.smart_scroll_lines = 2
         self.auto_bottom = True
         self.use_keywords = True
