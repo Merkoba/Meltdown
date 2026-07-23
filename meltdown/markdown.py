@@ -759,7 +759,7 @@ class Markdown:
                         search_col = int(start.split(".")[1]) + Markdown.tk_len(all_)
                         continue
 
-                    end = self.widget.index(f"{start} + {Markdown.tk_len(all_)}c")
+                    end = self.widget.index(f"{start} + {len(all_)}c")
 
                     if not end:
                         break
@@ -790,20 +790,20 @@ class Markdown:
                         self.widget.tag_add(
                             extag,
                             index_item.start,
-                            f"{index_item.start} + {Markdown.tk_len(index_item.content)}c",
+                            f"{index_item.start} + {len(index_item.content)}c",
                         )
 
                 self.widget.tag_add(
                     tag,
                     index_item.start,
-                    f"{index_item.start} + {Markdown.tk_len(index_item.content)}c",
+                    f"{index_item.start} + {len(index_item.content)}c",
                 )
 
                 if index_item.tag2:
                     self.widget.tag_add(
                         index_item.tag2,
                         index_item.start,
-                        f"{index_item.start} + {Markdown.tk_len(index_item.content)}c",
+                        f"{index_item.start} + {len(index_item.content)}c",
                     )
 
     def format_snippets(self, start_ln: int, end_ln: int, who: str) -> tuple[bool, int]:
@@ -1189,7 +1189,7 @@ class Markdown:
             self.widget.tag_add(
                 "separator",
                 f"{start_ln + i}.0",
-                f"{start_ln + i}.0 + {Markdown.tk_len(insert_text)}c",
+                f"{start_ln + i}.0 + {len(insert_text)}c",
             )
 
     def format_tables(self, start_ln: int, end_ln: int, who: str) -> bool:
