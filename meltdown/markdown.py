@@ -79,6 +79,7 @@ class Markdown:
     pattern_list_unordered: str
 
     @staticmethod
+    # With Tk 9,0 this function should be replaced with len(...)
     def tk_len(text: str) -> int:
         return len(text.encode("utf-16-le")) // 2
 
@@ -748,6 +749,7 @@ class Markdown:
                             search_col = int(start.split(".")[1]) + Markdown.tk_len(
                                 all_
                             )
+
                             repeated = True
 
                     if repeated:
@@ -885,11 +887,13 @@ class Markdown:
             else:
                 # Single-line block
                 line_start_idx = ctext.rfind("\n", 0, full_match_start_idx) + 1
+
                 start_char_index = Markdown.tk_len(
                     ctext[line_start_idx:full_match_start_idx]
                 )
 
                 line_start_idx = ctext.rfind("\n", 0, full_match_end_idx) + 1
+
                 end_char_index = Markdown.tk_len(
                     ctext[line_start_idx:full_match_end_idx]
                 )
