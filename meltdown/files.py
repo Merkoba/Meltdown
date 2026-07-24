@@ -157,6 +157,10 @@ class Files:
 
         name = f"{key}_list"
         items = getattr(self, name)
+
+        if items and items[0] == text:
+            return
+
         new_items = [item for item in items if item != text]
         new_items.insert(0, text)
         new_items = new_items[: shared.max_file_list]
