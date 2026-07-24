@@ -1734,7 +1734,7 @@ Type: int
 
 Consider a tab old after these minutes (using last modified date)
 
-Default: 30
+Default: 60
 
 Type: int
 
@@ -3924,7 +3924,7 @@ Action: store_true
 
 How long to wait for consecutive back actions before resetting the back index (ms)
 
-Default: 500
+Default: 5000
 
 Type: int
 

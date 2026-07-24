@@ -1511,7 +1511,7 @@ class Markdown:
         lines = self.get_lines(start_ln, end_ln, who)
         cleaned = [line.strip() for line in lines]
         text = "\n".join(cleaned)
-        text = re.sub(r'\n{3,}', '\n\n', text)
+        text = re.sub(r"\n{3,}", "\n\n", text)
         self.insert_first(start_ln, end_ln, text)
         return True
 
