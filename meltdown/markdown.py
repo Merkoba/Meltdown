@@ -1569,7 +1569,12 @@ class Markdown:
         in_think = False
 
         def clean_line(s: str) -> str:
-            return s.replace(Output.marker_prompt_end, "").replace(Output.marker_ai, "").replace(Output.marker_user, "").strip()
+            return (
+                s.replace(Output.marker_prompt_end, "")
+                .replace(Output.marker_ai, "")
+                .replace(Output.marker_user, "")
+                .strip()
+            )
 
         for line in lines:
             if clean_line(line) == shared.think_token_start:

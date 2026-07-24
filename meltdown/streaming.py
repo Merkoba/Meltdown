@@ -1674,8 +1674,6 @@ class StreamHandler:
                 display.enable_auto_bottom(t)
                 display.check_scroll_buttons(t)
 
-            app.root.after(
-                0, lambda t=tabconvo.tab.tab_id: final_action(t)
-            )
+            app.root.after(0, lambda t=tabconvo.tab.tab_id: final_action(t))
 
         threading.Thread(target=stream_thread, daemon=True).start()
