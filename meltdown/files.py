@@ -158,7 +158,7 @@ class Files:
         name = f"{key}_list"
         items = getattr(self, name)
 
-        if items and items[0] == text:
+        if items and (items[0] == text):
             return
 
         new_items = [item for item in items if item != text]
