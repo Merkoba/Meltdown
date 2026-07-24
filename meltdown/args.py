@@ -101,7 +101,7 @@ class Args:
         self.triggers: list[str] = []
         self.tasks: list[str] = []
         self.max_tab_width = 0
-        self.old_tabs_minutes = 30
+        self.old_tabs_minutes = 60
         self.max_list_items = 50
         self.list_item_width = 100
         self.drag_threshold = 90
@@ -436,7 +436,7 @@ class Args:
         self.submit_just_files = True
         self.model_fallbacks = False
         self.model_as_name = False
-        self.back_delay = 500
+        self.back_delay = 5000
         self.link_documents = True
         self.link_images = True
         self.llama_server = ""

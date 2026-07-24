@@ -1509,22 +1509,9 @@ class Markdown:
 
     def clean_lines(self, start_ln: int, end_ln: int, who: str) -> bool:
         lines = self.get_lines(start_ln, end_ln, who)
-        lines = [line.strip() for line in lines]
-        cleaned = []
-        empty = False
-
-        for line in lines:
-            stripped = line.strip()
-
-            if stripped == "":
-                if not empty:
-                    cleaned.append("")
-                    empty = True
-            else:
-                cleaned.append(stripped)
-                empty = False
-
-        text = "\n".join(cleaned).rstrip()
+        cleaned = [line.strip() for line in lines]
+        text = "\n".join(cleaned)
+        text = re.sub(r'\n{3,}', '\n\n', text)
         self.insert_first(start_ln, end_ln, text)
         return True
 
@@ -1645,7 +1632,6 @@ class Markdown:
 
         if new_lines:
             text = "\n".join(new_lines)
-            text = text.rstrip()
             self.insert_first(start_ln, end_ln, text)
             return True
 
@@ -1673,7 +1659,7 @@ class Markdown:
                 new_lines.append(line)
 
         if changed and new_lines:
-            text = "\n".join(new_lines).rstrip()
+            text = "\n".join(new_lines)
             self.insert_first(start_ln, end_ln, text)
             return True
 
