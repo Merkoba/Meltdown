@@ -1637,6 +1637,7 @@ class StreamHandler:
                     time.sleep(0.05)
                     text_length = len(item.ai)
                     current_idx = 0
+                    last_format = 0.0
 
                     while current_idx < text_length:
                         token_length = rng.randint(3, 12)
@@ -1648,8 +1649,6 @@ class StreamHandler:
                                 tk, tab_id=t, to_bottom=True
                             ),
                         )
-
-                        last_format = 0.0
 
                         if args.format_streaming:
                             now = utils.now()
