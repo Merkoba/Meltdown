@@ -1210,10 +1210,6 @@ class StreamHandler:
             return
 
         model = prompt.get("model", "")
-        system = prompt.get("system", "")
-        parameters = prompt.get("parameters", "")
-        fragments = prompt.get("fragments", "")
-        characters = prompt.get("characters", "")
         all_models = self.models.get_models()
 
         if not all_models:
@@ -1231,14 +1227,14 @@ class StreamHandler:
         if not models:
             return
 
-        filesctrl.add_system(system or config.system)
-        filesctrl.add_fragments(fragments or config.fragments)
-        filesctrl.add_parameters(parameters or config.parameters)
-        filesctrl.add_characters(characters or config.characters)
-        filesctrl.add_avatar_user(prompt.get("avatar_user") or config.avatar_user)
-        filesctrl.add_avatar_ai(prompt.get("avatar_ai") or config.avatar_ai)
-        filesctrl.add_name_user(prompt.get("name_user") or config.name_user)
-        filesctrl.add_name_ai(prompt.get("name_ai") or config.name_ai)
+        filesctrl.add_system(config.system)
+        filesctrl.add_fragments(config.fragments)
+        filesctrl.add_parameters(config.parameters)
+        filesctrl.add_characters(config.characters)
+        filesctrl.add_avatar_user(config.avatar_user)
+        filesctrl.add_avatar_ai(config.avatar_ai)
+        filesctrl.add_name_user(config.name_user)
+        filesctrl.add_name_ai(config.name_ai)
 
         for m in models:
             if modelcontrol.is_special(m):
