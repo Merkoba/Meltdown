@@ -1503,7 +1503,7 @@ class Markdown:
         else:
             do_join()
 
-        text = "\n".join(joined_lines).strip() + "\n"
+        text = "\n".join(joined_lines).rstrip()
         self.insert_first(start_ln, end_ln, text)
         return True
 
@@ -1524,7 +1524,7 @@ class Markdown:
                 cleaned.append(stripped)
                 empty = False
 
-        text = "\n".join(cleaned).strip() + "\n"
+        text = "\n".join(cleaned).rstrip()
         self.insert_first(start_ln, end_ln, text)
         return True
 
@@ -1568,10 +1568,13 @@ class Markdown:
         max_backticks = 2
         in_think = False
 
+        def clean_line(s: str) -> str:
+            return s.replace(Output.marker_prompt_end, "").replace(Output.marker_ai, "").replace(Output.marker_user, "").strip()
+
         for line in lines:
-            if line == shared.think_token_start:
+            if clean_line(line) == shared.think_token_start:
                 in_think = True
-            elif line == shared.think_token_end and in_think:
+            elif (clean_line(line) == shared.think_token_end) and in_think:
                 in_think = False
             elif in_think:
                 for match in re.finditer(r"`+", line):
@@ -1582,7 +1585,7 @@ class Markdown:
         skip_empty = False
 
         for i, line in enumerate(lines):
-            if line == shared.think_token_start:
+            if clean_line(line) == shared.think_token_start:
                 if args.thought_snippets:
                     new_lines.append(f"{fence}Thoughts")
                 else:
@@ -1592,7 +1595,7 @@ class Markdown:
                 started = True
                 currently_in_think = True
                 skip_empty = False
-            elif line == shared.think_token_end and currently_in_think:
+            elif (clean_line(line) == shared.think_token_end) and currently_in_think:
                 if started and (not content):
                     no_think = True
 
@@ -1637,7 +1640,7 @@ class Markdown:
 
         if new_lines:
             text = "\n".join(new_lines)
-            text = text.strip() + "\n"
+            text = text.rstrip()
             self.insert_first(start_ln, end_ln, text)
             return True
 
@@ -1665,7 +1668,7 @@ class Markdown:
                 new_lines.append(line)
 
         if changed and new_lines:
-            text = "\n".join(new_lines).strip() + "\n"
+            text = "\n".join(new_lines).rstrip()
             self.insert_first(start_ln, end_ln, text)
             return True
 

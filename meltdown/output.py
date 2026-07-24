@@ -1454,6 +1454,11 @@ class Output(tk.Text):
             return
 
         boundary_lines = ai_text[:boundary].count("\n")
+        match = re.match(r"\n*", ai_text[boundary:])
+
+        if match and len(match.group(0)) > 0:
+            boundary_lines += len(match.group(0)) - 1
+
         safe_end_ln = last_ai_line + boundary_lines
 
         if is_open_fence:
