@@ -1162,7 +1162,7 @@ class App:
         from .dialogs import Dialog
 
         dialog = Dialog.get_by_id("portrait_dialog")
-        
+
         if dialog:
             dialog.hide()
 
@@ -1171,7 +1171,6 @@ class App:
 
         self.hide_portrait()
         self.show_portrait()
-        
         d = args.auto_portrait_delay
 
         if d:
@@ -1444,5 +1443,6 @@ class App:
             title = app.lang("save_file")
 
         return self.file_dialog_single(title, initial_dir, mode="save")
+
 
 app = App()

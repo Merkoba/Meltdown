@@ -4303,3 +4303,23 @@ Action: store_false
 Don't format the streaming output
 
 Action: store_false
+
+---
+
+### auto-portrait
+
+Enable automatic portrait mode
+
+Default: False
+
+Action: store_true
+
+---
+
+### auto-portrait-delay
+
+The delay for automatic portrait mode
+
+Default: 2000
+
+Type: int
