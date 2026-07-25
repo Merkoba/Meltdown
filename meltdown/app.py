@@ -1169,32 +1169,22 @@ class App:
         except Exception:
             return
 
-        if (not hasattr(self, "corner_image_win")) or (
-            not self.corner_image_win.winfo_exists()
-        ):
-            self.corner_image_win = tk.Toplevel(self.root)
-            self.corner_image_win.overrideredirect(True)
-            self.corner_image_win.attributes("-topmost", True)
-
+        if not hasattr(self, "corner_image_label") or not self.corner_image_label.winfo_exists():
             self.corner_image_label = tk.Label(
-                self.corner_image_win, bg=self.theme.background_color
+                self.root, bg=self.theme.background_color, borderwidth=0, highlightthickness=0
             )
-
-            self.corner_image_label.pack()
 
         self.corner_image_label.configure(image=tk_img)
         self.corner_image_label.image = tk_img  # type: ignore
-        w = tk_img.width()
-        h = tk_img.height()
-        sw = self.root.winfo_screenwidth()
-        x = sw - w - 20
-        y = 20
-        self.corner_image_win.geometry(f"{w}x{h}+{x}+{y}")
-        self.corner_image_win.deiconify()
+        
+        # Place it at the top right of the application window (inside the root)
+        # Using place allows it to float over the existing grid/pack layout
+        self.corner_image_label.place(relx=1.0, rely=0.0, x=-20, y=20, anchor="ne")
+        self.corner_image_label.lift()
 
     def hide_corner_image(self) -> None:
-        if hasattr(self, "corner_image_win") and self.corner_image_win.winfo_exists():
-            self.corner_image_win.withdraw()
+        if hasattr(self, "corner_image_label") and self.corner_image_label.winfo_exists():
+            self.corner_image_label.place_forget()
 
     def auto_portrait(self, name) -> None:
         from .args import args
