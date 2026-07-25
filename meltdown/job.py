@@ -45,8 +45,10 @@ class Job:
         self.title = prompt.get("title") or ""
         self.name_ai = prompt.get("name_ai") or config.name_ai
         self.characters = prompt.get("characters") or config.characters
-        avatar = characters.get_avatar(self.name_ai)
+        avatar = characters.get_avatar(self.name_ai, self.characters)
         self.avatar_ai = prompt.get("avatar_ai") or avatar or config.avatar_ai
+        portrait = characters.get_portrait(self.name_ai, self.characters)
+        self.portrait = prompt.get("portrait") or portrait or ""
         history = prompt.get("history")
 
         if history == None:

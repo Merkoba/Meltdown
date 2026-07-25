@@ -1139,19 +1139,9 @@ class App:
         if dialog:
             dialog.hide()
 
-    def show_corner_image(self, name: str = "") -> None:
-        from .args import args
-        from .config import config
-        from .characters import characters
-
-        name = name or config.name_ai
-        image_path = characters.get_portrait(name)
-
+    def show_corner_image(self, image_path: str = "") -> None:
         if not image_path:
-            if args.portrait:
-                image_path = args.portrait
-            else:
-                image_path = self.portrait_path
+            return
 
         if isinstance(image_path, str):
             if image_path.startswith(("http://", "https://")):

@@ -828,13 +828,13 @@ class StreamHandler:
                             print_buffer()
                             buffer_date = now
 
-                            if args.auto_portrait and (not portrait_shown):
+                            if job.portrait and args.auto_portrait and (not portrait_shown):
                                 portrait_shown = True
 
                                 app.root.after(
                                     0,
                                     lambda: characters.show_portrait(
-                                        job.name_ai, job.characters
+                                        job.name_ai, job.portrait
                                     ),
                                 )
 

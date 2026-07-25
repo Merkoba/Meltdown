@@ -53,10 +53,8 @@ class Characters:
 
         return None
 
-    def show_portrait(self, name, characters: str = "") -> None:
-        image_path = self.get_portrait(name, characters)
-
-        if not image_path:
+    def show_portrait(self, name, portrait: str = "") -> None:
+        if not portrait:
             return
 
         if hasattr(self, "auto_portrait_id") and self.auto_portrait_id:
@@ -64,14 +62,14 @@ class Characters:
             self.auto_portrait_id = None
 
         app.hide_corner_image()
-        app.show_corner_image(name)
+        app.show_corner_image(portrait)
         d = args.auto_portrait_delay
 
         if d:
             self.auto_portrait_id = app.root.after(d, lambda: app.hide_corner_image())
 
-    def get_avatar(self, value: str) -> str | None:
-        extra = characters.parse_characters()
+    def get_avatar(self, value: str, characters: str = "") -> str | None:
+        extra = self.parse_characters(characters)
         extra_lower = {k.lower(): k for k in extra}
         value_lower = value.lower()
 

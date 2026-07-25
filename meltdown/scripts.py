@@ -101,6 +101,7 @@ class MeltdownAPI:
         append: str = "",
         name_ai: str = "",
         avatar_ai: str = "",
+        portrait: str = "",
         generator: bool = False,
         history: int | None = None,
         max_tokens: int | None = None,
@@ -125,7 +126,7 @@ class MeltdownAPI:
         You can use prepend for text that is prepended to the prompt internally
         You can use append for text that is appended to the prompt internally
         You can use name_ai to set a custom AI name for the message
-        You can use avatar_ai to set a custom AI avatar for the message
+        You can use portrait to set a custom AI portrait for the message
         You can use generator to run the prompt as a text generator
         You can use history to set the number of messages to keep in history
         You can use max_tokens to set the maximum number of tokens for the model
@@ -170,6 +171,7 @@ class MeltdownAPI:
             "append": append,
             "name_ai": name_ai,
             "avatar_ai": avatar_ai,
+            "portrait": portrait,
             "generator": generator,
             "history": history,
             "max_tokens": max_tokens,
