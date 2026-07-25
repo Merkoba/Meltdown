@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+from logging import config
 import os
 import sys
 import json
@@ -1065,15 +1066,12 @@ class App:
 
         return config.name_ai if config.name_ai else "Your Friend"
 
-    def show_portrait(self) -> None:
+    def show_portrait(self, name: str = "") -> None:
         from .args import args
         from .dialogs import Dialog, Commands
-        from .config import config
         from .characters import characters
 
         image_path: Path | str | None = None
-        found_custom = False
-        ai_name = config.name_ai
 
         if not hasattr(self, "remote_images"):
             self.remote_images: dict[str, Path] = {}
@@ -1103,35 +1101,10 @@ class App:
             except Exception:
                 return None
 
-        if ai_name:
-            char_dict = characters.parse_characters()
+        name = name or config.name_ai
+        image_path = characters.get_portrait(name)
 
-            for key, val in char_dict.items():
-                if key.lower() == ai_name.lower():
-                    for oline in val["value"].splitlines():
-                        line = oline.strip()
-
-                        if not line:
-                            continue
-
-                        if line.startswith(("http://", "https://")):
-                            found_custom = True
-                            image_path = line
-                            break
-
-                        try:
-                            p = Path(line).expanduser()
-
-                            if p.is_file():
-                                found_custom = True
-                                image_path = p
-                                break
-                        except Exception:
-                            pass
-
-                    break
-
-        if not found_custom:
+        if not image_path:
             if args.portrait:
                 image_path = args.portrait
             else:
@@ -1166,11 +1139,17 @@ class App:
         if dialog:
             dialog.hide()
 
-    def auto_portrait(self) -> None:
+    def auto_portrait(self, name) -> None:
         from .args import args
+        from .characters import characters
+
+        image_path = characters.get_portrait(name)
+
+        if not image_path:
+            return
 
         self.hide_portrait()
-        self.show_portrait()
+        self.show_portrait(name)
         d = args.auto_portrait_delay
 
         if d:

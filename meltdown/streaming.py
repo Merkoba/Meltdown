@@ -834,7 +834,7 @@ class StreamHandler:
                                 and (responses <= 1)
                             ):
                                 portrait_shown = True
-                                app.root.after(0, lambda: app.auto_portrait())
+                                app.root.after(0, lambda: app.auto_portrait(job.name_ai))
 
             if in_thinking_block and args.show_thinking:
                 closing_tag = "\n</think>\n"
