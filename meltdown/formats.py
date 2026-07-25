@@ -431,8 +431,8 @@ class Formats:
                         marker = "\u200b\u200b\u200b"
 
                         value = re.sub(
-                            r"^<think>\s*(.*?)\s*</think>",
-                            rf"```{thoughts}{marker}\n\1\n```",
+                            r"(?m)^[ \t]*<think>[ \t]*\n(.*?)\n[ \t]*</think>[ \t]*$",
+                            rf"```{thoughts}{marker}\n\g<1>\n```",
                             value,
                             flags=re.DOTALL,
                         )
