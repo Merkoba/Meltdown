@@ -447,6 +447,9 @@ class Formats:
                     else:
                         value = value.replace("<think>", f"{thinking}\n")
                         value = value.replace("</think>", "\n---")
+                elif key == "user":
+                    value = value.replace("<think>", "<\u200bthink>")
+                    value = value.replace("</think>", "<\u200b/think>")
 
                 if re.match(r"^#{1,6}\s", value) and (not log.endswith("\n")):
                     log += "\n\n"
