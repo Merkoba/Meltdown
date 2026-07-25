@@ -1185,7 +1185,7 @@ class App:
 
         # Place it at the top right of the application window (inside the root)
         # Using place allows it to float over the existing grid/pack layout
-        self.corner_image_label.place(relx=1.0, rely=0.0, x=-20, y=20, anchor="ne")
+        self.corner_image_label.place(relx=1.0, rely=0.0, x=0, y=0, anchor="ne")
         self.corner_image_label.lift()
 
     def hide_corner_image(self) -> None:
