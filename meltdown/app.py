@@ -18,7 +18,6 @@ from typing import Any, TYPE_CHECKING
 
 # Libraries
 import psutil  # type: ignore
-import tempfile
 import urllib.request
 from rich.console import Console
 from tkinterdnd2 import TkinterDnD  # type: ignore
@@ -1096,7 +1095,7 @@ class App:
                 name = f"mlt_img_{utils.now_int()}_{utils.random_word()}.{ext}"
                 tmp = Path(tempfile.gettempdir(), name)
 
-                with open(tmp, "wb") as f:
+                with Path(tmp).open("wb") as f:
                     f.write(data)
 
                 self.remote_images[url] = tmp
@@ -1109,13 +1108,13 @@ class App:
 
             for key, val in char_dict.items():
                 if key.lower() == ai_name.lower():
-                    for line in val["value"].splitlines():
-                        line = line.strip()
+                    for oline in val["value"].splitlines():
+                        line = oline.strip()
 
                         if not line:
                             continue
 
-                        if line.startswith("http://") or line.startswith("https://"):
+                        if line.startswith(("http://", "https://")):
                             found_custom = True
                             image_path = line
                             break
@@ -1139,7 +1138,7 @@ class App:
                 image_path = self.portrait_path
 
         if isinstance(image_path, str):
-            if image_path.startswith("http://") or image_path.startswith("https://"):
+            if image_path.startswith(("http://", "https://")):
                 image_path = download_image(image_path)
             else:
                 image_path = Path(image_path)
