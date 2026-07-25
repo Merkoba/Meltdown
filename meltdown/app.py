@@ -1169,15 +1169,21 @@ class App:
         except Exception:
             return
 
-        if (not hasattr(self, "corner_image_win")) or (not self.corner_image_win.winfo_exists()):
+        if (not hasattr(self, "corner_image_win")) or (
+            not self.corner_image_win.winfo_exists()
+        ):
             self.corner_image_win = tk.Toplevel(self.root)
             self.corner_image_win.overrideredirect(True)
             self.corner_image_win.attributes("-topmost", True)
-            self.corner_image_label = tk.Label(self.corner_image_win, bg=self.theme.background_color)
+
+            self.corner_image_label = tk.Label(
+                self.corner_image_win, bg=self.theme.background_color
+            )
+
             self.corner_image_label.pack()
 
         self.corner_image_label.configure(image=tk_img)
-        self.corner_image_label.image = tk_img
+        self.corner_image_label.image = tk_img  # type: ignore
         w = tk_img.width()
         h = tk_img.height()
         sw = self.root.winfo_screenwidth()
