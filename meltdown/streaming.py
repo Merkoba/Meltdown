@@ -41,6 +41,7 @@ from .modelcontrol import modelcontrol
 from .system_prompt import system_prompt
 from .job import Job, PromptArg
 from .fragments import fragments
+from .characters import characters
 
 ToolCallsBuffer = dict[str, dict[str, Any]]
 
@@ -831,7 +832,7 @@ class StreamHandler:
                                 portrait_shown = True
 
                                 app.root.after(
-                                    0, lambda: app.auto_portrait(job.name_ai)
+                                    0, lambda: characters.show_portrait(job.name_ai, job.characters)
                                 )
 
             if in_thinking_block and args.show_thinking:

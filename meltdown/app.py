@@ -22,6 +22,7 @@ import urllib.request
 from rich.console import Console
 from tkinterdnd2 import TkinterDnD  # type: ignore
 from tkinter import filedialog
+from PIL import Image, ImageTk
 
 # Modules
 from .utils import utils
@@ -1142,7 +1143,6 @@ class App:
         from .args import args
         from .config import config
         from .characters import characters
-        from PIL import Image, ImageTk
 
         name = name or config.name_ai
         image_path = characters.get_portrait(name)
@@ -1194,28 +1194,6 @@ class App:
             and self.corner_image_label.winfo_exists()
         ):
             self.corner_image_label.place_forget()
-
-    def auto_portrait(self, name) -> None:
-        from .args import args
-        from .characters import characters
-
-        image_path = characters.get_portrait(name)
-
-        if not image_path:
-            return
-
-        if hasattr(self, "auto_portrait_after_id") and self.auto_portrait_after_id:
-            self.root.after_cancel(self.auto_portrait_after_id)
-            self.auto_portrait_after_id = None
-
-        self.hide_corner_image()
-        self.show_corner_image(name)
-        d = args.auto_portrait_delay
-
-        if d:
-            self.auto_portrait_after_id = self.root.after(
-                d, lambda: self.hide_corner_image()
-            )
 
     def describe(self) -> None:
         from .display import display

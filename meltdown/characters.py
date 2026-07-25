@@ -4,6 +4,8 @@ from __future__ import annotations
 from pathlib import Path
 
 # Modules
+from .app import app
+from .args import args
 from .utils import utils
 from .config import config
 
@@ -13,8 +15,8 @@ class Characters:
         self.tag_start = "[["
         self.tag_end = "]]"
 
-    def parse_characters(self) -> dict[str, dict[str, str]]:
-        characters = config.get_auto("characters")
+    def parse_characters(self, characters: str = "") -> dict[str, dict[str, str]]:
+        characters = characters or config.characters
         return utils.parse_section(characters)
 
     def replace(self, text: str) -> str:
@@ -25,8 +27,8 @@ class Characters:
 
         return text
 
-    def get_portrait(self, name) -> Path | str | None:
-        char_dict = self.parse_characters()
+    def get_portrait(self, name, characters: str = "") -> Path | str | None:
+        char_dict = self.parse_characters(characters)
 
         for key, val in char_dict.items():
             if key.lower() == name.lower():
@@ -50,6 +52,25 @@ class Characters:
                 break
 
         return None
+
+    def show_portrait(self, name, characters: str = "") -> None:
+        image_path = self.get_portrait(name, characters)
+
+        if not image_path:
+            return
+
+        if hasattr(self, "auto_portrait_id") and self.auto_portrait_id:
+            app.root.after_cancel(self.auto_portrait_id)
+            self.auto_portrait_id = None
+
+        app.hide_corner_image()
+        app.show_corner_image(name)
+        d = args.auto_portrait_delay
+
+        if d:
+            self.auto_portrait_id = app.root.after(
+                d, lambda: app.hide_corner_image()
+            )
 
 
 characters = Characters()
