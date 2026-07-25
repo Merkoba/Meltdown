@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 # Standard
-from typing import Any
+from typing import Any, cast
 import re
 
 # Modules
@@ -55,15 +55,15 @@ class CharactersPrompt:
                 content = match.group(2).strip()
                 text = text[: match.start()] + text[match.end() :]
 
-            template = f"[[{name}]]{emoji}\n{content}\n"
+            template = f"[[{name}]]{emoji}\n{content}"
             new_text = f"{text}\n\n{template}"
-            new_text = utils.remove_multiple_lines(new_text).strip() + "\n"
+            new_text = utils.remove_multiple_lines(new_text).strip()
             Dialog.set_textbox(new_text)
             curr = Dialog.current()
 
             if curr and curr.textbox:
                 if hasattr(curr.textbox, "focus_end"):
-                    curr.textbox.focus_end()
+                    curr.textbox.after(50, lambda: cast(Any, curr.textbox).focus_end())
 
         Dialog.show_input(app.lang("name") + ":", do_add)
 

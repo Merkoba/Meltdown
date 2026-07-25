@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 # Standard
-from typing import Any
+from typing import Any, cast
 import re
 
 # Modules
@@ -41,22 +41,27 @@ class FragmentsPrompt:
 
             text = Dialog.get_textbox()
             content = "Add the content here.\nUsing one or multiple lines."
-            pattern = re.compile(rf'(?i)^\[\[{re.escape(name)}\]\][^\n]*\n(.*?)(?=\n\[\[|\Z)', re.DOTALL | re.MULTILINE)
+
+            pattern = re.compile(
+                rf"(?i)^\[\[{re.escape(name)}\]\][^\n]*\n(.*?)(?=\n\[\[|\Z)",
+                re.DOTALL | re.MULTILINE,
+            )
+
             match = pattern.search(text)
 
             if match:
                 content = match.group(1).strip()
-                text = text[:match.start()] + text[match.end():]
+                text = text[: match.start()] + text[match.end() :]
 
-            template = f"[[{name}]]\n{content}\n"
+            template = f"[[{name}]]\n{content}"
             new_text = f"{text}\n\n{template}"
-            new_text = utils.remove_multiple_lines(new_text).strip() + "\n"
+            new_text = utils.remove_multiple_lines(new_text).strip()
             Dialog.set_textbox(new_text)
             curr = Dialog.current()
 
             if curr and curr.textbox:
                 if hasattr(curr.textbox, "focus_end"):
-                    curr.textbox.focus_end()
+                    curr.textbox.after(50, lambda: cast(Any, curr.textbox).focus_end())
 
         Dialog.show_input(app.lang("name") + ":", do_add)
 
