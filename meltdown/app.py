@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 # Standard
-from logging import config
 import os
 import sys
 import json
@@ -1068,6 +1067,7 @@ class App:
 
     def show_portrait(self, name: str = "") -> None:
         from .args import args
+        from .config import config
         from .dialogs import Dialog, Commands
         from .characters import characters
 
