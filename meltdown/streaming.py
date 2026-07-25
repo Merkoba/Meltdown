@@ -831,7 +831,6 @@ class StreamHandler:
                             if (
                                 args.auto_portrait
                                 and (not portrait_shown)
-                                and (responses <= 1)
                             ):
                                 portrait_shown = True
 

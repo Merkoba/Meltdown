@@ -1065,6 +1065,34 @@ class App:
 
         return config.name_ai if config.name_ai else "Your Friend"
 
+    def download_image(self, url: str) -> Path | None:
+        if not hasattr(self, "remote_images"):
+            self.remote_images: dict[str, Path] = {}
+
+        if url in self.remote_images:
+            cached_path = self.remote_images[url]
+
+            if cached_path.exists():
+                return cached_path
+
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+
+            with urllib.request.urlopen(req, timeout=5) as response:
+                data = response.read()
+
+            ext = url.split(".")[-1][:4] if "." in url else "jpg"
+            name = f"mlt_img_{utils.now_int()}_{utils.random_word()}.{ext}"
+            tmp = Path(tempfile.gettempdir(), name)
+
+            with Path(tmp).open("wb") as f:
+                f.write(data)
+
+            self.remote_images[url] = tmp
+            return tmp
+        except Exception:
+            return None
+
     def show_portrait(self, name: str = "") -> None:
         from .args import args
         from .config import config
@@ -1072,35 +1100,6 @@ class App:
         from .characters import characters
 
         image_path: Path | str | None = None
-
-        if not hasattr(self, "remote_images"):
-            self.remote_images: dict[str, Path] = {}
-
-        def download_image(url: str) -> Path | None:
-            if url in self.remote_images:
-                cached_path = self.remote_images[url]
-
-                if cached_path.exists():
-                    return cached_path
-
-            try:
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-
-                with urllib.request.urlopen(req, timeout=5) as response:
-                    data = response.read()
-
-                ext = url.split(".")[-1][:4] if "." in url else "jpg"
-                name = f"mlt_img_{utils.now_int()}_{utils.random_word()}.{ext}"
-                tmp = Path(tempfile.gettempdir(), name)
-
-                with Path(tmp).open("wb") as f:
-                    f.write(data)
-
-                self.remote_images[url] = tmp
-                return tmp
-            except Exception:
-                return None
-
         name = name or config.name_ai
         image_path = characters.get_portrait(name)
 
@@ -1112,7 +1111,7 @@ class App:
 
         if isinstance(image_path, str):
             if image_path.startswith(("http://", "https://")):
-                image_path = download_image(image_path)
+                image_path = self.download_image(image_path)
             else:
                 image_path = Path(image_path)
 
@@ -1139,6 +1138,58 @@ class App:
         if dialog:
             dialog.hide()
 
+    def show_corner_image(self, name: str = "") -> None:
+        from .args import args
+        from .config import config
+        from .characters import characters
+        from PIL import Image, ImageTk
+
+        name = name or config.name_ai
+        image_path = characters.get_portrait(name)
+
+        if not image_path:
+            if args.portrait:
+                image_path = args.portrait
+            else:
+                image_path = self.portrait_path
+
+        if isinstance(image_path, str):
+            if image_path.startswith(("http://", "https://")):
+                image_path = self.download_image(image_path)
+            else:
+                image_path = Path(image_path)
+
+        if (not image_path) or (not image_path.exists()):
+            return
+
+        try:
+            img = Image.open(image_path)
+            img.thumbnail((350, 350), Image.Resampling.LANCZOS)
+            tk_img = ImageTk.PhotoImage(img)
+        except Exception:
+            return
+
+        if (not hasattr(self, "corner_image_win")) or (not self.corner_image_win.winfo_exists()):
+            self.corner_image_win = tk.Toplevel(self.root)
+            self.corner_image_win.overrideredirect(True)
+            self.corner_image_win.attributes("-topmost", True)
+            self.corner_image_label = tk.Label(self.corner_image_win, bg=self.theme.background_color)
+            self.corner_image_label.pack()
+
+        self.corner_image_label.configure(image=tk_img)
+        self.corner_image_label.image = tk_img
+        w = tk_img.width()
+        h = tk_img.height()
+        sw = self.root.winfo_screenwidth()
+        x = sw - w - 20
+        y = 20
+        self.corner_image_win.geometry(f"{w}x{h}+{x}+{y}")
+        self.corner_image_win.deiconify()
+
+    def hide_corner_image(self) -> None:
+        if hasattr(self, "corner_image_win") and self.corner_image_win.winfo_exists():
+            self.corner_image_win.withdraw()
+
     def auto_portrait(self, name) -> None:
         from .args import args
         from .characters import characters
@@ -1148,12 +1199,13 @@ class App:
         if not image_path:
             return
 
-        self.hide_portrait()
-        self.show_portrait(name)
+        self.hide_corner_image()
+        self.show_corner_image(name)
+
         d = args.auto_portrait_delay
 
         if d:
-            app.root.after(d, lambda: app.hide_portrait())
+            app.root.after(d, lambda: app.hide_corner_image())
 
     def describe(self) -> None:
         from .display import display
