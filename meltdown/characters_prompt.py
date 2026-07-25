@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 from typing import Any
+import re
 
 # Modules
 from .app import app
@@ -18,6 +19,7 @@ class CharactersPrompt:
     def write(self, maxed: bool = False) -> None:
         cmds = Commands()
         cmds.add(app.lang("cmd_info"), lambda a: self.show_info())
+        cmds.add(app.lang("cmd_add"), lambda a: self.add_character(), no_hide=True)
 
         Dialog.show_textbox(
             "characters",
@@ -31,6 +33,34 @@ class CharactersPrompt:
 
     def action(self, ans: dict[str, Any]) -> None:
         config.set("characters", ans["text"].strip())
+
+    def add_character(self) -> None:
+        def do_add(name: str) -> None:
+            if not name:
+                return
+
+            text = Dialog.get_textbox()
+            emoji = " 🫠"
+            content = "Write how this character is.\nUsing one or multiple lines."
+            pattern = re.compile(rf'(?i)^\[\[{re.escape(name)}\]\]([^\n]*)\n(.*?)(?=\n\[\[|\Z)', re.DOTALL | re.MULTILINE)
+            match = pattern.search(text)
+
+            if match:
+                emoji = match.group(1)
+                content = match.group(2).strip()
+                text = text[:match.start()] + text[match.end():]
+
+            template = f"[[{name}]]{emoji}\n{content}\n"
+            new_text = f"{text}\n\n{template}"
+            new_text = utils.remove_multiple_lines(new_text).strip() + "\n"
+            Dialog.set_textbox(new_text)
+            curr = Dialog.current()
+
+            if curr and curr.textbox:
+                if hasattr(curr.textbox, "focus_end"):
+                    curr.textbox.focus_end()
+
+        Dialog.show_input(app.lang("name") + ":", do_add)
 
     def on_right_click(self, event: Any, textbox: TextBox) -> None:
         menu = Menu()
