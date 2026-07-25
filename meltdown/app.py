@@ -1204,13 +1204,18 @@ class App:
         if not image_path:
             return
 
+        if hasattr(self, "auto_portrait_after_id") and self.auto_portrait_after_id:
+            self.root.after_cancel(self.auto_portrait_after_id)
+            self.auto_portrait_after_id = None
+
         self.hide_corner_image()
         self.show_corner_image(name)
-
         d = args.auto_portrait_delay
 
         if d:
-            app.root.after(d, lambda: app.hide_corner_image())
+            self.auto_portrait_after_id = self.root.after(
+                d, lambda: self.hide_corner_image()
+            )
 
     def describe(self) -> None:
         from .display import display
