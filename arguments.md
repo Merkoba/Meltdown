@@ -4320,6 +4320,6 @@ Action: store_true
 
 The delay for automatic portrait mode
 
-Default: 2000
+Default: 2500
 
 Type: int

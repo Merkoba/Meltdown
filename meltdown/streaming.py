@@ -832,7 +832,10 @@ class StreamHandler:
                                 portrait_shown = True
 
                                 app.root.after(
-                                    0, lambda: characters.show_portrait(job.name_ai, job.characters)
+                                    0,
+                                    lambda: characters.show_portrait(
+                                        job.name_ai, job.characters
+                                    ),
                                 )
 
             if in_thinking_block and args.show_thinking:

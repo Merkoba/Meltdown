@@ -68,9 +68,7 @@ class Characters:
         d = args.auto_portrait_delay
 
         if d:
-            self.auto_portrait_id = app.root.after(
-                d, lambda: app.hide_corner_image()
-            )
+            self.auto_portrait_id = app.root.after(d, lambda: app.hide_corner_image())
 
     def get_avatar(self, value: str) -> str | None:
         extra = characters.parse_characters()
