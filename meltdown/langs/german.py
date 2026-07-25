@@ -348,6 +348,8 @@ class LanguageGerman(Language):
         self.verb_fix = "Korrigieren"
         self.fixing = "Korrigiere"
         self.make_pdf = "PDF erstellen"
+        self.input_tokens = "Eingabe-Token"
+        self.output_tokens = "Ausgabe-Token"
         middleprev = "Mittelklick, um vorheriges zu finden"
         scroll = "Rechtsklick, um einen Schritt zu scrollen. Mausrad zum Scrollen. Mittelklick für automatisches Scrollen"
         tab_btns = "Umschalttaste + Klick zum Scrollen. Strg + Klick zum Verschieben"

@@ -356,6 +356,8 @@ class LanguageJapanese(Language):
         self.verb_fix = "修正"
         self.fixing = "修正中"
         self.make_pdf = "PDFを作成"
+        self.input_tokens = "入力トークン"
+        self.output_tokens = "出力トークン"
         middleprev = "ミドルクリックで前を検索"
         scroll = "右クリックで1ステップスクロール。ホイールでスクロール。ミドルクリックで自動スクロール"
         tab_btns = "Shiftクリックでスクロール。Ctrlクリックで移動"

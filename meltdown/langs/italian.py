@@ -348,6 +348,8 @@ class LanguageItalian(Language):
         self.verb_fix = "Correggi"
         self.fixing = "Correggendo"
         self.make_pdf = "Crea PDF"
+        self.input_tokens = "Token di input"
+        self.output_tokens = "Token di output"
         middleprev = "Clic centrale per trovare il precedente"
         scroll = "Clic destro per scorrere di un passo. Rotellina per scorrere. Clic centrale per scorrimento automatico"
         tab_btns = "Maiusc + clic per scorrere. Ctrl + clic per spostare"

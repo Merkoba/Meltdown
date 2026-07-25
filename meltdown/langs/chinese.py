@@ -346,6 +346,8 @@ class LanguageChinese(Language):
         self.verb_fix = "修复"
         self.fixing = "修复中"
         self.make_pdf = "生成 PDF"
+        self.input_tokens = "输入 Tokens"
+        self.output_tokens = "输出 Tokens"
         middleprev = "中键点击查找上一个"
         scroll = "右键点击滚动一步。滚轮滚动。中键点击自动滚动"
         tab_btns = "Shift点击滚动。Ctrl点击移动"

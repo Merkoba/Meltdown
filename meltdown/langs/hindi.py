@@ -346,6 +346,8 @@ class LanguageHindi(Language):
         self.verb_fix = "ठीक करें"
         self.fixing = "ठीक कर रहा है"
         self.make_pdf = "पीडीएफ बनाएं"
+        self.input_tokens = "इनपुट टोकन"
+        self.output_tokens = "आउटपुट टोकन"
         middleprev = "पिछला खोजने के लिए मध्य क्लिक"
         scroll = "एक कदम स्क्रॉल करने के लिए राइट क्लिक। स्क्रॉल करने के लिए व्हील। ऑटोज़्क्रोल के लिए मध्य क्लिक"
         tab_btns = "स्क्रॉल करने के लिए शिफ्ट क्लिक। स्थानांतरित करने के लिए Ctrl क्लिक"

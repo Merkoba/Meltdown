@@ -346,6 +346,8 @@ class LanguageFrench(Language):
         self.verb_fix = "Corriger"
         self.fixing = "En cours de correction"
         self.make_pdf = "Créer un PDF"
+        self.input_tokens = "Jetons d'entrée"
+        self.output_tokens = "Jetons de sortie"
         middleprev = "Clic central pour trouver le précédent"
         scroll = "Clic droit pour faire défiler d'un pas. Molette pour faire défiler. Clic central pour le défilement automatique"
         tab_btns = "Maj + clic pour faire défiler. Ctrl + clic pour déplacer"

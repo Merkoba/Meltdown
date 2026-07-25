@@ -352,6 +352,8 @@ class LanguageVietnamese(Language):
         self.verb_fix = "Sửa"
         self.fixing = "Đang sửa"
         self.make_pdf = "Tạo PDF"
+        self.input_tokens = "Token đầu vào"
+        self.output_tokens = "Token đầu ra"
         middleprev = "Nhấp chuột giữa để tìm cái trước"
         scroll = "Nhấp chuột phải để cuộn một bước. Cuộn chuột để cuộn. Nhấp chuột giữa để tự động cuộn"
         tab_btns = "Shift + nhấp để cuộn. Ctrl + nhấp để di chuyển"

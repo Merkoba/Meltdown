@@ -350,6 +350,8 @@ class LanguageIcelandic(Language):
         self.verb_fix = "Laga"
         self.fixing = "Laga"
         self.make_pdf = "Búa til PDF"
+        self.input_tokens = "Inntakslyklar"
+        self.output_tokens = "Úttakslyklar"
         middleprev = "Miðjusmella til að finna fyrri"
         scroll = "Hægrismella til að skruna eitt skref. Hjól til að skruna. Miðjusmella til að sjálfskruna"
         tab_btns = "Shift-smella til að skruna. Ctrl-smella til að færa"

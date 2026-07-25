@@ -350,6 +350,8 @@ class LanguagePolish(Language):
         self.verb_fix = "Popraw"
         self.fixing = "Poprawiam"
         self.make_pdf = "Utwórz PDF"
+        self.input_tokens = "Tokeny wejściowe"
+        self.output_tokens = "Tokeny wyjściowe"
         middleprev = "Kliknij środkowym, aby znaleźć poprzedni"
         scroll = "Kliknij prawym, aby przewinąć o krok. Kółko, aby przewinąć. Środkowy przycisk, aby przewijać automatycznie"
         tab_btns = "Shift + klik, aby przewinąć. Ctrl + klik, aby przenieść"

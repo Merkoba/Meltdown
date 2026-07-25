@@ -348,6 +348,8 @@ class LanguagePortuguese(Language):
         self.verb_fix = "Corrigir"
         self.fixing = "Corrigindo"
         self.make_pdf = "Criar PDF"
+        self.input_tokens = "Tokens de entrada"
+        self.output_tokens = "Tokens de saída"
         middleprev = "Clique do meio para encontrar anterior"
         scroll = "Clique direito para rolar um passo. Roda para rolar. Clique do meio para rolagem automática"
         tab_btns = "Shift clique para rolar. Ctrl clique para mover"

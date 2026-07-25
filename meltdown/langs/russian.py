@@ -350,6 +350,8 @@ class LanguageRussian(Language):
         self.verb_fix = "Исправить"
         self.fixing = "Исправление"
         self.make_pdf = "Создать PDF"
+        self.input_tokens = "Входные токены"
+        self.output_tokens = "Выходные токены"
         middleprev = "Средний клик для поиска предыдущего"
         scroll = "Правый клик для прокрутки на шаг. Колесико для прокрутки. Средний клик для автопрокрутки"
         tab_btns = "Shift клик для прокрутки. Ctrl клик для перемещения"

@@ -353,6 +353,8 @@ og oppdater widgetene"""
         self.verb_fix = "Fiks"
         self.fixing = "Fikser"
         self.make_pdf = "Lag PDF"
+        self.input_tokens = "Inndata-tokener"
+        self.output_tokens = "Utdata-tokener"
         self.tip_main_menu = "Åpne hovedmenyen"
         self.tip_models_menu = "Åpne modellmenyen"
         self.tip_tab_menu = """Vis fanemenyen

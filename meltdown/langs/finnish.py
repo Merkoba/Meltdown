@@ -351,6 +351,8 @@ ja päivittää widgetit"""
         self.verb_fix = "Korjaa"
         self.fixing = "Korjataan"
         self.make_pdf = "Luo PDF"
+        self.input_tokens = "Syötetokenit"
+        self.output_tokens = "Tulos-tokenit"
         self.tip_main_menu = "Avaa päävalikko"
         self.tip_models_menu = "Avaa mallivalikko"
         self.tip_tab_menu = """Näytä välilehdet-valikko

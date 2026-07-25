@@ -352,6 +352,8 @@ class LanguageIndonesian(Language):
         self.verb_fix = "Perbaiki"
         self.fixing = "Memperbaiki"
         self.make_pdf = "Buat PDF"
+        self.input_tokens = "Token Input"
+        self.output_tokens = "Token Output"
         middleprev = "Klik tengah untuk menemukan sebelumnya"
         scroll = "Klik kanan untuk menggulir satu langkah. Roda untuk menggulir. Klik tengah untuk gulir otomatis"
         tab_btns = "Shift klik untuk menggulir. Ctrl klik untuk memindahkan"

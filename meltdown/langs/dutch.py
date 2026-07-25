@@ -352,6 +352,8 @@ class LanguageDutch(Language):
         self.verb_fix = "Verbeter"
         self.fixing = "Aan het verbeteren"
         self.make_pdf = "Maak PDF"
+        self.input_tokens = "Invoer Tokens"
+        self.output_tokens = "Uitvoer Tokens"
         middleprev = "Middelklik om vorige te vinden"
         scroll = "Rechtsklik om één stap te scrollen. Muiswiel om te scrollen. Middelklik om automatisch te scrollen"
         tab_btns = "Shift-klik om te scrollen. Ctrl-klik om te verplaatsen"

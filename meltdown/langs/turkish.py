@@ -352,6 +352,8 @@ class LanguageTurkish(Language):
         self.verb_fix = "Düzelt"
         self.fixing = "Düzeltiliyor"
         self.make_pdf = "PDF Oluştur"
+        self.input_tokens = "Girdi Tokenları"
+        self.output_tokens = "Çıktı Tokenları"
         middleprev = "Öncekini bulmak için orta tıklama"
         scroll = "Bir adım kaydırmak için sağ tıkla. Tekerlek ile kaydır. Otomatik kaydırma için orta tıkla"
         tab_btns = "Kaydırmak için shift + tıkla. Taşımak için ctrl + tıkla"

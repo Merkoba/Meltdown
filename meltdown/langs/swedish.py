@@ -349,6 +349,8 @@ och uppdatera widgetarna"""
         self.verb_fix = "Fixa"
         self.fixing = "Fixar"
         self.make_pdf = "Skapa PDF"
+        self.input_tokens = "Indata-tokens"
+        self.output_tokens = "Utdata-tokens"
         self.tip_main_menu = "Öppna huvudmenyn"
         self.tip_models_menu = "Öppna modellmenyn"
         self.tip_tab_menu = """Visa flikmenyn

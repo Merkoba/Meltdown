@@ -352,6 +352,8 @@ class LanguageSwahili(Language):
         self.verb_fix = "Rekebisha"
         self.fixing = "Inarekebisha"
         self.make_pdf = "Unda PDF"
+        self.input_tokens = "Tokeni za Kuingiza"
+        self.output_tokens = "Tokeni za Kutoa"
         middleprev = "Bofya katikati kutafuta iliyopita"
         scroll = "Bofya kulia ili kusogeza hatua moja. Gurudumu kusogeza. Bofya katikati kusogeza otomatiki"
         tab_btns = "Shift bofya kusogeza. Ctrl bofya kusogeza"

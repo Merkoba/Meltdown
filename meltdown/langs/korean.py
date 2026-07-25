@@ -354,6 +354,8 @@ class LanguageKorean(Language):
         self.verb_fix = "수정"
         self.fixing = "수정 중"
         self.make_pdf = "PDF 만들기"
+        self.input_tokens = "입력 토큰"
+        self.output_tokens = "출력 토큰"
         middleprev = "가운데 클릭하여 이전 항목 찾기"
         scroll = "우클릭하여 한 단계 스크롤. 휠을 사용하여 스크롤. 가운데 클릭하여 자동 스크롤"
         tab_btns = "Shift 클릭하여 스크롤. Ctrl 클릭하여 이동"

@@ -351,6 +351,8 @@ og opdater widgets"""
         self.verb_fix = "Ret"
         self.fixing = "Retter"
         self.make_pdf = "Opret PDF"
+        self.input_tokens = "Input-tokens"
+        self.output_tokens = "Output-tokens"
         self.tip_main_menu = "Open the main menu"
         self.tip_models_menu = "Open the model menu"
         self.tip_tab_menu = """Show the tabs menu
