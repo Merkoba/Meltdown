@@ -72,5 +72,18 @@ class Characters:
                 d, lambda: app.hide_corner_image()
             )
 
+    def get_avatar(self, value: str) -> str | None:
+        extra = characters.parse_characters()
+        extra_lower = {k.lower(): k for k in extra}
+        value_lower = value.lower()
+
+        if value_lower in extra_lower:
+            original_key = extra_lower[value_lower]
+
+            if extra[original_key].get("extra"):
+                return extra[original_key]["extra"]
+
+        return None
+
 
 characters = Characters()

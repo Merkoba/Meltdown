@@ -435,19 +435,11 @@ class Config:
             elif key in ("name_user", "name_ai"):
                 from .characters import characters
 
-                extra = characters.parse_characters()
-                extra_lower = {k.lower(): k for k in extra}
-                value_lower = value.lower()
+                avatar = characters.get_avatar(value)
 
-                if value_lower in extra_lower:
-                    original_key = extra_lower[value_lower]
-
-                    if extra[original_key].get("extra"):
-                        avatar_key = (
-                            "avatar_user" if key == "name_user" else "avatar_ai"
-                        )
-
-                        self.set(avatar_key, extra[original_key]["extra"])
+                if avatar:
+                    avatar_key = "avatar_user" if key == "name_user" else "avatar_ai"
+                    self.set(avatar_key, avatar)
 
         return True
 

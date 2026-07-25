@@ -6,6 +6,7 @@ from typing import Any
 # Modules
 from .args import args
 from .config import config
+from .characters import characters
 
 PromptArg = dict[str, Any]
 
@@ -43,8 +44,9 @@ class Job:
         self.append = prompt.get("append") or None
         self.title = prompt.get("title") or ""
         self.name_ai = prompt.get("name_ai") or config.name_ai
-        self.avatar_ai = prompt.get("avatar_ai") or config.avatar_ai
         self.characters = prompt.get("characters") or config.characters
+        avatar = characters.get_avatar(self.name_ai)
+        self.avatar_ai = prompt.get("avatar_ai") or avatar or config.avatar_ai
         history = prompt.get("history")
 
         if history == None:
