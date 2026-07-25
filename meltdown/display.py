@@ -2010,5 +2010,21 @@ class Display:
         if text:
             inputcontrol.submit(new_tab_id, text)
 
+    def get_ai_responses(self, tab_id: str | None = None) -> list[str]:
+        tabconvo = self.get_tab_convo(tab_id)
+
+        if not tabconvo:
+            return []
+
+        responses = []
+
+        for item in tabconvo.convo.items:
+            if item.is_image:
+                continue
+
+            responses.append(item.ai)
+
+        return responses
+
 
 display = Display()

@@ -658,6 +658,7 @@ class StreamHandler:
         tool_call_logged = False
         process_count = self.models.next_debug_count("process_stream")
         portrait_shown = False
+        responses = len(display.get_ai_responses(tab_id))
 
         self.models.debug_print(
             f"process_stream start count={process_count} tab={tab_id} "
@@ -827,7 +828,7 @@ class StreamHandler:
                             print_buffer()
                             buffer_date = now
 
-                            if args.auto_portrait and (not portrait_shown):
+                            if args.auto_portrait and (not portrait_shown) and (responses <= 1):
                                 portrait_shown = True
                                 app.root.after(0, lambda: app.auto_portrait())
 
