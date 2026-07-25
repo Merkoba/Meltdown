@@ -430,9 +430,17 @@ class Formats:
                         thoughts = utils.slug(app.lang("thoughts"))
                         marker = "\u200b\u200b\u200b"
 
+                        def thought_replacer(match):
+                            content = match.group(1)
+                            # Inject a zero-width space to break downstream div parsing
+                            # while rendering perfectly normal in the UI.
+                            content = content.replace("<think>", "<\u200bthink>")
+                            content = content.replace("</think>", "<\u200b/think>")
+                            return f"```{thoughts}{marker}\n{content}\n```"
+
                         value = re.sub(
                             r"(?m)^[ \t]*<think>[ \t]*\n(.*?)\n[ \t]*</think>[ \t]*$",
-                            rf"```{thoughts}{marker}\n\g<1>\n```",
+                            thought_replacer,
                             value,
                             flags=re.DOTALL,
                         )
