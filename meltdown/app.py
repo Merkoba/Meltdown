@@ -1100,9 +1100,8 @@ class App:
         from .dialogs import Dialog, Commands
         from .characters import characters
 
-        image_path: Path | str | None = None
         name = name or config.name_ai
-        image_path = characters.get_portrait(name)
+        image_path: Path | str | None = characters.get_portrait(name)
 
         if not image_path:
             if args.portrait:
@@ -1139,7 +1138,7 @@ class App:
         if dialog:
             dialog.hide()
 
-    def show_corner_image(self, image_path: str = "") -> None:
+    def show_corner_image(self, image_path: Path | str | None = None) -> None:
         if not image_path:
             return
 

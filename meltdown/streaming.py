@@ -418,6 +418,7 @@ class StreamHandler:
         response_models: set[str] = set()
         last_error: BaseException | None = None
         current_model = model
+        output_tokens = 0
 
         for current_model in models_to_try:
             if stop_event.is_set():
@@ -510,8 +511,8 @@ class StreamHandler:
                     continue
 
                 try:
-                    ans, start_gen, response_models, output_tokens = self.process_stream(
-                        output, job, stop_event, messages
+                    ans, start_gen, response_models, output_tokens = (
+                        self.process_stream(output, job, stop_event, messages)
                     )
 
                     success = True
@@ -632,7 +633,7 @@ class StreamHandler:
         iteration: int = 0,
         is_nested: bool = False,
         clear_on_first_token: bool = False,
-    ) -> tuple[str, float, set[str]]:
+    ) -> tuple[str, float, set[str], int]:
         from litellm.exceptions import (
             InternalServerError,
             NotFoundError,
@@ -709,18 +710,12 @@ class StreamHandler:
             if len(tokens) <= 5:
                 return
 
-            if (
-                job.portrait
-                and args.auto_portrait
-                and (not portrait_shown)
-            ):
+            if job.portrait and args.auto_portrait and (not portrait_shown):
                 portrait_shown = True
 
                 app.root.after(
                     0,
-                    lambda: characters.show_portrait(
-                        job.name_ai, job.portrait
-                    ),
+                    lambda: characters.show_portrait(job.name_ai, job.portrait),
                 )
 
         def append_to_buffer(new_token: str) -> None:

@@ -981,7 +981,7 @@ class ToolHandler:
 
                 response = completion(**gen_config, timeout=args.stream_timeout)
 
-                ans, _start_gen, response_models_nested = (
+                ans, _start_gen, response_models_nested, _output_tokens = (
                     self.models.stream_handler.process_stream(
                         response,
                         job,

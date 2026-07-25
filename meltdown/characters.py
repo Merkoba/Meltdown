@@ -53,7 +53,7 @@ class Characters:
 
         return None
 
-    def show_portrait(self, name, portrait: str = "") -> None:
+    def show_portrait(self, name, portrait: Path | str | None = None) -> None:
         if not portrait:
             return
 
