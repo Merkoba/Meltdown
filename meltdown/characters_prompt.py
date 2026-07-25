@@ -42,13 +42,18 @@ class CharactersPrompt:
             text = Dialog.get_textbox()
             emoji = " 🫠"
             content = "Write how this character is.\nUsing one or multiple lines."
-            pattern = re.compile(rf'(?i)^\[\[{re.escape(name)}\]\]([^\n]*)\n(.*?)(?=\n\[\[|\Z)', re.DOTALL | re.MULTILINE)
+
+            pattern = re.compile(
+                rf"(?i)^\[\[{re.escape(name)}\]\]([^\n]*)\n(.*?)(?=\n\[\[|\Z)",
+                re.DOTALL | re.MULTILINE,
+            )
+
             match = pattern.search(text)
 
             if match:
                 emoji = match.group(1)
                 content = match.group(2).strip()
-                text = text[:match.start()] + text[match.end():]
+                text = text[: match.start()] + text[match.end() :]
 
             template = f"[[{name}]]{emoji}\n{content}\n"
             new_text = f"{text}\n\n{template}"
