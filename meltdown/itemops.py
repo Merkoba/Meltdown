@@ -318,7 +318,10 @@ class ItemOps:
             parts.append(f"{app.lang('detail_history')}: {item.history}")
 
         if item.input_tokens:
-            parts.append(f"Input Tokens: {item.input_tokens}")
+            parts.append(f"{app.lang('input_tokens')}: {item.input_tokens}")
+
+        if item.output_tokens:
+            parts.append(f"{app.lang('output_tokens')}: {item.output_tokens}")
 
         if item.max_tokens is not None:
             parts.append(f"{app.lang('max_tokens')}: {item.max_tokens}")

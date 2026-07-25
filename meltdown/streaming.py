@@ -510,7 +510,7 @@ class StreamHandler:
                     continue
 
                 try:
-                    ans, start_gen, response_models = self.process_stream(
+                    ans, start_gen, response_models, output_tokens = self.process_stream(
                         output, job, stop_event, messages
                     )
 
@@ -594,10 +594,10 @@ class StreamHandler:
             )
 
             if tokens_per_second is not None:
-                try:
-                    convo_item.tokens_per_second = tokens_per_second
-                except Exception:
-                    pass
+                convo_item.tokens_per_second = tokens_per_second
+
+            if output_tokens:
+                convo_item.output_tokens = output_tokens
 
             if not job.background:
                 tabconvo.convo.update()
@@ -699,6 +699,34 @@ class StreamHandler:
                     return
 
             tokens.append(new_token)
+
+        def check_portrait() -> None:
+            nonlocal portrait_shown
+
+            if in_thinking_block:
+                return
+
+            if len(tokens) <= 5:
+                return
+
+            if (
+                job.portrait
+                and args.auto_portrait
+                and (not portrait_shown)
+            ):
+                portrait_shown = True
+
+                app.root.after(
+                    0,
+                    lambda: characters.show_portrait(
+                        job.name_ai, job.portrait
+                    ),
+                )
+
+        def append_to_buffer(new_token: str) -> None:
+            add_token(new_token)
+            buffer.append(new_token)
+            check_portrait()
 
         try:
             for chunk in output:
@@ -820,32 +848,16 @@ class StreamHandler:
                             c_token = token.lstrip()
                             token_printed = True
 
-                        add_token(c_token)
-                        buffer.append(c_token)
+                        append_to_buffer(c_token)
                         now = utils.now()
 
                         if (now - buffer_date) >= args.delay:
                             print_buffer()
                             buffer_date = now
 
-                            if (
-                                job.portrait
-                                and args.auto_portrait
-                                and (not portrait_shown)
-                            ):
-                                portrait_shown = True
-
-                                app.root.after(
-                                    0,
-                                    lambda: characters.show_portrait(
-                                        job.name_ai, job.portrait
-                                    ),
-                                )
-
             if in_thinking_block and args.show_thinking:
                 closing_tag = "\n</think>\n"
-                add_token(closing_tag)
-                buffer.append(closing_tag)
+                append_to_buffer(closing_tag)
 
             if not args.show_thinking:
                 remaining, in_literal_thinking_block, literal_thinking_pending = (
@@ -858,8 +870,7 @@ class StreamHandler:
                 )
 
                 if remaining:
-                    add_token(remaining)
-                    buffer.append(remaining)
+                    append_to_buffer(remaining)
 
             if tool_calls_buffer and has_tool_calls and (not broken):
                 self.models.debug_print(
@@ -981,7 +992,7 @@ class StreamHandler:
             f"tool_calls={len(tool_calls_buffer)} broken={broken}"
         )
 
-        return "".join(tokens), first_token_time, response_models
+        return "".join(tokens), first_token_time, response_models, len(tokens)
 
     def parse_tool_calls(self, delta: Any, tool_calls_buffer: ToolCallsBuffer) -> bool:
         has_new = False

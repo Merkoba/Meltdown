@@ -358,6 +358,8 @@ class LanguageEnglish(Language):
         self.verb_fix = "Fix"
         self.fixing = "Fixing"
         self.make_pdf = "Make PDF"
+        self.input_tokens = "Input Tokens"
+        self.output_tokens = "Output Tokens"
         middleprev = "Middle click to find previous"
         scroll = "Right click to scroll one step. Wheel to scroll. Middle click to autoscroll"
         tab_btns = "Shift click to scroll. Ctrl click to move"

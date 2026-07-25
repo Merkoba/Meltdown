@@ -42,6 +42,7 @@ class Item:
             append=data.get("append", None),
             tokens_per_second=data.get("tokens_per_second", None),
             input_tokens=data.get("input_tokens", None),
+            output_tokens=data.get("output_tokens", None),
             show_prompt=data.get("show_prompt", True),
             skip_history=data.get("skip_history", False),
             is_image=data.get("is_image", False),
@@ -67,6 +68,7 @@ class Item:
         append: str | None,
         tokens_per_second: float | None,
         input_tokens: int | None = None,
+        output_tokens: int | None = None,
         show_prompt: bool = True,
         skip_history: bool = False,
         is_image: bool = False,
@@ -93,6 +95,7 @@ class Item:
         self.append = append
         self.tokens_per_second = tokens_per_second
         self.input_tokens = input_tokens
+        self.output_tokens = output_tokens
         self.show_prompt = show_prompt
         self.skip_history = skip_history
         self.is_image = is_image
@@ -117,6 +120,7 @@ class Item:
             "append": self.append,
             "tokens_per_second": self.tokens_per_second,
             "input_tokens": self.input_tokens,
+            "output_tokens": self.output_tokens,
             "show_prompt": self.show_prompt,
             "skip_history": self.skip_history,
             "is_image": self.is_image,
