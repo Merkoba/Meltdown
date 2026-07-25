@@ -707,7 +707,7 @@ class StreamHandler:
             if in_thinking_block:
                 return
 
-            if len(tokens) <= 5:
+            if len(tokens) <= 3:
                 return
 
             if job.portrait and args.auto_portrait and (not portrait_shown):

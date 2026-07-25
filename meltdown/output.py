@@ -1640,7 +1640,10 @@ class Output(tk.Text):
                 break
 
         if widget_above:
-            left = "\n\n"
+            if self.last_characters(1) == "\n":
+                left = "\n"
+            else:
+                left = "\n\n"
         elif len(self.get_text()):
             last_chars = self.last_characters(2).strip(" ")
 
