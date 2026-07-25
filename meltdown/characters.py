@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+from typing import Any
 from pathlib import Path
 
 # Modules
@@ -53,7 +54,7 @@ class Characters:
 
         return None
 
-    def show_portrait(self, name, portrait: Path | str | None = None) -> None:
+    def show_portrait(self, name, portrait: Any | Path | str | None = None) -> None:
         if not portrait:
             return
 

@@ -48,7 +48,7 @@ class Job:
         avatar = characters.get_avatar(self.name_ai, self.characters)
         self.avatar_ai = prompt.get("avatar_ai") or avatar or config.avatar_ai
         portrait = characters.get_portrait(self.name_ai, self.characters)
-        self.portrait = str(prompt.get("portrait")) or portrait or ""
+        self.portrait = prompt.get("portrait") or portrait or ""
         history = prompt.get("history")
 
         if history == None:

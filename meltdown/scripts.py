@@ -42,9 +42,10 @@ class MeltdownAPI:
 
         return tabconvo.convo
 
-    def __init__(self, app_instance: Any, name: str) -> None:
+    def __init__(self, app_instance: Any, name: str, argument: str = "") -> None:
         self.tab_id = display.current_tab
         self.name = name
+        self.argument = argument
 
     def logs_dir(self) -> str:
         """Get the absolute path to the logs directory, suitable for storing text logs."""
@@ -657,6 +658,7 @@ class Scripts:
             methods_code += f'    def {name}({params_str}):\n        return self._call("{name}", **{kwargs_str})\n\n'
 
         return f"""import sys
+import os
 import json
 import importlib.util
 
@@ -668,6 +670,7 @@ class MeltdownAPI:
         self.f_out = sys.stdout
         self.f_in = sys.stdin
         sys.stdout = sys.stderr
+        self.argument = os.environ.get("MELTDOWN_SCRIPT_ARG", "")
 
     def _call(self, method, **kwargs):
         req = json.dumps({{"method": method, "kwargs": kwargs}})
@@ -707,6 +710,13 @@ if __name__ == "__main__":
 """
 
     def run(self, name: str) -> None:
+        parts = name.strip().split(maxsplit=1)
+
+        if not parts:
+            return
+
+        name = parts[0]
+        argument = parts[1] if len(parts) > 1 else ""
         script_path = self.get_script_path(name)
 
         if not script_path:
@@ -721,11 +731,12 @@ if __name__ == "__main__":
             display.print(f"Script `{name}` not found.", do_format=True)
             return
 
-        api = MeltdownAPI(app, name)
+        api = MeltdownAPI(app, name, argument)
         self.stop_script(api.tab_id)
         flake_path = script_path.parent / "flake.nix"
         shell_path = script_path.parent / "shell.nix"
         clean_env = os.environ.copy()
+        clean_env["MELTDOWN_SCRIPT_ARG"] = argument
         proxy_path = Path(app.here) / "exportable" / "meltdown_proxy.py"
 
         if not hasattr(self, "proxy_created") or not proxy_path.exists():
@@ -994,6 +1005,12 @@ if __name__ == "__main__":
         models.stream(prompt_data)
 
     def open(self, name: str) -> None:
+        parts = name.strip().split(maxsplit=1)
+
+        if not parts:
+            return
+
+        name = parts[0]
         script_path = self.get_script_path(name)
 
         if not script_path:
