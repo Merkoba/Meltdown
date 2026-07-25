@@ -995,7 +995,9 @@ class Markdown:
                 if m:
                     clean_text = clean_text.replace(m, "")
 
-            if clean_text.strip() or (after_idx >= int(self.widget.index("end - 1c").split(".")[0])):
+            if clean_text.strip() or (
+                after_idx >= int(self.widget.index("end - 1c").split(".")[0])
+            ):
                 self.widget_insert("snippets", f"{after_idx}.0", "\n")
 
         return len(matches) > 0, num_lines
