@@ -430,7 +430,7 @@ class Formats:
                         thoughts = utils.slug(app.lang("thoughts"))
                         marker = "\u200b\u200b\u200b"
 
-                        def thought_replacer(match):
+                        def thought_replacer(match, thoughts=thoughts, marker=marker):
                             content = match.group(1)
                             # Inject a zero-width space to break downstream div parsing
                             # while rendering perfectly normal in the UI.
