@@ -18,6 +18,8 @@ from typing import Any, TYPE_CHECKING
 
 # Libraries
 import psutil  # type: ignore
+import tempfile
+import urllib.request
 from rich.console import Console
 from tkinterdnd2 import TkinterDnD  # type: ignore
 from tkinter import filedialog
@@ -1067,13 +1069,82 @@ class App:
     def show_portrait(self) -> None:
         from .args import args
         from .dialogs import Dialog, Commands
+        from .config import config
+        from .characters import characters
 
-        if args.portrait:
-            image_path = Path(args.portrait)
-        else:
-            image_path = self.portrait_path
+        image_path: Path | str | None = None
+        found_custom = False
+        ai_name = config.name_ai
 
-        if not image_path.exists():
+        if not hasattr(self, "remote_images"):
+            self.remote_images: dict[str, Path] = {}
+
+        def download_image(url: str) -> Path | None:
+            if url in self.remote_images:
+                cached_path = self.remote_images[url]
+
+                if cached_path.exists():
+                    return cached_path
+
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+
+                with urllib.request.urlopen(req, timeout=5) as response:
+                    data = response.read()
+
+                ext = url.split(".")[-1][:4] if "." in url else "jpg"
+                name = f"mlt_img_{utils.now_int()}_{utils.random_word()}.{ext}"
+                tmp = Path(tempfile.gettempdir(), name)
+
+                with open(tmp, "wb") as f:
+                    f.write(data)
+
+                self.remote_images[url] = tmp
+                return tmp
+            except Exception:
+                return None
+
+        if ai_name:
+            char_dict = characters.parse_characters()
+
+            for key, val in char_dict.items():
+                if key.lower() == ai_name.lower():
+                    for line in val["value"].splitlines():
+                        line = line.strip()
+
+                        if not line:
+                            continue
+
+                        if line.startswith("http://") or line.startswith("https://"):
+                            found_custom = True
+                            image_path = line
+                            break
+
+                        try:
+                            p = Path(line).expanduser()
+
+                            if p.is_file():
+                                found_custom = True
+                                image_path = p
+                                break
+                        except Exception:
+                            pass
+
+                    break
+
+        if not found_custom:
+            if args.portrait:
+                image_path = args.portrait
+            else:
+                image_path = self.portrait_path
+
+        if isinstance(image_path, str):
+            if image_path.startswith("http://") or image_path.startswith("https://"):
+                image_path = download_image(image_path)
+            else:
+                image_path = Path(image_path)
+
+        if (not image_path) or (not image_path.exists()):
             return
 
         cmds = Commands()
