@@ -11,6 +11,14 @@ def main(api):
     api.prompt("How are you?")
 ```
 
+You can pass an argument string like:
+
+`/script sum 2 + 2`
+
+`/script greet Joe`
+
+In the script you can access `api.argument`
+
 ---
 
 ## Functions

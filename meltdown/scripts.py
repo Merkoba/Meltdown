@@ -926,6 +926,10 @@ if __name__ == "__main__":
             text += "def main(api):\n"
             text += '    api.prompt("How are you?")\n'
             text += "```\n\n"
+            text += "You can pass an argument string like:\n\n"
+            text += "`/script sum 2 + 2`\n\n"
+            text += "`/script greet Joe`\n\n"
+            text += "In the script you can access `api.argument`\n\n"
             text += "---\n\n"
             text += "## Functions\n\n"
             text += "Here are the available functions you can use in your scripts:\n\n"
