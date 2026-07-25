@@ -480,6 +480,8 @@ class Args:
         self.snippets_wheel_horizontal_amount = 1
         self.hard_autoscroll = False
         self.show_files = True
+        self.auto_portrait = False
+        self.auto_portrait_delay = 2000
 
     def parse(self) -> None:
         self.fill_functions()
@@ -943,6 +945,8 @@ class Args:
             "open_log",
             "hard_autoscroll",
             "auto_scroll_response",
+            "auto_portrait",
+            "auto_portrait_delay",
         ]
 
         for n_item in normals:

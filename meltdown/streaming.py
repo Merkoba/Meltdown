@@ -657,6 +657,7 @@ class StreamHandler:
         max_tokens_reached = False
         tool_call_logged = False
         process_count = self.models.next_debug_count("process_stream")
+        portrait_shown = False
 
         self.models.debug_print(
             f"process_stream start count={process_count} tab={tab_id} "
@@ -825,6 +826,10 @@ class StreamHandler:
                         if (now - buffer_date) >= args.delay:
                             print_buffer()
                             buffer_date = now
+
+                            if args.auto_portrait and (not portrait_shown):
+                                portrait_shown = True
+                                app.root.after(0, lambda: app.auto_portrait())
 
             if in_thinking_block and args.show_thinking:
                 closing_tag = "\n</think>\n"

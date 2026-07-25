@@ -206,6 +206,7 @@ class Dialog:
         on_hide: Action | None = None,
         vertical_buttons: bool = False,
         docked: bool = False,
+        id_: str = "",
     ) -> None:
         from .menus import Menu
 
@@ -218,6 +219,7 @@ class Dialog:
             on_hide=on_hide,
             vertical_buttons=vertical_buttons,
             docked=docked,
+            id_=id_,
         )
 
         # ------

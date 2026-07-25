@@ -1151,8 +1151,31 @@ class App:
         cmds.add(app.lang("cmd_ok"), lambda a: None)
 
         Dialog.show_dialog(
-            self.get_name(), image=image_path, image_width=350, commands=cmds
+            self.get_name(),
+            image=image_path,
+            image_width=350,
+            commands=cmds,
+            id_="portrait_dialog",
         )
+
+    def hide_portrait(self) -> None:
+        from .dialogs import Dialog
+
+        dialog = Dialog.get_by_id("portrait_dialog")
+        
+        if dialog:
+            dialog.hide()
+
+    def auto_portrait(self) -> None:
+        from .args import args
+
+        self.hide_portrait()
+        self.show_portrait()
+        
+        d = args.auto_portrait_delay
+
+        if d:
+            app.root.after(d, lambda: app.hide_portrait())
 
     def describe(self) -> None:
         from .display import display
@@ -1421,6 +1444,5 @@ class App:
             title = app.lang("save_file")
 
         return self.file_dialog_single(title, initial_dir, mode="save")
-
 
 app = App()

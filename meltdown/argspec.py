@@ -2794,3 +2794,15 @@ A signals file can look like this:
             action="store_false",
             info="Don't format the streaming output",
         )
+
+        self.add_argument(
+            "auto_portrait",
+            action="store_true",
+            info="Enable automatic portrait mode",
+        )
+
+        self.add_argument(
+            "auto_portrait_delay",
+            type=int,
+            info="The delay for automatic portrait mode",
+        )
