@@ -122,6 +122,7 @@ One of these is automatically added to the system prompt if the AI name matches.
 You can optionally add an emoji or text after the closing bracket (e.g. [[bob]] 🥳) to automatically use it as the avatar when that character is set.
 
 If a local or remote path is provided at any line in the description, it will be used as the portrait for that character.
+Multiple portrait images can be defined, one on each line, and one will be randomly selected each time.
 """
 
         Dialog.show_msgbox(app.lang("title_information"), information)
