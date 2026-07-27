@@ -51,6 +51,10 @@ class Characters:
 
                         if p.is_file():
                             choices.append(p)
+                        elif p.is_dir():
+                            for f in p.iterdir():
+                                if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png"):
+                                    choices.append(f)
                     except Exception:
                         pass
 
