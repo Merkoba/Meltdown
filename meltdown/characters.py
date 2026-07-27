@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import random
 from typing import Any
 from pathlib import Path
 
@@ -33,6 +34,8 @@ class Characters:
 
         for key, val in char_dict.items():
             if key.lower() == name.lower():
+                choices = []
+
                 for oline in val["value"].splitlines():
                     line = oline.strip()
 
@@ -40,15 +43,19 @@ class Characters:
                         continue
 
                     if line.startswith(("http://", "https://")):
-                        return line
+                        choices.append(line)
+                        continue
 
                     try:
                         p = Path(line).expanduser()
 
                         if p.is_file():
-                            return p
+                            choices.append(p)
                     except Exception:
                         pass
+
+                if choices:
+                    return random.choice(choices)
 
                 break
 
