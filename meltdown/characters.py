@@ -29,13 +29,12 @@ class Characters:
 
         return text
 
-    def get_portrait(self, name, characters: str = "") -> Path | str | None:
+    def get_portraits(self, name: str, characters: str = "") -> list[Path | str] | None:
         char_dict = self.parse_characters(characters)
+        choices = []
 
         for key, val in char_dict.items():
             if key.lower() == name.lower():
-                choices = []
-
                 for oline in val["value"].splitlines():
                     line = oline.strip()
 
@@ -60,10 +59,13 @@ class Characters:
                     except Exception:
                         pass
 
-                if choices:
-                    return random.choice(choices)
+        return choices if choices else None
 
-                break
+    def get_portrait(self, name, characters: str = "") -> Path | str | None:
+        choices = self.get_portraits(name, characters)
+
+        if choices:
+            return random.choice(choices)
 
         return None
 
@@ -94,6 +96,18 @@ class Characters:
                 return extra[original_key]["extra"]
 
         return None
+
+    def get_section(self, characters: str, name: str) -> str | None:
+        section = utils.get_section(characters, name)
+
+        if section:
+            oportraits = self.get_portraits(name, characters)
+            portraits = list(map(str, oportraits)) if oportraits else []
+            section_lines = section.splitlines()
+            section_lines = [line for line in section_lines if line.strip() not in portraits]
+            section = "\n".join(section_lines)
+
+        return section
 
 
 characters = Characters()

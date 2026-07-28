@@ -108,7 +108,7 @@ class StreamHandler:
         messages: list[dict[str, Any]] = []
         system = system_prompt.get_system(prompt_text, job.system)
         messages.append({"role": "system", "content": system})
-        character = utils.get_section(job.characters, job.name_ai)
+        character = characters.get_section(job.characters, job.name_ai)
 
         if character:
             character = fragments.replace(character)
