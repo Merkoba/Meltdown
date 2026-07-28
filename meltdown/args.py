@@ -481,7 +481,7 @@ class Args:
         self.hard_autoscroll = False
         self.show_files = True
         self.auto_portrait = True
-        self.auto_portrait_delay = 2500
+        self.auto_portrait_delay = 3000
 
     def parse(self) -> None:
         self.fill_functions()
