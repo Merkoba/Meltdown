@@ -4306,13 +4306,11 @@ Action: store_false
 
 ---
 
-### auto-portrait
+### no-auto-portrait
 
-Enable automatic portrait mode
+Disable automatic portrait mode
 
-Default: False
-
-Action: store_true
+Action: store_false
 
 ---
 
