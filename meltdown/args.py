@@ -480,7 +480,7 @@ class Args:
         self.snippets_wheel_horizontal_amount = 1
         self.hard_autoscroll = False
         self.show_files = True
-        self.auto_portrait = False
+        self.auto_portrait = True
         self.auto_portrait_delay = 2500
 
     def parse(self) -> None:
@@ -617,6 +617,7 @@ class Args:
             ("no_pdf_feedback", "pdf_feedback"),
             ("no_show_files", "show_files"),
             ("no_format_streaming", "format_streaming"),
+            ("no_auto_portrait", "auto_portrait"),
         ]
 
         for r_item in other_name:
@@ -945,7 +946,6 @@ class Args:
             "open_log",
             "hard_autoscroll",
             "auto_scroll_response",
-            "auto_portrait",
             "auto_portrait_delay",
         ]
 

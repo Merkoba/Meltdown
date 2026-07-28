@@ -2796,9 +2796,9 @@ A signals file can look like this:
         )
 
         self.add_argument(
-            "auto_portrait",
-            action="store_true",
-            info="Enable automatic portrait mode",
+            "no_auto_portrait",
+            action="store_false",
+            info="Disable automatic portrait mode",
         )
 
         self.add_argument(
