@@ -105,9 +105,11 @@ class Characters:
             oportraits = self.get_portraits(name, characters)
             portraits = list(map(str, oportraits)) if oportraits else []
             section_lines = section.splitlines()
+
             section_lines = [
                 line for line in section_lines if line.strip() not in portraits
             ]
+
             section = "\n".join(section_lines)
 
         return section
