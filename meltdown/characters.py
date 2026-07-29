@@ -115,7 +115,7 @@ class Characters:
 
         return section
 
-    def reveal_portrait(self, name: str | None = None, last: bool = False) -> None:
+    def reveal_portrait(self, name: str = "", last: bool = False) -> None:
         if last:
             tabconvo = display.get_tab_convo()
 
@@ -126,6 +126,13 @@ class Characters:
                 return
 
             last_message = tabconvo.convo.items[-1]
+
+            if not last_message:
+                return
+
+            if not last_message.name_ai:
+                return
+
             name = last_message.name_ai
 
         if not name:
