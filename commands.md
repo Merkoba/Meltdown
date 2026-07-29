@@ -1635,3 +1635,9 @@ You can provide a file name. You can use 'last'
 ### showportrait
 
 Show the portrait of the character in the corner
+
+---
+
+### lastportrait
+
+Show the portrait of the character from the last message
