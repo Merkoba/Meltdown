@@ -10,6 +10,7 @@ from .app import app
 from .args import args
 from .utils import utils
 from .config import config
+from .display import display
 
 
 class Characters:
@@ -114,8 +115,22 @@ class Characters:
 
         return section
 
-    def reveal_portrait(self) -> None:
-        name = config.get("name_ai")
+    def reveal_portrait(self, name: str | None = None, last: bool = False) -> None:
+        if last:
+            tabconvo = display.get_tab_convo()
+
+            if not tabconvo:
+                return
+
+            if not tabconvo.convo.items:
+                return
+
+            last_message = tabconvo.convo.items[-1]
+            name = last_message.name_ai
+
+        if not name:
+            name = config.get("name_ai")
+
         portraits = self.get_portraits(name)
 
         if not portraits:

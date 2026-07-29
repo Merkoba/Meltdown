@@ -1845,7 +1845,14 @@ class CommandSpec:
         self.add_cmd(
             "showportrait",
             "Show the portrait of the character in the corner",
-            lambda a=None: characters.reveal_portrait(),
+            lambda a=None: characters.reveal_portrait(name=a),
+            type=str,
+        )
+
+        self.add_cmd(
+            "lastportrait",
+            "Show the portrait of the character from the last message",
+            lambda a=None: characters.reveal_portrait(last=True),
         )
 
 
