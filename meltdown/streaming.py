@@ -704,6 +704,9 @@ class StreamHandler:
         def check_portrait() -> None:
             nonlocal portrait_shown
 
+            if job.background:
+                return
+
             if in_thinking_block:
                 return
 
