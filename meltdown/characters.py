@@ -18,7 +18,7 @@ class Characters:
         self.tag_end = "]]"
 
     def parse_characters(self, characters: str = "") -> dict[str, dict[str, str]]:
-        characters = characters or config.characters
+        characters = characters or config.get("characters")
         return utils.parse_section(characters)
 
     def replace(self, text: str) -> str:
@@ -70,7 +70,7 @@ class Characters:
 
         return None
 
-    def show_portrait(self, name, portrait: Any | Path | str | None = None) -> None:
+    def show_portrait(self, portrait: Any | Path | str | None = None) -> None:
         if not portrait:
             return
 
@@ -113,6 +113,16 @@ class Characters:
             section = "\n".join(section_lines)
 
         return section
+
+    def reveal_portrait(self) -> None:
+        name = config.get("name_ai")
+        portraits = self.get_portraits(name)
+
+        if not portraits:
+            return
+
+        portrait = random.choice(portraits)
+        self.show_portrait(portrait)
 
 
 characters = Characters()

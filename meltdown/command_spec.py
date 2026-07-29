@@ -39,6 +39,7 @@ from .next import next_fns
 from .tooltools import tooltools
 from .scripts import scripts
 from .listfiles import listfiles
+from .characters import characters
 
 
 class DuplicateCommandError(Exception):
@@ -1839,6 +1840,12 @@ class CommandSpec:
             lambda a=None: logs.make_pdf(name=a),
             extra=self.state_info,
             type=str,
+        )
+
+        self.add_cmd(
+            "showportrait",
+            "Show the portrait of the character in the corner",
+            lambda a=None: characters.reveal_portrait(),
         )
 
 

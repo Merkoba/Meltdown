@@ -718,7 +718,7 @@ class StreamHandler:
 
                 app.root.after(
                     0,
-                    lambda: characters.show_portrait(job.name_ai, job.portrait),
+                    lambda: characters.show_portrait(job.portrait),
                 )
 
         def append_to_buffer(new_token: str) -> None:

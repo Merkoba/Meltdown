@@ -1629,3 +1629,9 @@ List all available session files
 Make a PDF document of the current conversation and save it to the documents folder
 
 You can provide a file name. You can use 'last'
+
+---
+
+### showportrait
+
+Show the portrait of the character in the corner
