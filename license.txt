@@ -1,0 +1,17 @@
+Pricing & Licensing
+
+Personal & K-12 Educational Use: Meltdown is completely free for individuals to use on their personal machines for hobbies, self-directed learning, and non-commercial independent projects, as well as for deployment within K-12 (primary and secondary) public schools.
+
+Commercial, Institutional & Higher Education Use: A paid license is required for any professional, corporate, governmental, institutional, large non-profit, or formal higher education use. This includes deployment within companies, agencies, university computer labs, or higher-education research facilities. Corporate, institutional, or organizational entities may evaluate the software free of charge for a strict maximum of 14 days, after which a paid license must be purchased for continued use.
+
+* Professional License: Starting at $249 per seat for individuals and small teams using the software for commercial, governmental, institutional, or large non-profit organizational use. A "seat" is defined as a single named user. A license must be purchased for every individual user accessing or operating the software. Volume discounts are available for multi-seat purchases.
+
+* Site / Enterprise / Higher Education License: Custom deployment licenses tailored to your organization's specific headcount and usage scope. Contact me at melt@merkoba.com for a custom quote.
+
+Redistribution & Integration: This license does not grant the right to embed, integrate, bundle, or redistribute Meltdown as a component of another software application, internal corporate tool, or hardware product. Such integrations require a custom Enterprise agreement.
+
+---
+
+Payments: Licenses are a one time payment. Please note that my exclusively accepted payment methods are Bitcoin (BTC), Monero (XMR), and USDC on Base (Ethereum). You are welcome to fulfill your license fee informally as a direct crypto donation to support my development. However, for corporate and academic environments that require strict accounting, I can easily provide formal invoices, receipts, and complete proof of purchase upon request.
+
+Disclaimer: The software is provided "as is", without warranty of any kind, express or implied. By downloading or using Meltdown, you agree to these licensing terms.
