@@ -3,7 +3,6 @@ All rights reserved.
 
 ---
 
-
 Pricing & Licensing
 
 Personal & K-12 Educational Use: Meltdown is completely free for individuals to use on their personal machines for hobbies, self-directed learning, and non-commercial independent projects, as well as for deployment within K-12 (primary and secondary) public schools.
