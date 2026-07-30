@@ -806,6 +806,7 @@ class Book(tk.Frame):
 
     def scroll_to_page(self, page: Page) -> None:
         app.update()
+        self.do_update_tabs()
         bbox = self.tabs_canvas.bbox("all")
 
         if not bbox:
