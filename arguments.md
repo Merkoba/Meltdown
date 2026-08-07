@@ -4321,3 +4321,43 @@ The delay for automatic portrait mode
 Default: 3000
 
 Type: int
+
+---
+
+### section-start
+
+The start tag to define fragment and character item names
+
+Default: "[["
+
+Type: str
+
+---
+
+### section-end
+
+The end tag to define fragment and character item names
+
+Default: "]]"
+
+Type: str
+
+---
+
+### fragment-start
+
+The start tag when using fragments in System, Characters, or the input
+
+Default: "{{"
+
+Type: str
+
+---
+
+### fragment-end
+
+The end tag when using fragments in System, Characters, or the input
+
+Default: "}}"
+
+Type: str
