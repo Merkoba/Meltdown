@@ -16,7 +16,9 @@ class Fragments:
 
     def get_fragments(self, text: str) -> list[str]:
         fragment_dict = self.parse_fragments()
-        matches = re.findall(r"\{\{([a-zA-Z0-9_]+)\}\}", text)
+        start = re.escape(args.fragment_start)
+        end = re.escape(args.fragment_end)
+        matches = re.findall(rf"{start}(.+?){end}", text)
 
         return [
             fragment_dict[match]["value"] for match in matches if match in fragment_dict
