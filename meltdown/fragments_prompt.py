@@ -101,19 +101,24 @@ class FragmentsPrompt:
         textbox.focus_end()
 
     def show_info(self) -> None:
-        information = """Fragments are extra instructions you can inject.
+        information = """Fragments are extra instructions you can inject to System or Characters.
 
-For instance if you want to keep a generic and neutral system prompt, but sometimes you make coding questions, you can inject the 'code' fragment by using {{code}}.
+For instance if you want to keep a generic and neutral system prompt, but sometimes you make coding questions, you can inject the 'code' fragment by using {{code}} in one of the lines.
 
-For instance a prompt can look like:
+Or you can define a common trait for a character like:
 
-{{code}} show me an example of recursion
+[[clumsy]]
+Sometimes it does grammatical mistakes and typos.
 
-This will use the default system prompt but will append what you defined under [[code]] in the Fragments editor.
+Then you can do in Characters:
 
-You can inject multiple fragments in the same prompt.
+[[Wizard]]
+A wise and powerful wizard.
+{{clumsy}}
 
-Fragments can also be added to the System Prompt and Characters."""
+Multiple fragments can be injected.
+
+They're essentially variables."""
 
         Dialog.show_msgbox(app.lang("title_information"), information)
 

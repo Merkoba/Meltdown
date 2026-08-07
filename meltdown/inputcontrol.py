@@ -26,7 +26,6 @@ from .filecontrol import filecontrol
 from .framedata import FrameData
 from .spellcheck import spellcheck
 from .textinput import TextInput
-from .fragments import fragments
 
 
 class InputBox(TextInput):
@@ -1239,40 +1238,10 @@ class InputControl:
                     command=lambda e: self.all_models(),
                 )
 
-        fragments = config.get("fragments")
-
-        if fragments and fragments.strip():
-            menu.add(
-                text=app.lang("title_fragments"),
-                command=lambda e: self.show_fragments_menu(e),
-            )
-
         if not display.tab_is_empty():
             menu.add(text="Fork", command=lambda e: display.fork_tab())
 
         menu.show(event)
-
-    def show_fragments_menu(self, event: Any) -> None:
-        menu = Menu()
-        fragment_dict = fragments.parse_fragments()
-
-        for key in fragment_dict:
-            menu.add(text=key, command=lambda e, k=key: self.insert_fragment(k))
-
-        menu.show(event)
-
-    def insert_fragment(self, key: str) -> None:
-        if self.input.placeholder_active:
-            left_text = ""
-            right_text = ""
-        else:
-            left_text = self.input.get("1.0", tk.INSERT)
-            right_text = self.input.get(tk.INSERT, "end-1c")
-
-        text = f"{fragments.tag_start}{key}{fragments.tag_end}"
-        text = utils.smart_spacing(left_text, text, right_text)
-        self.input.insert_text(text)
-        self.focus()
 
     def all_models(self) -> None:
         def action() -> None:
