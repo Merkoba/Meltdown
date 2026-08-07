@@ -4,15 +4,12 @@ from __future__ import annotations
 import re
 
 # Modules
+from .args import args
 from .utils import utils
 from .config import config
 
 
 class Fragments:
-    def __init__(self) -> None:
-        self.tag_start = "{{"
-        self.tag_end = "}}"
-
     def parse_fragments(self) -> dict[str, dict[str, str]]:
         fragments = config.get_auto("fragments")
         return utils.parse_section(fragments)
@@ -29,7 +26,8 @@ class Fragments:
         fragment_dict = self.parse_fragments()
 
         for key, value in fragment_dict.items():
-            text = text.replace(f"{self.tag_start}{key}{self.tag_end}", value["value"])
+            s = f"{args.fragment_start}{key}{args.fragment_end}"
+            text = text.replace(s, value["value"])
 
         return text
 

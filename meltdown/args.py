@@ -482,6 +482,10 @@ class Args:
         self.show_files = True
         self.auto_portrait = True
         self.auto_portrait_delay = 3000
+        self.section_start = "[["
+        self.section_end = "]]"
+        self.fragment_start = "{{"
+        self.fragment_end = "}}"
 
     def parse(self) -> None:
         self.fill_functions()
@@ -947,6 +951,10 @@ class Args:
             "hard_autoscroll",
             "auto_scroll_response",
             "auto_portrait_delay",
+            "section_start",
+            "section_end",
+            "fragment_start",
+            "fragment_end",
         ]
 
         for n_item in normals:

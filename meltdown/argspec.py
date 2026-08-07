@@ -2806,3 +2806,27 @@ A signals file can look like this:
             type=int,
             info="The delay for automatic portrait mode",
         )
+
+        self.add_argument(
+            "section_start",
+            type=str,
+            info="The start tag to define fragment and character item names",
+        )
+
+        self.add_argument(
+            "section_end",
+            type=str,
+            info="The end tag to define fragment and character item names",
+        )
+
+        self.add_argument(
+            "fragment_start",
+            type=str,
+            info="The start tag when using fragments in System, Characters, or the input",
+        )
+
+        self.add_argument(
+            "fragment_end",
+            type=str,
+            info="The end tag when using fragments in System, Characters, or the input",
+        )

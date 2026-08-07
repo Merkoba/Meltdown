@@ -39,8 +39,6 @@ class Utils:
         self.protocols = ("https://", "http://")
         self.dprint_texts: list[str] = []
         self.last_dprint = 0
-        self.section_start = "[["
-        self.section_end = "]]"
 
     def get_linux_display(self) -> str:
         # XDG_SESSION_TYPE is a modern and reliable way to check.
@@ -1023,6 +1021,8 @@ class Utils:
         return ""
 
     def parse_section(self, section: str) -> dict[str, dict[str, str]]:
+        from .args import args
+
         section_dict: dict[str, dict[str, str]] = {}
 
         if not section:
@@ -1033,14 +1033,14 @@ class Utils:
         current_value: list[str] = []
 
         for line in lines:
-            if line.startswith(self.section_start) and (self.section_end in line):
+            if line.startswith(args.section_start) and (args.section_end in line):
                 if current_key:
                     section_dict[current_key]["value"] = "\n".join(
                         current_value
                     ).strip()
 
-                part1, part2 = line.split(self.section_end, 1)
-                current_key = part1[len(self.section_start) :].strip()
+                part1, part2 = line.split(args.section_end, 1)
+                current_key = part1[len(args.section_start) :].strip()
                 section_dict[current_key] = {"value": "", "extra": part2.strip()}
                 current_value = []
             elif current_key:
