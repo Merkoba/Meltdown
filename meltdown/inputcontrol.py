@@ -1269,7 +1269,7 @@ class InputControl:
             left_text = self.input.get("1.0", tk.INSERT)
             right_text = self.input.get(tk.INSERT, "end-1c")
 
-        text = f"{args.tag_start}{key}{args.tag_end}"
+        text = f"{args.fragment_start}{key}{args.fragment_end}"
         text = utils.smart_spacing(left_text, text, right_text)
         self.input.insert_text(text)
         self.focus()
