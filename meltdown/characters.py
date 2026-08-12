@@ -11,6 +11,7 @@ from .args import args
 from .utils import utils
 from .config import config
 from .display import display
+from .fragments import fragments
 
 
 class Characters:
@@ -83,7 +84,7 @@ class Characters:
             original_key = extra_lower[value_lower]
 
             if extra[original_key].get("extra"):
-                return extra[original_key]["extra"]
+                return fragments.replace(extra[original_key]["extra"])
 
         return None
 
