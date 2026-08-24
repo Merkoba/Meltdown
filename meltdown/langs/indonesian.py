@@ -40,6 +40,8 @@ class LanguageIndonesian(Language):
         self.btn_send = "Kirim"
         self.btn_run_cmd = "Jalankan perintah"
         self.btn_go_back = "Kembali"
+        self.btn_all = "Semua"
+        self.btn_none = "Tidak ada"
         self.detail_user = "Pengguna"
         self.detail_ai = "AI"
         self.detail_temperature = "Suhu"

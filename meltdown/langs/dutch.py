@@ -40,6 +40,8 @@ class LanguageDutch(Language):
         self.btn_send = "Zenden"
         self.btn_run_cmd = "Voer commando uit"
         self.btn_go_back = "Terug"
+        self.btn_all = "Alles"
+        self.btn_none = "Geen"
         self.detail_user = "Gebruiker"
         self.detail_ai = "AI"
         self.detail_temperature = "Temp"

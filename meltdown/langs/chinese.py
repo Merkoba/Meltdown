@@ -40,6 +40,8 @@ class LanguageChinese(Language):
         self.btn_send = "发送"
         self.btn_run_cmd = "运行命令"
         self.btn_go_back = "返回"
+        self.btn_all = "全部"
+        self.btn_none = "无"
         self.detail_user = "用户"
         self.detail_ai = "AI"
         self.detail_temperature = "温度"

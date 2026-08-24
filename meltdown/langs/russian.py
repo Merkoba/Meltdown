@@ -40,6 +40,8 @@ class LanguageRussian(Language):
         self.btn_send = "Отправить"
         self.btn_run_cmd = "Выполнить команду"
         self.btn_go_back = "Назад"
+        self.btn_all = "Все"
+        self.btn_none = "Ни один"
         self.detail_user = "Пользователь"
         self.detail_ai = "ИИ"
         self.detail_temperature = "Темп"

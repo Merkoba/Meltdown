@@ -40,6 +40,8 @@ class LanguageVietnamese(Language):
         self.btn_send = "Gửi"
         self.btn_run_cmd = "Chạy lệnh"
         self.btn_go_back = "Quay lại"
+        self.btn_all = "Tất cả"
+        self.btn_none = "Không có"
         self.detail_user = "Người dùng"
         self.detail_ai = "AI"
         self.detail_temperature = "Nhiệt độ"

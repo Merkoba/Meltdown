@@ -40,6 +40,8 @@ class LanguageHindi(Language):
         self.btn_send = "भेजें"
         self.btn_run_cmd = "कमांड चलाएँ"
         self.btn_go_back = "वापस"
+        self.btn_all = "सभी"
+        self.btn_none = "कोई नहीं"
         self.detail_user = "उपयोगकर्ता"
         self.detail_ai = "AI"
         self.detail_temperature = "तापमान"

@@ -40,6 +40,8 @@ class LanguageSpanish(Language):
         self.btn_send = "Enviar"
         self.btn_run_cmd = "Ejecutar un comando"
         self.btn_go_back = "Atrás"
+        self.btn_all = "Todos"
+        self.btn_none = "Ninguno"
         self.detail_user = "Usuario"
         self.detail_ai = "IA"
         self.detail_temperature = "Temp"

@@ -40,6 +40,8 @@ class LanguageSwahili(Language):
         self.btn_send = "Tuma"
         self.btn_run_cmd = "Endesha amri"
         self.btn_go_back = "Rudi"
+        self.btn_all = "Zote"
+        self.btn_none = "Hakuna"
         self.detail_user = "Mtumiaji"
         self.detail_ai = "AI"
         self.detail_temperature = "Joto"

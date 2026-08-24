@@ -802,7 +802,7 @@ class App:
 
             help_message = (
                 f"{self.manifest['title']} v{version}\n"
-                "This is an LLM client and platform.\n"
+                "This is an LLM Harness and Platform.\n"
                 f"Website: {website}\n"
                 f"Readme: {readme}\n"
                 f"See: {utils.make_commandlink('/commands')}, {utils.make_commandlink('/arguments')}, {utils.make_commandlink('/keyboard')}, and {utils.make_commandlink('/scripts')}.\n"

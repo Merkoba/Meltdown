@@ -40,6 +40,8 @@ class LanguageItalian(Language):
         self.btn_send = "Invia"
         self.btn_run_cmd = "Esegui un comando"
         self.btn_go_back = "Indietro"
+        self.btn_all = "Tutti"
+        self.btn_none = "Nessuno"
         self.detail_user = "Utente"
         self.detail_ai = "IA"
         self.detail_temperature = "Temp"

@@ -46,6 +46,8 @@ class LanguageEnglish(Language):
         self.btn_send = "Send"
         self.btn_run_cmd = "Run a command"
         self.btn_go_back = "Back"
+        self.btn_all = "All"
+        self.btn_none = "None"
         self.detail_user = "User"
         self.detail_ai = "AI"
         self.detail_temperature = "Temp"

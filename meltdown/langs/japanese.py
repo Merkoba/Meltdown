@@ -40,6 +40,8 @@ class LanguageJapanese(Language):
         self.btn_send = "送信"
         self.btn_run_cmd = "コマンドを実行"
         self.btn_go_back = "戻る"
+        self.btn_all = "全て"
+        self.btn_none = "なし"
         self.detail_user = "ユーザー"
         self.detail_ai = "AI"
         self.detail_temperature = "温度"

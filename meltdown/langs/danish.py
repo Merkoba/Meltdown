@@ -40,6 +40,8 @@ class LanguageDanish(Language):
         self.btn_send = "Send"
         self.btn_run_cmd = "Kør en kommando"
         self.btn_go_back = "Tilbage"
+        self.btn_all = "Alle"
+        self.btn_none = "Ingen"
         self.detail_user = "Bruger"
         self.detail_ai = "AI"
         self.detail_temperature = "Temp"

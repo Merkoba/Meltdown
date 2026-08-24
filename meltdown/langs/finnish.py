@@ -40,6 +40,8 @@ class LanguageFinnish(Language):
         self.btn_send = "Lähetä"
         self.btn_run_cmd = "Suorita komento"
         self.btn_go_back = "Takaisin"
+        self.btn_all = "Kaikki"
+        self.btn_none = "Ei mitään"
         self.detail_user = "Käyttäjä"
         self.detail_ai = "AI"
         self.detail_temperature = "Temp"

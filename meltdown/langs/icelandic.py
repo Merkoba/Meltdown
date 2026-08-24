@@ -40,6 +40,8 @@ class LanguageIcelandic(Language):
         self.btn_send = "Senda"
         self.btn_run_cmd = "Keyra skipun"
         self.btn_go_back = "Til baka"
+        self.btn_all = "Allt"
+        self.btn_none = "Ekkert"
         self.detail_user = "Notandi"
         self.detail_ai = "Gervigreind"
         self.detail_temperature = "Hiti"

@@ -40,6 +40,8 @@ class LanguageKorean(Language):
         self.btn_send = "전송"
         self.btn_run_cmd = "명령 실행"
         self.btn_go_back = "뒤로"
+        self.btn_all = "모두"
+        self.btn_none = "없음"
         self.detail_user = "사용자"
         self.detail_ai = "AI"
         self.detail_temperature = "온도"

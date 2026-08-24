@@ -40,6 +40,8 @@ class LanguageGerman(Language):
         self.btn_send = "Senden"
         self.btn_run_cmd = "Befehl ausführen"
         self.btn_go_back = "Zurück"
+        self.btn_all = "Alle"
+        self.btn_none = "Keine"
         self.detail_user = "Benutzer"
         self.detail_ai = "KI"
         self.detail_temperature = "Temp"

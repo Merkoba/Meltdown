@@ -40,6 +40,8 @@ class LanguagePolish(Language):
         self.btn_send = "Wyślij"
         self.btn_run_cmd = "Uruchom polecenie"
         self.btn_go_back = "Wstecz"
+        self.btn_all = "Wszystkie"
+        self.btn_none = "Żadne"
         self.detail_user = "Użytkownik"
         self.detail_ai = "AI"
         self.detail_temperature = "Temp"

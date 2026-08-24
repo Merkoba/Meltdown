@@ -1490,10 +1490,6 @@ class PickModelsDialog:
         for var in vars_dict.values():
             var.trace_add("write", on_toggle)
 
-        def on_ok(ans: Any = None) -> None:
-            selected = [m for m, v in vars_dict.items() if v.get()]
-            submit_callback(selected)
-
         def on_cancel(ans: Any = None) -> None:
             submit_callback(original_models)
 
@@ -1531,10 +1527,19 @@ class PickModelsDialog:
                 dialog.top_frame.grid_columnconfigure(0, weight=1)
                 dialog.top_frame.grid_rowconfigure(0, weight=1)
 
+        def select_all(ans: Any = None) -> None:
+            for v in vars_dict.values():
+                v.set(True)
+
+        def select_none(ans: Any = None) -> None:
+            for v in vars_dict.values():
+                v.set(False)
+
         cmds = Commands()
         cmds.add(app.lang("cmd_cancel"), on_cancel)
         cmds.add(app.lang("cmd_max"), do_max, no_hide=True)
-        cmds.add(app.lang("cmd_ok"), on_ok)
+        cmds.add(app.lang("btn_all"), select_all, no_hide=True)
+        cmds.add(app.lang("btn_none"), select_none, no_hide=True)
         dialog.build_commands(dialog, cmds)
         dialog.show()
 

@@ -40,6 +40,8 @@ class LanguageSwedish(Language):
         self.btn_send = "Skicka"
         self.btn_run_cmd = "Kör ett kommando"
         self.btn_go_back = "Tillbaka"
+        self.btn_all = "Alla"
+        self.btn_none = "Ingen"
         self.detail_user = "Användare"
         self.detail_ai = "AI"
         self.detail_temperature = "Temp"

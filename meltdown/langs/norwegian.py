@@ -40,6 +40,8 @@ class LanguageNorwegian(Language):
         self.btn_send = "Send"
         self.btn_run_cmd = "Kjør en kommando"
         self.btn_go_back = "Tilbake"
+        self.btn_all = "Alle"
+        self.btn_none = "Ingen"
         self.detail_user = "Bruker"
         self.detail_ai = "AI"
         self.detail_temperature = "Temp"

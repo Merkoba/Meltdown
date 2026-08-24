@@ -40,6 +40,8 @@ class LanguageTurkish(Language):
         self.btn_send = "Gönder"
         self.btn_run_cmd = "Komut çalıştır"
         self.btn_go_back = "Geri"
+        self.btn_all = "Tümü"
+        self.btn_none = "Hiçbiri"
         self.detail_user = "Kullanıcı"
         self.detail_ai = "YZ"
         self.detail_temperature = "Temp"

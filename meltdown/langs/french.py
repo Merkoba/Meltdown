@@ -40,6 +40,8 @@ class LanguageFrench(Language):
         self.btn_send = "Envoyer"
         self.btn_run_cmd = "Exécuter une commande"
         self.btn_go_back = "Retour"
+        self.btn_all = "Tout"
+        self.btn_none = "Aucun"
         self.detail_user = "Utilisateur"
         self.detail_ai = "IA"
         self.detail_temperature = "Temp"
