@@ -1631,13 +1631,12 @@ class Markdown:
                         content_lines.pop()
 
                     new_block_lines = [f"{fence}Thoughts", *content_lines, fence]
-            else:
-                if has_content:
-                    new_block_lines = [
-                        f"{Output.marker_thinking}{start}",
-                        *content_lines,
-                        f"{Output.marker_response}{end}",
-                    ]
+            elif has_content:
+                new_block_lines = [
+                    f"{Output.marker_thinking}{start}",
+                    *content_lines,
+                    f"{Output.marker_response}{end}",
+                ]
 
             blk_start_ln = start_ln + i_start
             blk_end_ln = start_ln + i_end
