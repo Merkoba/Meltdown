@@ -995,8 +995,16 @@ class Markdown:
                 if m:
                     clean_text = clean_text.replace(m, "")
 
-            if clean_text.strip() or (
-                after_idx >= int(self.widget.index("end - 1c").split(".")[0])
+            elements = self.widget.dump(
+                f"{after_idx}.0", f"{after_idx}.end", window=True
+            )
+
+            has_window = any(e[0] == "window" for e in elements)
+
+            if (
+                clean_text.strip()
+                or has_window
+                or (after_idx >= int(self.widget.index("end - 1c").split(".")[0]))
             ):
                 self.widget_insert("snippets", f"{after_idx}.0", "\n")
 
@@ -1462,6 +1470,12 @@ class Markdown:
         add_tags(un_lines, "indent_unordered")
 
     def join_lines(self, start_ln: int, end_ln: int, who: str) -> bool:
+        elements = self.widget.dump(f"{start_ln}.0", f"{end_ln}.end", window=True)
+        has_window = any(e[0] == "window" for e in elements)
+
+        if has_window:
+            return False
+
         lines = self.get_lines(start_ln, end_ln, who)
         lines = [line.strip() for line in lines]
         joined_lines = []
@@ -1506,18 +1520,38 @@ class Markdown:
             do_join()
 
         text = "\n".join(joined_lines).rstrip()
+
+        if text == "\n".join(lines).rstrip():
+            return False
+
         self.insert_first(start_ln, end_ln, text)
         return True
 
     def clean_lines(self, start_ln: int, end_ln: int, who: str) -> bool:
+        elements = self.widget.dump(f"{start_ln}.0", f"{end_ln}.end", window=True)
+        has_window = any(e[0] == "window" for e in elements)
+
+        if has_window:
+            return False
+
         lines = self.get_lines(start_ln, end_ln, who)
         cleaned = [line.strip() for line in lines]
         text = "\n".join(cleaned)
         text = re.sub(r"\n{3,}", "\n\n", text)
+
+        if text == "\n".join(lines):
+            return False
+
         self.insert_first(start_ln, end_ln, text)
         return True
 
     def replace_prompt(self, start_ln: int, end_ln: int, who: str) -> bool:
+        elements = self.widget.dump(f"{start_ln}.0", f"{end_ln}.end", window=True)
+        has_window = any(e[0] == "window" for e in elements)
+
+        if has_window:
+            return False
+
         lines = self.get_lines(start_ln, end_ln, who)
 
         if (not lines) or (not any(line.strip() for line in lines)):
@@ -1545,17 +1579,8 @@ class Markdown:
 
     def replace_think(self, start_ln: int, end_ln: int, who: str) -> bool:
         lines = self.get_lines(start_ln, end_ln, who)
-        new_lines = []
-        started = False
-        ended = False
-        content = False
-        no_think = False
         start = args.markdown_think_start
         end = args.markdown_think_end
-        start_index = 0
-        end_index = 0
-        max_backticks = 2
-        in_think = False
 
         def clean_line(s: str) -> str:
             return (
@@ -1565,72 +1590,90 @@ class Markdown:
                 .strip()
             )
 
-        for line in lines:
-            if clean_line(line) == shared.think_token_start:
+        blocks: list[tuple[int, int]] = []
+        in_think = False
+        start_idx = -1
+
+        for i, line in enumerate(lines):
+            cl = clean_line(line)
+
+            if cl == shared.think_token_start:
                 in_think = True
-            elif (clean_line(line) == shared.think_token_end) and in_think:
+                start_idx = i
+            elif (cl == shared.think_token_end) and in_think:
+                blocks.append((start_idx, i))
                 in_think = False
-            elif in_think:
+
+        if not blocks:
+            return False
+
+        replaced_any = False
+
+        for i_start, i_end in reversed(blocks):
+            block_lines = lines[i_start : i_end + 1]
+            max_backticks = 2
+
+            for line in block_lines:
                 for match in re.finditer(r"`+", line):
                     max_backticks = max(max_backticks, len(match.group(0)))
 
-        fence = "`" * max(3, max_backticks + 1)
-        currently_in_think = False
+            fence = "`" * max(3, max_backticks + 1)
+            content_lines = block_lines[1:-1]
+            has_content = any(line.strip() for line in content_lines)
+            new_block_lines = []
 
-        for i, line in enumerate(lines):
-            if clean_line(line) == shared.think_token_start:
-                if args.thought_snippets:
-                    new_lines.append(f"{fence}Thoughts")
-                else:
-                    new_lines.append(f"{Output.marker_thinking}{start}")
+            if args.thought_snippets:
+                if has_content:
+                    while content_lines and not content_lines[0].strip():
+                        content_lines.pop(0)
 
-                start_index = len(new_lines) - 1
-                started = True
-                currently_in_think = True
-            elif (clean_line(line) == shared.think_token_end) and currently_in_think:
-                if started and (not content):
-                    no_think = True
+                    while content_lines and not content_lines[-1].strip():
+                        content_lines.pop()
 
-                while len(new_lines) > start_index + 1 and new_lines[-1].strip() == "":
-                    new_lines.pop()
-
-                if args.thought_snippets:
-                    token = fence
-                else:
-                    token = f"{Output.marker_response}{end}"
-                    if ((i + 1) < len(lines)) and lines[i + 1].strip():
-                        token += "\n"
-
-                new_lines.append(token)
-                end_index = len(new_lines) - 1
-                ended = True
-                currently_in_think = False
+                    new_block_lines = [f"{fence}Thoughts", *content_lines, fence]
             else:
-                if started and (not ended):
-                    if not content and line.strip() == "":
-                        continue
+                if has_content:
+                    new_block_lines = [
+                        f"{Output.marker_thinking}{start}",
+                        *content_lines,
+                        f"{Output.marker_response}{end}",
+                    ]
 
-                    if line.strip():
-                        content = True
+            blk_start_ln = start_ln + i_start
+            blk_end_ln = start_ln + i_end
 
-                new_lines.append(line)
+            if new_block_lines:
+                block_text = "\n".join(new_block_lines)
+                _, end_col = self.prompt_cols(blk_start_ln)
 
-        if (not started) or (not ended):
-            return False
+                if end_col > 0:
+                    self.widget_delete(
+                        "think",
+                        f"{blk_start_ln}.{end_col}",
+                        f"{blk_end_ln}.end",
+                    )
 
-        if no_think:
-            new_lines = [
-                line
-                for i, line in enumerate(new_lines)
-                if i != start_index and i != end_index
-            ]
+                    self.widget_insert(
+                        "think",
+                        f"{blk_start_ln}.{end_col}",
+                        block_text,
+                    )
+                else:
+                    self.widget_delete(
+                        "think",
+                        f"{blk_start_ln}.0",
+                        f"{blk_end_ln}.end",
+                    )
 
-        if new_lines:
-            text = "\n".join(new_lines)
-            self.insert_first(start_ln, end_ln, text)
-            return True
+                    self.widget_insert(
+                        "think",
+                        f"{blk_start_ln}.0",
+                        block_text,
+                    )
 
-        return False
+                replaced_any = True
+
+        return replaced_any
 
     def replace_roles(self, start_ln: int, end_ln: int, who: str) -> bool:
         lines = self.get_lines(start_ln, end_ln, who)

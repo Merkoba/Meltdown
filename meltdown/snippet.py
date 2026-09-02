@@ -226,6 +226,9 @@ class Snippet(tk.Frame):
         self.setup_bindings()
 
     def update_theme(self) -> None:
+        if not self.winfo_exists():
+            return
+
         self.configure(background=app.theme.snippet_background)
         self.header.configure(background=app.theme.snippet_header_background)
         self.text_container.configure(background=app.theme.snippet_background)
@@ -269,6 +272,9 @@ class Snippet(tk.Frame):
         self.text.configure(state=state)  # type: ignore[call-overload]
 
     def dim(self) -> None:
+        if not self.winfo_exists():
+            return
+
         try:
             self.text.tag_add("dim", "1.0", tk.END)
             self.text.tag_raise("dim")
@@ -283,6 +289,9 @@ class Snippet(tk.Frame):
                 dim_method()
 
     def undim(self) -> None:
+        if not self.winfo_exists():
+            return
+
         try:
             self.text.tag_remove("dim", "1.0", tk.END)
         except tk.TclError:
@@ -295,6 +304,9 @@ class Snippet(tk.Frame):
                 undim_method()
 
     def update_size(self) -> None:
+        if not self.winfo_exists():
+            return
+
         if not self.text.winfo_ismapped():
             return
 

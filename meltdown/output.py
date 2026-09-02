@@ -1404,8 +1404,7 @@ class Output(tk.Text):
             if boundary > think_start:
                 boundary = think_start
         elif (think_start != -1) and (think_start < think_end):
-            if think_start < boundary < think_end:
-                boundary = think_end + len(shared.think_token_end)
+            boundary = max(boundary, think_end + len(shared.think_token_end))
 
         fences = list(re.finditer(r"^[ \t]*`{3,}", ai_text, flags=re.MULTILINE))
         is_open_fence = False
