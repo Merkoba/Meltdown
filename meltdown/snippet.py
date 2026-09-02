@@ -269,9 +269,12 @@ class Snippet(tk.Frame):
         self.text.configure(state=state)  # type: ignore[call-overload]
 
     def dim(self) -> None:
-        self.text.tag_add("dim", "1.0", tk.END)
-        self.text.tag_raise("dim")
-        self.text.tag_configure("dim", foreground="#777777")
+        try:
+            self.text.tag_add("dim", "1.0", tk.END)
+            self.text.tag_raise("dim")
+            self.text.tag_configure("dim", foreground="#777777")
+        except tk.TclError:
+            return
 
         for child in self.header.winfo_children():
             dim_method = getattr(child, "dim", None)
@@ -280,7 +283,10 @@ class Snippet(tk.Frame):
                 dim_method()
 
     def undim(self) -> None:
-        self.text.tag_remove("dim", "1.0", tk.END)
+        try:
+            self.text.tag_remove("dim", "1.0", tk.END)
+        except tk.TclError:
+            return
 
         for child in self.header.winfo_children():
             undim_method = getattr(child, "undim", None)
