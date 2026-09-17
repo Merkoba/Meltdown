@@ -994,9 +994,7 @@ class App:
                 self.streaming = True
                 self.stop_requested = False
                 widgets.enable_stop_button()
-            elif is_current_scripting:
-                widgets.enable_stop_button()
-            elif not self.stop_requested:
+            elif is_current_scripting or not self.stop_requested:
                 widgets.enable_stop_button()
         elif self.streaming:
             self.streaming = False
@@ -1021,7 +1019,7 @@ class App:
             return
 
         self.stop_requested = True
-        
+
         if display.current_tab not in scripts.running_scripts:
             widgets.disable_stop_button()
 
