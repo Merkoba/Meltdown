@@ -85,12 +85,22 @@ class Commands:
                             if seconds > 0.0:
                                 queue.wait = seconds * 1000.0
                     elif self.aliases.get(item.cmd):
-                        self.exec(self.aliases[item.cmd], queue)
+                        alias_cmd = self.aliases[item.cmd]
+
+                        if item.argument:
+                            alias_cmd += f" {item.argument}"
+
+                        self.exec(alias_cmd, queue)
                     elif not self.try_to_run(item.cmd, item.argument):
                         similar = self.get_similar_alias(item.cmd)
 
                         if similar:
-                            self.exec(self.aliases[similar], queue)
+                            alias_cmd = self.aliases[similar]
+
+                            if item.argument:
+                                alias_cmd += f" {item.argument}"
+
+                            self.exec(alias_cmd, queue)
 
                     if not queue.items:
                         to_remove.append(queue)
