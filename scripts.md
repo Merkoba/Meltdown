@@ -311,7 +311,7 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, skip_history: 'bool' = False, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '', portrait: 'str' = '', generator: 'bool' = False, history: 'int | None' = None, max_tokens: 'int | None' = None, temperature: 'float | None' = None, seed: 'int | None' = None) -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str | list[str]' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, skip_history: 'bool' = False, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '', portrait: 'str' = '', generator: 'bool' = False, history: 'int | None' = None, max_tokens: 'int | None' = None, temperature: 'float | None' = None, seed: 'int | None' = None) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 
@@ -319,7 +319,7 @@ Text is the prompt text to send to the model
 
 You can include files like [path1, path2, path3]
 
-You can define a specific model to use
+You can define a specific model to use, or a list (first is primary, rest are fallbacks)
 
 You can define a specific system prompt to use
 
