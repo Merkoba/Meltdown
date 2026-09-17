@@ -377,7 +377,9 @@ class StreamHandler:
         )
 
         if job.files:
-            for f in job.files:
+            flat_files = utils.flatten_list(job.files)
+
+            for f in flat_files:
                 filesctrl.add_file(f)
 
             if args.clear_files_on_submit:

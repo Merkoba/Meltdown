@@ -248,6 +248,17 @@ class Utils:
 
         return "".join(con() + vow() for _ in range(syllables))
 
+    def flatten_list(self, nested_list: list[Any]) -> list[Any]:
+        flat_list = []
+
+        for item in nested_list:
+            if isinstance(item, list):
+                flat_list.extend(self.flatten_list(item))
+            else:
+                flat_list.append(item)
+
+        return flat_list
+
     def random_noun(self) -> str:
         return self.random_nouns(1)[0]
 
