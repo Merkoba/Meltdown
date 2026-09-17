@@ -1092,8 +1092,6 @@ if __name__ == "__main__":
             except Exception:
                 pass
 
-            self.running_scripts.pop(tab_id, None)
-
     def stop_all(self) -> None:
         tab_ids = list(self.running_scripts.keys())
 
