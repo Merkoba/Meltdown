@@ -408,7 +408,11 @@ class StreamHandler:
 
         models_to_try = [model]
 
-        if job.fallbacks:
+        if job.fallback_models:
+            models_to_try.extend(
+                fb_model for fb_model in job.fallback_models if fb_model != model
+            )
+        elif job.fallbacks:
             models_to_try.extend(
                 fb_model for fb_model in self.models.get_models() if fb_model != model
             )

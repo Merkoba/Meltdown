@@ -84,7 +84,7 @@ class MeltdownAPI:
         self,
         text: str = "",
         files: list[str] | None = None,
-        model: str = "",
+        model: str | list[str] = "",
         system: str = "",
         parameters: str = "",
         characters: str = "",
@@ -112,7 +112,7 @@ class MeltdownAPI:
         """Prompt a model and block until the stream finishes, returning the text
         Text is the prompt text to send to the model
         You can include files like [path1, path2, path3]
-        You can define a specific model to use
+        You can define a specific model to use, or a list (first is primary, rest are fallbacks)
         You can define a specific system prompt to use
         You can define specific model parameters to use
         You can define the characters sheet to use
@@ -135,6 +135,13 @@ class MeltdownAPI:
         You can use seed to set the random seed for the model
         You can use skip_history=True to create items that are not considered in the context
         """
+        fallback_models: list[str] = []
+
+        if isinstance(model, list):
+            clean = [m for m in model if m]
+            model = clean[0] if clean else ""
+            fallback_models = clean[1:]
+
         if not model:
             if not config.models:
                 return ""
@@ -157,6 +164,7 @@ class MeltdownAPI:
             "text": text,
             "files": files,
             "model": model,
+            "fallback_models": fallback_models,
             "system": system,
             "parameters": parameters,
             "characters": characters,

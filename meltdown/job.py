@@ -77,6 +77,8 @@ class Job:
         else:
             self.seed = seed
 
+        self.fallback_models = prompt.get("fallback_models") or []
+
         if args.model_fallbacks and (not multiple):
             self.fallbacks = True
         else:
