@@ -150,6 +150,9 @@ class Files:
         if not text:
             return
 
+        if not isinstance(text, str):
+            return
+
         text = text[: args.list_item_max_length]
 
         if not getattr(self, f"{key}_loaded"):
