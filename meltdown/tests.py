@@ -442,7 +442,7 @@ b = 5
         "items": [
             {
                 "user": "ascii bug",
-                "ai": """```
+                "ai": r"""```
    ___
   /o o\
  |  ∆  |   ¡Manuel, otra vez sin nada en la mano!

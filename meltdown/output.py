@@ -1422,10 +1422,10 @@ class Output(tk.Text):
             if boundary < last_fence_end:
                 boundary = last_fence_end
 
-        fence_ranges = []
-
-        for i in range(0, len(fences) - 1, 2):
-            fence_ranges.append((fences[i].start(), fences[i + 1].end()))
+        fence_ranges = [
+            (fences[i].start(), fences[i + 1].end())
+            for i in range(0, len(fences) - 1, 2)
+        ]
 
         def inside_fence(pos: int) -> bool:
             for fs, fe in fence_ranges:
@@ -1439,7 +1439,8 @@ class Output(tk.Text):
         table_block_pattern = rf"(?:(?:{inner_row}|{sep_row})\n?)+"
 
         table_matches = [
-            m for m in re.finditer(table_block_pattern, ai_text, flags=re.MULTILINE)
+            m
+            for m in re.finditer(table_block_pattern, ai_text, flags=re.MULTILINE)
             if not inside_fence(m.start())
         ]
 
@@ -1454,7 +1455,8 @@ class Output(tk.Text):
         list_pattern = r"(?:^[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+(?:\n{1,2}(?:[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+))*)"
 
         list_matches = [
-            m for m in re.finditer(list_pattern, ai_text, flags=re.MULTILINE)
+            m
+            for m in re.finditer(list_pattern, ai_text, flags=re.MULTILINE)
             if not inside_fence(m.start())
         ]
 
