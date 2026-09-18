@@ -105,6 +105,7 @@ class MeltdownAPI:
         portrait: str = "",
         generator: bool = False,
         history: int | None = None,
+        history_items: list[dict[str, str]] | None = None,
         max_tokens: int | None = None,
         temperature: float | None = None,
         seed: int | None = None,
@@ -130,6 +131,7 @@ class MeltdownAPI:
         You can use portrait to set a custom AI portrait for the message
         You can use generator to run the prompt as a text generator
         You can use history to set the number of messages to keep in history
+        You can use history_items to inject custom history as a list of {"user": ..., "ai": ...} dicts
         You can use max_tokens to set the maximum number of tokens for the model
         You can use temperature to set the sampling temperature for the model
         You can use seed to set the random seed for the model
@@ -183,6 +185,7 @@ class MeltdownAPI:
             "portrait": portrait,
             "generator": generator,
             "history": history,
+            "history_items": history_items,
             "max_tokens": max_tokens,
             "temperature": temperature,
             "seed": seed,

@@ -131,7 +131,9 @@ class StreamHandler:
 
         history_items = []
 
-        if tabconvo.convo.items and job.history and (not job.no_history):
+        if job.history_items:
+            history_items = job.history_items
+        elif tabconvo.convo.items and job.history and (not job.no_history):
             history_items = tabconvo.convo.items
 
         if history_items:
@@ -139,11 +141,15 @@ class StreamHandler:
                 history_items = history_items[: job.history_cutoff]
 
             for item in history_items[-abs(job.history) :]:
-                if item.skip_history or item.is_image:
-                    continue
+                if isinstance(item, dict):
+                    user_value = item.get("user", "")
+                    ai_value = item.get("ai", "")
+                else:
+                    if item.skip_history or item.is_image:
+                        continue
 
-                user_value = getattr(item, "user", "")
-                ai_value = getattr(item, "ai", "")
+                    user_value = getattr(item, "user", "")
+                    ai_value = getattr(item, "ai", "")
 
                 if args.strip_thoughts:
                     ai_value = utils.strip_thoughts(ai_value)

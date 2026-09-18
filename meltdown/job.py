@@ -40,6 +40,12 @@ class Job:
         self.prompt_text = prompt.get("text") or ""
         self.prompt_user = prompt.get("user") or ""
         self.history_cutoff = prompt.get("history_cutoff", -1)
+        history_items = prompt.get("history_items") or []
+
+        if isinstance(history_items, dict):
+            history_items = [history_items]
+
+        self.history_items = history_items
         self.prepend = prompt.get("prepend") or None
         self.append = prompt.get("append") or None
         self.title = prompt.get("title") or ""
