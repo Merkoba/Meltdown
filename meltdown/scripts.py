@@ -48,23 +48,23 @@ class MeltdownAPI:
         self.argument = argument
 
     def logs_dir(self) -> str:
-        """Get the absolute path to the logs directory, suitable for storing text logs."""
+        """Get the absolute path to the logs directory, suitable for storing text logs"""
         return str(paths.logs)
 
     def images_dir(self) -> str:
-        """Get the absolute path to the images directory, suitable for saving generated images."""
+        """Get the absolute path to the images directory, suitable for saving generated images"""
         return str(paths.images)
 
     def documents_dir(self) -> str:
-        """Get the absolute path to the documents directory, suitable for saving generated documents."""
+        """Get the absolute path to the documents directory, suitable for saving generated documents"""
         return str(paths.documents)
 
     def scripts_dir(self) -> str:
-        """Get the absolute path to the scripts directory, suitable for saving generated scripts."""
+        """Get the absolute path to the scripts directory, suitable for saving generated scripts"""
         return str(paths.scripts)
 
     def stash_dir(self) -> str:
-        """Get the absolute path to the stash directory, suitable for saving temporary files."""
+        """Get the absolute path to the stash directory, suitable for saving temporary files"""
         return str(paths.stash)
 
     def get_input(self, title: str = "Enter Text") -> str:
