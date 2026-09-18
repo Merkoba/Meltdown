@@ -130,17 +130,22 @@ class StreamHandler:
                 pass
 
         history_items = []
+        custom_history = False
 
         if job.history_items:
             history_items = job.history_items
+            custom_history = True
         elif tabconvo.convo.items and job.history and (not job.no_history):
             history_items = tabconvo.convo.items
 
         if history_items:
-            if job.history_cutoff >= 0:
-                history_items = history_items[: job.history_cutoff]
+            if not custom_history:
+                if job.history_cutoff >= 0:
+                    history_items = history_items[: job.history_cutoff]
 
-            for item in history_items[-abs(job.history) :]:
+                history_items = history_items[-abs(job.history) :]
+
+            for item in history_items:
                 if isinstance(item, dict):
                     user_value = item.get("user", "")
                     ai_value = item.get("ai", "")
