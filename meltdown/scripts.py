@@ -982,6 +982,8 @@ if __name__ == "__main__":
                 "Use `api.echo(text)` for temporary or progress-related messages.\n\n"
             )
 
+            text += "No need to print the response of a prompt since it is printed automatically unless background=True is used.\n\n"
+
             text += (
                 "The user runs a script with `/script name [argument:optional]`.\n\n"
             )
