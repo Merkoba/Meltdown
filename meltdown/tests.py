@@ -438,5 +438,21 @@ b = 5
         ]
     }
 
+    mano_test: Test = {
+        "items": [
+            {
+                "user": "ascii bug",
+                "ai": """```
+   ___
+  /o o\
+ |  ∆  |   ¡Manuel, otra vez sin nada en la mano!
+  \___/
+   | |
+  _| |_
+```""",
+            },
+        ]
+    }
+
 
 tests = Tests()
