@@ -481,8 +481,8 @@ if silent is True then it will not show any dialogs or messages
 
 Use `api.print(text)` to show results.
 
+Use `api.echo(text)` for temporary or progress-related messages.
+
 The user runs a script with `/script name [argument:optional]`.
 
 The api receives `api.argument` which is a string with everything after `/script name`.
-
-Use `api.echo(text)` for temporary or progress-related messages.
