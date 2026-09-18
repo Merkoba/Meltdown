@@ -977,7 +977,11 @@ if __name__ == "__main__":
             text += "---\n\n"
             text += "## Instructions to AI\n\n"
             text += "Use `api.print(text)` to show results.\n\n"
-            text += "The user runs a script with `/script name [argument:optional]`.\n\n"
+
+            text += (
+                "The user runs a script with `/script name [argument:optional]`.\n\n"
+            )
+
             text += "The api receives `api.argument` which is a string with everything after `/script name`.\n\n"
 
             text += (

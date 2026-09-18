@@ -69,7 +69,7 @@ Run any of the available commands asynchronously
 
 `documents_dir(self) -> 'str'`
 
-Get the absolute path to the documents directory, suitable for saving generated documents.
+Get the absolute path to the documents directory, suitable for saving generated documents
 
 ---
 
@@ -183,7 +183,7 @@ Get the conversation in text format
 
 `images_dir(self) -> 'str'`
 
-Get the absolute path to the images directory, suitable for saving generated images.
+Get the absolute path to the images directory, suitable for saving generated images
 
 ---
 
@@ -205,7 +205,7 @@ If silent is True then it will not show feedback
 
 `logs_dir(self) -> 'str'`
 
-Get the absolute path to the logs directory, suitable for storing text logs.
+Get the absolute path to the logs directory, suitable for storing text logs
 
 ---
 
@@ -379,7 +379,7 @@ Rename the script's tab
 
 `scripts_dir(self) -> 'str'`
 
-Get the absolute path to the scripts directory, suitable for saving generated scripts.
+Get the absolute path to the scripts directory, suitable for saving generated scripts
 
 ---
 
@@ -427,7 +427,7 @@ Save a file to the stash
 
 `stash_dir(self) -> 'str'`
 
-Get the absolute path to the stash directory, suitable for saving temporary files.
+Get the absolute path to the stash directory, suitable for saving temporary files
 
 ---
 
@@ -480,5 +480,9 @@ if silent is True then it will not show any dialogs or messages
 ## Instructions to AI
 
 Use `api.print(text)` to show results.
+
+The user runs a script with `/script name [argument:optional]`.
+
+The api receives `api.argument` which is a string with everything after `/script name`.
 
 Use `api.echo(text)` for temporary or progress-related messages.
