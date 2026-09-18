@@ -311,7 +311,7 @@ Use this for results or text that needs to be persistent
 
 ### prompt
 
-`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str | list[str]' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, skip_history: 'bool' = False, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '', portrait: 'str' = '', generator: 'bool' = False, history: 'int | None' = None, max_tokens: 'int | None' = None, temperature: 'float | None' = None, seed: 'int | None' = None) -> 'str'`
+`prompt(self, text: 'str' = '', files: 'list[str] | None' = None, model: 'str | list[str]' = '', system: 'str' = '', parameters: 'str' = '', characters: 'str' = '', custom_tools: 'list[dict[str, str]] | None' = None, custom_toolfuncs: 'dict[str, str] | None' = None, background: 'bool' = False, scroll: 'bool | None' = None, scroll_anchor: 'bool | None' = None, autoscroll: 'bool' = False, show_prompt: 'bool' = True, skip_history: 'bool' = False, no_history: 'bool' = False, title: 'str' = '', prepend: 'str' = '', append: 'str' = '', name_ai: 'str' = '', avatar_ai: 'str' = '', portrait: 'str' = '', generator: 'bool' = False, history: 'int | None' = None, history_items: 'list[dict[str, str]] | None' = None, max_tokens: 'int | None' = None, temperature: 'float | None' = None, seed: 'int | None' = None) -> 'str'`
 
 Prompt a model and block until the stream finishes, returning the text
 
@@ -354,6 +354,8 @@ You can use portrait to set a custom AI portrait for the message
 You can use generator to run the prompt as a text generator
 
 You can use history to set the number of messages to keep in history
+
+You can use history_items to inject custom history as a list of {"user": ..., "ai": ...} dicts
 
 You can use max_tokens to set the maximum number of tokens for the model
 
