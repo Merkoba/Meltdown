@@ -483,6 +483,8 @@ Use `api.print(text)` to show results.
 
 Use `api.echo(text)` for temporary or progress-related messages.
 
+No need to print the response of a prompt since it is printed automatically unless background=True is used.
+
 The user runs a script with `/script name [argument:optional]`.
 
 The api receives `api.argument` which is a string with everything after `/script name`.
