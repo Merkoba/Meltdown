@@ -148,7 +148,7 @@ class App:
         self.check_sticky()
 
     def sigint_handler(self, sig: Any, frame: Any) -> None:
-        self.exit()
+        self.exit(force=True)
 
     def run(self) -> None:
         from .args import args
