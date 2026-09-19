@@ -227,7 +227,7 @@ class Args:
         self.confirm_close = True
         self.confirm_clear = True
         self.confirm_delete = True
-        self.confirm_exit = False
+        self.confirm_exit = True
         self.fill_prompt = True
         self.scroll_pixels = 50
         self.scrollbar_hover_area = 50
@@ -622,6 +622,7 @@ class Args:
             ("no_show_files", "show_files"),
             ("no_format_streaming", "format_streaming"),
             ("no_auto_portrait", "auto_portrait"),
+            ("no_confirm_exit", "confirm_exit"),
         ]
 
         for r_item in other_name:
@@ -725,7 +726,6 @@ class Args:
             "scroll_pixels",
             "scrollbar_hover_area",
             "smart_scroll_lines",
-            "confirm_exit",
             "snippets_font",
             "short_labels",
             "short_buttons",

@@ -657,9 +657,9 @@ class ArgSpec:
         )
 
         self.add_argument(
-            "confirm_exit",
-            action="store_true",
-            info="Show confirm exit dialog",
+            "no_confirm_exit",
+            action="store_false",
+            info="Don't show confirm exit dialog",
         )
 
         self.add_argument(
