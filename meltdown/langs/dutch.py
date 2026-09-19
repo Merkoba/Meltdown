@@ -149,6 +149,8 @@ class LanguageDutch(Language):
         self.title_parameters = "Parameters"
         self.title_logs_menu = "Logboeken Menu"
         self.title_scripts_menu = "Scripts-menu"
+        self.title_running_scripts = "Actieve Scripts"
+        self.no_running_scripts = "Er zijn geen actieve scripts"
         self.title_sessions_menu = "Sessies Menu"
         self.title_config_menu = "Config Menu"
         self.title_use_item = "Gebruik Item"

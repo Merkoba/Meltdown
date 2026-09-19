@@ -149,6 +149,8 @@ class LanguageGerman(Language):
         self.title_parameters = "Parameter"
         self.title_logs_menu = "Protokollmenü"
         self.title_scripts_menu = "Skript-Menü"
+        self.title_running_scripts = "Laufende Skripte"
+        self.no_running_scripts = "Es laufen keine Skripte"
         self.title_sessions_menu = "Sitzungsmenü"
         self.title_config_menu = "Konfigurationsmenü"
         self.title_use_item = "Element Verwenden"

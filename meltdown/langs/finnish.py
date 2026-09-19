@@ -149,6 +149,8 @@ class LanguageFinnish(Language):
         self.title_parameters = "Parametrit"
         self.title_logs_menu = "Lokit-valikko"
         self.title_scripts_menu = "Skriptivalikko"
+        self.title_running_scripts = "Käynnissä olevat skriptit"
+        self.no_running_scripts = "Ei käynnissä olevia skriptejä"
         self.title_sessions_menu = "Istunnot-valikko"
         self.title_config_menu = "Asetusvalikko"
         self.title_use_item = "Käytä tuotetta"

@@ -149,6 +149,8 @@ class LanguageJapanese(Language):
         self.title_parameters = "パラメータ"
         self.title_logs_menu = "ログメニュー"
         self.title_scripts_menu = "スクリプトメニュー"
+        self.title_running_scripts = "実行中のスクリプト"
+        self.no_running_scripts = "実行中のスクリプトはありません"
         self.title_sessions_menu = "セッションメニュー"
         self.title_config_menu = "設定メニュー"
         self.title_use_item = "アイテムを使用"

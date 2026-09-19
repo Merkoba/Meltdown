@@ -149,6 +149,8 @@ class LanguageVietnamese(Language):
         self.title_parameters = "Tham số"
         self.title_logs_menu = "Menu Nhật Ký"
         self.title_scripts_menu = "Menu tập lệnh"
+        self.title_running_scripts = "Tập lệnh đang chạy"
+        self.no_running_scripts = "Không có tập lệnh nào đang chạy"
         self.title_sessions_menu = "Menu Phiên"
         self.title_config_menu = "Menu Cấu Hình"
         self.title_use_item = "Sử dụng mục"

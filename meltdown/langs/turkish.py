@@ -149,6 +149,8 @@ class LanguageTurkish(Language):
         self.title_parameters = "Parametreler"
         self.title_logs_menu = "Günlük Menüsü"
         self.title_scripts_menu = "Betik Menüsü"
+        self.title_running_scripts = "Çalışan Betikler"
+        self.no_running_scripts = "Çalışan betik yok"
         self.title_sessions_menu = "Oturum Menüsü"
         self.title_config_menu = "Yapılandırma Menüsü"
         self.title_use_item = "Öğeyi Kullan"

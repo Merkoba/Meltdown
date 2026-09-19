@@ -149,6 +149,8 @@ class LanguageFrench(Language):
         self.title_parameters = "Paramètres"
         self.title_logs_menu = "Menu des Journaux"
         self.title_scripts_menu = "Menu des scripts"
+        self.title_running_scripts = "Scripts en cours"
+        self.no_running_scripts = "Aucun script en cours d'exécution"
         self.title_sessions_menu = "Menu des Sessions"
         self.title_config_menu = "Menu de Configuration"
         self.title_use_item = "Utiliser l'Élément"

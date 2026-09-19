@@ -149,6 +149,8 @@ class LanguageIndonesian(Language):
         self.title_parameters = "Parameter"
         self.title_logs_menu = "Menu Log"
         self.title_scripts_menu = "Menu Skrip"
+        self.title_running_scripts = "Skrip Berjalan"
+        self.no_running_scripts = "Tidak ada skrip yang berjalan"
         self.title_sessions_menu = "Menu Sesi"
         self.title_config_menu = "Menu Konfigurasi"
         self.title_use_item = "Gunakan Item"

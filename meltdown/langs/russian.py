@@ -149,6 +149,8 @@ class LanguageRussian(Language):
         self.title_parameters = "Параметры"
         self.title_logs_menu = "Меню журналов"
         self.title_scripts_menu = "Меню скриптов"
+        self.title_running_scripts = "Запущенные скрипты"
+        self.no_running_scripts = "Нет запущенных скриптов"
         self.title_sessions_menu = "Меню сеансов"
         self.title_config_menu = "Меню конфигурации"
         self.title_use_item = "Использовать элемент"

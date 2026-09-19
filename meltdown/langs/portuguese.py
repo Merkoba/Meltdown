@@ -149,6 +149,8 @@ class LanguagePortuguese(Language):
         self.title_parameters = "Parâmetros"
         self.title_logs_menu = "Menu de Logs"
         self.title_scripts_menu = "Menu de Scripts"
+        self.title_running_scripts = "Scripts em execução"
+        self.no_running_scripts = "Não há scripts em execução"
         self.title_sessions_menu = "Menu de Sessões"
         self.title_config_menu = "Menu de Configuração"
         self.title_use_item = "Usar Item"

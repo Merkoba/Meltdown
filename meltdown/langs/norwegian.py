@@ -149,6 +149,8 @@ class LanguageNorwegian(Language):
         self.title_parameters = "Parametere"
         self.title_logs_menu = "Loggmenyen"
         self.title_scripts_menu = "Skriptmeny"
+        self.title_running_scripts = "Kjørende skript"
+        self.no_running_scripts = "Ingen kjørende skript"
         self.title_sessions_menu = "Øktmeny"
         self.title_config_menu = "Konfigurasjonsmeny"
         self.title_use_item = "Bruk element"

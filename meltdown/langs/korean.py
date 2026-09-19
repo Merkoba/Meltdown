@@ -149,6 +149,8 @@ class LanguageKorean(Language):
         self.title_parameters = "매개변수"
         self.title_logs_menu = "로그 메뉴"
         self.title_scripts_menu = "스크립트 메뉴"
+        self.title_running_scripts = "실행 중인 스크립트"
+        self.no_running_scripts = "실행 중인 스크립트가 없습니다"
         self.title_sessions_menu = "세션 메뉴"
         self.title_config_menu = "설정 메뉴"
         self.title_use_item = "항목 사용"

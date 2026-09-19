@@ -149,6 +149,8 @@ class LanguageChinese(Language):
         self.title_parameters = "参数"
         self.title_logs_menu = "日志菜单"
         self.title_scripts_menu = "脚本菜单"
+        self.title_running_scripts = "运行中的脚本"
+        self.no_running_scripts = "没有正在运行的脚本"
         self.title_sessions_menu = "会话菜单"
         self.title_config_menu = "配置菜单"
         self.title_use_item = "使用项目"

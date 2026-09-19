@@ -149,6 +149,8 @@ class LanguageIcelandic(Language):
         self.title_parameters = "Færibreytur"
         self.title_logs_menu = "Skráavalmynd"
         self.title_scripts_menu = "Skriftu valmynd"
+        self.title_running_scripts = "Keyrandi skriftur"
+        self.no_running_scripts = "Engar skriftur í gangi"
         self.title_sessions_menu = "Lotuvalmynd"
         self.title_config_menu = "Stillingavalmynd"
         self.title_use_item = "Nota hlut"

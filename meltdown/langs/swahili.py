@@ -149,6 +149,8 @@ class LanguageSwahili(Language):
         self.title_parameters = "Vigezo"
         self.title_logs_menu = "Menyu ya Kumbukumbu"
         self.title_scripts_menu = "Menyu ya Hati"
+        self.title_running_scripts = "Hati zinazoendelea"
+        self.no_running_scripts = "Hakuna hati zinazoendelea"
         self.title_sessions_menu = "Menyu ya Vipindi"
         self.title_config_menu = "Menyu ya Mipangilio"
         self.title_use_item = "Tumia Kipengee"

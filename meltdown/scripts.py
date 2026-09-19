@@ -7,6 +7,7 @@ import json
 import queue
 import shutil
 import inspect
+import tkinter as tk
 import threading
 import subprocess
 from pathlib import Path
@@ -28,6 +29,7 @@ from .upload import upload
 from .autoscroll import autoscroll
 from .logs import logs
 from .listfiles import listfiles
+from .widgetutils import widgetutils
 
 
 class MeltdownAPI:
@@ -490,6 +492,10 @@ class MeltdownAPI:
                 if proc:
                     scripts.running_scripts.pop(old_id, None)
                     scripts.running_scripts[self.tab_id] = proc
+                    sname = scripts.script_names.pop(old_id, "")
+
+                    if sname:
+                        scripts.script_names[self.tab_id] = sname
 
         app.root.after(0, action)
 
@@ -626,6 +632,7 @@ class MeltdownAPI:
 class Scripts:
     def __init__(self) -> None:
         self.running_scripts: dict[str, Any] = {}
+        self.script_names: dict[str, str] = {}
 
     def get_script_path(self, name: str, folder: Path | None = None) -> Path | None:
         if folder is None:
@@ -852,6 +859,7 @@ if __name__ == "__main__":
                     )
 
                     self.running_scripts[api.tab_id] = proc
+                    self.script_names[api.tab_id] = name
 
                     if proc.stdout is None or proc.stdin is None:
                         return
@@ -898,6 +906,7 @@ if __name__ == "__main__":
                     if proc:
                         if self.running_scripts.get(api.tab_id) == proc:
                             self.running_scripts.pop(api.tab_id, None)
+                            self.script_names.pop(api.tab_id, None)
 
                         if proc.stdin:
                             try:
@@ -1111,18 +1120,44 @@ if __name__ == "__main__":
             self.stop_script(tab_id)
 
     def show_running(self) -> None:
-        count = len(self.running_scripts)
-
-        if count == 0:
-            display.print("There are no running scripts.")
+        if not self.running_scripts:
+            Dialog.show_message(app.lang("no_running_scripts"))
             return
 
-        text = f"There are {count} running scripts:\n\n"
+        dialog = Dialog(app.lang("title_running_scripts"), top_frame=True)
+        container = dialog.top_frame
+        row = 0
 
-        for tab_id in self.running_scripts:
-            text += f"- Tab ID: {tab_id}\n"
+        for tab_id in list(self.running_scripts.keys()):
+            name = self.script_names.get(tab_id, "unknown")
+            bg = app.theme.dialog_top_frame
+            row_frame = tk.Frame(container, background=bg)
+            row_frame.grid(row=row, column=0, sticky="ew", padx=4, pady=2)
+            row_frame.grid_columnconfigure(0, weight=1)
+            label = tk.Label(row_frame, text=f"{name} ({tab_id})", anchor="w")
 
-        display.print(text)
+            label.configure(
+                background=bg,
+                foreground=app.theme.dialog_foreground,
+                font=app.theme.font(),
+            )
+
+            label.grid(row=0, column=0, sticky="w", padx=(4, 8))
+
+            def make_stop(tid: str) -> Any:
+                def stop() -> None:
+                    self.stop_script(tid)
+                    dialog.hide()
+
+                return stop
+
+            btn = widgetutils.get_button(row_frame, app.lang("btn_stop"), make_stop(tab_id))
+            btn.grid(row=0, column=1, sticky="e", padx=4)
+            row += 1
+
+        container.grid_columnconfigure(0, weight=1)
+        dialog.make_button(app.lang("cmd_ok"), lambda: dialog.hide())
+        dialog.show()
 
     def menu(self) -> None:
         cmds = Commands()

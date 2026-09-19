@@ -149,6 +149,8 @@ class LanguageDanish(Language):
         self.title_parameters = "Parametre"
         self.title_logs_menu = "Logs menu"
         self.title_scripts_menu = "Scripts Menu"
+        self.title_running_scripts = "Kørende Scripts"
+        self.no_running_scripts = "Der er ingen kørende scripts"
         self.title_sessions_menu = "Sessionsmenu"
         self.title_config_menu = "Konfigurationsmenu"
         self.title_use_item = "Brug vare"

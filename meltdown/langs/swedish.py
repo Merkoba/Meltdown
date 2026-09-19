@@ -149,6 +149,8 @@ class LanguageSwedish(Language):
         self.title_parameters = "Parametrar"
         self.title_logs_menu = "Loggar meny"
         self.title_scripts_menu = "Skriptmeny"
+        self.title_running_scripts = "Körande skript"
+        self.no_running_scripts = "Inga körande skript"
         self.title_sessions_menu = "Sessionsmeny"
         self.title_config_menu = "Konfigurationsmeny"
         self.title_use_item = "Använd objekt"

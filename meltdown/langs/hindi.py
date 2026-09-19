@@ -149,6 +149,8 @@ class LanguageHindi(Language):
         self.title_parameters = "पैरामीटर्स"
         self.title_logs_menu = "लॉग मेनू"
         self.title_scripts_menu = "स्क्रिप्ट्स मेनू"
+        self.title_running_scripts = "चल रही स्क्रिप्ट्स"
+        self.no_running_scripts = "कोई स्क्रिप्ट नहीं चल रही है"
         self.title_sessions_menu = "सत्र मेनू"
         self.title_config_menu = "कॉन्फ़िगरेशन मेनू"
         self.title_use_item = "आइटम का उपयोग करें"

@@ -155,6 +155,8 @@ class LanguageEnglish(Language):
         self.title_parameters = "Parameters"
         self.title_logs_menu = "Logs Menu"
         self.title_scripts_menu = "Scripts Menu"
+        self.title_running_scripts = "Running Scripts"
+        self.no_running_scripts = "There are no running scripts"
         self.title_sessions_menu = "Sessions Menu"
         self.title_config_menu = "Config Menu"
         self.title_use_item = "Use Item"

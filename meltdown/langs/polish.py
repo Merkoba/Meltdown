@@ -149,6 +149,8 @@ class LanguagePolish(Language):
         self.title_parameters = "Parametry"
         self.title_logs_menu = "Menu Logów"
         self.title_scripts_menu = "Menu skryptów"
+        self.title_running_scripts = "Uruchomione skrypty"
+        self.no_running_scripts = "Brak uruchomionych skryptów"
         self.title_sessions_menu = "Menu Sesji"
         self.title_config_menu = "Menu Konfiguracji"
         self.title_use_item = "Użyj Elementu"
