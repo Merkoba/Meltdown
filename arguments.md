@@ -864,13 +864,11 @@ Action: store_true
 
 ---
 
-### confirm-exit
+### no-confirm-exit
 
-Show confirm exit dialog
+Don't show confirm exit dialog
 
-Default: False
-
-Action: store_true
+Action: store_false
 
 ---
 

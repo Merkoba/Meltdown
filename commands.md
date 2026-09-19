@@ -338,6 +338,12 @@ List all running scripts and their tab IDs
 
 ---
 
+### scriptsmenu
+
+Open the scripts menu to show a list of available and running scripts
+
+---
+
 ### stopscripts
 
 Stop all running scripts
