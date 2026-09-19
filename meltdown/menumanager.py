@@ -82,7 +82,7 @@ class MainMenu:
         self.menu.separator()
         self.menu.add(app.lang("menu_about"), lambda e: app.show_about())
         self.menu.add(app.lang("menu_compact"), lambda e: app.toggle_compact())
-        self.menu.add(app.lang("menu_resize"), lambda e: app.resize())
+        self.menu.add(app.lang("menu_scripts"), lambda e: scripts.menu())
         self.menu.separator()
         self.menu.add(app.lang("menu_exit"), lambda e: app.exit())
 

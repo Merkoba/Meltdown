@@ -27,6 +27,7 @@ from .files import files
 from .upload import upload
 from .autoscroll import autoscroll
 from .logs import logs
+from .listfiles import listfiles
 
 
 class MeltdownAPI:
@@ -1122,6 +1123,12 @@ if __name__ == "__main__":
             text += f"- Tab ID: {tab_id}\n"
 
         display.print(text)
+
+    def menu(self) -> None:
+        cmds = Commands()
+        cmds.add(app.lang("menu_list"), lambda e: listfiles.list_scripts())
+        cmds.add(app.lang("menu_running"), lambda e: scripts.show_running())
+        Dialog.show_dialog(app.lang("title_scripts_menu"), commands=cmds)
 
 
 scripts = Scripts()
