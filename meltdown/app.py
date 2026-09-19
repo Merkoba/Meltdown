@@ -248,10 +248,8 @@ class App:
         ]
 
         cmds = Commands()
-        cmds.add(app.lang("cmd_commands"), lambda a: self.show_help("commands"))
-        cmds.add(app.lang("cmd_arguments"), lambda a: self.show_help("arguments"))
-        cmds.add(app.lang("cmd_keyboard"), lambda a: self.show_help("keyboard"))
-        cmds.add(app.lang("cmd_scripts"), lambda a: self.show_help("scripts"))
+        cmds.add(app.lang("cmd_show_help"), lambda a: self.show_help("overview"))
+        cmds.add(app.lang("cmd_ok"), lambda a: None)
         Dialog.show_dialog("\n".join(lines), cmds, image=self.image_path)
 
     def toggle_maximize(self) -> None:
