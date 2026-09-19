@@ -1128,6 +1128,16 @@ if __name__ == "__main__":
         container = dialog.top_frame
         row = 0
 
+        def make_stop(tid: str, frame: tk.Frame) -> Any:
+            def stop() -> None:
+                self.stop_script(tid)
+                frame.destroy()
+
+                if not container.winfo_children():
+                    dialog.hide()
+
+            return stop
+
         for tab_id in list(self.running_scripts.keys()):
             name = self.script_names.get(tab_id, "unknown")
             bg = app.theme.dialog_top_frame
@@ -1143,15 +1153,7 @@ if __name__ == "__main__":
             )
 
             label.grid(row=0, column=0, sticky="w", padx=(4, 8))
-
-            def make_stop(tid: str) -> Any:
-                def stop() -> None:
-                    self.stop_script(tid)
-                    dialog.hide()
-
-                return stop
-
-            btn = widgetutils.get_button(row_frame, app.lang("btn_stop"), make_stop(tab_id))
+            btn = widgetutils.get_button(row_frame, app.lang("btn_stop"), make_stop(tab_id, row_frame))
             btn.grid(row=0, column=1, sticky="e", padx=4)
             row += 1
 
