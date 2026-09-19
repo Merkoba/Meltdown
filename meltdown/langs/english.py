@@ -231,6 +231,7 @@ class LanguageEnglish(Language):
         self.cmd_to_start = "To Start"
         self.cmd_to_end = "To End"
         self.cmd_to_top = "To Top"
+        self.cmd_show_help = "Help"
         self.info_portrait = "Portrait"
         self.info_count = "Count"
         self.info_stats = "Stats"
