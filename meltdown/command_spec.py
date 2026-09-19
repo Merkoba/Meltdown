@@ -437,6 +437,12 @@ class CommandSpec:
         )
 
         self.add_cmd(
+            "scriptsmenu",
+            "Open the scripts menu to show a list of available and running scripts",
+            lambda a=None: scripts.menu(),
+        )
+
+        self.add_cmd(
             "stopscripts",
             "Stop all running scripts",
             lambda a=None: scripts.stop_all(),
