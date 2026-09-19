@@ -1153,7 +1153,11 @@ if __name__ == "__main__":
             )
 
             label.grid(row=0, column=0, sticky="w", padx=(4, 8))
-            btn = widgetutils.get_button(row_frame, app.lang("btn_stop"), make_stop(tab_id, row_frame))
+
+            btn = widgetutils.get_button(
+                row_frame, app.lang("btn_stop"), make_stop(tab_id, row_frame)
+            )
+
             btn.grid(row=0, column=1, sticky="e", padx=4)
             row += 1
 

@@ -212,6 +212,7 @@ class LanguageEnglish(Language):
         self.cmd_commands = "Commands"
         self.cmd_arguments = "Arguments"
         self.cmd_keyboard = "Keyboard"
+        self.cmd_scripts = "Scripts"
         self.cmd_raw = "Raw"
         self.cmd_text = "Text"
         self.raw_text = "Raw Text"
