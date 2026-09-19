@@ -225,6 +225,7 @@ class LanguageItalian(Language):
         self.cmd_to_start = "All'Inizio"
         self.cmd_to_end = "Alla Fine"
         self.cmd_to_top = "In Cima"
+        self.cmd_show_help = "Aiuto"
         self.info_portrait = "Ritratto"
         self.info_count = "Conteggio"
         self.info_stats = "Statistiche"

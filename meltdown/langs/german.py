@@ -225,6 +225,7 @@ class LanguageGerman(Language):
         self.cmd_to_start = "Zum Anfang"
         self.cmd_to_end = "Zum Ende"
         self.cmd_to_top = "Nach Oben"
+        self.cmd_show_help = "Hilfe"
         self.info_portrait = "Porträt"
         self.info_count = "Anzahl"
         self.info_stats = "Statistiken"

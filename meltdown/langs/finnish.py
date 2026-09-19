@@ -225,6 +225,7 @@ class LanguageFinnish(Language):
         self.cmd_to_start = "Aloita"
         self.cmd_to_end = "Loppuun"
         self.cmd_to_top = "Alkuun"
+        self.cmd_show_help = "Ohje"
         self.info_portrait = "Muotokuva"
         self.info_count = "Count"
         self.info_stats = "Tilastot"

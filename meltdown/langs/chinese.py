@@ -225,6 +225,7 @@ class LanguageChinese(Language):
         self.cmd_to_start = "到开始"
         self.cmd_to_end = "到结束"
         self.cmd_to_top = "到顶部"
+        self.cmd_show_help = "帮助"
         self.info_portrait = "肖像"
         self.info_count = "计数"
         self.info_stats = "统计"

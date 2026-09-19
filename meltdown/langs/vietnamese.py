@@ -225,6 +225,7 @@ class LanguageVietnamese(Language):
         self.cmd_to_start = "Đến Bắt Đầu"
         self.cmd_to_end = "Đến Kết Thúc"
         self.cmd_to_top = "Lên Đầu"
+        self.cmd_show_help = "Trợ giúp"
         self.info_portrait = "Chân dung"
         self.info_count = "Số lượng"
         self.info_stats = "Số liệu thống kê"

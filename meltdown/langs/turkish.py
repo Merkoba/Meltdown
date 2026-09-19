@@ -225,6 +225,7 @@ class LanguageTurkish(Language):
         self.cmd_to_start = "Başa"
         self.cmd_to_end = "Sona"
         self.cmd_to_top = "En Üste"
+        self.cmd_show_help = "Yardım"
         self.info_portrait = "Portre"
         self.info_count = "Sayı"
         self.info_stats = "İstatistikler"

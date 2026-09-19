@@ -225,6 +225,7 @@ class LanguageSwahili(Language):
         self.cmd_to_start = "Kuanza"
         self.cmd_to_end = "Kumaliza"
         self.cmd_to_top = "Juu"
+        self.cmd_show_help = "Msaada"
         self.info_portrait = "Wima"
         self.info_count = "Idadi"
         self.info_stats = "Takwimu"

@@ -225,6 +225,7 @@ class LanguagePolish(Language):
         self.cmd_to_start = "Na Początek"
         self.cmd_to_end = "Na Koniec"
         self.cmd_to_top = "Na Górę"
+        self.cmd_show_help = "Pomoc"
         self.info_portrait = "Portret"
         self.info_count = "Liczba"
         self.info_stats = "Statystyki"

@@ -225,6 +225,7 @@ class LanguageIcelandic(Language):
         self.cmd_to_start = "Í byrjun"
         self.cmd_to_end = "Til loka"
         self.cmd_to_top = "Efst"
+        self.cmd_show_help = "Hjálp"
         self.info_portrait = "Skammsnið"
         self.info_count = "Fjöldi"
         self.info_stats = "Tölfræði"

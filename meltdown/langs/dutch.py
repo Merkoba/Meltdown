@@ -225,6 +225,7 @@ class LanguageDutch(Language):
         self.cmd_to_start = "Naar Start"
         self.cmd_to_end = "Naar Einde"
         self.cmd_to_top = "Naar Boven"
+        self.cmd_show_help = "Hulp"
         self.info_portrait = "Portret"
         self.info_count = "Aantal"
         self.info_stats = "Statistieken"

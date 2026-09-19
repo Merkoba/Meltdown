@@ -225,6 +225,7 @@ class LanguageDanish(Language):
         self.cmd_to_start = "Til Start"
         self.cmd_to_end = "Til Slut"
         self.cmd_to_top = "Til toppen"
+        self.cmd_show_help = "Hjælp"
         self.info_portrait = "Portræt"
         self.info_count = "Tæl"
         self.info_stats = "Statistik"

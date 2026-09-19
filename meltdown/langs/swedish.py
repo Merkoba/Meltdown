@@ -225,6 +225,7 @@ class LanguageSwedish(Language):
         self.cmd_to_start = "Att starta"
         self.cmd_to_end = "Att avsluta"
         self.cmd_to_top = "Till toppen"
+        self.cmd_show_help = "Hjälp"
         self.info_portrait = "Porträtt"
         self.info_count = "Räkna"
         self.info_stats = "Statistik"

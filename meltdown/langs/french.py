@@ -225,6 +225,7 @@ class LanguageFrench(Language):
         self.cmd_to_start = "Au Début"
         self.cmd_to_end = "À la Fin"
         self.cmd_to_top = "En Haut"
+        self.cmd_show_help = "Aide"
         self.info_portrait = "Portrait"
         self.info_count = "Compte"
         self.info_stats = "Statistiques"

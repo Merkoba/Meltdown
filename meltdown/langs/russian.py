@@ -225,6 +225,7 @@ class LanguageRussian(Language):
         self.cmd_to_start = "В начало"
         self.cmd_to_end = "В конец"
         self.cmd_to_top = "Наверх"
+        self.cmd_show_help = "Справка"
         self.info_portrait = "Портрет"
         self.info_count = "Количество"
         self.info_stats = "Статистика"

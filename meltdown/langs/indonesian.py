@@ -225,6 +225,7 @@ class LanguageIndonesian(Language):
         self.cmd_to_start = "Ke Awal"
         self.cmd_to_end = "Ke Akhir"
         self.cmd_to_top = "Ke Atas"
+        self.cmd_show_help = "Bantuan"
         self.info_portrait = "Potret"
         self.info_count = "Hitungan"
         self.info_stats = "Statistik"

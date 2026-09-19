@@ -225,6 +225,7 @@ class LanguageNorwegian(Language):
         self.cmd_to_start = "Å starte"
         self.cmd_to_end = "Til slutt"
         self.cmd_to_top = "Til toppen"
+        self.cmd_show_help = "Hjelp"
         self.info_portrait = "Portrett"
         self.info_count = "Count"
         self.info_stats = "Stats"
