@@ -206,6 +206,7 @@ class LanguageIcelandic(Language):
         self.cmd_commands = "Skipanir"
         self.cmd_arguments = "Frumbreytur"
         self.cmd_keyboard = "Lyklaborð"
+        self.cmd_scripts = "Skriftur"
         self.cmd_raw = "Hrátt"
         self.cmd_text = "Texti"
         self.raw_text = "Hrár texti"

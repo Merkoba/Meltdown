@@ -206,6 +206,7 @@ class LanguageGerman(Language):
         self.cmd_commands = "Befehle"
         self.cmd_arguments = "Argumente"
         self.cmd_keyboard = "Tastatur"
+        self.cmd_scripts = "Skripte"
         self.cmd_raw = "Roh"
         self.cmd_text = "Text"
         self.raw_text = "Rohtext"

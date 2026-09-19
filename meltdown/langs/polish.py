@@ -206,6 +206,7 @@ class LanguagePolish(Language):
         self.cmd_commands = "Polecenia"
         self.cmd_arguments = "Argumenty"
         self.cmd_keyboard = "Klawiatura"
+        self.cmd_scripts = "Skrypty"
         self.cmd_raw = "Surowy"
         self.cmd_text = "Tekst"
         self.raw_text = "Surowy tekst"

@@ -206,6 +206,7 @@ class LanguageIndonesian(Language):
         self.cmd_commands = "Perintah"
         self.cmd_arguments = "Argumen"
         self.cmd_keyboard = "Keyboard"
+        self.cmd_scripts = "Skrip"
         self.cmd_raw = "Mentah"
         self.cmd_text = "Teks"
         self.raw_text = "Teks Mentah"

@@ -206,6 +206,7 @@ class LanguageSwedish(Language):
         self.cmd_commands = "Kommandon"
         self.cmd_arguments = "Argument"
         self.cmd_keyboard = "Tangentbord"
+        self.cmd_scripts = "Skript"
         self.cmd_raw = "Rå"
         self.cmd_text = "Text"
         self.raw_text = "Rå text"

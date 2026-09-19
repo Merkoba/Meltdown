@@ -206,6 +206,7 @@ class LanguageHindi(Language):
         self.cmd_commands = "कमांड"
         self.cmd_arguments = "आर्गुमेंट्स"
         self.cmd_keyboard = "कीबोर्ड"
+        self.cmd_scripts = "स्क्रिप्ट"
         self.cmd_raw = "कच्चा"
         self.cmd_text = "टेक्स्ट"
         self.raw_text = "कच्चा पाठ"

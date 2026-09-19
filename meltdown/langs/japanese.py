@@ -206,6 +206,7 @@ class LanguageJapanese(Language):
         self.cmd_commands = "コマンド"
         self.cmd_arguments = "引数"
         self.cmd_keyboard = "キーボード"
+        self.cmd_scripts = "スクリプト"
         self.cmd_raw = "生"
         self.cmd_text = "テキスト"
         self.raw_text = "生のテキスト"

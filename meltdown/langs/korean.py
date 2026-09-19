@@ -206,6 +206,7 @@ class LanguageKorean(Language):
         self.cmd_commands = "명령어"
         self.cmd_arguments = "인수"
         self.cmd_keyboard = "키보드"
+        self.cmd_scripts = "스크립트"
         self.cmd_raw = "원시"
         self.cmd_text = "텍스트"
         self.raw_text = "원시 텍스트"

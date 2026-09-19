@@ -206,6 +206,7 @@ class LanguageSpanish(Language):
         self.cmd_commands = "Comandos"
         self.cmd_arguments = "Argumentos"
         self.cmd_keyboard = "Teclado"
+        self.cmd_scripts = "Scripts"
         self.cmd_raw = "Raw"
         self.cmd_text = "Texto"
         self.raw_text = "Texto sin formato"

@@ -206,6 +206,7 @@ class LanguageRussian(Language):
         self.cmd_commands = "Команды"
         self.cmd_arguments = "Аргументы"
         self.cmd_keyboard = "Клавиатура"
+        self.cmd_scripts = "Скрипты"
         self.cmd_raw = "Сырой"
         self.cmd_text = "Текст"
         self.raw_text = "Необработанный текст"

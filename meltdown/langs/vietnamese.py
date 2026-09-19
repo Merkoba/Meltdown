@@ -206,6 +206,7 @@ class LanguageVietnamese(Language):
         self.cmd_commands = "Lệnh"
         self.cmd_arguments = "Đối số"
         self.cmd_keyboard = "Bàn phím"
+        self.cmd_scripts = "Tập lệnh"
         self.cmd_raw = "Thô"
         self.cmd_text = "Văn Bản"
         self.raw_text = "Văn bản thô"

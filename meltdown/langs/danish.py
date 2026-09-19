@@ -206,6 +206,7 @@ class LanguageDanish(Language):
         self.cmd_commands = "Kommandoer"
         self.cmd_arguments = "Argumenter"
         self.cmd_keyboard = "Tastatur"
+        self.cmd_scripts = "Scripts"
         self.cmd_raw = "Rå"
         self.cmd_text = "Tekst"
         self.raw_text = "Rå tekst"

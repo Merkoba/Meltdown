@@ -206,6 +206,7 @@ class LanguageTurkish(Language):
         self.cmd_commands = "Komutlar"
         self.cmd_arguments = "Argümanlar"
         self.cmd_keyboard = "Klavye"
+        self.cmd_scripts = "Betikler"
         self.cmd_raw = "Ham"
         self.cmd_text = "Metin"
         self.raw_text = "Ham Metin"

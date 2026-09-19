@@ -206,6 +206,7 @@ class LanguageDutch(Language):
         self.cmd_commands = "Commando's"
         self.cmd_arguments = "Argumenten"
         self.cmd_keyboard = "Toetsenbord"
+        self.cmd_scripts = "Scripts"
         self.cmd_raw = "Ruw"
         self.cmd_text = "Tekst"
         self.raw_text = "Ruwe tekst"

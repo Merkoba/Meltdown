@@ -206,6 +206,7 @@ class LanguageFinnish(Language):
         self.cmd_commands = "komennot"
         self.cmd_arguments = "Argumentit"
         self.cmd_keyboard = "Näppäimistö"
+        self.cmd_scripts = "Skriptit"
         self.cmd_raw = "Raaka"
         self.cmd_text = "Teksti"
         self.raw_text = "Raaka teksti"

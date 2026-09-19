@@ -206,6 +206,7 @@ class LanguageSwahili(Language):
         self.cmd_commands = "Amri"
         self.cmd_arguments = "Hoja"
         self.cmd_keyboard = "Kibodi"
+        self.cmd_scripts = "Hati"
         self.cmd_raw = "Ghafi"
         self.cmd_text = "Matini"
         self.raw_text = "Maandishi Ghafi"

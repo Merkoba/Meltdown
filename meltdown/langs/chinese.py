@@ -206,6 +206,7 @@ class LanguageChinese(Language):
         self.cmd_commands = "命令"
         self.cmd_arguments = "参数"
         self.cmd_keyboard = "键盘"
+        self.cmd_scripts = "脚本"
         self.cmd_raw = "原始"
         self.cmd_text = "文本"
         self.raw_text = "原始文本"

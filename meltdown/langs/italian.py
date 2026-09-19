@@ -206,6 +206,7 @@ class LanguageItalian(Language):
         self.cmd_commands = "Comandi"
         self.cmd_arguments = "Argomenti"
         self.cmd_keyboard = "Tastiera"
+        self.cmd_scripts = "Script"
         self.cmd_raw = "Grezzo"
         self.cmd_text = "Testo"
         self.raw_text = "Testo grezzo"

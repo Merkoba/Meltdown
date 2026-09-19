@@ -206,6 +206,7 @@ class LanguagePortuguese(Language):
         self.cmd_commands = "Comandos"
         self.cmd_arguments = "Argumentos"
         self.cmd_keyboard = "Teclado"
+        self.cmd_scripts = "Scripts"
         self.cmd_raw = "Bruto"
         self.cmd_text = "Texto"
         self.raw_text = "Texto bruto"
