@@ -132,6 +132,7 @@ class Models:
         self.tools = ToolHandler(self)
         self.stream_handler = StreamHandler(self)
         self.tools.setup_tools()
+        self.patch_litellm()
 
         self.title_prompt = (
             "You are a strict tab title generator for a chat interface. "
@@ -588,11 +589,7 @@ class Models:
 
             time_start = utils.now()
             model = self.get_litellm_model(job.model)
-
-            if image_files and self.model_is_openrouter(job.model):
-                img_path = self.openrouter_image(job.model, prompt, image_files)
-            else:
-                img_path = self.litellm_image(model, prompt, image_files)
+            img_path = self.litellm_image(model, prompt, image_files)
 
             if event.is_set():
                 return
@@ -690,70 +687,42 @@ class Models:
 
         return ""
 
-    def openrouter_image(self, model: str, prompt: str, image_files: list[str]) -> str:
-        from litellm.llms.openrouter.image_edit.transformation import (
-            OpenRouterImageEditConfig,
-        )
+    def patch_litellm(self) -> None:
+        try:
+            from litellm.llms.openrouter.image_edit.transformation import (
+                OpenRouterImageEditConfig,
+            )
 
-        content: list[dict[str, Any]] = []
+            orig_transform = OpenRouterImageEditConfig.transform_image_edit_request
 
-        for f in image_files:
-            if utils.is_url(f):
-                img_url = f
-            else:
-                img_url = self.image_to_base64(f) or ""
+            def transform(
+                config_self: Any,
+                model: str,
+                prompt: str | None,
+                image: Any,
+                image_edit_optional_request_params: dict[str, Any],
+                litellm_params: Any,
+                headers: dict[str, Any],
+            ) -> tuple[dict[str, Any], Any]:
+                body, files = orig_transform(
+                    config_self,
+                    model,
+                    prompt,
+                    image,
+                    image_edit_optional_request_params,
+                    litellm_params,
+                    headers,
+                )
 
-            if img_url:
-                content.append({"type": "image_url", "image_url": {"url": img_url}})
+                body["modalities"] = image_edit_optional_request_params.get(
+                    "modalities", ["image"]
+                )
 
-        content.append({"type": "text", "text": prompt})
-        orconfig = OpenRouterImageEditConfig()
+                return body, files
 
-        params = orconfig.map_openai_params(
-            {"size": args.image_size, "quality": args.image_quality},  # type: ignore
-            model,
-            True,
-        )
-
-        body: dict[str, Any] = {
-            "model": model.removeprefix("openrouter/"),
-            "messages": [{"role": "user", "content": content}],
-            **params,
-        }
-
-        headers = {"Authorization": f"Bearer {self.openrouter_key}"}
-        url = "https://openrouter.ai/api/v1/chat/completions"
-        response = None
-
-        # Image-only models reject ["image", "text"] so fall back to ["image"]
-        for modalities in (["image", "text"], ["image"]):
-            body["modalities"] = modalities
-            response = requests.post(url, json=body, headers=headers, timeout=300)
-
-            if response.status_code != 404:
-                break
-
-            if "modalities" not in response.text:
-                break
-
-        if response is None:
-            return ""
-
-        if not response.ok:
-            raise RuntimeError(f"OpenRouter {response.status_code}: {response.text}")
-
-        data = response.json()
-
-        for choice in data.get("choices", []):
-            images = choice.get("message", {}).get("images", [])
-
-            for img in images:
-                img_url = img.get("image_url", {}).get("url")
-
-                if img_url:
-                    return self.save_image_url(img_url)
-
-        return ""
+            OpenRouterImageEditConfig.transform_image_edit_request = transform  # type: ignore[method-assign,assignment]
+        except Exception as e:
+            utils.error(e)
 
     def is_image_file(self, path: str) -> bool:
         if utils.is_tab_page(path):
