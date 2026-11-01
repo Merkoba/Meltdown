@@ -171,9 +171,6 @@ class Commands:
         if not text:
             return False
 
-        if "\n" in text:
-            return False
-
         prefix = args.command_prefix
 
         if not prefix:
@@ -478,6 +475,10 @@ class Commands:
             return "", None
 
         split = text[len(prefix) :].split(maxsplit=1)
+
+        if not split:
+            return "", None
+
         cmd = split[0]
         argument = split[1] if len(split) > 1 else None
 

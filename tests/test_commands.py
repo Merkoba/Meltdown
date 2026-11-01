@@ -45,6 +45,45 @@ class CommandsTest(unittest.TestCase):
         self.assertEqual(self.commands.queues[0].items[1].cmd, "next")
         self.assertEqual(self.commands.queues[0].items[1].argument, "later")
 
+    def test_is_command_multiline(self) -> None:
+        self.set_parser("/", "&")
+        self.assertTrue(self.commands.is_command("/image prompt\nwith multiple lines"))
+        self.assertTrue(self.commands.is_command("/image\nprompt on newline"))
+        self.assertFalse(self.commands.is_command("prompt\n/image middle"))
+        self.assertFalse(self.commands.is_command("/\nprompt"))
+
+    def test_exec_multiline(self) -> None:
+        self.set_parser("/", "&")
+        result = self.commands.exec("/image prompt line 1\nprompt line 2")
+        self.assertTrue(result)
+        self.assertEqual(len(self.commands.queues), 1)
+        self.assertEqual(self.commands.queues[0].items[0].cmd, "image")
+
+        self.assertEqual(
+            self.commands.queues[0].items[0].argument, "prompt line 1\nprompt line 2"
+        )
+
+    def test_exec_multiline_chained(self) -> None:
+        self.set_parser("/", "&")
+        result = self.commands.exec("/image prompt\nline 2 & /tab 2")
+        self.assertTrue(result)
+        self.assertEqual(len(self.commands.queues), 1)
+        self.assertEqual(self.commands.queues[0].items[0].cmd, "image")
+        self.assertEqual(self.commands.queues[0].items[0].argument, "prompt\nline 2")
+        self.assertEqual(self.commands.queues[0].items[1].cmd, "tab")
+        self.assertEqual(self.commands.queues[0].items[1].argument, "2")
+
+    def test_split_command(self) -> None:
+        self.set_parser("/", "&")
+        self.commands.commands["image"] = {}
+        cmd, arg = self.commands.split_command("/image line 1\nline 2")
+        self.assertEqual(cmd, "image")
+        self.assertEqual(arg, "line 1\nline 2")
+        cmd_empty, arg_empty = self.commands.split_command("/")
+        self.assertEqual(cmd_empty, "")
+        self.assertIsNone(arg_empty)
+
 
 if __name__ == "__main__":
+
     unittest.main()
