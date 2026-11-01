@@ -10,7 +10,7 @@ import queue
 import base64
 import threading
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 # Libraries
 import time
@@ -655,9 +655,9 @@ class Models:
         if image_files:
             images = self.read_reference_images(image_files)
 
-            response = litellm.image_edit(
+            response: Any = litellm.image_edit(
                 n=1,
-                image=images[0] if len(images) == 1 else images,
+                image=cast(Any, images[0] if len(images) == 1 else images),
                 prompt=prompt,
                 size=args.image_size,
                 model=model,
