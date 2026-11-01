@@ -1518,7 +1518,9 @@ class CommandSpec:
         self.add_cmd(
             "image",
             "Generate an image using the AI based on the provided prompt string",
-            lambda a=None: models.generate_image(prompt=a),
+            lambda a=None: models.generate_image(
+                prompt=a, files=filecontrol.get(True)
+            ),
             type=str,
         )
 

@@ -472,7 +472,14 @@ class Models:
 
         return "tool" in message and any(term in message for term in unsupported)
 
-    def generate_image(self, prompt: str | None, tab_id: str | None = None) -> None:
+    def generate_image(
+        self,
+        prompt: str | None,
+        tab_id: str | None = None,
+        files: list[str] | None = None,
+    ) -> None:
+        from .filecontrol import filecontrol
+
         if not prompt:
             return
 
@@ -482,10 +489,27 @@ class Models:
         if not tab_id:
             tab_id = display.current_tab
 
+        files = list(files) if files else []
+
+        for f in files:
+            if utils.is_tab_page(f):
+                continue
+
+            if (not utils.is_url(f)) and (not Path(f).exists()):
+                display.print(f"{app.lang('file_not_found')}: {f}")
+                return
+
         model = args.image_model
-        job = Job(tab_id, {"text": prompt}, model)
+        job = Job(tab_id, {"text": prompt, "files": files}, model)
         job.is_image = True
         self.stop_stream(job.tab_id, restarting=True)
+
+        if files:
+            for f in utils.flatten_list(files):
+                filesctrl.add_file(f)
+
+            if args.clear_files_on_submit:
+                filecontrol.clear()
 
         if not self.get_api_keys(job):
             display.stream_ended(job.tab_id)
@@ -539,6 +563,7 @@ class Models:
         litellm.suppress_debug_info = not args.debug_litellm
         prompt = job.prompt.get("text", "")
         tab_id = job.tab_id
+        image_files = [f for f in job.files if self.is_image_file(f)]
 
         try:
             display.stream_started(tab_id)
@@ -548,6 +573,7 @@ class Models:
                 text=prompt,
                 tab_id=tab_id,
                 original=prompt,
+                files=job.files,
                 model=job.model,
                 to_bottom=job.scroll,
             )
@@ -563,28 +589,47 @@ class Models:
             time_start = utils.now()
             model = self.get_litellm_model(job.model)
 
-            response = litellm.image_generation(
-                n=1,
-                prompt=prompt,
-                size=args.image_size,
-                model=model,
-                quality=args.image_quality,
-            )
+            if image_files:
+                images = self.read_reference_images(image_files)
+
+                response = litellm.image_edit(
+                    n=1,
+                    image=images[0] if len(images) == 1 else images,
+                    prompt=prompt,
+                    size=args.image_size,
+                    model=model,
+                    quality=args.image_quality,
+                )
+            else:
+                response = litellm.image_generation(
+                    n=1,
+                    prompt=prompt,
+                    size=args.image_size,
+                    model=model,
+                    quality=args.image_quality,
+                )
 
             if event.is_set():
                 return
 
-            if not response or not response.data or not response.data[0]:
+            if (not response) or (not response.data) or (not response.data[0]):
+                self.image_error(tab_id, f"{app.lang('model_no_image')} ({model})")
                 return
 
             img_obj = response.data[0]
             b64_json = getattr(img_obj, "b64_json", None)
+            img_url = getattr(img_obj, "url", None)
+            img_path = ""
 
-            if not b64_json:
-                display.print(app.lang("model_no_image"))
+            if b64_json:
+                img_path = self.save_image(b64_json)
+            elif img_url:
+                img_path = self.save_image_url(img_url)
+
+            if not img_path:
+                self.image_error(tab_id, f"{app.lang('model_no_image')} ({model})")
                 return
 
-            img_path = self.save_image(b64_json)
             tabconvo = display.get_tab_convo(tab_id)
 
             if not tabconvo:
@@ -622,12 +667,76 @@ class Models:
             log_dict["max_tokens"] = job.max_tokens
             log_dict["temperature"] = job.temperature
             log_dict["is_image"] = True
-            log_dict["files"] = []
+            log_dict["files"] = job.files
             tabconvo.convo.add(log_dict)
             tabconvo.convo.update()
         except BaseException as e:
-            display.print(app.lang("model_image_error"))
+            self.image_error(tab_id, f"{app.lang('model_image_error')} {e}")
             utils.error(e)
+
+    def image_error(self, tab_id: str, text: str) -> None:
+        def action() -> None:
+            display.remove_last_ai(tab_id)
+            display.print(text, tab_id=tab_id)
+
+        app.root.after(0, action)
+
+    def is_image_file(self, path: str) -> bool:
+        if utils.is_tab_page(path):
+            return False
+
+        exts = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+        clean = path.lower().split("?")[0]
+        return clean.endswith(exts)
+
+    def get_image_mime(self, path: str) -> str:
+        ext = Path(path.split("?")[0]).suffix.lower()
+
+        if ext == ".png":
+            return "image/png"
+
+        if ext == ".gif":
+            return "image/gif"
+
+        if ext == ".webp":
+            return "image/webp"
+
+        return "image/jpeg"
+
+    def read_reference_images(self, paths: list[str]) -> list[tuple[str, bytes, str]]:
+        images: list[tuple[str, bytes, str]] = []
+
+        for path in paths:
+            name = Path(path.split("?")[0]).name or "image.png"
+            mime = self.get_image_mime(path)
+
+            if utils.is_url(path):
+                response = requests.get(path, timeout=self.read_file_timeout)
+                response.raise_for_status()
+                data = response.content
+            else:
+                data = Path(path).read_bytes()
+
+            images.append((name, data, mime))
+
+        return images
+
+    def save_image_url(self, url: str) -> str:
+        from .paths import paths
+
+        if url.startswith("data:") and ("," in url):
+            return self.save_image(url.split(",", 1)[1])
+
+        try:
+            response = requests.get(url, timeout=self.read_file_timeout)
+            response.raise_for_status()
+            paths.images.mkdir(parents=True, exist_ok=True)
+            img_path = paths.images / f"gen_{time.time_ns()}.png"
+            img_path.write_bytes(response.content)
+            return str(img_path)
+        except Exception as e:
+            utils.error(e)
+            return ""
 
     def set_openai_key(self) -> None:
         from .dialogs import Dialog
@@ -746,15 +855,7 @@ class Models:
 
     def image_to_base64(self, path_str: str) -> str | None:
         path = Path(path_str)
-        ext = path.suffix.lower()
-        mime_type = "image/jpeg"
-
-        if ext == ".png":
-            mime_type = "image/png"
-        elif ext == ".gif":
-            mime_type = "image/gif"
-        elif ext == ".webp":
-            mime_type = "image/webp"
+        mime_type = self.get_image_mime(path_str)
 
         try:
             with path.open("rb") as img_file:

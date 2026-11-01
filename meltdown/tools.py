@@ -1037,14 +1037,18 @@ class ToolHandler:
                 quality=args.image_quality,
             )
 
-            if not response or not response.data or not response.data[0]:
-                return "Error: No image generated."
+            if (not response) or (not response.data) or (not response.data[0]):
+                return f"Error: No image generated ({model})."
 
             img_obj = response.data[0]
             b64_json = getattr(img_obj, "b64_json", None)
+            img_url = getattr(img_obj, "url", None)
 
             if b64_json:
                 return self.models.save_image(b64_json)
+
+            if img_url:
+                return self.models.save_image_url(img_url)
 
             return "Error: No image data found in response."
         except Exception as e:
