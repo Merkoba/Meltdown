@@ -589,42 +589,13 @@ class Models:
             time_start = utils.now()
             model = self.get_litellm_model(job.model)
 
-            if image_files:
-                images = self.read_reference_images(image_files)
-
-                response = litellm.image_edit(
-                    n=1,
-                    image=images[0] if len(images) == 1 else images,
-                    prompt=prompt,
-                    size=args.image_size,
-                    model=model,
-                    quality=args.image_quality,
-                )
+            if image_files and self.model_is_openrouter(job.model):
+                img_path = self.openrouter_image(job.model, prompt, image_files)
             else:
-                response = litellm.image_generation(
-                    n=1,
-                    prompt=prompt,
-                    size=args.image_size,
-                    model=model,
-                    quality=args.image_quality,
-                )
+                img_path = self.litellm_image(model, prompt, image_files)
 
             if event.is_set():
                 return
-
-            if (not response) or (not response.data) or (not response.data[0]):
-                self.image_error(tab_id, f"{app.lang('model_no_image')} ({model})")
-                return
-
-            img_obj = response.data[0]
-            b64_json = getattr(img_obj, "b64_json", None)
-            img_url = getattr(img_obj, "url", None)
-            img_path = ""
-
-            if b64_json:
-                img_path = self.save_image(b64_json)
-            elif img_url:
-                img_path = self.save_image_url(img_url)
 
             if not img_path:
                 self.image_error(tab_id, f"{app.lang('model_no_image')} ({model})")
@@ -681,6 +652,109 @@ class Models:
 
         app.root.after(0, action)
 
+    def litellm_image(self, model: str, prompt: str, image_files: list[str]) -> str:
+        import litellm
+
+        if image_files:
+            images = self.read_reference_images(image_files)
+
+            response = litellm.image_edit(
+                n=1,
+                image=images[0] if len(images) == 1 else images,
+                prompt=prompt,
+                size=args.image_size,
+                model=model,
+                quality=args.image_quality,
+            )
+        else:
+            response = litellm.image_generation(
+                n=1,
+                prompt=prompt,
+                size=args.image_size,
+                model=model,
+                quality=args.image_quality,
+            )
+
+        if (not response) or (not response.data) or (not response.data[0]):
+            return ""
+
+        img_obj = response.data[0]
+        b64_json = getattr(img_obj, "b64_json", None)
+        img_url = getattr(img_obj, "url", None)
+
+        if b64_json:
+            return self.save_image(b64_json)
+
+        if img_url:
+            return self.save_image_url(img_url)
+
+        return ""
+
+    def openrouter_image(self, model: str, prompt: str, image_files: list[str]) -> str:
+        from litellm.llms.openrouter.image_edit.transformation import (
+            OpenRouterImageEditConfig,
+        )
+
+        content: list[dict[str, Any]] = []
+
+        for f in image_files:
+            if utils.is_url(f):
+                img_url = f
+            else:
+                img_url = self.image_to_base64(f) or ""
+
+            if img_url:
+                content.append({"type": "image_url", "image_url": {"url": img_url}})
+
+        content.append({"type": "text", "text": prompt})
+        orconfig = OpenRouterImageEditConfig()
+
+        params = orconfig.map_openai_params(
+            {"size": args.image_size, "quality": args.image_quality},  # type: ignore
+            model,
+            True,
+        )
+
+        body: dict[str, Any] = {
+            "model": model.removeprefix("openrouter/"),
+            "messages": [{"role": "user", "content": content}],
+            **params,
+        }
+
+        headers = {"Authorization": f"Bearer {self.openrouter_key}"}
+        url = "https://openrouter.ai/api/v1/chat/completions"
+        response = None
+
+        # Image-only models reject ["image", "text"] so fall back to ["image"]
+        for modalities in (["image", "text"], ["image"]):
+            body["modalities"] = modalities
+            response = requests.post(url, json=body, headers=headers, timeout=300)
+
+            if response.status_code != 404:
+                break
+
+            if "modalities" not in response.text:
+                break
+
+        if response is None:
+            return ""
+
+        if not response.ok:
+            raise RuntimeError(f"OpenRouter {response.status_code}: {response.text}")
+
+        data = response.json()
+
+        for choice in data.get("choices", []):
+            images = choice.get("message", {}).get("images", [])
+
+            for img in images:
+                img_url = img.get("image_url", {}).get("url")
+
+                if img_url:
+                    return self.save_image_url(img_url)
+
+        return ""
+
     def is_image_file(self, path: str) -> bool:
         if utils.is_tab_page(path):
             return False
@@ -703,12 +777,11 @@ class Models:
 
         return "image/jpeg"
 
-    def read_reference_images(self, paths: list[str]) -> list[tuple[str, bytes, str]]:
-        images: list[tuple[str, bytes, str]] = []
+    def read_reference_images(self, paths: list[str]) -> list[io.BytesIO]:
+        images: list[io.BytesIO] = []
 
         for path in paths:
             name = Path(path.split("?")[0]).name or "image.png"
-            mime = self.get_image_mime(path)
 
             if utils.is_url(path):
                 response = requests.get(path, timeout=self.read_file_timeout)
@@ -717,7 +790,9 @@ class Models:
             else:
                 data = Path(path).read_bytes()
 
-            images.append((name, data, mime))
+            buffer = io.BytesIO(data)
+            buffer.name = name
+            images.append(buffer)
 
         return images
 
