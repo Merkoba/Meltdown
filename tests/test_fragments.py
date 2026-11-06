@@ -19,7 +19,9 @@ class FragmentsTest(unittest.TestCase):
         self.old_expand_recent = args.expand_fragments_recent
         args.expand_fragments_prompt = True
         args.expand_fragments_recent = True
-        config.set("fragments", "[[code]]\nsnake_case_function()\n[[rules]]\nBe concise.")
+        config.set(
+            "fragments", "[[code]]\nsnake_case_function()\n[[rules]]\nBe concise."
+        )
         config.set("system", "Default system prompt.")
 
     def tearDown(self) -> None:
@@ -62,7 +64,9 @@ class FragmentsTest(unittest.TestCase):
         self.assertTrue(args.expand_fragments_prompt)
         self.assertTrue(args.expand_fragments_recent)
 
-    def test_job_prepares_prompt_text_with_raw_user_when_expand_prompt_is_false(self) -> None:
+    def test_job_prepares_prompt_text_with_raw_user_when_expand_prompt_is_false(
+        self,
+    ) -> None:
         args.expand_fragments_prompt = False
         job = Job("test-tab", {"text": "Run {{code}} now"}, "test-model")
         self.assertEqual(job.prompt_text, "Run snake_case_function() now")
@@ -71,7 +75,9 @@ class FragmentsTest(unittest.TestCase):
     def test_expand_fragments_recent_controls_recent_text(self) -> None:
         raw = "Check {{code}}"
         args.expand_fragments_recent = True
-        recent_expanded = fragments.replace(raw) if args.expand_fragments_recent else raw
+        recent_expanded = (
+            fragments.replace(raw) if args.expand_fragments_recent else raw
+        )
         self.assertEqual(recent_expanded, "Check snake_case_function()")
         args.expand_fragments_recent = False
         recent_raw = fragments.replace(raw) if args.expand_fragments_recent else raw
