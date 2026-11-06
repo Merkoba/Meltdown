@@ -163,10 +163,9 @@ class StreamHandler:
                 if self.models.long_url(user_value) or self.models.long_url(ai_value):
                     continue
 
-                messages.append(
-                    {"role": "user", "content": utils.replace_keywords(user_value)}
-                )
-
+                user_value = fragments.replace(user_value)
+                user_value = utils.replace_keywords(user_value)
+                messages.append({"role": "user", "content": user_value})
                 messages.append({"role": "assistant", "content": ai_value})
 
         prompt_text = utils.replace_keywords(prompt_text)

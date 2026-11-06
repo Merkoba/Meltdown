@@ -486,6 +486,7 @@ class Args:
         self.section_end = "]]"
         self.fragment_start = "{{"
         self.fragment_end = "}}"
+        self.expand_prompt_fragments = True
 
     def parse(self) -> None:
         self.fill_functions()
@@ -623,6 +624,7 @@ class Args:
             ("no_format_streaming", "format_streaming"),
             ("no_auto_portrait", "auto_portrait"),
             ("no_confirm_exit", "confirm_exit"),
+            ("no_expand_prompt_fragments", "expand_prompt_fragments"),
         ]
 
         for r_item in other_name:

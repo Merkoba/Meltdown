@@ -2830,3 +2830,9 @@ A signals file can look like this:
             type=str,
             info="The end tag when using fragments in System, Characters, or the input",
         )
+
+        self.add_argument(
+            "no_expand_prompt_fragments",
+            action="store_false",
+            info="Do not expand prompt fragments when saving or displaying prompts",
+        )

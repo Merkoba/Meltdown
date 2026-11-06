@@ -41,7 +41,12 @@ class Job:
         self.files = prompt.get("files") or []
         prompt_text = prompt.get("text") or ""
         self.prompt_text = fragments.replace(prompt_text)
-        self.prompt_user = prompt.get("user") or ""
+        prompt_user = prompt.get("user") or ""
+
+        if (not prompt_user) and (not args.expand_prompt_fragments):
+            prompt_user = prompt_text
+
+        self.prompt_user = prompt_user
         self.history_cutoff = prompt.get("history_cutoff", -1)
         history_items = prompt.get("history_items") or []
 

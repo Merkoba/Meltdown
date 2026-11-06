@@ -823,7 +823,10 @@ class InputControl:
 
         text = self.replace_trigger(text)
         text = variables.replace_variables(text)
-        text = fragments.replace(text)
+
+        if args.expand_prompt_fragments:
+            text = fragments.replace(text)
+
         text = utils.replace_keywords(text)
 
         if (not text) and (not files):
