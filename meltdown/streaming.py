@@ -38,7 +38,6 @@ from .files import files as filesctrl
 from .session import Item
 from .filecontrol import filecontrol
 from .modelcontrol import modelcontrol
-from .system_prompt import system_prompt
 from .job import Job, PromptArg
 from .fragments import fragments
 from .characters import characters
@@ -449,9 +448,6 @@ class StreamHandler:
             gen_config = self.get_gen_config(
                 messages, current_model, tab_id=tab_id, job=job
             )
-
-            print(messages)
-            return
 
             removed_tools = False
             last_error = None

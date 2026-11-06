@@ -14,7 +14,9 @@ class FragmentsTest(unittest.TestCase):
     def setUp(self) -> None:
         self.old_fragments = config.get("fragments")
         self.old_system = config.get("system")
-        config.set("fragments", "[[code]]\nsnake_case_function()\n[[rules]]\nBe concise.")
+        config.set(
+            "fragments", "[[code]]\nsnake_case_function()\n[[rules]]\nBe concise."
+        )
         config.set("system", "Default system prompt.")
 
     def tearDown(self) -> None:
@@ -46,7 +48,9 @@ class FragmentsTest(unittest.TestCase):
         self.assertEqual(job.prompt_text, "Run snake_case_function() now")
 
     def test_job_prepares_system_prompt_with_fragments(self) -> None:
-        job = Job("test-tab", {"system": "System instructions: {{rules}}"}, "test-model")
+        job = Job(
+            "test-tab", {"system": "System instructions: {{rules}}"}, "test-model"
+        )
         self.assertEqual(job.system, "System instructions: Be concise.")
 
 
