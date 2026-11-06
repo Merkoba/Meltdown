@@ -43,7 +43,7 @@ class Job:
         self.prompt_text = fragments.replace(prompt_text)
         prompt_user = prompt.get("user") or ""
 
-        if (not prompt_user) and (not args.expand_prompt_fragments):
+        if (not prompt_user) and (not args.expand_fragments_prompt):
             prompt_user = prompt_text
 
         self.prompt_user = prompt_user

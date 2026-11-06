@@ -2832,7 +2832,13 @@ A signals file can look like this:
         )
 
         self.add_argument(
-            "no_expand_prompt_fragments",
+            "no_expand_fragments_prompt",
             action="store_false",
-            info="Do not expand prompt fragments when saving or displaying prompts",
+            info="Do not expand prompt fragments in the displayed prompt",
+        )
+
+        self.add_argument(
+            "expand_fragments_recent",
+            action="store_true",
+            info="Expand prompt fragments in recent prompt items",
         )

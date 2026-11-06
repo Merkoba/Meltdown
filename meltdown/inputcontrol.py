@@ -823,11 +823,16 @@ class InputControl:
 
         text = self.replace_trigger(text)
         text = variables.replace_variables(text)
+        recent_text = text
 
-        if args.expand_prompt_fragments:
+        if args.expand_fragments_recent:
+            recent_text = fragments.replace(recent_text)
+
+        if args.expand_fragments_prompt:
             text = fragments.replace(text)
 
         text = utils.replace_keywords(text)
+        recent_text = utils.replace_keywords(recent_text)
 
         if (not text) and (not files):
             return
@@ -840,12 +845,12 @@ class InputControl:
             text = f"{fw} attached."
 
         def add_input() -> None:
-            if text and (mode == "normal"):
-                filesctrl.add_input(text)
+            if recent_text and (mode == "normal"):
+                filesctrl.add_input(recent_text)
 
         def add_words() -> None:
-            if text:
-                self.add_words(text)
+            if recent_text:
+                self.add_words(recent_text)
 
         if text or files:
             self.clear()
