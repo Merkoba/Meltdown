@@ -7,6 +7,8 @@ from typing import Any
 from .args import args
 from .config import config
 from .characters import characters
+from .fragments import fragments
+from .system_prompt import system_prompt
 
 PromptArg = dict[str, Any]
 
@@ -26,7 +28,7 @@ class Job:
         self.multiple = multiple
         self.generator = prompt.get("generator") or False
         self.background = prompt.get("background") or False
-        self.system = prompt.get("system") or config.get_auto("system")
+        self.system = system_prompt.get_system(prompt.get("system"))
         self.parameters = prompt.get("parameters") or config.parameters
         self.custom_tools = prompt.get("custom_tools") or []
         self.custom_toolfuncs = prompt.get("custom_toolfuncs") or {}
@@ -37,7 +39,8 @@ class Job:
         self.skip_history = prompt.get("skip_history") or False
         self.no_history = prompt.get("no_history") or False
         self.files = prompt.get("files") or []
-        self.prompt_text = prompt.get("text") or ""
+        prompt_text = prompt.get("text") or ""
+        self.prompt_text = fragments.replace(prompt_text)
         self.prompt_user = prompt.get("user") or ""
         self.history_cutoff = prompt.get("history_cutoff", -1)
         history_items = prompt.get("history_items") or []

@@ -25,11 +25,16 @@ class Fragments:
         ]
 
     def replace(self, text: str) -> str:
+        if args.fragment_start not in text:
+            return text
+
         fragment_dict = self.parse_fragments()
+        start = re.escape(args.fragment_start)
+        end = re.escape(args.fragment_end)
 
         for key, value in fragment_dict.items():
-            s = f"{args.fragment_start}{key}{args.fragment_end}"
-            text = text.replace(s, value["value"])
+            pattern = rf"{start}\s*{re.escape(key)}\s*{end}"
+            text = re.sub(pattern, lambda m, v=value["value"]: v, text)
 
         return text
 

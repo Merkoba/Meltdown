@@ -86,6 +86,7 @@ It is also a platform to develop scripts via Python and the API. Scripts can aut
 1. [Clipboard](#clipboard)
 1. [Scripts](#scripts)
 1. [Smart Scrolling](#smartscrolling)
+1. [Characters](#characters)
 
 ### Docs
 
@@ -891,9 +892,9 @@ Meltdown can introspect its own commands and arguments, letting you ask question
 
 ## Fragments <a name="fragments"></a>
 
-Fragments are modular plugins for the system prompt. Edit them alongside the main system prompt via the main menu.
+Fragments are like text variables, or snippets/templates that can be used to insert text in different parts of the interface, like in prompts, the system prompt, and characters.
 
-Example:
+Defining Fragments:
 
 ```text
 [[code]]
@@ -907,7 +908,19 @@ Avoid paywalled sites.
 
 Here, `code` and `news` are fragment names. Typing `{{code}} write a function` injects the `[[code]]` lines into the system prompt for that request only. Multiple fragments can be combined in a single prompt.
 
-Fragments can also be added to the System Prompt and Characters.
+You can do this in Menu -> Fragments.
+
+Then you can use fragments wher you need with `{{` like `{{news}}`.
+
+For instance a prompt could be:
+
+```
+make a function to find the best cloud
+
+{{code}}
+```
+
+The fragments could appear anywhere, the order doesn't matter, they are replaced in the place where they are used.
 
 ---
 
@@ -1074,3 +1087,38 @@ This can be controlled with:
 However, there is a "scroll zone" at the scrollbars to allow normal scrolling on the wheel when intended. For instance, the mouse just has to be close to the scrollbar for the internal wheel scroll to activate.
 
 This detection area is controlled by `args.scrollbar_hover_area`
+
+---
+
+## Characters <a name="characters"></a>
+
+Characters are used to define the personality of the AI, by changing the system prompt to the selected character. You can use this when you want responses to be in a certain way. You can also use them with the API. You could simulate a conversation between different characters for instance.
+
+Menu -> Characters:
+
+```
+[[fish]] 🪼
+You're very tech savy, basically a hacker
+You are helpful by providing technical information
+Friendly and clever, very resourceful
+/home/me/pics/fish.png
+{{caps}}
+```
+
+First I define the name, `fish`.
+
+The I can optionally define its avatar: 🪼
+
+Then I can write something about its personality.
+
+At any point I can define an image url which will be used as the portrait.
+
+The portrait appears automatically when that character speaks, unless disabled.
+
+Multiple images can be declared, but also directories can be used.
+
+For example I could have used: `/home/me/pics/fish`
+
+This could be a directory with various fish portraits, and it will use one at random every time.
+
+Fragments are also supported for the descriptions, like `{{caps}}` here, which inserts the `caps` fragment there, but also in the icon section. Instead of 🪼 I could have used `{{aquatic}}`, which would be an emoji defined as a fragment.

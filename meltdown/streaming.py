@@ -106,8 +106,7 @@ class StreamHandler:
         log_dict["tokens_per_second"] = 0
 
         messages: list[dict[str, Any]] = []
-        system = system_prompt.get_system(prompt_text, job.system)
-        messages.append({"role": "system", "content": system})
+        messages.append({"role": "system", "content": job.system})
         character = characters.get_section(job.characters, job.name_ai)
 
         if character:
@@ -450,6 +449,9 @@ class StreamHandler:
             gen_config = self.get_gen_config(
                 messages, current_model, tab_id=tab_id, job=job
             )
+
+            print(messages)
+            return
 
             removed_tools = False
             last_error = None
