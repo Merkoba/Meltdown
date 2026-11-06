@@ -4359,3 +4359,21 @@ The end tag when using fragments in System, Characters, or the input
 Default: "}}"
 
 Type: str
+
+---
+
+### no-expand-fragments-prompt
+
+Do not expand prompt fragments in the displayed prompt
+
+Action: store_false
+
+---
+
+### expand-fragments-recent
+
+Expand prompt fragments in recent prompt items
+
+Default: False
+
+Action: store_true
