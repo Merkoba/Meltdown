@@ -266,13 +266,19 @@ class MeltdownAPI:
 
         return ""
 
-    def pick_file(self) -> str:
-        """Pick a file to get its path"""
-        return app.pick_file()
+    def pick_file(self, initial_dir: str | None = None) -> str:
+        """Pick a file to get its path
+        You can optionally specify a starting directory with initial_dir
+        """
+        start_dir = str(Path(initial_dir).expanduser()) if initial_dir else None
+        return app.pick_file(initial_dir=start_dir)
 
-    def pick_files(self) -> list[str]:
-        """Pick files to get their path"""
-        return app.pick_files()
+    def pick_files(self, initial_dir: str | None = None) -> list[str]:
+        """Pick files to get their path
+        You can optionally specify a starting directory with initial_dir
+        """
+        start_dir = str(Path(initial_dir).expanduser()) if initial_dir else None
+        return app.pick_files(initial_dir=start_dir)
 
     def get_raw(self) -> str:
         """Get the conversation in raw format"""

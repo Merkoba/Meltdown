@@ -285,17 +285,21 @@ Position can be "start" or "end"
 
 ### pick_file
 
-`pick_file(self) -> 'str'`
+`pick_file(self, initial_dir: 'str | None' = None) -> 'str'`
 
 Pick a file to get its path
+
+You can optionally specify a starting directory with initial_dir
 
 ---
 
 ### pick_files
 
-`pick_files(self) -> 'list[str]'`
+`pick_files(self, initial_dir: 'str | None' = None) -> 'list[str]'`
 
 Pick files to get their path
+
+You can optionally specify a starting directory with initial_dir
 
 ---
 
