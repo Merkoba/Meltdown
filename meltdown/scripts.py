@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import os
+import time
 import venv
 import json
 import queue
@@ -636,9 +637,116 @@ class MeltdownAPI:
 
 
 class Scripts:
+    skip_dirs: ClassVar[set[str]] = {
+        "venv",
+        ".venv",
+        "__pycache__",
+        ".git",
+        "node_modules",
+        ".mypy_cache",
+        ".ruff_cache",
+        ".pytest_cache",
+    }
+
     def __init__(self) -> None:
         self.running_scripts: dict[str, Any] = {}
         self.script_names: dict[str, str] = {}
+        self.detected_scripts: list[str] = []
+        self.detected_scripts_time = 0.0
+        self.detected_scripts_ttl = 3.0
+
+    def get_script_dirs(self) -> list[Path]:
+        """Return all directories searched for scripts in priority order."""
+        folders: list[Path] = []
+        user_scripts = getattr(paths, "scripts", None)
+
+        if user_scripts:
+            folders.append(user_scripts)
+
+        folders.append(Path(".scripts"))
+        folders.append(Path(app.here, "scripts"))
+        return folders
+
+    def clear_detected_cache(self) -> None:
+        """Invalidate the cached list of detected script names."""
+        self.detected_scripts = []
+        self.detected_scripts_time = 0.0
+
+    def should_skip_dir(self, name: str) -> bool:
+        """Return True if a subdirectory should be skipped when scanning for scripts."""
+        return (name in self.skip_dirs) or name.startswith(".")
+
+    def is_script_file(self, path: Path) -> bool:
+        """Return True if a file path has a valid script filename."""
+        if path.suffix.lower() != ".py":
+            return False
+
+        stem = path.stem
+        return bool(stem) and (not stem.startswith("__"))
+
+    def scan_script_files(self, folder: Path) -> list[Path]:
+        """Recursively find Python script files in a folder, skipping virtualenv and cache dirs."""
+        results: list[Path] = []
+        visited_dirs: set[Path] = set()
+
+        def walk(current: Path) -> None:
+            if (not current.exists()) or (not current.is_dir()):
+                return
+
+            try:
+                resolved = current.resolve()
+            except OSError:
+                return
+
+            if resolved in visited_dirs:
+                return
+
+            visited_dirs.add(resolved)
+
+            try:
+                entries = list(current.iterdir())
+            except OSError:
+                return
+
+            for entry in entries:
+                if entry.is_dir():
+                    if self.should_skip_dir(entry.name):
+                        continue
+
+                    walk(entry)
+                elif entry.is_file():
+                    if self.is_script_file(entry):
+                        results.append(entry)
+
+        walk(folder)
+        return results
+
+    def get_detected_scripts(self, force: bool = False) -> list[str]:
+        """Return a sorted, cached list of detected script names across all script directories."""
+        now = time.monotonic()
+
+        if (
+            (not force)
+            and self.detected_scripts_time
+            and ((now - self.detected_scripts_time) < self.detected_scripts_ttl)
+        ):
+            return self.detected_scripts
+
+        found: list[str] = []
+        seen: set[str] = set()
+
+        for folder in self.get_script_dirs():
+            for file in self.scan_script_files(folder):
+                key = file.stem.lower()
+
+                if key not in seen:
+                    seen.add(key)
+                    found.append(file.stem)
+
+        found.sort(key=str.lower)
+        self.detected_scripts = found
+        self.detected_scripts_time = now
+        return found
 
     def get_script_path(self, name: str, folder: Path | None = None) -> Path | None:
         if folder is None:
@@ -646,10 +754,9 @@ class Scripts:
 
         target_name = f"{name.lower()}.py"
 
-        if folder.exists() and folder.is_dir():
-            for file in folder.rglob(target_name):
-                if file.is_file():
-                    return file
+        for file in self.scan_script_files(folder):
+            if file.name.lower() == target_name:
+                return file
 
         return None
 
@@ -742,15 +849,13 @@ if __name__ == "__main__":
 
         name = parts[0]
         argument = parts[1] if len(parts) > 1 else ""
-        script_path = self.get_script_path(name)
+        script_path = None
 
-        if not script_path:
-            folder = Path(".scripts")
+        for folder in self.get_script_dirs():
             script_path = self.get_script_path(name, folder)
 
-        if not script_path:
-            folder = Path(app.here, "scripts")
-            script_path = self.get_script_path(name, folder)
+            if script_path:
+                break
 
         if not script_path:
             display.print(f"Script `{name}` not found.", do_format=True)
@@ -1050,15 +1155,13 @@ if __name__ == "__main__":
             return
 
         name = parts[0]
-        script_path = self.get_script_path(name)
+        script_path = None
 
-        if not script_path:
-            folder = Path(".scripts")
+        for folder in self.get_script_dirs():
             script_path = self.get_script_path(name, folder)
 
-        if not script_path:
-            folder = Path(app.here, "scripts")
-            script_path = self.get_script_path(name, folder)
+            if script_path:
+                break
 
         if not script_path:
             return
@@ -1067,22 +1170,25 @@ if __name__ == "__main__":
 
     def is_script(self, url: str) -> bool:
         path = Path(url)
-        is_script = False
 
-        if path.suffix.lower() == ".py":
+        if not self.is_script_file(path):
+            return False
+
+        for folder in self.get_script_dirs():
             try:
-                path.relative_to(paths.scripts)
-                is_script = True
+                rel = path.relative_to(folder)
             except ValueError:
-                pass
+                try:
+                    rel = path.resolve().relative_to(folder.resolve())
+                except (ValueError, OSError):
+                    continue
 
-            try:
-                path.relative_to(Path(app.here, "scripts"))
-                is_script = True
-            except ValueError:
-                pass
+            if any(self.should_skip_dir(part) for part in rel.parts[:-1]):
+                continue
 
-        return is_script
+            return True
+
+        return False
 
     def stop_script(self, tab_id: str | None = None) -> None:
         if not tab_id:

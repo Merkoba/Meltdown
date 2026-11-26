@@ -72,9 +72,9 @@ class AutoComplete:
                 self.index = 0
 
             match = self.matches[self.index]
-            input_text = text[1:]
+            clean_word = self.clean(self.word)
 
-            if match == input_text:
+            if (not self.match) and (match.lower() == clean_word.lower()):
                 if len(self.matches) == 1:
                     return
 
@@ -82,12 +82,14 @@ class AutoComplete:
                 action()
                 return
 
-            missing = match[len(self.clean(self.word)) :]
+            missing = match[len(clean_word) :]
 
             if self.match:
                 self.widget.delete_text(self.pos, len(self.missing))
 
-            self.widget.insert_text(missing, index=self.pos, add_space=True)
+            if missing:
+                self.widget.insert_text(missing, index=self.pos, add_space=True)
+
             self.index += 1
             self.match = match
             self.missing = missing
@@ -120,8 +122,35 @@ class AutoComplete:
             data["autocomplete_words"] = self.registered_words
             datamanager.save(data)
 
+    def is_script_context(self, text_to_caret: str, last_space_pos: int) -> bool:
+        """Check whether the caret is positioned at the script name argument of /script."""
+        if last_space_pos < 0:
+            return False
+
+        prefix = args.command_prefix
+
+        if not prefix:
+            return False
+
+        before_word = text_to_caret[:last_space_pos].strip()
+
+        if not before_word:
+            return False
+
+        tokens = before_word.split()
+        script_cmd = f"{prefix}script"
+
+        if tokens[-1] != script_cmd:
+            return False
+
+        if len(tokens) == 1:
+            return True
+
+        return tokens[-2] == args.andchar
+
     def get_matches(self, text: str) -> None:
         from .inputcontrol import inputcontrol
+        from .scripts import scripts
 
         if not text:
             return
@@ -139,6 +168,16 @@ class AutoComplete:
         text_to_caret = text[: self.pos]
         last_space_pos = text_to_caret.rfind(" ")
         word = text_to_caret[last_space_pos + 1 : self.pos]
+
+        if self.is_script_context(text_to_caret, last_space_pos):
+            self.word = word
+            word_lower = word.lower()
+
+            for name in scripts.get_detected_scripts():
+                if name.lower().startswith(word_lower):
+                    self.matches.append(name)
+
+            return
 
         if not word:
             return

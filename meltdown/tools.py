@@ -1057,6 +1057,7 @@ class ToolHandler:
     def tool_save_script(self, content: str) -> str:
         from .paths import paths
         from .utils import utils
+        from .scripts import scripts
         import time
 
         now = time.time()
@@ -1082,6 +1083,7 @@ class ToolHandler:
                 break
 
         script_path.write_text(content, encoding="utf-8")
+        scripts.clear_detected_cache()
         return f"Script created successfully at: {script_path}"
 
     def tool_read_clipboard(self) -> str:

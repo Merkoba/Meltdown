@@ -22,6 +22,7 @@ class ListFiles:
         query: str | None = None,
         extensions: list[str] | None = None,
         max_depth: int | None = None,
+        files_override: list[Path] | None = None,
     ) -> None:
         if not directory.exists():
             display.print(f"Directory not found: {directory}")
@@ -29,21 +30,24 @@ class ListFiles:
 
         display.print(f"List of {title}\n{directory}\n", do_format=True)
         items: list[str] = []
-        files = []
+        files: list[Path] = []
 
-        for i in directory.rglob("*"):
-            if not i.is_file():
-                continue
-
-            if max_depth is not None:
-                if len(i.relative_to(directory).parts) > max_depth + 1:
+        if files_override is not None:
+            files = list(files_override)
+        else:
+            for i in directory.rglob("*"):
+                if not i.is_file():
                     continue
 
-            if extensions is not None:
-                if i.suffix.lstrip(".") not in extensions:
-                    continue
+                if max_depth is not None:
+                    if len(i.relative_to(directory).parts) > max_depth + 1:
+                        continue
 
-            files.append(i)
+                if extensions is not None:
+                    if i.suffix.lstrip(".") not in extensions:
+                        continue
+
+                files.append(i)
 
         if query:
             query = query.lower()
@@ -65,16 +69,32 @@ class ListFiles:
             display.print("No files found.")
 
     def list_scripts(self, query: str | None = None) -> None:
-        self.list_dir(
-            paths.scripts, "Scripts (User)", query, extensions=["py"], max_depth=1
-        )
+        from .scripts import scripts
 
         self.list_dir(
-            Path(app.here, "scripts"),
+            paths.scripts,
+            "Scripts (User)",
+            query,
+            files_override=scripts.scan_script_files(paths.scripts),
+        )
+
+        local_dir = Path(".scripts")
+
+        if local_dir.exists() and local_dir.is_dir():
+            self.list_dir(
+                local_dir,
+                "Scripts (Local)",
+                query,
+                files_override=scripts.scan_script_files(local_dir),
+            )
+
+        default_dir = Path(app.here, "scripts")
+
+        self.list_dir(
+            default_dir,
             "Scripts (Default)",
             query,
-            extensions=["py"],
-            max_depth=1,
+            files_override=scripts.scan_script_files(default_dir),
         )
 
     def list_images(self, query: str | None = None) -> None:
