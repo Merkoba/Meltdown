@@ -530,6 +530,7 @@ class Output(tk.Text):
         self.scroll_anchor = ""
         self.scroll_anchor_reached = False
         self.pause_formatting_until = 0.0
+        self.format_streaming_after_id = ""
 
         self.word_tags = (
             "bold",
@@ -668,28 +669,36 @@ class Output(tk.Text):
         self.bind("<Enter>", lambda e: self.on_motion(e))
 
         def mousewheel_up() -> str:
-            self.pause_formatting()
+            if self.yview()[0] > 0.0:
+                self.pause_formatting()
+
             self.clear_scroll_anchor()
             self.scroll_up(True)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def mousewheel_down() -> str:
-            self.pause_formatting()
+            if not self.is_at_bottom():
+                self.pause_formatting()
+
             self.clear_scroll_anchor()
             self.scroll_down(True)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_up(more: bool = False) -> str:
-            self.pause_formatting()
+            if self.yview()[0] > 0.0:
+                self.pause_formatting()
+
             self.clear_scroll_anchor()
             self.scroll_up(True, more=more)
             autoscroll.stop(check=True, tab_id=self.tab_id)
             return "break"
 
         def scroll_down(more: bool = False) -> str:
-            self.pause_formatting()
+            if not self.is_at_bottom():
+                self.pause_formatting()
+
             self.clear_scroll_anchor()
             self.scroll_down(True, more=more)
             autoscroll.stop(check=True, tab_id=self.tab_id)
@@ -717,7 +726,7 @@ class Output(tk.Text):
             return "break"
 
         def end() -> str:
-            self.pause_formatting()
+            self.pause_formatting_until = 0.0
             self.clear_scroll_anchor()
             self.to_bottom()
             autoscroll.stop(tab_id=self.tab_id)
@@ -1005,6 +1014,8 @@ class Output(tk.Text):
         self.table_counter = 0
         self.scroll_anchor = ""
         self.scroll_anchor_reached = False
+        self.pause_formatting_until = 0.0
+        self.cancel_format_streaming()
 
     def clear_scroll_anchor(self) -> None:
         self.scroll_anchor = ""
@@ -1319,6 +1330,7 @@ class Output(tk.Text):
             if mode == "normal":
                 return
 
+        self.cancel_format_streaming()
         self.clean_text()
         self.enable()
         is_anchored = False
@@ -1368,8 +1380,105 @@ class Output(tk.Text):
     def pause_formatting(self) -> None:
         self.pause_formatting_until = time.time() + args.format_pause
 
+    def cancel_format_streaming(self) -> None:
+        if not self.format_streaming_after_id:
+            return
+
+        try:
+            self.after_cancel(self.format_streaming_after_id)
+        except tk.TclError:
+            pass
+
+        self.format_streaming_after_id = ""
+
+    def schedule_format_streaming(self, delay: int) -> None:
+        self.cancel_format_streaming()
+        delay = max(delay, 50)
+
+        self.format_streaming_after_id = self.after(
+            delay, lambda: self.run_scheduled_format_streaming()
+        )
+
+    def run_scheduled_format_streaming(self) -> None:
+        self.format_streaming_after_id = ""
+        self.format_streaming()
+
+    def scan_streaming_blocks(
+        self, ai_text: str
+    ) -> tuple[list[tuple[int, int]], int, list[tuple[int, int, bool]], int]:
+        think_ranges: list[tuple[int, int]] = []
+        fence_ranges: list[tuple[int, int, bool]] = []
+        open_think_start = -1
+        open_fence = ""
+        open_fence_start = -1
+        m_resp = Output.marker_response
+        lines = ai_text.split("\n")
+        last_real_idx = len(lines) - 2
+        offset = 0
+
+        for idx, line in enumerate(lines):
+            line_start = offset
+            line_end = offset + len(line)
+            offset = line_end + 1
+            has_following_newline = idx < last_real_idx
+
+            clean = (
+                line.replace(Output.marker_prompt_end, "")
+                .replace(Output.marker_ai, "")
+                .replace(Output.marker_user, "")
+                .strip()
+            )
+
+            if open_think_start >= 0:
+                if clean == shared.think_token_end:
+                    think_ranges.append((open_think_start, line_end))
+                    open_think_start = -1
+
+                continue
+
+            check_line = line
+
+            if m_resp and check_line.startswith(m_resp):
+                check_line = check_line[len(m_resp) :]
+
+            if open_fence:
+                fence_len = len(open_fence)
+
+                close_standalone = re.match(
+                    rf"^[ \t]*`{{{fence_len},}}[ \t]*$", check_line
+                )
+
+                close_same_line = has_following_newline and bool(
+                    re.search(rf"{re.escape(open_fence)}[ \t]*$", check_line)
+                )
+
+                if close_standalone or close_same_line:
+                    fence_ranges.append((open_fence_start, line_end, False))
+                    open_fence = ""
+                    open_fence_start = -1
+
+                continue
+
+            if clean == shared.think_token_start:
+                open_think_start = line_start
+                continue
+
+            open_match = re.match(r"^[ \t]*(`{3,})(.*)$", check_line)
+
+            if open_match:
+                fence = open_match.group(1)
+                rest = open_match.group(2)
+
+                if re.search(rf"{re.escape(fence)}[ \t]*$", rest):
+                    fence_ranges.append((line_start, line_end, True))
+                else:
+                    open_fence = fence
+                    open_fence_start = line_start
+
+        return think_ranges, open_think_start, fence_ranges, open_fence_start
+
     def format_streaming(self, force: bool = False) -> None:
-        if not force and time.time() < self.pause_formatting_until:
+        if not self.winfo_exists():
             return
 
         tab = self.get_tab()
@@ -1380,6 +1489,15 @@ class Output(tk.Text):
         if (not force) and (not tab.streaming):
             return
 
+        now = time.time()
+
+        if (not force) and (now < self.pause_formatting_until):
+            delay = int((self.pause_formatting_until - now) * 1000) + 50
+            self.schedule_format_streaming(delay)
+            return
+
+        self.cancel_format_streaming()
+        self.clean_text(skip_last=True)
         text = self.get_text()
         lines = text.split("\n")
         last_ai_line = 0
@@ -1397,38 +1515,45 @@ class Output(tk.Text):
 
         ai_text = "\n".join(ai_lines)
         boundary = ai_text.rfind("\n\n")
-        think_start = ai_text.rfind(shared.think_token_start)
-        think_end = ai_text.rfind(shared.think_token_end)
 
-        if think_start > think_end:
-            if boundary > think_start:
-                boundary = think_start
-        elif (think_start != -1) and (think_start < think_end):
-            boundary = max(boundary, think_end + len(shared.think_token_end))
+        think_ranges, open_think_start, fence_ranges, open_fence_start = (
+            self.scan_streaming_blocks(ai_text)
+        )
 
-        fences = list(re.finditer(r"^[ \t]*`{3,}", ai_text, flags=re.MULTILINE))
         is_open_fence = False
 
-        if (len(fences) % 2) != 0:
-            last_fence = fences[-1].start()
+        if open_think_start >= 0:
+            if boundary > open_think_start:
+                boundary = open_think_start - 1
+        elif think_ranges:
+            last_think_end = think_ranges[-1][1]
 
-            if boundary > last_fence:
-                boundary = last_fence
+            if boundary < last_think_end:
+                boundary = last_think_end
+
+        if open_fence_start >= 0:
+            if boundary > open_fence_start:
+                boundary = open_fence_start
                 is_open_fence = True
-        elif len(fences) > 0:
-            _last_fence_start = fences[-2].start()
-            last_fence_end = fences[-1].end()
+        elif fence_ranges:
+            last_fence_end = fence_ranges[-1][1]
+            is_inline_fence = fence_ranges[-1][2]
 
-            if boundary < last_fence_end:
+            if (not is_inline_fence) and (boundary < last_fence_end):
                 boundary = last_fence_end
 
-        fence_ranges = [
-            (fences[i].start(), fences[i + 1].end())
-            for i in range(0, len(fences) - 1, 2)
-        ]
+        def inside_block(pos: int) -> bool:
+            if (open_think_start >= 0) and (pos >= open_think_start):
+                return True
 
-        def inside_fence(pos: int) -> bool:
-            for fs, fe in fence_ranges:
+            if (open_fence_start >= 0) and (pos >= open_fence_start):
+                return True
+
+            for ts, te in think_ranges:
+                if ts <= pos < te:
+                    return True
+
+            for fs, fe, _ in fence_ranges:
                 if fs <= pos < fe:
                     return True
 
@@ -1441,7 +1566,7 @@ class Output(tk.Text):
         table_matches = [
             m
             for m in re.finditer(table_block_pattern, ai_text, flags=re.MULTILINE)
-            if not inside_fence(m.start())
+            if not inside_block(m.start())
         ]
 
         if table_matches:
@@ -1452,12 +1577,12 @@ class Output(tk.Text):
                 if boundary > last_table.start():
                     boundary = last_table.start() - 1
 
-        list_pattern = r"(?:^[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+(?:\n{1,2}(?:[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+))*)"
+        list_pattern = r"(?:^[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+(?:\n[ \t]*(?:[*-]|\d+[.)])[ \t]+[^\n]+)*)"
 
         list_matches = [
             m
             for m in re.finditer(list_pattern, ai_text, flags=re.MULTILINE)
-            if not inside_fence(m.start())
+            if not inside_block(m.start())
         ]
 
         if list_matches:
@@ -1499,7 +1624,6 @@ class Output(tk.Text):
             except tk.TclError:
                 pass
 
-        self.clean_text()
         self.enable()
 
         if self.scroll_anchor_reached and (time.time() >= self.pause_formatting_until):
@@ -2686,11 +2810,14 @@ class Output(tk.Text):
 
     # Remove lines with only whitespace
     # They mess with the markdown regex
-    def clean_text(self) -> None:
+    def clean_text(self, skip_last: bool = False) -> None:
         text = self.get("1.0", "end - 1c")
         lines = text.split("\n")
+        limit = len(lines) - 1 if skip_last else len(lines)
 
-        for i, line in enumerate(lines):
+        for i in range(limit):
+            line = lines[i]
+
             if line and line.strip() == "":
                 start_index = f"{i + 1}.0"
                 end_index = f"{i + 1}.end"

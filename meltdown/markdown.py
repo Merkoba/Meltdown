@@ -773,6 +773,19 @@ class Markdown:
             )
 
             for index_item in sorted_indices:
+                if no_replace or (
+                    self.widget.get(index_item.start, index_item.end)
+                    == index_item.content
+                ):
+                    self.widget.tag_add(tag, index_item.start, index_item.end)
+
+                    if index_item.tag2:
+                        self.widget.tag_add(
+                            index_item.tag2, index_item.start, index_item.end
+                        )
+
+                    continue
+
                 existing_tags = self.widget.tag_names(index_item.start)
 
                 self.widget_delete(
