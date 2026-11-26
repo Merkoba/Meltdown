@@ -90,7 +90,9 @@ class ScriptAutoCompleteTest(unittest.TestCase):
             (builtin_dir / "mpv").mkdir(parents=True)
 
             (user_dir / "alpha.py").write_text("def main(api): pass\n")
-            (user_dir / "nested" / "deep" / "beta.py").write_text("def main(api): pass\n")
+            (user_dir / "nested" / "deep" / "beta.py").write_text(
+                "def main(api): pass\n"
+            )
             (user_dir / "nested" / "venv" / "lib" / "ignored_venv.py").write_text("")
             (user_dir / "__pycache__" / "ignored_cache.py").write_text("")
             (user_dir / ".hidden" / "ignored_hidden.py").write_text("")
@@ -262,5 +264,4 @@ class ScriptAutoCompleteTest(unittest.TestCase):
 
 
 if __name__ == "__main__":
-
     unittest.main()
