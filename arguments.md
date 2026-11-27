@@ -1676,7 +1676,7 @@ Type: str
 
 How many pixels to scroll the display up or down
 
-Default: 50
+Default: 100
 
 Type: int
 

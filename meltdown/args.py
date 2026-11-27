@@ -229,7 +229,7 @@ class Args:
         self.confirm_delete = True
         self.confirm_exit = True
         self.fill_prompt = True
-        self.scroll_pixels = 50
+        self.scroll_pixels = 100
         self.scrollbar_hover_area = 50
         self.smooth_scroll = True
         self.smooth_autoscroll = True
