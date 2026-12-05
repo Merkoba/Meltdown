@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import os
 import json
 from typing import Any
 from pathlib import Path
@@ -208,6 +209,17 @@ class Files:
     def write(self, path: Path, text: str) -> None:
         with path.open("w", encoding="utf-8") as file:
             file.write(text)
+
+    def write_atomic(self, path: Path, text: str) -> None:
+        """Write to a temp file then rename, so a crash can't truncate the target."""
+        tmp_path = path.with_name(f"{path.name}.tmp")
+
+        with tmp_path.open("w", encoding="utf-8") as file:
+            file.write(text)
+            file.flush()
+            os.fsync(file.fileno())
+
+        tmp_path.replace(path)
 
     def clean_path(self, path: str) -> str:
         return path.replace("file://", "", 1)

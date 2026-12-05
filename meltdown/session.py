@@ -315,7 +315,7 @@ class Session:
             paths.session.parent.mkdir(parents=True, exist_ok=True)
 
         try:
-            filesctrl.write(paths.session, self.to_json())
+            filesctrl.write_atomic(paths.session, self.to_json())
         except BaseException as e:
             utils.error(f"Failed to save session: {e}")
 

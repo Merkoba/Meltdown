@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+# Standard
+from typing import Any
+
 # Modules
 from .app import app
 from .args import args
@@ -295,6 +298,8 @@ class AutoScroll:
 
     def update_text(self, tab_id: str | None = None) -> None:
         from .display import display
+
+        tabs: list[Any]
 
         if tab_id:
             tabs = [display.get_tab(tab_id)]

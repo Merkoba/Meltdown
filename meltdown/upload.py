@@ -20,8 +20,8 @@ class Upload:
     ) -> None:
         text = display.get_selected_text(tab_id)
         raw_text = display.get_raw_text(tab_id)
-        messages = display.has_messages()
-        ignored = display.is_ignored()
+        messages = display.has_messages(tab_id)
+        ignored = display.is_ignored(tab_id)
 
         if not text and not raw_text:
             if (not messages) or ignored:
@@ -66,8 +66,8 @@ class Upload:
     ) -> None:
         text = display.get_selected_text(tab_id)
         raw_text = display.get_raw_text(tab_id)
-        messages = display.has_messages()
-        ignored = display.is_ignored()
+        messages = display.has_messages(tab_id)
+        ignored = display.is_ignored(tab_id)
 
         if not text and not raw_text:
             if (not messages) or ignored:
@@ -102,8 +102,8 @@ class Upload:
     ) -> None:
         text = display.get_selected_text(tab_id)
         raw_text = display.get_raw_text(tab_id)
-        messages = display.has_messages()
-        ignored = display.is_ignored()
+        messages = display.has_messages(tab_id)
+        ignored = display.is_ignored(tab_id)
 
         if not text and not raw_text:
             if (not messages) or ignored:

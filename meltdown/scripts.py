@@ -6,6 +6,7 @@ import time
 import venv
 import json
 import queue
+import shlex
 import shutil
 import inspect
 import tkinter as tk
@@ -908,7 +909,8 @@ if __name__ == "__main__":
                     str(script_path),
                 ]
             elif shell_path.exists():
-                cmd = ["nix-shell", "--run", f"python3 '{proxy_path}' '{script_path}'"]
+                run_cmd = shlex.join(["python3", str(proxy_path), str(script_path)])
+                cmd = ["nix-shell", "--run", run_cmd]
             else:
                 req_path = script_path.parent / "requirements.txt"
                 venv_path = script_path.parent / "venv"
@@ -983,7 +985,6 @@ if __name__ == "__main__":
 
                         try:
                             req = json.loads(line)
-
                         except json.JSONDecodeError:
                             if line.strip():
                                 utils.dprint("Script stdout ignored:", line.strip())
@@ -997,20 +998,16 @@ if __name__ == "__main__":
                             res = method(**kwargs)
                             proc.stdin.write(json.dumps({"result": res}) + "\n")
                             proc.stdin.flush()
-
                         except BrokenPipeError:
                             break
-
                         except Exception as e:
                             try:
                                 proc.stdin.write(json.dumps({"error": str(e)}) + "\n")
                                 proc.stdin.flush()
-
                             except BrokenPipeError:
                                 break
 
                     proc.wait()
-
                 except Exception as e:
                     utils.dprint(f"Error running script {name}: {e}")
                 finally:
@@ -1033,7 +1030,6 @@ if __name__ == "__main__":
 
             proc_thread = threading.Thread(target=run_subprocess, daemon=True)
             proc_thread.start()
-
         except Exception as e:
             utils.dprint(f"Exception preparing script {name}: {e}")
 
@@ -1206,7 +1202,6 @@ if __name__ == "__main__":
                     )
                 except Exception:
                     pass
-
             else:
                 import signal
 

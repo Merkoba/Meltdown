@@ -127,7 +127,7 @@ class StreamHandler:
             except Exception:
                 pass
 
-        history_items = []
+        history_items: list[Any] = []
         custom_history = False
 
         if job.history_items:
@@ -384,14 +384,19 @@ class StreamHandler:
             f"stream start count={stream_count} tab={tab_id} model={model}"
         )
 
+        # This runs in a worker thread, so widget/config updates
+        # are scheduled on the Tk main loop.
         if job.files:
             flat_files = utils.flatten_list(job.files)
 
-            for f in flat_files:
-                filesctrl.add_file(f)
+            def update_files() -> None:
+                for f in flat_files:
+                    filesctrl.add_file(f)
 
-            if args.clear_files_on_submit:
-                filecontrol.clear()
+                if args.clear_files_on_submit:
+                    filecontrol.clear()
+
+            app.root.after(0, update_files)
 
         now = utils.now()
         messages, convo_item = prepared
@@ -615,7 +620,7 @@ class StreamHandler:
                 convo_item.output_tokens = output_tokens
 
             if not job.background:
-                tabconvo.convo.update()
+                app.root.after(0, tabconvo.convo.update)
 
             self.models.last_response = res
             self.models.tab_responses[tab_id] = res
@@ -625,15 +630,23 @@ class StreamHandler:
                     duration, app.lang("time_second"), app.lang("time_seconds")
                 )
 
-                display.print(
-                    f"{app.lang('duration')}: {duration:.2f} {word}", tab_id=tab_id
+                duration_text = f"{app.lang('duration')}: {duration:.2f} {word}"
+
+                app.root.after(
+                    0,
+                    lambda t=tab_id, txt=duration_text: display.print(txt, tab_id=t),
                 )
 
         if removed_tools and args.debug:
-            display.print("(Tools were removed for this to work)", tab_id=tab_id)
+            app.root.after(
+                0,
+                lambda t=tab_id: display.print(
+                    "(Tools were removed for this to work)", tab_id=t
+                ),
+            )
 
         if args.auto_last_model:
-            modelcontrol.add_model(current_model)
+            app.root.after(0, lambda m=current_model: modelcontrol.add_model(m))
 
         self.models.stream_date = now_2
 
@@ -891,7 +904,7 @@ class StreamHandler:
                     f"calls={len(tool_calls_buffer)}"
                 )
 
-                first_content = self._handle_tool_calls_completion(
+                first_content = self.handle_tool_calls_completion(
                     tool_calls_buffer,
                     job,
                     messages,
@@ -905,7 +918,6 @@ class StreamHandler:
                     response_models,
                     print_buffer,
                 )
-
         except InternalServerError as e:
             if not tokens and not tool_calls_buffer:
                 raise
@@ -1044,7 +1056,7 @@ class StreamHandler:
 
         return has_new
 
-    def _handle_tool_calls_completion(
+    def handle_tool_calls_completion(
         self,
         tool_calls_buffer: ToolCallsBuffer,
         job: Job,
@@ -1218,8 +1230,11 @@ class StreamHandler:
         for event in events:
             event.set()
 
-        if stream_threads and args.model_feedback and (not args.quiet):
-            display.print(app.lang("model_interrupted"))
+        if stream_threads:
+            if args.model_feedback and (not args.quiet):
+                display.print(app.lang("model_interrupted"))
+
+            # Match stop_stream: update the stop button regardless of feedback.
             app.on_stop_requested()
 
         for tab_id in streaming_tabs:
@@ -1430,24 +1445,7 @@ class StreamHandler:
             gen_config.update(custom_parameters)
 
         gen_config["tool_choice"] = "auto"
-        tools: list[Any] = []
-
-        if config.search_tool == "yes":
-            tools.extend(self.models.tools.search_tool_def)
-
-        if config.image_tool == "yes":
-            tools.extend(self.models.tools.image_tool_def)
-
-        if config.memory_tool == "yes":
-            tools.extend(self.models.tools.memory_tool_def)
-
-        if config.document_tool == "yes":
-            tools.extend(self.models.tools.document_tool_def)
-
-        if config.clipboard_tool == "yes":
-            tools.extend(self.models.tools.clipboard_tool_def)
-
-        tools.extend(job.custom_tools)
+        tools = self.models.tools.get_enabled_tools(job)
 
         if tools:
             gen_config["tools"] = tools
@@ -1461,7 +1459,7 @@ class StreamHandler:
         elif self.models.model_is_custom(model):
             if "::" in model:
                 if model.endswith(".gguf"):
-                    model = model.replace(".gguf", "")
+                    model = model.removesuffix(".gguf")
 
                 base_part, specific_model = model.split("::", 1)
                 api_base = base_part.rstrip("/")
@@ -1708,7 +1706,7 @@ class StreamHandler:
                 app.root.after(0, lambda t=tabconvo.tab.tab_id: display.format_text(t))
                 time.sleep(0.1)
 
-            def final_action(t):
+            def final_action(t: str) -> None:
                 display.enable_auto_bottom(t)
                 display.check_scroll_buttons(t)
 

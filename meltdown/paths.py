@@ -3,7 +3,7 @@ from __future__ import annotations
 # Standard
 from pathlib import Path
 
-# Libaries
+# Libraries
 import appdirs  # type: ignore
 
 # Modules

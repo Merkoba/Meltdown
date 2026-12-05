@@ -3,7 +3,6 @@ from __future__ import annotations
 # Standard
 from pathlib import Path
 from typing import Any
-from http import HTTPStatus
 
 # Modules
 from .args import args
@@ -89,7 +88,8 @@ class Signals:
         data = signal.get("data", {})
 
         for key, value in data.items():
-            data[key] = utils.replace_keywords(value)
+            if isinstance(value, str):
+                data[key] = utils.replace_keywords(value)
 
         data[content_key] = content
         res: Any = None
@@ -106,11 +106,8 @@ class Signals:
             display.print("Signal error.")
             return
 
-        if not res:
-            display.print("Signal error.")
-            return
-
-        if res.status_code != HTTPStatus.OK:
+        # Any 2xx status counts as success (e.g. 201 Created, 204 No Content)
+        if (res is None) or (not res.ok):
             display.print("Signal error.")
             return
 

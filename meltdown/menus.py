@@ -145,7 +145,6 @@ class Menu:
 
                 if not (x1 <= x <= x2 and y1 <= y <= y2):
                     self.hide()
-
             except tk.TclError:
                 pass
 

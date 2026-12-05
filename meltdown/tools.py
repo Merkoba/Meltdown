@@ -8,7 +8,8 @@ os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] = "True"
 import json
 import threading
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
+from collections.abc import Callable
 
 # Libraries
 import time
@@ -20,6 +21,7 @@ if TYPE_CHECKING:
 # Modules
 from .app import app
 from .args import args
+from .config import config
 from .display import display
 from .utils import utils
 from .search import search
@@ -240,6 +242,34 @@ class ToolHandler:
             "write_clipboard": self.tool_write_clipboard,
         }
 
+    def get_enabled_tools(self, job: Job) -> list[dict[str, Any]]:
+        """Return the tool definitions that should be offered for this job."""
+        tools: list[dict[str, Any]] = []
+
+        if config.search_tool == "yes":
+            tools.extend(self.search_tool_def)
+
+        if config.image_tool == "yes":
+            tools.extend(self.image_tool_def)
+
+        if config.memory_tool == "yes":
+            tools.extend(self.memory_tool_def)
+
+        if config.document_tool == "yes":
+            tools.extend(self.document_tool_def)
+
+        if config.clipboard_tool == "yes":
+            tools.extend(self.clipboard_tool_def)
+
+        tools.extend(job.custom_tools)
+        return tools
+
+    def get_enabled_tool_names(self, job: Job) -> set[str]:
+        return {
+            tool.get("function", {}).get("name", "")
+            for tool in self.get_enabled_tools(job)
+        }
+
     def handle_memory_tool(
         self,
         operation: str,
@@ -276,7 +306,16 @@ class ToolHandler:
         from .paths import paths
 
         base_path = paths.memories.resolve()
-        full_path = (base_path / file_path).resolve()
+
+        # Models often pass paths like "/memories/notes.txt" (as the tool
+        # description suggests); joining an absolute path would discard the
+        # base dir, so strip the virtual prefix and leading slashes first.
+        clean_path = file_path.strip().removeprefix("/memories/").lstrip("/")
+        full_path = (base_path / clean_path).resolve()
+
+        # Refuse the memories root itself, it's not a file.
+        if full_path == base_path:
+            return None
 
         try:
             full_path.relative_to(base_path)
@@ -622,8 +661,12 @@ class ToolHandler:
                             return f"Error: No function defined in custom toolfunc string for '{name}'."
                 except Exception as e:
                     return f"Error compiling toolfunc '{name}': {e}"
-        else:
+        elif name in self.get_enabled_tool_names(job):
             toolfunc = self.toolfuncs.get(name)
+        else:
+            # Never run a built-in tool that wasn't offered to the model,
+            # it could be requested through prompt injection.
+            toolfunc = None
 
         if not toolfunc:
             return f"Error: Unknown tool '{name}'."
@@ -909,48 +952,45 @@ class ToolHandler:
             if created_scripts:
                 scripts_text = "\n\n".join([f"Script: {p}" for p in created_scripts])
 
+            links_text = docs_text or images_text or scripts_text
+            new_prompt = False
+            new_prompt_text = ""
+
             if not first_content:
                 if not is_nested:
-                    display.remove_last_ai(tab_id)
-                    if docs_text or images_text or scripts_text:
-                        display.prompt(
-                            "ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll
-                        )
+                    new_prompt = True
 
+                    if links_text:
                         clear_on_first_token = False
                     else:
-                        display.prompt(
-                            "ai",
-                            text=args.thinking_text,
-                            tab_id=tab_id,
-                            model=job.model,
-                            to_bottom=job.scroll,
-                        )
-
+                        new_prompt_text = args.thinking_text
                         clear_on_first_token = True
-                elif clear_on_first_token and (
-                    docs_text or images_text or scripts_text
-                ):
+                elif clear_on_first_token and links_text:
+                    new_prompt = True
+                    clear_on_first_token = False
+
+            # This runs in the stream thread, so UI changes go through
+            # the Tk main loop to keep them ordered with queued inserts.
+            def update_display() -> None:
+                if new_prompt:
                     display.remove_last_ai(tab_id)
 
                     display.prompt(
-                        "ai", tab_id=tab_id, model=job.model, to_bottom=job.scroll
+                        "ai",
+                        text=new_prompt_text,
+                        tab_id=tab_id,
+                        model=job.model,
+                        to_bottom=job.scroll,
                     )
 
-                    clear_on_first_token = False
+                for text in (docs_text, images_text, scripts_text):
+                    if text:
+                        display.insert(
+                            text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
+                        )
 
-            if docs_text:
-                display.insert(docs_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll)
-
-            if images_text:
-                display.insert(
-                    images_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
-                )
-
-            if scripts_text:
-                display.insert(
-                    scripts_text + "\n\n", tab_id=tab_id, to_bottom=job.scroll
-                )
+            if not job.background:
+                app.root.after(0, update_display)
 
             if stop_event.is_set():
                 return "", response_models, False
@@ -959,7 +999,7 @@ class ToolHandler:
                 content
                 and (not content[-1].isspace())
                 and (not clear_on_first_token)
-                and (not (docs_text or images_text or scripts_text))
+                and (not links_text)
             )
 
             if needs_space:
@@ -1016,7 +1056,6 @@ class ToolHandler:
                     response_models,
                     False,
                 )
-
         except Exception as e:
             utils.error(e)
             return f"\n\nError handling tool calls: {e}", response_models, False
@@ -1095,6 +1134,7 @@ class ToolHandler:
                 result["text"] = app.root.clipboard_get()
             except Exception as e:
                 result["error"] = e
+
             event.set()
 
         app.root.after(0, get)
@@ -1107,20 +1147,19 @@ class ToolHandler:
         return str(result["text"])
 
     def tool_write_clipboard(self, text: str) -> str:
-        import threading
-
         result: dict[str, Any] = {"error": None}
         event = threading.Event()
 
-        def _set() -> None:
+        def set_clipboard() -> None:
             try:
                 app.root.clipboard_clear()
                 app.root.clipboard_append(text)
             except Exception as e:
                 result["error"] = e
+
             event.set()
 
-        app.root.after(0, _set)
+        app.root.after(0, set_clipboard)
         event.wait(timeout=2.0)
 
         if result["error"]:

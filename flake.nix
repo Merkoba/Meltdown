@@ -86,7 +86,7 @@
         # Helper function to build the application
         mkMeltdown = {extraDeps ? [], isVulkan ? false}: pythonPackages.buildPythonApplication {
           pname = "meltdown";
-          version = "396.0.0";
+          version = "805.0.0";
           pyproject = true;
 
           build-system = [

@@ -554,7 +554,7 @@ Example:
 --alias "np /script np"
 
 --custom-prompt "In Spanish = Explain ((words)) in spanish"
---custom-prompt "In Japanse = Explain ((words)) in japanese"
+--custom-prompt "In Japanese = Explain ((words)) in japanese"
 
 --fourget-instance "https://4g.moonscape.nexus"
 --fourget-instance "https://search.yonderly.org"
@@ -723,7 +723,7 @@ Activate it by clicking **Autoscroll** in the **Go To Bottom** panel, with `/aut
 
 Side buttons adjust the scroll speed. The button changes color while autoscroll is active and automatically disables when the end is reached or when you scroll manually. Use `--no-autoscroll-interrupt` to prevent manual scrolling from stopping it.
 
-Autoscroll can be persitant when using `/autoscrollhard`.
+Autoscroll can be persistent when using `/autoscrollhard`.
 This keep autoscroll always without being interrupted until manually disabled again.
 
 ---
@@ -910,7 +910,7 @@ Here, `code` and `news` are fragment names. Typing `{{code}} write a function` i
 
 You can do this in Menu -> Fragments.
 
-Then you can use fragments wher you need with `{{` like `{{news}}`.
+Then you can use fragments where you need with `{{` like `{{news}}`.
 
 For instance a prompt could be:
 
@@ -1098,7 +1098,7 @@ Menu -> Characters:
 
 ```
 [[fish]] 🪼
-You're very tech savy, basically a hacker
+You're very tech savvy, basically a hacker
 You are helpful by providing technical information
 Friendly and clever, very resourceful
 /home/me/pics/fish.png

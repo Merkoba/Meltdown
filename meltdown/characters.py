@@ -15,13 +15,16 @@ from .fragments import fragments
 
 
 class Characters:
+    def __init__(self) -> None:
+        self.auto_portrait_id: str | None = None
+
     def parse_characters(self, characters: str = "") -> dict[str, dict[str, str]]:
         characters = characters or config.get("characters")
         return utils.parse_section(characters)
 
     def get_portraits(self, name: str, characters: str = "") -> list[Path | str] | None:
         char_dict = self.parse_characters(characters)
-        choices = []
+        choices: list[Path | str] = []
 
         for key, val in char_dict.items():
             if key.lower() == name.lower():
@@ -52,7 +55,7 @@ class Characters:
 
         return choices if choices else None
 
-    def get_portrait(self, name, characters: str = "") -> Path | str | None:
+    def get_portrait(self, name: str, characters: str = "") -> Path | str | None:
         choices = self.get_portraits(name, characters)
 
         if choices:
@@ -64,7 +67,7 @@ class Characters:
         if not portrait:
             return
 
-        if hasattr(self, "auto_portrait_id") and self.auto_portrait_id:
+        if self.auto_portrait_id:
             app.root.after_cancel(self.auto_portrait_id)
             self.auto_portrait_id = None
 

@@ -28,7 +28,8 @@ class Task:
         thread.start()
 
     def run(self) -> None:
-        commands.exec(self.cmds)
+        # Called from the task thread, commands must run on the Tk main loop
+        app.root.after(0, lambda: commands.exec(self.cmds))
 
     def check(self) -> None:
         if not args.quiet:

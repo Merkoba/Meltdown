@@ -55,7 +55,7 @@ class SimpleHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     # Use socketserver to run the server on the specified port
-    with socketserver.TCPServer(("", PORT), SimpleHTTPRequestHandler) as httpd:
+    with socketserver.TCPServer(("127.0.0.1", PORT), SimpleHTTPRequestHandler) as httpd:
         print(f"Starting test server on port {PORT}...")
         print(f"Listening for POST requests at http://localhost:{PORT}/submit")
         print("Press Ctrl+C to stop.")

@@ -2,12 +2,14 @@ from __future__ import annotations
 
 # Standard
 import threading
-from typing import Callable, Any
+from typing import Any
+from collections.abc import Callable
 
 # Libraries
 import requests  # type: ignore
 
 # Modules
+from .app import app
 from .args import args
 from .utils import utils
 
@@ -55,9 +57,7 @@ class Melt:
             if res.status_code != 200:
                 utils.error(f"Melt returned status code {res.status_code}: {res.text}")
 
-                if self.on_fail:
-                    self.on_fail()
-
+                self.fail()
                 return
 
             data = res.json()
@@ -66,15 +66,16 @@ class Melt:
             password = data.get("password")
 
             if url and password:
-                self.after_upload(url, password, self.tab_id)
+                # Callbacks touch the UI, so run them on the Tk main loop
+                app.root.after(0, lambda: self.after_upload(url, password, self.tab_id))
             else:
                 utils.error("Melt API returned invalid data")
-
-                if self.on_fail:
-                    self.on_fail()
-
+                self.fail()
         except Exception as e:
             utils.error(f"Upload to Melt failed: {e}")
+            self.fail()
 
-            if self.on_fail:
-                self.on_fail()
+    def fail(self) -> None:
+        """Run the failure callback on the Tk main loop."""
+        if self.on_fail:
+            app.root.after(0, self.on_fail)

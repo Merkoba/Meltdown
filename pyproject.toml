@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "meltdown"
-version = "396.0.0"
+version = "805.0.0"
 description = "Powerful AI Interface"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 dependencies = [
     "q>=2.7",
     "psutil>=6.1.1",
@@ -22,7 +22,11 @@ dependencies = [
     "beautifulsoup4>=4.13.4",
     "litellm>=1.75.6",
     "tenacity",
-    "toml>=0.10.2"
+    "pyspellchecker",
+    "tkinterdnd2",
+    "pypdf",
+    "markdown",
+    "weasyprint"
 ]
 
 [project.optional-dependencies]

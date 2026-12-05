@@ -58,59 +58,69 @@ class Commands:
 
     def start_loop(self) -> None:
         def loop() -> None:
-            to_remove = []
+            # Always reschedule, otherwise a single failing command
+            # would stop the queue from ever running again.
+            try:
+                self.process_queues()
+            except Exception as e:
+                utils.error(e)
+            finally:
+                app.root.after(self.loop_delay, loop)
 
-            for queue in self.queues:
-                if queue.wait:
-                    queue.wait -= self.loop_delay
+        loop()
 
-                    if queue.wait <= 0.0:
-                        queue.wait = 0.0
+    def process_queues(self) -> None:
+        """Run the next pending item of each command queue."""
+        to_remove = []
 
-                    continue
+        for queue in self.queues:
+            if queue.wait:
+                queue.wait -= self.loop_delay
 
-                if queue.items:
-                    item = queue.items.pop(0)
+                if queue.wait <= 0.0:
+                    queue.wait = 0.0
 
-                    if item.cmd == "sleep":
-                        if not item.argument:
-                            item.argument = "1"
+                continue
 
-                        if item.argument and queue.items:
-                            try:
-                                seconds = float(item.argument)
-                            except ValueError:
-                                seconds = 0.0
+            if queue.items:
+                item = queue.items.pop(0)
 
-                            if seconds > 0.0:
-                                queue.wait = seconds * 1000.0
-                    elif self.aliases.get(item.cmd):
-                        alias_cmd = self.aliases[item.cmd]
+                if item.cmd == "sleep":
+                    if not item.argument:
+                        item.argument = "1"
+
+                    if item.argument and queue.items:
+                        try:
+                            seconds = float(item.argument)
+                        except ValueError:
+                            seconds = 0.0
+
+                        if seconds > 0.0:
+                            queue.wait = seconds * 1000.0
+                elif self.aliases.get(item.cmd):
+                    alias_cmd = self.aliases[item.cmd]
+
+                    if item.argument:
+                        alias_cmd += f" {item.argument}"
+
+                    self.exec(alias_cmd, queue)
+                elif not self.try_to_run(item.cmd, item.argument):
+                    similar = self.get_similar_alias(item.cmd)
+
+                    if similar:
+                        alias_cmd = self.aliases[similar]
 
                         if item.argument:
                             alias_cmd += f" {item.argument}"
 
                         self.exec(alias_cmd, queue)
-                    elif not self.try_to_run(item.cmd, item.argument):
-                        similar = self.get_similar_alias(item.cmd)
 
-                        if similar:
-                            alias_cmd = self.aliases[similar]
+            if not queue.items:
+                to_remove.append(queue)
 
-                            if item.argument:
-                                alias_cmd += f" {item.argument}"
-
-                            self.exec(alias_cmd, queue)
-
-                    if not queue.items:
-                        to_remove.append(queue)
-
-            for rm_item in to_remove:
+        for rm_item in to_remove:
+            if rm_item in self.queues:
                 self.queues.remove(rm_item)
-
-            app.root.after(self.loop_delay, lambda: loop())
-
-        loop()
 
     def make_commands(self) -> None:
         from .command_spec import CommandSpec
@@ -147,6 +157,7 @@ class Commands:
             return
 
         self.aliases[name] = value
+        self.get_cmdkeys()
         prefix = args.command_prefix
         display.print(f"Set Alias: `{prefix}{name}` is now `{value}`", do_format=True)
 
@@ -155,6 +166,7 @@ class Commands:
 
         if name in self.aliases:
             del self.aliases[name]
+            self.get_cmdkeys()
             display.print(f"Unset Alias: {name}")
         else:
             display.print(f"Alias not found: {name}")

@@ -65,28 +65,28 @@ class Job:
         self.portrait = prompt.get("portrait") or portrait or ""
         history = prompt.get("history")
 
-        if history == None:
+        if history is None:
             self.history = config.history
         else:
             self.history = history
 
         max_tokens = prompt.get("max_tokens")
 
-        if max_tokens == None:
+        if max_tokens is None:
             self.max_tokens = config.max_tokens
         else:
             self.max_tokens = max_tokens
 
         temperature = prompt.get("temperature")
 
-        if temperature == None:
+        if temperature is None:
             self.temperature = config.temperature
         else:
             self.temperature = temperature
 
         seed = prompt.get("seed")
 
-        if seed == None:
+        if seed is None:
             self.seed = config.seed
         else:
             self.seed = seed

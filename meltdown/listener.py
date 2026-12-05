@@ -1,4 +1,5 @@
 # Standard
+import os
 import time
 import threading
 import tempfile
@@ -21,8 +22,24 @@ class FileChangeHandler(FileSystemEventHandler):
     def __init__(self, path: Path) -> None:
         self.path = path
 
+    def is_trusted(self) -> bool:
+        """Only accept input files owned by the current user (the default lives in a shared temp dir)."""
+        if not hasattr(os, "getuid"):
+            return True
+
+        try:
+            return self.path.stat().st_uid == os.getuid()
+        except OSError:
+            return False
+
     def on_modified(self, event: Any) -> None:
         if event.src_path == str(self.path):
+            if not self.is_trusted():
+                utils.msg(
+                    f"Listener ignored file not owned by current user: {self.path}"
+                )
+                return
+
             try:
                 text = files.read(self.path).strip()
 

@@ -159,7 +159,6 @@ class FilePicker:
                 self.tree.insert(
                     "", "end", values=(item_path,), text=f"{icon} {item_name}"
                 )
-
         except PermissionError:
             self.tree.insert("", "end", text="❌ Permission denied")
         except Exception as e:

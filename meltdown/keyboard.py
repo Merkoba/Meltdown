@@ -107,7 +107,6 @@ class Keyboard:
 
         if is_alt:
             self.alt = True
-
         elif is_shift:
             self.shift = True
 

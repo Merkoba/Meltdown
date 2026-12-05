@@ -1377,7 +1377,6 @@ class App:
 
                     if result.returncode == 1:
                         return [] if multiple else ""
-
                 except BaseException as e:
                     utils.error(e)
             elif shutil.which("zenity"):
@@ -1406,7 +1405,6 @@ class App:
 
                     if result.returncode == 1:
                         return [] if multiple else ""
-
                 except BaseException as e:
                     utils.error(e)
 

@@ -316,6 +316,7 @@ class Models:
             safe_name = api_base.replace("://", "_").replace("/", "_").replace(":", "_")
             key_path = paths.custom_keys / f"{safe_name}.txt"
             filesctrl.write(key_path, key)
+            key_path.chmod(0o600)
             self.use_model(job)
 
         current_key = self.get_custom_key(api_base)
@@ -794,6 +795,7 @@ class Models:
                 Path.touch(paths.openai_key, exist_ok=True)
 
             filesctrl.write(path, key)
+            path.chmod(0o600)
             self.read_openai_key()
 
         self.read_openai_key()
@@ -817,6 +819,7 @@ class Models:
                 Path.touch(paths.google_key, exist_ok=True)
 
             filesctrl.write(path, key)
+            path.chmod(0o600)
             self.read_google_key()
 
         self.read_google_key()
@@ -840,6 +843,7 @@ class Models:
                 Path.touch(paths.anthropic_key, exist_ok=True)
 
             filesctrl.write(path, key)
+            path.chmod(0o600)
             self.read_anthropic_key()
 
         self.read_anthropic_key()
@@ -863,6 +867,7 @@ class Models:
                 Path.touch(paths.moonshot_key, exist_ok=True)
 
             filesctrl.write(path, key)
+            path.chmod(0o600)
             self.read_moonshot_key()
 
         self.read_moonshot_key()
@@ -886,6 +891,7 @@ class Models:
                 Path.touch(paths.openrouter_key, exist_ok=True)
 
             filesctrl.write(path, key)
+            path.chmod(0o600)
             self.read_openrouter_key()
 
         self.read_openrouter_key()

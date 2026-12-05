@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 # Standard
+import re
 import json
 from pathlib import Path
 from typing import Any
@@ -86,6 +87,20 @@ class Logs:
         )
 
         Dialog.show_dialog(app.lang("save_all_conversations"), cmds)
+
+    def safe_file_name(self, name: str) -> str:
+        """Make a tab/conversation name usable as a file name inside the target dir."""
+        if args.clean_names:
+            name = utils.clean_name(name)
+
+        # Names can come from AI-generated titles, never allow path separators
+        name = re.sub(r"[/\\\x00]", "_", name)
+        name = name[: shared.max_file_name_length].strip(" _.")
+
+        if not name:
+            name = utils.random_word()
+
+        return name
 
     def get_save_path(
         self, base_dir: Path, name: str, ext: str, overwrite: bool
@@ -181,10 +196,7 @@ class Logs:
 
             num += 1
 
-            if args.clean_names:
-                name_ = utils.clean_name(name_)
-
-            name_ = name_[: shared.max_file_name_length].strip(" _")
+            name_ = self.safe_file_name(name_)
 
             last_log = self.save_file(
                 content,
@@ -238,6 +250,7 @@ class Logs:
                                 json_list.append(data)
                         except Exception:
                             pass
+
                 content = json.dumps(json_list, indent=4)
             elif mode == "markdown":
                 content = f"\n\n{self.separator}\n\n".join(contents)
@@ -541,10 +554,7 @@ class Logs:
             if not name or (name == "last"):
                 name = tabconvo.convo.name
 
-            if args.clean_names:
-                name = utils.clean_name(name)
-
-            name = name[: shared.max_file_name_length].strip(" _")
+            name = self.safe_file_name(name)
             out_path = self.get_save_path(paths.documents, name, "pdf", overwrite)
 
         memory.set_value("last_pdf", out_path.name)

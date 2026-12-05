@@ -319,7 +319,6 @@ class ModelControl:
                     for item in items
                     if isinstance(item, dict) and "id" in item
                 ]
-
         except Exception:
             pass
 

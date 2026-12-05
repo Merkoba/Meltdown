@@ -456,11 +456,11 @@ class Dialog:
                     continue
 
                 def make_watcher(dep: Any, parent: Any) -> Callable[..., Any]:
-                    def _watcher(*a: Any) -> None:
+                    def update_dependent(*a: Any) -> None:
                         dep.disabled = not parent.v.get()
                         dep.update()
 
-                    return _watcher
+                    return update_dependent
 
                 watcher = make_watcher(tc, req)
                 watcher()

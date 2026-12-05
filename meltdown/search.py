@@ -1,8 +1,13 @@
 from __future__ import annotations
 
 # Standard
+from urllib.parse import quote
+
+# Libraries
 import requests  # type: ignore
 from bs4 import BeautifulSoup
+
+# Modules
 from .args import args
 
 
@@ -20,7 +25,7 @@ class Search:
         try:
             ddg_api_result = self.duckduckgo_api_search(query)
 
-            if ddg_api_result and ("Error" not in ddg_api_result):
+            if ddg_api_result:
                 return ddg_api_result
         except Exception:
             pass
@@ -29,12 +34,12 @@ class Search:
         try:
             ddg_html_result = self.duckduckgo_html_search(query)
 
-            if ddg_html_result and ("Error" not in ddg_html_result):
+            if ddg_html_result:
                 return ddg_html_result
         except Exception:
             pass
 
-        # 4. Try Google Scrape (Final Fallback)
+        # 3. Try Google Scrape (Final Fallback)
         try:
             return self.google_scrape_search(query)
         except Exception as e:
@@ -61,18 +66,21 @@ class Search:
             # Check for instant answer
             if data.get("AbstractText"):
                 result_parts.append(f"Summary: {data['AbstractText']}")
+
                 if data.get("AbstractURL"):
                     result_parts.append(f"Source: {data['AbstractURL']}")
 
             # Check for definition
             if data.get("Definition"):
                 result_parts.append(f"Definition: {data['Definition']}")
+
                 if data.get("DefinitionURL"):
                     result_parts.append(f"Source: {data['DefinitionURL']}")
 
             # Check for answer (direct answer from API)
             if data.get("Answer"):
                 result_parts.append(f"Direct Answer: {data['Answer']}")
+
                 if data.get("AnswerType"):
                     result_parts.append(f"Answer Type: {data['AnswerType']}")
 
@@ -81,13 +89,16 @@ class Search:
                 result_parts.append("\nRelated information:")
 
                 for i, topic in enumerate(data["RelatedTopics"][:5], 1):
-                    if isinstance(topic, dict):
-                        if topic.get("Text"):
-                            result_parts.append(f"{i}. {topic['Text']}")
+                    if not isinstance(topic, dict):
+                        continue
 
-                            if topic.get("FirstURL"):
-                                result_parts.append(f"   URL: {topic['FirstURL']}")
-                    elif isinstance(topic, dict) and ("Topics" in topic):
+                    if topic.get("Text"):
+                        result_parts.append(f"{i}. {topic['Text']}")
+
+                        if topic.get("FirstURL"):
+                            result_parts.append(f"   URL: {topic['FirstURL']}")
+                    elif "Topics" in topic:
+                        # Grouped topics have no text of their own
                         for j, subtopic in enumerate(topic["Topics"][:3]):
                             if isinstance(subtopic, dict) and subtopic.get("Text"):
                                 result_parts.append(f"{i}.{j + 1}. {subtopic['Text']}")
@@ -105,6 +116,7 @@ class Search:
                     if isinstance(result, dict):
                         if result.get("Text"):
                             result_parts.append(f"{i}. {result['Text']}")
+
                         if result.get("FirstURL"):
                             result_parts.append(f"   URL: {result['FirstURL']}")
 
@@ -148,8 +160,10 @@ class Search:
             # Also try to find result bodies if snippets aren't found
             if not results:
                 result_bodies = soup.find_all("div", class_="result__body")
+
                 for body in result_bodies[:5]:
                     text = body.get_text(strip=True, separator=" ")
+
                     # Clean up the text
                     sentences = text.split(".")
                     meaningful_sentences = []
@@ -194,7 +208,8 @@ class Search:
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
                 "Accept-Language": "en-US,en;q=0.9",
-                "Accept-Encoding": "gzip, deflate, br",
+                # No "br", requests can't decode brotli without an extra package
+                "Accept-Encoding": "gzip, deflate",
                 "DNT": "1",
                 "Connection": "keep-alive",
                 "Upgrade-Insecure-Requests": "1",
@@ -290,10 +305,12 @@ class Search:
 
                 if 30 < len(sentence) < 300:
                     sentence_lower = sentence.lower()
+
                     # Check if sentence contains query terms
                     word_matches = sum(
                         1 for word in query_words if word in sentence_lower
                     )
+
                     if word_matches >= min(2, len(query_words)) and (
                         len(sentence.split()) > 5
                     ):
@@ -311,7 +328,7 @@ class Search:
                 return result.strip()
 
             # Absolute final fallback
-            return f"Search completed for '{query}'. Found general information but unable to extract specific details from the search results. The query was processed successfully and relevant web pages were found, but the content structure made it difficult to parse specific facts."
+            return f"Search completed for '{query}' but no results could be extracted."
         except requests.exceptions.RequestException as e:
             return f"Error performing web search: Network error - {e}"
         except Exception as e:
@@ -334,7 +351,8 @@ class Search:
             ):
                 elem.decompose()
 
-            text = soup.get_text(separator=" ", strip=True)
+            # Newline separator keeps the block structure for the line split below
+            text = soup.get_text(separator="\n", strip=True)
             lines = (line.strip() for line in text.splitlines())
             chunks = (phrase.strip() for line in lines for phrase in line.split("  "))
             text = "\n".join(chunk for chunk in chunks if chunk)
@@ -353,9 +371,8 @@ class Search:
         """Search Wikipedia for factual information"""
         try:
             # Wikipedia API search - try direct page lookup first
-            search_url = (
-                "https://en.wikipedia.org/api/rest_v1/page/summary/"
-                + query.replace(" ", "_")
+            search_url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + quote(
+                query.replace(" ", "_"), safe=""
             )
 
             headers = {
@@ -395,15 +412,18 @@ class Search:
 
             if response.status_code == 200:
                 data = response.json()
-
                 search_results = data.get("query", {}).get("search", [])
+
                 if search_results:
                     # Try to get the full summary for the best match
                     best_match = search_results[0]
                     page_title = best_match["title"]
+                    page_slug = quote(page_title.replace(" ", "_"), safe="")
 
                     # Get the full page summary
-                    summary_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{page_title.replace(' ', '_')}"
+                    summary_url = (
+                        f"https://en.wikipedia.org/api/rest_v1/page/summary/{page_slug}"
+                    )
 
                     summary_response = requests.get(
                         summary_url, headers=headers, timeout=10
@@ -428,6 +448,7 @@ class Search:
 
                     # Fallback to snippet if summary fails
                     snippet = best_match.get("snippet", "")
+
                     if snippet:
                         # Clean HTML from snippet using BeautifulSoup
                         soup = BeautifulSoup(snippet, "html.parser")
@@ -437,7 +458,7 @@ class Search:
                             result = f"Wikipedia search result for '{query}':\n\n"
                             result += f"Article: {page_title}\n"
                             result += f"Summary: {clean_snippet}\n"
-                            result += f"URL: https://en.wikipedia.org/wiki/{page_title.replace(' ', '_')}"
+                            result += f"URL: https://en.wikipedia.org/wiki/{page_slug}"
                             return result
 
             return ""

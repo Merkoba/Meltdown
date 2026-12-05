@@ -12,24 +12,25 @@ program = manifest["program"]
 version = manifest["version"]
 
 
-def _post_install():
+def post_install():
     system = platform.system()
 
     if system == "Linux":
         try:
-            _copy_icon_file()
-            _create_desktop_file()
+            copy_icon_file()
+            create_desktop_file()
         except Exception as e:
             print(f"Error during post install: {e}")
 
 
-def _copy_icon_file():
+def copy_icon_file():
     source = Path(f"{program}/icon.png").expanduser().resolve()
     destination = Path(f"~/.local/share/icons/{program}.png").expanduser().resolve()
+    destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, destination)
 
 
-def _create_desktop_file():
+def create_desktop_file():
     content = f"""[Desktop Entry]
 Version=1.0
 Name={title}
@@ -44,6 +45,8 @@ Categories=Utility;
         Path(f"~/.local/share/applications/{program}.desktop").expanduser().resolve()
     )
 
+    file_path.parent.mkdir(parents=True, exist_ok=True)
+
     with open(file_path, "w") as f:
         f.write(content)
 
@@ -52,7 +55,7 @@ with open("requirements.txt") as f:
     requirements = f.read().splitlines()
 
 package_data = {}
-package_data[program] = ["*.png", "*.jpg", "*.json"]
+package_data[program] = ["*.png", "*.jpg", "*.json", "*.txt"]
 
 setup(
     name=title,
@@ -69,4 +72,4 @@ setup(
     extras_require={},
 )
 
-_post_install()
+post_install()
