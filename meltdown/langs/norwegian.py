@@ -301,7 +301,6 @@ class LanguageNorwegian(Language):
         self.upload_privacy = "Velg personvern"
         self.no_suggestions = "Ingen forslag"
         self.about_developed = "Utviklet av"
-        self.about_license = "Alle rettigheter reservert"
         self.pick_name = "Velg et navn"
         self.save_session = "Lagre økt"
         self.load_session = "Last inn økt"

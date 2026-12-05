@@ -305,7 +305,6 @@ class LanguageEnglish(Language):
         self.upload_privacy = "Pick privacy"
         self.no_suggestions = "No suggestions"
         self.about_developed = "Developed by"
-        self.about_license = "All Rights Reserved"
         self.pick_name = "Pick a name"
         self.save_session = "Save Session"
         self.load_session = "Load Session"

@@ -297,7 +297,6 @@ class LanguageSwedish(Language):
         self.upload_privacy = "Välj integritet"
         self.no_suggestions = "Inga förslag"
         self.about_developed = "Utvecklad av"
-        self.about_license = "Alla rättigheter reserverade"
         self.pick_name = "Välj ett namn"
         self.save_session = "Spara session"
         self.load_session = "Ladda session"

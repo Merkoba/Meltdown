@@ -297,7 +297,6 @@ class LanguageSpanish(Language):
         self.upload_privacy = "Elige privacidad"
         self.no_suggestions = "Sin sugerencias"
         self.about_developed = "Desarrollado por"
-        self.about_license = "Todos los derechos reservados"
         self.pick_name = "Elige un nombre"
         self.save_session = "Guardar Sesión"
         self.load_session = "Cargar Sesión"

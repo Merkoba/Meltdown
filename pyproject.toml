@@ -7,6 +7,8 @@ name = "meltdown"
 version = "805.0.0"
 description = "Powerful AI Interface"
 readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "q>=2.7",

@@ -299,7 +299,6 @@ class LanguageSwahili(Language):
         self.upload_privacy = "Chagua faragha"
         self.no_suggestions = "Hakuna mapendekezo"
         self.about_developed = "Imetengenezwa na"
-        self.about_license = "Haki Zote Zimehifadhiwa"
         self.pick_name = "Chagua jina"
         self.save_session = "Hifadhi Kipindi"
         self.load_session = "Pakia Kipindi"

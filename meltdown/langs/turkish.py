@@ -299,7 +299,6 @@ class LanguageTurkish(Language):
         self.upload_privacy = "Gizlilik seç"
         self.no_suggestions = "Öneri yok"
         self.about_developed = "Geliştiren"
-        self.about_license = "Tüm Hakları Saklıdır"
         self.pick_name = "Bir isim seçin"
         self.save_session = "Oturumu Kaydet"
         self.load_session = "Oturumu Yükle"

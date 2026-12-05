@@ -295,7 +295,6 @@ class LanguageHindi(Language):
         self.upload_privacy = "गोपनीयता चुनें"
         self.no_suggestions = "कोई सुझाव नहीं"
         self.about_developed = "द्वारा विकसित"
-        self.about_license = "सर्वाधिकार सुरक्षित"
         self.pick_name = "एक नाम चुनें"
         self.save_session = "सत्र सहेजें"
         self.load_session = "सत्र लोड करें"

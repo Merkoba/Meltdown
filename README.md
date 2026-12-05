@@ -87,6 +87,7 @@ It is also a platform to develop scripts via Python and the API. Scripts can aut
 1. [Scripts](#scripts)
 1. [Smart Scrolling](#smartscrolling)
 1. [Characters](#characters)
+1. [License](#license)
 
 ### Docs
 
@@ -1107,7 +1108,7 @@ Friendly and clever, very resourceful
 
 First I define the name, `fish`.
 
-The I can optionally define its avatar: 🪼
+Then I can optionally define its avatar: 🪼
 
 Then I can write something about its personality.
 
@@ -1122,3 +1123,14 @@ For example I could have used: `/home/me/pics/fish`
 This could be a directory with various fish portraits, and it will use one at random every time.
 
 Fragments are also supported for the descriptions, like `{{caps}}` here, which inserts the `caps` fragment there, but also in the icon section. Instead of 🪼 I could have used `{{aquatic}}`, which would be an emoji defined as a fragment.
+
+---
+
+## License <a name="license"></a>
+
+Meltdown is dual-licensed:
+
+- **GPL-3.0**: free for everyone, including commercial use. If you distribute it or a modified version, it must stay under the GPL-3.0 with source available. See [LICENSE](LICENSE).
+- **Commercial**: for uses the GPL doesn't allow, like embedding it in proprietary software. Contact melt@merkoba.com.
+
+Donations are welcome and help keep development going. See [LICENSING.md](LICENSING.md) for details, and [CONTRIBUTING.md](CONTRIBUTING.md) if you want to contribute.

@@ -295,7 +295,6 @@ class LanguageChinese(Language):
         self.upload_privacy = "选择隐私"
         self.no_suggestions = "无建议"
         self.about_developed = "开发者"
-        self.about_license = "保留所有权利"
         self.pick_name = "选择一个名称"
         self.save_session = "保存会话"
         self.load_session = "加载会话"

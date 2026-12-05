@@ -297,7 +297,6 @@ class LanguageIcelandic(Language):
         self.upload_privacy = "Velja friðhelgi"
         self.no_suggestions = "Engar tillögur"
         self.about_developed = "Þróað af"
-        self.about_license = "Allur réttur áskilinn"
         self.pick_name = "Velja nafn"
         self.save_session = "Vista lotu"
         self.load_session = "Hlaða lotu"

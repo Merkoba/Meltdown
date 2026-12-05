@@ -60,6 +60,7 @@ package_data[program] = ["*.png", "*.jpg", "*.json", "*.txt"]
 setup(
     name=title,
     version=version,
+    license="GPL-3.0-only",
     install_requires=requirements,
     packages=find_packages(where="."),
     package_dir={"": "."},

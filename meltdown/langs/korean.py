@@ -301,7 +301,6 @@ class LanguageKorean(Language):
         self.upload_privacy = "공개 설정 선택"
         self.no_suggestions = "제안 없음"
         self.about_developed = "개발"
-        self.about_license = "모든 권리 보유"
         self.pick_name = "이름 선택"
         self.save_session = "세션 저장"
         self.load_session = "세션 불러오기"

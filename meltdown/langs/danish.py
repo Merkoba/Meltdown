@@ -299,7 +299,6 @@ class LanguageDanish(Language):
         self.upload_privacy = "Vælg privatliv"
         self.no_suggestions = "Ingen forslag"
         self.about_developed = "Udviklet af"
-        self.about_license = "Alle rettigheder forbeholdes"
         self.pick_name = "Vælg et navn"
         self.save_session = "Gem session"
         self.load_session = "Indlæs session"

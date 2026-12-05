@@ -59,6 +59,7 @@ if __name__ == "__main__":
         print(f"Starting test server on port {PORT}...")
         print(f"Listening for POST requests at http://localhost:{PORT}/submit")
         print("Press Ctrl+C to stop.")
+
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:

@@ -297,7 +297,6 @@ class LanguagePolish(Language):
         self.upload_privacy = "Wybierz prywatność"
         self.no_suggestions = "Brak sugestii"
         self.about_developed = "Stworzone przez"
-        self.about_license = "Wszelkie prawa zastrzeżone"
         self.pick_name = "Wybierz nazwę"
         self.save_session = "Zapisz Sesję"
         self.load_session = "Wczytaj Sesję"

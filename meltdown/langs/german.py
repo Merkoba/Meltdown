@@ -297,7 +297,6 @@ class LanguageGerman(Language):
         self.upload_privacy = "Privatsphäre wählen"
         self.no_suggestions = "Keine Vorschläge"
         self.about_developed = "Entwickelt von"
-        self.about_license = "Alle Rechte vorbehalten"
         self.pick_name = "Wählen Sie einen Namen"
         self.save_session = "Sitzung Speichern"
         self.load_session = "Sitzung Laden"

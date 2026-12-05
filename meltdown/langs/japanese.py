@@ -303,7 +303,6 @@ class LanguageJapanese(Language):
         self.upload_privacy = "公開設定を選択"
         self.no_suggestions = "提案なし"
         self.about_developed = "開発"
-        self.about_license = "無断転載を禁じます"
         self.pick_name = "名前を選択"
         self.save_session = "セッションを保存"
         self.load_session = "セッションを読み込む"

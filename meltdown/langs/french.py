@@ -295,7 +295,6 @@ class LanguageFrench(Language):
         self.upload_privacy = "Choisir la confidentialité"
         self.no_suggestions = "Aucune suggestion"
         self.about_developed = "Développé par"
-        self.about_license = "Tous droits réservés"
         self.pick_name = "Choisir un nom"
         self.save_session = "Enregistrer la Session"
         self.load_session = "Charger la Session"

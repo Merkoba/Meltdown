@@ -299,7 +299,6 @@ class LanguageVietnamese(Language):
         self.upload_privacy = "Chọn quyền riêng tư"
         self.no_suggestions = "Không có đề xuất"
         self.about_developed = "Phát triển bởi"
-        self.about_license = "Mọi quyền được bảo lưu"
         self.pick_name = "Chọn tên"
         self.save_session = "Lưu Phiên"
         self.load_session = "Tải Phiên"

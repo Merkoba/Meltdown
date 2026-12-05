@@ -299,7 +299,6 @@ class LanguageFinnish(Language):
         self.upload_privacy = "Valitse yksityisyys"
         self.no_suggestions = "Ei ehdotuksia"
         self.about_developed = "Kehittäjä"
-        self.about_license = "Kaikki oikeudet pidätetään"
         self.pick_name = "Valitse nimi"
         self.save_session = "Tallenna istunto"
         self.load_session = "Lataa istunto"

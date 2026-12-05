@@ -299,7 +299,6 @@ class LanguageIndonesian(Language):
         self.upload_privacy = "Pilih privasi"
         self.no_suggestions = "Tidak ada saran"
         self.about_developed = "Dikembangkan oleh"
-        self.about_license = "Semua Hak Dilindungi"
         self.pick_name = "Pilih nama"
         self.save_session = "Simpan Sesi"
         self.load_session = "Muat Sesi"

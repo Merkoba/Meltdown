@@ -299,7 +299,6 @@ class LanguageDutch(Language):
         self.upload_privacy = "Kies privacy"
         self.no_suggestions = "Geen suggesties"
         self.about_developed = "Ontwikkeld door"
-        self.about_license = "Alle Rechten Voorbehouden"
         self.pick_name = "Kies een naam"
         self.save_session = "Sessie Opslaan"
         self.load_session = "Sessie Laden"

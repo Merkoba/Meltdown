@@ -297,7 +297,6 @@ class LanguageRussian(Language):
         self.upload_privacy = "Выберите приватность"
         self.no_suggestions = "Нет предложений"
         self.about_developed = "Разработано"
-        self.about_license = "Все права защищены"
         self.pick_name = "Выберите имя"
         self.save_session = "Сохранить сеанс"
         self.load_session = "Загрузить сеанс"

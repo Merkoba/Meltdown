@@ -86,6 +86,7 @@
         # Helper function to build the application
         mkMeltdown = {extraDeps ? [], isVulkan ? false}: pythonPackages.buildPythonApplication {
           pname = "meltdown";
+          meta.license = pkgs.lib.licenses.gpl3Only;
           version = "805.0.0";
           pyproject = true;
 
