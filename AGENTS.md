@@ -90,3 +90,35 @@ m = "another line"
 scripts/* are extra python files, not part of the main program.
 
 They can do things different and they don't need translation.
+
+## Linting & Checks
+
+- Do **not** run `utils/check.sh` (or `ruff format` directly). `ruff format` can wrap single-line statements into multi-line ones (or collapse them), which can violate the vertical spacing rules above.
+- Run `utils/check2.sh` instead — it runs the same checks (`ruff check`, `mypy --strict app.py`, and `pyright`) without invoking `ruff format`.
+
+## Testing
+
+- Run `scripts/check.sh` at the end, or its equivalent commands, if you must.
+
+## Sanity Checks & Pushback
+
+- If a request seems excessive, questionable, or would require a large refactor, heavy new dependencies, breaking changes, or anything otherwise drastic, **stop and warn the user first** instead of going straight ahead with it. Explain the tradeoffs, propose simpler alternatives if applicable, or ask clarifying questions to confirm before proceeding.
+
+## End-of-Task Summary
+
+At the end of a task, after summarizing what was done:
+
+- **Vibe check**: Add a short, honest note on how the changes felt — e.g. whether they came out clean, proper, useful, and well-fitted to the codebase, or if anything felt awkward, hacky, fragile, or odd.
+- **Suggested follow-ups**: If something obvious was left out of the request, or an adjacent, useful piece can be done right away to round out the work, briefly suggest it at the end so nothing important gets missed.
+
+## Dependencies
+
+When adding or removing dependencies, edit both requirements.txt and flake.nix or whatever file is relevant.
+
+## Readme
+
+If something changed and the readme must be updated then do that.
+
+## Version Bump
+
+If I ask you to bump the version then update files like flake.nix, pyproject.toml, and manifest.json
