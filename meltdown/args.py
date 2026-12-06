@@ -430,6 +430,7 @@ class Args:
         self.tools_timeout = 120
         self.highlight_threshold = 3
         self.highlight_protection = 1
+        self.drag_scroll_speed = 12
         self.auto_last_model = True
         self.bottom_magnet = False
         self.bottom_magnet_lines = 2
@@ -915,6 +916,7 @@ class Args:
             "tools_timeout",
             "highlight_threshold",
             "highlight_protection",
+            "drag_scroll_speed",
             "smart_scroll",
             "bottom_magnet_lines",
             "prompt_snippets_lines",

@@ -26,6 +26,7 @@ from .filecontrol import filecontrol
 from .framedata import FrameData
 from .spellcheck import spellcheck
 from .textinput import TextInput
+from .dragscroll import DragScroll
 from .fragments import fragments
 
 
@@ -67,6 +68,7 @@ class InputBox(TextInput):
         self.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
         self.bind("<B1-Motion>", lambda e: self.on_drag_custom(e))
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
+        self.drag_scroll = DragScroll(self)
         self.bind("<FocusIn>", lambda e: self.on_focus_in())
         self.bind("<FocusOut>", lambda e: self.on_focus_change("out"))
         self.bind("<Map>", lambda e: self.spellcheck())
@@ -242,11 +244,6 @@ class InputBox(TextInput):
 
             if (dx < args.highlight_threshold) and (dy < args.highlight_threshold):
                 return "break"
-
-        if event.y < 0:
-            self.yview_scroll(-1, "units")
-        elif event.y > self.winfo_height():
-            self.yview_scroll(1, "units")
 
         return ""
 

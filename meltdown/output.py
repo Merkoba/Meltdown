@@ -12,6 +12,7 @@ from .app import app
 from .args import args
 from .utils import utils
 from .gestures import Gestures
+from .dragscroll import DragScroll
 from .autoscroll import autoscroll
 from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol
@@ -739,6 +740,7 @@ class Output(tk.Text):
         self.bind("<ButtonRelease-1>", lambda e: self.on_button_release(e))
         self.bind("<Double-Button-1>", lambda e: self.on_double_click(e))
         self.bind("<Triple-Button-1>", lambda e: self.on_triple_click(e))
+        self.drag_scroll = DragScroll(self, self.get_drag_bottom_margin)
         self.bind("<Button-2>", lambda e: self.on_middle_click(False, False))
         self.bind("<Control-Button-2>", lambda e: self.on_middle_click(True, False))
         self.bind("<Shift-Button-2>", lambda e: self.on_middle_click(False, True))
@@ -1310,6 +1312,24 @@ class Output(tk.Text):
 
     def get_tab(self) -> Any:
         return self.display.get_tab(self.tab_id)
+
+    def get_drag_bottom_margin(self) -> int:
+        """Height of the autohide bottom bar when it's overlaid on the output."""
+        tab = self.get_tab()
+
+        if (not tab) or (not tab.bottom):
+            return 0
+
+        try:
+            if tab.bottom.winfo_manager() != "place":
+                return 0
+
+            if not tab.bottom.winfo_ismapped():
+                return 0
+
+            return int(tab.bottom.winfo_height())
+        except tk.TclError:
+            return 0
 
     def format_text(
         self,
@@ -2262,11 +2282,8 @@ class Output(tk.Text):
             if (dx < args.highlight_threshold) and (dy < args.highlight_threshold):
                 return "break"
 
-        if event.y < 0:
-            self.yview_scroll(-1, "units")
-            self.clear_scroll_anchor()
-        elif event.y > self.winfo_height():
-            self.yview_scroll(1, "units")
+        # Edge scrolling is handled smoothly by DragScroll
+        if (event.y < 0) or (event.y > self.winfo_height()):
             self.clear_scroll_anchor()
 
         return ""

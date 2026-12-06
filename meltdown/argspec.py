@@ -2513,6 +2513,12 @@ A signals file can look like this:
         )
 
         self.add_argument(
+            "drag_scroll_speed",
+            type=int,
+            info="Max pixels to scroll per step when dragging a selection past the edge",
+        )
+
+        self.add_argument(
             "no_auto_last_model",
             action="store_false",
             info="Disable changing to the last model used in the tab automatically",
