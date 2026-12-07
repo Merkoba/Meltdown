@@ -1,8 +1,9 @@
-from setuptools import setup, find_packages  # type: ignore
-from pathlib import Path
-import shutil
 import json
 import platform
+import shutil
+from pathlib import Path
+
+from setuptools import find_packages, setup  # type: ignore
 
 with open("meltdown/manifest.json", "r") as file:
     manifest = json.load(file)

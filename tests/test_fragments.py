@@ -7,8 +7,8 @@ import unittest
 from meltdown.args import args
 from meltdown.config import config
 from meltdown.fragments import fragments
-from meltdown.system_prompt import system_prompt
 from meltdown.job import Job
+from meltdown.system_prompt import system_prompt
 
 
 class FragmentsTest(unittest.TestCase):

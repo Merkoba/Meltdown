@@ -77,7 +77,7 @@ class FormatsTest(unittest.TestCase):
 
         # User tags are kept but escaped with a zero-width space so the
         # markdown renderer doesn't treat them as AI thinking blocks.
-        self.assertIn("<​think>literal user text<​/think>", text)
+        self.assertIn("<\u200bthink>literal user text<\u200b/think>", text)
         self.assertNotIn("hidden ai text", text)
         self.assertIn("visible answer", text)
 

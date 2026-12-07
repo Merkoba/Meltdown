@@ -18,7 +18,7 @@ class WidgetsTest(unittest.TestCase):
     def test_command_name_removes_exact_prefix_only(self) -> None:
         args.command_prefix = "ab"
 
-        self.assertEqual(Widgets().command_name("abbanana now"), "banana")  # noqa: PT009
+        self.assertEqual(Widgets().command_name("abbanana now"), "banana")
 
 
 if __name__ == "__main__":

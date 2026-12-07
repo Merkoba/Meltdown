@@ -1,6 +1,6 @@
 import http.server
-import socketserver
 import json
+import socketserver
 from urllib.parse import urlparse
 
 PORT = 9476

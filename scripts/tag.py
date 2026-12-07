@@ -1,10 +1,11 @@
 #!/usr/bin/env python
 
+import json
 import os
 import sys
-import git
-import json
 from pathlib import Path
+
+import git
 
 here = Path(__file__).resolve()
 parent = here.parent.parent

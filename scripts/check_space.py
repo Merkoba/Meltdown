@@ -3,10 +3,10 @@
 # This is supposed to separate logical compounds of python code with empty lines above and below
 # But it's not working correctly yet since it inserts at wrong places
 
-import sys
-import tokenize
 import io
 import re
+import sys
+import tokenize
 from pathlib import Path
 from typing import Any
 
