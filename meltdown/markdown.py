@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import re
+import tkinter
 from bisect import bisect_left
 from typing import Any, ClassVar
 from dataclasses import dataclass
@@ -79,8 +80,14 @@ class Markdown:
     pattern_list_unordered: str
 
     @staticmethod
-    # With Tk 9,0 this function should be replaced with len(...)
     def tk_len(text: str) -> int:
+        """Length of text measured in Tk text-widget index units."""
+
+        # Tk 8.6 stores non-BMP chars (like emojis) as UTF-16 surrogate pairs,
+        # so each one takes 2 index positions. Tk 9 counts code points instead.
+        if tkinter.TclVersion >= 9.0:
+            return len(text)
+
         return len(text.encode("utf-16-le")) // 2
 
     @staticmethod
@@ -660,6 +667,7 @@ class Markdown:
         for mtch in reversed(matches):
             items = mtch.items
             indices: list[IndexItem] = []
+
             for item in reversed(items):
                 all_ = item.group("all")
 
@@ -846,6 +854,7 @@ class Markdown:
         def inside_outer_fence(match_start: int) -> bool:
             # Count how many fence opening positions come before this match
             idx = bisect_left(fence_ranges, match_start)
+
             # If there's an odd number of fence positions before this match,
             # then we're inside a fence pair (between opening and closing)
             return (idx % 2) == 1
