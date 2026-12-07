@@ -516,7 +516,7 @@ class App:
         has_placeholder = False
 
         for index, item in enumerate(items):
-            if "{text}" in item:  # noqa: RUF027
+            if "{text}" in item:  # ruff: ignore[missing-f-string-syntax]
                 items[index] = item.replace("{text}", text)
                 has_placeholder = True
 

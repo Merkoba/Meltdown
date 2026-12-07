@@ -2,6 +2,7 @@
 
 preview = true
 
+# Whole linters are selected by prefix, single rules by name
 select = [
     "T",
     "Q",
@@ -24,26 +25,28 @@ select = [
     "UP",
     "TRY",
     "C4",
-    "E401",
-    "E713",
-    "E721",
-    "S101",
-    "S113",
-    "SIM103",
-    "SIM114",
-    "SIM118",
-    "SIM210",
-    "PLR5501",
-    "PLR1711",
-    "E303",
+    "multiple-imports-on-one-line",
+    "not-in-test",
+    "type-comparison",
+    "assert",
+    "request-without-timeout",
+    "needless-bool",
+    "if-with-same-arms",
+    "in-dict-keys",
+    "if-expr-with-true-false",
+    "collapsible-else-if",
+    "useless-return",
+    "too-many-blank-lines",
 ]
 
 ignore = [
-    "PLW0108",
-    "TRY300",
-    "ERA001",
-    "RUF001",
-    "TRY003",
+    "unnecessary-lambda",
+    "try-consider-else",
+    "commented-out-code",
+    "ambiguous-unicode-character-string",
+    "raise-vanilla-args",
+    # Preview rule added in ruff 0.17, the codebase uses larger try blocks on purpose
+    "too-many-statements-in-try-clause",
 ]
 
 exclude = [
@@ -51,5 +54,5 @@ exclude = [
 ]
 
 [lint.per-file-ignores]
-"table.py" = ["RUF027"]
-"snippet.py" = ["RUF027"]
+"table.py" = ["missing-f-string-syntax"]
+"snippet.py" = ["missing-f-string-syntax"]

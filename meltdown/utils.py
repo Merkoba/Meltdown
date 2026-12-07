@@ -97,7 +97,7 @@ class Utils:
         if args.rich_console:
             self.console.print(text)
         else:
-            print(text)  # noqa: T201
+            print(text)  # ruff: ignore[print]
 
     def error(self, error: str | BaseException) -> None:
         from .args import args
@@ -120,7 +120,7 @@ class Utils:
             if args.rich_console:
                 self.console.print_exception(show_locals=True)
             else:
-                print(errmsg)  # noqa: T201
+                print(errmsg)  # ruff: ignore[print]
 
         self.q(error)
 
