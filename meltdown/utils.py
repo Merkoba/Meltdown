@@ -87,6 +87,30 @@ class Utils:
 
         return best_match
 
+    def tk_len(self, text: str) -> int:
+        """Length of text measured in Tk text-widget index units."""
+
+        # Tk 8.6 stores non-BMP chars (like emojis) as UTF-16 surrogate pairs,
+        # so each one takes 2 index positions. Tk 9 counts code points instead.
+        if tk.TclVersion >= 9.0:
+            return len(text)
+
+        return len(text.encode("utf-16-le")) // 2
+
+    def tk_col_to_py(self, line: str, tk_col: int) -> int:
+        """Convert a Tk column on a line into a Python string index."""
+        py_col = 0
+        curr_tk = 0
+
+        for c in line:
+            if curr_tk >= tk_col:
+                break
+
+            curr_tk += self.tk_len(c)
+            py_col += 1
+
+        return py_col
+
     def escape_regex(self, chars: str) -> str:
         escaped_chars = [re.escape(char) for char in chars]
         return "".join(escaped_chars)

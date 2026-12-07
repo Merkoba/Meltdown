@@ -2279,23 +2279,11 @@ class Output(tk.Text):
         tk_col = int(index.split(".")[1])
         line_text = self.get(f"{line_num}.0", f"{line_num}.end")
 
+        # Tk columns differ from Python indices on Tk 8 when emojis are present
         def to_tk_col(py_col: int) -> int:
-            return py_col + sum(1 for c in line_text[:py_col] if ord(c) > 0xFFFF)
+            return utils.tk_len(line_text[:py_col])
 
-        def from_tk_col(tk_c: int) -> int:
-            py_col = 0
-            curr_tk = 0
-
-            for c in line_text:
-                if curr_tk >= tk_c:
-                    break
-
-                curr_tk += 2 if ord(c) > 0xFFFF else 1
-                py_col += 1
-
-            return py_col
-
-        py_col = from_tk_col(tk_col)
+        py_col = utils.tk_col_to_py(line_text, tk_col)
 
         for match in re.finditer(r"\w+|[^\w\s]+", line_text):
             if match.start() <= py_col <= match.end():

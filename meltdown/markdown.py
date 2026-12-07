@@ -2,7 +2,6 @@ from __future__ import annotations
 
 # Standard
 import re
-import tkinter
 from bisect import bisect_left
 from typing import Any, ClassVar
 from dataclasses import dataclass
@@ -82,13 +81,7 @@ class Markdown:
     @staticmethod
     def tk_len(text: str) -> int:
         """Length of text measured in Tk text-widget index units."""
-
-        # Tk 8.6 stores non-BMP chars (like emojis) as UTF-16 surrogate pairs,
-        # so each one takes 2 index positions. Tk 9 counts code points instead.
-        if tkinter.TclVersion >= 9.0:
-            return len(text)
-
-        return len(text.encode("utf-16-le")) // 2
+        return utils.tk_len(text)
 
     @staticmethod
     def build_patterns() -> None:
