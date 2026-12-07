@@ -8,12 +8,13 @@
     flake-utils.lib.eachDefaultSystem (system:
       let
         pkgs = import nixpkgs {inherit system;};
-        pythonPackages = pkgs.python3Packages;
+        python = pkgs.python314;
+        pythonPackages = python.pkgs;
 
         # The 'tkinterdnd2' package (replaces the unmaintained universal fork)
         tkinterdnd2 = pythonPackages.buildPythonPackage rec {
           pname = "tkinterdnd2";
-          version = "0.4.3";
+          version = "0.7.0";
           pyproject = true;
 
           build-system = [
@@ -22,11 +23,12 @@
 
           src = pythonPackages.fetchPypi {
             inherit pname version;
-            sha256 = "03a932a11b42ab139c4552b414aa10ee8a087b8386b52baca8c62939760c2ef2";
+            sha256 = "bc5039c28092a702ee70fe15bd9b948cb579571e3b46ba4a092c9929966ca9f3";
           };
 
-          # The PyPI source contains pre-compiled 'libtkdnd' .so files.
+          # The PyPI source contains pre-compiled 'libtkdnd' .so files for Tcl 8 and Tcl 9.
           # We use autoPatchelfHook to link them correctly to NixOS's X11 and Tcl libraries.
+          # Python 3.14's tkinter in nixpkgs uses Tcl/Tk 9, so the tcl9 build is the one loaded.
           nativeBuildInputs = [
             pkgs.autoPatchelfHook
           ];
@@ -35,10 +37,12 @@
             pkgs.libX11
             pkgs.libXcursor
             pkgs.stdenv.cc.cc.lib
-            pkgs.tcl
-            pkgs.tk
+            pkgs.tcl-9_0
+            pkgs.tk-9_0
           ];
 
+          # The Tcl 8 builds are also shipped and can't find libtcl8 here, they are never loaded
+          autoPatchelfIgnoreMissingDeps = true;
           doCheck = false;
         };
 
@@ -140,17 +144,9 @@
         devShells = {
           default = pkgs.mkShell {
             buildInputs = [
-              (pkgs.python3.withPackages (ps: dependencies ++ [ ps.ruff ps.mypy ]))
+              (python.withPackages (ps: dependencies ++ [ ps.ruff ps.mypy ]))
               pkgs.pyright
             ];
-            shellHook = ''
-              export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath [
-                pkgs.stdenv.cc.cc.lib
-                pkgs.libX11
-                pkgs.tcl
-                pkgs.tk
-              ]}:$LD_LIBRARY_PATH
-            '';
           };
         };
       }

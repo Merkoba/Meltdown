@@ -12,7 +12,7 @@ beautifulsoup4
 litellm
 tenacity
 pyspellchecker
-tkinterdnd2
+tkinterdnd2>=0.7.0
 pypdf
 markdown
 weasyprint

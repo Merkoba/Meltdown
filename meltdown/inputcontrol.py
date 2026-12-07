@@ -28,6 +28,7 @@ from .spellcheck import spellcheck
 from .textinput import TextInput
 from .dragscroll import DragScroll
 from .fragments import fragments
+from .wheel import wheel
 
 
 class InputBox(TextInput):
@@ -76,8 +77,13 @@ class InputBox(TextInput):
         self.bind("<Control-KeyPress-v>", lambda e: self.paste())
         self.bind("<Control-KeyPress-V>", lambda e: self.paste())
         self.bind("<Button-2>", lambda e: self.on_middle_click())
-        self.bind("<Control-Button-4>", lambda e: self.on_increase_font())
-        self.bind("<Control-Button-5>", lambda e: self.on_decrease_font())
+
+        wheel.bind(
+            self.bind,
+            lambda e: self.on_increase_font(),
+            lambda e: self.on_decrease_font(),
+            "Control",
+        )
 
         self.bind(
             "<ButtonRelease-2>", lambda e: self.after_idle(self.on_middle_click_release)
@@ -375,8 +381,11 @@ class InputBox(TextInput):
 
             ToolTip.hide_all()
 
-        self.bind("<Button-4>", lambda e: scroll("up"))
-        self.bind("<Button-5>", lambda e: scroll("down"))
+        wheel.bind(
+            self.bind,
+            lambda e: scroll("up"),
+            lambda e: scroll("down"),
+        )
 
     def spellcheck(self) -> None:
         if self.placeholder_active:
@@ -648,8 +657,12 @@ class InputControl:
         self.write_button.set_bind("<Button-2>", lambda e: self.clear())
         self.files_button.set_bind("<Button-2>", lambda e: filecontrol.clear())
         self.input.bind("<Button-3>", lambda e: self.on_input_right_click(e))
-        self.input.bind("<Button-4>", lambda e: self.on_wheel_up(e))
-        self.input.bind("<Button-5>", lambda e: self.on_wheel_down(e))
+
+        wheel.bind(
+            self.input.bind,
+            lambda e: self.on_wheel_up(e),
+            lambda e: self.on_wheel_down(e),
+        )
 
     def on_wheel_up(self, event: Any) -> None:
         from .keyboard import keyboard
@@ -1422,21 +1435,21 @@ class PickModelsDialog:
             elif not scrollbar.winfo_ismapped():
                 scrollbar.pack(side="right", fill="y")
 
-        def on_mousewheel(event: Any) -> None:
+        def on_mousewheel(units: int) -> None:
             if not scrollbar.winfo_ismapped():
                 return
 
-            if getattr(event, "num", 0) == 4 or getattr(event, "delta", 0) > 0:
-                canvas.yview_scroll(-1, "units")
-            elif getattr(event, "num", 0) == 5 or getattr(event, "delta", 0) < 0:
-                canvas.yview_scroll(1, "units")
+            canvas.yview_scroll(units, "units")
 
-        canvas.bind("<Button-4>", on_mousewheel)
-        canvas.bind("<Button-5>", on_mousewheel)
-        canvas.bind("<MouseWheel>", on_mousewheel)
-        inner_frame.bind("<Button-4>", on_mousewheel)
-        inner_frame.bind("<Button-5>", on_mousewheel)
-        inner_frame.bind("<MouseWheel>", on_mousewheel)
+        def bind_wheel(widget: tk.Widget) -> None:
+            wheel.bind(
+                widget.bind,
+                lambda e: on_mousewheel(-1),
+                lambda e: on_mousewheel(1),
+            )
+
+        bind_wheel(canvas)
+        bind_wheel(inner_frame)
         canvas.create_window((0, 0), window=inner_frame, anchor="nw")
         canvas.configure(yscrollcommand=set_scrollbar)  # type: ignore
         canvas.pack(side="left", fill="both", expand=True, padx=5, pady=5)
@@ -1477,15 +1490,9 @@ class PickModelsDialog:
             label.pack(side="left")
             label.bind("<Button-1>", lambda e, v=var: v.set(not v.get()))  # type: ignore
             ToolTip(label, model)
-            cb.bind("<Button-4>", on_mousewheel)
-            cb.bind("<Button-5>", on_mousewheel)
-            cb.bind("<MouseWheel>", on_mousewheel)
-            label.bind("<Button-4>", on_mousewheel)
-            label.bind("<Button-5>", on_mousewheel)
-            label.bind("<MouseWheel>", on_mousewheel)
-            item_frame.bind("<Button-4>", on_mousewheel)
-            item_frame.bind("<Button-5>", on_mousewheel)
-            item_frame.bind("<MouseWheel>", on_mousewheel)
+            bind_wheel(cb)
+            bind_wheel(label)
+            bind_wheel(item_frame)
 
         original_models = list(picked_models)
 

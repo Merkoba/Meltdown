@@ -17,6 +17,7 @@ from .dialogs import Dialog, Commands
 from .snippet import SnippetLabel, SnippetButton
 from .gestures import Gestures
 from .datamanager import datamanager
+from .wheel import wheel
 
 
 class Table(tk.Frame):
@@ -200,12 +201,7 @@ class Table(tk.Frame):
         )
 
         for widget in scroll_widgets:
-            widget.bind("<Button-4>", lambda e: self.scroll_up(e))
-            widget.bind("<Button-5>", lambda e: self.scroll_down(e))
-            widget.bind("<Shift-Button-4>", lambda e: self.scroll_left(e))
-            widget.bind("<Shift-Button-5>", lambda e: self.scroll_right(e))
-            widget.bind("<Control-Button-4>", lambda e: self.parent.increase_font())
-            widget.bind("<Control-Button-5>", lambda e: self.parent.decrease_font())
+            self.bind_wheel(widget)
 
             if widget in (self.canvas, self.grid_frame, self.container, self.header):
                 widget.bind("<Enter>", lambda e: self.on_enter())
@@ -217,6 +213,18 @@ class Table(tk.Frame):
     def on_right_click(self, event: tk.Event) -> None:
         if isinstance(event.widget, tk.Text):
             self.parent.on_right_click(event, event.widget)
+
+    def bind_wheel(self, widget: tk.Widget | tk.Toplevel) -> None:
+        """Wheel scrolls vertically, Shift scrolls horizontally, Control changes the font size."""
+        wheel.bind(widget.bind, self.scroll_up, self.scroll_down)
+        wheel.bind(widget.bind, self.scroll_left, self.scroll_right, "Shift")
+
+        wheel.bind(
+            widget.bind,
+            lambda e: self.parent.increase_font(),
+            lambda e: self.parent.decrease_font(),
+            "Control",
+        )
 
     def on_enter(self) -> None:
         pass
@@ -635,12 +643,7 @@ class Table(tk.Frame):
                 else:
                     t.bind("<1>", lambda e, w=t: self.on_cell_click(e, w))  # type: ignore
 
-                t.bind("<Button-4>", lambda e: self.scroll_up(e))
-                t.bind("<Button-5>", lambda e: self.scroll_down(e))
-                t.bind("<Shift-Button-4>", lambda e: self.scroll_left(e))
-                t.bind("<Shift-Button-5>", lambda e: self.scroll_right(e))
-                t.bind("<Control-Button-4>", lambda e: self.parent.increase_font())
-                t.bind("<Control-Button-5>", lambda e: self.parent.decrease_font())
+                self.bind_wheel(t)
                 t.grid(row=row_count, column=c_idx, padx=1, pady=1, sticky="nsew")
                 self.grid_frame.grid_columnconfigure(c_idx, weight=w)
                 self.cells.append(t)

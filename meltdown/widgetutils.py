@@ -15,6 +15,7 @@ from .entrybox import EntryBox
 from .buttonbox import ButtonBox
 from .combobux import ComboBux
 from .framedata import FrameData
+from .wheel import wheel
 
 Command = Callable[..., Any] | None
 
@@ -191,10 +192,7 @@ class WidgetUtils:
             width=w,
         )
 
-        # Remove mousewheel events
-        widget.bind_class("TCombobox", "<MouseWheel>", lambda e: "break")
-        widget.bind_class("TCombobox", "<Button-4>", lambda e: "break")
-        widget.bind_class("TCombobox", "<Button-5>", lambda e: "break")
+        self.block_combobox_wheel(widget)
         widget.configure(cursor="hand2")
         self.do_grid(widget, col=frame_data.col)
         frame_data.col += 1
@@ -219,14 +217,24 @@ class WidgetUtils:
         if items:
             widget.register_items(items)
 
-        # Remove mousewheel events
-        widget.bind_class("TCombobox", "<MouseWheel>", lambda e: "break")
-        widget.bind_class("TCombobox", "<Button-4>", lambda e: "break")
-        widget.bind_class("TCombobox", "<Button-5>", lambda e: "break")
+        self.block_combobox_wheel(widget)
         widget.configure(cursor="hand2")
         self.do_grid(widget, col=frame_data.col)
         frame_data.col += 1
         return widget
+
+    def block_combobox_wheel(self, widget: ttk.Combobox) -> None:
+        """Stop the mouse wheel from changing combobox values."""
+
+        def binder(when: str, command: Callable[..., Any]) -> None:
+            widget.bind_class("TCombobox", when, command)
+
+        def block(event: Any) -> str:
+            return "break"
+
+        # Tk 9 also scrolls comboboxes with Shift and Alt held
+        for modifier in ("", "Shift", "Alt"):
+            wheel.bind(binder, block, block, modifier)
 
     def set_select(self, widget: ttk.Combobox, value: str | float) -> None:
         if isinstance(widget, ComboBux):

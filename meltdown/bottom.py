@@ -11,6 +11,7 @@ from .args import args
 from .buttonbox import ButtonBox
 from .tooltips import ToolTip
 from .autoscroll import autoscroll
+from .wheel import wheel
 
 
 class Bottom(tk.Frame):
@@ -96,8 +97,11 @@ class Bottom(tk.Frame):
         self.autoscroll_button.set_bind("<Button-3>", lambda e: self.autoscroll_up())
 
         def autoscroll_wheel(button: Any) -> None:
-            button.set_bind("<Button-4>", lambda e: autoscroll.faster(tab_id))
-            button.set_bind("<Button-5>", lambda e: autoscroll.slower(tab_id))
+            wheel.bind(
+                button.set_bind,
+                lambda e: autoscroll.faster(tab_id),
+                lambda e: autoscroll.slower(tab_id),
+            )
 
         autoscroll_wheel(self.autoscroll_slower_button)
         autoscroll_wheel(self.autoscroll_button)
@@ -238,10 +242,14 @@ class Bottom(tk.Frame):
         display.scroll_item_down()
 
     def bind_wheel(self, button: ButtonBox) -> None:
-        button.set_bind("<Button-4>", lambda e: self.scroll_up())
-        button.set_bind("<Button-5>", lambda e: self.scroll_down())
         button.set_bind("<Button-2>", lambda e: self.autoscroll_down())
         button.set_bind("<Button-3>", lambda e: self.to_top())
+
+        wheel.bind(
+            button.set_bind,
+            lambda e: self.scroll_up(),
+            lambda e: self.scroll_down(),
+        )
 
     def update_theme(self) -> None:
         self.bottom_button.update_theme()

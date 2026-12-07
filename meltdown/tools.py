@@ -1019,7 +1019,7 @@ class ToolHandler:
                     f"tool_messages={len(tool_messages)}"
                 )
 
-                response = completion(**gen_config, timeout=args.stream_timeout)
+                response: Any = completion(**gen_config, timeout=args.stream_timeout)
 
                 ans, _start_gen, response_models_nested, _output_tokens = (
                     self.models.stream_handler.process_stream(

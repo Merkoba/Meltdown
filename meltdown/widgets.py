@@ -30,6 +30,7 @@ from .autoscroll import autoscroll
 from .close import close
 from .scrollers import scrollers
 from .widgetutils import widgetutils
+from .wheel import wheel
 from .combobux import ComboBux
 from .logs import logs
 from .upload import upload
@@ -415,9 +416,13 @@ class Widgets:
         self.more_menu_button.set_bind("<Button-2>", lambda e: self.show_upload())
         self.top_button.set_bind("<Button-2>", lambda e: autoscroll.toggle("up"))
         self.top_button.set_bind("<ButtonRelease-3>", lambda e: self.scroll_up())
-        self.top_button.set_bind("<Button-4>", lambda e: self.scroll_up())
-        self.top_button.set_bind("<Button-5>", lambda e: self.scroll_down())
         self.close_button.set_bind("<Button-2>", lambda e: close.close_all())
+
+        wheel.bind(
+            self.top_button.set_bind,
+            lambda e: self.scroll_up(),
+            lambda e: self.scroll_down(),
+        )
 
         self.new_button.set_bind(
             "<Button-2>", lambda e: display.new_tab(position="start")

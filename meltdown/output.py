@@ -6,6 +6,7 @@ import time
 import tkinter as tk
 from tkinter import ttk
 from typing import Any
+from collections.abc import Callable
 
 # Modules
 from .app import app
@@ -21,6 +22,7 @@ from .itemops import itemops
 from .dialogs import Dialog
 from .menus import Menu
 from .shared import shared
+from .wheel import wheel
 
 
 class Output(tk.Text):
@@ -749,54 +751,29 @@ class Output(tk.Text):
             "<Control-Shift-Button-2>", lambda e: self.on_middle_click(True, True)
         )
 
-        self.bind("<Button-4>", lambda e: mousewheel_up())
-        self.bind("<Button-5>", lambda e: mousewheel_down())
-        self.bind("<Shift-Button-4>", lambda e: self.tab_left())
-        self.bind("<Shift-Button-5>", lambda e: self.tab_right())
-        self.bind("<Control-Button-4>", lambda e: self.increase_font())
-        self.bind("<Control-Button-5>", lambda e: self.decrease_font())
-        self.bind("<Control-Shift-Button-4>", lambda e: self.move_left())
-        self.bind("<Control-Shift-Button-5>", lambda e: self.move_right())
+        # Wheel actions by modifier, as (up, down)
+        wheel_actions: dict[str, tuple[Callable[[], Any], Callable[[], Any]]] = {
+            "": (mousewheel_up, mousewheel_down),
+            "Shift": (self.tab_left, self.tab_right),
+            "Control": (self.increase_font, self.decrease_font),
+            "Control-Shift": (self.move_left, self.move_right),
+        }
 
-        self.parent.bind(
-            "<Button-4>",
-            lambda e: mousewheel_up() if e.widget != self else None,  # type: ignore
-        )
+        for modifier, (up, down) in wheel_actions.items():
+            wheel.bind(
+                self.bind,
+                lambda e, f=up: f(),  # type: ignore
+                lambda e, f=down: f(),  # type: ignore
+                modifier,
+            )
 
-        self.parent.bind(
-            "<Button-5>",
-            lambda e: mousewheel_down() if e.widget != self else None,  # type: ignore
-        )
-
-        self.parent.bind(
-            "<Shift-Button-4>",
-            lambda e: self.tab_left() if e.widget != self else None,  # type: ignore
-        )
-
-        self.parent.bind(
-            "<Shift-Button-5>",
-            lambda e: self.tab_right() if e.widget != self else None,  # type: ignore
-        )
-
-        self.parent.bind(
-            "<Control-Button-4>",
-            lambda e: self.increase_font() if e.widget != self else None,  # type: ignore
-        )
-
-        self.parent.bind(
-            "<Control-Button-5>",
-            lambda e: self.decrease_font() if e.widget != self else None,  # type: ignore
-        )
-
-        self.parent.bind(
-            "<Control-Shift-Button-4>",
-            lambda e: self.move_left() if e.widget != self else None,  # type: ignore
-        )
-
-        self.parent.bind(
-            "<Control-Shift-Button-5>",
-            lambda e: self.move_right() if e.widget != self else None,  # type: ignore
-        )
+            # The parent only reacts when the event is not on the output itself
+            wheel.bind(
+                self.parent.bind,
+                lambda e, f=up: f() if e.widget != self else None,  # type: ignore
+                lambda e, f=down: f() if e.widget != self else None,  # type: ignore
+                modifier,
+            )
 
         self.bind("<Prior>", lambda e: scroll_up())
         self.bind("<Control-Prior>", lambda e: scroll_up(True))

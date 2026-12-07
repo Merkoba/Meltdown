@@ -13,6 +13,7 @@ from .args import args
 from .tooltips import ToolTip
 from .utils import utils
 from .separatorbox import SeparatorBox
+from .wheel import wheel
 
 
 class MenuItem:
@@ -283,8 +284,12 @@ class Menu:
                 if self.current_widget:
                     self.current_widget.event_generate("<<Custom-Enter>>")
 
-        self.container.bind("<Button-4>", lambda e: self.on_mousewheel("up"))
-        self.container.bind("<Button-5>", lambda e: self.on_mousewheel("down"))
+        wheel.bind(
+            self.container.bind,
+            lambda e: self.on_mousewheel("up"),
+            lambda e: self.on_mousewheel("down"),
+        )
+
         self.canvas.bind("<Escape>", lambda e: self.hide())
         self.canvas.bind("<Return>", lambda e: cmd(e))
         self.canvas.bind("<Up>", lambda e: self.arrow_up())
@@ -296,12 +301,17 @@ class Menu:
             for child in parent.winfo_children():
                 child.bind("<Motion>", lambda e: on_motion(e))
                 child.bind("<B1-Motion>", lambda e: on_motion(e))
-                child.bind("<Button-4>", lambda e: self.on_mousewheel("up"))
-                child.bind("<Button-5>", lambda e: self.on_mousewheel("down"))
                 child.bind("<ButtonPress-1>", lambda e: on_press(e))
                 child.bind("<ButtonPress-2>", lambda e: on_press(e))
                 child.bind("<ButtonRelease-1>", lambda e: cmd(e))
                 child.bind("<ButtonRelease-2>", lambda e: alt_cmd(e))
+
+                wheel.bind(
+                    child.bind,
+                    lambda e: self.on_mousewheel("up"),
+                    lambda e: self.on_mousewheel("down"),
+                )
+
                 bind_mouse(child)
 
         def make_item(item: MenuItem, i: int) -> None:

@@ -6,6 +6,7 @@ from .app import app
 from .args import args
 from .tooltips import ToolTip
 from .widgetutils import widgetutils
+from .wheel import wheel
 
 if TYPE_CHECKING:
     from .widgets import Widgets
@@ -34,16 +35,23 @@ class Scrollers:
         canvas.configure(xscrollincrement=1)
         left = getattr(widgets, f"scroller_button_left_{name}")
         right = getattr(widgets, f"scroller_button_right_{name}")
-        left.set_bind("<Button-4>", lambda e: self.to_left(name))
-        left.set_bind("<Button-5>", lambda e: self.to_right(name))
         left.set_bind("<Button-2>", lambda e: self.to_start(name))
-        right.set_bind("<Button-4>", lambda e: self.to_left(name))
-        right.set_bind("<Button-5>", lambda e: self.to_right(name))
         right.set_bind("<Button-2>", lambda e: self.to_end(name))
 
+        # Wheel up scrolls left, wheel down scrolls right.
+        # Horizontal wheel/touchpad scrolling also lands here on Tk 9.
+        def bind_wheel(binder: Any) -> None:
+            wheel.bind(
+                binder,
+                lambda e: self.to_left(name),
+                lambda e: self.to_right(name),
+            )
+
+        bind_wheel(left.set_bind)
+        bind_wheel(right.set_bind)
+
         def bind_scroll(widget: Any) -> None:
-            widget.bind("<Button-4>", lambda e: self.to_left(name))
-            widget.bind("<Button-5>", lambda e: self.to_right(name))
+            bind_wheel(widget.bind)
 
             for child in widget.winfo_children():
                 bind_scroll(child)

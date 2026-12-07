@@ -12,6 +12,7 @@ from .args import args
 from .utils import utils
 from .tooltips import ToolTip
 from .widgetutils import widgetutils
+from .wheel import wheel
 
 
 @dataclass
@@ -303,24 +304,27 @@ class Book(tk.Frame):
             self.scroll_right()
 
     def bind_tab_mousewheel(self, widget: tk.Widget) -> None:
-        self.bind_recursive("<Button-4>", lambda e: self.mousewheel_up(), widget)
+        def binder(when: str, action: Callable[..., Any]) -> None:
+            self.bind_recursive(when, action, widget)
 
-        self.bind_recursive(
-            "<Control-Button-4>", lambda e: self.mousewheel_up(True, False), widget
+        wheel.bind(
+            binder,
+            lambda e: self.mousewheel_up(),
+            lambda e: self.mousewheel_down(),
         )
 
-        self.bind_recursive(
-            "<Shift-Button-4>", lambda e: self.mousewheel_up(False, True), widget
+        wheel.bind(
+            binder,
+            lambda e: self.mousewheel_up(True, False),
+            lambda e: self.mousewheel_down(True, False),
+            "Control",
         )
 
-        self.bind_recursive("<Button-5>", lambda e: self.mousewheel_down(), widget)
-
-        self.bind_recursive(
-            "<Control-Button-5>", lambda e: self.mousewheel_down(True, False), widget
-        )
-
-        self.bind_recursive(
-            "<Shift-Button-5>", lambda e: self.mousewheel_down(False, True), widget
+        wheel.bind(
+            binder,
+            lambda e: self.mousewheel_up(False, True),
+            lambda e: self.mousewheel_down(False, True),
+            "Shift",
         )
 
     def bind_tab_right_click(self, page: Page) -> None:

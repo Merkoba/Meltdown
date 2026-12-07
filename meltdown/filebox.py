@@ -16,6 +16,7 @@ from .utils import utils
 from .args import args
 from .tooltips import ToolTip
 from .menus import Menu
+from .wheel import wheel
 
 
 class FileBox(tk.Frame):
@@ -55,12 +56,8 @@ class FileBox(tk.Frame):
         self.canvas.pack(side="left", fill="both", expand=True)
         self.drag_item: tk.Widget | None = None
         self.canvas.bind("<Button-1>", self.on_click)
-        self.canvas.bind("<Button-4>", self.on_mousewheel)
-        self.canvas.bind("<Button-5>", self.on_mousewheel)
-        self.canvas.bind("<MouseWheel>", self.on_mousewheel)
-        self.inner_frame.bind("<Button-4>", self.on_mousewheel)
-        self.inner_frame.bind("<Button-5>", self.on_mousewheel)
-        self.inner_frame.bind("<MouseWheel>", self.on_mousewheel)
+        self.bind_wheel(self.canvas)
+        self.bind_wheel(self.inner_frame)
         self.is_maximized = False
         self.orig_width = self.canvas.cget("width")
         self.orig_height = self.canvas.cget("height")
@@ -74,14 +71,19 @@ class FileBox(tk.Frame):
     def on_click(self, event: Any) -> None:
         Menu.hide_all()
 
-    def on_mousewheel(self, event: Any) -> None:
+    def bind_wheel(self, widget: tk.Widget) -> None:
+        """Scroll the list when the wheel is used over this widget."""
+        wheel.bind(
+            widget.bind,
+            lambda e: self.on_mousewheel(-1),
+            lambda e: self.on_mousewheel(1),
+        )
+
+    def on_mousewheel(self, units: int) -> None:
         if not self.scrollbar.winfo_ismapped():
             return
 
-        if event.num == 4 or getattr(event, "delta", 0) > 0:
-            self.canvas.yview_scroll(-1, "units")
-        elif event.num == 5 or getattr(event, "delta", 0) < 0:
-            self.canvas.yview_scroll(1, "units")
+        self.canvas.yview_scroll(units, "units")
 
     def set_scrollbar(self, first: str, last: str) -> None:
         self.scrollbar.set(first, last)
@@ -192,9 +194,7 @@ class FileBox(tk.Frame):
 
         for w in (item_frame, lbl, btn_rm):
             w.bind("<Button-2>", self.on_middle_click)
-            w.bind("<Button-4>", self.on_mousewheel)
-            w.bind("<Button-5>", self.on_mousewheel)
-            w.bind("<MouseWheel>", self.on_mousewheel)
+            self.bind_wheel(w)
 
         if replace_item and replace_item in self.items:
             idx = self.items.index(replace_item)

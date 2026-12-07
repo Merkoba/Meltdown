@@ -357,7 +357,9 @@ class StreamHandler:
             MidStreamFallbackError,
         )
 
-        litellm.telemetry = False
+        # Removed in newer litellm versions, still disables it on older ones
+        litellm.telemetry = False  # pyright: ignore[reportAttributeAccessIssue]
+
         litellm.drop_params = True
         litellm.suppress_debug_info = not args.debug_litellm
 
@@ -1310,7 +1312,9 @@ class StreamHandler:
     def fix_text(self, text: str, model: str) -> str:
         import litellm
 
-        litellm.telemetry = False
+        # Removed in newer litellm versions, still disables it on older ones
+        litellm.telemetry = False  # pyright: ignore[reportAttributeAccessIssue]
+
         litellm.drop_params = True
         litellm.suppress_debug_info = not args.debug_litellm
 

@@ -11,6 +11,7 @@ from collections.abc import Callable
 from .app import app
 from .config import config
 from .tooltips import ToolTip
+from .wheel import wheel
 
 
 class EntryBox(ttk.Entry):
@@ -57,8 +58,11 @@ class EntryBox(ttk.Entry):
             self.disable_placeholder()
 
     def bind_mousewheel(self) -> None:
-        self.bind("<Button-4>", lambda e: self.on_mousewheel("up"))
-        self.bind("<Button-5>", lambda e: self.on_mousewheel("down"))
+        wheel.bind(
+            self.bind,
+            lambda e: self.on_mousewheel("up"),
+            lambda e: self.on_mousewheel("down"),
+        )
 
     def on_mousewheel(self, direction: str) -> None:
         units = 2

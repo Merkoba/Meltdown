@@ -26,6 +26,7 @@ from .run import run
 from .menus import Menu
 from .formats import formats
 from .datamanager import datamanager
+from .wheel import wheel
 
 
 class SnippetLabel(tk.Label):
@@ -395,15 +396,22 @@ class Snippet(tk.Frame):
 
         return "break"
 
+    def bind_wheel(self, widget: tk.Widget | tk.Toplevel) -> None:
+        """Wheel scrolls vertically, Shift scrolls horizontally, Control changes the font size."""
+        wheel.bind(widget.bind, self.scroll_up, self.scroll_down)
+        wheel.bind(widget.bind, self.scroll_left, self.scroll_right, "Shift")
+
+        wheel.bind(
+            widget.bind,
+            lambda e: self.parent.increase_font(),
+            lambda e: self.parent.decrease_font(),
+            "Control",
+        )
+
     def setup_bindings(self) -> None:
         def bind_scroll_events(widget: tk.Widget | tk.Toplevel) -> None:
             widget.bind("<Button-1>", lambda e: self.on_click(), add="+")
-            widget.bind("<Button-4>", lambda e: self.scroll_up(e))
-            widget.bind("<Button-5>", lambda e: self.scroll_down(e))
-            widget.bind("<Shift-Button-4>", lambda e: self.scroll_left(e))
-            widget.bind("<Shift-Button-5>", lambda e: self.scroll_right(e))
-            widget.bind("<Control-Button-4>", lambda e: self.parent.increase_font())
-            widget.bind("<Control-Button-5>", lambda e: self.parent.decrease_font())
+            self.bind_wheel(widget)
 
             for child in widget.winfo_children():
                 bind_scroll_events(child)
