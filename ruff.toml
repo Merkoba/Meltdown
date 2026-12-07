@@ -1,0 +1,5 @@
+# Settings for files outside the meltdown package (scripts, tests, setup.py, etc).
+# The package itself uses meltdown/ruff.toml, which is closer and takes precedence.
+# Ruff 0.17 widened its default rule set, this keeps the previous defaults.
+[lint]
+select = ["E4", "E7", "E9", "F"]
