@@ -342,6 +342,7 @@ class LanguageTurkish(Language):
         self.exit_program = "Programdan çık?"
         self.run_python = "Python çalıştır?"
         self.run_shell = "Kabuğu çalıştır?"
+        self.commandlink_confirm = "Bu komut çalıştırılsın mı?"
         self.use_all_models = "Tüm modelleri kullan?"
         self.upload_files = "Dosyaları yükle"
         self.tabs = "Sekmeler"

@@ -123,7 +123,11 @@ class Markdown:
             c = utils.escape_regex(char)
             u = get_u(c, n)
             t = get_t(c, n)
-            return rf"\b(?P<all>{u}(?P<content>{t}.*?{t}|{t}){u})\b"
+
+            # The span length is capped: an open-ended ".*?" rescans the rest of
+            # the line from every underscore, which takes many seconds (and
+            # freezes the window) on a very long line with a lot of them.
+            return rf"\b(?P<all>{u}(?P<content>{t}.{{0,1000}}?{t}|{t}){u})\b"
 
         # `this thing` or ` this thing `
         # There can be spaces between the chars

@@ -893,6 +893,7 @@ class Args:
             "snippets_wheel_horizontal",
             "uselink",
             "tablink",
+            "promptlink",
             "filelink",
             "commandlink",
             "scriptlink",
@@ -974,7 +975,8 @@ class Args:
         for ns_item in no_strip:
             app.arguments.get_value(ns_item, no_strip=True)
 
-        if not sys.stdin.isatty():
+        # Stdin is missing when launched fully detached (no console at all)
+        if (sys.stdin is not None) and (not sys.stdin.isatty()):
             self.input = sys.stdin.read()
         else:
             string_arg = app.arguments.string_arg()
@@ -992,7 +994,30 @@ class Args:
             self.show_intro = False
             self.show_header = False
 
+        self.fix_prefix()
         self.parser = app.arguments.parser
+
+    def fix_prefix(self) -> None:
+        """Rebuild the default key/gesture commands when a custom command prefix is used."""
+        old = app.argspec.defaults.get("command_prefix", "")
+        new = self.command_prefix
+
+        if (not old) or (old == new):
+            return
+
+        names = [f"f{num}" for num in range(1, 13)]
+        names.extend(f"shift_f{num}" for num in range(1, 13))
+        names.extend(["gestures_left", "gestures_right", "gestures_up"])
+        names.extend(["gestures_down", "taps_command"])
+
+        # Those defaults were filled in before the arguments were read, so
+        # they still carry the default prefix and would not run as commands.
+        for name in names:
+            value = getattr(self, name, "")
+
+            if value and (value == app.argspec.defaults.get(name)):
+                if value.startswith(old):
+                    setattr(self, name, new + value[len(old) :])
 
     def fill_functions(self) -> None:
         def add(num: int, func: str, shift: bool = False) -> None:

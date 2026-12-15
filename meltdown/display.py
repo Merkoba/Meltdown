@@ -814,8 +814,33 @@ class Display:
         if tab.mode != "ignore":
             session.remove(tab.conversation_id)
 
+        self.stop_tab_work(tab_id)
         autoscroll.remove(tab_id)
         del self.tabs[tab_id]
+
+    def stop_tab_work(self, tab_id: str) -> None:
+        """Stop the stream of a tab that is going away and release anything waiting on it."""
+        from .models import models
+        from .scripts import MeltdownAPI
+
+        # Otherwise the stream keeps running unseen: it keeps spending
+        # tokens and can keep calling tools for a tab that no longer exists.
+        with models.lock:
+            event = models.stop_events.pop(tab_id, None)
+            models.stream_threads.pop(tab_id, None)
+            models.streaming_tabs.discard(tab_id)
+            models.stream_loading_tabs.discard(tab_id)
+
+        if event:
+            event.set()
+
+        models.end_generator(tab_id)
+
+        # Scripts block until their stream ends, which now never happens
+        waiting = MeltdownAPI.waiting_events.get(tab_id)
+
+        if waiting:
+            waiting.set()
 
     def check_scroll_buttons(self, tab_id: str | None = None) -> None:
         from .widgets import widgets
@@ -1709,12 +1734,13 @@ class Display:
         name = ""
         avatar = ""
 
+        # Callers may only know some of these (copying an item passes just the model)
         if data:
             if not name_ai:
-                name_ai = data["name_ai"]
+                name_ai = data.get("name_ai") or ""
 
             if not avatar_ai:
-                avatar_ai = data["avatar_ai"]
+                avatar_ai = data.get("avatar_ai") or ""
 
         if generic:
             if who == "user":

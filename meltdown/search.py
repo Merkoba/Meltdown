@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 # Standard
-from urllib.parse import quote
+import socket
+import ipaddress
+from urllib.parse import quote, urljoin, urlparse
 
 # Libraries
 import requests  # type: ignore
@@ -12,6 +14,10 @@ from .args import args
 
 
 class Search:
+    def __init__(self) -> None:
+        self.max_redirects = 5
+        self.max_read_bytes = 5 * 1024 * 1024
+
     def web_search(self, query: str) -> str:
         # 0. Try 4get if instances are registered
         if args.fourget_instances:
@@ -334,6 +340,71 @@ class Search:
         except Exception as e:
             return f"Error performing web search: {e}"
 
+    def check_public_url(self, url: str) -> None:
+        """Raise if the URL is not plain http(s) or points into the local network."""
+        parsed = urlparse(url)
+
+        if parsed.scheme not in ("http", "https"):
+            raise ValueError("Only http and https URLs can be read.")
+
+        host = parsed.hostname
+
+        if not host:
+            raise ValueError("The URL has no host.")
+
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+        infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+
+        for info in infos:
+            address = ipaddress.ip_address(str(info[4][0]).split("%")[0])
+
+            if not address.is_global:
+                raise ValueError("Local and private network addresses can't be read.")
+
+    def fetch_public_url(self, url: str, headers: dict[str, str]) -> str:
+        """Download a page for the read_url tool, with network and size limits."""
+
+        # URLs here are picked by the model, often from text found on the
+        # web. A hostile page could ask it to read services that only this
+        # machine or network can reach (localhost, routers, cloud metadata)
+        # and then leak the result, so every hop is checked, redirects included.
+        for _ in range(self.max_redirects + 1):
+            self.check_public_url(url)
+
+            response = requests.get(
+                url, headers=headers, timeout=15, stream=True, allow_redirects=False
+            )
+
+            try:
+                location = response.headers.get("Location")
+
+                if response.is_redirect and location:
+                    url = urljoin(url, location)
+                    continue
+
+                response.raise_for_status()
+                chunks: list[bytes] = []
+                size = 0
+
+                # Stop early instead of pulling a huge file into memory
+                for chunk in response.iter_content(chunk_size=65536):
+                    chunks.append(chunk)
+                    size += len(chunk)
+
+                    if size >= self.max_read_bytes:
+                        break
+
+                encoding = response.encoding or "utf-8"
+            finally:
+                response.close()
+
+            try:
+                return b"".join(chunks).decode(encoding, errors="replace")
+            except LookupError:
+                return b"".join(chunks).decode("utf-8", errors="replace")
+
+        raise ValueError("Too many redirects.")
+
     def read_url(self, url: str) -> str:
         try:
             headers = {
@@ -342,9 +413,8 @@ class Search:
                 "Accept-Language": "en-US,en;q=0.9",
             }
 
-            response = requests.get(url, headers=headers, timeout=15)
-            response.raise_for_status()
-            soup = BeautifulSoup(response.text, "html.parser")
+            html = self.fetch_public_url(url, headers)
+            soup = BeautifulSoup(html, "html.parser")
 
             for elem in soup(
                 ["script", "style", "nav", "footer", "header", "noscript"]

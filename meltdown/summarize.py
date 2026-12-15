@@ -27,7 +27,7 @@ class Summarize:
         if args.summarize_model:
             prompt["model"] = args.summarize_model
 
-        tab_id = display.make_tab(f"Summary for {tab_id}")
+        tab_id = display.make_tab(f"Summary for {tabconvo.convo.name}")
 
         if not tab_id:
             return

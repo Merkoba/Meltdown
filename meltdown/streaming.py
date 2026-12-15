@@ -1215,6 +1215,8 @@ class StreamHandler:
             self.models.stream_loading_tabs.discard(tab_id)
 
         if not restarting:
+            self.models.end_generator(tab_id)
+
             if was_streaming or was_running:
                 display.stream_ended(tab_id)
                 app.on_stream_ended(tab_id)
@@ -1231,6 +1233,9 @@ class StreamHandler:
 
         for event in events:
             event.set()
+
+        for tab_id in list(self.models.generator_queues):
+            self.models.end_generator(tab_id)
 
         if stream_threads:
             if args.model_feedback and (not args.quiet):

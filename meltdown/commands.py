@@ -360,9 +360,16 @@ class Commands:
             utils.error(e)
             cmds = {}
 
-        for key in cmds:
-            if key in self.commands:
-                self.commands[key]["date"] = cmds[key].get("date", 0.0)
+        if not isinstance(cmds, dict):
+            return
+
+        for key, value in cmds.items():
+            if (key in self.commands) and isinstance(value, dict):
+                date = value.get("date", 0.0)
+
+                # The palette sorts by this, so it has to be a number
+                if isinstance(date, (int, float)):
+                    self.commands[key]["date"] = date
 
     def get_commandtext(self, filter_text: str | None = None) -> str:
         sep = "\n\n---\n\n"

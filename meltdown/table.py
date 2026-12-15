@@ -883,7 +883,6 @@ class Table(tk.Frame):
 
             path = app.save_temp_file(input_data, ext)
             safe_path = shlex.quote(str(path))
-            user_shell = utils.get_shell()
             parsed_cmd = entry_text
 
             types = [
@@ -898,16 +897,11 @@ class Table(tk.Frame):
                     parsed_cmd = parsed_cmd.replace(tp, safe_path)
 
             if parsed_cmd != entry_text:
-                cmd = f"{parsed_cmd}; echo; read -p 'Press Enter to close...'"
+                cmd = parsed_cmd
             else:
-                cmd = f"cat {safe_path} | {entry_text}; echo; read -p 'Press Enter to close...'"
+                cmd = f"cat {safe_path} | {entry_text}"
 
-            term_cmd = utils.get_terminal()
-
-            if term_cmd in ["gnome-terminal", "kitty"]:
-                app.run_command([term_cmd, "--", user_shell, "-c", cmd])
-            else:
-                app.run_command([term_cmd, "-e", user_shell, "-c", cmd])
+            app.run_in_terminal(cmd)
 
         data_m = datamanager.get()
         last_pipe = data_m.get("last_pipe_cmd_table", "")

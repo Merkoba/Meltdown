@@ -342,6 +342,7 @@ class LanguageVietnamese(Language):
         self.exit_program = "Thoát chương trình?"
         self.run_python = "Chạy python?"
         self.run_shell = "Chạy shell?"
+        self.commandlink_confirm = "Chạy lệnh này?"
         self.use_all_models = "Sử dụng tất cả các mô hình?"
         self.upload_files = "Tải tệp lên"
         self.tabs = "Thẻ"

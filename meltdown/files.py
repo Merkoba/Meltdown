@@ -3,6 +3,7 @@ from __future__ import annotations
 # Standard
 import os
 import json
+import shutil
 from typing import Any
 from pathlib import Path
 
@@ -41,8 +42,12 @@ class Files:
         self.name_ai_loaded = False
 
     def save(self, path: Path, dictionary: Any) -> None:
-        with path.open("w", encoding="utf-8") as file:
-            json.dump(dictionary, file, indent=4)
+        """Save data as JSON without ever leaving a truncated file behind."""
+
+        # Serialize first, so a failure here can't touch the existing file.
+        text = json.dumps(dictionary, indent=4)
+
+        self.write_atomic(path, text)
 
     def load_list(self, key: str) -> None:
         path: Path = getattr(paths, key)
@@ -56,13 +61,14 @@ class Files:
         try:
             items = self.load(path)
         except BaseException:
+            # Keep what is already in memory if the file can't be read
+            items = list(getattr(self, name, None) or [])
+
+        if not isinstance(items, list):
             items = []
 
-            if hasattr(self, name):
-                item = getattr(self, name)
-
-                if item:
-                    items.append(item)
+        # Menus and widgets expect plain strings
+        items = [item for item in items if isinstance(item, str)]
 
         setattr(self, name, items)
 
@@ -212,6 +218,12 @@ class Files:
 
     def write_atomic(self, path: Path, text: str) -> None:
         """Write to a temp file then rename, so a crash can't truncate the target."""
+
+        # Write to the real file when the path is a symlink (e.g. managed
+        # dotfiles), otherwise the rename would replace the link itself.
+        if path.is_symlink():
+            path = path.resolve()
+
         tmp_path = path.with_name(f"{path.name}.tmp")
 
         with tmp_path.open("w", encoding="utf-8") as file:
@@ -220,6 +232,38 @@ class Files:
             os.fsync(file.fileno())
 
         tmp_path.replace(path)
+
+    def write_private(self, path: Path, text: str, nofollow: bool = False) -> None:
+        """Write a file only the current user can read (API keys, temp files)."""
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+
+        # For shared directories like /tmp: don't write through a planted symlink
+        if nofollow:
+            flags |= getattr(os, "O_NOFOLLOW", 0)
+
+        fd = os.open(path, flags, 0o600)
+
+        with os.fdopen(fd, "w", encoding="utf-8") as file:
+            file.write(text)
+
+        # The mode above only applies to new files, so fix existing ones too
+        try:
+            path.chmod(0o600)
+        except OSError:
+            pass
+
+    def backup_broken(self, path: Path) -> Path | None:
+        """Copy an unreadable file aside so the next save doesn't destroy it."""
+
+        try:
+            if (not path.is_file()) or (path.stat().st_size == 0):
+                return None
+
+            backup = path.with_name(f"{path.name}.broken")
+            shutil.copy2(path, backup)
+            return backup
+        except OSError:
+            return None
 
     def clean_path(self, path: str) -> str:
         return path.replace("file://", "", 1)

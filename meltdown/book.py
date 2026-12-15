@@ -132,6 +132,7 @@ class Book(tk.Frame):
         self.pages: list[Page] = []
         self.tabs_enabled = True
         self.tabs_manual = False
+        self.destroy_delay = 2000
         self.panel = tk.Frame(self)
         self.left_icon = "<"
         self.right_icon = ">"
@@ -613,6 +614,27 @@ class Book(tk.Frame):
         self.update_tabs()
         self.discover()
 
+    def destroy_page(self, page: Page) -> None:
+        """Hide the widgets of a closed page, then remove them for good."""
+        page.tab.frame.grid_forget()
+        page.content.grid_forget()
+
+        # Only hiding them kept every closed tab (its whole text, snippets
+        # and images) in memory until the program was closed.
+        def destroy() -> None:
+            for widget in (page.tab.frame, page.content):
+                try:
+                    widget.destroy()
+                except tk.TclError:
+                    pass
+
+        # Wait a little, callbacks already scheduled by the page's
+        # widgets (resizes, formatting) still expect them to exist.
+        try:
+            self.after(self.destroy_delay, destroy)
+        except tk.TclError:
+            pass
+
     def close(self, id_: str) -> None:
         page = self.get_page_by_id(id_)
 
@@ -621,8 +643,7 @@ class Book(tk.Frame):
 
         index = self.index(id_)
         was_current = self.current_page == self.pages[index]
-        page.tab.frame.grid_forget()
-        page.content.grid_forget()
+        self.destroy_page(page)
         self.pages.pop(index)
 
         if not self.pages:
@@ -660,8 +681,7 @@ class Book(tk.Frame):
                 pass
 
         for page in pages_to_remove:
-            page.tab.frame.grid_forget()
-            page.content.grid_forget()
+            self.destroy_page(page)
             self.pages.remove(page)
 
         if not self.pages:

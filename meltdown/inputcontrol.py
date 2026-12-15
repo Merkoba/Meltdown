@@ -969,6 +969,11 @@ class InputControl:
         else:
             self.autocomplete = []
 
+        if not isinstance(self.autocomplete, list):
+            self.autocomplete = []
+
+        self.autocomplete = [w for w in self.autocomplete if isinstance(w, str)]
+
         self.check()
 
     def check(self) -> None:
@@ -1021,7 +1026,9 @@ class InputControl:
                 console.add_word(clean_word)
                 added = True
 
-            n = args.input_memory_max_items
+            # A slice of [-0:] would keep everything instead of nothing
+            n = max(1, args.input_memory_max_items)
+
             self.autocomplete = self.autocomplete[-n:]
 
         if added:

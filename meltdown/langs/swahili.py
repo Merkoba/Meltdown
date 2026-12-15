@@ -342,6 +342,7 @@ class LanguageSwahili(Language):
         self.exit_program = "Toka kwenye programu ?"
         self.run_python = "Endesha python ?"
         self.run_shell = "Endesha shell ?"
+        self.commandlink_confirm = "Endesha amri hii ?"
         self.use_all_models = "Tumia mitindo yote ?"
         self.upload_files = "Pakia faili"
         self.tabs = "Vichupo"

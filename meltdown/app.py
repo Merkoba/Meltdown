@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 import sys
 import json
+import shlex
 import shutil
 import signal
 import pkgutil
@@ -135,10 +136,16 @@ class App:
         self.intro = [
             f"{app.lang('intro_welcome')} {title}.",
             app.lang("intro_write"),
-            f"{utils.make_commandlink('/about')} - {utils.make_commandlink('/help')} - {utils.make_commandlink('/portrait')}",
+            " - ".join(self.commandlinks(["about", "help", "portrait"])),
         ]
 
         self.uselinks = [utils.make_promptlink(prompt) for prompt in uselinks]
+
+    def commandlinks(self, names: list[str]) -> list[str]:
+        """Make clickable links for commands, using the configured command prefix."""
+        from .args import args
+
+        return [utils.make_commandlink(f"{args.command_prefix}{name}") for name in names]
 
     def setup(self, time_started: float) -> None:
 
@@ -196,11 +203,18 @@ class App:
         from .console import console
 
         if console.session:
-            console.session.app.exit(
-                exception=KeyboardInterrupt, style="class:aborting"
-            )
-        else:
-            self.destroy()
+            # This fails when the console prompt is not running (it ended,
+            # or is between prompts), and the exit must still happen then.
+            try:
+                console.session.app.exit(
+                    exception=KeyboardInterrupt, style="class:aborting"
+                )
+
+                return
+            except Exception as e:
+                utils.error(e)
+
+        self.destroy()
 
     def destroy(self) -> None:
         self.running = False
@@ -473,6 +487,21 @@ class App:
         except BaseException as e:
             utils.error(e)
 
+    def run_in_terminal(self, cmd: str) -> None:
+        """Run a shell command in a new terminal window that stays open when it ends."""
+        user_shell = utils.get_shell()
+
+        # The command runs in the user's shell, but the pause is plain sh:
+        # "read -p" only works in bash (zsh fails on it and closes at once).
+        pause = "echo; printf 'Press Enter to close...'; read _"
+        wrapped = f"{user_shell} -c {shlex.quote(cmd)}; {pause}"
+        term_cmd = utils.get_terminal()
+
+        if term_cmd in ["gnome-terminal", "kitty"]:
+            self.run_command([term_cmd, "--", "sh", "-c", wrapped])
+        else:
+            self.run_command([term_cmd, "-e", "sh", "-c", wrapped])
+
     def exec(self, cmd: str, text: str = "", timeout: int = 0) -> tuple[str, int]:
         args = cmd.split(" ")
 
@@ -499,9 +528,9 @@ class App:
         from .files import files
 
         tmpdir = tempfile.gettempdir()
-        name = f"{self.temp_file_name}.txt"
+        name = f"{self.temp_file_name()}.txt"
         path = Path(tmpdir, name)
-        files.write(path, text)
+        files.write_private(path, text, nofollow=True)
         self.run_command([cmd, str(path)])
 
     def run_program(self, cmd: str, text: str) -> None:
@@ -796,13 +825,14 @@ class App:
             website = self.manifest["website"]
             readme = self.manifest["readme"]
             email = self.manifest["email"]
+            see = self.commandlinks(["commands", "arguments", "keyboard", "scripts"])
 
             help_message = (
                 f"{self.manifest['title']} v{version}\n"
                 "This is an LLM Harness and Platform.\n"
                 f"Website: {website}\n"
                 f"Readme: {readme}\n"
-                f"See: {utils.make_commandlink('/commands')}, {utils.make_commandlink('/arguments')}, {utils.make_commandlink('/keyboard')}, and {utils.make_commandlink('/scripts')}.\n"
+                f"See: {see[0]}, {see[1]}, {see[2]}, and {see[3]}.\n"
                 f"For support, contact {email}"
             )
 
@@ -1021,8 +1051,13 @@ class App:
             widgets.disable_stop_button()
 
     def start_checks(self) -> None:
-        self.do_checks()
-        app.root.after(self.checks_delay, self.start_checks)
+        # Always reschedule, one failing check must not stop the loop for good
+        try:
+            self.do_checks()
+        except Exception as e:
+            utils.error(e)
+        finally:
+            app.root.after(self.checks_delay, self.start_checks)
 
     def focused(self) -> tk.Widget | None:
         if app.exists():
@@ -1085,7 +1120,10 @@ class App:
             with urllib.request.urlopen(req, timeout=5) as response:
                 data = response.read()
 
-            ext = url.split(".")[-1][:4] if "." in url else "jpg"
+            # Take the extension from the URL path only, the old split on the
+            # whole URL produced things like "com/" and the save then failed.
+            suffix = Path(urllib.parse.urlparse(url).path).suffix.lstrip(".")
+            ext = suffix[:4] if suffix.isalnum() else "jpg"
             name = f"mlt_img_{utils.now_int()}_{utils.random_word()}.{ext}"
             tmp = Path(tempfile.gettempdir(), name)
 
@@ -1290,7 +1328,10 @@ class App:
         from .args import args
 
         d = args.notify_duration
-        os.system(f'notify-send "Meltdown 🫠" "{text}" -t {d}')
+
+        # No shell here: the text can come from model output or scripts,
+        # and quoting it into a command line would allow running anything.
+        self.run_command(["notify-send", "Meltdown 🫠", str(text), "-t", str(d)])
 
     def save_temp_file(self, text: str, extension: str = "txt") -> Path:
         from .files import files
@@ -1303,7 +1344,7 @@ class App:
         tmpdir = tempfile.gettempdir()
         name = f"{self.temp_file_name()}.{ext}"
         path = Path(tmpdir, name)
-        files.write(path, text)
+        files.write_private(path, text, nofollow=True)
         return path
 
     def save_stash_file(self, text: str, extension: str = "txt") -> Path:

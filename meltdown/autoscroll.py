@@ -253,7 +253,7 @@ class AutoScroll:
             job.timer_check = None
 
         if args.smooth_autoscroll:
-            delay = max(1, int(job.delay / args.scroll_pixels))
+            delay = max(1, int(job.delay / max(1, args.scroll_pixels)))
         else:
             delay = job.delay
 

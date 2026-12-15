@@ -305,6 +305,13 @@ class FileBox(tk.Frame):
         if isinstance(data, list):
             return [str(f) for f in data]
 
+        # The data is a Tcl list, let Tk parse it so that paths with
+        # spaces, braces or escaped characters come out right.
+        try:
+            return [str(f) for f in self.tk.splitlist(data) if f]
+        except tk.TclError:
+            pass
+
         # Match either {path with spaces} or path_without_spaces
         matches = re.findall(r"\{([^}]*)\}|(\S+)", str(data))
         return [m[0] or m[1] for m in matches if m[0] or m[1]]

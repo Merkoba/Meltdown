@@ -2,6 +2,7 @@ from __future__ import annotations
 
 # Standard
 import json
+import time
 import socket
 import urllib.request
 import tkinter as tk
@@ -22,6 +23,8 @@ from .menus import Menu
 class ModelControl:
     def __init__(self) -> None:
         self.dialog: Dialog | None = None
+        self.llama_server = ""
+        self.llama_server_time = 0.0
 
     def get(self) -> list[str]:
         return config.models
@@ -273,16 +276,27 @@ class ModelControl:
         if args.llama_server:
             return args.llama_server
 
+        now = time.monotonic()
+
+        # This is asked for on every title update, and probing the ports
+        # each time can stall the interface, so remember the answer a while.
+        if self.llama_server and ((now - self.llama_server_time) < 10.0):
+            return self.llama_server
+
         lh = "http://localhost"
+        server = f"{lh}:8080"
 
         for port in [8080, 11434]:
             with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
                 s.settimeout(0.5)
 
                 if s.connect_ex(("localhost", port)) == 0:
-                    return f"{lh}:{port}"
+                    server = f"{lh}:{port}"
+                    break
 
-        return f"{lh}:8080"
+        self.llama_server = server
+        self.llama_server_time = now
+        return server
 
     def replace_llama_text(self, text: str) -> str:
         if not text:

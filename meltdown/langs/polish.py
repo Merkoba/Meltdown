@@ -340,6 +340,7 @@ class LanguagePolish(Language):
         self.exit_program = "Wyjść z programu?"
         self.run_python = "Uruchomić python?"
         self.run_shell = "Uruchomić powłokę?"
+        self.commandlink_confirm = "Uruchomić to polecenie?"
         self.use_all_models = "Użyć wszystkich modeli?"
         self.upload_files = "Prześlij pliki"
         self.tabs = "Karty"

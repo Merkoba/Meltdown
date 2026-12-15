@@ -116,6 +116,7 @@ class Find:
         if not output:
             return []
 
+        output.prune_widgets()
         widgets: list[tk.Text] = [snippet.text for snippet in reversed(output.snippets)]
 
         for table in reversed(list(getattr(output, "table_widgets", {}).values())):
@@ -188,15 +189,19 @@ class Find:
 
         count_var = tk.IntVar()
 
-        match_ = self.widget.search(
-            full_query,
-            start_pos,
-            end_pos,
-            regexp=True,
-            nocase=nocase,
-            backwards=reverse,
-            count=count_var,
-        )
+        # A /regex/ query is typed by the user and may not be valid
+        try:
+            match_ = self.widget.search(
+                full_query,
+                start_pos,
+                end_pos,
+                regexp=True,
+                nocase=nocase,
+                backwards=reverse,
+                count=count_var,
+            )
+        except tk.TclError:
+            return
 
         output = self.get_output()
 

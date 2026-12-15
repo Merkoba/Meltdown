@@ -165,6 +165,7 @@ class Formats:
         obj["items"] = [item.to_dict() for item in items]
         header_labels, ref_map = self.build_model_refs(conversation)
         use_refs = False
+        include_files = self.get_files(name_mode)
 
         if args.log_references and len(header_labels) > 1:
             use_refs = True
@@ -186,6 +187,11 @@ class Formats:
 
             if not include_prompts:
                 o.pop("user", None)
+
+            # Text and markdown already leave file paths out when files are
+            # disabled for logs or uploads, JSON has to honor that as well.
+            if not include_files:
+                o.pop("files", None)
 
         name_user, name_ai = self.get_names(name_mode)
 
@@ -530,7 +536,7 @@ class Formats:
         tmpdir = tempfile.gettempdir()
         name = f"mlt_{utils.now_int()}.{ext}"
         path = Path(tmpdir, name)
-        files.write(path, text)
+        files.write_private(path, text, nofollow=True)
         app.open_generic(str(path), opener=cmd)
 
     def do_view(self, mode: str) -> None:
@@ -724,7 +730,7 @@ class Formats:
         tmpdir = tempfile.gettempdir()
         name = f"mlt_conv_{utils.now_int()}.{ext}"
         path = Path(tmpdir, name)
-        files.write(path, text)
+        files.write_private(path, text, nofollow=True)
         return path
 
     def check_content(

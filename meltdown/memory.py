@@ -25,8 +25,10 @@ class Memory:
             return
 
         for key, value in mem.items():
-            if hasattr(self, key):
-                setattr(self, key, value)
+            # Only known string fields, the file must not replace methods
+            if key.startswith("last_") and hasattr(self, key):
+                if isinstance(value, str):
+                    setattr(self, key, value)
 
     def save(self) -> None:
         from .paths import paths

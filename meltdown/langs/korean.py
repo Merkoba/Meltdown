@@ -344,6 +344,7 @@ class LanguageKorean(Language):
         self.exit_program = "프로그램을 종료하시겠습니까?"
         self.run_python = "Python을 실행하시겠습니까?"
         self.run_shell = "셸을 실행하시겠습니까?"
+        self.commandlink_confirm = "이 명령을 실행하시겠습니까?"
         self.use_all_models = "모든 모델을 사용하시겠습니까?"
         self.upload_files = "파일 업로드"
         self.tabs = "탭"

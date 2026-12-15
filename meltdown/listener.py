@@ -28,9 +28,13 @@ class FileChangeHandler(FileSystemEventHandler):
             return True
 
         try:
-            return self.path.stat().st_uid == os.getuid()
+            # lstat, so a symlink planted by another user can't point
+            # at one of our own files to get it read and then emptied.
+            info = self.path.lstat()
         except OSError:
             return False
+
+        return info.st_uid == os.getuid()
 
     def on_modified(self, event: Any) -> None:
         if event.src_path == str(self.path):

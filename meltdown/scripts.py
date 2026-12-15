@@ -79,8 +79,13 @@ class MeltdownAPI:
         def action(res: str) -> None:
             result_queue.put(res)
 
+        def cancel(res: Any = None) -> None:
+            result_queue.put("")
+
+        # Without these the script would wait forever when the
+        # dialog is cancelled or dismissed instead of confirmed.
         def show_dialog() -> None:
-            Dialog.show_input(title, action)
+            Dialog.show_input(title, action, cmd_cancel=cancel, on_hide=cancel)
 
         app.root.after(0, show_dialog)
         return str(result_queue.get())
@@ -209,7 +214,18 @@ class MeltdownAPI:
         if generator:
             models.generator_queues[tab_id] = queue.Queue()
 
-        app.root.after(0, lambda: models.stream(prompt_data, tab_id=tab_id))
+        def start() -> None:
+            models.stream(prompt_data, tab_id=tab_id)
+
+            with models.lock:
+                started = tab_id in models.stop_events
+
+            # The stream can refuse to start (tab closed, item limit reached,
+            # no models...) and then nothing would ever release the script.
+            if not started:
+                event.set()
+
+        app.root.after(0, start)
 
         if generator:
             return ""
@@ -285,22 +301,22 @@ class MeltdownAPI:
     def get_raw(self) -> str:
         """Get the conversation in raw format"""
         convo = self.conversation(self.tab_id)
-        return formats.get_raw(convo)
+        return formats.get_raw(convo) if convo else ""
 
     def get_text(self) -> str:
         """Get the conversation in text format"""
         convo = self.conversation(self.tab_id)
-        return formats.get_text(convo)
+        return formats.get_text(convo) if convo else ""
 
     def get_markdown(self) -> str:
         """Get the conversation in markdown format"""
         convo = self.conversation(self.tab_id)
-        return formats.get_markdown(convo)
+        return formats.get_markdown(convo) if convo else ""
 
     def get_json(self) -> str:
         """Get the conversation in json format"""
         convo = self.conversation(self.tab_id)
-        return formats.get_json(convo)
+        return formats.get_json(convo) if convo else ""
 
     def command(self, cmd: str = "", argument: str | None = None) -> None:
         """Run any of the available commands synchronously"""
@@ -655,6 +671,7 @@ class Scripts:
         self.detected_scripts: list[str] = []
         self.detected_scripts_time = 0.0
         self.detected_scripts_ttl = 3.0
+        self.proxy_path: Path | None = None
 
     def get_script_dirs(self) -> list[Path]:
         """Return all directories searched for scripts in priority order."""
@@ -842,6 +859,28 @@ if __name__ == "__main__":
             pass
 """
 
+    def get_proxy_path(self) -> Path | None:
+        """Write the proxy module scripts import, and return where it is."""
+
+        if self.proxy_path and self.proxy_path.exists():
+            return self.proxy_path
+
+        # The program directory is read-only on some installs (Nix store,
+        # system packages), so fall back to the user's data directory.
+        for folder in (Path(app.here), paths.data_dir):
+            proxy_path = folder / "exportable" / "meltdown_proxy.py"
+
+            try:
+                proxy_path.parent.mkdir(parents=True, exist_ok=True)
+                proxy_path.write_text(self.get_proxy_code(), encoding="utf-8")
+            except OSError:
+                continue
+
+            self.proxy_path = proxy_path
+            return proxy_path
+
+        return None
+
     def run(self, name: str) -> None:
         parts = name.strip().split(maxsplit=1)
 
@@ -868,12 +907,11 @@ if __name__ == "__main__":
         shell_path = script_path.parent / "shell.nix"
         clean_env = os.environ.copy()
         clean_env["MELTDOWN_SCRIPT_ARG"] = argument
-        proxy_path = Path(app.here) / "exportable" / "meltdown_proxy.py"
+        proxy_path = self.get_proxy_path()
 
-        if not hasattr(self, "proxy_created") or not proxy_path.exists():
-            proxy_path.parent.mkdir(parents=True, exist_ok=True)
-            proxy_path.write_text(self.get_proxy_code())
-            self.proxy_created = True
+        if not proxy_path:
+            display.print("Can't create the script proxy file.")
+            return
 
         exportable_dir = str(proxy_path.parent)
 
@@ -1011,6 +1049,14 @@ if __name__ == "__main__":
                 except Exception as e:
                     utils.dprint(f"Error running script {name}: {e}")
                 finally:
+                    current = self.running_scripts.get(api.tab_id)
+
+                    # A script that died or was stopped in the middle of a
+                    # generator response would leave that stream open forever.
+                    # Skip it if a newer script already took over the tab.
+                    if (current is None) or (current is proc):
+                        models.end_generator(api.tab_id)
+
                     if proc:
                         if self.running_scripts.get(api.tab_id) == proc:
                             self.running_scripts.pop(api.tab_id, None)

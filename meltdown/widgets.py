@@ -669,8 +669,11 @@ class Widgets:
         widget.state(["disabled"])  # type: ignore
 
     def stop_stream(self) -> None:
-        models.stop_stream()
+        # Script first: stopping the stream wakes up a script waiting on
+        # it, and it could start another prompt before being stopped.
         scripts.stop_script()
+
+        models.stop_stream()
 
     def copy(self, key: str, text: str | None = None) -> None:
         widget = self.get_widget(key)

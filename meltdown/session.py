@@ -167,7 +167,12 @@ class Conversation:
         session.do_save()
 
     def limit(self) -> None:
-        self.items = self.items[-shared.max_log :]
+        # The limit users know about is max_items, which stops new prompts
+        # with a message. This used to cut at a hidden 50 instead, silently
+        # deleting the oldest items of any longer conversation.
+        max_items = max(shared.max_log, args.max_items)
+
+        self.items = self.items[-max_items:]
 
     def clear(self) -> None:
         self.last_modified = utils.now()
@@ -365,14 +370,21 @@ class Session:
         close.close_all(force=True)
 
     def load_items(self, path: Path) -> None:
-        close.close_all(force=True, make_empty=False)
-
+        # Read and validate before closing anything, so a broken
+        # file can't wipe the tabs that are currently open.
         try:
             items = filesctrl.load(path)
         except BaseException:
+            self.keep_broken(path)
+
             if not args.quiet:
                 utils.msg("Creating empty session.json")
 
+            items = []
+
+        if not isinstance(items, list):
+            self.keep_broken(path)
+            utils.error(f"Invalid session format in {path}")
             items = []
 
         if args.test:
@@ -384,9 +396,7 @@ class Session:
         if not items:
             return
 
-        if not isinstance(items, list):
-            utils.error(f"Invalid session format in {path}")
-            return
+        close.close_all(force=True, make_empty=False)
 
         for i, item in enumerate(items):
             if args.max_tabs > 0:
@@ -433,6 +443,17 @@ class Session:
             except BaseException as e:
                 utils.error(f"Failed to load conversation: {e}")
 
+    def keep_broken(self, path: Path) -> None:
+        """Back up an unreadable main session file before it gets overwritten."""
+
+        if path != paths.session:
+            return
+
+        backup = filesctrl.backup_broken(path)
+
+        if backup:
+            utils.msg(f"Session could not be read, a copy was kept at {backup}")
+
     def save_state(self, name: str | None = None) -> None:
         if name == "last":
             self.save_last()
@@ -453,7 +474,7 @@ class Session:
         path = Path(file_path)
 
         try:
-            filesctrl.write(path, self.to_json())
+            filesctrl.write_atomic(path, self.to_json())
             memory.set_value("last_session", path.stem)
 
             if not args.quiet:

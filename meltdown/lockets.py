@@ -55,7 +55,7 @@ class Lockets:
 
         locket.data = result
 
-        internal = f""""{args.locket_prompt}
+        internal = f"""{args.locket_prompt}
 
 Data:
 

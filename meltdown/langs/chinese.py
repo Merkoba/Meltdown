@@ -336,6 +336,7 @@ class LanguageChinese(Language):
         self.exit_program = "退出程序？"
         self.run_python = "运行 python？"
         self.run_shell = "运行 shell？"
+        self.commandlink_confirm = "运行此命令？"
         self.use_all_models = "使用所有模型？"
         self.upload_files = "上传文件"
         self.tabs = "标签页"

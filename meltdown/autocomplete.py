@@ -216,11 +216,10 @@ class AutoComplete:
                     self.matches.append(w)
 
     def clean(self, text: str) -> str:
-        if text.startswith(args.command_prefix):
-            return text[1:]
-
-        if text.startswith(args.variable_prefix):
-            return text[1:]
+        # Prefixes are configurable, they can be empty or longer than one char
+        for prefix in (args.command_prefix, args.variable_prefix):
+            if prefix and text.startswith(prefix):
+                return text[len(prefix) :]
 
         return text
 

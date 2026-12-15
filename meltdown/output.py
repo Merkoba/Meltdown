@@ -893,7 +893,27 @@ class Output(tk.Text):
             else:
                 self.to_bottom(True)
 
+    def prune_widgets(self) -> None:
+        """Forget snippets and tables whose widgets no longer exist."""
+
+        # Replacing the text (like the filter does) destroys the embedded
+        # widgets but leaves them listed, and touching a dead one raises an
+        # error that used to stop dialogs from opening at all.
+        def alive(widget: Any) -> bool:
+            try:
+                return bool(widget.winfo_exists())
+            except tk.TclError:
+                return False
+
+        self.snippets = [s for s in getattr(self, "snippets", []) if alive(s)]
+        tables = getattr(self, "table_widgets", {})
+
+        # Trim in place, the dict is declared in reset()
+        for key in [k for k, t in tables.items() if not alive(t)]:
+            del tables[key]
+
     def dim(self) -> None:
+        self.prune_widgets()
         self.configure(cursor="arrow")
         self.tag_add("dim", "1.0", tk.END)
         self.tag_raise("dim")
@@ -938,6 +958,7 @@ class Output(tk.Text):
                 table.dim()
 
     def undim(self) -> None:
+        self.prune_widgets()
         self.configure(cursor="xterm")
         self.tag_remove("dim", "1.0", tk.END)
 
@@ -1679,6 +1700,10 @@ class Output(tk.Text):
 
     def do_update_size(self) -> None:
         self.update_size_after = ""
+
+        # The tab can be closed while this was waiting to run
+        if not self.winfo_exists():
+            return
 
         try:
             for snippet in self.snippets:
@@ -2745,7 +2770,8 @@ class Output(tk.Text):
         cmd, arguments = commands.split_command(text)
 
         if cmd:
-            commands.run(cmd, arguments)
+            label = self.get_tagwords("promptlink", event)
+            self.run_link_command(label, text, lambda: commands.run(cmd, arguments))
         else:
             models.prompt(text, self.tab_id)
 
@@ -2788,7 +2814,23 @@ class Output(tk.Text):
         if not path:
             return
 
-        commands.exec(path)
+        label = self.get_tagwords("commandlink", event)
+        self.run_link_command(label, path, lambda: commands.exec(path))
+
+    def run_link_command(self, label: str, command: str, action: Any) -> None:
+        """Run the command of a clicked link, asking first when the link hides it."""
+
+        # These links can be written by the model, and the label can hide
+        # what really runs (commands can launch programs or upload the
+        # conversation), so show the command first unless it is the label.
+        if label.strip() == command.strip():
+            action()
+            return
+
+        Dialog.show_confirm(
+            f"{app.lang('commandlink_confirm')}\n{command[:300]}",
+            lambda: action(),
+        )
 
     # Remove lines with only whitespace
     # They mess with the markdown regex

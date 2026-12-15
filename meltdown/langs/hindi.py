@@ -336,6 +336,7 @@ class LanguageHindi(Language):
         self.exit_program = "प्रोग्राम से बाहर निकलें?"
         self.run_python = "पायथन चलाएँ?"
         self.run_shell = "शेल चलाएँ?"
+        self.commandlink_confirm = "यह कमांड चलाएँ?"
         self.use_all_models = "सभी मॉडल का उपयोग करें?"
         self.upload_files = "फ़ाइलें अपलोड करें"
         self.tabs = "टैब"

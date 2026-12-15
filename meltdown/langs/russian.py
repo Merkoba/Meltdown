@@ -340,6 +340,7 @@ class LanguageRussian(Language):
         self.exit_program = "Выйти из программы?"
         self.run_python = "Запустить python?"
         self.run_shell = "Запустить shell?"
+        self.commandlink_confirm = "Выполнить эту команду?"
         self.use_all_models = "Использовать все модели?"
         self.upload_files = "Загрузить файлы"
         self.tabs = "Вкладки"

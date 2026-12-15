@@ -1,0 +1,204 @@
+"""Streams, scripts, links and sessions, checked one behavior at a time."""
+
+from __future__ import annotations
+
+# Standard
+import sys
+import json
+import queue
+import shutil
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+from harness import Harness, prepare
+
+base = prepare(["--quiet"])
+scripts_dir = base / "media" / "scripts"
+scripts_dir.mkdir(parents=True, exist_ok=True)
+
+for fixture in (Path(__file__).parent / "fixtures").glob("*.py"):
+    shutil.copy(fixture, scripts_dir / fixture.name)
+
+harness = Harness()
+check = harness.check
+wait = harness.wait
+
+
+def start_generator(tab_id: str, text: str) -> None:
+    """Start a stream fed by hand through the generator queue."""
+    from meltdown.models import models
+
+    models.generator_queues[tab_id] = queue.Queue()
+    prompt = {"text": text, "model": "Generator", "generator": True}
+    models.stream(prompt, tab_id=tab_id)
+
+
+def check_streams() -> None:
+    from meltdown.close import close
+    from meltdown.models import models
+    from meltdown.display import display
+    from meltdown.widgets import widgets
+
+    tab_1 = display.current_tab
+    start_generator(tab_1, "hi")
+    wait(300)
+    models.generator_queues[tab_1].put("Hello ")
+    models.generator_queues[tab_1].put("world")
+    models.generator_queues[tab_1].put(None)
+    wait(1200)
+    tabconvo = display.get_tab_convo(tab_1)
+    answer = tabconvo.convo.items[-1].ai if tabconvo and tabconvo.convo.items else None
+    check("generator stream saved", answer == "Hello world", repr(answer))
+    check("stream state cleared", not models.streaming)
+
+    # The stream thread blocks on its queue, stopping has to release it
+    start_generator(tab_1, "again")
+    wait(300)
+    thread = models.stream_threads.get(tab_1)
+    models.generator_queues[tab_1].put("part")
+    wait(300)
+    widgets.stop_stream()
+    wait(800)
+    check("stop releases generator thread", thread and (not thread.is_alive()))
+
+    tab_2 = display.make_tab("second")
+    start_generator(tab_2, "x")
+    wait(300)
+    thread_2 = models.stream_threads.get(tab_2)
+    tab = display.get_tab(tab_2)
+    output = tab.get_output() if tab else None
+    close.close(tab_2, force=True)
+    wait(800)
+    stopped = thread_2 and (not thread_2.is_alive())
+    check("tab close stops stream", stopped and (tab_2 not in models.streaming_tabs))
+    check("closed tab hidden at once", output and (not output.winfo_ismapped()))
+    wait(2600)
+    check("closed tab widgets destroyed", output and (not output.winfo_exists()))
+    first = display.get_tab(tab_1)
+    check("other tab survives", first and first.get_output().winfo_exists())
+
+
+def check_links_and_tools() -> None:
+    from meltdown.run import run
+    from meltdown.config import config
+    from meltdown.dialogs import Dialog
+    from meltdown.display import display
+    from meltdown.tooltools import tooltools
+
+    output = display.get_current_output()
+    ran: list[int] = []
+
+    if output:
+        output.run_link_command("Click me", "/about", lambda: ran.append(1))
+        wait(200)
+        check("disguised link asks first", (not ran) and Dialog.current())
+        Dialog.hide_all()
+        wait(200)
+        output.run_link_command("/about", "/about", lambda: ran.append(1))
+        check("plain link runs", ran == [1])
+        Dialog.hide_all()
+        wait(200)
+
+    config.search_tool = "no"
+    tooltools.toggle("search")
+    first = config.search_tool
+    tooltools.toggle("search")
+    second = config.search_tool
+    check("tool toggle both ways", (first, second) == ("yes", "no"))
+    run.run_shell("echo hello_shell")
+    wait(1500)
+    dialog = Dialog.current()
+    text = dialog.msgbox.get("1.0", "end") if dialog and dialog.msgbox else ""
+    check("shell output dialog", "hello_shell" in text)
+    Dialog.hide_all()
+    wait(200)
+
+
+def check_scripts() -> None:
+    from meltdown.models import models
+    from meltdown.dialogs import Dialog
+    from meltdown.display import display
+    from meltdown.scripts import scripts
+    from meltdown.widgets import widgets
+
+    tab_3 = display.make_tab("script")
+    scripts.run("asktest")
+    wait(2500)
+    dialog = Dialog.current()
+    check("script input dialog shown", dialog and dialog.entry)
+
+    # Dismissing instead of answering must not leave the script waiting
+    Dialog.hide_all()
+
+    wait(2500)
+    tabconvo = display.get_tab_convo(tab_3)
+    texts = [item.ai for item in tabconvo.convo.items] if tabconvo else []
+    released = any(text.startswith("got:''") for text in texts)
+    check("script released after dismiss", released, repr(texts))
+    check("script exited", tab_3 not in scripts.running_scripts)
+    tab_4 = display.make_tab("gen")
+    scripts.run("gentest")
+    wait(2500)
+    thread = models.stream_threads.get(tab_4)
+    check("generator script streaming", thread and thread.is_alive())
+    widgets.stop_stream()
+    wait(1500)
+    ended = thread and (not thread.is_alive())
+    check("stopping script ends its generator", ended)
+    check("stopped script is gone", tab_4 not in scripts.running_scripts)
+
+
+def check_sessions() -> None:
+    from meltdown.close import close
+    from meltdown.paths import paths
+    from meltdown.display import display
+    from meltdown.session import Conversation, session
+
+    paths.sessions.mkdir(parents=True, exist_ok=True)
+    (paths.sessions / "broken.json").write_text("{nope", encoding="utf-8")
+    before = display.num_tabs()
+    session.load_state("broken")
+    wait(300)
+    check("corrupt session keeps tabs", display.num_tabs() == before)
+    session.save_state("good")
+    wait(300)
+    session.load_state("good")
+    wait(800)
+    has_items = any(convo.items for convo in session.conversations.values())
+    check("session roundtrip", (display.num_tabs() >= 1) and has_items)
+    session.do_save()
+    saved = json.loads(paths.session.read_text(encoding="utf-8"))
+    check("session.json valid", isinstance(saved, list))
+
+    # Long conversations used to be cut to 50 items without notice
+    convo = Conversation("ignore_limit", "Limit")
+    original_save = session.do_save
+    session.do_save = lambda: None  # type: ignore[method-assign]
+
+    for index in range(120):
+        convo.add({"user": str(index), "ai": "a"})
+
+    session.do_save = original_save  # type: ignore[method-assign]
+    check("long conversation kept whole", len(convo.items) == 120)
+
+    for index in range(6):
+        tab_id = display.make_tab(f"t{index}")
+        close.close(tab_id, force=True)
+
+    wait(3000)
+    check("rapid open and close", display.num_tabs() >= 1)
+
+
+def steps() -> None:
+    from meltdown.display import display
+
+    check("startup", display.num_tabs() >= 1)
+    harness.use_generator()
+    check_streams()
+    check_links_and_tools()
+    check_scripts()
+    check_sessions()
+
+
+harness.run(steps)

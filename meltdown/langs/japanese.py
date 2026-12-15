@@ -346,6 +346,7 @@ class LanguageJapanese(Language):
         self.exit_program = "プログラムを終了しますか？"
         self.run_python = "Pythonを実行しますか？"
         self.run_shell = "シェルを実行しますか？"
+        self.commandlink_confirm = "このコマンドを実行しますか？"
         self.use_all_models = "すべてのモデルを使用しますか？"
         self.upload_files = "ファイルをアップロード"
         self.tabs = "タブ"

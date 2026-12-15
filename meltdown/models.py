@@ -183,6 +183,16 @@ class Models:
 
             yield Chunk([Choice(Delta(chunk_text))])
 
+    def end_generator(self, tab_id: str) -> None:
+        """Release a generator stream that is waiting for more text from a script."""
+        with self.lock:
+            q = self.generator_queues.pop(tab_id, None)
+
+        # The stream thread blocks on this queue and can't see the stop
+        # event, the end marker is the only thing that wakes it up.
+        if q:
+            q.put(None)
+
     def debug_print(self, message: str) -> None:
         if not args.debug:
             return
@@ -315,8 +325,7 @@ class Models:
             paths.custom_keys.mkdir(parents=True, exist_ok=True)
             safe_name = api_base.replace("://", "_").replace("/", "_").replace(":", "_")
             key_path = paths.custom_keys / f"{safe_name}.txt"
-            filesctrl.write(key_path, key)
-            key_path.chmod(0o600)
+            filesctrl.write_private(key_path, key)
             self.use_model(job)
 
         current_key = self.get_custom_key(api_base)
@@ -794,8 +803,7 @@ class Models:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.openai_key, exist_ok=True)
 
-            filesctrl.write(path, key)
-            path.chmod(0o600)
+            filesctrl.write_private(path, key)
             self.read_openai_key()
 
         self.read_openai_key()
@@ -818,8 +826,7 @@ class Models:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.google_key, exist_ok=True)
 
-            filesctrl.write(path, key)
-            path.chmod(0o600)
+            filesctrl.write_private(path, key)
             self.read_google_key()
 
         self.read_google_key()
@@ -842,8 +849,7 @@ class Models:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.anthropic_key, exist_ok=True)
 
-            filesctrl.write(path, key)
-            path.chmod(0o600)
+            filesctrl.write_private(path, key)
             self.read_anthropic_key()
 
         self.read_anthropic_key()
@@ -866,8 +872,7 @@ class Models:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.moonshot_key, exist_ok=True)
 
-            filesctrl.write(path, key)
-            path.chmod(0o600)
+            filesctrl.write_private(path, key)
             self.read_moonshot_key()
 
         self.read_moonshot_key()
@@ -890,8 +895,7 @@ class Models:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 Path.touch(paths.openrouter_key, exist_ok=True)
 
-            filesctrl.write(path, key)
-            path.chmod(0o600)
+            filesctrl.write_private(path, key)
             self.read_openrouter_key()
 
         self.read_openrouter_key()

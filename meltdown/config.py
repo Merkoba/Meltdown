@@ -254,13 +254,45 @@ class Config:
         try:
             conf = files.load(path)
         except BaseException:
-            if not args.quiet:
+            backup = files.backup_broken(path)
+
+            if backup:
+                utils.msg(f"Config could not be read, a copy was kept at {backup}")
+            elif not args.quiet:
                 utils.msg("Creating empty config.json")
 
             conf = {}
 
-        for key in self.defaults():
-            setattr(self, key, conf.get(key, getattr(self, key)))
+        if not isinstance(conf, dict):
+            conf = {}
+
+        for key, default in self.defaults().items():
+            if key not in conf:
+                continue
+
+            value = conf[key]
+
+            # A hand-edited or damaged file must not break the app later
+            # with values of the wrong type, keep the current one instead.
+            if not self.valid_type(value, default):
+                utils.msg(f"Config: ignoring invalid value for '{key}'")
+                continue
+
+            setattr(self, key, value)
+
+    def valid_type(self, value: Any, default: Any) -> bool:
+        """Check that a loaded value matches the type of its default."""
+
+        if isinstance(value, bool):
+            return isinstance(default, bool)
+
+        if isinstance(default, float):
+            return isinstance(value, (int, float))
+
+        if isinstance(default, (int, str, list)):
+            return isinstance(value, type(default))
+
+        return True
 
     def load_file(self) -> None:
         from .paths import paths

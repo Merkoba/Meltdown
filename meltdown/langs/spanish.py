@@ -338,6 +338,7 @@ class LanguageSpanish(Language):
         self.exit_program = "¿Salir del programa?"
         self.run_python = "¿Ejecutar python?"
         self.run_shell = "¿Ejecutar shell?"
+        self.commandlink_confirm = "¿Ejecutar este comando?"
         self.use_all_models = "¿Usar todos los modelos?"
         self.upload_files = "Subir archivos"
         self.tabs = "Pestañas"

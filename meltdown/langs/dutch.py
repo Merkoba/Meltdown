@@ -342,6 +342,7 @@ class LanguageDutch(Language):
         self.exit_program = "Programma afsluiten?"
         self.run_python = "Draai python?"
         self.run_shell = "Draai shell?"
+        self.commandlink_confirm = "Dit commando uitvoeren?"
         self.use_all_models = "Alle modellen gebruiken?"
         self.upload_files = "Bestanden uploaden"
         self.tabs = "Tabbladen"

@@ -88,15 +88,30 @@ class Console:
                 else:
                     text = "none"
             except KeyboardInterrupt:
-                app.destroy()
+                app.root.after(0, app.destroy)
+                return
+            except EOFError:
+                # Stdin is closed, retrying would spin forever at full CPU.
+                # Drop the session so exiting doesn't wait on a dead prompt.
+                self.session = None
+
                 return
             except Exception:
+                utils.sleep(0.5)
                 continue
 
             if not text:
                 continue
 
+            self.submit(text)
+
+    def submit(self, text: str) -> None:
+        """Hand the text over to the Tk main loop, the console runs in its own thread."""
+
+        def action() -> None:
             inputcontrol.submit(text=text)
+
+        app.root.after(0, action)
 
 
 console = Console()

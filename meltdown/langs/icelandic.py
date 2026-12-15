@@ -340,6 +340,7 @@ class LanguageIcelandic(Language):
         self.exit_program = "Hætta í forriti ?"
         self.run_python = "Keyra python ?"
         self.run_shell = "Keyra skel ?"
+        self.commandlink_confirm = "Keyra þessa skipun ?"
         self.use_all_models = "Nota öll líkön ?"
         self.upload_files = "Hlaða upp skrám"
         self.tabs = "Flipar"

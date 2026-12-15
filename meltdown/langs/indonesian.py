@@ -342,6 +342,7 @@ class LanguageIndonesian(Language):
         self.exit_program = "Keluar dari program?"
         self.run_python = "Jalankan python?"
         self.run_shell = "Jalankan shell?"
+        self.commandlink_confirm = "Jalankan perintah ini?"
         self.use_all_models = "Gunakan semua model?"
         self.upload_files = "Unggah file"
         self.tabs = "Tab"

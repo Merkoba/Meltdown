@@ -548,6 +548,7 @@ class Dialog:
         value: str = "",
         mode: str = "normal",
         commands: Commands | None = None,
+        on_hide: Action | None = None,
     ) -> None:
         def ok(ans: Answer) -> None:
             cmd_ok(ans["entry"])
@@ -587,6 +588,7 @@ class Dialog:
             use_entry=True,
             entry_mode=mode,
             value=value,
+            on_hide=on_hide,
         )
 
     @staticmethod
