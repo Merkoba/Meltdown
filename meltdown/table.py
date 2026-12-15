@@ -76,7 +76,7 @@ class Table(tk.Frame):
 
         self.scrollbar_y = ttk.Scrollbar(
             self.container,
-            style="Normal.Vertical.TScrollbar",
+            style="Snippet.Vertical.TScrollbar",
             orient=tk.VERTICAL,
             command=self.canvas.yview,
             cursor="arrow",
@@ -84,7 +84,7 @@ class Table(tk.Frame):
 
         self.scrollbar_x = ttk.Scrollbar(
             self,
-            style="Normal.Horizontal.TScrollbar",
+            style="Snippet.Horizontal.TScrollbar",
             orient=tk.HORIZONTAL,
             command=self.canvas.xview,
             cursor="arrow",

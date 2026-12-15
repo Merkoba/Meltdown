@@ -172,7 +172,7 @@ class Snippet(tk.Frame):
 
         self.scrollbar_y = ttk.Scrollbar(
             self.text_container,
-            style="Normal.Vertical.TScrollbar",
+            style="Snippet.Vertical.TScrollbar",
             orient=tk.VERTICAL,
         )
 
@@ -181,7 +181,7 @@ class Snippet(tk.Frame):
         self.scrollbar_y.configure(command=self.text.yview)
 
         self.scrollbar_x = ttk.Scrollbar(
-            self, style="Normal.Horizontal.TScrollbar", orient=tk.HORIZONTAL
+            self, style="Snippet.Horizontal.TScrollbar", orient=tk.HORIZONTAL
         )
 
         self.scrollbar_x.configure(cursor="arrow")

@@ -849,18 +849,19 @@ class Dialog:
 
     def update_theme(self) -> None:
         background = app.theme.dialog_background
-        foreground = app.theme.dialog_foreground
         border = app.theme.dialog_border
         self.root.configure(background=border)
         self.main.configure(background=background)
         self.container.configure(background=background)
 
         self.text_label.configure(
-            background=background, foreground=foreground, font=app.theme.font()
+            background=border,
+            foreground=utils.get_text_color(border),
+            font=app.theme.font("dialog_title"),
         )
 
         if hasattr(self, "header_frame"):
-            self.header_frame.configure(background=background)
+            self.header_frame.configure(background=border)
 
         if hasattr(self, "close_btn"):
             self.close_btn.update_theme()
@@ -891,7 +892,6 @@ class Dialog:
         from .menus import Menu
 
         background = app.theme.dialog_background
-        foreground = app.theme.dialog_foreground
         border = app.theme.dialog_border
 
         if getattr(self, "docked", False):
@@ -926,19 +926,15 @@ class Dialog:
             cursor="arrow",
         )
 
-        self.container.grid(row=0, column=0, sticky="nsew")
+        self.container.grid(row=1, column=0, sticky="nsew")
 
-        if getattr(self, "docked", False):
-            self.container.grid_columnconfigure(0, weight=1)
+        # Let the content use the full width, so it stays centered under a wider title
+        self.container.grid_columnconfigure(0, weight=1)
 
-        self.header_frame = tk.Frame(
-            self.container, background=background, cursor="arrow"
-        )
+        # The title sits on a bar that spans the whole dialog and continues the border
+        self.header_frame = tk.Frame(self.main, background=border, cursor="arrow")
 
-        self.header_frame.grid(
-            row=0, column=0, sticky="ew", pady=(0, app.theme.dialog_title_pady)
-        )
-
+        self.header_frame.grid(row=0, column=0, sticky="ew")
         self.header_frame.grid_columnconfigure(0, uniform="sides")
         self.header_frame.grid_columnconfigure(1, weight=1)
         self.header_frame.grid_columnconfigure(2, uniform="sides")
@@ -948,7 +944,11 @@ class Dialog:
         )
 
         self.text_label.configure(
-            wraplength=500, background=background, foreground=foreground
+            wraplength=500,
+            background=border,
+            foreground=utils.get_text_color(border),
+            padx=app.theme.dialog_padx,
+            pady=app.theme.dialog_title_pady,
         )
 
         def on_label_configure(e: Any) -> None:

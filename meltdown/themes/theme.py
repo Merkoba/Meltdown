@@ -79,7 +79,7 @@ class Theme:
         self.dialog_padx = 14
         self.dialog_pady = 8
         self.dialog_top_frame = "#F5F5F5"
-        self.dialog_title_pady = 4
+        self.dialog_title_pady = 5
         self.snippet_background = "#3D4555"
         self.snippet_foreground = "white"
         self.snippet_header_background = "#A9C3CA"
@@ -266,7 +266,7 @@ class Theme:
             return (fam, self.font_menu_size + diff + args.menu_font_diff, "underline")
 
         if name == "dialog_title":
-            return (fam, self.font_size + diff + args.dialog_title_font_diff, "normal")
+            return (fam, self.font_size + diff + args.dialog_title_font_diff, "bold")
 
         if name == "tooltips":
             return (fam, self.font_tooltips_size + diff, "normal")
@@ -579,6 +579,12 @@ class Theme:
         self.setup_scrollbar(style, "Normal.Horizontal.TScrollbar", *nsb)
         self.setup_scrollbar(style, "Dialog.Vertical.TScrollbar", *dsb)
         self.setup_scrollbar(style, "Dialog.Horizontal.TScrollbar", *dsb)
+
+        # Snippets and tables use their own background as the trough,
+        # so the space reserved for a scrollbar they don't need doesn't show as a gap
+        ssb = (self.scrollbar_2, self.snippet_background)
+        self.setup_scrollbar(style, "Snippet.Vertical.TScrollbar", *ssb)
+        self.setup_scrollbar(style, "Snippet.Horizontal.TScrollbar", *ssb)
 
         # Scrollbars without an explicit style, like the one in the combobox dropdowns
         self.setup_scrollbar(style, "Vertical.TScrollbar", *nsb)
