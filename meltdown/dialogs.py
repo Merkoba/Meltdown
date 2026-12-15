@@ -207,6 +207,7 @@ class Dialog:
         vertical_buttons: bool = False,
         docked: bool = False,
         id_: str = "",
+        subtitle: str = "",
     ) -> None:
         from .menus import Menu
 
@@ -221,6 +222,20 @@ class Dialog:
             docked=docked,
             id_=id_,
         )
+
+        # ------
+
+        # Plain text shown in the body, right below the title bar
+        if subtitle:
+            dialog.subtitle_label = tk.Label(
+                dialog.container,
+                text=subtitle,
+                font=app.theme.font(),
+                background=app.theme.dialog_background,
+                foreground=app.theme.dialog_foreground,
+            )
+
+            dialog.subtitle_label.grid(row=0, column=0)
 
         # ------
 
@@ -801,6 +816,7 @@ class Dialog:
         self.current_button: int | None = None
         self.entry: EntryBox | None = None
         self.msgbox: tk.Text | None = None
+        self.subtitle_label: tk.Label | None = None
         self.textbox: tk.Widget | None = None
         self.filebox: tk.Widget | None = None
         self.modelbox: tk.Widget | None = None
@@ -851,6 +867,7 @@ class Dialog:
 
     def update_theme(self) -> None:
         background = app.theme.dialog_background
+        foreground = app.theme.dialog_foreground
         border = app.theme.dialog_border
         self.root.configure(background=border)
         self.main.configure(background=background)
@@ -867,6 +884,11 @@ class Dialog:
 
         if hasattr(self, "close_btn"):
             self.close_btn.update_theme()
+
+        if self.subtitle_label:
+            self.subtitle_label.configure(
+                background=background, foreground=foreground, font=app.theme.font()
+            )
 
         if hasattr(self, "top_frame"):
             self.top_frame.configure(background=app.theme.dialog_top_frame)

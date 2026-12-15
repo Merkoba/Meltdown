@@ -401,8 +401,9 @@ class Menu:
         window_height = app.main_frame.winfo_height()
         cwidth = self.container.winfo_reqwidth()
 
-        # Limit height to 500 or window height if smaller
-        cheight = min(500, (window_height - gap), self.container.winfo_reqheight())
+        # Limit height to the maximum or window height if smaller
+        max_height = app.theme.menu_max_height
+        cheight = min(max_height, (window_height - gap), self.container.winfo_reqheight())
 
         # Limit width to fit the container
         self.canvas.configure(width=cwidth)

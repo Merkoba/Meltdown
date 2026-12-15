@@ -257,15 +257,12 @@ class App:
         version = self.manifest["version"]
         author = self.manifest["author"]
 
-        lines = [
-            f"{title} v{version}",
-            f"{app.lang('about_developed')} {author}",
-        ]
-
+        name = f"{title} v{version}"
+        credit = f"{app.lang('about_developed')} {author}"
         cmds = Commands()
         cmds.add(app.lang("cmd_show_help"), lambda a: self.show_help("overview"))
         cmds.add(app.lang("cmd_ok"), lambda a: None)
-        Dialog.show_dialog("\n".join(lines), cmds, image=self.image_path)
+        Dialog.show_dialog(name, cmds, image=self.image_path, subtitle=credit)
 
     def toggle_maximize(self) -> None:
         if self.root.attributes("-zoomed"):

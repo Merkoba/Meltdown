@@ -99,6 +99,7 @@ class Theme:
         self.menu_border_width = 2
         self.menu_item_padx = 10
         self.menu_item_pady = 4
+        self.menu_max_height = 600
         self.menu_canvas_background = "white"
         self.menu_wrap_length = 480
         self.tab_normal_background = "#2B303B"
