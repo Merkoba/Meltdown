@@ -145,7 +145,9 @@ class App:
         """Make clickable links for commands, using the configured command prefix."""
         from .args import args
 
-        return [utils.make_commandlink(f"{args.command_prefix}{name}") for name in names]
+        return [
+            utils.make_commandlink(f"{args.command_prefix}{name}") for name in names
+        ]
 
     def setup(self, time_started: float) -> None:
 

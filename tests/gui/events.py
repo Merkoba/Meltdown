@@ -132,9 +132,13 @@ def try_leaving_commands() -> None:
 
         # Press the last button of whatever dialog came up
         for dialog in list(Dialog.dialog_stack):
-            if dialog.buttons:
-                button = dialog.buttons[-1]
-                guarded(f"cmd {name} dialog button", lambda b=button: b.command())
+            if not dialog.buttons:
+                continue
+
+            press = dialog.buttons[-1].command
+
+            if press:
+                guarded(f"cmd {name} dialog button", press)
 
         wait(250)
         harness.cleanup()
