@@ -613,6 +613,7 @@ class Dialog:
         on_ctrl_plus: Action | None = None,
         on_ctrl_minus: Action | None = None,
         on_ctrl_zero: Action | None = None,
+        border: bool = True,
     ) -> None:
         from .textbox import TextBox
 
@@ -642,6 +643,7 @@ class Dialog:
             on_ctrl_plus=on_ctrl_plus,
             on_ctrl_minus=on_ctrl_minus,
             on_ctrl_zero=on_ctrl_zero,
+            border=border,
         )
 
         def do_max() -> None:

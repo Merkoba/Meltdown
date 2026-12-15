@@ -38,9 +38,11 @@ class TextBox(TextInput):
         on_ctrl_plus: Callable[..., Any] | None = None,
         on_ctrl_minus: Callable[..., Any] | None = None,
         on_ctrl_zero: Callable[..., Any] | None = None,
+        border: bool = True,
     ) -> None:
         super().__init__(dialog.top_frame, undo=False)
         self.use_spellcheck = spellcheck
+        self.border = border
 
         if font:
             self.configure(font=font)
@@ -52,7 +54,7 @@ class TextBox(TextInput):
         self.configure(foreground=app.theme.textbox_foreground)
         self.configure(insertbackground=app.theme.textbox_insert)
         self.configure(borderwidth=0)
-        self.configure(highlightthickness=app.theme.textbox_border_width)
+        self.configure(highlightthickness=self.get_border_width())
         self.configure(padx=app.theme.textbox_padx, pady=app.theme.textbox_pady)
         self.configure(highlightbackground=app.theme.textbox_border_color)
         self.configure(highlightcolor=app.theme.textbox_border_focus_color)
@@ -97,12 +99,16 @@ class TextBox(TextInput):
             if not args.wrap_textbox:
                 scrollbar_x.grid(row=1, column=0, sticky="ew")
 
+    def get_border_width(self) -> int:
+        """Width of the outline around the text, zero when it was disabled."""
+        return app.theme.textbox_border_width if self.border else 0
+
     def update_theme(self) -> None:
         self.configure(font=app.theme.font("textbox"))
         self.configure(background=app.theme.textbox_background)
         self.configure(foreground=app.theme.textbox_foreground)
         self.configure(insertbackground=app.theme.textbox_insert)
-        self.configure(highlightthickness=app.theme.textbox_border_width)
+        self.configure(highlightthickness=self.get_border_width())
         self.configure(highlightbackground=app.theme.textbox_border_color)
         self.configure(highlightcolor=app.theme.textbox_border_focus_color)
 

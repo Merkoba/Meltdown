@@ -1129,6 +1129,7 @@ class InputControl:
             on_hide=on_hide,
             commands=cmds,
             font=app.theme.font("write"),
+            border=False,
             on_wheel_up=wheel_up,
             on_wheel_down=wheel_down,
             on_ctrl_plus=increase_font,
