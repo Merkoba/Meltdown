@@ -53,6 +53,7 @@ class TextBox(TextInput):
         self.configure(insertbackground=app.theme.textbox_insert)
         self.configure(borderwidth=0)
         self.configure(highlightthickness=app.theme.textbox_border_width)
+        self.configure(padx=app.theme.textbox_padx, pady=app.theme.textbox_pady)
         self.configure(highlightbackground=app.theme.textbox_border_color)
         self.configure(highlightcolor=app.theme.textbox_border_focus_color)
 

@@ -323,6 +323,8 @@ class Dialog:
             dialog.msgbox.configure(background=app.theme.textbox_background)
             dialog.msgbox.configure(foreground=app.theme.textbox_foreground)
             dialog.msgbox.configure(borderwidth=0)
+            dialog.msgbox.configure(padx=app.theme.textbox_padx)
+            dialog.msgbox.configure(pady=app.theme.textbox_pady)
             dialog.msgbox.configure(highlightthickness=app.theme.textbox_border_width)
             dialog.msgbox.configure(highlightbackground=app.theme.textbox_border_color)
             dialog.msgbox.configure(highlightcolor=app.theme.textbox_border_focus_color)
@@ -917,7 +919,11 @@ class Dialog:
         self.root.lift()
 
         self.container = tk.Frame(
-            self.main, padx=10, pady=4, background=background, cursor="arrow"
+            self.main,
+            padx=app.theme.dialog_padx,
+            pady=app.theme.dialog_pady,
+            background=background,
+            cursor="arrow",
         )
 
         self.container.grid(row=0, column=0, sticky="nsew")

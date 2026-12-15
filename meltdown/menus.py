@@ -106,6 +106,12 @@ class Menu:
 
             self.canvas.yview_scroll(1, "units")
 
+    def get_item_padding(self) -> tuple[int, int, int, int]:
+        """Left, top, right and bottom padding of the menu items."""
+        padx = app.theme.menu_item_padx
+        pady = app.theme.menu_item_pady
+        return (padx, pady, padx, pady)
+
     def make(self) -> None:
         self.root = tk.Frame(app.main_frame, background=app.theme.menu_border)
 
@@ -322,7 +328,7 @@ class Menu:
 
             if item.separator:
                 separator = SeparatorBox(
-                    self.container, app.theme.menu_background, padx=6, pady=2
+                    self.container, app.theme.menu_background, padx=0, pady=3
                 )
 
                 separator.grid(row=i, column=0, sticky="ew")
@@ -340,7 +346,7 @@ class Menu:
                     anchor="w",
                     font=app.theme.font(font),
                     borderwidth=0,
-                    padding=(4, 2, 4, 2),
+                    padding=self.get_item_padding(),
                 )
 
                 label.configure(cursor="hand2" if not item.disabled else "arrow")
@@ -373,7 +379,7 @@ class Menu:
             anchor="w",
             font=app.theme.font(),
             borderwidth=0,
-            padding=(4, 2, 4, 2),
+            padding=self.get_item_padding(),
         )
 
         self.no_items.grid(row=len(self.items), column=0, sticky="ew", pady=0)

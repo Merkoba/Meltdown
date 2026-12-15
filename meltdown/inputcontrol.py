@@ -54,6 +54,7 @@ class InputBox(TextInput):
         )
 
         self.configure(borderwidth=app.theme.entry_border_width, highlightthickness=0)
+        self.configure(padx=app.theme.input_padx, pady=app.theme.input_pady)
         self.configure(highlightbackground=app.theme.entry_background)
         self.configure(highlightcolor=app.theme.entry_background)
         self.bind("<KeyPress-Return>", self.on_enter)

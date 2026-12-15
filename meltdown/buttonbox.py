@@ -46,7 +46,7 @@ class ButtonBox(tk.Frame):
         return text
 
     def make(self) -> None:
-        pady = 0
+        pady = app.theme.button_pady
         padx = app.theme.button_padx
         text = self.prepare_text(self.text)
 
@@ -70,6 +70,28 @@ class ButtonBox(tk.Frame):
         self.grid_rowconfigure(0, weight=1)
         self.label.bind("<Enter>", lambda e: self.on_enter(), add="+")
         self.label.bind("<Leave>", lambda e: self.on_leave(), add="+")
+        self.label.bind("<ButtonPress-1>", lambda e: self.on_press(), add="+")
+        self.label.bind("<ButtonRelease-1>", lambda e: self.on_release(e), add="+")
+
+    def on_press(self) -> None:
+        """Give some feedback while the button is being held down."""
+        from .utils import utils
+
+        if self.style == "disabled":
+            return
+
+        if self.hover_color:
+            self.set_background(utils.get_hover_color(self.hover_color))
+
+    def on_release(self, event: Any) -> None:
+        """Go back to the hover or normal color depending on where the pointer is."""
+        inside_x = 0 <= event.x <= self.label.winfo_width()
+        inside_y = 0 <= event.y <= self.label.winfo_height()
+
+        if inside_x and inside_y:
+            self.on_enter()
+        else:
+            self.on_leave()
 
     def on_enter(self) -> None:
         if self.style == "disabled":

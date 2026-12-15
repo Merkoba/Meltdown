@@ -3,12 +3,19 @@ from __future__ import annotations
 # Standard
 import sys
 from tkinter import ttk
+from typing import Any, ClassVar
+
+# Libraries
+from PIL import Image, ImageDraw, ImageTk
 
 # Modules
 from ..config import config
 
 
 class Theme:
+    # Arrow images used by the comboboxes, kept here so they aren't garbage collected
+    arrow_images: ClassVar[dict[str, ImageTk.PhotoImage]] = {}
+
     def __init__(self) -> None:
         self.width = 880
         self.height = 920
@@ -39,6 +46,7 @@ class Theme:
         self.button_active_background = "#3F9687"
         self.button_disabled_background = "#2B303B"
         self.button_padx = 10
+        self.button_pady = 2
         self.button_width = 8
         self.entry_background = "#2B303B"
         self.entry_foreground = "white"
@@ -66,8 +74,10 @@ class Theme:
         self.dialog_background = "white"
         self.dialog_foreground = "black"
         self.dialog_border = "#4cc2af"
-        self.dialog_border_width = 4
-        self.dialog_border_width_dock = 4
+        self.dialog_border_width = 2
+        self.dialog_border_width_dock = 2
+        self.dialog_padx = 14
+        self.dialog_pady = 8
         self.dialog_top_frame = "#F5F5F5"
         self.dialog_title_pady = 4
         self.snippet_background = "#3D4555"
@@ -86,7 +96,9 @@ class Theme:
         self.menu_disabled_background = "#E0E0E0"
         self.menu_disabled_foreground = "#7a7a7a"
         self.menu_border = "#4cc2af"
-        self.menu_border_width = 4
+        self.menu_border_width = 2
+        self.menu_item_padx = 10
+        self.menu_item_pady = 4
         self.menu_canvas_background = "white"
         self.menu_wrap_length = 480
         self.tab_normal_background = "#2B303B"
@@ -103,6 +115,7 @@ class Theme:
         self.scrollbar_2 = "#98A1A3"
         self.scrollbar_dialog_2 = "#949494"
         self.scrollbar_dialog_1 = "#B0B0B0"
+        self.scrollbar_width = 12
         self.tooltip_background = "white"
         self.tooltip_foreground = "black"
         self.tooltip_padding = 4
@@ -122,11 +135,15 @@ class Theme:
         self.textbox_foreground = "black"
         self.textbox_insert = "black"
         self.textbox_border_width = 2
+        self.textbox_padx = 6
+        self.textbox_pady = 4
         self.textbox_border_color = "#6a7b83"
         self.textbox_border_focus_color = "#4cc2af"
         self.textbox_width = 42
         self.textbox_height = 10
         self.input_width = 25
+        self.input_padx = 6
+        self.input_pady = 3
         self.effect_color = "#0adeff"
         self.msgbox_width = 38
         self.msgbox_height = 10
@@ -259,6 +276,89 @@ class Theme:
 
         return (fam, self.font_size + diff, "normal")
 
+    def setup_scrollbar(
+        self, style: ttk.Style, name: str, thumb_color: str, trough_color: str
+    ) -> None:
+        """Make a scrollbar style flat and slim, with a thumb that reacts to the mouse."""
+        from ..utils import utils
+
+        hover = utils.get_hover_color(thumb_color)
+        pressed = utils.get_hover_color(hover)
+
+        # The native macOS scrollbars don't have these elements
+        if sys.platform != "darwin":
+            orient = "Vertical" if "Vertical" in name else "Horizontal"
+            sticky = "ns" if orient == "Vertical" else "we"
+            thumb = (f"{orient}.Scrollbar.thumb", {"expand": "1", "sticky": "nswe"})
+            options = {"sticky": sticky, "children": [thumb]}
+
+            # Only the trough and the thumb, no arrow buttons
+            layout: list[Any] = [(f"{orient}.Scrollbar.trough", options)]
+
+            style.layout(name, layout)
+
+        style.configure(
+            name,
+            gripcount=0,
+            background=thumb_color,
+            troughcolor=trough_color,
+            borderwidth=0,
+            relief="flat",
+            troughrelief="flat",
+            width=self.scrollbar_width,
+        )
+
+        style.map(
+            name,
+            background=[
+                ("disabled", trough_color),
+                ("pressed", pressed),
+                ("active", hover),
+            ],
+            troughcolor=[("disabled", trough_color)],
+            borderwidth=[("disabled", 0)],
+            relief=[("pressed", "flat"), ("!pressed", "flat")],
+        )
+
+    def get_arrow_element(self, style: ttk.Style, color: str) -> str:
+        """Create the small down arrow shown in the comboboxes, in the given color."""
+        from ..app import app
+
+        r, g, b = (value >> 8 for value in app.root.winfo_rgb(color))
+        name = f"Arrow{r:02x}{g:02x}{b:02x}.downarrow"
+
+        if name in Theme.arrow_images:
+            return name
+
+        # Draw it big and scale it down to get smooth edges
+        scale = 4
+        width, height, margin = 9, 5, 7
+        size = ((width + margin) * scale, (height + 2) * scale)
+        image = Image.new("RGBA", size, (0, 0, 0, 0))
+        draw = ImageDraw.Draw(image)
+        left, top = scale // 2, scale + (scale // 2)
+        right, bottom = (width * scale) - (scale // 2), (height * scale) + (scale // 2)
+        middle = (left + right) // 2
+        points = [(left, top), (middle, bottom), (right, top)]
+        draw.line(points, fill=(r, g, b, 255), width=int(scale * 1.5), joint="curve")
+        small = image.resize((width + margin, height + 2), Image.Resampling.LANCZOS)
+        Theme.arrow_images[name] = ImageTk.PhotoImage(small, master=app.root)
+        style.element_create(name, "image", Theme.arrow_images[name], sticky="")
+        return name
+
+    def get_combobox_layout(self, style: ttk.Style) -> list[Any]:
+        """The text area of a combobox plus an arrow hinting that it opens a list."""
+        textarea = ("Combobox.textarea", {"sticky": "nswe"})
+        padding = ("Combobox.padding", {"sticky": "nswe", "children": [textarea]})
+        children: list[Any] = [padding]
+
+        # Image elements are not reliable with the native macOS theme
+        if sys.platform != "darwin":
+            arrow = self.get_arrow_element(style, self.combobox_foreground)
+            children.insert(0, (arrow, {"side": "right", "sticky": ""}))
+
+        return [("Combobox.field", {"sticky": "nswe", "children": children})]
+
     def setup(self) -> None:
         from ..args import args
         from ..app import app
@@ -314,52 +414,26 @@ class Theme:
             ],
         )
 
-        style.layout(
-            "Normal.TCombobox",
-            [
-                (
-                    "Combobox.field",
-                    {
-                        "children": [
-                            (
-                                "Combobox.padding",
-                                {
-                                    "children": [
-                                        ("Combobox.textarea", {"sticky": "nswe"})
-                                    ]
-                                },
-                            )
-                        ]
-                    },
-                ),
-            ],
-        )
-
-        style.layout(
-            "Disabled.TCombobox",
-            [
-                (
-                    "Combobox.field",
-                    {
-                        "children": [
-                            (
-                                "Combobox.padding",
-                                {
-                                    "children": [
-                                        ("Combobox.textarea", {"sticky": "nswe"})
-                                    ]
-                                },
-                            )
-                        ]
-                    },
-                ),
-            ],
-        )
-
+        combobox_layout = self.get_combobox_layout(style)
+        style.layout("Normal.TCombobox", combobox_layout)
+        style.layout("Disabled.TCombobox", combobox_layout)
         style.configure("Normal.TCombobox", borderwidth=self.combobox_border_width)
         style.configure("Normal.TCombobox.Listbox", padding=0)
-        style.configure("Normal.TCombobox", padding=[4, 0, 0, 0])
+        style.configure("Normal.TCombobox", padding=[6, 0, 0, 0])
         app.root.option_add("*TCombobox*Listbox.font", ("sans-serif", 13))
+
+        # Flat dropdown list with a thin border in the same color as the menus
+        app.root.option_add("*TCombobox*Listbox.borderWidth", 0)
+        app.root.option_add("*TCombobox*Listbox.highlightThickness", 0)
+        app.root.option_add("*TCombobox*Listbox.relief", "flat")
+        app.root.option_add("*TCombobox*Listbox.activeStyle", "none")
+
+        style.configure(
+            "ComboboxPopdownFrame",
+            relief="flat",
+            borderwidth=1,
+            background=self.menu_border,
+        )
 
         # Ensure visible hover/active highlights in classic Tk widgets.
         # This avoids platform-specific branches by setting option database values globally.
@@ -422,14 +496,14 @@ class Theme:
             ],
         )
 
-        style.configure("Disabled.TCombobox", padding=[4, 2, 0, 2])
+        style.configure("Disabled.TCombobox", padding=[6, 2, 0, 2])
         style.configure("Disabled.TCombobox", borderwidth=self.combobox_border_width)
 
         # Normal Entry - keep dark background
         style.configure("Normal.TEntry", fieldbackground=self.entry_background)
         style.configure("Normal.TEntry", foreground=self.entry_foreground)
         style.configure("Normal.TEntry", borderwidth=self.entry_border_width)
-        style.configure("Normal.TEntry", padding=[4, 0, 0, 0])
+        style.configure("Normal.TEntry", padding=[6, 0, 2, 0])
         style.configure("Normal.TEntry", insertcolor=self.entry_insert)
 
         style.configure(
@@ -466,7 +540,7 @@ class Theme:
         style.configure("Dialog.TEntry", fieldbackground=self.entry_background_dialog)
         style.configure("Dialog.TEntry", foreground=self.entry_foreground_dialog)
         style.configure("Dialog.TEntry", borderwidth=self.entry_border_width_dialog)
-        style.configure("Dialog.TEntry", padding=[4, 0, 0, 0])
+        style.configure("Dialog.TEntry", padding=[6, 0, 2, 0])
         style.configure("Dialog.TEntry", insertcolor=self.entry_insert_dialog)
 
         style.configure(
@@ -499,65 +573,16 @@ class Theme:
             ],
         )
 
-        style.configure(
-            "Normal.Vertical.TScrollbar",
-            gripcount=0,
-            background=self.scrollbar_2,
-            troughcolor=self.scrollbar_1,
-            borderwidth=0,
-        )
+        nsb = (self.scrollbar_2, self.scrollbar_1)
+        dsb = (self.scrollbar_dialog_2, self.scrollbar_dialog_1)
+        self.setup_scrollbar(style, "Normal.Vertical.TScrollbar", *nsb)
+        self.setup_scrollbar(style, "Normal.Horizontal.TScrollbar", *nsb)
+        self.setup_scrollbar(style, "Dialog.Vertical.TScrollbar", *dsb)
+        self.setup_scrollbar(style, "Dialog.Horizontal.TScrollbar", *dsb)
 
-        style.map(
-            "Normal.Vertical.TScrollbar",
-            background=[("disabled", self.scrollbar_1)],
-            troughcolor=[("disabled", self.scrollbar_1)],
-            borderwidth=[("disabled", 0)],
-        )
-
-        style.configure(
-            "Normal.Horizontal.TScrollbar",
-            gripcount=0,
-            background=self.scrollbar_2,
-            troughcolor=self.scrollbar_1,
-            borderwidth=0,
-        )
-
-        style.map(
-            "Normal.Horizontal.TScrollbar",
-            background=[("disabled", self.scrollbar_1)],
-            troughcolor=[("disabled", self.scrollbar_1)],
-            borderwidth=[("disabled", 0)],
-        )
-
-        style.configure(
-            "Dialog.Vertical.TScrollbar",
-            gripcount=0,
-            background=self.scrollbar_dialog_2,
-            troughcolor=self.scrollbar_dialog_1,
-            borderwidth=0,
-        )
-
-        style.map(
-            "Dialog.Vertical.TScrollbar",
-            background=[("disabled", self.scrollbar_dialog_1)],
-            troughcolor=[("disabled", self.scrollbar_dialog_1)],
-            borderwidth=[("disabled", 0)],
-        )
-
-        style.configure(
-            "Dialog.Horizontal.TScrollbar",
-            gripcount=0,
-            background=self.scrollbar_dialog_2,
-            troughcolor=self.scrollbar_dialog_1,
-            borderwidth=0,
-        )
-
-        style.map(
-            "Dialog.Horizontal.TScrollbar",
-            background=[("disabled", self.scrollbar_dialog_1)],
-            troughcolor=[("disabled", self.scrollbar_dialog_1)],
-            borderwidth=[("disabled", 0)],
-        )
+        # Scrollbars without an explicit style, like the one in the combobox dropdowns
+        self.setup_scrollbar(style, "Vertical.TScrollbar", *nsb)
+        self.setup_scrollbar(style, "Horizontal.TScrollbar", *nsb)
 
         # macOS-specific fixes for Tk styling issues
         if sys.platform == "darwin":
