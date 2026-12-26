@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 # Standard
+import threading
 from pathlib import Path
 from typing import Any
 
 # Modules
+from .app import app
 from .args import args
 from .utils import utils
 from .files import files
@@ -56,14 +58,31 @@ class Signals:
         signal = signals[name]
         required = ["url", "content"]
 
+        if not isinstance(signal, dict):
+            display.print("The signal is not configured properly.")
+            return
+
         if not all(key in signal for key in required):
             display.print("The signal is not configured properly.")
             return
 
-        url = signal.get("url")
-        content_key = signal.get("content")
+        url = signal["url"]
+        content_key = signal["content"]
         length = signal.get("length", 0)
         method = signal.get("method", "post")
+        data = signal.get("data", {})
+
+        # The file is written by hand, wrong types must not raise further down
+        if (
+            (not isinstance(url, str))
+            or (not isinstance(content_key, str))
+            or (not isinstance(method, str))
+            or (not isinstance(length, int))
+            or (not isinstance(data, dict))
+        ):
+            display.print("The signal is not configured properly.")
+            return
+
         method_lower = method.lower()
 
         if method_lower not in ["post", "get", "put"]:
@@ -85,33 +104,46 @@ class Signals:
         if length > 0:
             content = content[:length].strip()
 
-        data = signal.get("data", {})
-
         for key, value in data.items():
             if isinstance(value, str):
                 data[key] = utils.replace_keywords(value)
 
         data[content_key] = content
-        res: Any = None
+        tab_id = display.current_tab
 
-        try:
-            if method_lower == "get":
-                res = requests.get(url, params=data, timeout=self.timeout)
-            elif method_lower == "post":
-                res = requests.post(url, data=data, timeout=self.timeout)
-            elif method_lower == "put":
-                res = requests.put(url, data=data, timeout=self.timeout)
-        except requests.exceptions.RequestException as e:
-            utils.error(e)
-            display.print("Signal error.")
-            return
+        def result(text: str) -> None:
+            if app.exists():
+                display.print(text, tab_id=tab_id)
 
-        # Any 2xx status counts as success (e.g. 201 Created, 204 No Content)
-        if (res is None) or (not res.ok):
-            display.print("Signal error.")
-            return
+        # The request can take as long as the server wants, so it must
+        # not run on the main thread, where it would freeze the interface.
+        def send() -> None:
+            res: Any = None
 
-        display.print("Signal sent.")
+            try:
+                if method_lower == "get":
+                    res = requests.get(url, params=data, timeout=self.timeout)
+                elif method_lower == "post":
+                    res = requests.post(url, data=data, timeout=self.timeout)
+                elif method_lower == "put":
+                    res = requests.put(url, data=data, timeout=self.timeout)
+            except Exception as e:
+                utils.error(e)
+
+            # Any 2xx status counts as success (e.g. 201 Created, 204 No Content)
+            if (res is None) or (not res.ok):
+                text = "Signal error."
+            else:
+                text = "Signal sent."
+
+            try:
+                app.root.after(0, lambda: result(text))
+            except RuntimeError:
+                pass
+
+        thread = threading.Thread(target=send)
+        thread.daemon = True
+        thread.start()
 
     def get_content(self, format_: str = "json", mode: str = "all") -> str | None:
         tabconvo = display.get_tab_convo()

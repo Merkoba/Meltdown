@@ -34,6 +34,7 @@ from .memory import memory
 from .variables import variables
 from .lockets import lockets
 from .spellcheck import spellcheck
+from .scripts import scripts
 
 
 def main() -> None:
@@ -96,6 +97,9 @@ def main() -> None:
         pass
     except BaseException as e:
         utils.error(e)
+    finally:
+        # Scripts run in their own process group and would outlive the app
+        scripts.stop_all()
 
 
 if __name__ == "__main__":

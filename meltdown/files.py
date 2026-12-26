@@ -243,10 +243,18 @@ class Files:
 
         fd = os.open(path, flags, 0o600)
 
+        # The mode above only applies to new files. Restrict an existing one
+        # before the content goes in, not after, so it is never readable.
+        if hasattr(os, "fchmod"):
+            try:
+                os.fchmod(fd, 0o600)
+            except OSError:
+                pass
+
         with os.fdopen(fd, "w", encoding="utf-8") as file:
             file.write(text)
 
-        # The mode above only applies to new files, so fix existing ones too
+        # Fallback for systems without fchmod
         try:
             path.chmod(0o600)
         except OSError:

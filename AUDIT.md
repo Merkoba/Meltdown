@@ -75,7 +75,7 @@ Files: `meltdown/markdown.py`, `meltdown/output.py`, `meltdown/run.py`, `meltdow
 
 ## Session 2 — External control surfaces and secrets
 
-### [ ] 4. Scripts subsystem and the proxy IPC
+### [x] 4. Scripts subsystem and the proxy IPC
 
 Files: `meltdown/scripts.py`, `meltdown/exportable/meltdown_proxy.py`, `meltdown/scripts/*.py`
 
@@ -88,7 +88,7 @@ Files: `meltdown/scripts.py`, `meltdown/exportable/meltdown_proxy.py`, `meltdown
 - `tempfile` / `stash` / `log` path handling with script-supplied names and extensions.
 - `get_script_path`, `scan_script_files`: name collisions, traversal in script names.
 
-### [ ] 5. Listener, signals, tasks, triggers
+### [x] 5. Listener, signals, tasks, triggers
 
 Files: `meltdown/listener.py`, `meltdown/signals.py`, `signals/server.py`, `meltdown/tasks.py`,
 `meltdown/commands.py`, `meltdown/command_spec.py`, `meltdown/variables.py`
@@ -103,7 +103,7 @@ Files: `meltdown/listener.py`, `meltdown/signals.py`, `signals/server.py`, `melt
 - Command parsing: alias and trigger recursion (alias calling itself), variable expansion
   loops, the command separator inside arguments, repeat counts without an upper bound.
 
-### [ ] 6. API keys, uploads, logs
+### [x] 6. API keys, uploads, logs
 
 Files: `meltdown/models.py` (key functions, 263-406 and 795-910), `meltdown/files.py`
 (`write_private`), `meltdown/upload.py`, `meltdown/logs.py`, `meltdown/paths.py`
@@ -214,3 +214,24 @@ Append one line per finding: `area N | file:line | what | fixed / deferred (why)
 - area 3 | output.py:2821, command_spec.py:1558 | a command link whose label is exactly its command still runs on a single click, including `/program`, `/script`, `/upload*`, `/signal` | deferred (design decision: always confirm those commands when they come from a link)
 - area 3 | run.py `run_shell` / `run_python` / `shell_cmd` | reachable only from snippet buttons (confirmation on by default) and user-configured lockets, argv lists everywhere, no `shell=True`; no model text reaches the command parser without a click | no change
 - checks | scripts/check.sh, AGENTS.md | check.sh did `cd server` and AGENTS.md pointed at `utils/check2.sh`, neither exists | fixed: check.sh runs ruff, mypy, pyright and the unit tests from the repo root, AGENTS.md points at it
+
+### Session 2 (2026-12-26)
+
+- area 4 | scripts.py:884 `Scripts.run`, main.py:102 | nothing stopped scripts when the app closed. They run in their own process group, so one that was sleeping or waiting on a socket (not on the app) kept running after exit. Reproduced: the script was still alive five minutes after the app had gone | fixed: `scripts.stop_all()` runs when the main loop ends, whatever ended it
+- area 4, 6 | models.py:343 `get_api_keys`, app.py:461 `get_env`, scripts.py:909 | the saved API keys are exported to `OPENAI_API_KEY` etc. for the model libraries, and every child process inherited them: scripts (including ones the model wrote with `/makescript`), the browser, the file opener, `/program` commands. Reproduced for both | fixed: `app.clean_key_env` puts those variables back to what the app was started with before anything is launched. A key the user exported in their own shell is still passed on
+- area 4 | scripts.py:1034 reader loop | a line on the script's real stdout that was valid JSON but not a request (a child process printing `5`) got an error reply nobody was waiting for, so every later API call in that script returned the answer to the previous one | fixed: such lines are ignored
+- area 4 | scripts.py reader loop and proxy | the channel is the child's own stdin/stdout pipes, nobody else can connect, no token needed. `getattr(api, name)` lets a script reach any attribute, but a script is the user's own code running as the user anyway | no change
+- area 4 | scripts.py `MeltdownAPI.get_selected`, `set_clipboard`, `get_clipboard`, `log`, `upload`, `pick_file` | these call Tk from the reader thread. Ran clipboard, selection and log from a live script: tkinter hands the calls to the main loop and they work, no errors. Dialog-based calls (`get_input`, `choose`, `textbox`, `msgbox`, `print`) already go through `after` | no change
+- area 4 | scripts.py:960 | the first run of a script with a `requirements.txt` builds its venv and runs pip on the main thread, the window is frozen until pip finishes | deferred (one-time and it does end; moving it means restructuring `Scripts.run`)
+- area 4 | scripts.py `get_script_path`, app.py:1363 `save_temp_file` / `save_stash_file` | script names are matched against file names, no traversal. An extension like `../../x` only fails with "no such file". A script killed while its dialog is open leaves the reader thread waiting until the dialog is dismissed | no change
+- area 5 | signals.py:120 `Signals.run` | the HTTP request ran on the main thread: the window froze for as long as the server took (4s server = 4s freeze, reproduced), and a server trickling its answer could hold it indefinitely since the 10s timeout is per read | fixed: the request runs in a thread and the result is printed in the tab it was sent from. Wrong types in `signals.json` now give "not configured properly" instead of an exception
+- area 5 | listener.py:25 `is_trusted` | traced the shared temp dir cases: a file or symlink planted by another user fails the owner check, and the sticky bit stops them replacing ours, so there is no gap between the check and the read to exploit. Another user creating the default file first only stops the listener from working | no change
+- area 5 | commands.py:72 `process_queues` | an alias that calls itself runs one step per 25ms tick forever; the window stays responsive and `/unsetalias` ends it. `/sleep nan` parks its own queue forever. No trigger mechanism exists in the code | no change (not critical)
+- area 5 | commands.py:281 `try_to_run` | a mistyped command runs the most similar real one. Worth knowing next to the deferred command-link item from Session 1 | no change (by design)
+- area 5 | tasks.py | task commands are queued on the main loop, a task that fires during shutdown just ends its own thread | no change
+- area 6 | files.py:236 `write_private`, models.py `set_*_key` | a key file was created with the default mode by `touch`, the key written into it, and only then restricted to 0600. Checked: the file is now 0600 at the moment the content goes in | fixed: `fchmod` on the open file before writing
+- area 6 | models.py:303 `get_custom_key`, streaming.py:1480 | the file name is built from the whole `api_base`, a different host can only collide by having `_` where the other has `/` or `:`, which is not a reachable host. `requests` drops the Authorization header on a redirect to another host. No key reaches a print, log or session file | no change
+- area 6 | melt.py, upload.py | upload runs in a thread with a 60s timeout, TLS verification on, a bad response is caught. The server picks the URL that "Open" launches, and the server is the user's own `--melt-site` | no change
+- area 6 | logs.py:91 `safe_file_name` | `../x`, `.`, `..`, empty and long names all end up as a plain file inside the logs dir. Existing logs are overwritten only when `--no-increment-logs` or an explicit name asks for it | no change
+- area 6 | app.py:1363 `save_temp_file` | temp files in the shared temp dir are opened without `O_EXCL`; the name has the second and a random word in it, and Linux refuses to open another user's file there by default | no change (could add `O_EXCL`)
+- checks | `nix develop -c scripts/check.sh` passes, `tests/gui/run.sh smoke` 30/30

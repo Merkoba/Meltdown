@@ -37,8 +37,18 @@ if TYPE_CHECKING:
 
 
 class App:
+    # The saved API keys are exported to these for the model libraries
+    key_env_names = (
+        "OPENAI_API_KEY",
+        "GOOGLE_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "MOONSHOT_API_KEY",
+        "OPENROUTER_API_KEY",
+    )
+
     def __init__(self) -> None:
         self.here = Path(__file__).parent.expanduser().resolve()
+        self.key_env = {name: os.environ.get(name) for name in self.key_env_names}
         manifest_path = Path(self.here, "manifest.json")
 
         try:
@@ -438,8 +448,19 @@ class App:
     def get_system(self) -> str:
         return platform.system().lower()
 
+    def clean_key_env(self, env: dict[str, str]) -> None:
+        """Put the API key variables back to what the app was started with.
+        The keys saved in the app must not reach the programs and scripts it launches.
+        """
+        for name, value in self.key_env.items():
+            if value is None:
+                env.pop(name, None)
+            else:
+                env[name] = value
+
     def get_env(self) -> dict[str, str]:
         env = os.environ.copy()
+        self.clean_key_env(env)
 
         if getattr(sys, "frozen", False):
             lp_orig = env.get("LD_LIBRARY_PATH_ORIG")

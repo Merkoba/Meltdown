@@ -906,6 +906,7 @@ if __name__ == "__main__":
         flake_path = script_path.parent / "flake.nix"
         shell_path = script_path.parent / "shell.nix"
         clean_env = os.environ.copy()
+        app.clean_key_env(clean_env)
         clean_env["MELTDOWN_SCRIPT_ARG"] = argument
         proxy_path = self.get_proxy_path()
 
@@ -1027,6 +1028,12 @@ if __name__ == "__main__":
                             if line.strip():
                                 utils.dprint("Script stdout ignored:", line.strip())
 
+                            continue
+
+                        # Anything else the script writes to its real stdout
+                        # (a child process printing a number) is not a request.
+                        # Answering it would shift every later reply by one.
+                        if (not isinstance(req, dict)) or ("method" not in req):
                             continue
 
                         try:
