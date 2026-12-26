@@ -93,8 +93,8 @@ They can do things different and they don't need translation.
 
 ## Linting & Checks
 
-- Do **not** run `utils/check.sh` (or `ruff format` directly). `ruff format` can wrap single-line statements into multi-line ones (or collapse them), which can violate the vertical spacing rules above.
-- Run `utils/check2.sh` instead — it runs the same checks (`ruff check`, `mypy --strict app.py`, and `pyright`) without invoking `ruff format`.
+- Do **not** run `scripts/fix.sh` (or `ruff format` directly). `ruff format` can wrap single-line statements into multi-line ones (or collapse them), which can violate the vertical spacing rules above.
+- Run `scripts/check.sh` instead — it runs the same checks (`ruff check`, `mypy --strict -m meltdown`, `pyright`, and the unit tests) without invoking `ruff format`.
 
 ## Testing
 

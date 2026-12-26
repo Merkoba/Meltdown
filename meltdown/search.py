@@ -1,22 +1,89 @@
 from __future__ import annotations
 
 # Standard
+import time
 import socket
 import ipaddress
+from typing import Any
 from urllib.parse import quote, urljoin, urlparse
 
 # Libraries
 import requests  # type: ignore
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter  # type: ignore
+from urllib3.connection import HTTPConnection, HTTPSConnection
+from urllib3.connectionpool import HTTPConnectionPool, HTTPSConnectionPool
 
 # Modules
 from .args import args
+
+
+def check_public_address(address: str) -> None:
+    """Raise if an IP address is not a public internet address."""
+    ip = ipaddress.ip_address(address.split("%")[0])
+
+    if not ip.is_global:
+        raise ValueError("Local and private network addresses can't be read.")
+
+
+def check_public_peer(conn: Any) -> None:
+    """Raise, and drop the connection, if it ended up at a non-public address."""
+    sock = conn.sock
+
+    if sock is None:
+        raise ValueError("The connection could not be verified.")
+
+    try:
+        check_public_address(str(sock.getpeername()[0]))
+    except Exception:
+        conn.close()
+        raise
+
+
+# Checking the host name before the request is not enough: the name is
+# resolved again when connecting, and a hostile DNS server can answer with a
+# public address the first time and a local one the second (DNS rebinding).
+# These connections check the address they really connected to, before any
+# request is sent through them.
+class PublicHTTPConnection(HTTPConnection):
+    def connect(self) -> None:
+        super().connect()
+        check_public_peer(self)
+
+
+class PublicHTTPSConnection(HTTPSConnection):
+    def connect(self) -> None:
+        super().connect()
+        check_public_peer(self)
+
+
+# Pyright finds urllib3's own connection classes incompatible with the
+# protocols these attributes are declared with, so it is silenced here.
+class PublicHTTPPool(HTTPConnectionPool):
+    ConnectionCls = PublicHTTPConnection  # pyright: ignore[reportAssignmentType]
+
+
+class PublicHTTPSPool(HTTPSConnectionPool):
+    ConnectionCls = PublicHTTPSConnection  # pyright: ignore[reportAssignmentType]
+
+
+class PublicAdapter(HTTPAdapter):  # type: ignore[misc]
+    """Requests adapter whose direct connections refuse non-public addresses."""
+
+    def init_poolmanager(self, *pool_args: Any, **pool_kwargs: Any) -> None:
+        super().init_poolmanager(*pool_args, **pool_kwargs)
+
+        self.poolmanager.pool_classes_by_scheme = {
+            "http": PublicHTTPPool,
+            "https": PublicHTTPSPool,
+        }
 
 
 class Search:
     def __init__(self) -> None:
         self.max_redirects = 5
         self.max_read_bytes = 5 * 1024 * 1024
+        self.max_read_seconds = 60
 
     def web_search(self, query: str) -> str:
         # 0. Try 4get if instances are registered
@@ -214,6 +281,7 @@ class Search:
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
                 "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
                 "Accept-Language": "en-US,en;q=0.9",
+
                 # No "br", requests can't decode brotli without an extra package
                 "Accept-Encoding": "gzip, deflate",
                 "DNT": "1",
@@ -356,10 +424,7 @@ class Search:
         infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
 
         for info in infos:
-            address = ipaddress.ip_address(str(info[4][0]).split("%")[0])
-
-            if not address.is_global:
-                raise ValueError("Local and private network addresses can't be read.")
+            check_public_address(str(info[4][0]))
 
     def fetch_public_url(self, url: str, headers: dict[str, str]) -> str:
         """Download a page for the read_url tool, with network and size limits."""
@@ -368,40 +433,52 @@ class Search:
         # web. A hostile page could ask it to read services that only this
         # machine or network can reach (localhost, routers, cloud metadata)
         # and then leak the result, so every hop is checked, redirects included.
-        for _ in range(self.max_redirects + 1):
-            self.check_public_url(url)
+        # The check here gives a clear error early, the adapter then verifies
+        # the address each connection really reaches.
+        with requests.Session() as session:
+            session.mount("http://", PublicAdapter())
+            session.mount("https://", PublicAdapter())
+            deadline = time.monotonic() + self.max_read_seconds
 
-            response = requests.get(
-                url, headers=headers, timeout=15, stream=True, allow_redirects=False
-            )
+            for _ in range(self.max_redirects + 1):
+                self.check_public_url(url)
 
-            try:
-                location = response.headers.get("Location")
+                response = session.get(
+                    url, headers=headers, timeout=15, stream=True, allow_redirects=False
+                )
 
-                if response.is_redirect and location:
-                    url = urljoin(url, location)
-                    continue
+                try:
+                    location = response.headers.get("Location")
 
-                response.raise_for_status()
-                chunks: list[bytes] = []
-                size = 0
+                    if response.is_redirect and location:
+                        url = urljoin(url, location)
+                        continue
 
-                # Stop early instead of pulling a huge file into memory
-                for chunk in response.iter_content(chunk_size=65536):
-                    chunks.append(chunk)
-                    size += len(chunk)
+                    response.raise_for_status()
+                    chunks: list[bytes] = []
+                    size = 0
 
-                    if size >= self.max_read_bytes:
-                        break
+                    # Stop early instead of pulling a huge file into memory
+                    for chunk in response.iter_content(chunk_size=65536):
+                        chunks.append(chunk)
+                        size += len(chunk)
 
-                encoding = response.encoding or "utf-8"
-            finally:
-                response.close()
+                        if size >= self.max_read_bytes:
+                            break
 
-            try:
-                return b"".join(chunks).decode(encoding, errors="replace")
-            except LookupError:
-                return b"".join(chunks).decode("utf-8", errors="replace")
+                        # The timeout above is per read, so a server sending
+                        # a few bytes at a time could hold the stream forever.
+                        if time.monotonic() > deadline:
+                            break
+
+                    encoding = response.encoding or "utf-8"
+                finally:
+                    response.close()
+
+                try:
+                    return b"".join(chunks).decode(encoding, errors="replace")
+                except LookupError:
+                    return b"".join(chunks).decode("utf-8", errors="replace")
 
         raise ValueError("Too many redirects.")
 
@@ -439,6 +516,7 @@ class Search:
 
     def search_wikipedia(self, query: str) -> str:
         """Search Wikipedia for factual information"""
+
         try:
             # Wikipedia API search - try direct page lookup first
             search_url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + quote(

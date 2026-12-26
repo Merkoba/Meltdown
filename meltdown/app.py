@@ -570,6 +570,11 @@ class App:
         if arg.startswith("~/"):
             arg = str(Path(arg).expanduser())
 
+        # The argument can come from a link written by the model, it must
+        # never be read as an option by the program that opens it.
+        if arg.startswith("-"):
+            arg = f"./{arg}"
+
         if opener:
             cmd = [opener, arg]
         else:
@@ -783,8 +788,10 @@ class App:
 
         # Explicit calls for global controllers if needed
         if hasattr(display, "update_theme"):
+
             display.update_theme()
         if hasattr(widgets, "update_theme"):
+
             widgets.update_theme()
         if hasattr(inputcontrol, "update_theme"):
             inputcontrol.update_theme()

@@ -19,7 +19,7 @@ from .filecontrol import filecontrol
 from .inputcontrol import inputcontrol
 from .commands import commands
 from .itemops import itemops
-from .dialogs import Dialog
+from .dialogs import Dialog, Commands
 from .menus import Menu
 from .shared import shared
 from .wheel import wheel
@@ -38,6 +38,7 @@ class Output(tk.Text):
     words = ""
     url = ""
     script_name = ""
+    max_link_command = 300
 
     @staticmethod
     def current_output() -> Output | None:
@@ -2823,14 +2824,27 @@ class Output(tk.Text):
         # These links can be written by the model, and the label can hide
         # what really runs (commands can launch programs or upload the
         # conversation), so show the command first unless it is the label.
-        if label.strip() == command.strip():
+        # Long runs of spaces could push a chained command out of view, in
+        # the label or in the dialog, so what is shown has them collapsed
+        # and a command written that way is never run without asking.
+        shown = " ".join(command.split())
+        plain = (label.strip() == command.strip()) and (shown == command.strip())
+
+        if plain and (len(shown) <= self.max_link_command):
             action()
             return
 
-        Dialog.show_confirm(
-            f"{app.lang('commandlink_confirm')}\n{command[:300]}",
-            lambda: action(),
-        )
+        title = app.lang("commandlink_confirm")
+
+        if len(shown) <= self.max_link_command:
+            Dialog.show_confirm(f"{title}\n{shown}", lambda: action())
+            return
+
+        # Too long for the confirm dialog, which used to show only the
+        # start of it. The message box can be scrolled to read all of it.
+        cmds = Commands()
+        cmds.add(app.lang("cmd_cancel"), lambda a: None)
+        Dialog.show_msgbox(title, shown, commands=cmds, cmd_ok=lambda a: action())
 
     # Remove lines with only whitespace
     # They mess with the markdown regex

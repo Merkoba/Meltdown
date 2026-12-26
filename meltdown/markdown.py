@@ -572,7 +572,13 @@ class Markdown:
         if self.enabled(who, "quote"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_quote, "quote", True)
 
-        self.do_format(start_ln, end_ln, who, Markdown.pattern_promptlink, "promptlink")
+        # This used to be parsed no matter what, so setting it to "none"
+        # still left the model able to write clickable prompt links.
+        if self.enabled(who, "promptlink"):
+            self.do_format(
+                start_ln, end_ln, who, Markdown.pattern_promptlink, "promptlink"
+            )
+
         self.do_format(start_ln, end_ln, who, Markdown.pattern_tablink, "tablink")
 
         if self.enabled(who, "filelink"):
@@ -586,7 +592,10 @@ class Markdown:
         if self.enabled(who, "link"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_link, "link")
 
-        self.do_format(start_ln, end_ln, who, Markdown.pattern_scriptlink, "scriptlink")
+        if self.enabled(who, "scriptlink"):
+            self.do_format(
+                start_ln, end_ln, who, Markdown.pattern_scriptlink, "scriptlink"
+            )
 
         if self.enabled(who, "email"):
             self.do_format(start_ln, end_ln, who, Markdown.pattern_email, "email")

@@ -8,6 +8,7 @@ import json
 import queue
 import shutil
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -79,8 +80,20 @@ def check_streams() -> None:
     check("other tab survives", first and first.get_output().winfo_exists())
 
 
+def tagged_text(output: Any, tag: str, text: str) -> bool:
+    """Check if a piece of text in the output carries the given tag."""
+    ranges = output.tag_ranges(tag)
+
+    for index in range(0, len(ranges), 2):
+        if text in output.get(ranges[index], ranges[index + 1]):
+            return True
+
+    return False
+
+
 def check_links_and_tools() -> None:
     from meltdown.run import run
+    from meltdown.args import args
     from meltdown.config import config
     from meltdown.dialogs import Dialog
     from meltdown.display import display
@@ -99,6 +112,49 @@ def check_links_and_tools() -> None:
         check("plain link runs", ran == [1])
         Dialog.hide_all()
         wait(200)
+
+        # A chained command pushed out of view by spaces must be shown in full
+        ran.clear()
+        padded = "/about" + (" " * 400) + "& /program sh"
+        output.run_link_command(padded, padded, lambda: ran.append(1))
+        wait(200)
+        check("padded plain link asks first", (not ran) and Dialog.current())
+        Dialog.hide_all()
+        wait(200)
+        output.run_link_command("Click me", padded, lambda: ran.append(1))
+        wait(200)
+        dialog = Dialog.current()
+        shown = str(dialog.text_label.cget("text")) if dialog else ""
+        check("padded command fully shown", "/about & /program sh" in shown)
+        Dialog.hide_all()
+        wait(200)
+        long_cmd = "/say " + ("word " * 100) + "& /program sh"
+        output.run_link_command("Click me", long_cmd, lambda: ran.append(1))
+        wait(200)
+        dialog = Dialog.current()
+        box = dialog.msgbox.get("1.0", "end") if dialog and dialog.msgbox else ""
+        check("long command fully shown", (not ran) and ("& /program sh" in box))
+        Dialog.hide_all()
+        wait(200)
+
+    # The "none" setting has to stop the model from writing these links
+    for mode, expected in (("none", False), ("ai", True)):
+        args.markdown_promptlink = mode
+        args.markdown_scriptlink = mode
+        link_tab = display.make_tab(f"links {mode}")
+        harness.fill(link_tab, ["%@do it%@Clicklabel%@ and @$hello@$Runlabel@$ here"])
+        wait(400)
+        link_output = display.get_output(link_tab)
+        found_prompt = False
+        found_script = False
+
+        # The intro can have links of its own, so look for these labels
+        if link_output:
+            found_prompt = tagged_text(link_output, "promptlink", "Clicklabel")
+            found_script = tagged_text(link_output, "scriptlink", "Runlabel")
+
+        check(f"promptlink parsed with {mode}", found_prompt == expected)
+        check(f"scriptlink parsed with {mode}", found_script == expected)
 
     config.search_tool = "no"
     tooltools.toggle("search")
