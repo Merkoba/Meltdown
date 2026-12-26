@@ -673,9 +673,21 @@ class Markdown:
         for mtch in reversed(matches):
             items = mtch.items
             indices: list[IndexItem] = []
+            searched: set[str] = set()
+            found: set[tuple[str, str]] = set()
 
             for item in reversed(items):
                 all_ = item.group("all")
+
+                # The search below finds every place this exact text appears on
+                # the line, so a second match with the same text has nothing
+                # left to find. Searching again for each one froze the window
+                # on a line repeating one token hundreds of times, which is
+                # what a model stuck in a loop writes.
+                if all_ in searched:
+                    continue
+
+                searched.add(all_)
 
                 if no_replace:
                     content = all_
@@ -746,7 +758,9 @@ class Markdown:
 
                 search_col = 0
 
-                for _ in range(999):
+                # Lines over 10000 characters are skipped above, so this bound
+                # is never reached, it only guarantees the loop ends.
+                for _ in range(10_000):
                     start = self.widget.search(
                         all_,
                         f"{mtch.line}.{search_col}",
@@ -756,23 +770,15 @@ class Markdown:
                     if not start:
                         break
 
-                    repeated = False
+                    # Always move past this occurrence before the next search
+                    search_col = int(start.split(".")[1]) + Markdown.tk_len(all_)
 
-                    for index in indices:
-                        if (index.start == start) and (index.content == content):
-                            search_col = int(start.split(".")[1]) + Markdown.tk_len(
-                                all_
-                            )
-
-                            repeated = True
-
-                    if repeated:
+                    if (start, content) in found:
                         continue
 
                     if skip_highlighted and (
                         "highlight" in self.widget.tag_names(start)
                     ):
-                        search_col = int(start.split(".")[1]) + Markdown.tk_len(all_)
                         continue
 
                     end = self.widget.index(f"{start} + {len(all_)}c")
@@ -780,6 +786,7 @@ class Markdown:
                     if not end:
                         break
 
+                    found.add((start, content))
                     indices.append(IndexItem(start, end, content, tag2))
 
             sorted_indices = sorted(

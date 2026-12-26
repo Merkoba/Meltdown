@@ -158,7 +158,7 @@ Files: `meltdown/display.py`, `meltdown/output.py`, `meltdown/close.py`, `meltdo
 
 ## Session 4 — Data integrity and parsing
 
-### [ ] 9. Session, config, and file persistence
+### [x] 9. Session, config, and file persistence
 
 Files: `meltdown/session.py`, `meltdown/config.py`, `meltdown/files.py`,
 `meltdown/datamanager.py`, `meltdown/paths.py`, `meltdown/args.py` (profiles, argfile)
@@ -174,7 +174,7 @@ Files: `meltdown/session.py`, `meltdown/config.py`, `meltdown/files.py`,
 - Two instances with the same profile writing the same files.
 - `save_state` / `load_state` names used as file names (traversal, overwrite).
 
-### [ ] 10. Markdown, formats, snippets, tables
+### [x] 10. Markdown, formats, snippets, tables
 
 Files: `meltdown/markdown.py`, `meltdown/formats.py`, `meltdown/snippet.py`, `meltdown/table.py`,
 `meltdown/find.py`, `meltdown/findmanager.py`
@@ -250,3 +250,22 @@ Append one line per finding: `area N | file:line | what | fixed / deferred (why)
 - area 8 | close.py, book.py:617 `destroy_page`, output.py, autoscroll.py | closed a streaming tab, closed all tabs with four streams running, opened and closed tabs quickly: timers are cancelled or check that the widget still exists, late inserts find no tab and return, no callback errors | no change
 - area 8 | output.py:2428 `get_number` | item numbers are counted from the markers on screen. They only drift from the saved order when an item with a hidden prompt follows one with no answer, which takes a script | no change (not critical)
 - checks | `nix develop -c scripts/check.sh` passes, `tests/gui/run.sh` smoke 32/32 (two new checks), startup, fuzz and events pass
+
+### Session 4 (2026-12-26)
+
+- area 10 | markdown.py:676 `do_format` | every match on a line started its own search of the whole line, up to 999 widget searches each. A 10,000-character line repeating one token (`**a**a**a...`, what a model stuck in a loop writes) froze the window: not finished after 200 seconds, by the numbers it needed hours. Reproduced | fixed: a text that was already searched for on that line is skipped and each search moves past what it found; the same line now renders in about 5 seconds
+- area 10 | table.py:29, :364 `fitting_rows`, :434 `trim_rows` | a table taller or wider than an X window can be (32767 pixels: about 1200 one-line rows at the default font, fewer with wrapped cells, or about 2000 columns) killed the whole app with an X error that Python can't catch. Reproduced with 1200, 1500, 2000 and 3000 rows and with 2000 columns | fixed: the grid is drawn up to 30000 pixels of height and 100 columns, a line under it says it is cut, and copy, TSV, JSON, pipe and sorting still work on all of the data. Rows streamed past the cut no longer rebuild the table (1500 rows streamed in 8 seconds)
+- area 9 | session.py:440 `load_items` | a conversation whose `id` was not text loaded fine and then made every save fail ("Failed to save session"), so nothing done after that start was kept. Reproduced | fixed: such an id, a missing one, or one used twice in the file is replaced with a new one
+- area 9 | session.py:440 `load_items`, :74 `Item.from_dict` | one wrong-typed field (`created: "abc"`, `items: null`, `name: null`) dropped the whole conversation with only a line on the terminal, and the next save wrote the file without it, no copy kept. Reproduced | fixed: loaded fields are brought to the type the app expects (`clean_str` and friends, session.py:29), so those conversations load. If something still can't be loaded, the file is copied to `session.json.broken` first
+- area 9 | session.py:476 `load_items` | conversations past `--max-tabs` were not loaded, and the next save wrote the file without them: starting once with a lower limit deleted the rest of the session. Reproduced (4 saved, `--max-tabs 2`, 2 left in the file) | fixed: the ones that get no tab are kept as they were read and written back on every save, a message says how many. They open again when the limit allows
+- area 9 | config.py:283 `valid_type` | a `models` list in `config.json` holding anything but text stopped the app from starting (traceback in `set_title`). Reproduced | fixed: such a list is ignored like any other value of the wrong type
+- area 9 | config.py `apply` | started with font sizes of 0, -40 and 100000, negative `max_tokens`, `NaN` and `Infinity` temperature, a 20-digit `history`, an unknown theme, a 200,000-character system prompt: the app starts and saves in every case | no change
+- area 9 | files.py:219 `write_atomic`, session.py, config.py, memory.py, commands.py, datamanager.py | session, config, memory, commands, autocomplete, data and the recent-item lists are all written to a temp file and renamed. The plain `files.write` is left for exports (logs, docs, named config states). Pending saves are flushed at exit (Session 3). A second instance of a profile is refused by the pid lock unless `--force` is given, then the last one to save wins | no change
+- area 9 | session.py `save_state`, config.py `save_state` | the name goes into the path as typed, so `/savesession ../x` writes `x.json` outside the sessions directory. Always a `.json` file, and only from a command the user runs or a command link they click (see the deferred command-link item in Session 1) | deferred (not critical; could confine names to the directory, but `--session` and `--config` accept paths on purpose)
+- area 9 | files.py:52 `load_list` | a recent-items list that can't be read is replaced at the next addition without a copy being kept. Input history and the like, not conversations | no change (not critical)
+- area 10 | markdown.py `build_patterns` | timed every pattern against 60 kinds of 10,000-character lines and 13 multi-line texts (unclosed fences, nested lists, lone delimiters). Nothing backtracks badly: the worst are the four custom link patterns at 0.36 seconds for a line made only of their delimiter. Lines over 10,000 characters are skipped | no change
+- area 10 | markdown.py, snippet.py | rendered the same samples in the live app. Slow but finite: a 10,000-character line of nothing but backticks or path separators takes about 10 seconds, 2000 code blocks in one answer take 35 seconds (17ms per snippet widget) | no change (not critical, linear)
+- area 10 | table.py `update_content` | ragged rows, empty tables, a header alone, pipes inside code spans and escaped pipes, a table inside a code fence: all render, no errors. Sorting a cut table sorts all rows and shows the first ones | no change
+- area 10 | args.py link delimiters | they are escaped before reaching the patterns (`utils.escape_regex`). Empty or identical delimiters were read, not run: an empty one would make most lines match that link type, which is the user's own setting | no change
+- area 10 | output.py:1003 | snippet and table widgets are destroyed and their lists reset when a tab is cleared; find walks table cells through `table.cells`, which the cut keeps in step | no change
+- checks | `nix develop -c scripts/check.sh` passes, `tests/gui/run.sh` smoke 41/41 (nine new checks: repeated-token line, huge table, odd session shapes, `--max-tabs`), startup, fuzz and events pass

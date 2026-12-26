@@ -8,6 +8,7 @@ import textwrap
 import tkinter as tk
 from typing import Any
 from tkinter import ttk
+from tkinter import font as tkfont
 
 # Modules
 from .app import app
@@ -21,6 +22,13 @@ from .wheel import wheel
 
 
 class Table(tk.Frame):
+    # X can't handle a window bigger than 32767 pixels on either side. A grid
+    # past that (about 1200 one-line rows) doesn't fail with an error that can
+    # be caught, it kills the whole app. Bigger tables are drawn up to these
+    # limits, the copy buttons still give all of the data.
+    max_grid_height = 30_000
+    max_columns = 100
+
     def __init__(self, parent: Any, content: str) -> None:
         super().__init__(parent, borderwidth=0, highlightthickness=0)
         self.parent = parent
@@ -115,6 +123,9 @@ class Table(tk.Frame):
             self.scrollbar_x.pack(side=tk.BOTTOM, fill=tk.X)
 
         self.cells: list[tk.Text] = []
+        self.shown_rows = 0
+        self.drawn_rows: list[list[str]] = []
+        self.cut_notice: tk.Label | None = None
         self.update_content(content)
         self.setup_bindings()
 
@@ -350,6 +361,91 @@ class Table(tk.Frame):
 
         self.update_content(self.content, fast_sort=True)
 
+    def fitting_rows(self, widths: list[int] | None = None) -> int:
+        """How many of the parsed rows can be drawn before the grid gets too
+        tall. Without column widths every row is counted as a single line."""
+        linespace = 30
+
+        try:
+            for font in (app.theme.get_snippet_font(), app.theme.get_output_font(True)):
+                metric = int(tkfont.Font(font=font).metrics("linespace"))
+                linespace = max(linespace, metric)
+        except (tk.TclError, ValueError):
+            pass
+
+        total = 0
+
+        for r_idx, row in enumerate(self.parsed_rows):
+            if self.is_separator_row[r_idx]:
+                continue
+
+            lines = 1
+
+            if widths:
+                for cell, width in zip(row, widths, strict=False):
+                    if len(cell) > width:
+                        wrapped = textwrap.wrap(cell, width=width, break_long_words=True)
+                        lines = max(lines, len(wrapped))
+
+            # Each cell has 4 pixels of padding and 1 of spacing on both sides
+            total += (lines * linespace) + 10
+
+            if total > self.max_grid_height:
+                return r_idx
+
+        return len(self.parsed_rows)
+
+    def is_cut(self) -> bool:
+        """True when part of the table is not drawn."""
+        if self.shown_rows < len(self.parsed_rows):
+            return True
+
+        return any(len(row) > self.max_columns for row in self.parsed_rows)
+
+    def show_cut_notice(self) -> None:
+        """Tell the user, under the grid, that the table is not shown in full."""
+        if self.cut_notice:
+            self.cut_notice.destroy()
+            self.cut_notice = None
+
+        if not self.is_cut():
+            return
+
+        self.cut_notice = tk.Label(
+            self.grid_frame,
+            text=app.lang("table_cut"),
+            anchor="w",
+            padx=6,
+            pady=4,
+            font=app.theme.get_snippet_font(),
+            background=app.theme.snippet_header_background,
+            foreground=app.theme.snippet_header_foreground,
+        )
+
+        self.cut_notice.grid(
+            row=len(self.parsed_rows) + 1,
+            column=0,
+            columnspan=max(1, getattr(self, "last_num_cols", 1)),
+            sticky="nsew",
+        )
+
+        self.bind_wheel(self.cut_notice)
+
+    def trim_rows(self, limit: int) -> None:
+        """Remove the cells of the rows from this one on, when they were drawn."""
+        if limit >= self.shown_rows:
+            return
+
+        data_rows = sum(1 for is_sep in self.is_separator_row[:limit] if not is_sep)
+        keep = data_rows * getattr(self, "last_num_cols", 0)
+
+        for cell in self.cells[keep:]:
+            cell.destroy()
+
+        self.cells = self.cells[:keep]
+        self.shown_rows = limit
+        self.show_cut_notice()
+
     def update_content(self, content: str, fast_sort: bool = False) -> None:
         from .output import Output
 
@@ -494,6 +590,7 @@ class Table(tk.Frame):
                 widget.destroy()
 
             self.cells = []
+            self.cut_notice = None
             self.last_num_cols = 0
             return
 
@@ -501,21 +598,37 @@ class Table(tk.Frame):
             while len(row) < num_cols:
                 row.append("")
 
+        # Only draw what fits, see max_grid_height
+        num_cols = min(num_cols, self.max_columns)
+        shown = self.fitting_rows()
+
+        if shown < len(rows):
+            drawn = [row[:num_cols] for row in rows[:shown]]
+            same_cols = getattr(self, "last_num_cols", 0) == num_cols
+
+            # Rows past the cut change nothing on screen. Without this, every
+            # row a model adds to an oversized table rebuilds all of it.
+            if same_cols and (drawn == self.drawn_rows):
+                return
+
+            self.drawn_rows = drawn
+        else:
+            self.drawn_rows = []
+
         col_max_chars = [1] * num_cols
 
-        for r_idx, row in enumerate(rows):
+        for r_idx, row in enumerate(rows[:shown]):
             if is_separator_row[r_idx]:
                 continue
 
-            for c_idx, cell in enumerate(row):
+            for c_idx, cell in enumerate(row[:num_cols]):
                 col_max_chars[c_idx] = max(col_max_chars[c_idx], len(cell))
 
         self.col_max_chars = col_max_chars
         col_widths = col_max_chars
 
         expected_cells_count = (
-            sum(1 for r_idx, _ in enumerate(rows) if not is_separator_row[r_idx])
-            * num_cols
+            sum(1 for r_idx in range(shown) if not is_separator_row[r_idx]) * num_cols
         )
 
         if (
@@ -527,13 +640,13 @@ class Table(tk.Frame):
                 cell_idx = 0
                 row_count = 0
 
-                for r_idx, row in enumerate(rows):
+                for r_idx, row in enumerate(rows[:shown]):
                     if is_separator_row[r_idx]:
                         continue
 
                     is_header = row_count == 0
 
-                    for _c_idx, cell in enumerate(row):
+                    for _c_idx, cell in enumerate(row[:num_cols]):
                         if not is_header:
                             t = self.cells[cell_idx]
                             w = int(t.cget("width"))
@@ -562,10 +675,12 @@ class Table(tk.Frame):
             widget.destroy()
 
         self.cells = []
+        self.cut_notice = None
         self.last_num_cols = num_cols
+        self.shown_rows = shown
         row_count = 0
 
-        for r_idx, row in enumerate(rows):
+        for r_idx, row in enumerate(rows[:shown]):
             if is_separator_row[r_idx]:
                 continue
 
@@ -593,7 +708,7 @@ class Table(tk.Frame):
                 else app.theme.get_snippet_font()
             )
 
-            for c_idx, cell in enumerate(row):
+            for c_idx, cell in enumerate(row[:num_cols]):
                 w = col_widths[c_idx]
 
                 lines = (
@@ -653,6 +768,7 @@ class Table(tk.Frame):
 
             row_count += 1
 
+        self.show_cut_notice()
         self.last_width = -1
         self.update_size()
 
@@ -732,13 +848,17 @@ class Table(tk.Frame):
 
                     if new_col_widths[i] < min_w:
                         new_col_widths[i] = min_w
+
+                # Narrower columns make taller rows, so fewer of them may fit
+                self.trim_rows(self.fitting_rows(new_col_widths))
+
                 cell_idx = 0
 
-                for r_idx, row in enumerate(self.parsed_rows):
+                for r_idx, row in enumerate(self.parsed_rows[: self.shown_rows]):
                     if self.is_separator_row[r_idx]:
                         continue
 
-                    for c_idx, cell in enumerate(row):
+                    for c_idx, cell in enumerate(row[:total_cols]):
                         w = new_col_widths[c_idx]
 
                         lines = (

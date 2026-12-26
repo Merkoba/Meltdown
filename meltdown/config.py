@@ -289,7 +289,12 @@ class Config:
         if isinstance(default, float):
             return isinstance(value, (int, float))
 
-        if isinstance(default, (int, str, list)):
+        # A list holding anything but text (the models) stopped the app
+        # from starting at all.
+        if isinstance(default, list):
+            return isinstance(value, list) and all(isinstance(v, str) for v in value)
+
+        if isinstance(default, (int, str)):
             return isinstance(value, type(default))
 
         return True

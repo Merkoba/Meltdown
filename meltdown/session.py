@@ -20,32 +20,86 @@ from .tests import tests
 from .memory import memory
 
 
+# A session file can be edited by hand or come back damaged from a sync tool
+# and still be valid JSON. The helpers below keep every loaded field the type
+# the rest of the app expects, so one wrong value can't lose a conversation
+# or, as a number used as an id did, make every later save fail.
+
+
+def clean_str(value: Any, default: str = "") -> str:
+    """Text stays, nothing becomes the default, anything else is made text."""
+    if isinstance(value, str):
+        return value
+
+    if value is None:
+        return default
+
+    return str(value)
+
+
+def clean_opt_str(value: Any) -> str | None:
+    """Like clean_str for the fields that can be unset."""
+    if value is None:
+        return None
+
+    return clean_str(value)
+
+
+def clean_float(value: Any) -> float | None:
+    """A number, or None for anything that isn't one."""
+    if isinstance(value, bool) or (not isinstance(value, (int, float))):
+        return None
+
+    return value
+
+
+def clean_int(value: Any) -> int | None:
+    """A whole number, or None for anything that isn't one."""
+    if isinstance(value, bool) or (not isinstance(value, int)):
+        return None
+
+    return value
+
+
+def clean_bool(value: Any, default: bool) -> bool:
+    """A boolean, or the default for anything that isn't one."""
+    if isinstance(value, bool):
+        return value
+
+    return default
+
+
 class Item:
     @staticmethod
     def from_dict(data: dict[str, Any]) -> Item:
+        files = data.get("files")
+
+        if not isinstance(files, list):
+            files = []
+
         return Item(
-            id_=data.get("id", "no_id"),
-            model=data.get("model", ""),
-            user=data.get("user", ""),
-            ai=data.get("ai", ""),
-            files=data.get("files", []),
-            date=data.get("date", None),
-            duration=data.get("duration", None),
-            seed=data.get("seed", None),
-            history=data.get("history", None),
-            max_tokens=data.get("max_tokens", None),
-            temperature=data.get("temperature", None),
-            format_=data.get("format", None),
-            name_ai=data.get("name_ai", None),
-            avatar_ai=data.get("avatar_ai", None),
-            prepend=data.get("prepend", None),
-            append=data.get("append", None),
-            tokens_per_second=data.get("tokens_per_second", None),
-            input_tokens=data.get("input_tokens", None),
-            output_tokens=data.get("output_tokens", None),
-            show_prompt=data.get("show_prompt", True),
-            skip_history=data.get("skip_history", False),
-            is_image=data.get("is_image", False),
+            id_=clean_str(data.get("id"), "no_id"),
+            model=clean_str(data.get("model")),
+            user=clean_str(data.get("user")),
+            ai=clean_str(data.get("ai")),
+            files=[file for file in files if isinstance(file, str)],
+            date=clean_float(data.get("date")),
+            duration=clean_float(data.get("duration")),
+            seed=clean_int(data.get("seed")),
+            history=clean_int(data.get("history")),
+            max_tokens=clean_int(data.get("max_tokens")),
+            temperature=clean_float(data.get("temperature")),
+            format_=clean_opt_str(data.get("format")),
+            name_ai=clean_opt_str(data.get("name_ai")),
+            avatar_ai=clean_opt_str(data.get("avatar_ai")),
+            prepend=clean_opt_str(data.get("prepend")),
+            append=clean_opt_str(data.get("append")),
+            tokens_per_second=clean_float(data.get("tokens_per_second")),
+            input_tokens=clean_int(data.get("input_tokens")),
+            output_tokens=clean_int(data.get("output_tokens")),
+            show_prompt=clean_bool(data.get("show_prompt"), True),
+            skip_history=clean_bool(data.get("skip_history"), False),
+            is_image=clean_bool(data.get("is_image"), False),
         )
 
     def __init__(
@@ -261,6 +315,10 @@ class Session:
         self.conversations: OrderedDict[str, Conversation] = OrderedDict()
         self.save_after = ""
 
+        # Conversations of the loaded file that got no tab (--max-tabs), as
+        # they were read. They are written back on every save.
+        self.unopened: list[dict[str, Any]] = []
+
     def get_id(self) -> str:
         now = utils.now()
         word = utils.random_word()
@@ -407,33 +465,58 @@ class Session:
             return
 
         close.close_all(force=True, make_empty=False)
+        self.unopened = []
+        damaged = False
+        seen: set[str] = set()
+
+        def leave_unopened(start: int) -> None:
+            self.unopened = [it for it in items[start:] if isinstance(it, dict)]
 
         for i, item in enumerate(items):
-            if args.max_tabs > 0:
-                if i >= args.max_tabs:
-                    break
+            # The ones that don't fit used to be dropped here, and the next
+            # save wrote the file without them: starting once with a lower
+            # --max-tabs deleted every conversation past it.
+            if (args.max_tabs > 0) and (i >= args.max_tabs):
+                leave_unopened(i)
+                break
 
             if not isinstance(item, dict):
+                damaged = True
                 continue
 
             try:
+                conv_id = item.get("id")
+
+                # Saving needs a text id, and two tabs can't share one
+                if (not conv_id) or (not isinstance(conv_id, str)) or (conv_id in seen):
+                    conv_id = self.get_id()
+
+                seen.add(conv_id)
+                its = item.get("items")
+
+                if not isinstance(its, list):
+                    its = []
+
                 convo = Conversation(
-                    item.get("id", self.get_id()),
-                    name=item.get("name", "Unknown"),
-                    created=item.get("created", 0.0),
-                    last_modified=item.get("last_modified", 0.0),
-                    pin=item.get("pin", False),
-                    named=item.get("named", False),
+                    conv_id,
+                    name=clean_str(item.get("name"), "Unknown"),
+                    created=clean_float(item.get("created")) or 0.0,
+                    last_modified=clean_float(item.get("last_modified")) or 0.0,
+                    pin=clean_bool(item.get("pin"), False),
+                    named=clean_bool(item.get("named"), False),
                 )
 
-                for it in item.get("items", []):
+                for it in its:
                     if not isinstance(it, dict):
+                        damaged = True
                         continue
 
                     try:
                         item_obj = Item.from_dict(it)
                         convo.items.append(item_obj)
                     except BaseException as e:
+                        damaged = True
+
                         utils.error(
                             f"Failed to load item in conversation {convo.id}: {e}"
                         )
@@ -449,11 +532,26 @@ class Session:
                 )
 
                 if not tab_id:
+                    del self.conversations[convo.id]
+                    leave_unopened(i)
                     break
             except BaseException as e:
+                damaged = True
                 utils.error(f"Failed to load conversation: {e}")
 
-    def keep_broken(self, path: Path) -> None:
+        # Whatever could not be loaded is gone from the file at the next save
+        if damaged:
+            self.keep_broken(path, partial=True)
+
+        if self.unopened and (not args.quiet):
+            num = len(self.unopened)
+
+            utils.msg(
+                f"{num} conversations were not opened (--max-tabs is {args.max_tabs}),"
+                " they are kept in the session file"
+            )
+
+    def keep_broken(self, path: Path, partial: bool = False) -> None:
         """Back up an unreadable main session file before it gets overwritten."""
 
         if path != paths.session:
@@ -462,7 +560,8 @@ class Session:
         backup = filesctrl.backup_broken(path)
 
         if backup:
-            utils.msg(f"Session could not be read, a copy was kept at {backup}")
+            what = "Part of the session" if partial else "Session"
+            utils.msg(f"{what} could not be read, a copy was kept at {backup}")
 
     def save_state(self, name: str | None = None) -> None:
         if name == "last":
@@ -563,7 +662,7 @@ class Session:
             if check(conversation)
         ]
 
-        return json.dumps(sessions_list, indent=4)
+        return json.dumps(sessions_list + self.unopened, indent=4)
 
     def menu(self) -> None:
         cmds = Commands()

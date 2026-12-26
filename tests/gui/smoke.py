@@ -1,10 +1,11 @@
-"""Streams, scripts, links and sessions, checked one behavior at a time."""
+"""Streams, scripts, links, sessions and rendering limits, one behavior at a time."""
 
 from __future__ import annotations
 
 # Standard
 import sys
 import json
+import time
 import queue
 import shutil
 from pathlib import Path
@@ -259,6 +260,75 @@ def check_sessions() -> None:
     check("rapid open and close", display.num_tabs() >= 1)
 
 
+def check_rendering_limits() -> None:
+    from meltdown.close import close
+    from meltdown.display import display
+
+    # One token repeated on a single line, as written by a model stuck in a
+    # loop. This used to keep the window frozen for hours.
+    tab_id = display.make_tab("loop")
+    started = time.time()
+    harness.fill(tab_id, [("**a" * 3400)[:9990]])
+    wait(200)
+    check("repeated token line renders", (time.time() - started) < 60)
+    close.close(tab_id, force=True)
+
+    # A table taller than an X window can be. This used to kill the app.
+    tab_id = display.make_tab("table")
+    rows = "| 1 | 2 | 3 |\n" * 2000
+    harness.fill(tab_id, [f"| a | b | c |\n|---|---|---|\n{rows}"])
+    wait(2000)
+    output = display.get_output(tab_id)
+    tables = list(output.table_widgets.values()) if output else []
+    table = tables[0] if tables else None
+    height = table.grid_frame.winfo_reqheight() if table else 0
+    check("huge table is cut to fit", table and (0 < height < 32000), str(height))
+    check("huge table says it is cut", table and table.cut_notice)
+    check("huge table copies whole", table and (len(table.get_table_data()) == 2001))
+    close.close(tab_id, force=True)
+    wait(300)
+
+
+def check_session_shapes() -> None:
+    from meltdown.args import args
+    from meltdown.paths import paths
+    from meltdown.display import display
+    from meltdown.session import session
+
+    # Valid JSON with the wrong types in it: nothing may be lost, and the
+    # number used as an id may not break saving.
+    odd = [
+        {"id": 5, "name": None, "created": "x", "items": [{"user": 1, "ai": None}]},
+        {"id": "same", "name": "A", "items": [{"user": "u", "ai": "a", "files": 3}]},
+        {"id": "same", "name": "B", "pin": "yes", "items": None},
+        {"id": "last", "name": "C", "items": [{"user": "keep", "ai": "me"}]},
+    ]
+
+    path = paths.sessions / "odd.json"
+    path.write_text(json.dumps(odd), encoding="utf-8")
+    session.load_state("odd")
+    wait(800)
+    check("odd session loads every tab", display.num_tabs() == 4)
+    saved = json.loads(session.to_json())
+    ids = [convo["id"] for convo in saved]
+    unique_text = all(isinstance(id_, str) for id_ in ids) and (len(set(ids)) == 4)
+    check("odd session ids repaired", unique_text, repr(ids))
+
+    # Conversations over --max-tabs get no tab, but they stay in the file
+    original = args.max_tabs
+    args.max_tabs = 2
+    session.load_state("odd")
+    wait(800)
+    saved = json.loads(session.to_json())
+    check("max tabs limits the tabs", display.num_tabs() == 2)
+    check("max tabs keeps the rest saved", saved[-1]["id"] == "last", repr(len(saved)))
+    args.max_tabs = original
+    session.do_save()
+    session.load_items(paths.session)
+    wait(800)
+    check("unopened tabs come back", display.num_tabs() == 4)
+
+
 def steps() -> None:
     from meltdown.display import display
 
@@ -268,6 +338,8 @@ def steps() -> None:
     check_links_and_tools()
     check_scripts()
     check_sessions()
+    check_rendering_limits()
+    check_session_shapes()
 
 
 harness.run(steps)

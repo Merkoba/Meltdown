@@ -363,6 +363,7 @@ class LanguageEnglish(Language):
         self.plain_text = "Plain Text"
         self.noun_text = "text"
         self.table_data = "Table"
+        self.table_cut = "Too big to show in full. The copy buttons have all of it."
         self.explain_this = "Explain this ?"
         self.noun_prompt = "Prompt"
         self.verb_fix = "Fix"
