@@ -403,7 +403,10 @@ class Menu:
 
         # Limit height to the maximum or window height if smaller
         max_height = app.theme.menu_max_height
-        cheight = min(max_height, (window_height - gap), self.container.winfo_reqheight())
+
+        cheight = min(
+            max_height, (window_height - gap), self.container.winfo_reqheight()
+        )
 
         # Limit width to fit the container
         self.canvas.configure(width=cwidth)

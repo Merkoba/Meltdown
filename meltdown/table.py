@@ -384,7 +384,10 @@ class Table(tk.Frame):
             if widths:
                 for cell, width in zip(row, widths, strict=False):
                     if len(cell) > width:
-                        wrapped = textwrap.wrap(cell, width=width, break_long_words=True)
+                        wrapped = textwrap.wrap(
+                            cell, width=width, break_long_words=True
+                        )
+
                         lines = max(lines, len(wrapped))
 
             # Each cell has 4 pixels of padding and 1 of spacing on both sides
