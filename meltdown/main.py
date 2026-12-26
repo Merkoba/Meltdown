@@ -98,6 +98,15 @@ def main() -> None:
     except BaseException as e:
         utils.error(e)
     finally:
+        # Saves are delayed half a second. One still waiting when the window
+        # goes away would be lost: a closed tab or a cleared conversation
+        # came back on the next start, a changed setting was forgotten.
+        for pending in (session, config):
+            try:
+                pending.flush()
+            except BaseException as e:
+                utils.error(e)
+
         # Scripts run in their own process group and would outlive the app
         scripts.stop_all()
 

@@ -63,6 +63,11 @@ def check_streams() -> None:
     wait(800)
     check("stop releases generator thread", thread and (not thread.is_alive()))
 
+    # What was on screen when the stream was stopped used to be thrown away
+    tabconvo = display.get_tab_convo(tab_1)
+    kept = tabconvo.convo.items[-1].ai if tabconvo and tabconvo.convo.items else None
+    check("stopped stream keeps its text", kept == "part", repr(kept))
+
     tab_2 = display.make_tab("second")
     start_generator(tab_2, "x")
     wait(300)
@@ -226,6 +231,14 @@ def check_sessions() -> None:
     session.do_save()
     saved = json.loads(paths.session.read_text(encoding="utf-8"))
     check("session.json valid", isinstance(saved, list))
+
+    # Saves are delayed, one still waiting at exit has to be written then
+    marker = display.make_tab("flushme", save=False)
+    session.save()
+    session.flush()
+    saved = json.loads(paths.session.read_text(encoding="utf-8"))
+    check("pending save flushed", any(c["name"] == "flushme" for c in saved))
+    close.close(marker, force=True)
 
     # Long conversations used to be cut to 50 items without notice
     convo = Conversation("ignore_limit", "Limit")

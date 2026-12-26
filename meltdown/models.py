@@ -576,7 +576,11 @@ class Models:
         tab_id = job.tab_id
         image_files = [f for f in job.files if self.is_image_file(f)]
 
-        try:
+        # This runs in a worker thread. Everything that touches the widgets or
+        # the session goes through the Tk main loop: saving the session from
+        # here could overlap a save on the main thread, and both write the
+        # same temp file.
+        def show_start() -> None:
             display.stream_started(tab_id)
 
             display.prompt(
@@ -597,15 +601,9 @@ class Models:
                 to_bottom=job.scroll,
             )
 
-            time_start = utils.now()
-            model = self.get_litellm_model(job.model)
-            img_path = self.litellm_image(model, prompt, image_files)
-
+        def show_result(img_path: str, time_end: float, time_diff: float) -> None:
+            # Stopped, or the tab was closed, while this was waiting to run
             if event.is_set():
-                return
-
-            if not img_path:
-                self.image_error(tab_id, f"{app.lang('model_no_image')} ({model})")
                 return
 
             tabconvo = display.get_tab_convo(tab_id)
@@ -613,8 +611,6 @@ class Models:
             if not tabconvo:
                 return
 
-            time_end = utils.now()
-            time_diff = time_end - time_start
             display.remove_last_ai(tab_id)
 
             if args.link_images:
@@ -648,6 +644,27 @@ class Models:
             log_dict["files"] = job.files
             tabconvo.convo.add(log_dict)
             tabconvo.convo.update()
+
+        try:
+            app.root.after(0, show_start)
+            time_start = utils.now()
+            model = self.get_litellm_model(job.model)
+            img_path = self.litellm_image(model, prompt, image_files)
+
+            if event.is_set():
+                return
+
+            if not img_path:
+                self.image_error(tab_id, f"{app.lang('model_no_image')} ({model})")
+                return
+
+            time_end = utils.now()
+            time_diff = time_end - time_start
+
+            app.root.after(
+                0,
+                lambda: show_result(img_path, time_end, time_diff),
+            )
         except BaseException as e:
             self.image_error(tab_id, f"{app.lang('model_image_error')} {e}")
             utils.error(e)

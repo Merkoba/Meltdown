@@ -310,6 +310,16 @@ class Session:
         self.clear_save()
         self.save_after = app.root.after(shared.save_delay, lambda: self.do_save())
 
+    def flush(self) -> None:
+        """Write a save that is still waiting, for when the app is closing."""
+        if not self.save_after:
+            return
+
+        # The timer died with the window, there is nothing left to cancel
+        self.save_after = ""
+
+        self.do_save()
+
     def do_save(self) -> None:
         self.clear_save()
 

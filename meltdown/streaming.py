@@ -592,15 +592,17 @@ class StreamHandler:
 
             return
 
-        if stop_event.is_set():  # <-- local event
-            return
+        # A stopped stream still keeps what it wrote. It used to be dropped:
+        # the text stayed on screen but was never saved, so it was gone after
+        # a restart or a refresh and the model never saw it in the history.
+        stopped = stop_event.is_set()
 
         res = self.clean_response(ans)
         now_2 = utils.now()
+        duration = now_2 - now
 
         if res:
             convo_item.model = current_model
-            duration = now_2 - now
             convo_item.ai = res
             convo_item.duration = duration
             tps_duration = duration
@@ -624,6 +626,12 @@ class StreamHandler:
             if not job.background:
                 app.root.after(0, tabconvo.convo.update)
 
+        # The tab may already be running the next prompt, or be closed,
+        # so a stopped stream saves its text and does nothing else.
+        if stopped:
+            return
+
+        if res:
             self.models.last_response = res
             self.models.tab_responses[tab_id] = res
 

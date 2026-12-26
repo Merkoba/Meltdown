@@ -121,7 +121,7 @@ Files: `meltdown/models.py` (key functions, 263-406 and 795-910), `meltdown/file
 
 ## Session 3 — Concurrency and lifecycle
 
-### [ ] 7. Streaming, threads, and stop/restart
+### [x] 7. Streaming, threads, and stop/restart
 
 Files: `meltdown/streaming.py`, `meltdown/models.py` (59-235, `release_lock`, `generate_image`),
 `meltdown/job.py`
@@ -139,7 +139,7 @@ Files: `meltdown/streaming.py`, `meltdown/models.py` (59-235, `release_lock`, `g
   (`filter_hidden_thinking`) with tags split across chunks.
 - `do_generate_image` thread + `threading.Event`: timeouts and abandoned threads.
 
-### [ ] 8. Tabs, display, and widget lifetime
+### [x] 8. Tabs, display, and widget lifetime
 
 Files: `meltdown/display.py`, `meltdown/output.py`, `meltdown/close.py`, `meltdown/book.py`,
 `meltdown/itemops.py`, `meltdown/delete.py`, `meltdown/autoscroll.py`, `meltdown/app.py`
@@ -235,3 +235,18 @@ Append one line per finding: `area N | file:line | what | fixed / deferred (why)
 - area 6 | logs.py:91 `safe_file_name` | `../x`, `.`, `..`, empty and long names all end up as a plain file inside the logs dir. Existing logs are overwritten only when `--no-increment-logs` or an explicit name asks for it | no change
 - area 6 | app.py:1363 `save_temp_file` | temp files in the shared temp dir are opened without `O_EXCL`; the name has the second and a random word in it, and Linux refuses to open another user's file there by default | no change (could add `O_EXCL`)
 - checks | `nix develop -c scripts/check.sh` passes, `tests/gui/run.sh smoke` 30/30
+
+### Session 3 (2026-12-26)
+
+- area 7 | streaming.py:598 `do_stream` | stopping a stream threw away what it had written: the text stayed on screen but the item was saved with an empty answer, so it was gone after a restart or a refresh and was skipped in the history sent with the next prompt. Reproduced | fixed: a stopped stream saves its text and does nothing else (no duration line, no last-response update)
+- area 8 | main.py:106, session.py:313 `flush`, config.py:349 `flush` | session and config saves are delayed 500ms and nothing wrote a waiting one when the window closed. Reproduced: a tab closed just before exit was back on the next start with its text, a changed setting was not saved | fixed: both are flushed when the main loop ends, whatever ended it
+- area 7 | models.py:571 `do_generate_image` | the image worker thread drew in the tab and saved the session itself. tkinter passes the widget calls to the main loop, but the session save ran in the worker and could overlap a save on the main thread, both writing `session.json.tmp` (files.py:219) | fixed: the display and session steps run on the main loop; checked that every save now happens there and that stop and tab close during generation add nothing
+- area 7 | streaming.py, models.py `use_model`, tools.py `handle_tool_calls` | every other widget call from the stream thread goes through `after`. All lock use is `with` blocks and none holds the lock across a Tk call, `release_lock` is unused. Per-tab state is cleared on finish, stop, restart and tab close (`stop_tab_work`), and a finished old thread can't clear the state of a newer stream (`finalize` compares the event) | no change
+- area 7 | streaming.py:1584 `filter_hidden_thinking`, :1031 `parse_tool_calls` | tags split across chunks are held back and joined, an unclosed block is dropped at the end, empty deltas are skipped. Tool calls arriving without an index are merged into one and fail as bad arguments, which the model gets back as an error | no change
+- area 7 | models.py:151 `get_generator_output` | restarting a generator stream leaves the old thread waiting on its queue until the app closes (daemon thread, nothing else waits for it) | no change (not critical)
+- area 7 | streaming.py:243 `prepare_stream`, models.py:928 `read_file` | a URL attached as a file is downloaded on the main thread before the stream starts, the window is frozen for up to 10s per read | deferred (not critical; needs `prepare_stream` split so the download runs in the stream thread)
+- area 7 | main.py exit path | quitting while a stream is running keeps the prompt but not the unfinished answer, the thread is cut off with the process | deferred (would need the exit to stop the streams and wait for their threads; ask first)
+- area 8 | display.py:693 `clear`, delete.py:11 `delete_items` | clearing or deleting items while the tab is streaming does not stop the stream. Ran both: no error, a cleared conversation stays cleared and the running answer is not saved, deleting another item keeps the running one | no change (could stop the stream first)
+- area 8 | close.py, book.py:617 `destroy_page`, output.py, autoscroll.py | closed a streaming tab, closed all tabs with four streams running, opened and closed tabs quickly: timers are cancelled or check that the widget still exists, late inserts find no tab and return, no callback errors | no change
+- area 8 | output.py:2428 `get_number` | item numbers are counted from the markers on screen. They only drift from the saved order when an item with a hidden prompt follows one with no answer, which takes a script | no change (not critical)
+- checks | `nix develop -c scripts/check.sh` passes, `tests/gui/run.sh` smoke 32/32 (two new checks), startup, fuzz and events pass
